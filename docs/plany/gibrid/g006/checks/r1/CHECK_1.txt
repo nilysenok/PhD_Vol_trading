@@ -1,0 +1,169 @@
+PASS roster, SHA501 chain and equivalence
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:82: RuntimeWarning: divide by zero encountered in matmul
+  same(h@w,old.m17.item())
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:82: RuntimeWarning: overflow encountered in matmul
+  same(h@w,old.m17.item())
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:82: RuntimeWarning: invalid value encountered in matmul
+  same(h@w,old.m17.item())
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:55: RuntimeWarning: divide by zero encountered in matmul
+  data=[w[mask]@t[mask] for t in (b,h,j,low,high)]
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:55: RuntimeWarning: overflow encountered in matmul
+  data=[w[mask]@t[mask] for t in (b,h,j,low,high)]
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:55: RuntimeWarning: invalid value encountered in matmul
+  data=[w[mask]@t[mask] for t in (b,h,j,low,high)]
+PASS 501, groups, families, pairs
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'all', 'F') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'all', 'E') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'all', 'X') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'unique', 'X') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+PASS ('H1', 'all', 'X') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+PASS ('H2', 'all', 'X') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'all', 'D') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+PASS ('all', 'unique', 'D') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+PASS ('H1', 'all', 'D') SVD
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: divide by zero encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: overflow encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/geometry.py:99: RuntimeWarning: invalid value encountered in matmul
+  ranks=(np.exp(special.entr(pr).sum()),1/(pr@pr),k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: divide by zero encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: overflow encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r1/audit.py:120: RuntimeWarning: invalid value encountered in matmul
+  same(cov@b,b@cov,1e-9*e[0])
+PASS ('H2', 'all', 'D') SVD
+PASS clusters, constants, transfer, R1_G1/2/3, manifests

@@ -1,0 +1,1 @@
+PASS T0: 153 axes, 204 raw early windows, exact counts and facts; forecast identity tolerance 1e-12

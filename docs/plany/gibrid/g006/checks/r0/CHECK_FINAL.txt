@@ -1,0 +1,1 @@
+{"status": "PASS", "identifiers": 1053, "rounds": 351, "families": 117, "unique_artifact_paths": 479, "all_admissions": "closed", "repeat_rounds": [407, 421, 439, 453, 499, 500], "git_head": "cb02f92bd84810f5ad4287ad27b17cf88be30821", "metadata_only": true, "forecast_panel_reads": 0, "new_scores": 0}

@@ -1,0 +1,17 @@
+profile_block,planned_indicator,source_ids,scope,restriction,status
+coverage,session_count_and_mature_pairs,"S01,T0","per ticker,h and early block",axis including zero RV,not_computed
+level,median_RV_IQR_logRV_MAD_logRV,S01,per ticker early block,positive RV for logs only; axis unchanged,not_computed
+memory,ACF_lags1_5_22_63,S01,per ticker early block,minimum126 valid pairs and nonzero variance,not_computed
+reversion,OLS_phi_and_half_life,S01,per ticker early block,half-life only0<phi<1; otherwise explicit undefined,not_computed
+market,leave_one_out_logRV_OLS,S01,per ticker early block,all17 positive finite dates; own name removed,not_computed
+sector,PIT_group_and_exposure,S05,per ticker early block,no current classification imposed,not_available_until_source_gate
+currency,FX_exposure,S06,per ticker early block,asynchronous clock audit required,not_available_until_source_gate
+commodity,commodity_exposure,S12,per ticker early block,source and unit passport missing,not_available_until_source_gate
+liquidity,turnover_concentration_and_valid_day_rate,S02,per ticker early block,>=24 bars; sum turnover>0,not_computed
+jumps,J_frequency_magnitude_share,S01,per ticker early block,0<=J<=RV; source label not physical identification,not_computed
+events,known_version_conditioned_response,"S08,S09,S10,S11","per ticker,h early block",coverage and publication gates; no absent-event proxy,not_available_until_source_gate
+dividends,known_gap_calendar_response,"S08,S09","per ticker,h early block",same monetary scale and causal date rule,not_available_until_source_gate
+open_close,fixed_first6_last6_shares,S02,per ticker early block,all6 required in each window; not full RV decomposition,not_computed
+asymmetry,negative_semivariance_and_sign,"S01,S02",per ticker early block,no invented aggressor direction,not_computed
+components,OOS_disagreement_and_provenance,S03,"per ticker,h early block",no early forecast proxy; no QLIKE ranking in P000,not_available_until_source_gate
+horizon,label_delay_and_cold_support,"S01,T0",all51 tasks,individual raw session axis; maturity by actual tp,not_computed

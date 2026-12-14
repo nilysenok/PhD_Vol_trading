@@ -1,0 +1,8 @@
+R0 1053 metadata only
+.........                                                                [100%]
+9 passed in 0.60s
+R1 501 reproduced; 1053 repeated inputs, no forecasts
+   id period  h statistic     value reason
+R1_G1  T2019 22 dimension  0.029142
+R1_G2  T2019 22      gain  0.010739
+R1_G3  T2019 22       rho -1.000000

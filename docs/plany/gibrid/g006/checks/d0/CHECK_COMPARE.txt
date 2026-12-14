@@ -1,0 +1,3 @@
+PASS 152 6 summary 78 lags 13401 contributions 6 registry
+PASS 510 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling

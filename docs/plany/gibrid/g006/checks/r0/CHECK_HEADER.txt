@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r0/audit_r0.py", line 48, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r0/audit_r0.py", line 36, in audit
+    verdict=(ROOT/row.verdict_link).open().readline().strip();assert verdict.startswith('#') and ('свер' in verdict.lower() or 'провер' in verdict.lower() or 'независ' in verdict.lower() or 'вердик' in verdict.lower()),(n,row.verdict_link,verdict)
+AssertionError: (360, 'docs/plany/gibrid/proverka/VERDIKT_360.md', '# Independent audit 360: PASS')

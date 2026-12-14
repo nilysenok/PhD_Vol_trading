@@ -1,0 +1,4 @@
+id,period,h,statistic,value,reason
+R1_G1,T2019,22,dimension,0.029142258146739833,
+R1_G2,T2019,22,gain,0.010738503247157694,
+R1_G3,T2019,22,rho,-1.0,

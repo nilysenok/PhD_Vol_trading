@@ -1,0 +1,14 @@
+PASS roster, SHA501 chain and equivalence
+Bound at fixed rest 0.31412876316600846
+PASS 501, groups, families, pairs
+PASS ('all', 'all', 'F') SVD
+PASS ('all', 'all', 'E') SVD
+PASS ('all', 'all', 'X') SVD
+PASS ('all', 'unique', 'X') SVD
+PASS ('H1', 'all', 'X') SVD
+PASS ('H2', 'all', 'X') SVD
+PASS ('all', 'all', 'D') SVD
+PASS ('all', 'unique', 'D') SVD
+PASS ('H1', 'all', 'D') SVD
+PASS ('H2', 'all', 'D') SVD
+PASS clusters, constants, transfer, R1_G1/2/3, manifests

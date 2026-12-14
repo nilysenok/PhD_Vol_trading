@@ -1,0 +1,352 @@
+n,family,imports,loader_path,entry,verdict_header
+150,krug150_152,g005_outputs|krug141_143|state66,krug150_152.inputs,inputs150,# Независимый пересчёт 150–152
+151,krug150_152,g005_outputs|krug141_143|state66,krug150_152.inputs,inputs150,# Независимый пересчёт 150–152
+152,krug150_152,g005_outputs|krug141_143|state66,krug150_152.inputs,inputs150,# Независимый пересчёт 150–152
+153,krug153_155,g005_outputs|krug150_152,krug153_155>krug150_152.inputs+estimates152,inputs150,# Независимая проверка кругов 153–155
+154,krug153_155,g005_outputs|krug150_152,krug153_155>krug150_152.inputs+estimates152,inputs150,# Независимая проверка кругов 153–155
+155,krug153_155,g005_outputs|krug150_152,krug153_155>krug150_152.inputs+estimates152,inputs150,# Независимая проверка кругов 153–155
+156,krug156_158,g005_outputs|krug150_152,krug156_158.source,panel152,# Независимый пересчёт 156–158
+157,krug156_158,g005_outputs|krug150_152,krug156_158.source,panel152,# Независимый пересчёт 156–158
+158,krug156_158,g005_outputs|krug150_152,krug156_158.source,panel152,# Независимый пересчёт 156–158
+159,krug159_161,g005_outputs|krug150_152,krug159_161.source,panel152,# Независимая проверка кругов 159–161
+160,krug159_161,g005_outputs|krug150_152,krug159_161.source,panel152,# Независимая проверка кругов 159–161
+161,krug159_161,g005_outputs|krug150_152,krug159_161.source,panel152,# Независимая проверка кругов 159–161
+162,krug162_164,g005_outputs|krug150_152|krug156_158|krug159_161|state66,krug162_164>krug159_161.source,panel152,# Независимый пересчёт 162–164
+163,krug162_164,g005_outputs|krug150_152|krug156_158|krug159_161|state66,krug162_164>krug159_161.source,panel152,# Независимый пересчёт 162–164
+164,krug162_164,g005_outputs|krug150_152|krug156_158|krug159_161|state66,krug162_164>krug159_161.source,panel152,# Независимый пересчёт 162–164
+165,krug165_167,g005_outputs|krug150_152|krug159_161|state66,krug165_167>krug159_161.source,panel152,# Независимый пересчёт 165–167
+166,krug165_167,g005_outputs|krug150_152|krug159_161|state66,krug165_167>krug159_161.source,panel152,# Независимый пересчёт 165–167
+167,krug165_167,g005_outputs|krug150_152|krug159_161|state66,krug165_167>krug159_161.source,panel152,# Независимый пересчёт 165–167
+168,krug168_170,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167,krug168_170>krug159_161.source,panel152,# Независимая сверка168–170
+169,krug168_170,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167,krug168_170>krug159_161.source,panel152,# Независимая сверка168–170
+170,krug168_170,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167,krug168_170>krug159_161.source,panel152,# Независимая сверка168–170
+171,krug171_173,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug171_173>krug159_161.source,panel152,# Независимая проверка кругов 171–173
+172,krug171_173,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug171_173>krug159_161.source,panel152,# Независимая проверка кругов 171–173
+173,krug171_173,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug171_173>krug159_161.source,panel152,# Независимая проверка кругов 171–173
+174,krug174_176,g005_outputs|krug150_152|krug159_161|paket_h37_core,krug174_176>krug159_161.source,panel152,# Независимый пересчёт 174–176
+175,krug174_176,g005_outputs|krug150_152|krug159_161|paket_h37_core,krug174_176>krug159_161.source,panel152,# Независимый пересчёт 174–176
+176,krug174_176,g005_outputs|krug150_152|krug159_161|paket_h37_core,krug174_176>krug159_161.source,panel152,# Независимый пересчёт 174–176
+177,krug177_179,g005_outputs|krug150_152|krug174_176,krug177_179>krug174_176>krug159_161.source,panel152,# Независимый пересчёт 177–179
+178,krug177_179,g005_outputs|krug150_152|krug174_176,krug177_179>krug174_176>krug159_161.source,panel152,# Независимый пересчёт 177–179
+179,krug177_179,g005_outputs|krug150_152|krug174_176,krug177_179>krug174_176>krug159_161.source,panel152,# Независимый пересчёт 177–179
+180,krug180_182,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167|krug168_170,krug180_182>krug159_161.source,panel152,# Независимая сверка 180–182
+181,krug180_182,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167|krug168_170,krug180_182>krug159_161.source,panel152,# Независимая сверка 180–182
+182,krug180_182,disclosure_state|g005_outputs|krug150_152|krug159_161|krug165_167|krug168_170,krug180_182>krug159_161.source,panel152,# Независимая сверка 180–182
+183,krug183_185,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug183_185>krug159_161.source,panel152,# Независимый пересчёт 183–185
+184,krug183_185,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug183_185>krug159_161.source,panel152,# Независимый пересчёт 183–185
+185,krug183_185,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug183_185>krug159_161.source,panel152,# Независимый пересчёт 183–185
+186,krug186_188,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug186_188>krug159_161.source,panel152,# Независимая проверка кругов 186–188
+187,krug186_188,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug186_188>krug159_161.source,panel152,# Независимая проверка кругов 186–188
+188,krug186_188,g005_outputs|krug150_152|krug159_161|krug165_167|state66,krug186_188>krug159_161.source,panel152,# Независимая проверка кругов 186–188
+189,krug189_191,g005_outputs|krug150_152|krug159_161,krug189_191>krug159_161.source,panel152,# Независимый пересчёт 189–191
+190,krug189_191,g005_outputs|krug150_152|krug159_161,krug189_191>krug159_161.source,panel152,# Независимый пересчёт 189–191
+191,krug189_191,g005_outputs|krug150_152|krug159_161,krug189_191>krug159_161.source,panel152,# Независимый пересчёт 189–191
+192,krug192_194,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug192_194>krug159_161.source,panel152,# Независимый пересчёт 192–194
+193,krug192_194,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug192_194>krug159_161.source,panel152,# Независимый пересчёт 192–194
+194,krug192_194,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug192_194>krug159_161.source,panel152,# Независимый пересчёт 192–194
+195,krug195_197,g005_outputs|krug123_125|krug150_152|krug159_161|select66,krug195_197>krug159_161.source,panel152,# Независимая проверка кругов 195–197
+196,krug195_197,g005_outputs|krug123_125|krug150_152|krug159_161|select66,krug195_197>krug159_161.source,panel152,# Независимая проверка кругов 195–197
+197,krug195_197,g005_outputs|krug123_125|krug150_152|krug159_161|select66,krug195_197>krug159_161.source,panel152,# Независимая проверка кругов 195–197
+198,krug198_200,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug198_200>krug159_161.source,panel152,# Независимая сверка 198–200
+199,krug198_200,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug198_200>krug159_161.source,panel152,# Независимая сверка 198–200
+200,krug198_200,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug198_200>krug159_161.source,panel152,# Независимая сверка 198–200
+201,krug201_203,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug201_203>krug159_161.source,panel152,# Независимый пересчёт 201–203
+202,krug201_203,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug201_203>krug159_161.source,panel152,# Независимый пересчёт 201–203
+203,krug201_203,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug201_203>krug159_161.source,panel152,# Независимый пересчёт 201–203
+204,krug204_206,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug204_206>krug159_161.source,panel152,# Независимый пересчёт 204–206
+205,krug204_206,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug204_206>krug159_161.source,panel152,# Независимый пересчёт 204–206
+206,krug204_206,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug204_206>krug159_161.source,panel152,# Независимый пересчёт 204–206
+207,krug207_209,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug207_209>krug159_161.source,panel152,# Независимый пересчёт 207–209
+208,krug207_209,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug207_209>krug159_161.source,panel152,# Независимый пересчёт 207–209
+209,krug207_209,g005_outputs|krug111_113|krug150_152|krug159_161|krug165_167|krug186_188,krug207_209>krug159_161.source,panel152,# Независимый пересчёт 207–209
+210,krug210_212,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188|state66,krug210_212>krug159_161.source,panel152,# Независимая проверка кругов 210–212
+211,krug210_212,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188|state66,krug210_212>krug159_161.source,panel152,# Независимая проверка кругов 210–212
+212,krug210_212,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188|state66,krug210_212>krug159_161.source,panel152,# Независимая проверка кругов 210–212
+213,krug213_215,g005_outputs|krug150_152|krug198_200,krug213_215>krug198_200>krug159_161.source,panel152,# Независимый пересчёт 213–215
+214,krug213_215,g005_outputs|krug150_152|krug198_200,krug213_215>krug198_200>krug159_161.source,panel152,# Независимый пересчёт 213–215
+215,krug213_215,g005_outputs|krug150_152|krug198_200,krug213_215>krug198_200>krug159_161.source,panel152,# Независимый пересчёт 213–215
+216,krug216_218,krug198_200,krug216_218>krug198_200>krug159_161.source,panel152,# Независимая проверка кругов 216–218
+217,krug216_218,krug198_200,krug216_218>krug198_200>krug159_161.source,panel152,# Независимая проверка кругов 216–218
+218,krug216_218,krug198_200,krug216_218>krug198_200>krug159_161.source,panel152,# Независимая проверка кругов 216–218
+219,krug219_221,krug150_152|krug159_161,krug219_221>krug159_161.source,panel152,# Независимый пересчёт 219–221
+220,krug219_221,krug150_152|krug159_161,krug219_221>krug159_161.source,panel152,# Независимый пересчёт 219–221
+221,krug219_221,krug150_152|krug159_161,krug219_221>krug159_161.source,panel152,# Независимый пересчёт 219–221
+222,krug222_224,krug159_161|krug186_188,krug222_224>krug159_161.source,panel152,# Независимая проверка кругов 222–224
+223,krug222_224,krug159_161|krug186_188,krug222_224>krug159_161.source,panel152,# Независимая проверка кругов 222–224
+224,krug222_224,krug159_161|krug186_188,krug222_224>krug159_161.source,panel152,# Независимая проверка кругов 222–224
+225,krug225_227,krug165_167|krug222_224,krug225_227>krug222_224>krug159_161.source,panel152,# Независимый пересчёт 225–227
+226,krug225_227,krug165_167|krug222_224,krug225_227>krug222_224>krug159_161.source,panel152,# Независимый пересчёт 225–227
+227,krug225_227,krug165_167|krug222_224,krug225_227>krug222_224>krug159_161.source,panel152,# Независимый пересчёт 225–227
+228,krug228_230,krug150_152|krug159_161,krug228_230>krug159_161.source,panel152,# Независимая проверка кругов 228–230
+229,krug228_230,krug150_152|krug159_161,krug228_230>krug159_161.source,panel152,# Независимая проверка кругов 228–230
+230,krug228_230,krug150_152|krug159_161,krug228_230>krug159_161.source,panel152,# Независимая проверка кругов 228–230
+231,krug231_233,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug231_233>krug159_161.source,panel152,# Независимый пересчёт 231–233
+232,krug231_233,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug231_233>krug159_161.source,panel152,# Независимый пересчёт 231–233
+233,krug231_233,g005_outputs|krug150_152|krug159_161|krug165_167|krug186_188,krug231_233>krug159_161.source,panel152,# Независимый пересчёт 231–233
+234,krug234_236,krug159_161|krug186_188,krug234_236>krug159_161.source,panel152,# Независимая проверка кругов 234–236
+235,krug234_236,krug159_161|krug186_188,krug234_236>krug159_161.source,panel152,# Независимая проверка кругов 234–236
+236,krug234_236,krug159_161|krug186_188,krug234_236>krug159_161.source,panel152,# Независимая проверка кругов 234–236
+237,krug237_239,krug159_161|krug165_167,krug237_239>krug159_161.source,panel152,# Независимый пересчёт 237–239
+238,krug237_239,krug159_161|krug165_167,krug237_239>krug159_161.source,panel152,# Независимый пересчёт 237–239
+239,krug237_239,krug159_161|krug165_167,krug237_239>krug159_161.source,panel152,# Независимый пересчёт 237–239
+240,krug240_242,krug159_161|krug165_167|krug186_188,krug240_242>krug159_161.source,panel152,# Независимая проверка кругов 240–242
+241,krug240_242,krug159_161|krug165_167|krug186_188,krug240_242>krug159_161.source,panel152,# Независимая проверка кругов 240–242
+242,krug240_242,krug159_161|krug165_167|krug186_188,krug240_242>krug159_161.source,panel152,# Независимая проверка кругов 240–242
+243,krug243_245,krug159_161|krug165_167|krug186_188,krug243_245>krug159_161.source,panel152,# Независимый пересчёт 243–245
+244,krug243_245,krug159_161|krug165_167|krug186_188,krug243_245>krug159_161.source,panel152,# Независимый пересчёт 243–245
+245,krug243_245,krug159_161|krug165_167|krug186_188,krug243_245>krug159_161.source,panel152,# Независимый пересчёт 243–245
+246,krug246_248,krug159_161|krug165_167|krug186_188,krug246_248>krug159_161.source,panel152,# Независимая проверка кругов 246–248
+247,krug246_248,krug159_161|krug165_167|krug186_188,krug246_248>krug159_161.source,panel152,# Независимая проверка кругов 246–248
+248,krug246_248,krug159_161|krug165_167|krug186_188,krug246_248>krug159_161.source,panel152,# Независимая проверка кругов 246–248
+249,krug249_251,krug186_188|krug195_197,krug249_251>krug195_197>krug159_161.source,panel152,# Независимый пересчёт 249–251
+250,krug249_251,krug186_188|krug195_197,krug249_251>krug195_197>krug159_161.source,panel152,# Независимый пересчёт 249–251
+251,krug249_251,krug186_188|krug195_197,krug249_251>krug195_197>krug159_161.source,panel152,# Независимый пересчёт 249–251
+252,krug252_254,krug159_161|krug165_167|krug186_188,krug252_254>krug159_161.source,panel152,# Независимая проверка кругов 252–254
+253,krug252_254,krug159_161|krug165_167|krug186_188,krug252_254>krug159_161.source,panel152,# Независимая проверка кругов 252–254
+254,krug252_254,krug159_161|krug165_167|krug186_188,krug252_254>krug159_161.source,panel152,# Независимая проверка кругов 252–254
+255,krug255_257,krug147_149|krug159_161|krug165_167,krug255_257>krug159_161.source,panel152,# Независимая проверка кругов 255–257
+256,krug255_257,krug147_149|krug159_161|krug165_167,krug255_257>krug159_161.source,panel152,# Независимая проверка кругов 255–257
+257,krug255_257,krug147_149|krug159_161|krug165_167,krug255_257>krug159_161.source,panel152,# Независимая проверка кругов 255–257
+258,krug258_260,krug147_149|krug150_152|krug159_161,krug258_260>krug159_161.source,panel152,# Независимая проверка кругов 258–260
+259,krug258_260,krug147_149|krug150_152|krug159_161,krug258_260>krug159_161.source,panel152,# Независимая проверка кругов 258–260
+260,krug258_260,krug147_149|krug150_152|krug159_161,krug258_260>krug159_161.source,panel152,# Независимая проверка кругов 258–260
+261,krug261_263,krug147_149|krug150_152|krug159_161|krug255_257,krug261_263>krug159_161.source,panel152,# Независимый пересчёт 261–263
+262,krug261_263,krug147_149|krug150_152|krug159_161|krug255_257,krug261_263>krug159_161.source,panel152,# Независимый пересчёт 261–263
+263,krug261_263,krug147_149|krug150_152|krug159_161|krug255_257,krug261_263>krug159_161.source,panel152,# Независимый пересчёт 261–263
+264,krug264_266,krug165_167|krug261_263,krug264_266>krug261_263>krug159_161.source,panel152,# Независимая сверка 264–266
+265,krug264_266,krug165_167|krug261_263,krug264_266>krug261_263>krug159_161.source,panel152,# Независимая сверка 264–266
+266,krug264_266,krug165_167|krug261_263,krug264_266>krug261_263>krug159_161.source,panel152,# Независимая сверка 264–266
+267,krug267_269,krug147_149|krug261_263,krug267_269>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 267–269
+268,krug267_269,krug147_149|krug261_263,krug267_269>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 267–269
+269,krug267_269,krug147_149|krug261_263,krug267_269>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 267–269
+270,krug270_272,g005_outputs|krug147_149|krug261_263,krug270_272>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 270–272
+271,krug270_272,g005_outputs|krug147_149|krug261_263,krug270_272>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 270–272
+272,krug270_272,g005_outputs|krug147_149|krug261_263,krug270_272>krug261_263>krug159_161.source,panel152,# Независимая проверка кругов 270–272
+273,krug273_275,g005_outputs|krug159_161|krug165_167|krug186_188|meetings_daily,krug273_275>krug159_161.source,panel152,# Независимый пересчёт273–275
+274,krug273_275,g005_outputs|krug159_161|krug165_167|krug186_188|meetings_daily,krug273_275>krug159_161.source,panel152,# Независимый пересчёт273–275
+275,krug273_275,g005_outputs|krug159_161|krug165_167|krug186_188|meetings_daily,krug273_275>krug159_161.source,panel152,# Независимый пересчёт273–275
+276,krug276_278,disclosure_state|krug273_275,krug276_278>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 276–278
+277,krug276_278,disclosure_state|krug273_275,krug276_278>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 276–278
+278,krug276_278,disclosure_state|krug273_275,krug276_278>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 276–278
+279,krug279_281,krug273_275|meetings_daily,krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 279–281
+280,krug279_281,krug273_275|meetings_daily,krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 279–281
+281,krug279_281,krug273_275|meetings_daily,krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 279–281
+282,krug282_284,krug273_275,krug282_284>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 282–284
+283,krug282_284,krug273_275,krug282_284>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 282–284
+284,krug282_284,krug273_275,krug282_284>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 282–284
+285,krug285_287,krug150_152|krug273_275,krug285_287>krug273_275>krug159_161.source,panel152,# Независимый пересчёт285–287
+286,krug285_287,krug150_152|krug273_275,krug285_287>krug273_275>krug159_161.source,panel152,# Независимый пересчёт285–287
+287,krug285_287,krug150_152|krug273_275,krug285_287>krug273_275>krug159_161.source,panel152,# Независимый пересчёт285–287
+288,krug288_290,krug279_281,krug288_290>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 288–290
+289,krug288_290,krug279_281,krug288_290>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 288–290
+290,krug288_290,krug279_281,krug288_290>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 288–290
+291,krug291_293,krug279_281,krug291_293>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт291–293
+292,krug291_293,krug279_281,krug291_293>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт291–293
+293,krug291_293,krug279_281,krug291_293>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт291–293
+294,krug294_296,krug279_281,krug294_296>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт294–296
+295,krug294_296,krug279_281,krug294_296>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт294–296
+296,krug294_296,krug279_281,krug294_296>krug279_281>krug273_275>krug159_161.source,panel152,# Независимый пересчёт294–296
+297,krug297_299,krug279_281,krug297_299>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 297–299
+298,krug297_299,krug279_281,krug297_299>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 297–299
+299,krug297_299,krug279_281,krug297_299>krug279_281>krug273_275>krug159_161.source,panel152,# Независимая проверка кругов 297–299
+300,krug300_302,krug150_152|krug159_161,krug300_302>krug159_161.source,panel152,# Независимый пересчёт300–302
+301,krug300_302,krug150_152|krug159_161,krug300_302>krug159_161.source,panel152,# Независимый пересчёт300–302
+302,krug300_302,krug150_152|krug159_161,krug300_302>krug159_161.source,panel152,# Независимый пересчёт300–302
+303,krug303_305,krug150_152|krug159_161|krug186_188,krug303_305>krug159_161.source,panel152,# Независимая сверка 303–305
+304,krug303_305,krug150_152|krug159_161|krug186_188,krug303_305>krug159_161.source,panel152,# Независимая сверка 303–305
+305,krug303_305,krug150_152|krug159_161|krug186_188,krug303_305>krug159_161.source,panel152,# Независимая сверка 303–305
+306,krug306_308,krug150_152|krug159_161|krug186_188|krug303_305,krug306_308>krug159_161.source,panel152,# Независимая сверка 306–308
+307,krug306_308,krug150_152|krug159_161|krug186_188|krug303_305,krug306_308>krug159_161.source,panel152,# Независимая сверка 306–308
+308,krug306_308,krug150_152|krug159_161|krug186_188|krug303_305,krug306_308>krug159_161.source,panel152,# Независимая сверка 306–308
+309,krug309_311,krug111_113|krug159_161|krug273_275,krug309_311>krug159_161.source,panel152,# Независимая проверка кругов 309–311
+310,krug309_311,krug111_113|krug159_161|krug273_275,krug309_311>krug159_161.source,panel152,# Независимая проверка кругов 309–311
+311,krug309_311,krug111_113|krug159_161|krug273_275,krug309_311>krug159_161.source,panel152,# Независимая проверка кругов 309–311
+312,krug312_314,krug309_311,krug312_314>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 312
+313,krug312_314,krug309_311,krug312_314>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 313
+314,krug312_314,krug309_311,krug312_314>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 314
+315,krug315_317,jump_input315|krug150_152|krug159_161|krug186_188,krug315_317>krug159_161.source,panel152,# Независимый пересчёт315
+316,krug315_317,jump_input315|krug150_152|krug159_161|krug186_188,krug315_317>krug159_161.source,panel152,# Независимый пересчёт316
+317,krug315_317,jump_input315|krug150_152|krug159_161|krug186_188,krug315_317>krug159_161.source,panel152,# Независимый пересчёт317
+318,krug318_320,krug315_317,krug318_320>krug315_317>krug159_161.source,panel152,# Независимая сверка 318–320
+319,krug318_320,krug315_317,krug318_320>krug315_317>krug159_161.source,panel152,# Независимая сверка 318–320
+320,krug318_320,krug315_317,krug318_320>krug315_317>krug159_161.source,panel152,# Независимая сверка 318–320
+321,krug321_323,g005_outputs|krug318_320|round_report,krug321_323>krug318_320>krug315_317>krug159_161.source,panel152,# Независимый пересчёт321
+322,krug321_323,g005_outputs|krug318_320|round_report,krug321_323>krug318_320>krug315_317>krug159_161.source,panel152,# Независимый пересчёт322
+323,krug321_323,g005_outputs|krug318_320|round_report,krug321_323>krug318_320>krug315_317>krug159_161.source,panel152,# Независимый пересчёт323
+324,krug324_326,g005_outputs|krug108_110|krug159_161|krug273_275|round_report|state66,krug324_326>krug159_161.source,panel152,# Независимый пересчёт324
+325,krug324_326,g005_outputs|krug108_110|krug159_161|krug273_275|round_report|state66,krug324_326>krug159_161.source,panel152,# Независимый пересчёт325
+326,krug324_326,g005_outputs|krug108_110|krug159_161|krug273_275|round_report|state66,krug324_326>krug159_161.source,panel152,# Независимый пересчёт326
+327,krug327_329,g005_outputs|krug159_161|krug273_275|round_report|state66,krug327_329>krug159_161.source,panel152,# Независимая сверка 327
+328,krug327_329,g005_outputs|krug159_161|krug273_275|round_report|state66,krug327_329>krug159_161.source,panel152,# Независимая сверка 328
+329,krug327_329,g005_outputs|krug159_161|krug273_275|round_report|state66,krug327_329>krug159_161.source,panel152,# Независимая сверка 329
+330,krug330_332,g005_outputs|krug159_161|krug273_275|krug327_329|round_report|state66,krug330_332>krug159_161.source,panel152,# Независимая сверка 330
+331,krug330_332,g005_outputs|krug159_161|krug273_275|krug327_329|round_report|state66,krug330_332>krug159_161.source,panel152,# Независимая сверка 331
+332,krug330_332,g005_outputs|krug159_161|krug273_275|krug327_329|round_report|state66,krug330_332>krug159_161.source,panel152,# Независимая сверка 332
+333,krug333_335,krug159_161|krug273_275|state66,krug333_335>krug159_161.source,panel152,# Независимая проверка круга 333
+334,krug333_335,krug159_161|krug273_275|state66,krug333_335>krug159_161.source,panel152,# Независимая проверка круга 334
+335,krug333_335,krug159_161|krug273_275|state66,krug333_335>krug159_161.source,panel152,# Независимая проверка круга 335
+336,krug336_338,g005_outputs|krug159_161|krug273_275|krug279_281|round_report,krug336_338>krug159_161.source,panel152,# Независимый пересчёт336
+337,krug336_338,g005_outputs|krug159_161|krug273_275|krug279_281|round_report,krug336_338>krug159_161.source,panel152,# Независимый пересчёт337
+338,krug336_338,g005_outputs|krug159_161|krug273_275|krug279_281|round_report,krug336_338>krug159_161.source,panel152,# Независимый пересчёт338
+339,krug339_341,krug159_161|krug273_275|state66,krug339_341>krug159_161.source,panel152,# Независимая сверка 339
+340,krug339_341,krug159_161|krug273_275|state66,krug339_341>krug159_161.source,panel152,# Независимая сверка 340
+341,krug339_341,krug159_161|krug273_275|state66,krug339_341>krug159_161.source,panel152,# Независимая сверка 341
+342,krug342_344,krug111_113|krug159_161|krug273_275,krug342_344>krug159_161.source,panel152,# Независимая проверка круга 342
+343,krug342_344,krug111_113|krug159_161|krug273_275,krug342_344>krug159_161.source,panel152,# Независимая проверка круга 343
+344,krug342_344,krug111_113|krug159_161|krug273_275,krug342_344>krug159_161.source,panel152,# Независимая проверка круга 344
+345,krug345_347,krug123_125|krug159_161|krug273_275|krug342_344|round_card|round_report|select66|state66,krug345_347>krug159_161.source,panel152,# Независимый пересчёт345
+346,krug345_347,krug123_125|krug159_161|krug273_275|krug342_344|round_card|round_report|select66|state66,krug345_347>krug159_161.source,panel152,# Независимый пересчёт346
+347,krug345_347,krug123_125|krug159_161|krug273_275|krug342_344|round_card|round_report|select66|state66,krug345_347>krug159_161.source,panel152,# Независимый пересчёт347
+348,krug348_350,krug150_152|krug186_188|krug345_347,krug348_350>krug345_347>krug159_161.source,panel152,# Независимый пересчёт 348
+349,krug348_350,krug150_152|krug186_188|krug345_347,krug348_350>krug345_347>krug159_161.source,panel152,# Независимый пересчёт 349
+350,krug348_350,krug150_152|krug186_188|krug345_347,krug348_350>krug345_347>krug159_161.source,panel152,# Независимый пересчёт 350
+351,krug351_353,krug111_113|krug159_161|krug273_275,krug351_353>krug159_161.source,panel152,# Независимая проверка круга 351
+352,krug351_353,krug111_113|krug159_161|krug273_275,krug351_353>krug159_161.source,panel152,# Независимая проверка круга 352
+353,krug351_353,krug111_113|krug159_161|krug273_275,krug351_353>krug159_161.source,panel152,# Независимая проверка круга 353
+354,krug354_356,krug111_113|krug159_161|krug273_275|krug342_344,krug354_356>krug159_161.source,panel152,# Независимый пересчёт354
+355,krug354_356,krug111_113|krug159_161|krug273_275|krug342_344,krug354_356>krug159_161.source,panel152,# Независимый пересчёт355
+356,krug354_356,krug111_113|krug159_161|krug273_275|krug342_344,krug354_356>krug159_161.source,panel152,# Независимый пересчёт356
+357,krug357_359,krug159_161|krug273_275|krug342_344|krug354_356,krug357_359>krug159_161.source,panel152,# Независимая проверка круга 357
+358,krug357_359,krug159_161|krug273_275|krug342_344|krug354_356,krug357_359>krug159_161.source,panel152,# Независимая проверка круга 358
+359,krug357_359,krug159_161|krug273_275|krug342_344|krug354_356,krug357_359>krug159_161.source,panel152,# Независимая проверка круга 359
+360,krug360_362,krug348_350|state66,krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit 360: PASS
+361,krug360_362,krug348_350|state66,krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit 361: PASS
+362,krug360_362,krug348_350|state66,krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit 362: PASS
+363,krug363_365,krug111_113|krug159_161|krug273_275|krug342_344,krug363_365>krug159_161.source,panel152,# Независимая проверка круга 363
+364,krug363_365,krug111_113|krug159_161|krug273_275|krug342_344,krug363_365>krug159_161.source,panel152,# Независимая проверка круга 364
+365,krug363_365,krug111_113|krug159_161|krug273_275|krug342_344,krug363_365>krug159_161.source,panel152,# Независимая проверка круга 365
+366,krug366_368,krug360_362,krug366_368>krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit366: PASS
+367,krug366_368,krug360_362,krug366_368>krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit367: PASS
+368,krug366_368,krug360_362,krug366_368>krug360_362>krug348_350>krug345_347>krug159_161.source,panel152,# Independent audit368: PASS
+369,krug369_371,krug273_275|meetings_daily,krug369_371>krug273_275>krug159_161.source,panel152,# Независимый пересчёт369
+370,krug369_371,krug273_275|meetings_daily,krug369_371>krug273_275>krug159_161.source,panel152,# Независимый пересчёт370
+371,krug369_371,krug273_275|meetings_daily,krug369_371>krug273_275>krug159_161.source,panel152,# Независимый пересчёт371
+372,krug372_374,krug273_275|krug318_320,krug372_374>krug273_275>krug159_161.source,panel152,# Независимая проверка круга 372
+373,krug372_374,krug273_275|krug318_320,krug372_374>krug273_275>krug159_161.source,panel152,# Независимая проверка круга 373
+374,krug372_374,krug273_275|krug318_320,krug372_374>krug273_275>krug159_161.source,panel152,# Независимая проверка круга 374
+375,krug375_377,krug309_311,krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit375: PASS
+376,krug375_377,krug309_311,krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit376: PASS
+377,krug375_377,krug309_311,krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit377: PASS
+378,krug378_380,krug165_167|krug186_188|krug375_377,krug378_380>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 378
+379,krug378_380,krug165_167|krug186_188|krug375_377,krug378_380>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 379
+380,krug378_380,krug165_167|krug186_188|krug375_377,krug378_380>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая проверка круга 380
+381,krug381_383,krug159_161|krug273_275|state66,krug381_383>krug159_161.source,panel152,# Независимый пересчёт381
+382,krug381_383,krug159_161|krug273_275|state66,krug381_383>krug159_161.source,panel152,# Независимый пересчёт382
+383,krug381_383,krug159_161|krug273_275|state66,krug381_383>krug159_161.source,panel152,# Независимый пересчёт383
+384,krug384_386,krug381_383,krug384_386>krug381_383>krug159_161.source,panel152,# Independent audit384: PASS
+385,krug384_386,krug381_383,krug384_386>krug381_383>krug159_161.source,panel152,# Independent audit385: PASS
+386,krug384_386,krug381_383,krug384_386>krug381_383>krug159_161.source,panel152,# Independent audit386: PASS
+387,krug387_389,krug315_317|krug360_362|krug381_383,krug387_389>krug381_383>krug159_161.source,panel152,# Независимый пересчёт387
+388,krug387_389,krug315_317|krug360_362|krug381_383,krug387_389>krug381_383>krug159_161.source,panel152,# Независимый пересчёт388
+389,krug387_389,krug315_317|krug360_362|krug381_383,krug387_389>krug381_383>krug159_161.source,panel152,# Независимый пересчёт389
+390,krug390_392,krug315_317|krug387_389,krug390_392>krug387_389>krug381_383>krug159_161.source,panel152,# Independent audit390: PASS
+391,krug390_392,krug315_317|krug387_389,krug390_392>krug387_389>krug381_383>krug159_161.source,panel152,# Independent audit391: PASS
+392,krug390_392,krug315_317|krug387_389,krug390_392>krug387_389>krug381_383>krug159_161.source,panel152,# Independent audit392: PASS
+393,krug393_395,krug375_377,krug393_395>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт393
+394,krug393_395,krug375_377,krug393_395>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт394
+395,krug393_395,krug375_377,krug393_395>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт395
+396,krug396_398,krug309_311|krug375_377,krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit396: PASS
+397,krug396_398,krug309_311|krug375_377,krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit397: PASS
+398,krug396_398,krug309_311|krug375_377,krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit398: PASS
+399,krug399_401,disclosure_read|krug273_275|meetings_index,krug399_401>krug273_275>krug159_161.source,panel152,# Независимая проверка 399: PASS
+400,krug399_401,disclosure_read|krug273_275|meetings_index,krug399_401>krug273_275>krug159_161.source,panel152,# Независимая проверка 400: PASS
+401,krug399_401,disclosure_read|krug273_275|meetings_index,krug399_401>krug273_275>krug159_161.source,panel152,# Независимая проверка 401: PASS
+402,krug402_404,krug375_377,krug402_404>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit402: PASS
+403,krug402_404,krug375_377,krug402_404>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit403: PASS
+404,krug402_404,krug375_377,krug402_404>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit404: PASS
+405,krug405_407,krug309_311|krug375_377|krug396_398,krug405_407>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 405: PASS
+406,krug405_407,krug309_311|krug375_377|krug396_398,krug405_407>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 406: PASS
+407,krug405_407,krug309_311|krug375_377|krug396_398,krug405_407>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый исправленный круг 407 (K410R): PASS
+408,krug408_410,krug309_311|krug375_377|krug396_398,krug408_410>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit408: PASS
+409,krug408_410,krug309_311|krug375_377|krug396_398,krug408_410>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit409: PASS
+410,krug408_410,krug309_311|krug375_377|krug396_398,krug408_410>krug375_377>krug309_311>krug159_161.source,panel152,# Independent audit410: PASS
+411,krug411_413,g005_outputs|krug159_161|krug273_275,krug411_413>krug159_161.source,panel152,# Независимая сверка 411: PASS
+412,krug411_413,g005_outputs|krug159_161|krug273_275,krug411_413>krug159_161.source,panel152,# Независимая сверка 412: PASS
+413,krug411_413,g005_outputs|krug159_161|krug273_275,krug411_413>krug159_161.source,panel152,# Независимая сверка 413: PASS
+414,krug414_416,krug411_413,krug414_416>krug411_413>krug159_161.source,panel152,# Независимый пересчёт 414
+415,krug414_416,krug411_413,krug414_416>krug411_413>krug159_161.source,panel152,# Независимый пересчёт 415
+416,krug414_416,krug411_413,krug414_416>krug411_413>krug159_161.source,panel152,# Независимый пересчёт 416
+417,krug417_419,krug411_413,krug417_419>krug411_413>krug159_161.source,panel152,# Независимая сверка 417: PASS
+418,krug417_419,krug411_413,krug417_419>krug411_413>krug159_161.source,panel152,# Независимая сверка 418: PASS
+419,krug417_419,krug411_413,krug417_419>krug411_413>krug159_161.source,panel152,# Независимая сверка 419: PASS
+420,krug420_422,krug375_377|precision421|state66,krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 420
+421,krug420_422,krug375_377|precision421|state66,krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Первичная независимая проверка 421
+422,krug420_422,krug375_377|precision421|state66,krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 422
+423,krug423_425,g005_outputs|krug420_422,krug423_425>krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 423: PASS
+424,krug423_425,g005_outputs|krug420_422,krug423_425>krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 424: PASS
+425,krug423_425,g005_outputs|krug420_422,krug423_425>krug420_422>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 425: PASS
+426,krug426_428,g005_outputs|krug411_413,krug426_428>krug411_413>krug159_161.source,panel152,# Independent audit426: PASS
+427,krug426_428,g005_outputs|krug411_413,krug426_428>krug411_413>krug159_161.source,panel152,# Independent audit427: PASS
+428,krug426_428,g005_outputs|krug411_413,krug426_428>krug411_413>krug159_161.source,panel152,# Independent audit428: PASS
+429,krug429_431,disclosure_state|krug273_275,krug429_431>krug273_275>krug159_161.source,panel152,# Независимая сверка 429: PASS
+430,krug429_431,disclosure_state|krug273_275,krug429_431>krug273_275>krug159_161.source,panel152,# Независимая сверка 430: PASS
+431,krug429_431,disclosure_state|krug273_275,krug429_431>krug273_275>krug159_161.source,panel152,# Независимая сверка 431: PASS
+432,krug432_434,krug315_317|krug360_362,krug432_434>krug315_317>krug159_161.source,panel152,# Независимый пересчёт 432
+433,krug432_434,krug315_317|krug360_362,krug432_434>krug315_317>krug159_161.source,panel152,# Независимый пересчёт 433
+434,krug432_434,krug315_317|krug360_362,krug432_434>krug315_317>krug159_161.source,panel152,# Независимый пересчёт 434
+435,krug435_437,krug150_152|krug432_434,krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,# Независимая сверка 435: PASS
+436,krug435_437,krug150_152|krug432_434,krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,# Независимая сверка 436: PASS
+437,krug435_437,krug150_152|krug432_434,krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,# Независимая сверка 437: PASS
+438,krug438_440,g005_outputs|krug186_188|krug435_437|precision439,krug438_440>krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,"# Независимая сверка 438–440, первичный счёт"
+439,krug438_440,g005_outputs|krug186_188|krug435_437|precision439,krug438_440>krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,# Повтор 439 по K442R: PASS
+440,krug438_440,g005_outputs|krug186_188|krug435_437|precision439,krug438_440>krug435_437>krug432_434>krug315_317>krug159_161.source,panel152,"# Независимая сверка 438–440, первичный счёт"
+441,krug441_443,krug108_110|krug117_119|krug375_377,krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 441
+442,krug441_443,krug108_110|krug117_119|krug375_377,krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 442
+443,krug441_443,krug108_110|krug117_119|krug375_377,krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 443
+444,krug444_446,g005_outputs|krug441_443,krug444_446>krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 444: PASS
+445,krug444_446,g005_outputs|krug441_443,krug444_446>krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 445: PASS
+446,krug444_446,g005_outputs|krug441_443,krug444_446>krug441_443>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 446: PASS
+447,krug447_449,disclosure_state|krug273_275|krug279_281,krug447_449>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 447
+448,krug447_449,disclosure_state|krug273_275|krug279_281,krug447_449>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 448
+449,krug447_449,disclosure_state|krug273_275|krug279_281,krug447_449>krug273_275>krug159_161.source,panel152,# Независимый пересчёт 449
+450,krug450_452,krug447_449,krug450_452>krug447_449>krug273_275>krug159_161.source,panel152,# Независимая сверка 450: PASS
+451,krug450_452,krug447_449,krug450_452>krug447_449>krug273_275>krug159_161.source,panel152,# Независимая сверка 451: PASS
+452,krug450_452,krug447_449,krug450_452>krug447_449>krug273_275>krug159_161.source,panel152,# Независимая сверка 452: PASS
+453,krug453_455,krug375_377|precision453|sector_inventory,krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Повтор453 по K456R: PASS
+454,krug453_455,krug375_377|precision453|sector_inventory,krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 454: PASS
+455,krug453_455,krug375_377|precision453|sector_inventory,krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 455: PASS
+456,krug456_458,krug453_455,krug456_458>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 456
+457,krug456_458,krug453_455,krug456_458>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 457
+458,krug456_458,krug453_455,krug456_458>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 458
+459,krug459_461,krug453_455,krug459_461>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 459: PASS
+460,krug459_461,krug453_455,krug459_461>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 460: PASS
+461,krug459_461,krug453_455,krug459_461>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 461: PASS
+462,krug462_464,krug453_455,krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 462
+463,krug462_464,krug453_455,krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 463
+464,krug462_464,krug453_455,krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 464
+465,krug465_467,g005_outputs|krug150_152|krug462_464|round_report,krug465_467>krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 465: PASS
+466,krug465_467,g005_outputs|krug150_152|krug462_464|round_report,krug465_467>krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 466: PASS
+467,krug465_467,g005_outputs|krug150_152|krug462_464|round_report,krug465_467>krug462_464>krug453_455>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 467: PASS
+468,krug468_470,krug375_377,krug468_470>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 468: PASS
+469,krug468_470,krug375_377,krug468_470>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 469: PASS
+470,krug468_470,krug375_377,krug468_470>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 470: PASS
+471,krug471_473,krug375_377|rvi470,krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 471
+472,krug471_473,krug375_377|rvi470,krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 472
+473,krug471_473,krug375_377|rvi470,krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 473
+474,krug474_476,krug471_473,krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 474: PASS
+475,krug474_476,krug471_473,krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 475: PASS
+476,krug474_476,krug471_473,krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 476: PASS
+477,krug477_479,krug471_473|krug474_476,krug477_479>krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 477: PASS
+478,krug477_479,krug471_473|krug474_476,krug477_479>krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 478: PASS
+479,krug477_479,krug471_473|krug474_476,krug477_479>krug474_476>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 479: PASS
+480,krug480_482,krug150_152|krug159_161|krug273_275,krug480_482>krug159_161.source,panel152,# Независимый пересчёт 480
+481,krug480_482,krug150_152|krug159_161|krug273_275,krug480_482>krug159_161.source,panel152,# Независимый пересчёт 481
+482,krug480_482,krug150_152|krug159_161|krug273_275,krug480_482>krug159_161.source,panel152,# Независимый пересчёт 482
+483,krug483_485,krug159_161|krug273_275,krug483_485>krug159_161.source,panel152,# Независимая сверка 483: PASS
+484,krug483_485,krug159_161|krug273_275,krug483_485>krug159_161.source,panel152,# Независимая сверка 484: PASS
+485,krug483_485,krug159_161|krug273_275,krug483_485>krug159_161.source,panel152,# Независимая сверка 485: PASS
+486,krug486_488,krug159_161|krug273_275|krug480_482,krug486_488>krug159_161.source,panel152,# Независимый пересчёт 486
+487,krug486_488,krug159_161|krug273_275|krug480_482,krug486_488>krug159_161.source,panel152,# Независимый пересчёт 487
+488,krug486_488,krug159_161|krug273_275|krug480_482,krug486_488>krug159_161.source,panel152,# Независимый пересчёт 488
+489,krug489_491,krug471_473,krug489_491>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 489: PASS
+490,krug489_491,krug471_473,krug489_491>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 490: PASS
+491,krug489_491,krug471_473,krug489_491>krug471_473>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 491: PASS
+492,krug492_494,krug309_311|krug396_398,krug492_494>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 492: PASS
+493,krug492_494,krug309_311|krug396_398,krug492_494>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 493: PASS
+494,krug492_494,krug309_311|krug396_398,krug492_494>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимая сверка 494: PASS
+495,krug495_497,krug396_398,krug495_497>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 495
+496,krug495_497,krug396_398,krug495_497>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 496
+497,krug495_497,krug396_398,krug495_497>krug396_398>krug375_377>krug309_311>krug159_161.source,panel152,# Независимый пересчёт 497
+498,krug498_500,krug480_482,krug498_500>krug480_482>krug159_161.source,panel152,# Независимая сверка 498: PASS
+499,krug498_500,krug480_482,krug498_500>krug480_482>krug159_161.source,panel152,# Независимая сверка 499: PASS
+500,krug498_500,krug480_482,krug498_500>krug480_482>krug159_161.source,panel152,# Независимая сверка 500: PASS

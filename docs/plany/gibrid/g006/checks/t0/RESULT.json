@@ -1,0 +1,15 @@
+{
+  "pass_T0": true,
+  "raw_rows": 50906,
+  "zero_rv": 4,
+  "raw_min": "2014-06-09 00:00:00",
+  "raw_max": "2026-02-03 00:00:00",
+  "tables": {
+    "AXIS": 972,
+    "SPLITS": 3213,
+    "COMPONENTS": 63,
+    "IDENTITY": 9,
+    "MANIFEST": 79
+  },
+  "no_losses_or_forecasts_computed": true
+}
