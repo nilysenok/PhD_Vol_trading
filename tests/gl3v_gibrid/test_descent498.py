@@ -33,3 +33,12 @@ def test_cut(n):
     np.testing.assert_array_equal(b[2],b[3])
     p.loc[1:,'rv'] = 99999
     np.testing.assert_array_equal(b,coefficients(p,x,n)[22])
+
+
+def test_matmul_guard(monkeypatch):
+    from models_v2.gl3v.gibrid.krug498_500 import product
+    with pytest.raises(FloatingPointError):
+        product(np.array([np.inf]),np.ones(1))
+    monkeypatch.setattr(np,'einsum',lambda *args,**kwargs:np.array(2.))
+    with pytest.raises(FloatingPointError):
+        product(np.ones(1),np.ones(1))

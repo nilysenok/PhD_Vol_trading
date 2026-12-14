@@ -18,15 +18,27 @@ def weights(ids):
     return len(ids)/(len(counts)*counts[index])
 
 
+def product(left,right):
+    value = left @ right
+    if not (np.isfinite(left).all() and np.isfinite(right).all() and np.isfinite(value).all()):
+        raise FloatingPointError("Nonfinite matrix product")
+    eq = {(1,1):'i,i->',(2,1):'ij,j->i',(2,2):'ij,jk->ik'}[left.ndim,right.ndim]
+    direct = np.einsum(eq,left,right,optimize=False)
+    scale = np.einsum(eq,abs(left),abs(right),optimize=False)
+    if not np.isfinite(scale).all() or np.any(abs(direct-value)>4*left.shape[-1]*np.finfo(float).eps*scale):
+        raise FloatingPointError("Matrix result beyond summation error bound")
+    return value
+
+
 def state(x,y,u,cash,w,b,a,k):
-    t = x@b
+    t = product(x,b)
     arg = t.clip(-LIMIT,LIMIT)
     move = u*np.exp(arg)
     f = move+cash
     z = y/f
     q = (move/f)*(abs(t)<LIMIT)
-    g = x.T@(w*q*(1-z))+k*(b-a)
-    h = x.T@((w*z*q*q)[:,None]*x)+k*np.eye(3)
+    g = product(x.T,w*q*(1-z))+k*(b-a)
+    h = product(x.T,(w*z*q*q)[:,None]*x)+k*np.eye(3)
     return arg,move/f,z,g,h
 
 
@@ -36,7 +48,7 @@ def change(w,z,l,b,a,step,k):
     m = abs(l)<1.e-4
     t = l[m]
     r[m] = t*t*(.5+t*(-1/6+t*(1/24-t/120)))
-    return w@(z*r+(1-z)*l)+k*step@(b-a+.5*step)
+    return product(w,z*r+(1-z)*l)+product(k*step,b-a+.5*step)
 
 
 def learn(x,y,u,cash,w,a,k,steps):
@@ -50,9 +62,9 @@ def learn(x,y,u,cash,w,a,k,steps):
             break
         for j in range(17):
             step = d/(2**j)
-            diff = (x@(b+step)).clip(-LIMIT,LIMIT)-arg
+            diff = product(x,b+step).clip(-LIMIT,LIMIT)-arg
             l = np.log1p(share*np.expm1(diff))
-            if change(w,z,l,b,a,step,k)<=.25*g@step:
+            if change(w,z,l,b,a,step,k)<=product(.25*g,step):
                 b = b+step
                 break
         else:
