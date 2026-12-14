@@ -1,0 +1,19 @@
+PASS 321 full 1
+PASS 321 T2019 1
+PASS 321 extended 1
+PASS 321 full 5
+PASS 321 T2019 5
+PASS 321 extended 5
+PASS 321 full 22
+PASS 321 T2019 22
+PASS 321 extended 22
+321 36 registered metrics; 18 opening rows: PASS
+321 15792903 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+321 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+321 h1 RMSE compared with all3 original108 rows on identical keys PASS
+321 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+321 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+321 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 321 5 freq,size,interaction mean_abs and sum
+PASS CHANNELS 321 22 freq,size,interaction mean_abs and sum
+PASS CHANNELS 321 63 freq,size,interaction mean_abs and sum

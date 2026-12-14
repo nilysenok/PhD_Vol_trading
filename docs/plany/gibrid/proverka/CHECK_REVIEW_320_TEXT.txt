@@ -1,0 +1,6 @@
+1 mean within/date % 78.49307159198743 best paper-scale bound 0.2216550085511733 after removing single 0.1892960846606075
+5 mean within/date % 70.1987750227795 best paper-scale bound 0.3109887261943373 after removing single 0.28462236464662194
+22 mean within/date % 65.88944484373708 best paper-scale bound 0.3595471434556005 after removing single 0.32971076915468484
+318 [{'channel': 'normal', 'mean_abs': 0.0}, {'channel': 'prob', 'mean_abs': 0.00423185118001}, {'channel': 'sizeJ', 'mean_abs': 0.0230191481268163}]
+319 [{'channel': 'normal', 'mean_abs': 0.0}, {'channel': 'prob', 'mean_abs': 0.0042140974433947}, {'channel': 'sizeJ', 'mean_abs': 0.0228807381231475}]
+320 [{'channel': 'normal', 'mean_abs': 0.0}, {'channel': 'prob', 'mean_abs': 0.0042619342992916}, {'channel': 'sizeJ', 'mean_abs': 0.0229393501357532}]

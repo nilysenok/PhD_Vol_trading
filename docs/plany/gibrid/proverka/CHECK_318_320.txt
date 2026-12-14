@@ -1,0 +1,51 @@
+PASS 318 full 1
+PASS 318 T2019 1
+PASS 318 extended 1
+PASS 318 full 5
+PASS 318 T2019 5
+PASS 318 extended 5
+PASS 318 full 22
+PASS 318 T2019 22
+PASS 318 extended 22
+318 36 registered metrics; 18 opening rows: PASS
+318 15792903 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+318 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+318 h1 RMSE compared with all3 original108 rows on identical keys PASS
+318 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+318 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+318 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+318 CHANNELS: normal exactly zero; probability/size symmetric decomposition PASS
+PASS 319 full 1
+PASS 319 T2019 1
+PASS 319 extended 1
+PASS 319 full 5
+PASS 319 T2019 5
+PASS 319 extended 5
+PASS 319 full 22
+PASS 319 T2019 22
+PASS 319 extended 22
+319 36 registered metrics; 18 opening rows: PASS
+319 15792903 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+319 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+319 h1 RMSE compared with all3 original108 rows on identical keys PASS
+319 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+319 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+319 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+319 CHANNELS: normal exactly zero; probability/size symmetric decomposition PASS
+PASS 320 full 1
+PASS 320 T2019 1
+PASS 320 extended 1
+PASS 320 full 5
+PASS 320 T2019 5
+PASS 320 extended 5
+PASS 320 full 22
+PASS 320 T2019 22
+PASS 320 extended 22
+320 36 registered metrics; 18 opening rows: PASS
+320 15792903 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+320 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+320 h1 RMSE compared with all3 original108 rows on identical keys PASS
+320 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+320 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+320 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+320 CHANNELS: normal exactly zero; probability/size symmetric decomposition PASS
