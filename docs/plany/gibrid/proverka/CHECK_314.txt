@@ -1,0 +1,20 @@
+PASS 17 normalized source hashes and cutoffs 314 full
+PASS 314 full 1
+PASS 17 normalized source hashes and cutoffs 314 T2019
+PASS 314 T2019 1
+PASS 17 normalized source hashes and cutoffs 314 extended
+PASS 314 extended 1
+PASS 314 full 5
+PASS 314 T2019 5
+PASS 314 extended 5
+PASS 314 full 22
+PASS 314 T2019 22
+PASS 314 extended 22
+314 36 registered metrics; 18 opening rows: PASS
+314 12784731 comparisons; max 3.3306690738754696e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+314 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+314 h1 RMSE compared with all3 original108 rows on identical keys PASS
+314 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+314 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+314 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS P22/T2019/h22 mean(abs(x*b)) before clip; rows 4284 channels {1: 0.005396499127384668, 5: 0.0026106137710383195, 22: 0.0022001595726230767}

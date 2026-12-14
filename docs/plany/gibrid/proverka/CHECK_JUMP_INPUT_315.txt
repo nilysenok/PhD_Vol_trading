@@ -1,0 +1,26 @@
+    period  h      cut     n  missing  rv_diff  negative  above  nonfinite
+      full  1 forecast 39488       17       17         0      0         17
+      full  1   target 39488        0        0         0      0          0
+      full  5 forecast 39488       85       85         0      0         85
+      full  5   target 39488        0        0         0      0          0
+      full 22 forecast 39488      374      374         0      0        374
+      full 22   target 39488        0        0         0      0          0
+     T2019  1 forecast  4284       17       17         0      0         17
+     T2019  1   target  4284        0        0         0      0          0
+     T2019  5 forecast  4284       85       85         0      0         85
+     T2019  5   target  4284        0        0         0      0          0
+     T2019 22 forecast  4284      374      374         0      0        374
+     T2019 22   target  4284        0        0         0      0          0
+  extended  1 forecast 39930        0        0         0      0          0
+  extended  1   target 39930        0        0         0      0          0
+  extended  5 forecast 39862        0        0         0      0          0
+  extended  5   target 39862        0        0         0      0          0
+  extended 22 forecast 39573        0        0         0      0          0
+  extended 22   target 39573        0        0         0      0          0
+2016-12-31  0  history 10955        0        0         0      0          0
+2018-12-31  0  history 19557        0        0         0      0          0
+PASS exact 20 published rows, including missing counts at original ENDS
+PASS target cut bounded by each exact forecast max(tp), all <=2026-02-03; no target rows removed
+PASS history2014–2016/2014–2018 finite and 0<=jump<=rv
+SOURCE /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet
+REPORT_SHA256 dc63e7c53449066c4212db250b9137b1f4b69502a4f300543fb8a4c1b3841cf3
