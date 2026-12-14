@@ -1,0 +1,1 @@
+PASS synthetic minimum10, exact float.hex SHA, clocks, same-day, duplicate/price/end guards; no archive observations
