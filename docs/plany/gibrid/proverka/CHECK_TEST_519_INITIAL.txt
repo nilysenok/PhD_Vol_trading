@@ -1,0 +1,25 @@
+test_boundary_and_zero (__main__.Synthetic) ... ok
+test_cosh (__main__.Synthetic) ... ok
+test_exact_grid_and_gaps (__main__.Synthetic) ... ok
+test_profile (__main__.Synthetic) ... ok
+test_profile_future (__main__.Synthetic) ... ok
+test_sparse_calendar (__main__.Synthetic) ... ok
+test_truncate_and_replace (__main__.Synthetic) ... ok
+test_uncertainty (__main__.Synthetic) ... ERROR
+
+======================================================================
+ERROR: test_uncertainty (__main__.Synthetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug519.py", line 48, in test_uncertainty
+    self.assertAlmostEqual(c.uncertainty(p,1.),0.)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py", line 117, in uncertainty
+    if len(names)<3 or control.moment(a,b) is None:
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/k517/memory.py", line 48, in moment
+    dx-=dx.mean()
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'subtract' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.800s
+
+FAILED (errors=1)

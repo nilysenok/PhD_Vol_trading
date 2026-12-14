@@ -1,0 +1,56 @@
+PASS 519 original RV and historical 141 activity hashes full
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 full 1
+PASS 519 original RV and historical 141 activity hashes T2019
+PASS 519 T2019 1
+PASS 519 original RV and historical 141 activity hashes extended
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 extended 1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 full 5
+PASS 519 T2019 5
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 extended 5
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 full 22
+PASS 519 T2019 22
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug519.py:130: RuntimeWarning: invalid value encountered in logaddexp
+  return np.logaddexp(z,-z)-np.log(2.)
+PASS 519 extended 22
+519 36 registered metrics; 18 opening rows: PASS
+519 12784731 comparisons; max 4.621303340002214e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+519 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+519 h1 RMSE compared with all3 original108 rows on identical keys PASS
+519 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+519 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+519 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+519 CHANNELS PASS; separate method fallbacks verified
