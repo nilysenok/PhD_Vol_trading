@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==548:
+        from . import cov548
+        return cov548
     if n==547:
         from . import shift547
         return shift547

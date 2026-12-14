@@ -12,7 +12,7 @@ from .krug531_533 import warmup,execute
 def preflight():
     mix.scale.preflight()
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_order546.py',
-                    'tests/gl3v_gibrid/test_shift547.py'],check=True)
+                    'tests/gl3v_gibrid/test_shift547.py','tests/gl3v_gibrid/test_cov548.py'],check=True)
 
 
 def product(x,b):
