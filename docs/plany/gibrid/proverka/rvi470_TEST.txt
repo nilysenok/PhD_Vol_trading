@@ -1,0 +1,1 @@
+PASS exact51 grid/seconds/strictend/complete-day/50adjacent-pairs/manualSHA; duplicate,date,price,duration guards; synthetic only
