@@ -59,14 +59,15 @@ def measure(root,event,emit):
         frame = expand(schema,i<2,13100+i)
         raw = frame.to_parquet(index=False,engine='pyarrow',compression='zstd',
                                compression_level=5,row_group_size=len(frame))
-        key = digest(raw[:BLOCK])
+        prefix = digest(raw[:BLOCK])
+        key = (prefix,tuple(frame.columns),tuple(map(str,frame.dtypes)))
         full = ((len(raw)+block-1)//block)*block
         diff = min(full,patch_bytes(prior[key],raw)) if key in prior else full
         prior.setdefault(key,raw)
         totals[0] += full
         totals[1] += diff
         emit(dict(role=root.name,path=k,rows=len(frame),logical=len(raw),rounded=full,
-                  clone_estimate=diff,sha=digest(raw),prefix=key))
+                  clone_estimate=diff,sha=digest(raw),prefix=prefix))
         del raw, frame
     return totals
 
