@@ -1,0 +1,2 @@
+499 PASS all27 old/new panels: only beta/B/forecast changed, all inputs,targets,dates,X and keys exact; no new scores
+500 PASS all27 old/new panels: only beta/B/forecast changed, all inputs,targets,dates,X and keys exact; no new scores

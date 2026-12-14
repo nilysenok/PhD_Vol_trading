@@ -1,0 +1,74 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+PASS 498 full 1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: divide by zero encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: overflow encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:14: RuntimeWarning: invalid value encountered in matmul
+  raw=x@b;B=np.clip(raw,-LN2,LN2);F=R*np.exp(B)+T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: divide by zero encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: overflow encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi498_500.py:20: RuntimeWarning: invalid value encountered in matmul
+  H=k*np.eye(3)+x.T@((weight*z*q*q)[:,None]*x)
+PASS 498 T2019 1

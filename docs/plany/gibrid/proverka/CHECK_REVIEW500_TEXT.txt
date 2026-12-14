@@ -1,0 +1,12 @@
+REVIZIYA SHA256 22fb1274bc0349739ca4e4a0bfbe83a1ddcb7f6051235941b36dbd786993b127
+PASS LINK Указатель inventory.csv fd5921117901d34d92929cd78dfd1f2f356ee6e15c4f07129397073033a69371
+PASS LINK панели long.csv 0df6323f39a6202e54928929e56ad722e99177fc3dd8e671174a4ae0b7e59730
+PASS LINK Диапазон ranges.csv 69cfc109e5c9d6da4babc411d1a8e51f8d4ce17cdb76e1aeed8f2239dd5a66a1
+PASS LINK сводке по тройкам groups.csv 60c2175159a56c36d3169c9010f935ae1bfaa06c80bd7fe9b03d31efd8966328
+PASS LINK поиск архивов ../../PROTOKOL_T2019_SEARCH.md 647077fb85dc35fad06a1afbb930f079bf9480ab2f6ee32a429846f04d7e85b7
+PASS LINK проверке 230 ../../audit_personal_230/README.md 2c9e67007defb6932746e8cff99f007eb3c6729d5b7d9fc90ed48b5f43b72fa8
+PASS LINK проверках взаимодополняемости joint.csv 109521381a5b70307479487011cdb15a82862d255b3d313cffa4f79c0b02b288
+PASS LINK архива преданонсов ../../proverka/ANNOUNCE_ARCHIVE.md 98945ebf655ec692ba77fd1ff940c59f0b7f3bd1b4d35237a4f1f4e1709b7f0f
+PASS LINK Ревизия 480 ../../review_480/RAZBOR.md 2dddc585d678a10bc9da0a776e8c7fa58a80dd10b5f57df1949c889f6d597d4d
+PASS LINK Разбор ../../precision499/README.md 497d311ad927ce0ee6a20ea4f85d440054221847c5f578e9c052de20c1b697f7
+PASS published text numbers, links and report29; no forecasts or metric calculations

@@ -1,0 +1,13 @@
+PASS published long 12636 rows 8 columns
+PASS published inventory 500 rounds, links and both opening counts
+PASS published groups 118 rows 22 columns
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review500_arch.py", line 195, in <module>
+    run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review500_arch.py", line 137, in run
+    compare_arch(records,base,pd.DataFrame(long_rows),pd.DataFrame(ledger),pd.DataFrame(joints))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review500_arch.py", line 185, in compare_arch
+    ranges=pd.DataFrame(ranges);ranges.to_csv(OUT/'REVIEW500_RANGES_INDEPENDENT.csv',index=False);equal_tables(ranges,read(arch/'ranges.csv'),['metric'],'ranges')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review500_arch.py", line 145, in equal_tables
+    assert a.index.equals(b.index),(label,'keys',len(a),len(b))
+AssertionError: ('ranges', 'keys', 13, 7)

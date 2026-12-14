@@ -1,0 +1,7 @@
+PASS published long 12636 rows 8 columns
+PASS published inventory 500 rounds, links and both opening counts
+PASS published groups 118 rows 22 columns
+PASS published ranges 13 rows 3 columns
+PASS published joint 65 rows 4 columns
+Independent published-summary reconstruction complete; no new model evaluations
+formula_count 1053 register_exceptions 0

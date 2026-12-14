@@ -1,0 +1,432 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: divide by zero encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: overflow encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:25: RuntimeWarning: invalid value encountered in matmul
+  t=xx@b;arg=np.clip(t,-audit.LN2,audit.LN2);move=uu*np.exp(arg);F=move+cc;share=move/F;z=yy/F;q=share*(abs(t)<audit.LN2)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: divide by zero encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: overflow encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:30: RuntimeWarning: invalid value encountered in matmul
+  step=d/(2**j);ln_old=np.log1p(share*np.expm1(np.clip(xx@(b+step),-audit.LN2,audit.LN2)-arg));old=cost(w,z,ln_old,b,a,step,k)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: divide by zero encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: overflow encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:26: RuntimeWarning: invalid value encountered in matmul
+  g=xx.T@(w*q*(1-z))+k*(b-a);H=xx.T@((w*z*q*q)[:,None]*xx)+k*np.eye(3);d=np.linalg.solve(H,-g)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: divide by zero encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: overflow encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision498_500.py:16: RuntimeWarning: invalid value encountered in matmul
+  return w@(z*residual+(1-z)*l)+(k*step)@(b-a+.5*step)

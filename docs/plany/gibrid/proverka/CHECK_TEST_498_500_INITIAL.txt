@@ -1,0 +1,26 @@
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_stable_loss_change_decimal_near_zero_and_large_changes __________
+
+    def test_stable_loss_change_decimal_near_zero_and_large_changes():
+     for delta in [0.,1e-15,-1e-15,1e-8,-1e-8,.4,-.4]:
+      old=np.array([1.,2.]);new=old*(1+delta);rv=np.array([1.,2.00001]);w=np.array([2.,3.]);b=np.array([.1,.2,.3]);c=b+delta;prior=np.zeros(3)
+      actual=a.loss_change(old,new,rv,w,b,c,prior,5)
+      with localcontext() as ctx:
+       ctx.prec=70;D=Decimal.from_float;total=Decimal(0)
+       for f,g,v,weight in zip(old,new,rv,w):
+        z0=D(float(v))/D(float(f));z1=D(float(v))/D(float(g));total+=D(float(weight))*(z1-z1.ln()-z0+z0.ln())
+       total+=Decimal(5)/2*sum((D(float(v))-D(float(p)))**2-(D(float(u))-D(float(p)))**2 for u,v,p in zip(b,c,prior))
+>     assert abs(float(actual)-float(total))<=1e-17*max(abs(float(total)),1e-20)
+E     AssertionError: assert 7.888609052210118e-31 <= (1e-17 * 2.9975871784770803e-15)
+E      +  where 7.888609052210118e-31 = abs((-2.9975871784770795e-15 - -2.9975871784770803e-15))
+E      +    where -2.9975871784770795e-15 = float(np.longdouble('-2.9975871784770795e-15'))
+E      +    and   -2.9975871784770803e-15 = float(Decimal('-2.997587178477080165038576376452911620959053748207029039703497E-15'))
+E      +  and   2.9975871784770803e-15 = max(2.9975871784770803e-15, 1e-20)
+E      +    where 2.9975871784770803e-15 = abs(-2.9975871784770803e-15)
+E      +      where -2.9975871784770803e-15 = float(Decimal('-2.997587178477080165038576376452911620959053748207029039703497E-15'))
+
+tests/gl3v_gibrid/test_krugi498_500_audit.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi498_500_audit.py::test_stable_loss_change_decimal_near_zero_and_large_changes
+1 failed, 5 passed in 1.06s
