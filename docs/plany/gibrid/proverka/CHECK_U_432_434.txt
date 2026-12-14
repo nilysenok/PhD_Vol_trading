@@ -1,0 +1,4 @@
+PASS 432 752043 constant U=0 entries, all periods/h/k
+PASS 433 752043 constant U=0 entries, all periods/h/k
+PASS 434 752043 constant U=0 entries, all periods/h/k
+PASS total 2256129 registered constant-group keys; no outcomes or losses read

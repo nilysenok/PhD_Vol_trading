@@ -1,0 +1,4 @@
+PASS card matches Git 5bdbc58d8405faa98ec9c483c078e365fcd43879
+SHA256 dd5acc990bfde11143e27cafe3248dd486a026dcf4a9fbdec14fd1e8a608b444
+Independent full-u training, source_date and labels written without reading author implementation.
+Individual REZ and CHANNELS required before result reads.
