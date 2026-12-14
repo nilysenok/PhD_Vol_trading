@@ -42,7 +42,7 @@ def test_no_current_or_future_outcome(rule):
     np.testing.assert_array_equal(a[:21],b[:21])
     assert c[5] == 0
     if rule=='SAT':
-        assert c[6] == 0 and c[7] == 1
+        assert c[6] == 0 and c[7] == 2  # Понедельник и вторник относятся к общей группе будней.
     else:
         assert c[6] == 1
     assert a[5] == 1.

@@ -1,18 +1,18 @@
 ticker,start_date,published_at_msk,source_id,verification,note
-AFLT,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-ALRS,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-HYDR,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-IRAO,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-LKOH,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
+AFLT,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+ALRS,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+HYDR,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+IRAO,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+LKOH,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
 LSRG,2025-04-12,2025-04-09T13:32:00+03:00,n89301,direct_primary_html,explicit ticker and admission date
-MGNT,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-MOEX,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-MTLR,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-MTSS,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-NVTK,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
+MGNT,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+MOEX,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+MTLR,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+MTSS,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+NVTK,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
 OGKB,2025-03-29,2025-03-28T12:38:00+03:00,n88953,direct_primary_html,OGKB explicit in marketmaker programme plus platform addition announcement n88858
-PHOR,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-RTKM,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-SBER,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-TATN,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
-VTBR,,,,unknown,initial list of53 not recovered; do not infer from realised rows/current membership
+PHOR,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+RTKM,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+SBER,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+TATN,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
+VTBR,2025-03-01,2025-02-28T08:05:19+03:00,archive_initial53,primary_archive_upper_bound,"Membership archived before launch; timestamp is conservative known-by bound, not exact publication; launch date from n77931"
