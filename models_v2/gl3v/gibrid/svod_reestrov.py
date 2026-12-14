@@ -98,6 +98,7 @@ LISTY_ITOG110 = LISTY_ITOG107 + tuple((f"k{i}", f"krug_{i}", f"K{i+3}") for i in
 LISTY_ITOG113 = LISTY_ITOG110 + tuple((f"k{i}", f"krug_{i}", f"K{i+3}") for i in range(111,114))
 LISTY_ITOG116 = LISTY_ITOG113 + tuple((f"k{i}", f"krug_{i}", f"K{i+3}") for i in range(114,117))
 LISTY_ITOG119 = LISTY_ITOG116 + tuple((f"k{i}", f"krug_{i}", f"K{i+3}") for i in range(117,120))
+LISTY_ITOG122 = LISTY_ITOG119 + tuple((f"k{i}", f"krug_{i}", f"K{i+3}") for i in range(120,123))
 OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md", "k19v": "OTCHET_V.md", "k19ab": "OTCHET_AB.md", "k19ab2": "OTCHET_AB.md", "k20a": "OTCHET_A.md", "k20bvg": "OTCHET_BVG.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
@@ -178,7 +179,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG119, zapis=not check)
+    sost = svod(listy=LISTY_ITOG122, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")
