@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "commit": "c716e77e8",
+  "card_sha256": "b72531d2814826d066bc5da2a0184b3d71e7f9f9d9f029a10cfc5a5c7550f1f8",
+  "tests": 7,
+  "gate": "individual REZ and CHANNELS both required",
+  "scope": "Only card specified checks; no additional diagnostics",
+  "control_shift": "D_shift[j]=D[(j+22)%45], owner confirmed prior-code c4f571c7d before all calculations"
+}
