@@ -1,0 +1,11 @@
+1 T2019 I vs C True 3 12
+1 full I vs C False 0 4
+1 I passes both False
+5 T2019 I vs C True 3 12
+5 full I vs C False 1 4
+5 I passes both False
+22 T2019 I vs C True 4 12
+22 full I vs C False 1 4
+22 I passes both False
+PASS K531 p.20 no admitted pair
+PASS decomposition P22 vs C and external claims P5, P63

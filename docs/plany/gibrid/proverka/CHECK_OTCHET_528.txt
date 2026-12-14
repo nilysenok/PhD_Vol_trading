@@ -1,0 +1,7 @@
+PASS annual gaps and H152_P22 comparisons
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet528.py", line 45, in <module>
+    token(100*(f.lrv/f.lrv0-1),2)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet528.py", line 13, in token
+    assert f'{value:.{precision}f}'.replace('.',',') in text,(value,precision)
+AssertionError: (np.float64(11.984611794518706), 2)

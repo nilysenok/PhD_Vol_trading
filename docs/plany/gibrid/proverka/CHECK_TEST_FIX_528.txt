@@ -1,0 +1,11 @@
+test_common (__main__.Tests) ... ok
+test_cut (__main__.Tests) ... ok
+test_empty (__main__.Tests) ... ok
+test_penalty (__main__.Tests) ... ok
+test_shares (__main__.Tests) ... ok
+test_unbalanced (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.142s
+
+OK

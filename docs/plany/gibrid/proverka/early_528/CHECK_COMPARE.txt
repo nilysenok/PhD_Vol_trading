@@ -1,0 +1,33 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.7755575615628914e-16
+validation delta max 3.3306690738754696e-16
+validation control max 4.440892098500626e-16
+validation v0 max 4.440892098500626e-16
+validation diagonal max 1.1102230246251565e-16
+PASS 162 validation
+diagnostics common max 6.661338147750939e-16
+diagnostics personal max 2.6645352591003757e-15
+diagnostics factor max 2.6645352591003757e-15
+PASS 306 diagnostics
+decomposition market max 1.942890293094024e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 1.1102230246251565e-16
+PASS 30 decomposition
+T2019 1 5 external False quarters 1 12
+T2019 1 22 external False quarters 6 12
+T2019 1 63 external False quarters 1 12
+T2019 5 5 external False quarters 1 12
+T2019 5 22 external False quarters 7 12
+T2019 5 63 external False quarters 0 12
+T2019 22 5 external False quarters 4 12
+T2019 22 22 external False quarters 7 12
+T2019 22 63 external False quarters 2 12
+full 1 5 external False quarters 1 4
+full 1 22 external False quarters 3 4
+full 1 63 external False quarters 0 4
+full 5 5 external False quarters 1 4
+full 5 22 external True quarters 3 4
+full 5 63 external False quarters 0 4
+full 22 5 external False quarters 3 4
+full 22 22 external True quarters 3 4
+full 22 63 external False quarters 0 4

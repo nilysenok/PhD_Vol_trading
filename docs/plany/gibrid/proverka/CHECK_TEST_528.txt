@@ -1,0 +1,48 @@
+test_common (__main__.Tests) ... FAIL
+test_cut (__main__.Tests) ... ok
+test_empty (__main__.Tests) ... ok
+test_penalty (__main__.Tests) ... ok
+test_shares (__main__.Tests) ... ok
+test_unbalanced (__main__.Tests) ... /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:110: RuntimeWarning: divide by zero encountered in matmul
+  total=w@loss(ratios,1.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:110: RuntimeWarning: overflow encountered in matmul
+  total=w@loss(ratios,1.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:110: RuntimeWarning: invalid value encountered in matmul
+  total=w@loss(ratios,1.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:112: RuntimeWarning: divide by zero encountered in matmul
+  personal=w@loss(local,1.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:112: RuntimeWarning: overflow encountered in matmul
+  personal=w@loss(local,1.)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py:112: RuntimeWarning: invalid value encountered in matmul
+  personal=w@loss(local,1.)
+ok
+
+======================================================================
+FAIL: test_common (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug528.py", line 40, in test_common
+    np.testing.assert_allclose(f[:,4],f[:,1])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 17 / 17 (100%)
+Max absolute difference among violations: 0.07418138
+Max relative difference among violations: 0.00215595
+ ACTUAL: array([34.481985, 34.481985, 34.481985, 34.481985, 34.481985, 34.481985,
+       34.481985, 34.481985, 34.481985, 34.481985, 34.481985, 34.481985,
+       34.481985, 34.481985, 34.481985, 34.481985, 34.481985])
+ DESIRED: array([34.407803, 34.407803, 34.407803, 34.407803, 34.407803, 34.407803,
+       34.407803, 34.407803, 34.407803, 34.407803, 34.407803, 34.407803,
+       34.407803, 34.407803, 34.407803, 34.407803, 34.407803])
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.149s
+
+FAILED (failures=1)
