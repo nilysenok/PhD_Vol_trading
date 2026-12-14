@@ -1,0 +1,31 @@
+PASS 17 source hashes, cutoff and complete-grid measures 365 full
+PASS 365 full 1
+PASS 17 source hashes, cutoff and complete-grid measures 365 T2019
+PASS 365 T2019 1
+PASS 17 source hashes, cutoff and complete-grid measures 365 extended
+PASS 365 extended 1
+PASS 365 full 5
+PASS 365 T2019 5
+PASS 365 extended 5
+PASS 365 full 22
+PASS 365 T2019 22
+PASS 365 extended 22
+365 36 registered metrics; 18 opening rows: PASS
+365 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+365 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+365 h1 RMSE compared with all3 original108 rows on identical keys PASS
+365 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+365 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+365 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+365 CHANNELS all horizons: mean|x| and mean|x*b| before clip PASS
+              mean_x  mean_abs
+h  channel
+1  x1       0.031208  0.002179
+   x2       0.071474  0.003101
+   x3       0.002353  0.000016
+5  x1       0.015341  0.000455
+   x2       0.034744  0.002727
+   x3       0.001375  0.000018
+22 x1       0.011197  0.003101
+   x2       0.017551  0.003474
+   x3       0.000796  0.000004
