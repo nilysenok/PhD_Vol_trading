@@ -1,0 +1,18 @@
+174 36 registered metrics; 18 opening rows: PASS
+174 10528602 forecast/input/addition comparisons; maximum 6.106226635438361e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+174 h1 RMSE compared with all3 original108 rows on identical keys PASS
+174 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+174 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+174 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+175 36 registered metrics; 18 opening rows: PASS
+175 10528602 forecast/input/addition comparisons; maximum 8.326672684688674e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+175 h1 RMSE compared with all3 original108 rows on identical keys PASS
+175 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+175 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+175 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+176 36 registered metrics; 18 opening rows: PASS
+176 10528602 forecast/input/addition comparisons; maximum 1.3877787807814457e-15 QLIKE/DM/Holm/metrics/coverage: PASS
+176 h1 RMSE compared with all3 original108 rows on identical keys PASS
+176 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+176 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+176 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
