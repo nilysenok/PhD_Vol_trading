@@ -1,0 +1,3 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.020316013361188323 distance 0.08145137379238637 attempts 19305 openings (1703, 1642, 5102, 4920) no new forecasts or scores
+PASS registered P22 prose: former455 damage, signs, all full targets, correlation bounds,368/3131 and full oracle

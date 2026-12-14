@@ -1,0 +1,3 @@
+PASS card matches Git 06176c9aed040d77497249e2481e671ed31ba09d
+sha256 3e67cb6da1809c83dd8bf5eae42fc7f227c3621c97b71cf6a8c549a0ea068471
+Parent clarification before audit: all three require252 pairs; first ready index252+h after two63 warmups.456 meanh before common gate;457/458 no extra average.
