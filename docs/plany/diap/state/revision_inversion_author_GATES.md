@@ -22,3 +22,5 @@ roundEven на границах и больших числах, маски до 
     6fb7b91c107e63d92f10123fa77a044b422ad7aab4dba405768cd95c016f9763  tests/diap/test_revision_inversion_author.py
 
 G4 PENDING. Реальные публикации и журналы не открывались.
+
+G4 root закрыл после freeze. См. revision_inversion_GATES.md.
