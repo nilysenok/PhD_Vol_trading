@@ -1,0 +1,3 @@
+180 54 pairwise DM and independent 3x3 Holm: PASS
+181 54 pairwise DM and independent 3x3 Holm: PASS
+182 54 pairwise DM and independent 3x3 Holm: PASS

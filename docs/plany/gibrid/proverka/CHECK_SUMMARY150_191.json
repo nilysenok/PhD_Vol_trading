@@ -1,0 +1,1132 @@
+{
+  "status": "PASS",
+  "rounds": [
+    150,
+    191
+  ],
+  "formulas": 126,
+  "gate_counts_independent": {
+    "plan0": 71,
+    "plan1": 126,
+    "plan2": 0,
+    "plan3": 0
+  },
+  "goal_count_exact": {
+    "0": 0,
+    "1": 1,
+    "2": 11,
+    "3": 114,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "goal_count_at_least": {
+    "1": 126,
+    "2": 125,
+    "3": 114,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "plan0_display_precision_count": 73,
+  "plan0_rounding_changed_cases": [
+    {
+      "round": 158,
+      "rule": "H158_P22",
+      "plan0": false,
+      "plan0_display": true,
+      "T2019_h22": 0.3968779520216456
+    },
+    {
+      "round": 181,
+      "rule": "H181_P5",
+      "plan0": false,
+      "plan0_display": true,
+      "T2019_h22": 0.3968797764764695
+    }
+  ],
+  "component_reference_inputs": [
+    {
+      "period": "full",
+      "h": 1,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_POTERI_full_h1.parquet",
+      "m17": 0.35975728044123373,
+      "rows": 39488,
+      "sha256": "07fe444162a849e44c1312586bd90aed659b94663260ce0d7c0767422df69168"
+    },
+    {
+      "period": "full",
+      "h": 5,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_POTERI_full_h5.parquet",
+      "m17": 0.6255070421742335,
+      "rows": 39488,
+      "sha256": "737766cccdcdb9379c690e94efc6d8344cba8a8e44d577b8e3691f9c40e43da0"
+    },
+    {
+      "period": "full",
+      "h": 22,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_POTERI_full_h22.parquet",
+      "m17": 0.8010457740854188,
+      "rows": 39488,
+      "sha256": "c72ca794bf70a25582b33799a13c47d865731bb2f73023728cd089253cbed5bd"
+    },
+    {
+      "period": "T2019",
+      "h": 1,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_POTERI_T2019_h1.parquet",
+      "m17": 0.26757001336103886,
+      "rows": 4284,
+      "sha256": "476384910e01cc728e96225bf5276e4c54cc904323b33885e8983d4487aee134"
+    },
+    {
+      "period": "T2019",
+      "h": 5,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_POTERI_T2019_h5.parquet",
+      "m17": 0.37105723201474206,
+      "rows": 4284,
+      "sha256": "5abf4d7065d7e46c6fe7b2f9ea44390b547b13cd9126fe1da9118c70ddd62697"
+    },
+    {
+      "period": "T2019",
+      "h": 22,
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_POTERI_T2019_h22k1.parquet",
+      "m17": 0.396869753094393,
+      "rows": 4284,
+      "sha256": "ae39e318402f8614f9faa765f385749ba57a8f757b78928b5f08fb182d385a16"
+    }
+  ],
+  "all_exact_three_are_full": true,
+  "exact_three_cases": [
+    {
+      "round": 150,
+      "rule": "H150_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 150,
+      "rule": "H150_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 150,
+      "rule": "H150_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 151,
+      "rule": "H151_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 151,
+      "rule": "H151_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 151,
+      "rule": "H151_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 152,
+      "rule": "H152_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 152,
+      "rule": "H152_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 152,
+      "rule": "H152_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 153,
+      "rule": "H153_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 153,
+      "rule": "H153_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 153,
+      "rule": "H153_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 154,
+      "rule": "H154_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 154,
+      "rule": "H154_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 154,
+      "rule": "H154_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 155,
+      "rule": "H155_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 155,
+      "rule": "H155_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 155,
+      "rule": "H155_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 156,
+      "rule": "H156_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 156,
+      "rule": "H156_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 156,
+      "rule": "H156_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 157,
+      "rule": "H157_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 157,
+      "rule": "H157_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 158,
+      "rule": "H158_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 158,
+      "rule": "H158_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 158,
+      "rule": "H158_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 159,
+      "rule": "H159_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 159,
+      "rule": "H159_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 160,
+      "rule": "H160_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 160,
+      "rule": "H160_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 161,
+      "rule": "H161_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 161,
+      "rule": "H161_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 161,
+      "rule": "H161_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 162,
+      "rule": "H162_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 162,
+      "rule": "H162_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 162,
+      "rule": "H162_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 163,
+      "rule": "H163_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 163,
+      "rule": "H163_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 163,
+      "rule": "H163_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 164,
+      "rule": "H164_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 164,
+      "rule": "H164_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 164,
+      "rule": "H164_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 165,
+      "rule": "H165_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 165,
+      "rule": "H165_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 165,
+      "rule": "H165_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 166,
+      "rule": "H166_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 166,
+      "rule": "H166_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 166,
+      "rule": "H166_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 167,
+      "rule": "H167_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 167,
+      "rule": "H167_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 167,
+      "rule": "H167_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 168,
+      "rule": "H168_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 168,
+      "rule": "H168_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 168,
+      "rule": "H168_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 169,
+      "rule": "H169_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 169,
+      "rule": "H169_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 169,
+      "rule": "H169_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 170,
+      "rule": "H170_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 170,
+      "rule": "H170_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 170,
+      "rule": "H170_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 171,
+      "rule": "H171_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 171,
+      "rule": "H171_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 171,
+      "rule": "H171_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 172,
+      "rule": "H172_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 172,
+      "rule": "H172_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 172,
+      "rule": "H172_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 173,
+      "rule": "H173_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 173,
+      "rule": "H173_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 173,
+      "rule": "H173_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 177,
+      "rule": "H177_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 177,
+      "rule": "H177_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 177,
+      "rule": "H177_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 178,
+      "rule": "H178_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 178,
+      "rule": "H178_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 178,
+      "rule": "H178_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 179,
+      "rule": "H179_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 179,
+      "rule": "H179_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 179,
+      "rule": "H179_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 180,
+      "rule": "H180_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 180,
+      "rule": "H180_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 180,
+      "rule": "H180_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 181,
+      "rule": "H181_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 181,
+      "rule": "H181_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 181,
+      "rule": "H181_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 182,
+      "rule": "H182_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 182,
+      "rule": "H182_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 182,
+      "rule": "H182_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 183,
+      "rule": "H183_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 183,
+      "rule": "H183_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 183,
+      "rule": "H183_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 184,
+      "rule": "H184_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 184,
+      "rule": "H184_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 184,
+      "rule": "H184_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 185,
+      "rule": "H185_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 185,
+      "rule": "H185_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 185,
+      "rule": "H185_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 186,
+      "rule": "H186_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 186,
+      "rule": "H186_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 186,
+      "rule": "H186_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 187,
+      "rule": "H187_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 187,
+      "rule": "H187_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 187,
+      "rule": "H187_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 188,
+      "rule": "H188_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 188,
+      "rule": "H188_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 188,
+      "rule": "H188_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 189,
+      "rule": "H189_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 189,
+      "rule": "H189_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 189,
+      "rule": "H189_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 190,
+      "rule": "H190_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 190,
+      "rule": "H190_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 190,
+      "rule": "H190_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 191,
+      "rule": "H191_P22",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 191,
+      "rule": "H191_P5",
+      "goals_full": 3,
+      "goals_T2019": 0
+    },
+    {
+      "round": 191,
+      "rule": "H191_P63",
+      "goals_full": 3,
+      "goals_T2019": 0
+    }
+  ],
+  "maximum_goals": 3,
+  "nearest_plan0_margin_to_given_reference": 8.198927252622834e-06,
+  "definitions": {
+    "plan0": "strictly first vs independent M17 from six primary daily-loss files; nine-digit BEST cross-check",
+    "plan1": "all full <=0.300/0.600/0.700 independently",
+    "plan2": "raw two-sided DM–NW p2<0.01 on all three full horizons",
+    "plan3": "all six original targets; no preceding gate required",
+    "goal_counts": "exact and at-least counts both reported; target equality accepted"
+  },
+  "input_hashes": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_150/REZ.csv",
+      "sha256": "7b3532a659328873e8d4a7b1247ab967dd82f5290fb62cc82b3d89308143634a"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_150/ZNACH.csv",
+      "sha256": "958b4f1b1fae71479220eb4d79688b5d39068070577287074cad5af9840b5751"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_151/REZ.csv",
+      "sha256": "e447e56117638bd69724cb7d45ce46d065517ef263b19d12600128ed5f59e62f"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_151/ZNACH.csv",
+      "sha256": "54f39e437c0d46cad360369a6764e0de8f626816653c94d172e864ff2ea4b58e"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_152/REZ.csv",
+      "sha256": "e3f32b64fc6dcc4772c1e00f310f837dcb5d66c01388e1ce222e457b1ae7665d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_152/ZNACH.csv",
+      "sha256": "33b1280a080dac570039450f07fe3318882410449ed6b753f75f8b056f8267ea"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_153/REZ.csv",
+      "sha256": "6265bfa31371145c76a494b04cf14497540d3f14fca421ce721e4ebad7a5b813"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_153/ZNACH.csv",
+      "sha256": "d5ec5b5e59c75b7051774ba60a1811643e47ff393ab510ff5ec8bd5618380acc"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_154/REZ.csv",
+      "sha256": "71447626d2e430141b2be663a7e29da16e3862f22fb760a477d143cefd43f027"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_154/ZNACH.csv",
+      "sha256": "5030ad08dc53445c2a437d69fd2c7b628c4019427c61f4d06b4fea4c90a35ad2"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_155/REZ.csv",
+      "sha256": "da7f4f6014936bc1b228328f97c72237f9da2e5e3128c520544a970a0fe3bddf"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_155/ZNACH.csv",
+      "sha256": "2d26396a77044b94710d4b06e5d691d7ccfb2be2a2615495a8c6649b277bf747"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_156/REZ.csv",
+      "sha256": "92d0154c7eeeb0d32e129e2487f94ddfaf1a23a946c81e776c9611679211051a"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_156/ZNACH.csv",
+      "sha256": "e231aede001d6498de5ce361e3b07f50cdf15b77cfeec3352f247fe926785144"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_157/REZ.csv",
+      "sha256": "636f03bd138936c520599165ac67e65e880f9c8068919555bf5d737fbb12dfdf"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_157/ZNACH.csv",
+      "sha256": "a5264852d089494a70ff7ea011af7b616047d2f15a734538fa36eb74c5261ab1"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_158/REZ.csv",
+      "sha256": "6fdb12d59033e540f19869f6fc0f1e0e2e584bf8f6ff41407292ba145d43dda3"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_158/ZNACH.csv",
+      "sha256": "d42cbf8f1094202de1b35cd1b75d27ffb6791d5a4fd37c785fbad97e2de4e886"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_159/REZ.csv",
+      "sha256": "deb38856464caaf4a34bc498bd9dae31c7729a5ff67436862cefa9721f7c811a"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_159/ZNACH.csv",
+      "sha256": "ee5214050b0ddc472f3b99d2f365681e98b92facc3413a3d0fcc990bd3de5bbf"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_160/REZ.csv",
+      "sha256": "2b20cc9db448d9eace447973503fea1b4fa9d0dc8d1241408bace687f1da3895"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_160/ZNACH.csv",
+      "sha256": "8179c57e977d4ca126a063dd1b36070fdaa50f4543a4296607beb4d785a54384"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_161/REZ.csv",
+      "sha256": "0e4b6544fb9422ff7a56e793181ad060afda75e26f198e932fb4f49b7d6211aa"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_161/ZNACH.csv",
+      "sha256": "9b2f06626a9555160e24d3714e10dade0ecb2d46a8c2762f19247e1f1fec0df7"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_162/REZ.csv",
+      "sha256": "57f94f0c4c08d716b5f1d94486a971bca947154025d44816bb2886588a23f14b"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_162/ZNACH.csv",
+      "sha256": "df68c827f38d0e31980c07dcc35c46289d9a7bf15ad2b539618ccb54e9839a82"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_163/REZ.csv",
+      "sha256": "d92bb49700416ec8ea2d7c753b728637e11465a81a9b39c9d63c9958f862a5ca"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_163/ZNACH.csv",
+      "sha256": "78c8fe79eb5efea3d73bd2f1b69982dab28974d142cede55f313d342a4f138ca"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_164/REZ.csv",
+      "sha256": "3bcbc59569c23b05493d1f0968d08e71dc972d390ab5a91de97ff83e909a8d56"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_164/ZNACH.csv",
+      "sha256": "cef524ee2a65f1dee861008bf1553744a54df7bf405bdf2d46a7e5fecc5a68a4"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_165/REZ.csv",
+      "sha256": "3f92061ed4739b2fc1cf0ee8c3c4b153d5d30d277ad041ab1f38df8b3474cea1"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_165/ZNACH.csv",
+      "sha256": "31c224b2b7dcac730afe58d1789b54fd02b1ec682dbdf524443cc47f2ff83fe5"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_166/REZ.csv",
+      "sha256": "9fb834547baa00ed6fd66335af58f7feadafa340636061b40f42410348347afe"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_166/ZNACH.csv",
+      "sha256": "db4d595965de5940a095715993d73f7e4f93118e44265cfb0135b22741fbe9ba"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_167/REZ.csv",
+      "sha256": "d379cd09c622584b38431c0ea464442abb5103a90ab061895f26ffb88ade049d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_167/ZNACH.csv",
+      "sha256": "975352f083e268d92d63e7bd4155e4f4c0a1ab4eeca38cddd03dcb6ea13af538"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_168/REZ.csv",
+      "sha256": "e2cd6a773e6ce65d56b5f8eda1637d496177c48693c0511cd3b4baf88d3b6dca"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_168/ZNACH.csv",
+      "sha256": "1225383696d3e1a51d6d5ceb28f42d27e4d66e3554656eb2fab32b60391674cb"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_169/REZ.csv",
+      "sha256": "e223f57b784de061ab29a77b57664142ef581bd80b06fc1f94d46a31ad640597"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_169/ZNACH.csv",
+      "sha256": "e287dbd93d06e336394d6570d6efe9690fba8b52ce717031ed384374728d17ca"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_170/REZ.csv",
+      "sha256": "004022a003698517c2c2861600364fee2685da73c2d58fcad4193f85052c51ad"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_170/ZNACH.csv",
+      "sha256": "d4c85bb2dc93f0c7fe1fc9b3d71320368183d9e5ea20ea5b04039b6bbd675a05"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_171/REZ.csv",
+      "sha256": "343e5a59a614d501f373d6958a5819f0cbba4c09162ac925a6b9f528fbd76ae0"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_171/ZNACH.csv",
+      "sha256": "d3a0d44da7dad414c633acb9ff1633ea93349d958abd193defa43982a799bd8e"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_172/REZ.csv",
+      "sha256": "26f9ae79602fca6960ced415452222a06d41984eae7c16bca9d27d5e0a1a8f90"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_172/ZNACH.csv",
+      "sha256": "582a7b500cc4f6449b3eecbe2fa63623b504d6e870da7ed9b691a09eaf2393f4"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_173/REZ.csv",
+      "sha256": "0806d8db670726af97284719c8f9b30ecba28d551eb97ee949e8f316f371c6a2"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_173/ZNACH.csv",
+      "sha256": "c7ed1bf036df24a2eef7d27c062201ce3f620257cc12c95ad034f78ff2d128db"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_174/REZ.csv",
+      "sha256": "f070e87e17fe34b69ebfdd6ddd4cebe69b8981c0f5156314a76a16fbda985b45"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_174/ZNACH.csv",
+      "sha256": "25e37b7dc092d2de74e55acdec37138cd3fafc75133e80ee87cc0b07d8a7ff1c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_175/REZ.csv",
+      "sha256": "f0fe042c5032c394db760bf196da2f8896b26c8d40a4f1a7173bd1d43813fb9c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_175/ZNACH.csv",
+      "sha256": "9c0f3f019581e9a66313d2e4cfa6f138c17ddb2940d95abfb427ebd3c14c9c67"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_176/REZ.csv",
+      "sha256": "7b62c654b047857c3f565f250808d3b0bf9f122cff08bf80796de77cbe6f9396"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_176/ZNACH.csv",
+      "sha256": "0c764e99f3e58528e82f802030a30a43dad3c0621acdbc3339656a7e012ed4b8"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_177/REZ.csv",
+      "sha256": "fb4c336087bbf10ca8b3281d713ccf4a6b6c3cb531f08c96e7cc3073ccf2da60"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_177/ZNACH.csv",
+      "sha256": "aed40401a99e41b3a229159855ce2a951d28a58aaf9fd9fdc78cf79921de48d4"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_178/REZ.csv",
+      "sha256": "325e8a714e838fea3fba5aecf3245131660445b1bc4dd6ee8cea334e5259e70d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_178/ZNACH.csv",
+      "sha256": "0edf924279c2a468d2c6ded56dbd59dba88681fd4f133d15ef174f6f209be61c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_179/REZ.csv",
+      "sha256": "a4a6b5b741f09423c2ddd4e784c1f10c5b9128e4ccd2572b2948bcb42b11f037"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_179/ZNACH.csv",
+      "sha256": "de5e651fb048a233bb68e1247c84d04fc7d565e352472da5317efdef2bb5085c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_180/REZ.csv",
+      "sha256": "1afbce02b660cdbe755b81ef7b4e7a49fd6b1a8a3c2d7386c2111eebb95eaaea"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_180/ZNACH.csv",
+      "sha256": "4300eb9e7275ca7ce318c86c126da7e1cd1e038a063f155ae9470e798585c7df"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_181/REZ.csv",
+      "sha256": "9c65e62409542cd99941b61aba75995d66f807746f26aaecd3281565bd28f0a0"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_181/ZNACH.csv",
+      "sha256": "9fd4ba9d5cf7c00903c5d15b67834df0e694f144b2c56ad8173ea09b7a3c6e92"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_182/REZ.csv",
+      "sha256": "24ae7af0a0878bb6140800fb647c497b4e556c021db1c5d5a4d073ebf714eca6"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_182/ZNACH.csv",
+      "sha256": "ff747cbe0fec079ec191ea822d3175c053de4f201b45207b7176aa32370152a2"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_183/REZ.csv",
+      "sha256": "6df23438b4703cc867850549257071656949ecd5883da67c23aa8b566746e827"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_183/ZNACH.csv",
+      "sha256": "a7878bf2536507308393884dbe55d312fd4ca71660ea28a8d31c273194842906"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_184/REZ.csv",
+      "sha256": "aefdeb198156cbe30d062eeee6e115bd85152edc90bbf36b5268f69d9ff8f44d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_184/ZNACH.csv",
+      "sha256": "b4f2ea69687fccc89bdd011e6599eb43805745b9e1d8a1ad06f1aef36c9fd8ff"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_185/REZ.csv",
+      "sha256": "b0d055b05e0d26503e753c2740da9c2ce1d75760913aef085ede5a56660f8c90"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_185/ZNACH.csv",
+      "sha256": "8294cfd89bea275d1d15a1cda2868f2eae6fe111913fc2a19af8f5d4a73d1d41"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_186/REZ.csv",
+      "sha256": "905f9eb002049fde68226b7172dc87b7626afb4c173d6b5a2f0064de63f047f3"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_186/ZNACH.csv",
+      "sha256": "6bf8c79639de91d3f0aec5b967b4bc43faf4d5d9f90b36ad5d4247de66ec21bb"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_187/REZ.csv",
+      "sha256": "76bab48fca400ebbe7be0d982d05c81595289e6bf9bedba221daadd3e78fe96e"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_187/ZNACH.csv",
+      "sha256": "48d638a545dab0172cf53e06fe6ca8978c4e1538ff65e01f39eb83691b94a9db"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_188/REZ.csv",
+      "sha256": "b471f9231172389369572b3632159295a2317028280b5a7ea2d7a1428cec8078"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_188/ZNACH.csv",
+      "sha256": "62430530d2953651bde825880dcd12ca97832b2738f8cc344c0e180b52c8a366"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_189/REZ.csv",
+      "sha256": "56c24567301cc03dd6a96dd4b86880c9bc706945b3c93bc5e46402fe5e4c1d7f"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_189/ZNACH.csv",
+      "sha256": "f93c802b8cca9ab23e16675d396ac5e96909395d407397e51269289626238e1c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_190/REZ.csv",
+      "sha256": "565dce5e42aff49a7fe5efa27abfb57b3bc76f6017c3c16cfe962d383513e636"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_190/ZNACH.csv",
+      "sha256": "9074483b6c4068716b066c1c1448fd2f59c8ce274017312394dd30167a416fd9"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_191/REZ.csv",
+      "sha256": "887af1b60aef8675ae973aa67ce662e7d71b04adefdbd8a24c805c8b0588026b"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/krug_191/ZNACH.csv",
+      "sha256": "852cfd0b9b50f4ad58fb227567689335e76a7d611878c53f3df88eef4825bbd5"
+    }
+  ]
+}

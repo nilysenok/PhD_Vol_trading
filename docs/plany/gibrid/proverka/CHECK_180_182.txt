@@ -1,0 +1,6 @@
+180 36 registered metrics; 18 opening rows: PASS
+180 12784731 forecast/input/addition comparisons; maximum 1.1102230246251565e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+181 36 registered metrics; 18 opening rows: PASS
+181 12784731 forecast/input/addition comparisons; maximum 1.1102230246251565e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+182 36 registered metrics; 18 opening rows: PASS
+182 12784731 forecast/input/addition comparisons; maximum 1.5543122344752192e-15 QLIKE/DM/Holm/metrics/coverage: PASS
