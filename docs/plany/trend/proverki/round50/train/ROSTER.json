@@ -1,0 +1,434 @@
+{
+  "kind": "ACTUAL_TRAIN50_SNAPSHOT_D_CROSSCHECK_PENDING",
+  "files": [
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/SOURCE_MANIFEST.json",
+      "sha256": "4cea63b350d908d4b8fc7e4131e113ec4398052c2ab3f517e380d856f909aa92",
+      "size": 1980
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/audit_saved50.py",
+      "sha256": "55a6ceb7be9855421bf1aae7fad10ac98e6a2a50131db18685d4b16d64f3720f",
+      "size": 6546
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/oracle50.py",
+      "sha256": "1a1b07b57df67f999574b217c12c8bcbf3e282919de446e6732cb63c9dce673d",
+      "size": 4785
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/saved50.py",
+      "sha256": "96f5fde1a0130115ac8b86564e7034a1f2f5dfc3d66bb787ccd84939e3b44159",
+      "size": 6902
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/check_source.py",
+      "sha256": "b08de6b17f9166d4f8f2676b51fb0b04bcc97b31dd987e3bea5e9e81dd2d2501",
+      "size": 988
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/test_dates50.py",
+      "sha256": "36136775f832eb0cdc545b6fdf2398b20ae5835a4628f63908f4aa2aedf4ab12",
+      "size": 1223
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/test_oracle50.py",
+      "sha256": "4a4da2957ac7b89c9ad6f06d8d9cbd179ae8cbeb69b7751506671ba1c741d7bd",
+      "size": 4504
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/test_saved50.py",
+      "sha256": "a6c63764a72c30dfb5349a7f7951bd6d1e04ba9e8a3fe9c021cacb5eb8255ec8",
+      "size": 4562
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/ACTUAL_COMMAND.txt",
+      "sha256": "25036fce2604df68823a09fb0da319c5b90bf02189fd59d60327b8a87dff5d89",
+      "size": 417
+    },
+    {
+      "role": "independent_SOURCE_rev2",
+      "path": "/tmp/trend50_independent_SOURCE_rev2/PARENT_REPEAT_COMMAND.txt",
+      "sha256": "cf286a02ce4382e1660f06ef6316c7604f6f4e3e60fc3e4b1bd3f3379b55f4c2",
+      "size": 424
+    },
+    {
+      "role": "restore2_source",
+      "path": "/tmp/trend50_restore2_s3exd_prepare/SOURCE_MANIFEST.json",
+      "sha256": "4d9a1710bfb28bf38211d3a2f9bf083cdda6680fa3a2d2d1333d19ad889d0e5d",
+      "size": 968
+    },
+    {
+      "role": "restore2_source",
+      "path": "/tmp/trend50_restore2_s3exd_prepare/PLAN.md",
+      "sha256": "9d0d73e1961d123ac9343f7fbb7eaa831a73d4d30f24c6267fe2a1bf21e3546c",
+      "size": 3009
+    },
+    {
+      "role": "restore2_source",
+      "path": "/tmp/trend50_restore2_s3exd_prepare/restore2.py",
+      "sha256": "74054d3e82f8432531d9181d7a4c409783901b9b2874620df8a8b9035869ca12",
+      "size": 6298
+    },
+    {
+      "role": "restore2_source",
+      "path": "/tmp/trend50_restore2_s3exd_prepare/COMMANDS.md",
+      "sha256": "0c4ceff6ef9a98f52405e99f30faa1fe0fb6d73d1048577e030a61f083d3109b",
+      "size": 482
+    },
+    {
+      "role": "restore2_source",
+      "path": "/tmp/trend50_restore2_s3exd_prepare/CHECK.sh",
+      "sha256": "321d46a415fa16a9e0624c04b38f9beefc3e59569473f9cd9d7c995762307540",
+      "size": 718
+    },
+    {
+      "role": "history_provenance",
+      "path": "/tmp/trend50_exd_history_metadata/REPORT.md",
+      "sha256": "8568beb98686f4706ff7babee2af5b478a93766285d8732761779895b9137145",
+      "size": 4669
+    },
+    {
+      "role": "history_provenance",
+      "path": "/tmp/trend50_exd_history_metadata/FACTS.json",
+      "sha256": "303efea793dff229e6cc9adff8bc42e400f5bc87ab69b86642750e816e3a76bc",
+      "size": 5824
+    },
+    {
+      "role": "history_provenance",
+      "path": "/tmp/trend50_exd_history_metadata/MANIFEST.json",
+      "sha256": "2d8ee0b2308cc99217f58752e999eb01fb44b1c7d00dc5093e73f7cfddd36231",
+      "size": 2028
+    },
+    {
+      "role": "history154_metadata",
+      "path": "/tmp/trend50_restored_history_metadata/ALL154_DATETIME_TYPES.json",
+      "sha256": "77ab1933d61d63f0c7be09e775f2479d9672f22fe6b966fa77e2705624ba32d6",
+      "size": 61294
+    },
+    {
+      "role": "history154_metadata",
+      "path": "/tmp/trend50_restored_history_metadata/FOOTER_CHECK.json",
+      "sha256": "31d484475304032591b4c93fff558bea876bfcb692c0de07cfdd3ada85c70558",
+      "size": 1800
+    },
+    {
+      "role": "closed_complete_TRAIN_history154",
+      "path": "/tmp/ROUND50_TRAIN_INPUTS_FULL154.json",
+      "sha256": "a9557587cc7f207d6a535c039c1bc7fa30c2f51c8a7851c21590374d0d45d369",
+      "size": 138908
+    },
+    {
+      "role": "actual_historical_restore2_metadata",
+      "path": "/tmp/round50_two_s3_actual/RESULT.json",
+      "sha256": "58de7863f3b0c7658c2f06bd8dfc4d0e7985b2b3bc786cbdb312c8896eb58519",
+      "size": 3047
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/SOURCE_MANIFEST.json",
+      "sha256": "07ceffc634246473c0ce860b063bcb6948a1f7202a5b280bab6f361577467486",
+      "size": 3615
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/API.md",
+      "sha256": "a509f7aad8dfc60aeb1e32a631ae6ea5e101ced8231a6cbe458b1468812d3f8a",
+      "size": 4127
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/GATES.md",
+      "sha256": "a52c03fffe0979b942547ab1745e19918cfce2d0eb66de7d65c32cdeffd972c9",
+      "size": 900
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/README.md",
+      "sha256": "c15e7c678f838f061522cb8b1fa660ef8fc9b8233c55ae85c7739d2da6a7dd47",
+      "size": 4209
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/accounts50.py",
+      "sha256": "e4e4dbac693af03094205fe633eed9e88a3e06083bb2810f545da8d7056b9aa8",
+      "size": 9306
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/cli50.py",
+      "sha256": "c20363739675e79517f72543af668164b71a22ff946e22eeac2f4101fa300bb7",
+      "size": 17963
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/prepare_inputs50.py",
+      "sha256": "efe972a3fbd596410a13a2387b91f1c226996f3f8d41b48c336015aa71e6cf64",
+      "size": 5484
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/check_inputs50.py",
+      "sha256": "1a2b287849429966431f35ea9acdfd39975146982d4674392542fa60f0663730",
+      "size": 1525
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/check_source.py",
+      "sha256": "6adacfd949e6e8e74aa96dcc987cd6d649212d2a5224c1f891da3cb4f0206ad5",
+      "size": 1903
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/train50.py",
+      "sha256": "15ff4adb21c83703e6d9e66d341219437409304cdb48cb3882eb6cfb3da5c62d",
+      "size": 94
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/main50.py",
+      "sha256": "6b64c5a87f9df5e8b973e3b277a79edbee980852f06602ea5959d7fc2978e597",
+      "size": 111
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/test_accounts50.py",
+      "sha256": "c86cec3d283465b7bf83dd0332b8bebd9db21ba92c01aa14867526906d850d79",
+      "size": 3836
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/test_main_gate.py",
+      "sha256": "2e6b5ed16d8a3214514c5228e768e887a59bccd4ccd3e1a0a45add56b51542a3",
+      "size": 1035
+    },
+    {
+      "role": "actual_producer_rev2_SOURCE",
+      "path": "/tmp/trend50_saved_accounts_SOURCE_rev2/test_metadata_adapter.py",
+      "sha256": "96cf0d01fe82619969292392e1c783795ede5c242561f1d1dd681e2f5091dd9f",
+      "size": 2639
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a2+dv.completed.json",
+      "sha256": "0b923dd34da06833652ad197cb6856ab020548ad4e1225b4ebec9564b99ac8b1",
+      "size": 51
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a1.completed.json",
+      "sha256": "eb1b39219b1326ca9bb87f320659354bee8b552fa4f6b3d574f39cdb2f1b20ea",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a1+dv.started.json",
+      "sha256": "0035013da72096f90ebce3579e751cd70fa6429e69ab97e1552ff3cc6c875206",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a2.completed.json",
+      "sha256": "7fec176b602c4a7737ab8940f699d06ca73a9560ec115c043b4387b6cae7b231",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a2+dv.completed.json",
+      "sha256": "72680f06f686a07513bdf03353c5576fe9b0a4a7894d3db27698fee85f2a6f40",
+      "size": 51
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/RESULT.json",
+      "sha256": "a13582c6a130cf8d7b5f20a1575291e8a056f3cd4549d05b50dec1a74f5823af",
+      "size": 71026
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a1+dv.started.json",
+      "sha256": "6ea198d931dfe32141f0320dddf886a782b6c8c54b6599304cd71d8b4bee7d5e",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a2.started.json",
+      "sha256": "312502b13bddfeca50ba766be2e9ca0da6c5fd69051a61926bfa7a67d716dade",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a1.started.json",
+      "sha256": "e035776cb6e5dba4d5d3ed58ce214983f94eb48a984d68a33b982da72eb0bb6c",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a2.completed.json",
+      "sha256": "c556e27fcf42c2b253feedcf2f8c23dde0e6128697acaa08c120a2f887a795dd",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a2+dv.started.json",
+      "sha256": "19ed9d11146cb2bd0097c797435035992d0b59d23e3c10c16de06fc066c97e80",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a1.started.json",
+      "sha256": "71c5e4098200587fd87852d66403876784d41f4157bd89acb16571fcecafd6e4",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a1.completed.json",
+      "sha256": "04b4aee275ec80344d9f87d31e0cec5cc854348b56910cd45b0d00aa91d3cbca",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a1+dv.completed.json",
+      "sha256": "f51a8d923f107526a73330a6d123caaec16a431eb859e721edf830acdbc8dc1c",
+      "size": 51
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a1+dv.completed.json",
+      "sha256": "eb8a56ac9aa5908ba3a166436778add2c3c86604cb285221f4f2eab02ada83ab",
+      "size": 51
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a2.started.json",
+      "sha256": "3db76a5ed14698cf8d22990e18e241ffb241f3d376b9cc48908c36d74d8bb481",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a2.completed.json",
+      "sha256": "745aaa520cbf8c06017bc70a0258350021c429fb6c4289be2f971499b07f9fd7",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a2.started.json",
+      "sha256": "57207d5a6577b3ccd3a235f93f67a5ce87dc4c1c70c212f381177988d0a8202c",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a2+dv.completed.json",
+      "sha256": "5bd59c42d2e1248d0b13aa140b6f6e76953b02921a7ee261abdf007626bb8de2",
+      "size": 51
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50X-a2+dv.started.json",
+      "sha256": "94b65beaaa540288dc26d0235ffd57ff6a9f2289b8ac10669b4cf33b0a80c774",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/INPUTS.json",
+      "sha256": "9a5aa4a5fe62d69af86904c99ff1adfd9897461f9a0e72b3778cadfea0622089",
+      "size": 326
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a2+dv.started.json",
+      "sha256": "b200f10d44b4ffa52dd74abac930f2db835d246394e7d458f1b1d8384644d371",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a1.completed.json",
+      "sha256": "40d33f9bff484e08d40eb769e15395d6de0835d40b4b00b13053d12e0f6e8315",
+      "size": 48
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50W-a1+dv.started.json",
+      "sha256": "e3a7229e85b55a9d02afe7f12daf00456777971270525bea2e08c22a0b6f7c66",
+      "size": 49
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/LEDGER.json",
+      "sha256": "cde46507b1dd6fd2b5af54652e814c5bd3823c20bc2f1caa6f211443b3a2660e",
+      "size": 1383
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a1.started.json",
+      "sha256": "3d789e25cf8bca4be8093bfc4c14ca7aed7ae5316c83c7a3a6c34664985c65c9",
+      "size": 46
+    },
+    {
+      "role": "actual_producer_TRAIN_metadata",
+      "path": "/tmp/ROUND50_PRODUCER_ACTUAL/G50A-a1+dv.completed.json",
+      "sha256": "db86077675688c00768dce82bb76f3442c12c54f1cd4b05292a2ee02e340beba",
+      "size": 51
+    },
+    {
+      "role": "actual_TRAIN_parent_GO",
+      "path": "/tmp/ROUND50_TRAIN_PARENT_GO.json",
+      "sha256": "0dacf1c01937f6780dca608b995629fe168782d2ab409d035b923e3bc69dd550",
+      "size": 331
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/result.json",
+      "sha256": "55d6dd1d5083c3f54b0637d61c148c42908dda7d79f0cf23afaca252d7c8b771",
+      "size": 144623
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/PARENT_GO.json",
+      "sha256": "15ff8e20e00130f93ce2e42e156c1a55d2141525819f9e8e08dae7809b44c64c",
+      "size": 592
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/PARENT_REPEAT_COMMAND.txt",
+      "sha256": "6e7f82c1215a5339743bad7ed7d1888aaffc6d70f0e5b8042bd3dc120ce8fe85",
+      "size": 424
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/parent_result.json",
+      "sha256": "55d6dd1d5083c3f54b0637d61c148c42908dda7d79f0cf23afaca252d7c8b771",
+      "size": 144623
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/ACTUAL_COMMAND.txt",
+      "sha256": "e1f03c280887c895506f43f69a170d427d76728bcd0a44f9bac554e1419d6aef",
+      "size": 417
+    },
+    {
+      "role": "independent_full154_actual_outputs_pending_crosscheck",
+      "path": "/tmp/trend50_independent_full154/ACTUAL_EXECUTION_AND_COMPARISON.json",
+      "sha256": "f2979ed8cd98f1cd2b05f07a1ea7149439da559c889c2686f8a7d19baeb38f64",
+      "size": 48962
+    },
+    {
+      "role": "parent_reported_process_history",
+      "path": "/tmp/trend50_delivery/TRAIN_SNAPSHOT/PARENT_REPORTED_PROCESS.json",
+      "sha256": "9e08dfff8b0b1fbdd7788bc870eb9dd88bb854a46cf9100f82d972beece7fde4",
+      "size": 547
+    }
+  ],
+  "MAIN": "NOT_INCLUDED",
+  "D_crosscheck": "PENDING_SEPARATE",
+  "ROOT_writes": false
+}

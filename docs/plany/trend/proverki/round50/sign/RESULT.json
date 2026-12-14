@@ -1,0 +1,146 @@
+{
+  "MAIN_net_after_cost_no_RF_correlation": {
+    "pearson": 0.9643504765364028,
+    "sessions": 1089,
+    "period": [
+      "2022-01-03",
+      "2026-02-03"
+    ],
+    "definition": "daily equal17 sum(g_close-cost)/17; inner dates; NO RF"
+  },
+  "input_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": "1dee5f7564b106033907005164b2ae3a7609fbe8265eb3d4d9bbab1ad3367b53",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": "c8a5895346e131e2f35c62a246078266108b02abd1b3c143c27cb1aa0a91faa5",
+    "/tmp/ROUND50_A2_ACTUAL/RESULT.json": "5c4015f507758176b7bfd715576fe0ad3606dfa20ba85c2e1a62e8feccac2872",
+    "/tmp/ROUND50_A2_ACTUAL/S3.parquet": "884ceec7adf65261c2033c7370a749136f59a6b7ec5b9339c6d239f10df10eec",
+    "/tmp/ROUND50_A2_ACTUAL/S4.parquet": "bc9218affa45efd9c52829694e8a1ebe622348fc6d1383512668e1d9d9cb3339",
+    "/tmp/ROUND50_PRODUCER_ACTUAL/RESULT.json": "a13582c6a130cf8d7b5f20a1575291e8a056f3cd4549d05b50dec1a74f5823af",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/a_itog/stavka_dissertacii.csv": "6b220f114359893b50bd6e595f5ba1df8976d448998f999595f55d665dac06c7"
+  },
+  "source_before_after_exact": true,
+  "sign": {
+    "S3": [
+      33,
+      43
+    ],
+    "S4": [
+      82,
+      103
+    ],
+    "вместе": [
+      115,
+      146
+    ],
+    "пары (обе)": [
+      99,
+      124
+    ]
+  },
+  "excluded_missing_exd": [
+    "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd",
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+    "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd"
+  ],
+  "opening131_metadata_overlay": true,
+  "DSR_and_entries": {
+    "S3": {
+      "T": 1089,
+      "sharpe_unrounded": 0.9150397829507271,
+      "skew": 0.7224408480591279,
+      "kurt_nonexcess": 13.497967335548063,
+      "DSR": [
+        {
+          "distinct": false,
+          "N": 131,
+          "trials": 131,
+          "variance": 0.18062319213153258,
+          "SR0_annual": 1.1152749504349768,
+          "DSR": 0.33625032651827147
+        },
+        {
+          "distinct": false,
+          "N": 2907,
+          "trials": 131,
+          "variance": 0.18062319213153258,
+          "SR0_annual": 1.5075341364855186,
+          "DSR": 0.10549991884497834
+        },
+        {
+          "distinct": true,
+          "N": 131,
+          "trials": 45,
+          "variance": 0.21130220909090908,
+          "SR0_annual": 1.2062774520248458,
+          "DSR": 0.2693319077787758
+        },
+        {
+          "distinct": true,
+          "N": 2907,
+          "trials": 45,
+          "variance": 0.21130220909090908,
+          "SR0_annual": 1.6305436038808,
+          "DSR": 0.06545699944909922
+        }
+      ],
+      "entry_mass_calendar_rounded_mean17": 9.435294117647059,
+      "entry_mass_calendar_unrounded_mean17": 9.446675591253907,
+      "entry_mass_session252_rounded_mean17": 8.952941176470588,
+      "physical_number_of_trades": "UNKNOWN from blended weighted entry-mass",
+      "producer_entry_mass": 9.435294117647059
+    },
+    "S4": {
+      "T": 1089,
+      "sharpe_unrounded": 1.1401256556673194,
+      "skew": 0.4374617427730043,
+      "kurt_nonexcess": 8.64656681186154,
+      "DSR": [
+        {
+          "distinct": false,
+          "N": 131,
+          "trials": 131,
+          "variance": 0.21845151180270111,
+          "SR0_annual": 1.2265145895107679,
+          "DSR": 0.4279993459371809
+        },
+        {
+          "distinct": false,
+          "N": 2907,
+          "trials": 131,
+          "variance": 0.21845151180270111,
+          "SR0_annual": 1.6578984508383858,
+          "DSR": 0.13837662234901038
+        },
+        {
+          "distinct": true,
+          "N": 131,
+          "trials": 110,
+          "variance": 0.21668208415346127,
+          "SR0_annual": 1.2215371889484947,
+          "DSR": 0.4321062310087831
+        },
+        {
+          "distinct": true,
+          "N": 2907,
+          "trials": 110,
+          "variance": 0.21668208415346127,
+          "SR0_annual": 1.6511704226910104,
+          "DSR": 0.14152143428412695
+        }
+      ],
+      "entry_mass_calendar_rounded_mean17": 8.523529411764706,
+      "entry_mass_calendar_unrounded_mean17": 8.51920025782141,
+      "entry_mass_session252_rounded_mean17": 8.08235294117647,
+      "physical_number_of_trades": "UNKNOWN from blended weighted entry-mass",
+      "producer_entry_mass": 8.523529411764706
+    }
+  },
+  "ROOTwrites": false,
+  "models": 0,
+  "raw_price_reads": 0
+}

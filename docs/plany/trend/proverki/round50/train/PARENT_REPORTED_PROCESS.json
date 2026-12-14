@@ -1,0 +1,17 @@
+{
+  "kind": "PARENT_REPORTED_TRAIN_PROCESS_HISTORY_NOT_ORIGINAL_LOG",
+  "producer_success": {
+    "exit_code": 0,
+    "reported_chunk": "2a5b51",
+    "result_sha256": "a13582c6a130cf8d7b5f20a1575291e8a056f3cd4549d05b50dec1a74f5823af"
+  },
+  "earlier_refusal": {
+    "reported_chunk": "7da1bf",
+    "reason": "uncommitted owner instruction; before reads",
+    "timestamp": null
+  },
+  "parent_checks_reference": "afead4dac3ed42adb6c25e7542b66f86",
+  "D_two_outputs_byteexact": true,
+  "D_crosscheck": "PENDING_SEPARATE",
+  "MAIN": "NOT_INCLUDED"
+}

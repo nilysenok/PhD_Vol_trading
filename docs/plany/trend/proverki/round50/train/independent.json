@@ -1,0 +1,4028 @@
+{
+  "HEAD": "0eb7e286b0a5ba665196af0f68e32e7eb35d5bd9",
+  "ROOTwrites": 0,
+  "SOURCE_sha256": "4cea63b350d908d4b8fc7e4131e113ec4398052c2ab3f517e380d856f909aa92",
+  "actual_new_price_or_bar_models": 0,
+  "fixedS3_metrics": {
+    "dv": {
+      "full": {
+        "calendar_return": 22.65941176470588,
+        "dd": -18.29705882352941,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.329411764705881,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 22.65235294117647,
+          "ret_k_legacy_chain": 22.6576406
+        },
+        "original17": 52.99411764705882,
+        "sharpe": 1.161,
+        "sharpe_exact": 1.1609865707241989
+      },
+      "h1": {
+        "calendar_return": 21.524117647058826,
+        "dd": -16.274705882352944,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.929411764705883,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 21.54176470588235,
+          "ret_k_legacy_chain": 21.52919365
+        },
+        "original17": 50.2764705882353,
+        "sharpe": 0.871,
+        "sharpe_exact": 0.8708471216211742
+      },
+      "h2": {
+        "calendar_return": 24.17176470588235,
+        "dd": -9.319411764705883,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 12.547058823529412,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 24.14,
+          "ret_k_legacy_chain": 24.17193122
+        },
+        "original17": 47.42941176470588,
+        "sharpe": 1.821,
+        "sharpe_exact": 1.820885353615638
+      },
+      "next": {
+        "calendar_return": 23.84058823529412,
+        "dd": -18.18294117647059,
+        "original17": 52.858823529411765,
+        "sharpe": 1.232,
+        "sharpe_exact": 1.231576687113045
+      }
+    },
+    "raw": {
+      "full": {
+        "calendar_return": 17.140588235294118,
+        "dd": -19.795882352941177,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.329411764705881,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 17.13764705882353,
+          "ret_k_legacy_chain": 17.14164744
+        },
+        "original17": 52.57058823529412,
+        "sharpe": 0.785,
+        "sharpe_exact": 0.7851155905723418
+      },
+      "h1": {
+        "calendar_return": 18.85705882352941,
+        "dd": -16.673529411764704,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.929411764705883,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 18.871764705882352,
+          "ret_k_legacy_chain": 18.86075178
+        },
+        "original17": 50.01764705882353,
+        "sharpe": 0.717,
+        "sharpe_exact": 0.7169529269481366
+      },
+      "h2": {
+        "calendar_return": 14.851764705882353,
+        "dd": -10.67764705882353,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 12.547058823529412,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 14.83235294117647,
+          "ret_k_legacy_chain": 14.85197245
+        },
+        "original17": 46.71764705882353,
+        "sharpe": 0.952,
+        "sharpe_exact": 0.951797804074396
+      },
+      "next": {
+        "calendar_return": 18.302941176470586,
+        "dd": -19.691764705882353,
+        "original17": 52.45294117647059,
+        "sharpe": 0.856,
+        "sharpe_exact": 0.8555331273876174
+      }
+    }
+  },
+  "inputs_sha256": "a9557587cc7f207d6a535c039c1bc7fa30c2f51c8a7851c21590374d0d45d369",
+  "limits": "TRAIN saved-only; no public GO or actual8claim; sequential future openings recheck authentic updated history.",
+  "logical_recipes_verified": 12,
+  "missing_history": [],
+  "points": [
+    {
+      "K": 0.0,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "eligible": true,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 0.8688888888888892,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.3996666666666668
+      },
+      "key": [
+        "A",
+        1,
+        "dv"
+      ],
+      "measure": 0.0,
+      "metrics": {
+        "full": {
+          "calendar_return": 20.54705882352941,
+          "dd": -14.806470588235294,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.894117647058822,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 20.53705882352941,
+            "ret_k_legacy_chain": 20.54185272
+          },
+          "original17": 52.23529411764706,
+          "sharpe": 1.187,
+          "sharpe_exact": 1.187050315093172
+        },
+        "h1": {
+          "calendar_return": 21.54764705882353,
+          "dd": -12.388823529411766,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.888235294117647,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 21.548823529411763,
+            "ret_k_legacy_chain": 21.53624835
+          },
+          "original17": 49.23529411764706,
+          "sharpe": 1.046,
+          "sharpe_exact": 1.045958664012422
+        },
+        "h2": {
+          "calendar_return": 19.212352941176473,
+          "dd": -8.615294117647059,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.805882352941175,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 19.187058823529412,
+            "ret_k_legacy_chain": 19.21243853
+          },
+          "original17": 46.54705882352941,
+          "sharpe": 1.513,
+          "sharpe_exact": 1.5133375583407052
+        },
+        "next": {
+          "calendar_return": 21.03882352941176,
+          "dd": -14.647647058823528,
+          "original17": 52.37647058823529,
+          "sharpe": 1.22,
+          "sharpe_exact": 1.2196093207404257
+        }
+      },
+      "num": 2682,
+      "pair_measure": 0.0,
+      "pair_passed": 8,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.06304347826086962,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.061956521739130486,
+          0.0,
+          0.0,
+          0.007775524002704536
+        ],
+        "measure": 0.061956521739130486,
+        "passed": 2
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 0.8585000000000002,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.389277777777778
+      },
+      "key": [
+        "A",
+        1,
+        "raw"
+      ],
+      "measure": 0.061956521739130486,
+      "metrics": {
+        "full": {
+          "calendar_return": 16.37764705882353,
+          "dd": -16.834705882352942,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.852941176470589,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 16.368235294117646,
+            "ret_k_legacy_chain": 16.37205607
+          },
+          "original17": 51.794117647058826,
+          "sharpe": 0.863,
+          "sharpe_exact": 0.8632655200459015
+        },
+        "h1": {
+          "calendar_return": 20.526470588235295,
+          "dd": -12.755882352941176,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.829411764705881,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 20.527058823529412,
+            "ret_k_legacy_chain": 20.51507991
+          },
+          "original17": 49.08235294117647,
+          "sharpe": 0.969,
+          "sharpe_exact": 0.9694580692614155
+        },
+        "h2": {
+          "calendar_return": 10.84764705882353,
+          "dd": -10.59529411764706,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 10.788235294117648,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 10.831764705882353,
+            "ret_k_legacy_chain": 10.84609244
+          },
+          "original17": 45.8235294117647,
+          "sharpe": 0.699,
+          "sharpe_exact": 0.6990077410861578
+        },
+        "next": {
+          "calendar_return": 16.86176470588235,
+          "dd": -16.641176470588235,
+          "original17": 51.95882352941176,
+          "sharpe": 0.895,
+          "sharpe_exact": 0.8951593691871544
+        }
+      },
+      "num": 2683,
+      "pair_measure": 0.061956521739130486,
+      "pair_passed": 6,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.0,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "eligible": true,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.4344444444444446,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.496
+      },
+      "historical_overlap": [
+        {
+          "blocked": false,
+          "correlation": 0.597355797259952,
+          "name": "S3-H1-N100-MN-L-f0",
+          "overlap": 0.9181453921007441
+        },
+        {
+          "blocked": false,
+          "correlation": 0.586630305702741,
+          "name": "S4-D-p10-m4-L-own",
+          "overlap": 0.8863506567675614
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5828249536093308,
+          "name": "S3-D-N20-MN-L-f0",
+          "overlap": 0.9045454545454545
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6015628199977066,
+          "name": "S3-G-L",
+          "overlap": 0.9149543378995434
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5904169681975091,
+          "name": "S4-G-L",
+          "overlap": 0.9120317820658342
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5583632331026512,
+          "name": "S3-H1-N25-MN-L-f0",
+          "overlap": 0.9161915621436716
+        },
+        {
+          "blocked": false,
+          "correlation": 0.2720807198623391,
+          "name": "S4-H4-p40-m3-L-f0+prof252",
+          "overlap": 0.9160479725870931
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6108828117780466,
+          "name": "S3-H1-N100-MN2-L-f0+top4wNu",
+          "overlap": 0.8615009151921904
+        },
+        {
+          "blocked": false,
+          "correlation": 0.22536791808410048,
+          "name": "S4-H4-p40-m3-L-f0+prof252+time20",
+          "overlap": 0.9014245014245015
+        },
+        {
+          "blocked": false,
+          "correlation": 0.42515044210830194,
+          "name": "S3-H1-N25-MN2-Ibb",
+          "overlap": 0.910643141718839
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3438510108553786,
+          "name": "S4-H4-p40-m3-Ibb",
+          "overlap": 0.9121813031161473
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5494232566936555,
+          "name": "S3-H1-N200-MN-J252",
+          "overlap": 0.8464611872146118
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5341668314308438,
+          "name": "S4-Dh-p10-m4-J252",
+          "overlap": 0.8475157053112508
+        },
+        {
+          "blocked": false,
+          "correlation": 0.69299592849417,
+          "name": "S3-H1-N50-MN-L-f0+lm63top3wNu",
+          "overlap": 0.9231231231231232
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5781348967154477,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu",
+          "overlap": 0.833634719710669
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5692979372517639,
+          "name": "S3-H1-N50-MN-L-f0+dm3wNu",
+          "overlap": 0.7955232909860859
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5282768351184413,
+          "name": "S4-H4-p40-m3-L-f0+dm3wNu",
+          "overlap": 0.7619893428063943
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6507457961262212,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu",
+          "overlap": 0.8969194312796208
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3676959360953851,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu",
+          "overlap": 0.6717417783191231
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4631955978001413,
+          "name": "S3-H1-N50-MN-L-f0+sw200top3wNu",
+          "overlap": 0.8408551068883611
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3939709128863505,
+          "name": "S4-H4-p40-m3-L-f0+sw200top2wNu",
+          "overlap": 0.763905325443787
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6195074956020592,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu",
+          "overlap": 0.8694074969770254
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5791589565150862,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu",
+          "overlap": 0.8175757575757576
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5001998251517618,
+          "name": "S3-H1-N50-MN-L-f0+lm126top2wNu",
+          "overlap": 0.8291944276196245
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5420528988080034,
+          "name": "S4-H1-p200-m4-L-f0+lm63top2wNu",
+          "overlap": 0.820816085156712
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6366696151349851,
+          "name": "S3-H1-N100-MN-L-f0+lm63top3wNu",
+          "overlap": 0.8940553266627428
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6437633111249561,
+          "name": "S4-H1-p100-m6-L-f0+lm63top3wNu",
+          "overlap": 0.899643705463183
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5548419331859313,
+          "name": "S3-H1-N100-MN-L-f0+ew63_126top2wNu",
+          "overlap": 0.8702290076335878
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5503483443102225,
+          "name": "S4-H1-ensP2-L-f0+lm63top2wNu",
+          "overlap": 0.8343125734430082
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5205825286507764,
+          "name": "S3-H1-N50-MN-L-f0+cs200top2wNu+r7",
+          "overlap": 0.7014015843997562
+        },
+        {
+          "blocked": false,
+          "correlation": 0.45986714238043613,
+          "name": "S4-H1-p200-m4-L-f0+cs200top2wNu",
+          "overlap": 0.6753012048192771
+        },
+        {
+          "blocked": false,
+          "correlation": 0.580574465258791,
+          "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu",
+          "overlap": 0.8732142857142857
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5568492304507521,
+          "name": "S3-H1-N100-MN-L-f0+lm126top3wNu",
+          "overlap": 0.8751472320376914
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5886129036892882,
+          "name": "S4-H1-p200-m4-L-f0+lm63top3wNu",
+          "overlap": 0.8723653395784543
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6962860788553596,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu",
+          "overlap": 0.9231231231231232
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5931191008905857,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu",
+          "overlap": 0.8706088992974239
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6146624024278338,
+          "name": "S3-H1-N100-MN-L-f0+sq50+lm63top3wNu",
+          "overlap": 0.8499704666272888
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4294808700053585,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu",
+          "overlap": 0.4835566382460414
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6072194217246258,
+          "name": "S3-H1-N50-MN-L-f0+ev63top2wNu",
+          "overlap": 0.8408953418027828
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5079031143532513,
+          "name": "S4-H1-p200-m4-L-f0+ev63top3wNu",
+          "overlap": 0.8375366568914956
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5463433784657267,
+          "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu",
+          "overlap": 0.664828431372549
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5997142101821099,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu",
+          "overlap": 0.874043555032372
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5577528366063582,
+          "name": "S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu",
+          "overlap": 0.8837345860246624
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3141541106688485,
+          "name": "S3i-H1-k1-D5-L-cb+lm63top3wNu",
+          "overlap": 0.28155940594059403
+        },
+        {
+          "blocked": false,
+          "correlation": 0.07007283706885978,
+          "name": "S4i-H1-p50-m3-L-ev+lm63top3wNu",
+          "overlap": 0.17325227963525835
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7050916771916603,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.9231231231231232
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6655245260002106,
+          "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.8962655601659751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6887051688348325,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dvs",
+          "overlap": 0.9230310262529833
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6507043857851936,
+          "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs",
+          "overlap": 0.9021803182086034
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6814066411257427,
+          "name": "S3-H1-N50-MN-L-f0+lm63top3wNu+exd",
+          "overlap": 0.9206443914081146
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6418685040899884,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+exd",
+          "overlap": 0.9004124926340601
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4288873006475041,
+          "name": "S3-H1-N50-MN-L-f0+lm63top1wNu+dv",
+          "overlap": 0.7239902080783354
+        },
+        {
+          "blocked": false,
+          "correlation": 0.37507905102587535,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+dv",
+          "overlap": 0.6717417783191231
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6264736314469511,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu+dv",
+          "overlap": 0.8694074969770254
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5862311830590871,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+dv",
+          "overlap": 0.833634719710669
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5563716190719287,
+          "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu+dv",
+          "overlap": 0.664828431372549
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5891438182971948,
+          "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv",
+          "overlap": 0.8732142857142857
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5860127617636148,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv",
+          "overlap": 0.8175757575757576
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5546936169366435,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd",
+          "overlap": 0.8257437765634487
+        },
+        {
+          "blocked": false,
+          "correlation": 0.36125111240832475,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+exd",
+          "overlap": 0.6835057821059038
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5369309823999601,
+          "name": "S4-Dh-p10-m4-J252+dv",
+          "overlap": 0.8475157053112508
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5409328330167441,
+          "name": "S4-Dh-p10-m4-J252+exd",
+          "overlap": 0.8520845231296402
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5999748046331058,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.8706088992974239
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5834362310493058,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd",
+          "overlap": 0.8726114649681529
+        },
+        {
+          "blocked": false,
+          "correlation": 0.659822151319738,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+dv",
+          "overlap": 0.8969194312796208
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5502282401153198,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+exd",
+          "overlap": 0.841250751653638
+        },
+        {
+          "blocked": false,
+          "correlation": 0.43663448960077855,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv",
+          "overlap": 0.4835566382460414
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4108311285792701,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd",
+          "overlap": 0.5003017501508751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6066505910887314,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv",
+          "overlap": 0.874043555032372
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5896298112680396,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd",
+          "overlap": 0.8747815958066395
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5910747609428687,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv",
+          "overlap": 0.7062726176115802
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6294850695259424,
+          "name": "S4-H1-p200-m4-L-f0+lm63top5wNu+dv",
+          "overlap": 0.8989086731763355
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6905672418821875,
+          "name": "S4-H4-p40-m3-L-f0+lm63top5wiv126+dv",
+          "overlap": 0.9223130841121495
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6465869244092721,
+          "name": "S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv",
+          "overlap": 0.8388654194327098
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5948222668854721,
+          "name": "S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv",
+          "overlap": 0.8723653395784543
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7025061428410316,
+          "name": "S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv",
+          "overlap": 0.9105450236966824
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6851525838795866,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd",
+          "overlap": 0.9206443914081146
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5628890386483283,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+          "overlap": 0.7068031306441902
+        },
+        {
+          "blocked": false,
+          "correlation": 0.654292269779921,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.8969194312796208
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6469842761238632,
+          "name": "S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv",
+          "overlap": 0.8969194312796208
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6606383898293995,
+          "name": "S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv",
+          "overlap": 0.8969194312796208
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5024954404852492,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv",
+          "overlap": 0.6265133171912833
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6078502357253168,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv",
+          "overlap": 0.7507471607890018
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5599272477176017,
+          "name": "S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv",
+          "overlap": 0.7124026363091671
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6321744377553917,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+          "overlap": 0.9004124926340601
+        },
+        {
+          "blocked": false,
+          "correlation": 0.582589451291943,
+          "name": "S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.8962536023054755
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5791009065947926,
+          "name": "S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.904243119266055
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6558305124022232,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv",
+          "overlap": 0.8962655601659751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6651618892581568,
+          "name": "S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+dv",
+          "overlap": 0.8432926829268292
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6336300684132886,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+          "overlap": 0.9004124926340601
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5665518193135789,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv",
+          "overlap": 0.833634719710669
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6262556256160069,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv",
+          "overlap": 0.8422636965683323
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6432315834938811,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv",
+          "overlap": 0.8717339667458432
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6671280817981347,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv",
+          "overlap": 0.8962655601659751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6650782950709063,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.9234844025897587
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6312382662074549,
+          "name": "S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv",
+          "overlap": 0.8962655601659751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7041335646318719,
+          "name": "S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv",
+          "overlap": 0.9129129129129129
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6409061046714669,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+          "overlap": 0.9197422378441711
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6776066203796514,
+          "name": "S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.9234844025897587
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5797231626840549,
+          "name": "S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv",
+          "overlap": 0.9136155606407322
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6607954271951714,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9234844025897587
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7063505145709615,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9231231231231232
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6860850373131547,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd",
+          "overlap": 0.9206443914081146
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6372424399726444,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd",
+          "overlap": 0.9197422378441711
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6061660878698513,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv",
+          "overlap": 0.9246171967020024
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6355173550058227,
+          "name": "S3-H1-N50-MN-L-f0+hy4+dm63a63top3wNu+dv",
+          "overlap": 0.9184652278177458
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6121810068967973,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.7411623726782505
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6510135355393754,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv",
+          "overlap": 0.9234844025897587
+        },
+        {
+          "blocked": false,
+          "correlation": 0.669689602763202,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9222156747200942
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7000397866171009,
+          "name": "S3-H1-N55-MN-L-f0+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9156193895870736
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7016503144733611,
+          "name": "S3-H1-NE45.50.55-MN-L-f0+xd+ea+dm63a63top3wNu+dv",
+          "overlap": 0.9290399522957663
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7113145061029745,
+          "name": "S3-H1-N50-MN-L-f0+ks+dm63a63top3wNu+dv",
+          "overlap": 0.9266547406082289
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6188660377741861,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top2wNu+dv",
+          "overlap": 0.8694074969770254
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6849388494608432,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9273579379027533
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6619710442880233,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv",
+          "overlap": 0.9268578115857227
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3885891415661881,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv",
+          "overlap": 0.7783161720169595
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7052725050236401,
+          "name": "S3-H1-N50-MN-L-f0+xd+nt15g2+dm63a63top3wNu+dv",
+          "overlap": 0.9129129129129129
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7101535861105426,
+          "name": "S3-H1-N50-MN-L-f0+xo+dm63a63top3wNu+dv",
+          "overlap": 0.9236686390532545
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6069969633463269,
+          "name": "S3-H1-N50-MN-L-f0+xd+rb126a63top3wNu+dv",
+          "overlap": 0.8557634278817139
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5749549888021502,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv",
+          "overlap": 0.8943661971830986
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6398300401548614,
+          "name": "S3-H1-N50-MN-L-f0+xd+ts5+dm63a63top3wNu+dv",
+          "overlap": 0.8702702702702703
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6589046349221395,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv",
+          "overlap": 0.8922439313203079
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5698970501311459,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv",
+          "overlap": 0.8202792956891317
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6871120265129733,
+          "name": "S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv",
+          "overlap": 0.8831405964698722
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6537418646274735,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv",
+          "overlap": 0.8831405964698722
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5885678443275582,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv",
+          "overlap": 0.8616018845700825
+        },
+        {
+          "blocked": false,
+          "correlation": 0.9602524418759246,
+          "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+          "overlap": 0.9596273291925466
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6895528889246921,
+          "name": "S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv",
+          "overlap": 0.9243243243243243
+        },
+        {
+          "blocked": false,
+          "correlation": 0.9117448760771245,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv",
+          "overlap": 0.9414957780458384
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6551255819069002,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv",
+          "overlap": 0.9213615023474179
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8948477644816171,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv",
+          "overlap": 0.9414957780458384
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8312175199298624,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv",
+          "overlap": 0.9511904761904761
+        },
+        {
+          "blocked": false,
+          "correlation": 0.9325711357745252,
+          "name": "S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv",
+          "overlap": 0.9414957780458384
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8876726747736248,
+          "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd",
+          "overlap": 0.9449877750611247
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8104219789703051,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+          "overlap": 0.936768149882904
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8069930831136038,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9511904761904761
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7963117046322482,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv",
+          "overlap": 0.9414893617021277
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7893041887005848,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+          "overlap": 0.936768149882904
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7035612922608407,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv",
+          "overlap": 0.9077291791491912
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7727794009535458,
+          "name": "S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9278290993071594
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8034894432197403,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv",
+          "overlap": 0.902665840049597
+        },
+        {
+          "blocked": false,
+          "correlation": 0.772135054072624,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv",
+          "overlap": 0.9241338112305855
+        },
+        {
+          "blocked": false,
+          "correlation": 0.681985218773315,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv",
+          "overlap": 0.8294334975369458
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8351061760220635,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9619631901840491
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8407122311571831,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv",
+          "overlap": 0.9393564356435643
+        },
+        {
+          "blocked": false,
+          "correlation": 0.848631474385403,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9515828677839852
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8054382209317453,
+          "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9416103257529195
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8368363585790035,
+          "name": "S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9391304347826087
+        },
+        {
+          "blocked": false,
+          "correlation": 0.832928368570541,
+          "name": "S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.929192546583851
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8368363585790035,
+          "name": "S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9391304347826087
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7856877312824055,
+          "name": "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.846583850931677
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8190103910293216,
+          "name": "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9391304347826087
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8169565290526318,
+          "name": "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9180708890180128
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8743313590213586,
+          "name": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9531442663378545
+        }
+      ],
+      "key": [
+        "A",
+        2,
+        "dv"
+      ],
+      "measure": 0.0,
+      "metrics": {
+        "full": {
+          "calendar_return": 21.603529411764704,
+          "dd": -15.905294117647058,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.129411764705884,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 21.59470588235294,
+            "ret_k_legacy_chain": 21.59974666
+          },
+          "original17": 52.41764705882353,
+          "sharpe": 1.228,
+          "sharpe_exact": 1.2278436894023659
+        },
+        "h1": {
+          "calendar_return": 21.53529411764706,
+          "dd": -13.581176470588234,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.423529411764704,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 21.54470588235294,
+            "ret_k_legacy_chain": 21.53213311
+          },
+          "original17": 49.199999999999996,
+          "sharpe": 0.998,
+          "sharpe_exact": 0.9975198492010388
+        },
+        "h2": {
+          "calendar_return": 21.691764705882353,
+          "dd": -8.724705882352941,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 11.676470588235293,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 21.664117647058823,
+            "ret_k_legacy_chain": 21.69277389
+          },
+          "original17": 46.91764705882353,
+          "sharpe": 1.749,
+          "sharpe_exact": 1.7485994873745516
+        },
+        "next": {
+          "calendar_return": 22.438823529411764,
+          "dd": -15.728823529411764,
+          "original17": 52.55294117647059,
+          "sharpe": 1.283,
+          "sharpe_exact": 1.2829926466039752
+        }
+      },
+      "num": 2684,
+      "pair_measure": 0.0,
+      "pair_passed": 8,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.06304347826086962,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.06413043478260876,
+          0.0,
+          0.0,
+          0.0033806626098715907
+        ],
+        "measure": 0.06413043478260876,
+        "passed": 2
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.4292500000000001,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.4908055555555557
+      },
+      "key": [
+        "A",
+        2,
+        "raw"
+      ],
+      "measure": 0.06413043478260876,
+      "metrics": {
+        "full": {
+          "calendar_return": 16.76058823529412,
+          "dd": -17.694117647058825,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.111764705882353,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 16.754117647058823,
+            "ret_k_legacy_chain": 16.75802851
+          },
+          "original17": 52.023529411764706,
+          "sharpe": 0.861,
+          "sharpe_exact": 0.86082868882615
+        },
+        "h1": {
+          "calendar_return": 19.691764705882356,
+          "dd": -13.99235294117647,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.4,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 19.698823529411765,
+            "ret_k_legacy_chain": 19.68732795
+          },
+          "original17": 49.04117647058824,
+          "sharpe": 0.876,
+          "sharpe_exact": 0.875921303388756
+        },
+        "h2": {
+          "calendar_return": 12.847647058823531,
+          "dd": -10.261764705882353,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 11.664705882352942,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 12.832941176470587,
+            "ret_k_legacy_chain": 12.84991597
+          },
+          "original17": 46.23529411764706,
+          "sharpe": 0.868,
+          "sharpe_exact": 0.8680686268611311
+        },
+        "next": {
+          "calendar_return": 17.581764705882353,
+          "dd": -17.497647058823528,
+          "original17": 52.205882352941174,
+          "sharpe": 0.915,
+          "sharpe_exact": 0.9154601840921808
+        }
+      },
+      "num": 2685,
+      "pair_measure": 0.06413043478260876,
+      "pair_passed": 6,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.012733829163849436,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.010480054090601754
+        ],
+        "measure": 0.010480054090601754,
+        "passed": 3
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 1.3618888888888891,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.892666666666667
+      },
+      "key": [
+        "W",
+        1,
+        "dv"
+      ],
+      "measure": 0.010480054090601754,
+      "metrics": {
+        "full": {
+          "calendar_return": 23.460588235294118,
+          "dd": -19.407647058823528,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.476470588235294,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 23.467058823529413,
+            "ret_k_legacy_chain": 23.47253666
+          },
+          "original17": 51.65294117647059,
+          "sharpe": 1.149,
+          "sharpe_exact": 1.148677117505424
+        },
+        "h1": {
+          "calendar_return": 22.368235294117646,
+          "dd": -15.900588235294117,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.382352941176471,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 22.415882352941175,
+            "ret_k_legacy_chain": 22.40280119
+          },
+          "original17": 48.98235294117647,
+          "sharpe": 0.892,
+          "sharpe_exact": 0.8917329208194703
+        },
+        "h2": {
+          "calendar_return": 24.918823529411764,
+          "dd": -10.498823529411764,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.611764705882353,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 24.88705882352941,
+            "ret_k_legacy_chain": 24.91997821
+          },
+          "original17": 49.33529411764706,
+          "sharpe": 1.657,
+          "sharpe_exact": 1.6571468931659155
+        },
+        "next": {
+          "calendar_return": 24.199411764705882,
+          "dd": -19.27823529411765,
+          "original17": 51.682352941176475,
+          "sharpe": 1.194,
+          "sharpe_exact": 1.1940649700385555
+        }
+      },
+      "num": 2686,
+      "pair_measure": 0.010480054090601754,
+      "pair_passed": 7,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.1271739130434783,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.14347826086956522,
+          0.0,
+          0.0,
+          0.01904439936894308
+        ],
+        "measure": 0.14347826086956522,
+        "passed": 2
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 1.3618888888888891,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.892666666666667
+      },
+      "key": [
+        "W",
+        1,
+        "raw"
+      ],
+      "measure": 0.14347826086956522,
+      "metrics": {
+        "full": {
+          "calendar_return": 17.994705882352942,
+          "dd": -21.371764705882352,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.476470588235294,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 18.003529411764706,
+            "ret_k_legacy_chain": 18.00773191
+          },
+          "original17": 51.205882352941174,
+          "sharpe": 0.788,
+          "sharpe_exact": 0.7883215387929646
+        },
+        "h1": {
+          "calendar_return": 20.156470588235294,
+          "dd": -16.132941176470588,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.382352941176471,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 20.20235294117647,
+            "ret_k_legacy_chain": 20.19056352
+          },
+          "original17": 48.752941176470586,
+          "sharpe": 0.763,
+          "sharpe_exact": 0.7633342200854689
+        },
+        "h2": {
+          "calendar_return": 15.113529411764706,
+          "dd": -12.913529411764706,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.611764705882353,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 15.094117647058825,
+            "ret_k_legacy_chain": 15.11408341
+          },
+          "original17": 48.65294117647059,
+          "sharpe": 0.852,
+          "sharpe_exact": 0.852174027644446
+        },
+        "next": {
+          "calendar_return": 18.716470588235296,
+          "dd": -21.139411764705883,
+          "original17": 51.258823529411764,
+          "sharpe": 0.832,
+          "sharpe_exact": 0.8320638045897787
+        }
+      },
+      "num": 2687,
+      "pair_measure": 0.14347826086956522,
+      "pair_passed": 6,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.012733829163849436,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.014987604237097118
+        ],
+        "measure": 0.014987604237097118,
+        "passed": 3
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.6809444444444446,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.7425000000000002
+      },
+      "key": [
+        "W",
+        2,
+        "dv"
+      ],
+      "measure": 0.014987604237097118,
+      "metrics": {
+        "full": {
+          "calendar_return": 23.060588235294116,
+          "dd": -17.998235294117645,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.411764705882353,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 23.06058823529412,
+            "ret_k_legacy_chain": 23.0659712
+          },
+          "original17": 51.41764705882353,
+          "sharpe": 1.201,
+          "sharpe_exact": 1.2006837504991066
+        },
+        "h1": {
+          "calendar_return": 21.945882352941176,
+          "dd": -15.184117647058823,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.670588235294119,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 21.978235294117646,
+            "ret_k_legacy_chain": 21.96540952
+          },
+          "original17": 48.57647058823529,
+          "sharpe": 0.914,
+          "sharpe_exact": 0.9137026177713404
+        },
+        "h2": {
+          "calendar_return": 24.545882352941174,
+          "dd": -9.507058823529412,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.070588235294117,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 24.51235294117647,
+            "ret_k_legacy_chain": 24.54477669
+          },
+          "original17": 49.358823529411765,
+          "sharpe": 1.817,
+          "sharpe_exact": 1.816683952896192
+        },
+        "next": {
+          "calendar_return": 24.01764705882353,
+          "dd": -17.835882352941177,
+          "original17": 51.38823529411765,
+          "sharpe": 1.26,
+          "sharpe_exact": 1.2604363880348404
+        }
+      },
+      "num": 2688,
+      "pair_measure": 0.014987604237097118,
+      "pair_passed": 7,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.1271739130434783,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.1108695652173914,
+          0.0,
+          0.0,
+          0.022650439486139373
+        ],
+        "measure": 0.1108695652173914,
+        "passed": 2
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.6809444444444446,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.7425000000000002
+      },
+      "key": [
+        "W",
+        2,
+        "raw"
+      ],
+      "measure": 0.1108695652173914,
+      "metrics": {
+        "full": {
+          "calendar_return": 17.568823529411763,
+          "dd": -19.922941176470587,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.411764705882353,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 17.570588235294117,
+            "ret_k_legacy_chain": 17.57468968
+          },
+          "original17": 51.01764705882353,
+          "sharpe": 0.818,
+          "sharpe_exact": 0.8178867827117675
+        },
+        "h1": {
+          "calendar_return": 19.508235294117647,
+          "dd": -15.526470588235293,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.670588235294119,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 19.53882352941176,
+            "ret_k_legacy_chain": 19.52742132
+          },
+          "original17": 48.34705882352941,
+          "sharpe": 0.767,
+          "sharpe_exact": 0.7674507744220531
+        },
+        "h2": {
+          "calendar_return": 14.98235294117647,
+          "dd": -11.409411764705883,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.070588235294117,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 14.96235294117647,
+            "ret_k_legacy_chain": 14.98214441
+          },
+          "original17": 48.71176470588235,
+          "sharpe": 0.941,
+          "sharpe_exact": 0.9409178847698682
+        },
+        "next": {
+          "calendar_return": 18.508823529411764,
+          "dd": -19.745882352941177,
+          "original17": 50.99411764705882,
+          "sharpe": 0.877,
+          "sharpe_exact": 0.8767529202397821
+        }
+      },
+      "num": 2689,
+      "pair_measure": 0.1108695652173914,
+      "pair_passed": 6,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.0059725039441064585,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.006310570205093645
+        ],
+        "measure": 0.006310570205093645,
+        "passed": 3
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 1.2202222222222225,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.7510000000000003
+      },
+      "key": [
+        "X",
+        1,
+        "dv"
+      ],
+      "measure": 0.006310570205093645,
+      "metrics": {
+        "full": {
+          "calendar_return": 24.985294117647058,
+          "dd": -17.448823529411765,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.570588235294117,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 24.98705882352941,
+            "ret_k_legacy_chain": 24.99289147
+          },
+          "original17": 51.870588235294115,
+          "sharpe": 1.276,
+          "sharpe_exact": 1.2760216292114694
+        },
+        "h1": {
+          "calendar_return": 25.143529411764707,
+          "dd": -14.723529411764707,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.547058823529412,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 25.18470588235294,
+            "ret_k_legacy_chain": 25.17000892
+          },
+          "original17": 49.28823529411765,
+          "sharpe": 1.071,
+          "sharpe_exact": 1.0705669976265222
+        },
+        "h2": {
+          "calendar_return": 24.77764705882353,
+          "dd": -10.058823529411764,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.458823529411765,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 24.744117647058825,
+            "ret_k_legacy_chain": 24.77684796
+          },
+          "original17": 49.05294117647059,
+          "sharpe": 1.709,
+          "sharpe_exact": 1.7086051164975111
+        },
+        "next": {
+          "calendar_return": 25.628235294117648,
+          "dd": -17.35705882352941,
+          "original17": 51.911764705882355,
+          "sharpe": 1.316,
+          "sharpe_exact": 1.3160010413155379
+        }
+      },
+      "num": 2690,
+      "pair_measure": 0.006310570205093645,
+      "pair_passed": 7,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.02368546119097318,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.014762226729772418
+        ],
+        "measure": 0.014762226729772418,
+        "passed": 3
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 0.5307777777777779,
+        "T_native": 1.2202222222222225,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.7510000000000003
+      },
+      "key": [
+        "X",
+        1,
+        "raw"
+      ],
+      "measure": 0.014762226729772418,
+      "metrics": {
+        "full": {
+          "calendar_return": 19.901764705882353,
+          "dd": -19.44,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.570588235294117,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 19.902941176470588,
+            "ret_k_legacy_chain": 19.90758706
+          },
+          "original17": 51.42941176470588,
+          "sharpe": 0.932,
+          "sharpe_exact": 0.9320800612430361
+        },
+        "h1": {
+          "calendar_return": 22.907647058823528,
+          "dd": -14.942352941176472,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.547058823529412,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 22.94764705882353,
+            "ret_k_legacy_chain": 22.93425558
+          },
+          "original17": 49.05882352941177,
+          "sharpe": 0.938,
+          "sharpe_exact": 0.9383954909576581
+        },
+        "h2": {
+          "calendar_return": 15.89529411764706,
+          "dd": -12.142941176470588,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.458823529411765,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 15.874117647058824,
+            "ret_k_legacy_chain": 15.89511516
+          },
+          "original17": 48.38823529411765,
+          "sharpe": 0.948,
+          "sharpe_exact": 0.948157932063583
+        },
+        "next": {
+          "calendar_return": 20.529411764705884,
+          "dd": -19.284705882352938,
+          "original17": 51.5,
+          "sharpe": 0.971,
+          "sharpe_exact": 0.9707269107866093
+        }
+      },
+      "num": 2691,
+      "pair_measure": 0.014762226729772418,
+      "pair_passed": 7,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.0059725039441064585,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.005634437683119272
+        ],
+        "measure": 0.005634437683119272,
+        "passed": 3
+      },
+      "eligible": true,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.6101111111111113,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.6716666666666669
+      },
+      "historical_overlap": [
+        {
+          "blocked": false,
+          "correlation": 0.6140936870666307,
+          "name": "S3-H1-N100-MN-L-f0",
+          "overlap": 0.929593589009731
+        },
+        {
+          "blocked": false,
+          "correlation": 0.601106917716948,
+          "name": "S4-D-p10-m4-L-own",
+          "overlap": 0.8977727013135351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5992948196857556,
+          "name": "S3-D-N20-MN-L-f0",
+          "overlap": 0.9159090909090909
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6191269993990771,
+          "name": "S3-G-L",
+          "overlap": 0.9263698630136986
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6026459126106711,
+          "name": "S4-G-L",
+          "overlap": 0.9233825198637912
+        },
+        {
+          "blocked": false,
+          "correlation": 0.570345586531158,
+          "name": "S3-H1-N25-MN-L-f0",
+          "overlap": 0.927594070695553
+        },
+        {
+          "blocked": false,
+          "correlation": 0.2847326406552936,
+          "name": "S4-H4-p40-m3-L-f0+prof252",
+          "overlap": 0.9274700171330669
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6149101596663799,
+          "name": "S3-H1-N100-MN2-L-f0+top4wNu",
+          "overlap": 0.8612121212121212
+        },
+        {
+          "blocked": false,
+          "correlation": 0.2339832011028342,
+          "name": "S4-H4-p40-m3-L-f0+prof252+time20",
+          "overlap": 0.9128205128205128
+        },
+        {
+          "blocked": false,
+          "correlation": 0.43047723973457414,
+          "name": "S3-H1-N25-MN2-Ibb",
+          "overlap": 0.9220261809903244
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3518764943926413,
+          "name": "S4-H4-p40-m3-Ibb",
+          "overlap": 0.9235127478753541
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5697247581590705,
+          "name": "S3-H1-N200-MN-J252",
+          "overlap": 0.8578767123287672
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5557155971065423,
+          "name": "S4-Dh-p10-m4-J252",
+          "overlap": 0.8589377498572245
+        },
+        {
+          "blocked": false,
+          "correlation": 0.715870600933732,
+          "name": "S3-H1-N50-MN-L-f0+lm63top3wNu",
+          "overlap": 0.9224343675417661
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5866668920348369,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu",
+          "overlap": 0.8313397129186603
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5643024981174212,
+          "name": "S3-H1-N50-MN-L-f0+dm3wNu",
+          "overlap": 0.8
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5227066682161744,
+          "name": "S4-H4-p40-m3-L-f0+dm3wNu",
+          "overlap": 0.7665094339622641
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6794352521590203,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu",
+          "overlap": 0.9087677725118484
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3751568324798444,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu",
+          "overlap": 0.6686783343391671
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4765589656433132,
+          "name": "S3-H1-N50-MN-L-f0+sw200top3wNu",
+          "overlap": 0.8439716312056738
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3909074896172834,
+          "name": "S4-H4-p40-m3-L-f0+sw200top2wNu",
+          "overlap": 0.7694575471698113
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6206095003792966,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu",
+          "overlap": 0.8690690690690691
+        },
+        {
+          "blocked": false,
+          "correlation": 0.585869092770169,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu",
+          "overlap": 0.8132132132132132
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5169568431394913,
+          "name": "S3-H1-N50-MN-L-f0+lm126top2wNu",
+          "overlap": 0.8335343787696019
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5477482041276717,
+          "name": "S4-H1-p200-m4-L-f0+lm63top2wNu",
+          "overlap": 0.824014125956445
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6651230441502367,
+          "name": "S3-H1-N100-MN-L-f0+lm63top3wNu",
+          "overlap": 0.9058269570335491
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6633704093616336,
+          "name": "S4-H1-p100-m6-L-f0+lm63top3wNu",
+          "overlap": 0.9081209247184351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5710387700748832,
+          "name": "S3-H1-N100-MN-L-f0+ew63_126top2wNu",
+          "overlap": 0.8819729888432178
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5551030337076958,
+          "name": "S4-H1-ensP2-L-f0+lm63top2wNu",
+          "overlap": 0.8395784543325527
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5179275469324452,
+          "name": "S3-H1-N50-MN-L-f0+cs200top2wNu+r7",
+          "overlap": 0.6980676328502415
+        },
+        {
+          "blocked": false,
+          "correlation": 0.45580341268249314,
+          "name": "S4-H1-p200-m4-L-f0+cs200top2wNu",
+          "overlap": 0.6732377538829152
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5895665217291629,
+          "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu",
+          "overlap": 0.8828775267538644
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5722394757698858,
+          "name": "S3-H1-N100-MN-L-f0+lm126top3wNu",
+          "overlap": 0.8847058823529412
+        },
+        {
+          "blocked": false,
+          "correlation": 0.612708042093783,
+          "name": "S4-H1-p200-m4-L-f0+lm63top3wNu",
+          "overlap": 0.8774795799299884
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7188285951511727,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu",
+          "overlap": 0.9224343675417661
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6167216743304116,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu",
+          "overlap": 0.8757292882147024
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6402023332714337,
+          "name": "S3-H1-N100-MN-L-f0+sq50+lm63top3wNu",
+          "overlap": 0.8617838157117543
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4527498322347953,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu",
+          "overlap": 0.4821967410983706
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6062933244107627,
+          "name": "S3-H1-N50-MN-L-f0+ev63top2wNu",
+          "overlap": 0.8396396396396396
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5308510023615409,
+          "name": "S4-H1-p200-m4-L-f0+ev63top3wNu",
+          "overlap": 0.842781998831093
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5639615039310424,
+          "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu",
+          "overlap": 0.6628189550425273
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6227560837165177,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu",
+          "overlap": 0.8791788856304985
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5655689377293838,
+          "name": "S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu",
+          "overlap": 0.8943661971830986
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3242073306400832,
+          "name": "S3i-H1-k1-D5-L-cb+lm63top3wNu",
+          "overlap": 0.27968176254589966
+        },
+        {
+          "blocked": false,
+          "correlation": 0.07947903295193996,
+          "name": "S4i-H1-p50-m3-L-ev+lm63top3wNu",
+          "overlap": 0.1739915713425647
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7275712574425519,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.9224343675417661
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6935783195940393,
+          "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.9081209247184351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7135907613001642,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dvs",
+          "overlap": 0.9257719714964371
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6804750188269217,
+          "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs",
+          "overlap": 0.9105882352941177
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7070392343161134,
+          "name": "S3-H1-N50-MN-L-f0+lm63top3wNu+exd",
+          "overlap": 0.9233966745843231
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6725062487530914,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+exd",
+          "overlap": 0.9088235294117647
+        },
+        {
+          "blocked": false,
+          "correlation": 0.43084051308892934,
+          "name": "S3-H1-N50-MN-L-f0+lm63top1wNu+dv",
+          "overlap": 0.7214805825242718
+        },
+        {
+          "blocked": false,
+          "correlation": 0.3816575313953065,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+dv",
+          "overlap": 0.6686783343391671
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6272172996530223,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu+dv",
+          "overlap": 0.8690690690690691
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5942754021487852,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+dv",
+          "overlap": 0.8313397129186603
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5744946966091016,
+          "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu+dv",
+          "overlap": 0.6628189550425273
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5978044389623994,
+          "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv",
+          "overlap": 0.8828775267538644
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5920150890831083,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv",
+          "overlap": 0.8132132132132132
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5550160740787614,
+          "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd",
+          "overlap": 0.818018018018018
+        },
+        {
+          "blocked": false,
+          "correlation": 0.36929150150135565,
+          "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+exd",
+          "overlap": 0.6803377563329313
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5581238295296636,
+          "name": "S4-Dh-p10-m4-J252+dv",
+          "overlap": 0.8589377498572245
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5624821898074519,
+          "name": "S4-Dh-p10-m4-J252+exd",
+          "overlap": 0.863506567675614
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6239572311362531,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv",
+          "overlap": 0.8757292882147024
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6095190307486523,
+          "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd",
+          "overlap": 0.8787528868360277
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6883705703310004,
+          "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+dv",
+          "overlap": 0.9087677725118484
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5529202693630069,
+          "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+exd",
+          "overlap": 0.8421996413628213
+        },
+        {
+          "blocked": false,
+          "correlation": 0.46029849201767714,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv",
+          "overlap": 0.4821967410983706
+        },
+        {
+          "blocked": false,
+          "correlation": 0.4377120326538707,
+          "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd",
+          "overlap": 0.5023980815347722
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6300596871341979,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv",
+          "overlap": 0.8791788856304985
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6156357036416795,
+          "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd",
+          "overlap": 0.8798607080673244
+        },
+        {
+          "blocked": false,
+          "correlation": 0.613261947482489,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv",
+          "overlap": 0.7111111111111111
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6479477718056338,
+          "name": "S4-H1-p200-m4-L-f0+lm63top5wNu+dv",
+          "overlap": 0.9071100917431193
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7049511503006558,
+          "name": "S4-H4-p40-m3-L-f0+lm63top5wiv126+dv",
+          "overlap": 0.9339953271028038
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6786040335190244,
+          "name": "S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv",
+          "overlap": 0.8498190591073582
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6193330052179332,
+          "name": "S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv",
+          "overlap": 0.8774795799299884
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7217360323578996,
+          "name": "S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv",
+          "overlap": 0.92239336492891
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7104522499609527,
+          "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd",
+          "overlap": 0.9233966745843231
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5870222579637235,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+          "overlap": 0.7054958183990442
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6809934854824532,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.9087677725118484
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6736596292921878,
+          "name": "S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv",
+          "overlap": 0.9087677725118484
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6889430155946255,
+          "name": "S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv",
+          "overlap": 0.9087677725118484
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5017204276557341,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv",
+          "overlap": 0.6258258258258258
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6282751443549328,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv",
+          "overlap": 0.7553571428571428
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5863261307732031,
+          "name": "S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv",
+          "overlap": 0.7171837708830548
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6610563368952191,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+          "overlap": 0.9088235294117647
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6115870701298293,
+          "name": "S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.9077809798270894
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6053461814218072,
+          "name": "S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv",
+          "overlap": 0.9157110091743119
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6821760918725229,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv",
+          "overlap": 0.9081209247184351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6923981165330995,
+          "name": "S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+dv",
+          "overlap": 0.8408953418027828
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6621517204587394,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+          "overlap": 0.9088235294117647
+        },
+        {
+          "blocked": false,
+          "correlation": 0.5706313060257612,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv",
+          "overlap": 0.8313397129186603
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6520116570540148,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv",
+          "overlap": 0.8531889290012034
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6715481325753199,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv",
+          "overlap": 0.8836104513064132
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6870691901651395,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv",
+          "overlap": 0.9081209247184351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6941666069558785,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.935256032960565
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6558277646793375,
+          "name": "S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv",
+          "overlap": 0.9081209247184351
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7267930190226262,
+          "name": "S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv",
+          "overlap": 0.912291169451074
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6725895461223382,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+          "overlap": 0.9280701754385965
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7029740816502534,
+          "name": "S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.935256032960565
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6113873033358974,
+          "name": "S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv",
+          "overlap": 0.9250572082379863
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6885608990151516,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv",
+          "overlap": 0.935256032960565
+        },
+        {
+          "blocked": false,
+          "correlation": 0.727232541160616,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9224343675417661
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7100629734355502,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd",
+          "overlap": 0.9233966745843231
+        },
+        {
+          "blocked": false,
+          "correlation": 0.667233804657917,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd",
+          "overlap": 0.9280701754385965
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6185820180128764,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv",
+          "overlap": 0.9329805996472663
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6466499249166949,
+          "name": "S3-H1-N50-MN-L-f0+hy4+dm63a63top3wNu+dv",
+          "overlap": 0.9178082191780822
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6342606635443075,
+          "name": "S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv",
+          "overlap": 0.7510472770795931
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6870112800092845,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv",
+          "overlap": 0.935256032960565
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6978438915787852,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv",
+          "overlap": 0.934001178550383
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7222097055764978,
+          "name": "S3-H1-N55-MN-L-f0+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9184038117927338
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7232933767184733,
+          "name": "S3-H1-NE45.50.55-MN-L-f0+xd+ea+dm63a63top3wNu+dv",
+          "overlap": 0.9317507418397626
+        },
+        {
+          "blocked": false,
+          "correlation": 0.731868077698178,
+          "name": "S3-H1-N50-MN-L-f0+ks+dm63a63top3wNu+dv",
+          "overlap": 0.928232502965599
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6186892559798849,
+          "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top2wNu+dv",
+          "overlap": 0.8690690690690691
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7094212507134096,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv",
+          "overlap": 0.9390743995313415
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6879789729283313,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv",
+          "overlap": 0.938560561732007
+        },
+        {
+          "blocked": false,
+          "correlation": 0.38950855187723643,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv",
+          "overlap": 0.7785800240673887
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7262886381692648,
+          "name": "S3-H1-N50-MN-L-f0+xd+nt15g2+dm63a63top3wNu+dv",
+          "overlap": 0.912291169451074
+        },
+        {
+          "blocked": false,
+          "correlation": 0.731079161478034,
+          "name": "S3-H1-N50-MN-L-f0+xo+dm63a63top3wNu+dv",
+          "overlap": 0.9275191514437242
+        },
+        {
+          "blocked": false,
+          "correlation": 0.608914966571233,
+          "name": "S3-H1-N50-MN-L-f0+xd+rb126a63top3wNu+dv",
+          "overlap": 0.856628674265147
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6116700726263542,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv",
+          "overlap": 0.9049853372434018
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6668186437258541,
+          "name": "S3-H1-N50-MN-L-f0+xd+ts5+dm63a63top3wNu+dv",
+          "overlap": 0.869928400954654
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6877125706334866,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv",
+          "overlap": 0.8973451327433628
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6022718332479552,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv",
+          "overlap": 0.8313106796116505
+        },
+        {
+          "blocked": false,
+          "correlation": 0.711301066309713,
+          "name": "S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv",
+          "overlap": 0.8804347826086957
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6748582694164033,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv",
+          "overlap": 0.8804347826086957
+        },
+        {
+          "blocked": false,
+          "correlation": 0.614050349688416,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv",
+          "overlap": 0.872277810476751
+        },
+        {
+          "blocked": false,
+          "correlation": 0.9638034781989165,
+          "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+          "overlap": 0.9478527607361963
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6940736966289158,
+          "name": "S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv",
+          "overlap": 0.9236276849642004
+        },
+        {
+          "blocked": false,
+          "correlation": 0.921765943030103,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv",
+          "overlap": 0.943011397720456
+        },
+        {
+          "blocked": false,
+          "correlation": 0.6662704005546528,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv",
+          "overlap": 0.9330985915492958
+        },
+        {
+          "blocked": false,
+          "correlation": 0.910249294939174,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv",
+          "overlap": 0.943011397720456
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8659121438008802,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv",
+          "overlap": 0.9630952380952381
+        },
+        {
+          "blocked": false,
+          "correlation": 0.9410775730710889,
+          "name": "S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv",
+          "overlap": 0.943011397720456
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8901104882793889,
+          "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd",
+          "overlap": 0.945321992709599
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8240683371019477,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+          "overlap": 0.9484777517564403
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8507782723873442,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9630952380952381
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8290606798668955,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv",
+          "overlap": 0.9533096926713948
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8090241716409109,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+          "overlap": 0.9484777517564403
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7178649434356529,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv",
+          "overlap": 0.9128358208955224
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8100671534929793,
+          "name": "S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9393764434180139
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8324897632367972,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv",
+          "overlap": 0.8950920245398774
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8144756023397287,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv",
+          "overlap": 0.9360812425328554
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7050132410136641,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv",
+          "overlap": 0.8215590742996346
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8807150069792266,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9742331288343559
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8241784293112314,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv",
+          "overlap": 0.9349693251533743
+        },
+        {
+          "blocked": false,
+          "correlation": 0.824783367131575,
+          "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9411042944785276
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8483364264870822,
+          "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "overlap": 0.9503067484662576
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7955523346432054,
+          "name": "S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9276073619631902
+        },
+        {
+          "blocked": false,
+          "correlation": 0.786742677797568,
+          "name": "S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9177914110429448
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7955523346432054,
+          "name": "S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9276073619631902
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7124542661744544,
+          "name": "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.8361963190184049
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7557902675841016,
+          "name": "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9276073619631902
+        },
+        {
+          "blocked": false,
+          "correlation": 0.7806305428075349,
+          "name": "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9263341067285383
+        },
+        {
+          "blocked": false,
+          "correlation": 0.8255403747153054,
+          "name": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+          "overlap": 0.9450884685784015
+        }
+      ],
+      "key": [
+        "X",
+        2,
+        "dv"
+      ],
+      "measure": 0.005634437683119272,
+      "metrics": {
+        "full": {
+          "calendar_return": 23.82294117647059,
+          "dd": -17.084117647058825,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.958823529411765,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 23.820588235294117,
+            "ret_k_legacy_chain": 23.8261486
+          },
+          "original17": 51.90588235294118,
+          "sharpe": 1.264,
+          "sharpe_exact": 1.2638516083901896
+        },
+        "h1": {
+          "calendar_return": 23.334117647058825,
+          "dd": -14.774117647058823,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.25294117647059,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 23.363529411764706,
+            "ret_k_legacy_chain": 23.34989523
+          },
+          "original17": 49.09411764705882,
+          "sharpe": 1.002,
+          "sharpe_exact": 1.0017334049696527
+        },
+        "h2": {
+          "calendar_return": 24.474117647058822,
+          "dd": -9.308823529411764,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.5,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 24.441764705882353,
+            "ret_k_legacy_chain": 24.47409509
+          },
+          "original17": 49.32941176470588,
+          "sharpe": 1.85,
+          "sharpe_exact": 1.8498723450699317
+        },
+        "next": {
+          "calendar_return": 24.732941176470586,
+          "dd": -16.898235294117647,
+          "original17": 51.970588235294116,
+          "sharpe": 1.321,
+          "sharpe_exact": 1.3207889401795425
+        }
+      },
+      "num": 2692,
+      "pair_measure": 0.005634437683119272,
+      "pair_passed": 7,
+      "physical_trade_count": null
+    },
+    {
+      "K": 0.02368546119097318,
+      "S3_goals": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4_goals": {
+        "lags": [
+          0.03260869565217394,
+          0.0,
+          0.0,
+          0.013409961685823809
+        ],
+        "measure": 0.03260869565217394,
+        "passed": 2
+      },
+      "eligible": false,
+      "fees": {
+        "D_native": 1.0615555555555558,
+        "T_native": 0.6101111111111113,
+        "per_portfolio_divisor": 17,
+        "total_native": 1.6716666666666669
+      },
+      "key": [
+        "X",
+        2,
+        "raw"
+      ],
+      "measure": 0.03260869565217394,
+      "metrics": {
+        "full": {
+          "calendar_return": 18.521764705882354,
+          "dd": -18.90705882352941,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.958823529411765,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 18.52058823529412,
+            "ret_k_legacy_chain": 18.52491144
+          },
+          "original17": 51.5,
+          "sharpe": 0.89,
+          "sharpe_exact": 0.890431810508557
+        },
+        "h1": {
+          "calendar_return": 20.881764705882354,
+          "dd": -15.147647058823528,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 13.25294117647059,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 20.908823529411762,
+            "ret_k_legacy_chain": 20.89662184
+          },
+          "original17": 48.86470588235294,
+          "sharpe": 0.854,
+          "sharpe_exact": 0.8542150136353504
+        },
+        "h2": {
+          "calendar_return": 15.372941176470587,
+          "dd": -10.998235294117647,
+          "legacy_diagnostics": {
+            "capital_entry_mass_tpy252": 12.5,
+            "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+            "ret252": 15.351764705882355,
+            "ret_k_legacy_chain": 15.37207128
+          },
+          "original17": 48.699999999999996,
+          "sharpe": 0.994,
+          "sharpe_exact": 0.9942083805573164
+        },
+        "next": {
+          "calendar_return": 19.415294117647058,
+          "dd": -18.707647058823532,
+          "original17": 51.57058823529412,
+          "sharpe": 0.947,
+          "sharpe_exact": 0.9465439737391005
+        }
+      },
+      "num": 2693,
+      "pair_measure": 0.03260869565217394,
+      "pair_passed": 6,
+      "physical_trade_count": null
+    }
+  ],
+  "public_GO": false,
+  "queues": {
+    "A": [
+      [
+        "A",
+        2,
+        "dv"
+      ],
+      [
+        "A",
+        1,
+        "dv"
+      ]
+    ],
+    "W": [],
+    "X": [
+      [
+        "X",
+        2,
+        "dv"
+      ]
+    ]
+  },
+  "reads": [
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "126b842e23a498bf28e5774f8c99323ac91ba7c7ea6a01c6078fa6bfbbbfdb91"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "rows": 29995,
+      "sha256": "22fc2bb206f7e0d3a0c63ba56be14af8d76d05914358fbc6972a90b6ebca7551"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "2bc7df04397e4c0dfb21b5b55b3b44cb0904c0afaa79582eaf66ace7cacf03f7"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50/daily.parquet",
+      "rows": 29995,
+      "sha256": "92f46f74812e69a35d38fdf06995a58471225448db1a1fc18487a493525ed7cf"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0"
+    },
+    {
+      "kind": "component",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+      "rows": 29995,
+      "sha256": "8a8cb0fe80cda4f257d54c1080c90b406e44655c4c2460f6a6e8badd0af3e11e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0/daily.parquet",
+      "rows": 29995,
+      "sha256": "208b97ec5eea1f9c9c923caa73c9a6180f6c3adb905d910cb0530d02ff3ec465"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-D-p10-m4-L-own/daily.parquet",
+      "rows": 29995,
+      "sha256": "ef80c0cdc6ccb5d64348b78d65d17b9201030338e68b0066bebc0faed172d6ad"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-D-N20-MN-L-f0/daily.parquet",
+      "rows": 29995,
+      "sha256": "2dad4700460e8865c49c5c388c77ac9c6d79233a51a2e539128295eb4084d94c"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-G-L/daily.parquet",
+      "rows": 29995,
+      "sha256": "4343c609525880b97334dc48e27e31e94412203ffc3d23cb4b17abc6f11940e4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-G-L/daily.parquet",
+      "rows": 29995,
+      "sha256": "18df092ced37d913603f89302b78ee4254b6ba6aded491da438ce8edc2b4b341"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N25-MN-L-f0/daily.parquet",
+      "rows": 29995,
+      "sha256": "cf85a0014fb146f3c799905187c0057eadbd9ae17d73b5efc2d4e9b6b106870f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252/daily.parquet",
+      "rows": 29995,
+      "sha256": "a0cfca6ef665efa3f338dc2bbbd11acac3e3acd6288f59a36f6fc80d9691dc75"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN2-L-f0+top4wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "ea6e32ff5d692fa65453dd21f5286dc523f79530db0cdf5978b75f8e7df33d93"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252+time20/daily.parquet",
+      "rows": 29995,
+      "sha256": "ae2a71a0bab8aa767393b73645e4336ae69baff29d3e0260fc9a97bbd6ff3cf4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N25-MN2-Ibb/daily.parquet",
+      "rows": 29995,
+      "sha256": "15c176263570076495599c69d101ee3b6acd14990284074e025fa62c10cb4d96"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-Ibb/daily.parquet",
+      "rows": 29995,
+      "sha256": "3e6188e009cd9904fff2bead13523507e6c30cfd52c8a674ef66661cc9ffbc51"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N200-MN-J252/daily.parquet",
+      "rows": 29995,
+      "sha256": "4b795787a7e5484c6a19586041ccd74cfe6255ef786aeb4d5839846ad8d03cdc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252/daily.parquet",
+      "rows": 29995,
+      "sha256": "23279db20ac6b0ab697fad32ba3fba3c38546a74aacb306825402d2594c10747"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "6dfca407ee9c6219afe73a48d29e7dc6d81377e05e1ee048c8834f85f2008086"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "0b1f6ec0cc087b1cfb33d07bbbbacfbe33f59f0bedc70ab7cf77887b974b89f6"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "2771e5d16f91277819d09773b7dd71237d85711c036fdc613045d3c11977b4ad"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "f965579972f6e17ae8c51c0632f67967eca734bd12de95a04c76b9183d92520c"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "9dae2fb26917ea27602804b5137d4e1c1eec8b52afe442887a6833e81b57078c"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "097372aca6e8c21849ec7720efaf38e3ac23ac352f8141af19adb20d8b244ac2"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+sw200top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "1ba0cb883518d5e8535d59e6444dbc3357ab8a28c31abe9e49a656cbadf76be4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sw200top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "a03df505ea0755577707e0309ce8072eb14dceec1edd0f46104458d4befa69b0"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm63a63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "f6cdf66bbba584e97a946aea160beef529fe62122803aacdcea8e7587772dd7e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "180ef4ddd62d34f1a6833994055bdd007c6c7dae73df266d9df8feb70bff6517"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+lm126top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "9047b7c53e32372be432733e46723c6b41dd5cd8e361eba4b3521dc210be4f94"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "36a910c0fc21b4528a515abeeb3753a6d3f28ea798bb2bdc0e9fa91c4c551ff8"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "744f971ee5cdd4201ddd769f0fa2fd0bc069c76544148bbe49d543a017617f40"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p100-m6-L-f0+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "377d7e5715d27f10c7a2fc71b9f818eb00b7e63e2f0be1d822ab4f3bd5534023"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+ew63_126top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "c04c49e988568db03d3f7ae0d699bfe200fc953a7a904dce41060a1ece33282e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-ensP2-L-f0+lm63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "c96eab125698a9746b58a9638c9196a9f27ecc0ffa267b484d4353c9d13de755"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+cs200top2wNu+r7/daily.parquet",
+      "rows": 29995,
+      "sha256": "4c2748e90c3cd1634361ab0e8c6f9bb62fc07a28434a06daad71edba51bbc5d2"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cs200top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "10fc3fbf766c21af5fac8b1de7e43e68040ec50848e2af0ca60c8d3f85023bc6"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "9390102615054976cf769164e07cb29ee6c3bfa18f3244007606bc1b116279ec"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+lm126top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "72bdc71f6f04e2167388d16c8ca6ed2bc0bce976c11dcc0a372c9345add417ad"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "b13d9de9abd480ffdb7a088d5e7238c1ff0c16cb6c1fe7e32be675e806a5da3f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm63a63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "4f59b329c8122d0309064358ebcfc6c7b92f73bb2da108e6226be98ea2ffb746"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "f4ca44d5ac47d828d5825ff1a5c058501c23d0891d1084c9966f458cbec62fbd"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+sq50+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "24e1fa20ae3aeffc8539b16aa63fed5b5279305899131b23f372ff87d76d29ca"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "57e6a44c572d08e498c5d399fa69fbb7a7f942ec73bc23f4563b4531c83bcbab"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+ev63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "50a40d815ff4fa49d51f5d62b34738e16c726f2ed74a436982e7117342102a9d"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+ev63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "de5b9c0321081719d748d9e5870e7d1de45a1ffe85cfac5fe89167d6e29f668f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "e0c8991a41b96198ea1511fa840fb4b19962cbb7508f3086a2cab5fb149037e7"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "d9cbf2a10421ee6e0915a3efd9a16a3a2ec64f94662c9f08379ab8ac0ac37b80"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "052380680db254ee3a8c62c164e6d18cad97157f5a47c38c8af1c9cce5b53ba1"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3i-H1-k1-D5-L-cb+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "69b044a3a3e757a3ba87fafd2cdddfc85c6f30a7eeaf074f0ad42d052177a697"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4i-H1-p50-m3-L-ev+lm63top3wNu/daily.parquet",
+      "rows": 29995,
+      "sha256": "518792cf852a49507482144658e78b9d7257820e5a72a2640ab506a3d3ad6790"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "1740231134bb656665e522e21bf80f24b6d2e6639c34f3e7644e132b3644a3dc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "0fce7db8ceb3f1b1389c52e3c331c53a1213efc390aa4f6e6093ce6a847853e9"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm63a63top3wNu+dvs/daily.parquet",
+      "rows": 29995,
+      "sha256": "24b9154a95aca1d961ecbab759854944d0da704421abf157be7d91f0102a55bc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs/daily.parquet",
+      "rows": 29995,
+      "sha256": "8e409c110ca80055c6fed6674e84ad697ff09739a2ffe1dd9cbfafd71454209f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "5af3ce59ff1e61eb0c8366d4e5887d4205e037a306897a3b07439f50dcc40e5c"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "eeeeb800c5e48d9ba0e896f2b6fd8b131819611ef16d088fd59fb79ab4045879"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+lm63top1wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "807783a03b4be092d61f76e073dd0325d58d58a0d8c6f2e12fd31767b406ff63"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "11ff1bdfe481f76169b0bd0af8e46466ec4a218b6bd83c910dba84bf4cbb0562"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+dm63a63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ad941beea65297557e9f7ce1ea5dac392f29d3e36806eee49f4391a78916ac67"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "07df4ae877927a2865670b41019c81fd9d73272f2f13f5f7c3d0a5acbcabdbf9"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "7c39ec5ce69803f558a5d957cc78b5f9deed78b252dd98bf49eace6f2e076312"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "83e19e394cdc27af076fb81f130aff9674db3a211d980890427de4a65b82a9da"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "679c4ac46be44c60485c5ea7b7cec7177fed001ef2fb43713f9e0522b9eb2126"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "37b8d7fd284c6be4266e6f067a34759a178104faf996320acd28fefd2a3140bc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "10fd0e4a5ae5b45a6744a15832d8073cb75aec27f8607a0b5aae0b0143deae23"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "0b634cd7a0c85570808048d383a139b76a2665be532b7d6f4dfd6b2f44c2c15f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "46a4591285439380cfaec675b69c9339f352f9d453bc2ad40552dd4640dafdcf"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "dd89adc2aac0c63c2aa26404500eb78e2453b1e23f0bea92bf8f53fe9144391b"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "81d8abea5b29d72fc34a582f7e96320ccfa5ae26b310864a7328a6a72d662c56"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "3a81b537d98aefb742a75766bb53b32df61c011b113de40258f1de8deb88d44a"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "2a317003fad11da12fb56137b5909003dbb458c6226166f9816e5348657ba246"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "210a2b33460714eeb9056b5782f918fa8af795dd32600b23cecdffb1ce459ced"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "7faf50c8bf20de44aac4c49d7d28ca5ac0a85949cfce17bb65fc1fde794da751"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "d5fe19f42e5a340678154e203983fd45294ed8a8593ee21133a9282922a2f769"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "4e4eff1e0ec832d7a787a343bf075bbd8b90ca1d89e1f8f65311fd70a845ea31"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "5c3412af7763ca7600b3f521d49f78914ada978db64eddbe4434eb4217bdd0c8"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top5wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "309488493192ee4404196c6dc646b717df0f5fc86106bb926078c085fc9f4541"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top5wiv126+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "01b94da48a130faa8e2079899d146ce1fb874fab4aa957b784e03556bd9291d2"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "68329d6779553996a8cbe1fd16504bd5466840c4c75b07571d9c77e5b61d38f5"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "a72ffa2a1530ceeab4f005d2f648bdcf18d2550a7f4ea27987cd0da8e0add8ce"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "75b807df8d68647cea25150c25c8d154960d75b672de11aef2b7ae6d45ad80db"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "bd05e5ec19071f93179381ca0335c9988863ad6349a9cfc54287264b23f703aa"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "2ce140218fc47e8ee84499727903d8588c48fb8fcd1541577e7522ddf69d208f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "2afb84830a6ddd2fdcb2495ffe81974c1f1e9299d934b9f35884c6f3df931777"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "927607808c77729af434ef924890be4b17c2d351e3f7489c970948f270318933"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "e52bb5f50befdaaa95d2f5f952a5d1efbb1091ab88c8fb5adb0e9362b493c09e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "21df85096d1fc01bc6c8a8108eda2fd037214298df14c2f32c2787ed69dec3c9"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "0aa453e6eafda34ec8625296b22eb11f5257ac4e0c7fa2e5f0ca3d80b9bc4bdc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "bac39df433ea66c88c7809af4e65a54ead17a63271b6786c91c5faa84aec6582"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "c09ff46a97f84da87a78e040fc10d62cb762aa8800db6d669f223c771203c9b7"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "be3b4b5516d7c342df76b06db5aa05831ffeadd671c573c44408d8a8be38c2e1"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "836a3bf882e30be0477c2d327d1925b72c2c90b9dc6f897f9a76be5e6ea15a86"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "0566d51c144fc2a7d0a46ac679fbc04b728ba987af8d8f90b6cbc37b08781997"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "bb4ac5aa3959c0118f2fa15e04e950df2380fcdf669de7bf379beb58ba6d193f"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "78b68973b9f556f37ae837c7f49763e5bffd5fa7a66ed0abddce792938e48af8"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "06f77d74fb241c91ee2d515fe22775821bca2862443f463b7c3c58128bd83821"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "337eb8f1cb9e261d300041a2763de9e24de6d9eb032a397c2a57190e4204fdd5"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "a91695c0dc0ac075f58ecd845595a79a719a1166e2c907a14652f04c63af5eb9"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ab9001483a62a4d91967999762c3aedac0938c441095491fc997e1d8428e3659"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "e31792e00d204da813e7e2638a276d0bdc1a22cfad8fbe2b13804321111e30bc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "e0f755e0aa81d742b660f7bec94deeecbc36ff5b371bc227ecea73135576ff98"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "d5c34887a34bb92e4bcfaee5fc67b4f363878782908a400f685ae71ca711a063"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "3882dd4f6f28fa2224eff262a96dc0bb38610a6288a5113e4219d60ca0e3d8fc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "5cdfe10481dc42ace8aec719bfd87c86813ec7c0dca1c3c6c62e4cb3669345db"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "e290dfa73f4ac85e0801b742832d198ca1e4e5c3d156a312cd48d2efdb13c454"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "1a2a8698a9e93d1e0cfacc0eae24df87b2fb264c79504a9d5ca27b3b834d60ad"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "84ae097801bf2f56a143a5b6fc397bfd5b67e0ed6588a01a00c76a2f477b233e"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/round50_two_s3_actual/series/S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "07ff934ba163a2208230c1b1f5cce4bb27d1861c7df23acbc4ba1523abc2b3fb"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "fb1730420c53fed3718c6ed11f280d9956ebefe19bc7e99acf26c2703c86ace7"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "2ae440742e87691a077eed9567784aa76cd07004fcdebdedc0433c2f4732bbd1"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+hy4+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "61d11ee44715f731ae7aa789778e657f5d13097d7f850611b79ee4edb59abbfa"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8d67dc222a61fdcdc920e2b36b933f524e6cfdc50c0be7f1cc3595122052c423"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "de6256768d95f7b160735de018b922f76ea077602424bf156145f6a2e8e52895"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "daa187308927d62e783e62a4f6782c33c08d48a0837848641dd6bd94d01cbedc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N55-MN-L-f0+xd+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "35817066536d4ff5df8a3617e2ac55cdee37081680390eaff74d43eeec1528fd"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-NE45.50.55-MN-L-f0+xd+ea+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "20a43f8c456de34a1af16274efd37aec7a2165740f6c4c0647889d0fdd854f39"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+ks+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "3e1a956ef5c9af1d50ecc550dfce850d58f870c6adff65c99d4695a275d19013"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+dm63a63top2wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "e844ce413c1775af08bc1f5f1f4bea718841920396eb5a15e7b25ac47ad0633e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c26ba59b0bec534078a7fdd38979499e7a0b644f4b85396caba57b70a0e144cd"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8246677d4d3938a3445d88b97f1234941026203572baef4b0a2e15c5eafe4529"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "20fba62dc92dd48cc186d055b7cb01aebc356330da7a59cd2630c58580cbcbae"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+nt15g2+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "7c034a36bbdbde6672bb9e1eb53b664b77001a3b2d00719d80b3acb3e94c7be5"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xo+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8a3f3e649df60bdcc2d9e16c7821239efeadacbf385c645ebfbc185401a69088"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+rb126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c1c30426c1a2e957e2ffe27533e7808668fa254d1ebbb7e79ac70efdc95d80eb"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c0449e596bd2b727aabca10bdc889fdf89a6e4aae39af8c2a81963e03fd09828"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+ts5+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c61f0ad3cff15c44112761315553a6fd08b886935b6975e1429ea2a15506d8a5"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8e17b22748d80433d5c486abfc1abf1d6ffc3eb28190997baa6739bb32b681e8"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "9a05fe914d0877ed8375d99530efc0702579dea688579859207d5b7b44f8fae5"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "6a0899e36086017a0767ec5365f91d4a43d81b626c6c2b9f0b6e6615c1fa20fe"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "12e8c1ec5e68cc941c899c4cfe1bb42c46ea1d3865b3de4e6af647157bd97885"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8f3ead1b19b5d7cfeee14cdefa8e0e8a7d0af5a937e3db468898ba83c64b2a16"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "53e9065c9e9fc187261566bdace6b436571ff4061f1272e7d7134df6814fdc16"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "6d950fd177ab53fb65c6e21608e80a52d20c860386e0d7056b0e1f27ee97886d"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8c6e600e0793db753e194a871e99648137d850927d617d47e20657ea59733741"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "776dfcc48d55f2ac1d0c9c8f6e4ad6dcd8e7908277b52f008dd847822dd50a94"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "a648dcf6730513ace9833bff6f121a8da1c29dea1e0e0b6912fc6b0bba757dcc"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "31d8fb7052e531489f773fa7d81c36bf9f394d46767d52074fd1dbe417e80eda"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/round50_two_s3_actual/series/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "48d9099fa7c9f01f5c6d37a78043edd6e701ce19a634b15b318efe6bf5ab2748"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "f0c0c0da7f635aaafb8e12b872d6ae484e13df31b94bde527ae9fd82f0f86c5d"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "2bc7df04397e4c0dfb21b5b55b3b44cb0904c0afaa79582eaf66ace7cacf03f7"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "bbfad3a4daa1025b6188128e4cbd1a22a567f7c577128fbe9b49c525c4f37db1"
+    },
+    {
+      "kind": "history",
+      "path": "/private/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd/daily.parquet",
+      "rows": 29995,
+      "sha256": "335f94cf7304be0a2b21b67e5bfd1e868cbc5c4c6b64bef9c45d23eecf38692c"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "b6eff02591e300110769ee93a05c8a866af28c570bf763b5b6ffc8a710c7bf42"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "1eb9d19504968c9a5e153cb595b5ca9dcbf7e08e71716e9aa2fe678e7b4935c0"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ba0608753ff8d3c5ffd73a19b223c8bb89b1e0342fbb2e610d0f311f4fc8144d"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "1e111da62d43ff02db9d3c28f76c9d8515a824825853654103f7aea0d689b69f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "9067e63a19e227254ed2f5a924959aff5cdc4447f2c2190ee847d9536630b00f"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "01d35761486529e58ec0793cbc88fa63a8c93e1ebc25d7d98046050f19cdf31e"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "337390cea7d0f4cbb70ce5d8b7cd741630cf2958ba3aa905087ef7dfb19c7821"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "aaac47fc65489ff83cdcf21b78f47175a6d1b3ffe73074a39ef11f6fd99d97ae"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8fece0122b835f34445f2a2794187eb62b8f699bec586f4be8539b657350c0a4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "76260e0324e9f38e9d139968b4c9bdcef4318c199579dba7b07c83abf3f66ba4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "8fece0122b835f34445f2a2794187eb62b8f699bec586f4be8539b657350c0a4"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "b563cda9613fd5e10f43ed741badc0fd2f6f0bf88eb8d23241a93ad0710638d9"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "a990f66f0a616b5b16d710a0930f2a07bcfb598d92d3d96d35dacd1074063017"
+    },
+    {
+      "kind": "history",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "rows": 29995,
+      "sha256": "ffa7f52313265529aaf72600f4e849eae08188949b91359bf1ddd04423ea8135"
+    }
+  ],
+  "selected": {
+    "A": [
+      "A",
+      2,
+      "dv"
+    ],
+    "X": [
+      "X",
+      2,
+      "dv"
+    ]
+  },
+  "status": "ACTUAL_INDEPENDENT_SAVED50_TRAIN_ONLY"
+}

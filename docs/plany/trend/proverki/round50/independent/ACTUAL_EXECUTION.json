@@ -1,0 +1,29 @@
+{
+  "GO_sha256": "1c9842cdd8d0ce8360c8b80fc266fa4f94364e8beaa896cc3c284ca69b2e02be",
+  "HEAD": "ed32a5ed1543eaa9da8a5f6d5a61d4707d1fc176",
+  "INPUTS_sha256": "3fca7987bebfa5e50ed51be71607033d993f7163e26596f2e76dd2824d1956b1",
+  "PRIMARY_MAIN_8of8": true,
+  "ROOTwrites": 0,
+  "SOURCE_and_external_helpers_after_exact": true,
+  "SOURCE_sha256": "9426e2439661f5f61509b86d2f8d02bacb011db81a0ad1b0936cc71802656f52",
+  "X_evaluated": false,
+  "actual_RAW_reads": 0,
+  "actual_executor": "/root/review124 under explicit /root ONE131 A2 GO",
+  "actual_exit_code": 0,
+  "actual_named_MAIN_saved_reads": 4,
+  "actual_new_models": 0,
+  "actual_session": 68140,
+  "actual_start_chunk": "4bcd12",
+  "actual_terminal_chunk": "3f305b",
+  "crosscheck": {
+    "path": "/tmp/trend50_main_A2_crosscheck/RECEIPT.json",
+    "sha256": "e29b47e50e04230ddb518c9223fb7e181ca1a255dc38014a4dc02c2f009a2266"
+  },
+  "inert_external_package_sha256": "cf7a7583f8bbce0f5409c6cab79605ba08dfae6aeb77fd9dc70ad85377c1c160",
+  "result": {
+    "path": "/tmp/trend50_independent_main_A2_actual/result.json",
+    "sha256": "cd46c36e0208480c02a53363ffde538e3f368fc2b0c107ab881ec33ad8237b23"
+  },
+  "secondary_2022_2025_7of8": true,
+  "status": "ACTUAL_INDEPENDENT_ONE_A2_MAIN50_COMPLETED_ZERO"
+}

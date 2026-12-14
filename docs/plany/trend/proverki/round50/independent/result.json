@@ -1,0 +1,4101 @@
+{
+  "HEAD": "ed32a5ed1543eaa9da8a5f6d5a61d4707d1fc176",
+  "RAW_reads": 0,
+  "ROOTwrites": 0,
+  "S3": {
+    "MAIN_detail": {
+      "drawdown_mean17": -11.327058823529413,
+      "exposure_mean17": 40.14705882352941,
+      "inactive_tickers": [],
+      "measure_active": 0.0,
+      "measure_mean17": 0.0,
+      "n_active_tickers": 17,
+      "n_sessions": 1089,
+      "n_tickers": 17,
+      "per_ticker": [
+        {
+          "active_days": 54,
+          "drawdown_rounded": -14.68,
+          "exposure_rounded": 27.2,
+          "profit_days": 25,
+          "return_252_rounded": -0.32,
+          "return_calendar_rounded": -0.34,
+          "return_period": -1.3769304930360473,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "AFLT",
+          "trades_calendar_rounded": 6.9,
+          "win_share_exact": 46.2962962962963,
+          "win_share_rounded": 46.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -15.22,
+          "exposure_rounded": 24.3,
+          "profit_days": 28,
+          "return_252_rounded": 16.26,
+          "return_calendar_rounded": 17.17,
+          "return_period": 70.26709615226642,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "ALRS",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 58.333333333333336,
+          "win_share_rounded": 58.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -16.6,
+          "exposure_rounded": 23.1,
+          "profit_days": 19,
+          "return_252_rounded": -19.16,
+          "return_calendar_rounded": -20.22,
+          "return_period": -82.77725921429314,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "HYDR",
+          "trades_calendar_rounded": 8.3,
+          "win_share_exact": 39.58333333333333,
+          "win_share_rounded": 39.6
+        },
+        {
+          "active_days": 74,
+          "drawdown_rounded": -4.52,
+          "exposure_rounded": 35.7,
+          "profit_days": 48,
+          "return_252_rounded": 32.1,
+          "return_calendar_rounded": 33.83,
+          "return_period": 138.46027410866142,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "IRAO",
+          "trades_calendar_rounded": 6.9,
+          "win_share_exact": 64.86486486486487,
+          "win_share_rounded": 64.9
+        },
+        {
+          "active_days": 138,
+          "drawdown_rounded": -9.74,
+          "exposure_rounded": 69.3,
+          "profit_days": 71,
+          "return_252_rounded": 9.17,
+          "return_calendar_rounded": 9.68,
+          "return_period": 39.63972792922007,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "LKOH",
+          "trades_calendar_rounded": 15.2,
+          "win_share_exact": 51.449275362318836,
+          "win_share_rounded": 51.4
+        },
+        {
+          "active_days": 65,
+          "drawdown_rounded": -10.73,
+          "exposure_rounded": 32.9,
+          "profit_days": 39,
+          "return_252_rounded": 51.43,
+          "return_calendar_rounded": 53.8,
+          "return_period": 220.20283558110006,
+          "scale": 5.666666666666667,
+          "sessions": 1079,
+          "ticker": "LSRG",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 60.0,
+          "win_share_rounded": 60.0
+        },
+        {
+          "active_days": 139,
+          "drawdown_rounded": -15.91,
+          "exposure_rounded": 69.9,
+          "profit_days": 84,
+          "return_252_rounded": 47.32,
+          "return_calendar_rounded": 49.95,
+          "return_period": 204.47176492072373,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MGNT",
+          "trades_calendar_rounded": 12.5,
+          "win_share_exact": 60.431654676258994,
+          "win_share_rounded": 60.4
+        },
+        {
+          "active_days": 130,
+          "drawdown_rounded": -13.12,
+          "exposure_rounded": 66.4,
+          "profit_days": 67,
+          "return_252_rounded": 34.31,
+          "return_calendar_rounded": 36.22,
+          "return_period": 148.25733648886938,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MOEX",
+          "trades_calendar_rounded": 12.5,
+          "win_share_exact": 51.53846153846153,
+          "win_share_rounded": 51.5
+        },
+        {
+          "active_days": 23,
+          "drawdown_rounded": -24.89,
+          "exposure_rounded": 10.9,
+          "profit_days": 9,
+          "return_252_rounded": -22.1,
+          "return_calendar_rounded": -23.29,
+          "return_period": -95.31875878407962,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "MTLR",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 39.130434782608695,
+          "win_share_rounded": 39.1
+        },
+        {
+          "active_days": 90,
+          "drawdown_rounded": -6.26,
+          "exposure_rounded": 44.0,
+          "profit_days": 47,
+          "return_252_rounded": 8.14,
+          "return_calendar_rounded": 8.59,
+          "return_period": 35.14362697620055,
+          "scale": 5.666666666666667,
+          "sessions": 1088,
+          "ticker": "MTSS",
+          "trades_calendar_rounded": 15.2,
+          "win_share_exact": 52.22222222222223,
+          "win_share_rounded": 52.2
+        },
+        {
+          "active_days": 71,
+          "drawdown_rounded": -9.1,
+          "exposure_rounded": 35.7,
+          "profit_days": 39,
+          "return_252_rounded": 21.13,
+          "return_calendar_rounded": 22.22,
+          "return_period": 90.9610139288863,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "NVTK",
+          "trades_calendar_rounded": 8.3,
+          "win_share_exact": 54.929577464788736,
+          "win_share_rounded": 54.9
+        },
+        {
+          "active_days": 31,
+          "drawdown_rounded": -8.57,
+          "exposure_rounded": 14.8,
+          "profit_days": 16,
+          "return_252_rounded": -7.84,
+          "return_calendar_rounded": -8.23,
+          "return_period": -33.67617486115706,
+          "scale": 5.666666666666667,
+          "sessions": 1083,
+          "ticker": "OGKB",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 51.61290322580645,
+          "win_share_rounded": 51.6
+        },
+        {
+          "active_days": 139,
+          "drawdown_rounded": -14.25,
+          "exposure_rounded": 69.7,
+          "profit_days": 68,
+          "return_252_rounded": 9.54,
+          "return_calendar_rounded": 10.06,
+          "return_period": 41.17171330962429,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "PHOR",
+          "trades_calendar_rounded": 13.8,
+          "win_share_exact": 48.92086330935252,
+          "win_share_rounded": 48.9
+        },
+        {
+          "active_days": 26,
+          "drawdown_rounded": -8.94,
+          "exposure_rounded": 12.8,
+          "profit_days": 13,
+          "return_252_rounded": -0.99,
+          "return_calendar_rounded": -1.05,
+          "return_period": -4.28834021064504,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "RTKM",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 50.0,
+          "win_share_rounded": 50.0
+        },
+        {
+          "active_days": 168,
+          "drawdown_rounded": -5.65,
+          "exposure_rounded": 85.0,
+          "profit_days": 97,
+          "return_252_rounded": 64.82,
+          "return_calendar_rounded": 68.43,
+          "return_period": 280.0985178524427,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "SBER",
+          "trades_calendar_rounded": 16.6,
+          "win_share_exact": 57.738095238095234,
+          "win_share_rounded": 57.7
+        },
+        {
+          "active_days": 77,
+          "drawdown_rounded": -5.88,
+          "exposure_rounded": 38.1,
+          "profit_days": 41,
+          "return_252_rounded": 17.36,
+          "return_calendar_rounded": 18.3,
+          "return_period": 74.88571079629011,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "TATN",
+          "trades_calendar_rounded": 13.8,
+          "win_share_exact": 53.246753246753244,
+          "win_share_rounded": 53.2
+        },
+        {
+          "active_days": 44,
+          "drawdown_rounded": -8.5,
+          "exposure_rounded": 22.7,
+          "profit_days": 28,
+          "return_252_rounded": 8.89,
+          "return_calendar_rounded": 9.35,
+          "return_period": 38.2819666679845,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "VTBR",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 63.63636363636363,
+          "win_share_rounded": 63.6
+        }
+      ],
+      "rate_at_first": 0.085,
+      "rate_at_last": 0.21,
+      "rate_sessions_missing_before_fill": 27,
+      "rate_source_first": "2022-01-03",
+      "rate_source_last": "2025-12-30",
+      "return_252": 15.885882352941177,
+      "return_calendar": 16.733529411764707,
+      "return_period": 68.49436006759169,
+      "sharpe": 0.915,
+      "sharpe_calendar": 0.94,
+      "sharpe_exact": 0.9150397829507271,
+      "shortfalls_active": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "shortfalls_mean17": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "trades_calendar": 9.435294117647059,
+      "win_mean17": 53.15294117647059,
+      "win_mean17_exact": 53.172613678285764,
+      "win_mean_active": 53.15294117647059,
+      "win_mean_active_exact": 53.172613678285764,
+      "win_pooled": 54.13919413919414,
+      "years": 4.093150684931507
+    },
+    "diagnostic_definition": "years/without2023 use frozen main_diagnostics48.subset: full RF/calendar clock before keep; no removed-year RF gap; diagnostics not selection",
+    "goals": {
+      "2022_2025": {
+        "lags": [
+          0.0,
+          0.037446197991391525,
+          0.0,
+          0.0
+        ],
+        "measure": 0.037446197991391525,
+        "passed": 3
+      },
+      "MAIN": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      }
+    },
+    "next_MAIN_detail": {
+      "drawdown_mean17": -11.57529411764706,
+      "exposure_mean17": 40.14705882352941,
+      "inactive_tickers": [],
+      "measure_active": 0.014526542324246775,
+      "measure_mean17": 0.014526542324246775,
+      "n_active_tickers": 17,
+      "n_sessions": 1089,
+      "n_tickers": 17,
+      "per_ticker": [
+        {
+          "active_days": 54,
+          "drawdown_rounded": -15.25,
+          "exposure_rounded": 27.2,
+          "profit_days": 25,
+          "return_252_rounded": -0.09,
+          "return_calendar_rounded": -0.1,
+          "return_period": -0.40759979542292,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "AFLT",
+          "trades_calendar_rounded": 6.9,
+          "win_share_exact": 46.2962962962963,
+          "win_share_rounded": 46.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -13.88,
+          "exposure_rounded": 24.3,
+          "profit_days": 28,
+          "return_252_rounded": 18.0,
+          "return_calendar_rounded": 19.01,
+          "return_period": 77.80604076706494,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "ALRS",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 58.333333333333336,
+          "win_share_rounded": 58.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -15.83,
+          "exposure_rounded": 23.1,
+          "profit_days": 19,
+          "return_252_rounded": -17.64,
+          "return_calendar_rounded": -18.63,
+          "return_period": -76.24228797033655,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "HYDR",
+          "trades_calendar_rounded": 8.3,
+          "win_share_exact": 39.58333333333333,
+          "win_share_rounded": 39.6
+        },
+        {
+          "active_days": 74,
+          "drawdown_rounded": -4.61,
+          "exposure_rounded": 35.7,
+          "profit_days": 48,
+          "return_252_rounded": 32.14,
+          "return_calendar_rounded": 33.87,
+          "return_period": 138.64694231185513,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "IRAO",
+          "trades_calendar_rounded": 6.9,
+          "win_share_exact": 64.86486486486487,
+          "win_share_rounded": 64.9
+        },
+        {
+          "active_days": 138,
+          "drawdown_rounded": -9.27,
+          "exposure_rounded": 69.3,
+          "profit_days": 71,
+          "return_252_rounded": 8.76,
+          "return_calendar_rounded": 9.25,
+          "return_period": 37.87297214960025,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "LKOH",
+          "trades_calendar_rounded": 15.2,
+          "win_share_exact": 51.449275362318836,
+          "win_share_rounded": 51.4
+        },
+        {
+          "active_days": 65,
+          "drawdown_rounded": -9.6,
+          "exposure_rounded": 32.9,
+          "profit_days": 39,
+          "return_252_rounded": 51.14,
+          "return_calendar_rounded": 53.5,
+          "return_period": 218.9764961658516,
+          "scale": 5.666666666666667,
+          "sessions": 1079,
+          "ticker": "LSRG",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 60.0,
+          "win_share_rounded": 60.0
+        },
+        {
+          "active_days": 139,
+          "drawdown_rounded": -20.65,
+          "exposure_rounded": 69.9,
+          "profit_days": 86,
+          "return_252_rounded": 39.85,
+          "return_calendar_rounded": 42.07,
+          "return_period": 172.2142689922877,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MGNT",
+          "trades_calendar_rounded": 12.5,
+          "win_share_exact": 61.87050359712231,
+          "win_share_rounded": 61.9
+        },
+        {
+          "active_days": 130,
+          "drawdown_rounded": -15.18,
+          "exposure_rounded": 66.4,
+          "profit_days": 67,
+          "return_252_rounded": 33.36,
+          "return_calendar_rounded": 35.22,
+          "return_period": 144.14960772454896,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MOEX",
+          "trades_calendar_rounded": 12.5,
+          "win_share_exact": 51.53846153846153,
+          "win_share_rounded": 51.5
+        },
+        {
+          "active_days": 23,
+          "drawdown_rounded": -25.34,
+          "exposure_rounded": 10.9,
+          "profit_days": 9,
+          "return_252_rounded": -22.76,
+          "return_calendar_rounded": -23.99,
+          "return_period": -98.17423863323924,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "MTLR",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 39.130434782608695,
+          "win_share_rounded": 39.1
+        },
+        {
+          "active_days": 90,
+          "drawdown_rounded": -7.07,
+          "exposure_rounded": 44.0,
+          "profit_days": 46,
+          "return_252_rounded": 5.89,
+          "return_calendar_rounded": 6.21,
+          "return_period": 25.437889439003797,
+          "scale": 5.666666666666667,
+          "sessions": 1088,
+          "ticker": "MTSS",
+          "trades_calendar_rounded": 15.2,
+          "win_share_exact": 51.11111111111111,
+          "win_share_rounded": 51.1
+        },
+        {
+          "active_days": 71,
+          "drawdown_rounded": -8.65,
+          "exposure_rounded": 35.7,
+          "profit_days": 39,
+          "return_252_rounded": 19.45,
+          "return_calendar_rounded": 20.46,
+          "return_period": 83.76352661251168,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "NVTK",
+          "trades_calendar_rounded": 8.3,
+          "win_share_exact": 54.929577464788736,
+          "win_share_rounded": 54.9
+        },
+        {
+          "active_days": 31,
+          "drawdown_rounded": -8.95,
+          "exposure_rounded": 14.8,
+          "profit_days": 16,
+          "return_252_rounded": -8.45,
+          "return_calendar_rounded": -8.88,
+          "return_period": -36.331015933516866,
+          "scale": 5.666666666666667,
+          "sessions": 1083,
+          "ticker": "OGKB",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 51.61290322580645,
+          "win_share_rounded": 51.6
+        },
+        {
+          "active_days": 139,
+          "drawdown_rounded": -13.27,
+          "exposure_rounded": 69.7,
+          "profit_days": 67,
+          "return_252_rounded": 12.06,
+          "return_calendar_rounded": 12.71,
+          "return_period": 52.01896196712118,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "PHOR",
+          "trades_calendar_rounded": 13.8,
+          "win_share_exact": 48.201438848920866,
+          "win_share_rounded": 48.2
+        },
+        {
+          "active_days": 26,
+          "drawdown_rounded": -8.61,
+          "exposure_rounded": 12.8,
+          "profit_days": 13,
+          "return_252_rounded": 1.71,
+          "return_calendar_rounded": 1.81,
+          "return_period": 7.4094003112316384,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "RTKM",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 50.0,
+          "win_share_rounded": 50.0
+        },
+        {
+          "active_days": 168,
+          "drawdown_rounded": -5.6,
+          "exposure_rounded": 85.0,
+          "profit_days": 98,
+          "return_252_rounded": 65.0,
+          "return_calendar_rounded": 68.63,
+          "return_period": 280.8947122027825,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "SBER",
+          "trades_calendar_rounded": 16.6,
+          "win_share_exact": 58.333333333333336,
+          "win_share_rounded": 58.3
+        },
+        {
+          "active_days": 77,
+          "drawdown_rounded": -6.23,
+          "exposure_rounded": 38.1,
+          "profit_days": 41,
+          "return_252_rounded": 13.69,
+          "return_calendar_rounded": 14.42,
+          "return_period": 59.03932317944874,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "TATN",
+          "trades_calendar_rounded": 13.8,
+          "win_share_exact": 53.246753246753244,
+          "win_share_rounded": 53.2
+        },
+        {
+          "active_days": 44,
+          "drawdown_rounded": -8.79,
+          "exposure_rounded": 22.7,
+          "profit_days": 28,
+          "return_252_rounded": 8.74,
+          "return_calendar_rounded": 9.19,
+          "return_period": 37.625037515133904,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "VTBR",
+          "trades_calendar_rounded": 5.5,
+          "win_share_exact": 63.63636363636363,
+          "win_share_rounded": 63.6
+        }
+      ],
+      "rate_at_first": 0.085,
+      "rate_at_last": 0.21,
+      "rate_sessions_missing_before_fill": 27,
+      "rate_source_first": "2022-01-03",
+      "rate_source_last": "2025-12-30",
+      "return_252": 15.344117647058821,
+      "return_calendar": 16.16176470588235,
+      "return_period": 66.15882570623096,
+      "sharpe": 0.857,
+      "sharpe_calendar": 0.881,
+      "sharpe_exact": 0.8568944539911159,
+      "shortfalls_active": {
+        "drawdown": 0.0,
+        "return": 0.014526542324246775,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "shortfalls_mean17": {
+        "drawdown": 0.0,
+        "return": 0.014526542324246775,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "trades_calendar": 9.435294117647059,
+      "win_mean17": 53.17058823529412,
+      "win_mean17_exact": 53.184587292671566,
+      "win_mean_active": 53.17058823529412,
+      "win_mean_active_exact": 53.184587292671566,
+      "win_pooled": 54.21245421245421,
+      "years": 4.093150684931507
+    },
+    "period2022_2025_detail": {
+      "drawdown": -11.327058823529413,
+      "exposure": 40.21176470588235,
+      "per_ticker": [
+        {
+          "active": 54,
+          "dd": -14.68,
+          "expo": 27.9,
+          "ret252": -0.33,
+          "ret_calendar": -0.34,
+          "sessions": 1062,
+          "ticker": "AFLT",
+          "wr": 46.3
+        },
+        {
+          "active": 48,
+          "dd": -15.22,
+          "expo": 25.0,
+          "ret252": 16.67,
+          "ret_calendar": 17.57,
+          "sessions": 1062,
+          "ticker": "ALRS",
+          "wr": 58.3
+        },
+        {
+          "active": 48,
+          "dd": -16.6,
+          "expo": 23.7,
+          "ret252": -19.64,
+          "ret_calendar": -20.69,
+          "sessions": 1062,
+          "ticker": "HYDR",
+          "wr": 39.6
+        },
+        {
+          "active": 49,
+          "dd": -4.52,
+          "expo": 23.8,
+          "ret252": 14.28,
+          "ret_calendar": 15.02,
+          "sessions": 1060,
+          "ticker": "IRAO",
+          "wr": 63.3
+        },
+        {
+          "active": 138,
+          "dd": -9.74,
+          "expo": 71.1,
+          "ret252": 9.41,
+          "ret_calendar": 9.91,
+          "sessions": 1062,
+          "ticker": "LKOH",
+          "wr": 51.4
+        },
+        {
+          "active": 65,
+          "dd": -10.73,
+          "expo": 33.8,
+          "ret252": 52.75,
+          "ret_calendar": 55.05,
+          "sessions": 1052,
+          "ticker": "LSRG",
+          "wr": 60.0
+        },
+        {
+          "active": 139,
+          "dd": -15.91,
+          "expo": 71.7,
+          "ret252": 48.52,
+          "ret_calendar": 51.12,
+          "sessions": 1062,
+          "ticker": "MGNT",
+          "wr": 60.4
+        },
+        {
+          "active": 130,
+          "dd": -13.12,
+          "expo": 68.1,
+          "ret252": 35.18,
+          "ret_calendar": 37.06,
+          "sessions": 1062,
+          "ticker": "MOEX",
+          "wr": 51.5
+        },
+        {
+          "active": 23,
+          "dd": -24.89,
+          "expo": 11.2,
+          "ret252": -22.66,
+          "ret_calendar": -23.83,
+          "sessions": 1060,
+          "ticker": "MTLR",
+          "wr": 39.1
+        },
+        {
+          "active": 88,
+          "dd": -6.26,
+          "expo": 44.2,
+          "ret252": 9.76,
+          "ret_calendar": 10.27,
+          "sessions": 1061,
+          "ticker": "MTSS",
+          "wr": 53.4
+        },
+        {
+          "active": 71,
+          "dd": -9.1,
+          "expo": 36.6,
+          "ret252": 21.67,
+          "ret_calendar": 22.74,
+          "sessions": 1058,
+          "ticker": "NVTK",
+          "wr": 54.9
+        },
+        {
+          "active": 31,
+          "dd": -8.57,
+          "expo": 15.1,
+          "ret252": -8.04,
+          "ret_calendar": -8.42,
+          "sessions": 1056,
+          "ticker": "OGKB",
+          "wr": 51.6
+        },
+        {
+          "active": 139,
+          "dd": -14.25,
+          "expo": 71.5,
+          "ret252": 9.79,
+          "ret_calendar": 10.29,
+          "sessions": 1060,
+          "ticker": "PHOR",
+          "wr": 48.9
+        },
+        {
+          "active": 26,
+          "dd": -8.94,
+          "expo": 13.1,
+          "ret252": -1.02,
+          "ret_calendar": -1.07,
+          "sessions": 1062,
+          "ticker": "RTKM",
+          "wr": 50.0
+        },
+        {
+          "active": 166,
+          "dd": -5.65,
+          "expo": 86.1,
+          "ret252": 67.97,
+          "ret_calendar": 71.61,
+          "sessions": 1062,
+          "ticker": "SBER",
+          "wr": 57.8
+        },
+        {
+          "active": 77,
+          "dd": -5.88,
+          "expo": 39.0,
+          "ret252": 17.8,
+          "ret_calendar": 18.72,
+          "sessions": 1060,
+          "ticker": "TATN",
+          "wr": 53.2
+        },
+        {
+          "active": 41,
+          "dd": -8.5,
+          "expo": 21.7,
+          "ret252": 3.19,
+          "ret_calendar": 3.35,
+          "sessions": 1058,
+          "ticker": "VTBR",
+          "wr": 61.0
+        }
+      ],
+      "return_252": 15.017647058823531,
+      "return_calendar": 15.785882352941178,
+      "sessions": 1062,
+      "sharpe": 0.836,
+      "wr_active": 52.98235294117647,
+      "wr_orig17": 52.98235294117647,
+      "wr_without_lt30": 54.10666666666667,
+      "years": 4.0
+    },
+    "primary_2022_2025": {
+      "calendar_return": 15.785882352941178,
+      "dd": -11.327058823529413,
+      "original17": 52.98235294117647,
+      "sharpe": 0.836
+    },
+    "primary_MAIN": {
+      "calendar_return": 16.733529411764707,
+      "dd": -11.327058823529413,
+      "original17": 53.15294117647059,
+      "sharpe": 0.915
+    },
+    "without2023": {
+      "drawdown": -9.321176470588235,
+      "exposure": 31.788235294117644,
+      "per_ticker": [
+        {
+          "active": 42,
+          "dd": -14.68,
+          "expo": 27.4,
+          "ret252": 6.82,
+          "ret_calendar": 7.31,
+          "sessions": 835,
+          "ticker": "AFLT",
+          "wr": 42.9
+        },
+        {
+          "active": 15,
+          "dd": -6.28,
+          "expo": 9.4,
+          "ret252": -3.44,
+          "ret_calendar": -3.68,
+          "sessions": 835,
+          "ticker": "ALRS",
+          "wr": 33.3
+        },
+        {
+          "active": 24,
+          "dd": -10.68,
+          "expo": 15.0,
+          "ret252": -12.68,
+          "ret_calendar": -13.58,
+          "sessions": 835,
+          "ticker": "HYDR",
+          "wr": 41.7
+        },
+        {
+          "active": 35,
+          "dd": -3.65,
+          "expo": 22.1,
+          "ret252": 25.24,
+          "ret_calendar": 26.97,
+          "sessions": 833,
+          "ticker": "IRAO",
+          "wr": 62.9
+        },
+        {
+          "active": 102,
+          "dd": -9.74,
+          "expo": 66.8,
+          "ret252": -4.99,
+          "ret_calendar": -5.35,
+          "sessions": 835,
+          "ticker": "LKOH",
+          "wr": 51.0
+        },
+        {
+          "active": 27,
+          "dd": -7.09,
+          "expo": 17.6,
+          "ret252": 12.91,
+          "ret_calendar": 13.66,
+          "sessions": 825,
+          "ticker": "LSRG",
+          "wr": 48.1
+        },
+        {
+          "active": 103,
+          "dd": -15.91,
+          "expo": 68.0,
+          "ret252": 27.62,
+          "ret_calendar": 29.59,
+          "sessions": 835,
+          "ticker": "MGNT",
+          "wr": 56.3
+        },
+        {
+          "active": 32,
+          "dd": -7.04,
+          "expo": 20.8,
+          "ret252": -2.93,
+          "ret_calendar": -3.14,
+          "sessions": 835,
+          "ticker": "MOEX",
+          "wr": 53.1
+        },
+        {
+          "active": 23,
+          "dd": -24.89,
+          "expo": 14.2,
+          "ret252": -28.84,
+          "ret_calendar": -30.82,
+          "sessions": 833,
+          "ticker": "MTLR",
+          "wr": 39.1
+        },
+        {
+          "active": 43,
+          "dd": -4.83,
+          "expo": 27.3,
+          "ret252": 0.48,
+          "ret_calendar": 0.52,
+          "sessions": 834,
+          "ticker": "MTSS",
+          "wr": 46.5
+        },
+        {
+          "active": 32,
+          "dd": -6.22,
+          "expo": 21.7,
+          "ret252": 24.87,
+          "ret_calendar": 26.52,
+          "sessions": 831,
+          "ticker": "NVTK",
+          "wr": 50.0
+        },
+        {
+          "active": 31,
+          "dd": -8.57,
+          "expo": 19.3,
+          "ret252": -10.24,
+          "ret_calendar": -10.89,
+          "sessions": 829,
+          "ticker": "OGKB",
+          "wr": 51.6
+        },
+        {
+          "active": 118,
+          "dd": -14.25,
+          "expo": 77.4,
+          "ret252": 9.98,
+          "ret_calendar": 10.67,
+          "sessions": 833,
+          "ticker": "PHOR",
+          "wr": 48.3
+        },
+        {
+          "active": 2,
+          "dd": -4.64,
+          "expo": 1.3,
+          "ret252": -7.94,
+          "ret_calendar": -8.5,
+          "sessions": 835,
+          "ticker": "RTKM",
+          "wr": 0.0
+        },
+        {
+          "active": 111,
+          "dd": -4.87,
+          "expo": 72.9,
+          "ret252": 23.42,
+          "ret_calendar": 25.09,
+          "sessions": 835,
+          "ticker": "SBER",
+          "wr": 57.7
+        },
+        {
+          "active": 46,
+          "dd": -6.62,
+          "expo": 29.6,
+          "ret252": 0.1,
+          "ret_calendar": 0.11,
+          "sessions": 833,
+          "ticker": "TATN",
+          "wr": 45.7
+        },
+        {
+          "active": 44,
+          "dd": -8.5,
+          "expo": 29.6,
+          "ret252": 11.61,
+          "ret_calendar": 12.38,
+          "sessions": 831,
+          "ticker": "VTBR",
+          "wr": 63.6
+        }
+      ],
+      "return_252": 4.234705882352942,
+      "return_calendar": 4.521176470588235,
+      "sessions": 835,
+      "sharpe": -0.084,
+      "wr_active": 46.576470588235296,
+      "wr_orig17": 46.576470588235296,
+      "wr_without_lt30": 52.46666666666667,
+      "years": 3.0931506849315067
+    },
+    "years": {
+      "2022": {
+        "drawdown": -4.79764705882353,
+        "exposure": 29.076470588235296,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 24,
+            "dd": -10.68,
+            "expo": 53.5,
+            "ret252": -45.25,
+            "ret_calendar": -42.02,
+            "sessions": 234,
+            "ticker": "HYDR",
+            "wr": 41.7
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "IRAO",
+            "wr": 0.0
+          },
+          {
+            "active": 23,
+            "dd": -3.04,
+            "expo": 51.1,
+            "ret252": -4.61,
+            "ret_calendar": -4.28,
+            "sessions": 234,
+            "ticker": "LKOH",
+            "wr": 47.8
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 232,
+            "ticker": "LSRG",
+            "wr": 0.0
+          },
+          {
+            "active": 61,
+            "dd": -15.91,
+            "expo": 146.4,
+            "ret252": 70.61,
+            "ret_calendar": 65.56,
+            "sessions": 234,
+            "ticker": "MGNT",
+            "wr": 59.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 23,
+            "dd": -24.89,
+            "expo": 51.0,
+            "ret252": -103.54,
+            "ret_calendar": -95.32,
+            "sessions": 232,
+            "ticker": "MTLR",
+            "wr": 39.1
+          },
+          {
+            "active": 3,
+            "dd": -0.77,
+            "expo": 4.8,
+            "ret252": 5.48,
+            "ret_calendar": 5.09,
+            "sessions": 234,
+            "ticker": "MTSS",
+            "wr": 66.7
+          },
+          {
+            "active": 13,
+            "dd": -4.59,
+            "expo": 31.2,
+            "ret252": -12.92,
+            "ret_calendar": -12.0,
+            "sessions": 234,
+            "ticker": "NVTK",
+            "wr": 38.5
+          },
+          {
+            "active": 5,
+            "dd": -2.17,
+            "expo": 9.2,
+            "ret252": 0.49,
+            "ret_calendar": 0.45,
+            "sessions": 232,
+            "ticker": "OGKB",
+            "wr": 40.0
+          },
+          {
+            "active": 57,
+            "dd": -14.25,
+            "expo": 135.3,
+            "ret252": 4.27,
+            "ret_calendar": 3.97,
+            "sessions": 234,
+            "ticker": "PHOR",
+            "wr": 45.6
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "SBER",
+            "wr": 0.0
+          },
+          {
+            "active": 5,
+            "dd": -5.26,
+            "expo": 11.8,
+            "ret252": -19.82,
+            "ret_calendar": -18.41,
+            "sessions": 234,
+            "ticker": "TATN",
+            "wr": 40.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "VTBR",
+            "wr": 0.0
+          }
+        ],
+        "return_252": -6.1935294117647075,
+        "return_calendar": -5.703529411764705,
+        "sessions": 234,
+        "sharpe": -0.8,
+        "wr_active": 46.48888888888889,
+        "wr_orig17": 24.61176470588235,
+        "wr_without_lt30": 52.3,
+        "years": 1.0
+      },
+      "2023": {
+        "drawdown": -4.94764705882353,
+        "exposure": 67.58823529411765,
+        "per_ticker": [
+          {
+            "active": 12,
+            "dd": -4.27,
+            "expo": 26.5,
+            "ret252": -23.79,
+            "ret_calendar": -23.98,
+            "sessions": 254,
+            "ticker": "AFLT",
+            "wr": 58.3
+          },
+          {
+            "active": 33,
+            "dd": -9.6,
+            "expo": 73.4,
+            "ret252": 81.01,
+            "ret_calendar": 81.66,
+            "sessions": 254,
+            "ticker": "ALRS",
+            "wr": 69.7
+          },
+          {
+            "active": 24,
+            "dd": -11.14,
+            "expo": 49.8,
+            "ret252": -40.44,
+            "ret_calendar": -40.76,
+            "sessions": 254,
+            "ticker": "HYDR",
+            "wr": 37.5
+          },
+          {
+            "active": 39,
+            "dd": -4.52,
+            "expo": 80.6,
+            "ret252": 54.6,
+            "ret_calendar": 55.03,
+            "sessions": 254,
+            "ticker": "IRAO",
+            "wr": 66.7
+          },
+          {
+            "active": 36,
+            "dd": -6.97,
+            "expo": 77.6,
+            "ret252": 55.73,
+            "ret_calendar": 56.17,
+            "sessions": 254,
+            "ticker": "LKOH",
+            "wr": 52.8
+          },
+          {
+            "active": 38,
+            "dd": -10.73,
+            "expo": 82.5,
+            "ret252": 176.53,
+            "ret_calendar": 177.94,
+            "sessions": 254,
+            "ticker": "LSRG",
+            "wr": 68.4
+          },
+          {
+            "active": 36,
+            "dd": -3.56,
+            "expo": 76.1,
+            "ret252": 112.06,
+            "ret_calendar": 112.95,
+            "sessions": 254,
+            "ticker": "MGNT",
+            "wr": 72.2
+          },
+          {
+            "active": 98,
+            "dd": -9.42,
+            "expo": 216.2,
+            "ret252": 156.73,
+            "ret_calendar": 157.98,
+            "sessions": 254,
+            "ticker": "MOEX",
+            "wr": 51.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 254,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 47,
+            "dd": -3.98,
+            "expo": 98.9,
+            "ret252": 33.28,
+            "ret_calendar": 33.54,
+            "sessions": 254,
+            "ticker": "MTSS",
+            "wr": 57.4
+          },
+          {
+            "active": 39,
+            "dd": -4.5,
+            "expo": 81.6,
+            "ret252": 8.87,
+            "ret_calendar": 8.94,
+            "sessions": 254,
+            "ticker": "NVTK",
+            "wr": 59.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 254,
+            "ticker": "OGKB",
+            "wr": 0.0
+          },
+          {
+            "active": 21,
+            "dd": -2.63,
+            "expo": 44.6,
+            "ret252": 8.11,
+            "ret_calendar": 8.17,
+            "sessions": 254,
+            "ticker": "PHOR",
+            "wr": 52.4
+          },
+          {
+            "active": 24,
+            "dd": -4.3,
+            "expo": 50.6,
+            "ret252": 21.85,
+            "ret_calendar": 22.02,
+            "sessions": 254,
+            "ticker": "RTKM",
+            "wr": 54.2
+          },
+          {
+            "active": 57,
+            "dd": -5.65,
+            "expo": 124.7,
+            "ret252": 200.91,
+            "ret_calendar": 202.51,
+            "sessions": 254,
+            "ticker": "SBER",
+            "wr": 57.9
+          },
+          {
+            "active": 31,
+            "dd": -2.84,
+            "expo": 65.9,
+            "ret252": 73.97,
+            "ret_calendar": 74.56,
+            "sessions": 254,
+            "ticker": "TATN",
+            "wr": 64.5
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 254,
+            "ticker": "VTBR",
+            "wr": 0.0
+          }
+        ],
+        "return_252": 54.08352941176471,
+        "return_calendar": 54.5135294117647,
+        "sessions": 254,
+        "sharpe": 3.187,
+        "wr_active": 58.714285714285715,
+        "wr_orig17": 48.35294117647059,
+        "wr_without_lt30": 61.96,
+        "years": 1.0
+      },
+      "2024": {
+        "drawdown": -3.385882352941177,
+        "exposure": 38.98823529411764,
+        "per_ticker": [
+          {
+            "active": 42,
+            "dd": -14.68,
+            "expo": 89.3,
+            "ret252": 22.25,
+            "ret_calendar": 22.6,
+            "sessions": 256,
+            "ticker": "AFLT",
+            "wr": 42.9
+          },
+          {
+            "active": 15,
+            "dd": -6.28,
+            "expo": 30.7,
+            "ret252": -11.21,
+            "ret_calendar": -11.39,
+            "sessions": 256,
+            "ticker": "ALRS",
+            "wr": 33.3
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 9,
+            "dd": -3.65,
+            "expo": 18.4,
+            "ret252": 7.12,
+            "ret_calendar": 7.23,
+            "sessions": 256,
+            "ticker": "IRAO",
+            "wr": 55.6
+          },
+          {
+            "active": 57,
+            "dd": -8.24,
+            "expo": 123.2,
+            "ret252": 27.44,
+            "ret_calendar": 27.87,
+            "sessions": 256,
+            "ticker": "LKOH",
+            "wr": 56.1
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "LSRG",
+            "wr": 0.0
+          },
+          {
+            "active": 42,
+            "dd": -4.38,
+            "expo": 88.0,
+            "ret252": 25.55,
+            "ret_calendar": 25.96,
+            "sessions": 256,
+            "ticker": "MGNT",
+            "wr": 52.4
+          },
+          {
+            "active": 32,
+            "dd": -7.04,
+            "expo": 67.9,
+            "ret252": -9.57,
+            "ret_calendar": -9.72,
+            "sessions": 256,
+            "ticker": "MOEX",
+            "wr": 53.1
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 16,
+            "dd": -2.15,
+            "expo": 33.0,
+            "ret252": 1.96,
+            "ret_calendar": 1.99,
+            "sessions": 256,
+            "ticker": "MTSS",
+            "wr": 50.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "NVTK",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "OGKB",
+            "wr": 0.0
+          },
+          {
+            "active": 22,
+            "dd": -5.65,
+            "expo": 48.5,
+            "ret252": 70.17,
+            "ret_calendar": 71.28,
+            "sessions": 256,
+            "ticker": "PHOR",
+            "wr": 54.5
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 55,
+            "dd": -3.78,
+            "expo": 116.1,
+            "ret252": 5.3,
+            "ret_calendar": 5.38,
+            "sessions": 256,
+            "ticker": "SBER",
+            "wr": 58.2
+          },
+          {
+            "active": 23,
+            "dd": -1.71,
+            "expo": 47.7,
+            "ret252": 13.95,
+            "ret_calendar": 14.18,
+            "sessions": 256,
+            "ticker": "TATN",
+            "wr": 47.8
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 252,
+            "ticker": "VTBR",
+            "wr": 0.0
+          }
+        ],
+        "return_252": 8.99764705882353,
+        "return_calendar": 9.14,
+        "sessions": 256,
+        "sharpe": 0.252,
+        "wr_active": 50.39,
+        "wr_orig17": 29.641176470588235,
+        "wr_without_lt30": 52.54,
+        "years": 1.0
+      },
+      "2025": {
+        "drawdown": -3.4311764705882353,
+        "exposure": 27.50588235294118,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 1,
+            "dd": -0.0,
+            "expo": 0.2,
+            "ret252": -1.75,
+            "ret_calendar": -2.19,
+            "sessions": 316,
+            "ticker": "IRAO",
+            "wr": 0.0
+          },
+          {
+            "active": 22,
+            "dd": -5.75,
+            "expo": 38.6,
+            "ret252": -31.8,
+            "ret_calendar": -40.12,
+            "sessions": 318,
+            "ticker": "LKOH",
+            "wr": 40.9
+          },
+          {
+            "active": 27,
+            "dd": -7.09,
+            "expo": 46.9,
+            "ret252": 34.36,
+            "ret_calendar": 42.27,
+            "sessions": 310,
+            "ticker": "LSRG",
+            "wr": 48.1
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MGNT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 22,
+            "dd": -4.14,
+            "expo": 38.3,
+            "ret252": 0.38,
+            "ret_calendar": 0.47,
+            "sessions": 317,
+            "ticker": "MTSS",
+            "wr": 45.5
+          },
+          {
+            "active": 19,
+            "dd": -3.19,
+            "expo": 34.1,
+            "ret252": 75.46,
+            "ret_calendar": 94.03,
+            "sessions": 314,
+            "ticker": "NVTK",
+            "wr": 57.9
+          },
+          {
+            "active": 26,
+            "dd": -7.01,
+            "expo": 44.1,
+            "ret252": -27.39,
+            "ret_calendar": -34.13,
+            "sessions": 314,
+            "ticker": "OGKB",
+            "wr": 53.8
+          },
+          {
+            "active": 39,
+            "dd": -10.16,
+            "expo": 64.6,
+            "ret252": -33.7,
+            "ret_calendar": -42.25,
+            "sessions": 316,
+            "ticker": "PHOR",
+            "wr": 48.7
+          },
+          {
+            "active": 2,
+            "dd": -4.64,
+            "expo": 3.4,
+            "ret252": -20.85,
+            "ret_calendar": -26.31,
+            "sessions": 318,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 54,
+            "dd": -3.75,
+            "expo": 94.6,
+            "ret252": 62.25,
+            "ret_calendar": 78.55,
+            "sessions": 318,
+            "ticker": "SBER",
+            "wr": 57.4
+          },
+          {
+            "active": 18,
+            "dd": -4.1,
+            "expo": 30.5,
+            "ret252": 3.64,
+            "ret_calendar": 4.56,
+            "sessions": 316,
+            "ticker": "TATN",
+            "wr": 44.4
+          },
+          {
+            "active": 41,
+            "dd": -8.5,
+            "expo": 72.3,
+            "ret252": 10.62,
+            "ret_calendar": 13.4,
+            "sessions": 318,
+            "ticker": "VTBR",
+            "wr": 61.0
+          }
+        ],
+        "return_252": 4.189411764705882,
+        "return_calendar": 5.192941176470589,
+        "sessions": 318,
+        "sharpe": -0.098,
+        "wr_active": 41.6090909090909,
+        "wr_orig17": 26.923529411764704,
+        "wr_without_lt30": 55.699999999999996,
+        "years": 1.0
+      },
+      "2026": {
+        "drawdown": -0.3135294117647059,
+        "exposure": 37.85294117647059,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 25,
+            "dd": -3.03,
+            "expo": 503.7,
+            "ret252": 731.62,
+            "ret_calendar": 841.52,
+            "sessions": 27,
+            "ticker": "IRAO",
+            "wr": 68.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "LKOH",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "LSRG",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MGNT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 2,
+            "dd": -1.05,
+            "expo": 39.6,
+            "ret252": -55.56,
+            "ret_calendar": -63.91,
+            "sessions": 27,
+            "ticker": "MTSS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "NVTK",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "OGKB",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "PHOR",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 2,
+            "dd": -1.25,
+            "expo": 39.6,
+            "ret252": -59.17,
+            "ret_calendar": -68.06,
+            "sessions": 27,
+            "ticker": "SBER",
+            "wr": 50.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "TATN",
+            "wr": 0.0
+          },
+          {
+            "active": 3,
+            "dd": -0.0,
+            "expo": 60.6,
+            "ret252": 232.22,
+            "ret_calendar": 267.1,
+            "sessions": 27,
+            "ticker": "VTBR",
+            "wr": 100.0
+          }
+        ],
+        "return_252": 49.94764705882353,
+        "return_calendar": 57.449999999999996,
+        "sessions": 27,
+        "sharpe": null,
+        "wr_active": 54.5,
+        "wr_orig17": 12.823529411764707,
+        "wr_without_lt30": null,
+        "years": 0.09315068493150686
+      }
+    }
+  },
+  "S4": {
+    "MAIN_detail": {
+      "drawdown_mean17": -9.324117647058824,
+      "exposure_mean17": 38.982352941176465,
+      "inactive_tickers": [],
+      "measure_active": 0.0,
+      "measure_mean17": 0.0,
+      "n_active_tickers": 17,
+      "n_sessions": 1089,
+      "n_tickers": 17,
+      "per_ticker": [
+        {
+          "active_days": 87,
+          "drawdown_rounded": -14.06,
+          "exposure_rounded": 32.3,
+          "profit_days": 41,
+          "return_252_rounded": 5.47,
+          "return_calendar_rounded": 5.78,
+          "return_period": 23.642763840521617,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "AFLT",
+          "trades_calendar_rounded": 6.5,
+          "win_share_exact": 47.12643678160919,
+          "win_share_rounded": 47.1
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -13.12,
+          "exposure_rounded": 18.1,
+          "profit_days": 28,
+          "return_252_rounded": 9.55,
+          "return_calendar_rounded": 10.08,
+          "return_period": 41.25354608926283,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "ALRS",
+          "trades_calendar_rounded": 3.2,
+          "win_share_exact": 58.333333333333336,
+          "win_share_rounded": 58.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -11.07,
+          "exposure_rounded": 15.9,
+          "profit_days": 19,
+          "return_252_rounded": -13.12,
+          "return_calendar_rounded": -13.85,
+          "return_period": -56.69620232074609,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "HYDR",
+          "trades_calendar_rounded": 5.7,
+          "win_share_exact": 39.58333333333333,
+          "win_share_rounded": 39.6
+        },
+        {
+          "active_days": 88,
+          "drawdown_rounded": -4.24,
+          "exposure_rounded": 34.1,
+          "profit_days": 55,
+          "return_252_rounded": 29.2,
+          "return_calendar_rounded": 30.77,
+          "return_period": 125.96366320262307,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "IRAO",
+          "trades_calendar_rounded": 6.2,
+          "win_share_exact": 62.5,
+          "win_share_rounded": 62.5
+        },
+        {
+          "active_days": 152,
+          "drawdown_rounded": -7.43,
+          "exposure_rounded": 60.3,
+          "profit_days": 75,
+          "return_252_rounded": 10.32,
+          "return_calendar_rounded": 10.9,
+          "return_period": 44.60357378926385,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "LKOH",
+          "trades_calendar_rounded": 13.3,
+          "win_share_exact": 49.34210526315789,
+          "win_share_rounded": 49.3
+        },
+        {
+          "active_days": 91,
+          "drawdown_rounded": -8.95,
+          "exposure_rounded": 29.6,
+          "profit_days": 56,
+          "return_252_rounded": 39.37,
+          "return_calendar_rounded": 41.18,
+          "return_period": 168.57352907611596,
+          "scale": 5.666666666666667,
+          "sessions": 1079,
+          "ticker": "LSRG",
+          "trades_calendar_rounded": 5.2,
+          "win_share_exact": 61.53846153846154,
+          "win_share_rounded": 61.5
+        },
+        {
+          "active_days": 162,
+          "drawdown_rounded": -12.13,
+          "exposure_rounded": 66.2,
+          "profit_days": 95,
+          "return_252_rounded": 37.84,
+          "return_calendar_rounded": 39.95,
+          "return_period": 163.5100744527955,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MGNT",
+          "trades_calendar_rounded": 12.1,
+          "win_share_exact": 58.64197530864198,
+          "win_share_rounded": 58.6
+        },
+        {
+          "active_days": 160,
+          "drawdown_rounded": -15.41,
+          "exposure_rounded": 75.8,
+          "profit_days": 78,
+          "return_252_rounded": 35.5,
+          "return_calendar_rounded": 37.48,
+          "return_period": 153.41348911771377,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MOEX",
+          "trades_calendar_rounded": 13.5,
+          "win_share_exact": 48.75,
+          "win_share_rounded": 48.8
+        },
+        {
+          "active_days": 90,
+          "drawdown_rounded": -18.18,
+          "exposure_rounded": 20.4,
+          "profit_days": 52,
+          "return_252_rounded": 4.93,
+          "return_calendar_rounded": 5.2,
+          "return_period": 21.266182259424358,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "MTLR",
+          "trades_calendar_rounded": 5.0,
+          "win_share_exact": 57.77777777777777,
+          "win_share_rounded": 57.8
+        },
+        {
+          "active_days": 120,
+          "drawdown_rounded": -6.06,
+          "exposure_rounded": 33.0,
+          "profit_days": 63,
+          "return_252_rounded": 2.53,
+          "return_calendar_rounded": 2.67,
+          "return_period": 10.921086738568379,
+          "scale": 5.666666666666667,
+          "sessions": 1088,
+          "ticker": "MTSS",
+          "trades_calendar_rounded": 11.7,
+          "win_share_exact": 52.5,
+          "win_share_rounded": 52.5
+        },
+        {
+          "active_days": 96,
+          "drawdown_rounded": -7.68,
+          "exposure_rounded": 35.8,
+          "profit_days": 53,
+          "return_252_rounded": 16.24,
+          "return_calendar_rounded": 17.09,
+          "return_period": 69.94090568819576,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "NVTK",
+          "trades_calendar_rounded": 7.9,
+          "win_share_exact": 55.208333333333336,
+          "win_share_rounded": 55.2
+        },
+        {
+          "active_days": 66,
+          "drawdown_rounded": -8.95,
+          "exposure_rounded": 18.9,
+          "profit_days": 30,
+          "return_252_rounded": -9.29,
+          "return_calendar_rounded": -9.76,
+          "return_period": -39.93200682412482,
+          "scale": 5.666666666666667,
+          "sessions": 1083,
+          "ticker": "OGKB",
+          "trades_calendar_rounded": 6.1,
+          "win_share_exact": 45.45454545454545,
+          "win_share_rounded": 45.5
+        },
+        {
+          "active_days": 159,
+          "drawdown_rounded": -11.53,
+          "exposure_rounded": 58.7,
+          "profit_days": 79,
+          "return_252_rounded": 9.76,
+          "return_calendar_rounded": 10.28,
+          "return_period": 42.09314062890295,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "PHOR",
+          "trades_calendar_rounded": 11.1,
+          "win_share_exact": 49.685534591194966,
+          "win_share_rounded": 49.7
+        },
+        {
+          "active_days": 56,
+          "drawdown_rounded": -4.05,
+          "exposure_rounded": 12.1,
+          "profit_days": 26,
+          "return_252_rounded": 2.41,
+          "return_calendar_rounded": 2.55,
+          "return_period": 10.435107572459854,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "RTKM",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 46.42857142857143,
+          "win_share_rounded": 46.4
+        },
+        {
+          "active_days": 187,
+          "drawdown_rounded": -4.52,
+          "exposure_rounded": 77.2,
+          "profit_days": 106,
+          "return_252_rounded": 64.53,
+          "return_calendar_rounded": 68.13,
+          "return_period": 278.87742784520384,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "SBER",
+          "trades_calendar_rounded": 14.6,
+          "win_share_exact": 56.68449197860963,
+          "win_share_rounded": 56.7
+        },
+        {
+          "active_days": 178,
+          "drawdown_rounded": -4.13,
+          "exposure_rounded": 52.0,
+          "profit_days": 105,
+          "return_252_rounded": 32.75,
+          "return_calendar_rounded": 34.51,
+          "return_period": 141.26148812312385,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "TATN",
+          "trades_calendar_rounded": 12.7,
+          "win_share_exact": 58.98876404494382,
+          "win_share_rounded": 59.0
+        },
+        {
+          "active_days": 70,
+          "drawdown_rounded": -7.0,
+          "exposure_rounded": 22.3,
+          "profit_days": 42,
+          "return_252_rounded": 7.45,
+          "return_calendar_rounded": 7.84,
+          "return_period": 32.08250656226856,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "VTBR",
+          "trades_calendar_rounded": 5.9,
+          "win_share_exact": 60.0,
+          "win_share_rounded": 60.0
+        }
+      ],
+      "rate_at_first": 0.085,
+      "rate_at_last": 0.21,
+      "rate_sessions_missing_before_fill": 27,
+      "rate_source_first": "2022-01-03",
+      "rate_source_last": "2025-12-30",
+      "return_252": 16.790588235294116,
+      "return_calendar": 17.69411764705882,
+      "return_period": 72.42413387303371,
+      "sharpe": 1.14,
+      "sharpe_calendar": 1.171,
+      "sharpe_exact": 1.1401256556673194,
+      "shortfalls_active": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "shortfalls_mean17": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "trades_calendar": 8.523529411764706,
+      "win_mean17": 53.44117647058823,
+      "win_mean17_exact": 53.44374495103021,
+      "win_mean_active": 53.44117647058823,
+      "win_mean_active_exact": 53.44374495103021,
+      "win_pooled": 53.98277717976319,
+      "years": 4.093150684931507
+    },
+    "diagnostic_definition": "years/without2023 use frozen main_diagnostics48.subset: full RF/calendar clock before keep; no removed-year RF gap; diagnostics not selection",
+    "goals": {
+      "2022_2025": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "MAIN": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      }
+    },
+    "next_MAIN_detail": {
+      "drawdown_mean17": -9.568823529411764,
+      "exposure_mean17": 38.982352941176465,
+      "inactive_tickers": [],
+      "measure_active": 0.0,
+      "measure_mean17": 0.0,
+      "n_active_tickers": 17,
+      "n_sessions": 1089,
+      "n_tickers": 17,
+      "per_ticker": [
+        {
+          "active_days": 87,
+          "drawdown_rounded": -14.44,
+          "exposure_rounded": 32.3,
+          "profit_days": 40,
+          "return_252_rounded": 5.69,
+          "return_calendar_rounded": 6.0,
+          "return_period": 24.57009382552141,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "AFLT",
+          "trades_calendar_rounded": 6.5,
+          "win_share_exact": 45.97701149425287,
+          "win_share_rounded": 46.0
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -12.21,
+          "exposure_rounded": 18.1,
+          "profit_days": 28,
+          "return_252_rounded": 10.73,
+          "return_calendar_rounded": 11.32,
+          "return_period": 46.348064737507784,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "ALRS",
+          "trades_calendar_rounded": 3.2,
+          "win_share_exact": 58.333333333333336,
+          "win_share_rounded": 58.3
+        },
+        {
+          "active_days": 48,
+          "drawdown_rounded": -10.56,
+          "exposure_rounded": 15.9,
+          "profit_days": 19,
+          "return_252_rounded": -12.05,
+          "return_calendar_rounded": -12.72,
+          "return_period": -52.06946573824507,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "HYDR",
+          "trades_calendar_rounded": 5.7,
+          "win_share_exact": 39.58333333333333,
+          "win_share_rounded": 39.6
+        },
+        {
+          "active_days": 88,
+          "drawdown_rounded": -4.32,
+          "exposure_rounded": 34.1,
+          "profit_days": 55,
+          "return_252_rounded": 29.16,
+          "return_calendar_rounded": 30.73,
+          "return_period": 125.79826762503092,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "IRAO",
+          "trades_calendar_rounded": 6.2,
+          "win_share_exact": 62.5,
+          "win_share_rounded": 62.5
+        },
+        {
+          "active_days": 152,
+          "drawdown_rounded": -7.81,
+          "exposure_rounded": 60.3,
+          "profit_days": 74,
+          "return_252_rounded": 10.12,
+          "return_calendar_rounded": 10.68,
+          "return_period": 43.71239899800216,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "LKOH",
+          "trades_calendar_rounded": 13.3,
+          "win_share_exact": 48.68421052631579,
+          "win_share_rounded": 48.7
+        },
+        {
+          "active_days": 91,
+          "drawdown_rounded": -8.2,
+          "exposure_rounded": 29.6,
+          "profit_days": 56,
+          "return_252_rounded": 39.15,
+          "return_calendar_rounded": 40.96,
+          "return_period": 167.64561021103125,
+          "scale": 5.666666666666667,
+          "sessions": 1079,
+          "ticker": "LSRG",
+          "trades_calendar_rounded": 5.2,
+          "win_share_exact": 61.53846153846154,
+          "win_share_rounded": 61.5
+        },
+        {
+          "active_days": 162,
+          "drawdown_rounded": -15.29,
+          "exposure_rounded": 66.2,
+          "profit_days": 97,
+          "return_252_rounded": 33.19,
+          "return_calendar_rounded": 35.04,
+          "return_period": 143.44321133165965,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MGNT",
+          "trades_calendar_rounded": 12.1,
+          "win_share_exact": 59.876543209876544,
+          "win_share_rounded": 59.9
+        },
+        {
+          "active_days": 160,
+          "drawdown_rounded": -16.78,
+          "exposure_rounded": 75.8,
+          "profit_days": 78,
+          "return_252_rounded": 34.96,
+          "return_calendar_rounded": 36.91,
+          "return_period": 151.0781647625165,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "MOEX",
+          "trades_calendar_rounded": 13.5,
+          "win_share_exact": 48.75,
+          "win_share_rounded": 48.8
+        },
+        {
+          "active_days": 90,
+          "drawdown_rounded": -18.46,
+          "exposure_rounded": 20.4,
+          "profit_days": 52,
+          "return_252_rounded": 4.57,
+          "return_calendar_rounded": 4.81,
+          "return_period": 19.691551440751294,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "MTLR",
+          "trades_calendar_rounded": 5.0,
+          "win_share_exact": 57.77777777777777,
+          "win_share_rounded": 57.8
+        },
+        {
+          "active_days": 120,
+          "drawdown_rounded": -6.65,
+          "exposure_rounded": 33.0,
+          "profit_days": 60,
+          "return_252_rounded": 0.96,
+          "return_calendar_rounded": 1.02,
+          "return_period": 4.1572129847353505,
+          "scale": 5.666666666666667,
+          "sessions": 1088,
+          "ticker": "MTSS",
+          "trades_calendar_rounded": 11.7,
+          "win_share_exact": 50.0,
+          "win_share_rounded": 50.0
+        },
+        {
+          "active_days": 96,
+          "drawdown_rounded": -7.39,
+          "exposure_rounded": 35.8,
+          "profit_days": 53,
+          "return_252_rounded": 15.16,
+          "return_calendar_rounded": 15.94,
+          "return_period": 65.253498806451,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "NVTK",
+          "trades_calendar_rounded": 7.9,
+          "win_share_exact": 55.208333333333336,
+          "win_share_rounded": 55.2
+        },
+        {
+          "active_days": 66,
+          "drawdown_rounded": -9.69,
+          "exposure_rounded": 18.9,
+          "profit_days": 30,
+          "return_252_rounded": -10.33,
+          "return_calendar_rounded": -10.85,
+          "return_period": -44.40066996059924,
+          "scale": 5.666666666666667,
+          "sessions": 1083,
+          "ticker": "OGKB",
+          "trades_calendar_rounded": 6.1,
+          "win_share_exact": 45.45454545454545,
+          "win_share_rounded": 45.5
+        },
+        {
+          "active_days": 159,
+          "drawdown_rounded": -10.89,
+          "exposure_rounded": 58.7,
+          "profit_days": 79,
+          "return_252_rounded": 11.42,
+          "return_calendar_rounded": 12.03,
+          "return_period": 49.24225366240149,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "PHOR",
+          "trades_calendar_rounded": 11.1,
+          "win_share_exact": 49.685534591194966,
+          "win_share_rounded": 49.7
+        },
+        {
+          "active_days": 56,
+          "drawdown_rounded": -4.01,
+          "exposure_rounded": 12.1,
+          "profit_days": 27,
+          "return_252_rounded": 4.21,
+          "return_calendar_rounded": 4.44,
+          "return_period": 18.18227733240787,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "RTKM",
+          "trades_calendar_rounded": 4.2,
+          "win_share_exact": 48.214285714285715,
+          "win_share_rounded": 48.2
+        },
+        {
+          "active_days": 187,
+          "drawdown_rounded": -4.66,
+          "exposure_rounded": 77.2,
+          "profit_days": 107,
+          "return_252_rounded": 64.61,
+          "return_calendar_rounded": 68.21,
+          "return_period": 279.19884415845837,
+          "scale": 5.666666666666667,
+          "sessions": 1089,
+          "ticker": "SBER",
+          "trades_calendar_rounded": 14.6,
+          "win_share_exact": 57.21925133689839,
+          "win_share_rounded": 57.2
+        },
+        {
+          "active_days": 178,
+          "drawdown_rounded": -4.12,
+          "exposure_rounded": 52.0,
+          "profit_days": 104,
+          "return_252_rounded": 30.43,
+          "return_calendar_rounded": 32.07,
+          "return_period": 131.26633477722206,
+          "scale": 5.666666666666667,
+          "sessions": 1087,
+          "ticker": "TATN",
+          "trades_calendar_rounded": 12.7,
+          "win_share_exact": 58.42696629213483,
+          "win_share_rounded": 58.4
+        },
+        {
+          "active_days": 70,
+          "drawdown_rounded": -7.19,
+          "exposure_rounded": 22.3,
+          "profit_days": 42,
+          "return_252_rounded": 7.35,
+          "return_calendar_rounded": 7.73,
+          "return_period": 31.634869577942027,
+          "scale": 5.666666666666667,
+          "sessions": 1085,
+          "ticker": "VTBR",
+          "trades_calendar_rounded": 5.9,
+          "win_share_exact": 60.0,
+          "win_share_rounded": 60.0
+        }
+      ],
+      "rate_at_first": 0.085,
+      "rate_at_last": 0.21,
+      "rate_sessions_missing_before_fill": 27,
+      "rate_source_first": "2022-01-03",
+      "rate_source_last": "2025-12-30",
+      "return_252": 16.431176470588237,
+      "return_calendar": 17.312941176470588,
+      "return_period": 70.86779520781145,
+      "sharpe": 1.096,
+      "sharpe_calendar": 1.126,
+      "sharpe_exact": 1.0955142757196505,
+      "shortfalls_active": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "shortfalls_mean17": {
+        "drawdown": 0.0,
+        "return": 0.0,
+        "sharpe": 0.0,
+        "win_share": 0.0
+      },
+      "trades_calendar": 8.523529411764706,
+      "win_mean17": 53.370588235294115,
+      "win_mean17_exact": 53.36644634916141,
+      "win_mean_active": 53.370588235294115,
+      "win_mean_active_exact": 53.36644634916141,
+      "win_pooled": 53.8751345532831,
+      "years": 4.093150684931507
+    },
+    "period2022_2025_detail": {
+      "drawdown": -9.324117647058824,
+      "exposure": 38.86470588235294,
+      "per_ticker": [
+        {
+          "active": 87,
+          "dd": -14.06,
+          "expo": 33.1,
+          "ret252": 5.61,
+          "ret_calendar": 5.91,
+          "sessions": 1062,
+          "ticker": "AFLT",
+          "wr": 47.1
+        },
+        {
+          "active": 48,
+          "dd": -13.12,
+          "expo": 18.6,
+          "ret252": 9.79,
+          "ret_calendar": 10.31,
+          "sessions": 1062,
+          "ticker": "ALRS",
+          "wr": 58.3
+        },
+        {
+          "active": 48,
+          "dd": -11.07,
+          "expo": 16.3,
+          "ret252": -13.45,
+          "ret_calendar": -14.17,
+          "sessions": 1062,
+          "ticker": "HYDR",
+          "wr": 39.6
+        },
+        {
+          "active": 61,
+          "dd": -4.24,
+          "expo": 19.3,
+          "ret252": 8.6,
+          "ret_calendar": 9.05,
+          "sessions": 1060,
+          "ticker": "IRAO",
+          "wr": 60.7
+        },
+        {
+          "active": 152,
+          "dd": -7.43,
+          "expo": 61.8,
+          "ret252": 10.58,
+          "ret_calendar": 11.15,
+          "sessions": 1062,
+          "ticker": "LKOH",
+          "wr": 49.3
+        },
+        {
+          "active": 91,
+          "dd": -8.95,
+          "expo": 30.4,
+          "ret252": 40.38,
+          "ret_calendar": 42.14,
+          "sessions": 1052,
+          "ticker": "LSRG",
+          "wr": 61.5
+        },
+        {
+          "active": 162,
+          "dd": -12.13,
+          "expo": 67.9,
+          "ret252": 38.8,
+          "ret_calendar": 40.88,
+          "sessions": 1062,
+          "ticker": "MGNT",
+          "wr": 58.6
+        },
+        {
+          "active": 160,
+          "dd": -15.41,
+          "expo": 77.7,
+          "ret252": 36.4,
+          "ret_calendar": 38.35,
+          "sessions": 1062,
+          "ticker": "MOEX",
+          "wr": 48.8
+        },
+        {
+          "active": 90,
+          "dd": -18.18,
+          "expo": 20.9,
+          "ret252": 5.06,
+          "ret_calendar": 5.32,
+          "sessions": 1060,
+          "ticker": "MTLR",
+          "wr": 57.8
+        },
+        {
+          "active": 118,
+          "dd": -6.06,
+          "expo": 33.1,
+          "ret252": 3.54,
+          "ret_calendar": 3.72,
+          "sessions": 1061,
+          "ticker": "MTSS",
+          "wr": 53.4
+        },
+        {
+          "active": 96,
+          "dd": -7.68,
+          "expo": 36.7,
+          "ret252": 16.66,
+          "ret_calendar": 17.49,
+          "sessions": 1058,
+          "ticker": "NVTK",
+          "wr": 55.2
+        },
+        {
+          "active": 66,
+          "dd": -8.95,
+          "expo": 19.3,
+          "ret252": -9.53,
+          "ret_calendar": -9.98,
+          "sessions": 1056,
+          "ticker": "OGKB",
+          "wr": 45.5
+        },
+        {
+          "active": 159,
+          "dd": -11.53,
+          "expo": 60.2,
+          "ret252": 10.01,
+          "ret_calendar": 10.52,
+          "sessions": 1060,
+          "ticker": "PHOR",
+          "wr": 49.7
+        },
+        {
+          "active": 56,
+          "dd": -4.05,
+          "expo": 12.4,
+          "ret252": 2.48,
+          "ret_calendar": 2.61,
+          "sessions": 1062,
+          "ticker": "RTKM",
+          "wr": 46.4
+        },
+        {
+          "active": 185,
+          "dd": -4.52,
+          "expo": 78.5,
+          "ret252": 67.18,
+          "ret_calendar": 70.78,
+          "sessions": 1062,
+          "ticker": "SBER",
+          "wr": 56.8
+        },
+        {
+          "active": 178,
+          "dd": -4.13,
+          "expo": 53.4,
+          "ret252": 33.58,
+          "ret_calendar": 35.32,
+          "sessions": 1060,
+          "ticker": "TATN",
+          "wr": 59.0
+        },
+        {
+          "active": 67,
+          "dd": -7.0,
+          "expo": 21.1,
+          "ret252": 1.63,
+          "ret_calendar": 1.71,
+          "sessions": 1058,
+          "ticker": "VTBR",
+          "wr": 58.2
+        }
+      ],
+      "return_252": 15.724705882352938,
+      "return_calendar": 16.535882352941172,
+      "sessions": 1062,
+      "sharpe": 1.036,
+      "wr_active": 53.288235294117655,
+      "wr_orig17": 53.288235294117655,
+      "wr_without_lt30": 53.288235294117655,
+      "years": 4.0
+    },
+    "primary_2022_2025": {
+      "calendar_return": 16.535882352941172,
+      "dd": -9.324117647058824,
+      "original17": 53.288235294117655,
+      "sharpe": 1.036
+    },
+    "primary_MAIN": {
+      "calendar_return": 17.69411764705882,
+      "dd": -9.324117647058824,
+      "original17": 53.44117647058823,
+      "sharpe": 1.14
+    },
+    "without2023": {
+      "drawdown": -7.60529411764706,
+      "exposure": 29.429411764705883,
+      "per_ticker": [
+        {
+          "active": 54,
+          "dd": -14.06,
+          "expo": 30.1,
+          "ret252": 6.6,
+          "ret_calendar": 7.07,
+          "sessions": 835,
+          "ticker": "AFLT",
+          "wr": 42.6
+        },
+        {
+          "active": 15,
+          "dd": -4.18,
+          "expo": 6.3,
+          "ret252": -2.29,
+          "ret_calendar": -2.45,
+          "sessions": 835,
+          "ticker": "ALRS",
+          "wr": 33.3
+        },
+        {
+          "active": 24,
+          "dd": -7.12,
+          "expo": 10.6,
+          "ret252": -8.91,
+          "ret_calendar": -9.55,
+          "sessions": 835,
+          "ticker": "HYDR",
+          "wr": 41.7
+        },
+        {
+          "active": 37,
+          "dd": -3.53,
+          "expo": 23.8,
+          "ret252": 28.18,
+          "ret_calendar": 30.11,
+          "sessions": 833,
+          "ticker": "IRAO",
+          "wr": 62.2
+        },
+        {
+          "active": 103,
+          "dd": -7.43,
+          "expo": 50.8,
+          "ret252": -5.44,
+          "ret_calendar": -5.83,
+          "sessions": 835,
+          "ticker": "LKOH",
+          "wr": 50.5
+        },
+        {
+          "active": 48,
+          "dd": -5.04,
+          "expo": 15.1,
+          "ret252": 9.46,
+          "ret_calendar": 10.01,
+          "sessions": 825,
+          "ticker": "LSRG",
+          "wr": 54.2
+        },
+        {
+          "active": 123,
+          "dd": -12.13,
+          "expo": 68.5,
+          "ret252": 23.87,
+          "ret_calendar": 25.57,
+          "sessions": 835,
+          "ticker": "MGNT",
+          "wr": 55.3
+        },
+        {
+          "active": 55,
+          "dd": -6.9,
+          "expo": 29.5,
+          "ret252": -3.34,
+          "ret_calendar": -3.58,
+          "sessions": 835,
+          "ticker": "MOEX",
+          "wr": 47.3
+        },
+        {
+          "active": 47,
+          "dd": -18.18,
+          "expo": 13.9,
+          "ret252": -20.04,
+          "ret_calendar": -21.41,
+          "sessions": 833,
+          "ticker": "MTLR",
+          "wr": 51.1
+        },
+        {
+          "active": 73,
+          "dd": -5.22,
+          "expo": 22.9,
+          "ret252": -3.46,
+          "ret_calendar": -3.7,
+          "sessions": 834,
+          "ticker": "MTSS",
+          "wr": 49.3
+        },
+        {
+          "active": 57,
+          "dd": -4.56,
+          "expo": 21.6,
+          "ret252": 18.98,
+          "ret_calendar": 20.23,
+          "sessions": 831,
+          "ticker": "NVTK",
+          "wr": 52.6
+        },
+        {
+          "active": 45,
+          "dd": -9.96,
+          "expo": 18.6,
+          "ret252": -13.87,
+          "ret_calendar": -14.75,
+          "sessions": 829,
+          "ticker": "OGKB",
+          "wr": 44.4
+        },
+        {
+          "active": 138,
+          "dd": -11.53,
+          "expo": 66.0,
+          "ret252": 11.2,
+          "ret_calendar": 11.97,
+          "sessions": 833,
+          "ticker": "PHOR",
+          "wr": 49.3
+        },
+        {
+          "active": 32,
+          "dd": -4.05,
+          "expo": 5.5,
+          "ret252": -1.28,
+          "ret_calendar": -1.37,
+          "sessions": 835,
+          "ticker": "RTKM",
+          "wr": 40.6
+        },
+        {
+          "active": 117,
+          "dd": -4.24,
+          "expo": 60.7,
+          "ret252": 16.78,
+          "ret_calendar": 17.98,
+          "sessions": 835,
+          "ticker": "SBER",
+          "wr": 56.4
+        },
+        {
+          "active": 83,
+          "dd": -4.16,
+          "expo": 30.4,
+          "ret252": 0.09,
+          "ret_calendar": 0.1,
+          "sessions": 833,
+          "ticker": "TATN",
+          "wr": 51.8
+        },
+        {
+          "active": 44,
+          "dd": -7.0,
+          "expo": 26.0,
+          "ret252": 11.78,
+          "ret_calendar": 12.56,
+          "sessions": 831,
+          "ticker": "VTBR",
+          "wr": 63.6
+        }
+      ],
+      "return_252": 4.018235294117647,
+      "return_calendar": 4.291764705882352,
+      "sessions": 835,
+      "sharpe": -0.077,
+      "wr_active": 49.7764705882353,
+      "wr_orig17": 49.7764705882353,
+      "wr_without_lt30": 51.41333333333333,
+      "years": 3.0931506849315067
+    },
+    "years": {
+      "2022": {
+        "drawdown": -3.832941176470588,
+        "exposure": 24.06470588235294,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 24,
+            "dd": -7.12,
+            "expo": 37.8,
+            "ret252": -31.8,
+            "ret_calendar": -29.52,
+            "sessions": 234,
+            "ticker": "HYDR",
+            "wr": 41.7
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "IRAO",
+            "wr": 0.0
+          },
+          {
+            "active": 23,
+            "dd": -2.77,
+            "expo": 46.5,
+            "ret252": -5.09,
+            "ret_calendar": -4.73,
+            "sessions": 234,
+            "ticker": "LKOH",
+            "wr": 47.8
+          },
+          {
+            "active": 13,
+            "dd": -1.79,
+            "expo": 7.2,
+            "ret252": -3.89,
+            "ret_calendar": -3.58,
+            "sessions": 232,
+            "ticker": "LSRG",
+            "wr": 53.8
+          },
+          {
+            "active": 64,
+            "dd": -12.13,
+            "expo": 123.7,
+            "ret252": 65.58,
+            "ret_calendar": 60.9,
+            "sessions": 234,
+            "ticker": "MGNT",
+            "wr": 57.8
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 36,
+            "dd": -18.18,
+            "expo": 44.3,
+            "ret252": -77.12,
+            "ret_calendar": -71.0,
+            "sessions": 232,
+            "ticker": "MTLR",
+            "wr": 47.2
+          },
+          {
+            "active": 24,
+            "dd": -0.97,
+            "expo": 8.7,
+            "ret252": 0.48,
+            "ret_calendar": 0.44,
+            "sessions": 234,
+            "ticker": "MTSS",
+            "wr": 54.2
+          },
+          {
+            "active": 13,
+            "dd": -3.44,
+            "expo": 22.9,
+            "ret252": -9.99,
+            "ret_calendar": -9.28,
+            "sessions": 234,
+            "ticker": "NVTK",
+            "wr": 38.5
+          },
+          {
+            "active": 9,
+            "dd": -3.43,
+            "expo": 10.7,
+            "ret252": -11.13,
+            "ret_calendar": -10.25,
+            "sessions": 232,
+            "ticker": "OGKB",
+            "wr": 33.3
+          },
+          {
+            "active": 57,
+            "dd": -11.53,
+            "expo": 98.8,
+            "ret252": -2.24,
+            "ret_calendar": -2.08,
+            "sessions": 234,
+            "ticker": "PHOR",
+            "wr": 45.6
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "SBER",
+            "wr": 0.0
+          },
+          {
+            "active": 5,
+            "dd": -3.8,
+            "expo": 8.5,
+            "ret252": -14.06,
+            "ret_calendar": -13.06,
+            "sessions": 234,
+            "ticker": "TATN",
+            "wr": 40.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 234,
+            "ticker": "VTBR",
+            "wr": 0.0
+          }
+        ],
+        "return_252": -5.250588235294118,
+        "return_calendar": -4.832941176470588,
+        "sessions": 234,
+        "sharpe": -0.869,
+        "wr_active": 45.989999999999995,
+        "wr_orig17": 27.052941176470586,
+        "wr_without_lt30": 50.199999999999996,
+        "years": 1.0
+      },
+      "2023": {
+        "drawdown": -4.422941176470588,
+        "exposure": 70.28235294117647,
+        "per_ticker": [
+          {
+            "active": 33,
+            "dd": -2.85,
+            "expo": 39.5,
+            "ret252": 1.77,
+            "ret_calendar": 1.79,
+            "sessions": 254,
+            "ticker": "AFLT",
+            "wr": 54.5
+          },
+          {
+            "active": 33,
+            "dd": -9.37,
+            "expo": 57.1,
+            "ret252": 48.46,
+            "ret_calendar": 48.85,
+            "sessions": 254,
+            "ticker": "ALRS",
+            "wr": 69.7
+          },
+          {
+            "active": 24,
+            "dd": -7.43,
+            "expo": 33.2,
+            "ret252": -26.96,
+            "ret_calendar": -27.17,
+            "sessions": 254,
+            "ticker": "HYDR",
+            "wr": 37.5
+          },
+          {
+            "active": 51,
+            "dd": -4.24,
+            "expo": 68.1,
+            "ret252": 32.57,
+            "ret_calendar": 32.82,
+            "sessions": 254,
+            "ticker": "IRAO",
+            "wr": 62.7
+          },
+          {
+            "active": 49,
+            "dd": -6.76,
+            "expo": 91.3,
+            "ret252": 62.14,
+            "ret_calendar": 62.63,
+            "sessions": 254,
+            "ticker": "LKOH",
+            "wr": 46.9
+          },
+          {
+            "active": 43,
+            "dd": -7.15,
+            "expo": 76.6,
+            "ret252": 136.52,
+            "ret_calendar": 137.6,
+            "sessions": 254,
+            "ticker": "LSRG",
+            "wr": 69.8
+          },
+          {
+            "active": 39,
+            "dd": -2.97,
+            "expo": 58.5,
+            "ret252": 83.77,
+            "ret_calendar": 84.43,
+            "sessions": 254,
+            "ticker": "MGNT",
+            "wr": 69.2
+          },
+          {
+            "active": 105,
+            "dd": -9.12,
+            "expo": 227.8,
+            "ret252": 163.18,
+            "ret_calendar": 164.48,
+            "sessions": 254,
+            "ticker": "MOEX",
+            "wr": 49.5
+          },
+          {
+            "active": 43,
+            "dd": -3.72,
+            "expo": 41.8,
+            "ret252": 86.8,
+            "ret_calendar": 87.49,
+            "sessions": 254,
+            "ticker": "MTLR",
+            "wr": 65.1
+          },
+          {
+            "active": 47,
+            "dd": -2.65,
+            "expo": 65.9,
+            "ret252": 22.19,
+            "ret_calendar": 22.36,
+            "sessions": 254,
+            "ticker": "MTSS",
+            "wr": 57.4
+          },
+          {
+            "active": 39,
+            "dd": -4.24,
+            "expo": 82.3,
+            "ret252": 7.29,
+            "ret_calendar": 7.35,
+            "sessions": 254,
+            "ticker": "NVTK",
+            "wr": 59.0
+          },
+          {
+            "active": 21,
+            "dd": -0.82,
+            "expo": 19.8,
+            "ret252": 5.65,
+            "ret_calendar": 5.69,
+            "sessions": 254,
+            "ticker": "OGKB",
+            "wr": 47.6
+          },
+          {
+            "active": 21,
+            "dd": -2.04,
+            "expo": 34.7,
+            "ret252": 5.03,
+            "ret_calendar": 5.07,
+            "sessions": 254,
+            "ticker": "PHOR",
+            "wr": 52.4
+          },
+          {
+            "active": 24,
+            "dd": -2.87,
+            "expo": 33.7,
+            "ret252": 14.56,
+            "ret_calendar": 14.68,
+            "sessions": 254,
+            "ticker": "RTKM",
+            "wr": 54.2
+          },
+          {
+            "active": 70,
+            "dd": -4.52,
+            "expo": 131.7,
+            "ret252": 221.51,
+            "ret_calendar": 223.27,
+            "sessions": 254,
+            "ticker": "SBER",
+            "wr": 57.1
+          },
+          {
+            "active": 95,
+            "dd": -2.17,
+            "expo": 122.8,
+            "ret252": 139.85,
+            "ret_calendar": 140.96,
+            "sessions": 254,
+            "ticker": "TATN",
+            "wr": 65.3
+          },
+          {
+            "active": 26,
+            "dd": -2.27,
+            "expo": 10.0,
+            "ret252": -6.7,
+            "ret_calendar": -6.76,
+            "sessions": 254,
+            "ticker": "VTBR",
+            "wr": 53.8
+          }
+        ],
+        "return_252": 58.68411764705882,
+        "return_calendar": 59.149411764705896,
+        "sessions": 254,
+        "sharpe": 3.632,
+        "wr_active": 57.15882352941177,
+        "wr_orig17": 57.15882352941177,
+        "wr_without_lt30": 60.51666666666666,
+        "years": 1.0
+      },
+      "2024": {
+        "drawdown": -3.1194117647058826,
+        "exposure": 38.311764705882354,
+        "per_ticker": [
+          {
+            "active": 54,
+            "dd": -14.06,
+            "expo": 98.1,
+            "ret252": 21.51,
+            "ret_calendar": 21.86,
+            "sessions": 256,
+            "ticker": "AFLT",
+            "wr": 42.6
+          },
+          {
+            "active": 15,
+            "dd": -4.18,
+            "expo": 20.5,
+            "ret252": -7.47,
+            "ret_calendar": -7.59,
+            "sessions": 256,
+            "ticker": "ALRS",
+            "wr": 33.3
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 9,
+            "dd": -2.43,
+            "expo": 12.3,
+            "ret252": 4.74,
+            "ret_calendar": 4.82,
+            "sessions": 256,
+            "ticker": "IRAO",
+            "wr": 55.6
+          },
+          {
+            "active": 58,
+            "dd": -6.66,
+            "expo": 91.3,
+            "ret252": 13.7,
+            "ret_calendar": 13.92,
+            "sessions": 256,
+            "ticker": "LKOH",
+            "wr": 55.2
+          },
+          {
+            "active": 8,
+            "dd": -0.1,
+            "expo": 1.0,
+            "ret252": 4.62,
+            "ret_calendar": 4.7,
+            "sessions": 256,
+            "ticker": "LSRG",
+            "wr": 75.0
+          },
+          {
+            "active": 59,
+            "dd": -4.65,
+            "expo": 110.5,
+            "ret252": 17.9,
+            "ret_calendar": 18.18,
+            "sessions": 256,
+            "ticker": "MGNT",
+            "wr": 52.5
+          },
+          {
+            "active": 55,
+            "dd": -6.9,
+            "expo": 96.2,
+            "ret252": -10.89,
+            "ret_calendar": -11.06,
+            "sessions": 256,
+            "ticker": "MOEX",
+            "wr": 47.3
+          },
+          {
+            "active": 11,
+            "dd": -1.07,
+            "expo": 4.9,
+            "ret252": 4.69,
+            "ret_calendar": 4.77,
+            "sessions": 256,
+            "ticker": "MTLR",
+            "wr": 63.6
+          },
+          {
+            "active": 21,
+            "dd": -1.46,
+            "expo": 25.1,
+            "ret252": 2.76,
+            "ret_calendar": 2.8,
+            "sessions": 256,
+            "ticker": "MTSS",
+            "wr": 57.1
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "NVTK",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 256,
+            "ticker": "OGKB",
+            "wr": 0.0
+          },
+          {
+            "active": 22,
+            "dd": -5.18,
+            "expo": 43.9,
+            "ret252": 61.88,
+            "ret_calendar": 62.86,
+            "sessions": 256,
+            "ticker": "PHOR",
+            "wr": 54.5
+          },
+          {
+            "active": 5,
+            "dd": -0.65,
+            "expo": 1.1,
+            "ret252": -3.64,
+            "ret_calendar": -3.69,
+            "sessions": 256,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 60,
+            "dd": -3.39,
+            "expo": 90.1,
+            "ret252": 3.0,
+            "ret_calendar": 3.05,
+            "sessions": 256,
+            "ticker": "SBER",
+            "wr": 56.7
+          },
+          {
+            "active": 33,
+            "dd": -2.3,
+            "expo": 56.3,
+            "ret252": 13.06,
+            "ret_calendar": 13.26,
+            "sessions": 256,
+            "ticker": "TATN",
+            "wr": 54.5
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 252,
+            "ticker": "VTBR",
+            "wr": 0.0
+          }
+        ],
+        "return_252": 7.403529411764706,
+        "return_calendar": 7.522352941176471,
+        "sessions": 256,
+        "sharpe": 0.106,
+        "wr_active": 49.838461538461544,
+        "wr_orig17": 38.11176470588235,
+        "wr_without_lt30": 51.46666666666667,
+        "years": 1.0
+      },
+      "2025": {
+        "drawdown": -3.028235294117647,
+        "exposure": 25.082352941176474,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 1,
+            "dd": -0.0,
+            "expo": 0.1,
+            "ret252": -1.16,
+            "ret_calendar": -1.46,
+            "sessions": 316,
+            "ticker": "IRAO",
+            "wr": 0.0
+          },
+          {
+            "active": 22,
+            "dd": -3.84,
+            "expo": 25.8,
+            "ret252": -21.57,
+            "ret_calendar": -27.22,
+            "sessions": 318,
+            "ticker": "LKOH",
+            "wr": 40.9
+          },
+          {
+            "active": 27,
+            "dd": -5.04,
+            "expo": 34.1,
+            "ret252": 24.27,
+            "ret_calendar": 29.86,
+            "sessions": 310,
+            "ticker": "LSRG",
+            "wr": 48.1
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MGNT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 318,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 26,
+            "dd": -4.91,
+            "expo": 31.4,
+            "ret252": -8.52,
+            "ret_calendar": -10.71,
+            "sessions": 317,
+            "ticker": "MTSS",
+            "wr": 42.3
+          },
+          {
+            "active": 44,
+            "dd": -3.26,
+            "expo": 40.0,
+            "ret252": 57.68,
+            "ret_calendar": 71.87,
+            "sessions": 314,
+            "ticker": "NVTK",
+            "wr": 56.8
+          },
+          {
+            "active": 36,
+            "dd": -6.96,
+            "expo": 41.1,
+            "ret252": -28.39,
+            "ret_calendar": -35.38,
+            "sessions": 314,
+            "ticker": "OGKB",
+            "wr": 47.2
+          },
+          {
+            "active": 59,
+            "dd": -9.31,
+            "expo": 65.2,
+            "ret252": -18.95,
+            "ret_calendar": -23.76,
+            "sessions": 316,
+            "ticker": "PHOR",
+            "wr": 50.8
+          },
+          {
+            "active": 27,
+            "dd": -4.05,
+            "expo": 13.7,
+            "ret252": -0.44,
+            "ret_calendar": -0.55,
+            "sessions": 318,
+            "ticker": "RTKM",
+            "wr": 48.1
+          },
+          {
+            "active": 55,
+            "dd": -3.9,
+            "expo": 84.5,
+            "ret252": 45.0,
+            "ret_calendar": 56.78,
+            "sessions": 318,
+            "ticker": "SBER",
+            "wr": 56.4
+          },
+          {
+            "active": 45,
+            "dd": -3.21,
+            "expo": 28.3,
+            "ret252": 0.08,
+            "ret_calendar": 0.1,
+            "sessions": 316,
+            "ticker": "TATN",
+            "wr": 51.1
+          },
+          {
+            "active": 41,
+            "dd": -7.0,
+            "expo": 62.2,
+            "ret252": 10.78,
+            "ret_calendar": 13.6,
+            "sessions": 318,
+            "ticker": "VTBR",
+            "wr": 61.0
+          }
+        ],
+        "return_252": 3.4576470588235293,
+        "return_calendar": 4.301764705882353,
+        "sessions": 318,
+        "sharpe": -0.138,
+        "wr_active": 45.7,
+        "wr_orig17": 29.570588235294117,
+        "wr_without_lt30": 53.88333333333333,
+        "years": 1.0
+      },
+      "2026": {
+        "drawdown": -0.2976470588235294,
+        "exposure": 43.34117647058823,
+        "per_ticker": [
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "AFLT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "ALRS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "HYDR",
+            "wr": 0.0
+          },
+          {
+            "active": 27,
+            "dd": -3.53,
+            "expo": 615.6,
+            "ret252": 837.94,
+            "ret_calendar": 963.81,
+            "sessions": 27,
+            "ticker": "IRAO",
+            "wr": 66.7
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "LKOH",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "LSRG",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MGNT",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MOEX",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "MTLR",
+            "wr": 0.0
+          },
+          {
+            "active": 2,
+            "dd": -0.7,
+            "expo": 26.4,
+            "ret252": -37.04,
+            "ret_calendar": -42.61,
+            "sessions": 27,
+            "ticker": "MTSS",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "NVTK",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "OGKB",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "PHOR",
+            "wr": 0.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "RTKM",
+            "wr": 0.0
+          },
+          {
+            "active": 2,
+            "dd": -0.83,
+            "expo": 26.4,
+            "ret252": -39.45,
+            "ret_calendar": -45.37,
+            "sessions": 27,
+            "ticker": "SBER",
+            "wr": 50.0
+          },
+          {
+            "active": 0,
+            "dd": -0.0,
+            "expo": 0.0,
+            "ret252": 0.0,
+            "ret_calendar": 0.0,
+            "sessions": 27,
+            "ticker": "TATN",
+            "wr": 0.0
+          },
+          {
+            "active": 3,
+            "dd": -0.0,
+            "expo": 68.4,
+            "ret252": 235.54,
+            "ret_calendar": 270.93,
+            "sessions": 27,
+            "ticker": "VTBR",
+            "wr": 100.0
+          }
+        ],
+        "return_252": 58.646470588235296,
+        "return_calendar": 67.45647058823529,
+        "sessions": 27,
+        "sharpe": null,
+        "wr_active": 54.175,
+        "wr_orig17": 12.74705882352941,
+        "wr_without_lt30": null,
+        "years": 0.09315068493150686
+      }
+    }
+  },
+  "SOURCE_sha256": "9426e2439661f5f61509b86d2f8d02bacb011db81a0ad1b0936cc71802656f52",
+  "TRAIN_development_summary": {
+    "candidate": {
+      "full": {
+        "calendar_return": 21.603529411764704,
+        "dd": -15.905294117647058,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 12.129411764705884,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 21.59470588235294,
+          "ret_k_legacy_chain": 21.59974666
+        },
+        "original17": 52.41764705882353,
+        "sharpe": 1.228,
+        "sharpe_exact": 1.2278436894023659
+      },
+      "h1": {
+        "calendar_return": 21.53529411764706,
+        "dd": -13.581176470588234,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 12.423529411764704,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 21.54470588235294,
+          "ret_k_legacy_chain": 21.53213311
+        },
+        "original17": 49.199999999999996,
+        "sharpe": 0.998,
+        "sharpe_exact": 0.9975198492010388
+      },
+      "h2": {
+        "calendar_return": 21.691764705882353,
+        "dd": -8.724705882352941,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 11.676470588235293,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 21.664117647058823,
+          "ret_k_legacy_chain": 21.69277389
+        },
+        "original17": 46.91764705882353,
+        "sharpe": 1.749,
+        "sharpe_exact": 1.7485994873745516
+      },
+      "next": {
+        "calendar_return": 22.438823529411764,
+        "dd": -15.728823529411764,
+        "original17": 52.55294117647059,
+        "sharpe": 1.283,
+        "sharpe_exact": 1.2829926466039752
+      }
+    },
+    "candidate_K": 0.0,
+    "fixedS3": {
+      "full": {
+        "calendar_return": 22.65941176470588,
+        "dd": -18.29705882352941,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.329411764705881,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 22.65235294117647,
+          "ret_k_legacy_chain": 22.6576406
+        },
+        "original17": 52.99411764705882,
+        "sharpe": 1.161,
+        "sharpe_exact": 1.1609865707241989
+      },
+      "h1": {
+        "calendar_return": 21.524117647058826,
+        "dd": -16.274705882352944,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 13.929411764705883,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 21.54176470588235,
+          "ret_k_legacy_chain": 21.52919365
+        },
+        "original17": 50.2764705882353,
+        "sharpe": 0.871,
+        "sharpe_exact": 0.8708471216211742
+      },
+      "h2": {
+        "calendar_return": 24.17176470588235,
+        "dd": -9.319411764705883,
+        "legacy_diagnostics": {
+          "capital_entry_mass_tpy252": 12.547058823529412,
+          "definition": "diagnostic legacy252/serialized chain; not PRIMARY calendar return; entry mass is not trade count",
+          "ret252": 24.14,
+          "ret_k_legacy_chain": 24.17193122
+        },
+        "original17": 47.42941176470588,
+        "sharpe": 1.821,
+        "sharpe_exact": 1.820885353615638
+      },
+      "next": {
+        "calendar_return": 23.84058823529412,
+        "dd": -18.18294117647059,
+        "original17": 52.858823529411765,
+        "sharpe": 1.232,
+        "sharpe_exact": 1.231576687113045
+      }
+    },
+    "full_history154_verified": true
+  },
+  "TRAIN_sha256": "55d6dd1d5083c3f54b0637d61c148c42908dda7d79f0cf23afaca252d7c8b771",
+  "a": 2,
+  "candidate": "G50A-a2+dv",
+  "caps": {
+    "basis": "two authenticated three-slot source proofs, not daily count",
+    "concurrent_union_bound": 6,
+    "daily_positive_tickers_max": 9,
+    "max_perstock_exposure": 0.38888888888888884,
+    "max_portfolio_exposure": 1.0
+  },
+  "family": "A",
+  "goal_scope": "MAIN eight goals primary;2022_2025 separately reported, years/without2023 diagnostic; unrounded original17 mean uses per-ticker canonical rounding",
+  "inputs_sha256": "3fca7987bebfa5e50ed51be71607033d993f7163e26596f2e76dd2824d1956b1",
+  "kind": "ONE_FIXED_SAVED_MAIN50_RESEARCH_AUDIT",
+  "new_models": 0,
+  "parent_GO_sha256": "1c9842cdd8d0ce8360c8b80fc266fa4f94364e8beaa896cc3c284ca69b2e02be",
+  "period_goals": {
+    "2022_2025": {
+      "S3": {
+        "lags": [
+          0.0,
+          0.037446197991391525,
+          0.0,
+          0.0
+        ],
+        "measure": 0.037446197991391525,
+        "passed": 3
+      },
+      "S4": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "all8": false
+    },
+    "MAIN": {
+      "S3": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "S4": {
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "passed": 4
+      },
+      "all8": true
+    }
+  },
+  "physical_trade_count": "UNKNOWN_NATIVE_ENTRY_MASS_ONLY",
+  "public_registry_changed": false,
+  "raw_paired_diagnostic": {
+    "S3": {
+      "legacy_ret252_diagnostic": 10.758823529411764,
+      "metrics": {
+        "calendar_return": 11.33705882352941,
+        "dd": -13.195294117647059,
+        "original17": 52.75294117647059,
+        "sharpe": 0.445
+      },
+      "selection_allowed": false
+    },
+    "S4": {
+      "legacy_ret252_diagnostic": 12.110588235294117,
+      "metrics": {
+        "calendar_return": 12.765882352941176,
+        "dd": -11.114117647058823,
+        "original17": 53.023529411764706,
+        "sharpe": 0.653
+      },
+      "selection_allowed": false
+    }
+  },
+  "reads": [
+    {
+      "first": "2022-01-03 00:00:00",
+      "last": "2026-02-03 00:00:00",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.parquet",
+      "rows": 18480,
+      "sha256": "5b6ee7b095ef061165ec9d299c5231dc4efd24c0a2512646c1a8db1f5e77e742"
+    },
+    {
+      "first": "2022-01-03 00:00:00",
+      "last": "2026-02-03 00:00:00",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu.parquet",
+      "rows": 18480,
+      "sha256": "32973eef36da693eec26bed6c117a0b31acf546e1ee3df2a20cdbd3bcfdb386c"
+    },
+    {
+      "first": "2022-01-03 00:00:00",
+      "last": "2026-02-03 00:00:00",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.parquet",
+      "rows": 18480,
+      "sha256": "bf9d885ba5b3976c667d3e59d8bad14d3076677f290826b4210956052a9c6fbc"
+    },
+    {
+      "first": "2022-01-03 00:00:00",
+      "last": "2026-02-03 00:00:00",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50.parquet",
+      "rows": 18480,
+      "sha256": "286eace6e1f1d10549c07f87ff6134ae6f66cfc021f3a74a4f861d3fb8fcf6c7"
+    }
+  ],
+  "source_contributions": {
+    "2022_2025": {
+      "D": {
+        "capital_share": 0.6666666666666666,
+        "fees_pct": 2.511111111111111,
+        "gross_pct": 44.60634641678684,
+        "mean_portfolio_exposure": 0.2676757108646625,
+        "net_pct": 42.095235305675736
+      },
+      "T": {
+        "capital_share": 0.33333333333333337,
+        "fees_pct": 1.0212962962962966,
+        "gross_pct": 25.066623678866367,
+        "mean_portfolio_exposure": 0.12041105763641859,
+        "net_pct": 24.045327382570072
+      }
+    },
+    "MAIN": {
+      "D": {
+        "capital_share": 0.6666666666666666,
+        "fees_pct": 2.588888888888889,
+        "gross_pct": 48.251795600616674,
+        "mean_portfolio_exposure": 0.2672969878357083,
+        "net_pct": 45.66290671172779
+      },
+      "T": {
+        "capital_share": 0.33333333333333337,
+        "fees_pct": 1.0379629629629632,
+        "gross_pct": 27.79919012426889,
+        "mean_portfolio_exposure": 0.1219149973358728,
+        "net_pct": 26.76122716130593
+      }
+    }
+  },
+  "status": "ACTUAL_INDEPENDENT_ONE_SAVED_MAIN50_ONLY"
+}

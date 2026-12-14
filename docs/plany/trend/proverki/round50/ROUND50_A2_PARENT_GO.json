@@ -1,0 +1,15 @@
+{
+  "SOURCE_sha256": "07ceffc634246473c0ce860b063bcb6948a1f7202a5b280bab6f361577467486",
+  "accepted_independent_TRAIN": true,
+  "authorized_by": "/root",
+  "authorized_operation": "main50_one_selected_saved_only",
+  "candidate": "G50A-a2+dv",
+  "independent_TRAIN_receipt": {
+    "path": "/tmp/trend50_independent_full154/ACTUAL_EXECUTION_AND_COMPARISON.json",
+    "sha256": "f2979ed8cd98f1cd2b05f07a1ea7149439da559c889c2686f8a7d19baeb38f64"
+  },
+  "inputs_sha256": "3fca7987bebfa5e50ed51be71607033d993f7163e26596f2e76dd2824d1956b1",
+  "root_head": "ed32a5ed1543eaa9da8a5f6d5a61d4707d1fc176",
+  "status": "PASS",
+  "train_result_sha256": "a13582c6a130cf8d7b5f20a1575291e8a056f3cd4549d05b50dec1a74f5823af"
+}

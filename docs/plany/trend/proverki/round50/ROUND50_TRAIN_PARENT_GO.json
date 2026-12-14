@@ -1,0 +1,8 @@
+{
+  "SOURCE_sha256": "07ceffc634246473c0ce860b063bcb6948a1f7202a5b280bab6f361577467486",
+  "authorized_by": "/root",
+  "authorized_operation": "train50_saved_only",
+  "inputs_sha256": "a9557587cc7f207d6a535c039c1bc7fa30c2f51c8a7851c21590374d0d45d369",
+  "root_head": "0eb7e286b0a5ba665196af0f68e32e7eb35d5bd9",
+  "status": "PASS"
+}
