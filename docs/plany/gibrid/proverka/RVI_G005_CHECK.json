@@ -1,0 +1,54 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "script_sha256": "248225ce590a15fed4b2274947f847ae956a7513e6ca2ce6a924057ce7bcf7a0",
+  "inputs": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/matrica_234.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/moex_discovery/data/dataset_final/02_external/rv_moex.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/moex_discovery/data/dataset_final/02_external/candles_10m/RVI.parquet"
+  ],
+  "cutoff": "2026-02-03",
+  "matrix_rows": 50906,
+  "matrix_dates": 2998,
+  "matrix_initial_nan_rows": 918,
+  "matrix_used_sha256": "4704e68c54d17a8a49855008d2942daf0f11f14f22b579600436619acc9a2e0d",
+  "daily_used_sha256": "23347d0116a849dd3c9da726eef6644d9fedd1f84288c08132181bf9c8ad94d5",
+  "bars_used_sha256": "281b4bfac28c75e294206efee6eceae8e3ecde11e7346624b822859a9a3841da",
+  "bars_rows": 212167,
+  "daily_source_counts": {
+    "original": 2682,
+    "patched": 188,
+    "filled": 4
+  },
+  "filled_equal_previous": 4,
+  "filled": [
+    {
+      "date": "2016-02-24",
+      "close": 42.71
+    },
+    {
+      "date": "2016-02-25",
+      "close": 42.71
+    },
+    {
+      "date": "2016-02-26",
+      "close": 42.71
+    },
+    {
+      "date": "2016-03-07",
+      "close": 41.27
+    }
+  ],
+  "filled_before_first_real": 0,
+  "full_day_fallback_dates": 227,
+  "reconstruction_mismatch_dates": 0,
+  "old_matrix_equal_rows": 50447,
+  "new_matrix_rows": 459,
+  "future_mutation_past_unchanged": true,
+  "strict_source_date_checked": true,
+  "limitations": [
+    "Use source_date < forecast_date; full-day fallback exists.",
+    "Provider original vintages and later revisions not certified.",
+    "No other external features, hybrid losses or held-out files read."
+  ]
+}
