@@ -1,0 +1,12 @@
+{
+  "ROOT_before_after_exact": true,
+  "ROOTwrites": false,
+  "actual_RAW_MAIN": false,
+  "actual_exit_code": 0,
+  "closed_IO_only": true,
+  "deny_events": [],
+  "node": "tests/test_trend_cel12.py::test_cel_check_stays_green_on_copy_with_circle12_opening_and_twin",
+  "seconds": 183.179304708,
+  "source_fields": "unchanged ROOT test/financial SRC; explicit report6b/TRAINef0/VLA8a/MACROe23/anchor363 input providers",
+  "synthetic_parameters_changed": false
+}

@@ -1,0 +1,27 @@
+{
+  "SOURCE_manifest_sha256": "bad6b4a54dc42f79738cd52b616364524069a532e3e7032a397c117f1c1fa58e",
+  "SOURCE_peer_sha256": "4149dc1f884434bcf5d8e43b8c666f8b50d6715845f3839c4f78b0b6a22face6",
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "2d6920bf55e65802c0236be42f80d06078d47f1e68cf93566383f7a8a9786a60",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "9b7bbe21e5798a09fc718acc08ff07a4961a6ed3b0edc6a950923cef9f097911",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "2d6920bf55e65802c0236be42f80d06078d47f1e68cf93566383f7a8a9786a60",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "kind": "GENUINE49_CODE9_LEGACY_DOC49_METADATA_COPY"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS_SOURCE_ONLY_MINIMAL_AUTHENTIC_DOC49_LEGACY_COPY_FIX",
+  "SOURCE_sha256": "bad6b4a54dc42f79738cd52b616364524069a532e3e7032a397c117f1c1fa58e",
+  "helper_before": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+  "helper_after": "9b7bbe21e5798a09fc718acc08ff07a4961a6ed3b0edc6a950923cef9f097911",
+  "own_actual_checks": {
+    "author_pure": {
+      "passed": 5,
+      "seconds": 0.01,
+      "exit": 0,
+      "chunk": "9f9637"
+    },
+    "independent_branches": {
+      "passed": 5,
+      "seconds": 0.02,
+      "exit": 0,
+      "chunk": "ce0c08"
+    },
+    "source_identity_fresh_code_hashes_chunk": "5ceb6c",
+    "financial394_fresh_SHA_exact": true,
+    "frozen_testpy_SHA_exact": 2694
+  },
+  "review": {
+    "old_module_AST_restored_by_removing_exact_hook_and_newfunction": true,
+    "copy_doc48_AST_unchanged": true,
+    "absent_or_noncomposite48_branches_unchanged": true,
+    "composite48_no49_branch_unchanged": true,
+    "DOC49_only_when_outcomes49_exists_after_old_transport": true,
+    "authentic_existing_DOC49_exclusive_or_identical_reuse": true,
+    "no_generate_no_different_target_overwrite_ROOTtarget_reject": true,
+    "no_test_assertions_or_previous_round_economics_changed": true,
+    "no_financial_import_or_model_added": true
+  },
+  "scope_limits": "SOURCE/metadata-only unit checks; mechanical portable-composite stub used solely for old/new branch observation, no real validator bypass or genuine claim. C actual REP12/17 results and final immutable transport reviewed separately when frozen.",
+  "actual_ROOTwrites_RAW_models_full_genuine": false,
+  "checker_sha256": "95c4880f7070bfc6323e48b113df0f951cb5f3d464fe41db9d5fb93f7bfad800",
+  "independent_tests_sha256": "72db1d1e4016030d30b8249c3932ed7473dbff83049bb85e9b28a19fe380c03f"
+}

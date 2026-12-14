@@ -1,0 +1,15 @@
+{
+  "ROOT_before_after_exact": true,
+  "ROOTwrites": false,
+  "actual_RAW_MAIN": false,
+  "actual_exit_code": 0,
+  "closed_IO_only": true,
+  "copy_helper_after_exact": true,
+  "copy_helper_sha256": "9b7bbe21e5798a09fc718acc08ff07a4961a6ed3b0edc6a950923cef9f097911",
+  "copy_helper_source": "/tmp/trend49_legacy_doc49_fix/trend_copy48.py",
+  "deny_events": [],
+  "node": "tests/test_trend_cel17.py::test_cel_check_stays_green_on_copy_with_circle17_openings_and_twin",
+  "seconds": 192.16521170899998,
+  "source_fields": "unchanged ROOT test/financial SRC; explicit report6b/TRAINef0/VLA8a/MACROe23/anchor363 input providers",
+  "synthetic_parameters_changed": false
+}

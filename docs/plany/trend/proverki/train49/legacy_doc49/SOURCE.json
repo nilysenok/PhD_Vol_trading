@@ -1,0 +1,28 @@
+{
+  "REP12_REP17": "ACTUAL_RUNNING_not_yet_PASS",
+  "ROOT_RAW_actualMAIN_full_genuine": false,
+  "external": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/source49/ROOT_SCOPE.json": "1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel12.py": "761822a66beddc57476986814eaa69e9baf064d56189392ca1c2d93c8de012fa",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel13.py": "06a9d35ea91fee3513d37b1e6e0416e7d70c35e5ace64de836088ed9c3e831e9",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel14.py": "ead17751f67042dd11778b1a65040dfd58cb128c050abc1d1ae9275d8d13d6f8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel17.py": "1dbdad30d4d11deb8889dccd61571172cb69a2d62da2e7e2c965e07aa6812c19",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "/tmp/trend49_full_execution_prepare_bc38/COPY_DOC48_49_EXISTENCE_ACTUAL.json": "9650f8b342b60cdfd9acb3ac62c905c748167c10f41938e9011527e4fab9017f",
+    "/tmp/trend49_legacy_copy_diagnosis/repro_doc49.py": "ea36551690af407bb40022eaf5bbb2d9075de109ca3131c70bbdc0310e6d175c",
+    "/tmp/trend49_legacy_copy_diagnosis/run_representatives.py": "95c929ceee9e112c9b238f1e57e59bd6c9f57fa75fb39d2baf511f1d33ec9e34"
+  },
+  "files": {
+    "BEFORE_trend_copy48.py.txt": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "CONTRACT.md": "3c4d0b76c9245f40122297c34047dbaae8da26bdadf27cd85fb875396375a7e8",
+    "test_doc49_copy.py": "e850d6d1c101938ac037b38e06e40ebfa6e570cf851f44032488166f83bdcff2",
+    "trend_copy48.py": "9b7bbe21e5798a09fc718acc08ff07a4961a6ed3b0edc6a950923cef9f097911",
+    "trend_copy48.py.patch": "2e911d16d871cbe8afff6fd57ff3b34d731499dec38f40352bcb1fb32e1eef1a"
+  },
+  "financial394_ROOT_SCOPE_changed": false,
+  "helper_after": "9b7bbe21e5798a09fc718acc08ff07a4961a6ed3b0edc6a950923cef9f097911",
+  "helper_before": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+  "kind": "LEGACY_COPY_AUTHENTIC_DOC49_SOURCE_ONLY",
+  "oldtestfunctions_assertions_changed": false
+}
