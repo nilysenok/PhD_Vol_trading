@@ -1,0 +1,40 @@
+........F..........                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_query_targets_not_required_and_cold_neutral _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11d4194f0>
+
+    def test_query_targets_not_required_and_cold_neutral(monkeypatch):
+        from test_krug549 import train_sample
+        monkeypatch.setattr(a.old.earlier,'legacy_fit',lambda p,c:None)
+        monkeypatch.setattr(a.old.earlier,'controls',lambda q,m:(np.ones(len(q)),np.ones(len(q))*2))
+        p=train_sample();cut=pd.Timestamp('2016-01-01')
+>       model=a.fit(p,cut);q=p.iloc[:3].copy()
+
+docs/plany/gibrid/proverka/test_krug552.py:98:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs/plany/gibrid/proverka/krug552.py:114: in fit
+    bw,qr=weighted(X,y,weights);be,qre=weighted(X,y,np.ones(len(y)))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+X = array([[ 1.        , -0.81161981, -0.81161981,  0.        ,  0.        ,
+         0.        ,  0.        ,  0.        ...     [ 1.        ,  0.73679094,  0.73679094,  0.        ,  0.        ,
+         0.        ,  0.        ,  0.        ]])
+y = array([1.47210379, 1.4773613 , 1.48261882, 1.48787633, 1.49313384,
+       1.49839136, 1.50364887, 1.50890638, 1.514163...85, 2.08197536, 2.08723287, 2.09249039, 2.0977479 ,
+       2.10300541, 2.10826293, 2.11352044, 2.11877796, 2.12403547])
+w = array([0.00460578, 0.00460578, 0.00460578, 0.00460578, 0.00460578,
+       0.00460578, 0.00460578, 0.00460578, 0.004605...78, 0.00460578, 0.00460578, 0.00460578, 0.00460578,
+       0.00460578, 0.00460578, 0.00460578, 0.00460578, 0.00460578])
+
+    def weighted(X,y,w):
+        p=X.shape[1];A=np.vstack([np.sqrt(w)[:,None]*X,np.sqrt(22.)*np.eye(p)])
+        rhs=np.r_[np.sqrt(w)*(y-1),np.zeros(p)]
+        Q,R=np.linalg.qr(A,mode='reduced');b=np.linalg.solve(R,np.sum(Q*rhs[:,None],axis=0))
+>       residual=A@b-rhs;gradient=A.T@residual
+E       RuntimeWarning: divide by zero encountered in matmul
+
+docs/plany/gibrid/proverka/krug552.py:90: RuntimeWarning
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/proverka/test_krug552.py::test_query_targets_not_required_and_cold_neutral
+1 failed, 18 passed in 1.04s

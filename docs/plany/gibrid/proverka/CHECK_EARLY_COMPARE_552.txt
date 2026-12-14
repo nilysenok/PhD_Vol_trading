@@ -1,0 +1,24 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.0816681711721685e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 1.6653345369377348e-16
+PASS 162 validation
+diagnostics max_share max 1.2212453270876722e-15
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 1.1102230246251565e-16
+PASS 30 decomposition
+unbounded loss max 2.2426505097428162e-14
+PASS 162 unbounded
+ray sse_E max 8.881784197001252e-15
+ray sse_P5 max 7.105427357601002e-15
+ray sse_P22 max 3.6859404417555197e-13
+ray sse_P63 max 1.0658141036401503e-14
+ray q_norm max 1.1102230246251565e-16
+PASS 6 ray
+PASS162 D and constant controls and54 narrow controls retain independent549 within unchanged tolerance
+PASS frozen coefficient keys/counts 663 own pg 1.9911183812837407e-11 primary certified pg 9.956480084838404e-12 beta distance 8.597567102697212e-13
+PASS early552:162validation306diagnostics30decomposition162unbounded6ray663coefficient keys

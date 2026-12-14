@@ -1,0 +1,2 @@
+PASS 2295 keys,45 cuts; cold 18 warm 2277 all frozen solutions independently KKT-certified, including8 cuts outside final query updates
+max own KKT 1.999556076270892e-11 primary KKT 9.982681348219558e-12 beta distance 9.091893904411564e-13 QR scaled residual 1.2783705809710312e-14

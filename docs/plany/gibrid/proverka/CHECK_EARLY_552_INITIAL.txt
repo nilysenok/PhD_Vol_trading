@@ -1,0 +1,12 @@
+EARLY full 2015Q1
+EARLY full 2015Q2
+EARLY full 2015Q3
+EARLY full 2015Q4
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug552.py", line 196, in <module>
+    if __name__=='__main__':early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug552.py", line 177, in early
+    x,D,fixed,E,unbounded,normalized,ok,choice,Echoice,share,errors=decide(q,model)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug552.py", line 146, in decide
+    rq=np.exp(X@bq);rw=np.maximum(0.,1+X@bw);re=np.maximum(0.,1+X@be);rn=np.maximum(0.,1+X@bn)
+RuntimeWarning: divide by zero encountered in matmul
