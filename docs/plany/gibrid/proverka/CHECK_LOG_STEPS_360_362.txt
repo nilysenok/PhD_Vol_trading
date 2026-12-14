@@ -1,0 +1,21 @@
+period  h  round  active  table_rows  equal_rows  changed_rows  valid_state_rows  valid_state_changes  active_valid_changes  non_equal_bit_changes  same_max_abs_sum
+  full  1    360    True          85          17             0                68                    0                     0                      0               0.0
+  full  1    361   False          85          17             0                85                    0                     0                      0               0.0
+  full  1    362   False          85          17             0                85                    0                     0                      0               0.0
+  full  5    360    True          85          17             0                68                    0                     0                      0               0.0
+  full  5    361    True          85          17             0                85                    0                     0                      0               0.0
+  full  5    362   False          85          17             0                85                    0                     0                      0               0.0
+  full 22    360   False          85          17             0                68                    0                     0                      0               0.0
+  full 22    361    True          85          17             0                85                    0                     0                      0               0.0
+  full 22    362   False          85          17             0                85                    0                     0                      0               0.0
+ T2019  1    360   False          85          17             0                68                    0                     0                      0               0.0
+ T2019  1    361   False          85          17             0                85                    0                     0                      0               0.0
+ T2019  1    362   False          85          17             0                85                    0                     0                      0               0.0
+ T2019  5    360   False          85          17             0                68                    0                     0                      0               0.0
+ T2019  5    361    True          85          17             0                85                    0                     0                      0               0.0
+ T2019  5    362   False          85          17             0                85                    0                     0                      0               0.0
+ T2019 22    360   False          85          17             0                68                    0                     0                      0               0.0
+ T2019 22    361   False          85          17             0                85                    0                     0                      0               0.0
+ T2019 22    362   False          85          17             0                85                    0                     0                      0               0.0
+PASS all18 choices 18 rows 1530 changed 0 active valid changed 0
+Author expression statically agrees; SHA256 40762e87c8d3396beb2ce85e5bd454889209335a67ed29fd152b1a60971c1765

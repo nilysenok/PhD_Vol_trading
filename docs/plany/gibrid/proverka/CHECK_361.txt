@@ -1,0 +1,17 @@
+PASS 361 full 1
+PASS 361 T2019 1
+PASS 361 extended 1
+PASS 361 full 5
+PASS 361 T2019 5
+PASS 361 extended 5
+PASS 361 full 22
+PASS 361 T2019 22
+PASS 361 extended 22
+361 36 registered metrics; 18 opening rows: PASS
+361 15040860 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+361 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+361 h1 RMSE compared with all3 original108 rows on identical keys PASS
+361 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+361 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+361 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+361 CHANNELS: mean|x|, mean|x*a| before clip(u),all3 horizons PASS

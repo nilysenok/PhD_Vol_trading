@@ -1,0 +1,3 @@
+[{'h': 1, 'within_date_share': 78.34521751060913, 'minimum_paper_scale': 0.2213618605727015}, {'h': 5, 'within_date_share': 70.27652715877313, 'minimum_paper_scale': 0.3102598178964262}, {'h': 22, 'within_date_share': 66.0164419029746, 'minimum_paper_scale': 0.359358060405724}] remaining without single 0.3274049071310731 {'formulas': 630, 'level0': 453, 'level1': 630, 'level2': 0, 'full_goals': 613, 'any_test_goals': 0, 'improve_full': 24, 'improve_test': 15, 'improve_all': 0}
+PASS text numeric claims; all630 textual six-tuples unique; registry1406/1345; bibliography not assessed
+RAZBOR SHA256 ac2bd46e063c31755ae32f0e3146fe81a7b8bc960f873a428bac21b1f7834ad5
