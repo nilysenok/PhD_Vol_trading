@@ -29,3 +29,18 @@ def test_distinguish():
 def test_year_guard():
     with pytest.raises(ValueError):
         records(2026)
+
+
+def test_mts_reissue():
+    import pandas as pd
+    from models_v2.gl3v.gibrid.meetings_read import ROOT
+    from models_v2.gl3v.gibrid.meetings_state import active
+    e = pd.read_csv(ROOT/'READ_2019.csv')
+    e = e[e.ticker=='MTSS']
+    days = pd.date_range('2019-05-28','2019-05-30')
+    a = active(e,days)
+    assert a.ref.tolist()==[407865,417680]
+    assert a.date.tolist()==[days[0],days[-1]]
+    assert a.plan.eq('2019-06-27').all()
+    b = active(e[e.known<'2019-05-30'],days[:2])
+    pd.testing.assert_frame_equal(a.iloc[:1],b)
