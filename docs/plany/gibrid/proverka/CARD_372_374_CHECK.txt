@@ -1,0 +1,4 @@
+PASS current card bytes equal git fc8cc3279:docs/plany/gibrid/kartochki/K375_377_krugi372_374.md
+SHA256 53d1302dec0c19603c0acdb17e68dbdfb18d3be29e1649c5473f4e489b7312be
+Independent implementation written without reading executor implementation.
+Real forecast and metric reads gated separately by existence of krug_N/REZ.csv.
