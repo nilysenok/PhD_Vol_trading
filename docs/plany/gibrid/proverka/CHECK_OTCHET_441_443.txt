@@ -1,0 +1,3 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.04816128220683085 distance 0.08145137379238637 attempts 18729 openings (1658, 1597, 4958, 4776) no new forecasts or scores
+PASS registered P22 prose: deltas, December, correlations and 704 all-win rows

@@ -1,0 +1,54 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 441 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS 441 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS 441 extended 1
+PASS 441 full 5
+PASS 441 T2019 5
+PASS 441 extended 5
+PASS 441 full 22
+PASS 441 T2019 22
+PASS 441 extended 22
+441 36 registered metrics; 18 opening rows: PASS
+441 12784731 comparisons; max 1.3766765505351941e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+441 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+441 h1 RMSE compared with all3 original108 rows on identical keys PASS
+441 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+441 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+441 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 441 U/C/B projections, all3h
+PASS 442 full 1
+PASS 442 T2019 1
+PASS 442 extended 1
+PASS 442 full 5
+PASS 442 T2019 5
+PASS 442 extended 5
+PASS 442 full 22
+PASS 442 T2019 22
+PASS 442 extended 22
+442 36 registered metrics; 18 opening rows: PASS
+442 12784731 comparisons; max 3.3306690738754696e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+442 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+442 h1 RMSE compared with all3 original108 rows on identical keys PASS
+442 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+442 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+442 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 442 U/C/B projections, all3h
+PASS 443 full 1
+PASS 443 T2019 1
+PASS 443 extended 1
+PASS 443 full 5
+PASS 443 T2019 5
+PASS 443 extended 5
+PASS 443 full 22
+PASS 443 T2019 22
+PASS 443 extended 22
+443 36 registered metrics; 18 opening rows: PASS
+443 12784731 comparisons; max 4.107825191113079e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+443 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+443 h1 RMSE compared with all3 original108 rows on identical keys PASS
+443 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+443 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+443 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 443 U/C/B projections, all3h
