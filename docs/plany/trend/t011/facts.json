@@ -1,0 +1,129 @@
+{
+  "H1": {
+    "all": [
+      1008,
+      48
+    ],
+    "full": [
+      282,
+      38
+    ],
+    "competition": [
+      204,
+      37
+    ],
+    "leader": [
+      16,
+      13
+    ],
+    "tied": [
+      12,
+      10
+    ],
+    "valid": [
+      2,
+      2
+    ],
+    "rank_exit": [
+      21,
+      21
+    ],
+    "empty": [
+      123,
+      26
+    ],
+    "no_seats": [
+      171,
+      8
+    ],
+    "other": [
+      612,
+      48
+    ],
+    "slots": 30,
+    "period_net_pp": 86.09620408357685,
+    "n_buys": 169,
+    "net": 86.09620408357686,
+    "gap": 2.1820127425086895,
+    "div": 10.667101016130378,
+    "cost": 5.6,
+    "inside": 78.8470903249378,
+    "entry_lag": 0.38130129964299747,
+    "exit_lag": 5.184690828208427,
+    "holding_over20d_at_rank_exit": 5,
+    "ongoing_channel_at_rank_exit": 30,
+    "extra_pp_per_entry": 0.014535328924469135,
+    "months_abs_rejected": 8
+  },
+  "H2": {
+    "all": [
+      757,
+      36
+    ],
+    "full": [
+      172,
+      23
+    ],
+    "competition": [
+      121,
+      19
+    ],
+    "leader": [
+      8,
+      5
+    ],
+    "tied": [
+      8,
+      5
+    ],
+    "valid": [
+      0,
+      0
+    ],
+    "rank_exit": [
+      15,
+      15
+    ],
+    "empty": [
+      142,
+      20
+    ],
+    "no_seats": [
+      191,
+      9
+    ],
+    "other": [
+      502,
+      36
+    ],
+    "slots": 24,
+    "period_net_pp": 72.5151192874064,
+    "n_buys": 113,
+    "net": 72.5151192874064,
+    "gap": 17.27296459098498,
+    "div": 27.96131368524766,
+    "cost": 3.766666666666667,
+    "inside": 31.047507677840414,
+    "entry_lag": -1.260940936680297,
+    "exit_lag": 3.8309096673544083,
+    "holding_over20d_at_rank_exit": 3,
+    "ongoing_channel_at_rank_exit": 23,
+    "extra_pp_per_entry": 0.016304008328995246,
+    "months_abs_rejected": 9
+  },
+  "trades": {
+    "false": {
+      "count": 226,
+      "sum": 74.68198178611935,
+      "median": -0.19064754399077036
+    },
+    "true": {
+      "count": 54,
+      "sum": 81.9941077944291,
+      "median": 0.6079723024687134
+    }
+  },
+  "top": 101.57544550465296,
+  "all_closed": 156.67608958054845,
+  "exact": 0.0
+}
