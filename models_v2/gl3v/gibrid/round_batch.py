@@ -21,6 +21,12 @@ def guard(n,check,only=None):
         raise ValueError('Карточка не зафиксирована')
     if only is not None and only not in range(n,n+3):
         raise ValueError('Круг вне карточки')
+    if n>=501:
+        if only is None:
+            raise ValueError('Один круг')
+        rule = ROOT/f'kartochki/K{only+3}_krug{only}.md'
+        if not rule.read_bytes().strip() or git('show','HEAD:'+str(rule.relative_to(repo)))!=rule.read_bytes().strip():
+            raise ValueError('Индивидуальная карточка')
     if n>=312 and not check:
         if only is None:
             raise ValueError('Нужен последовательный запуск')
