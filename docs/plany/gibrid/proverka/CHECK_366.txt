@@ -1,0 +1,38 @@
+..............                                                           [100%]
+14 passed in 1.25s
+EARLY366 full 1 366 tail 118 13.532632913272156 {'P5': {'base': 0.2980094415971702, 'conditional': 0.2977467440328666, 'active': True}, 'P22': {'base': 0.3217091874731447, 'conditional': 0.32282142041254924, 'active': False}, 'P63': {'base': 0.3212051783061849, 'conditional': 0.3214694223042862, 'active': False}}
+EARLY366 full 1 367 tail 118 13.532632913272156 {'P5': {'base': 0.2980094415971702, 'conditional': 0.29891703165617, 'active': False}, 'P22': {'base': 0.3217091874731447, 'conditional': 0.32273181314204885, 'active': False}, 'P63': {'base': 0.3212051783061849, 'conditional': 0.3161245184790743, 'active': True}}
+EARLY366 full 1 368 tail 118 13.532632913272156 {'P5': {'base': 0.2980094415971702, 'conditional': 0.3006476443224008, 'active': False}, 'P22': {'base': 0.3217091874731447, 'conditional': 0.3273301022865229, 'active': False}, 'P63': {'base': 0.3212051783061849, 'conditional': 0.3259356478907099, 'active': False}}
+EARLY366 full 5 366 tail 124 14.10096738025755 {'P5': {'base': 0.3055398607142563, 'conditional': 0.30485793680056933, 'active': True}, 'P22': {'base': 0.3346486927512032, 'conditional': 0.33609665466915356, 'active': False}, 'P63': {'base': 0.3328824544477342, 'conditional': 0.33214301439030014, 'active': True}}
+EARLY366 full 5 367 tail 124 14.10096738025755 {'P5': {'base': 0.3055398607142563, 'conditional': 0.30488217365776404, 'active': True}, 'P22': {'base': 0.3346486927512032, 'conditional': 0.33493090824858684, 'active': False}, 'P63': {'base': 0.3328824544477342, 'conditional': 0.3304470085187602, 'active': True}}
+EARLY366 full 5 368 tail 124 14.10096738025755 {'P5': {'base': 0.3055398607142563, 'conditional': 0.30715474140524396, 'active': False}, 'P22': {'base': 0.3346486927512032, 'conditional': 0.33897891726780705, 'active': False}, 'P63': {'base': 0.3328824544477342, 'conditional': 0.3347164156790871, 'active': False}}
+EARLY366 full 22 366 tail 141 13.681841280563141 {'P5': {'base': 0.33855144991905356, 'conditional': 0.34008466832607753, 'active': False}, 'P22': {'base': 0.38572388916912365, 'conditional': 0.3867570418055042, 'active': False}, 'P63': {'base': 0.3825524623019779, 'conditional': 0.38429514388313435, 'active': False}}
+EARLY366 full 22 367 tail 141 13.681841280563141 {'P5': {'base': 0.33855144991905356, 'conditional': 0.3384042396066332, 'active': True}, 'P22': {'base': 0.38572388916912365, 'conditional': 0.3748580691883307, 'active': True}, 'P63': {'base': 0.3825524623019779, 'conditional': 0.3798372638470504, 'active': True}}
+EARLY366 full 22 368 tail 141 13.681841280563141 {'P5': {'base': 0.33855144991905356, 'conditional': 0.3411597139594553, 'active': False}, 'P22': {'base': 0.38572388916912365, 'conditional': 0.38824877522683204, 'active': False}, 'P63': {'base': 0.3825524623019779, 'conditional': 0.38485289105153003, 'active': False}}
+EARLY366 T2019 1 366 tail 179 11.03365727948556 {'P5': {'base': 0.4036179317552393, 'conditional': 0.40512066681788594, 'active': False}, 'P22': {'base': 0.3932872652440035, 'conditional': 0.39619078474112385, 'active': False}, 'P63': {'base': 0.3922189723852683, 'conditional': 0.39495003731509665, 'active': False}}
+EARLY366 T2019 1 367 tail 179 11.03365727948556 {'P5': {'base': 0.4036179317552393, 'conditional': 0.406843664910141, 'active': False}, 'P22': {'base': 0.3932872652440035, 'conditional': 0.4003537443629169, 'active': False}, 'P63': {'base': 0.3922189723852683, 'conditional': 0.39610208151957177, 'active': False}}
+EARLY366 T2019 1 368 tail 179 11.03365727948556 {'P5': {'base': 0.4036179317552393, 'conditional': 0.404197719058164, 'active': False}, 'P22': {'base': 0.3932872652440035, 'conditional': 0.3988406696203574, 'active': False}, 'P63': {'base': 0.3922189723852683, 'conditional': 0.3947066757067897, 'active': False}}
+EARLY366 T2019 5 366 tail 191 11.20559455704427 {'P5': {'base': 0.41329118578763496, 'conditional': 0.416043303121447, 'active': False}, 'P22': {'base': 0.4019735912752123, 'conditional': 0.4080298695717634, 'active': False}, 'P63': {'base': 0.4011242314368086, 'conditional': 0.4047727732440136, 'active': False}}
+EARLY366 T2019 5 367 tail 191 11.20559455704427 {'P5': {'base': 0.41329118578763496, 'conditional': 0.410979266776963, 'active': True}, 'P22': {'base': 0.4019735912752123, 'conditional': 0.3998228697030037, 'active': True}, 'P63': {'base': 0.4011242314368086, 'conditional': 0.3981012056218411, 'active': True}}
+EARLY366 T2019 5 368 tail 191 11.20559455704427 {'P5': {'base': 0.41329118578763496, 'conditional': 0.41658438289033906, 'active': False}, 'P22': {'base': 0.4019735912752123, 'conditional': 0.41116920004283763, 'active': False}, 'P63': {'base': 0.4011242314368086, 'conditional': 0.40738669855057946, 'active': False}}
+EARLY366 T2019 22 366 tail 206 11.0644289094699 {'P5': {'base': 0.4385348946719266, 'conditional': 0.4388021454350035, 'active': False}, 'P22': {'base': 0.4246025902879258, 'conditional': 0.4271382579765301, 'active': False}, 'P63': {'base': 0.4253172667099854, 'conditional': 0.4259140719361797, 'active': False}}
+EARLY366 T2019 22 367 tail 206 11.0644289094699 {'P5': {'base': 0.4385348946719266, 'conditional': 0.43934705422392534, 'active': False}, 'P22': {'base': 0.4246025902879258, 'conditional': 0.438217350848523, 'active': False}, 'P63': {'base': 0.4253172667099854, 'conditional': 0.4295965669830633, 'active': False}}
+EARLY366 T2019 22 368 tail 206 11.0644289094699 {'P5': {'base': 0.4385348946719266, 'conditional': 0.43956028311351136, 'active': False}, 'P22': {'base': 0.4246025902879258, 'conditional': 0.4282502918273177, 'active': False}, 'P63': {'base': 0.4253172667099854, 'conditional': 0.4279245740476008, 'active': False}}
+{"status": "PASS", "decisions": 54, "table_scalars": 4284, "max_validation_difference": 1.6653345369377348e-16, "max_table_difference": 1.1102230246251565e-14, "choice_sha256": "b8cd96cf59e43152bc6d5f4a53fb0569c6e7b403900552db20bd49707f737a4a", "card_sha256": "502925650ebecc6bc36f26c0f5f3ba8f5e455a26dcf57d3c1c2ade2f1584c1e9", "no_evaluation_opened": true, "excluded_train_IRAO_per_model": 1, "validation_years": [2016, 2018]}
+PASS 366 full 1
+PASS 366 T2019 1
+PASS 366 extended 1
+PASS 366 full 5
+PASS 366 T2019 5
+PASS 366 extended 5
+PASS 366 full 22
+PASS 366 T2019 22
+PASS 366 extended 22
+366 36 registered metrics; 18 opening rows: PASS
+366 13536774 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+366 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+366 h1 RMSE compared with all3 original108 rows on identical keys PASS
+366 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+366 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+366 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+366 CHANNELS: mean|x| = mean|x*b|, fixed b=1, all3h PASS

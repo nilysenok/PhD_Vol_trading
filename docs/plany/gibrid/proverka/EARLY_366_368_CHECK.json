@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "decisions": 54,
+  "table_scalars": 4284,
+  "max_validation_difference": 1.6653345369377348e-16,
+  "max_table_difference": 1.1102230246251565e-14,
+  "choice_sha256": "b8cd96cf59e43152bc6d5f4a53fb0569c6e7b403900552db20bd49707f737a4a",
+  "card_sha256": "502925650ebecc6bc36f26c0f5f3ba8f5e455a26dcf57d3c1c2ade2f1584c1e9",
+  "no_evaluation_opened": true,
+  "excluded_train_IRAO_per_model": 1,
+  "validation_years": [
+    2016,
+    2018
+  ]
+}
