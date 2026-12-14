@@ -1,0 +1,1 @@
+PASS synthetic Bartlett matrix/cross covariance/quadratic,lag,closed accuracy endpoint,strict DM/variance endpoints,empty domain,zero variance,80-step waterfill,and roots; no real losses read
