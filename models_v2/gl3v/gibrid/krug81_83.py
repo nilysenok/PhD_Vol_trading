@@ -22,7 +22,7 @@ def project(date,h):
     return pd.DataFrame(dict(Q=q.astype('datetime64[ms]'),L=(q-prev).astype(int),U=np.busday_count(prev,q)-1))
 
 
-def market(raw,dates):
+def market(raw,dates,upper=False):
     frame = state(raw).sort_values('observed')
     grid = pd.MultiIndex.from_product([raw.ticker.unique(),dates.unique()],
                                       names=['ticker','date']).to_frame(index=False)
@@ -33,7 +33,8 @@ def market(raw,dates):
         raise ValueError('Время наблюдения')
     cols = ['d1','d5','d22','down']
     by = x.set_index('date')[cols].replace([np.inf,-np.inf],np.nan).groupby(level=0)
-    return by.median().where(by.count().ge(12)).fillna(dict(d1=0.,d5=0.,d22=0.,down=.5))
+    levels = by.quantile(.75) if upper else by.median()
+    return levels.where(by.count().ge(12)).fillna(dict(d1=0.,d5=0.,d22=0.,down=.5))
 
 
 @lru_cache(None)
