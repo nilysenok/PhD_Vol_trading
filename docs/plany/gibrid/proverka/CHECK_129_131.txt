@@ -1,0 +1,12 @@
+129 selection/independent optimizer/stored gradient PASS; max validation delta 9.31504873236122e-12
+129 30 attempts:18 early/12 final;6 opening rows PASS
+129 2005448 forecast/input/addition comparisons; maximum 8.548717289613705e-15 QLIKE/DM/Holm/metrics/coverage: PASS
+129 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+130 selection/independent optimizer/stored gradient PASS; max validation delta 6.770306537617898e-12
+130 30 attempts:18 early/12 final;6 opening rows PASS
+130 2005448 forecast/input/addition comparisons; maximum 1.5987211554602254e-14 QLIKE/DM/Holm/metrics/coverage: PASS
+130 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+131 selection/independent optimizer/stored gradient PASS; max validation delta 2.0694557179012918e-12
+131 30 attempts:18 early/12 final;6 opening rows PASS
+131 2005448 forecast/input/addition comparisons; maximum 8.215650382226158e-15 QLIKE/DM/Holm/metrics/coverage: PASS
+131 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
