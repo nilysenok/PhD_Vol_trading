@@ -51,12 +51,38 @@ def sign_memory(y,s,w):
         (y*common*z+y*(1-common-kink)*w).sum(axis=1)+(y*kink).mean(axis=1)])
 
 
+def intraday(y,times):
+    s = exposure(y)
+    if s is None:
+        return None
+    m = np.column_stack([np.delete(y,i,axis=1).mean(axis=1) for i in range(17)])
+    early = ((times-times.normalize())<pd.Timedelta(minutes=850))[:,None]
+    q = np.zeros_like(m)
+    ix = times.get_indexer(times-pd.Timedelta(minutes=10))
+    q[ix>=0] = m[ix[ix>=0]]
+    mm = (m*m).sum(axis=0)
+    v = q-m*np.divide((m*q).sum(axis=0),mm,out=np.zeros_like(mm),where=mm>0)
+    small = (v*v).sum(axis=0)<=1.e-12*(q*q).sum(axis=0)
+    k = np.where(small,0.,np.minimum(1-s,project(y,v)))
+    return np.column_stack([project(y,m*early),project(y,m*~early),k])
+
+
+def time_memory(y,s,w):
+    early,late,lag = np.moveaxis(s,2,0)
+    z = w*w/(w*w).sum()
+    def fast(a):
+        return (y*a*z+y*(1-a)*w).sum(axis=1)
+    return np.column_stack([(w*y*early).sum(axis=1)+(y*(1-early)).mean(axis=1),
+                            fast(late),fast(lag)])
+
+
 def series(r,fn):
     if not r.index.is_unique or not r.index.is_monotonic_increasing or not r.columns.is_unique:
         raise ValueError('Даты и имена')
     data = {}
     for d,frame in r.groupby(r.index.normalize()):
-        s = fn(np.ascontiguousarray(frame.to_numpy()))
+        a = np.ascontiguousarray(frame.to_numpy())
+        s = fn(a,frame.index) if fn is intraday else fn(a)
         if s is not None:
             data[d] = list(s)
     return pd.DataFrame.from_dict(data,orient='index',columns=r.columns)
@@ -64,7 +90,7 @@ def series(r,fn):
 
 @lru_cache(None)
 def history(period,n):
-    return series(bars(period),{510:exposure,511:asymmetric}[n])
+    return series(bars(period),{510:exposure,511:asymmetric,512:intraday}[n])
 
 
 def factor(y,s,w):
@@ -98,7 +124,7 @@ def levels(p,a,d,h,fn):
 def calculate(base,period,h,n):
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
-    return predict(p,*levels(p,raw(ENDS[period]),history(period,n),h,{510:factor,511:sign_memory}[n]),n)
+    return predict(p,*levels(p,raw(ENDS[period]),history(period,n),h,{510:factor,511:sign_memory,512:time_memory}[n]),n)
 
 
 def execute(n,check):

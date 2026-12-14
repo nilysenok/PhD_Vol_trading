@@ -66,3 +66,33 @@ def test_mechanism_ids(tmp_path):
     verify(rule,511)
     with pytest.raises(ValueError):
         verify(rule,512)
+
+
+def test_time_projection():
+    from models_v2.gl3v.gibrid.krug510_512 import intraday
+    a = np.ones((24,17))
+    d = pd.date_range('2016-01-01 12:10',periods=24,freq='10min')
+    np.testing.assert_allclose(intraday(a,d)[0],[.5,.5,0.],atol=1.e-14)
+    a[:,0] = 1/24
+    a[0,0] -= 1
+    np.testing.assert_allclose(intraday(a,d)[0,2],1.)
+    t = pd.date_range('2016-01-01 10:00',periods=24,freq='20min')
+    np.testing.assert_array_equal(intraday(a,t)[:,2],0.)
+    a[:,1:9] *= -1
+    np.testing.assert_array_equal(intraday(a,d)[0],0.)
+
+
+def test_time_cut():
+    from models_v2.gl3v.gibrid.krug510_512 import intraday,time_memory
+    d = pd.date_range('2015-01-01',periods=255)
+    b = pd.DataFrame(np.random.default_rng(512).normal(size=(255*24,17)),
+        index=d.repeat(24)+pd.to_timedelta(np.tile(np.arange(24)*10+730,len(d)),unit='m'))
+    p = pd.DataFrame(dict(date=d,ticker=0,rv=np.arange(255)+1.))
+    def fit(b,a):
+        return levels(p.iloc[:253],a,series(b,intraday),22,time_memory)
+    x,ok = fit(b,p)
+    assert ok.sum()==1 and ok[-1]
+    np.testing.assert_array_equal(fit(b[b.index<d[252]],p.iloc[:252])[0],x)
+    b.loc[d[252]:] *= -7
+    p.loc[252:,'rv'] *= 10
+    np.testing.assert_array_equal(fit(b,p)[0],x)
