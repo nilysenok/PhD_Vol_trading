@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "commit": "8d3b4d84c",
+  "card_sha256": "8e920ea4d90ee13e320475b0ca294a3fa978302dbf411a911141e41d7faa1bc4",
+  "tests": 7,
+  "gate": "individual REZ and CHANNELS both required",
+  "scope": "Only card specified checks; no additional diagnostics"
+}
