@@ -6,11 +6,11 @@ from .planki_g004 import ROOT,KEYS,GOAL,summary,read,indexed
 from .round_report import save
 
 
-def collect():
+def collect(last=254):
     keys = KEYS+[(s,h) for s in ('full_bez2022','extended') for h in (1,5,22)]
     base = indexed(read(ROOT/'krug_152/REZ.csv'),'H152_P22',KEYS)
     rows = []
-    for n in range(150,255):
+    for n in range(150,last+1):
         scores = read(ROOT/f'krug_{n}/REZ.csv')
         for rec in summary(n):
             entries = indexed(scores,rec['rule'],keys)
@@ -25,7 +25,7 @@ def collect():
                              improve_full=max(d[:3])<0,improve_test=max(d[3:])<0,
                              improve_all=max(d)<0,goals_full=sum(hit[:3]),goals_test=sum(hit[3:])))
     frame = pd.DataFrame(rows)
-    if len(frame)!=315 or not frame.rule.is_unique or frame.isna().any(axis=None):
+    if len(frame)!=3*(last-149) or not frame.rule.is_unique or frame.isna().any(axis=None):
         raise ValueError('Покрытие')
     return frame
 
@@ -33,8 +33,10 @@ def collect():
 if __name__=='__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('--check',action='store_true')
-    a = collect()
-    save(ROOT/'SVOD_150_254.csv',a.to_csv(index=False),cli.parse_args().check)
+    cli.add_argument('--last',type=int,default=254)
+    args = cli.parse_args()
+    a = collect(args.last)
+    save(ROOT/f'SVOD_150_{args.last}.csv',a.to_csv(index=False),args.check)
     print(a.select_dtypes('bool').sum())
     print(a.groupby(['goals_full','goals_test']).size())
     print(a.groupby('better').size())

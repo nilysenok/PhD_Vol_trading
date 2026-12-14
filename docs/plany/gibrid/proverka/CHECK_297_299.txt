@@ -1,0 +1,50 @@
+PASS ACTIVE 12135 rows, 97080 fields; date/plan/known datetime64[ns]; hashes and exact table verified
+PASS independently reviewed DVCA index completeness and HTML hashes 2016–2025: 1482
+PASS 297 full 1
+PASS 297 T2019 1
+PASS 297 extended 1
+PASS 297 full 5
+PASS 297 T2019 5
+PASS 297 extended 5
+PASS 297 full 22
+PASS 297 T2019 22
+PASS 297 extended 22
+297 36 registered metrics; 18 opening rows: PASS
+297 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+297 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+297 h1 RMSE compared with all3 original108 rows on identical keys PASS
+297 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+297 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+297 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 298 full 1
+PASS 298 T2019 1
+PASS 298 extended 1
+PASS 298 full 5
+PASS 298 T2019 5
+PASS 298 extended 5
+PASS 298 full 22
+PASS 298 T2019 22
+PASS 298 extended 22
+298 36 registered metrics; 18 opening rows: PASS
+298 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+298 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+298 h1 RMSE compared with all3 original108 rows on identical keys PASS
+298 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+298 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+298 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 299 full 1
+PASS 299 T2019 1
+PASS 299 extended 1
+PASS 299 full 5
+PASS 299 T2019 5
+PASS 299 extended 5
+PASS 299 full 22
+PASS 299 T2019 22
+PASS 299 extended 22
+299 36 registered metrics; 18 opening rows: PASS
+299 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+299 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+299 h1 RMSE compared with all3 original108 rows on identical keys PASS
+299 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+299 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+299 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
