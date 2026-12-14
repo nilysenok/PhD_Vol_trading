@@ -1,0 +1,13 @@
+{
+  "kind": "ROUND49_OPEN130_CLOSURE_WITH_BYTEEXACT_INDEPENDENT_REPEAT",
+  "archive_sha256": "d6ec9c46c7a05db53cb2fb4250ecd176d2eeacfec14b255eabc33f9219b25d2a",
+  "map_sha256": "8749775fe12a4dd6e45499fd7c1c14a78da740080ea9f3c8f546dbaa672c6436",
+  "report_sha256": "7af4de5ef3fcc6314bf52dbe3359d6f88ef755c3414b677d28a668cab08598a0",
+  "roster_sha256": "a146dd0598c18916385b42c65f52828be932e44a317d77c80e35ed1199469105",
+  "sources": 113,
+  "unique_objects": 101,
+  "archive_bytes": 7197501,
+  "ROOT_writes": false,
+  "independent_numeric_conclusion_included": true,
+  "independent_and_parent_repeat_sha256": "1ccd82662fb658fd98fc87b614e1732f7b427f7be13ab20f46a7ee139fa2a6a6"
+}
