@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==540:
+        from . import krug540_542
+        return krug540_542
     if n==539:
         from . import phase539
         return phase539
