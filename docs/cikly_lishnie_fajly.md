@@ -205,3 +205,19 @@
 Проверка: на диске из 89 путей — 0; `git fsck --connectivity-only` → rc 0; `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Свободно 244 ГиБ (мелочь, места не прибавила).
 
 Проверка (27.11): `sh docs/cikly_lishnie/test_p2.sh` → P2 OK. `sh -n` скрипта → ok. `git fsck --connectivity-only` → rc 0. `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Манифесты → 76 553 / 0.
+## 14.12.2026 — повторная чистка
+
+Поручение: «удали всё лишнее что найдйешь в проекте».
+Удалены только игнорируемые git файлы: кэш pytest (5 файлов), Python bytecode
+в `data/fastbt/legacy_c22a4b3/__pycache__` (18 файлов), промежуточные каталоги
+`moex_iss/target/release/{deps,build,.fingerprint,incremental,examples}` (2042 файла).
+Всего 2065 файлов, 488382479 байт (465,8 МиБ логического размера; освобождение
+физического места отдельно не измерялось). Готовая программа `moex_iss` сохранена:
+SHA256 до и после df68c99bf5c184472e8422c7245ae43bcd679a404ffa9965a42c36d473c5d2c4.
+Перед удалением проверены отсутствие файлов в индексе git и правила игнорирования.
+Данные исследований, отчёты, архивы, исходники и ранее подготовленный индекс сохранены.
+Проверка: `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/audit_fastbt fastbt/tests
+--ignore=fastbt/tests/test_core.py -q -p no:cacheprovider` — 197 passed, 1 skipped,
+3 предупреждения. `sh .claude/kanon/agent-check.sh` выявляет существующие превышения
+лимита 500 строк в исходниках и сохранённых копиях отчётов; общая приёмка не зелёная.
+
