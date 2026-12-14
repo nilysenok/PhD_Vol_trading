@@ -1,6 +1,6 @@
 """Read only pre-accepted independent C124 ledgers. No policy or engine imports."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 from io import BytesIO
 import json
@@ -204,7 +204,25 @@ def main():
     if args.generated:
         from analiz124_check_fixture import exercise
         with tempfile.TemporaryDirectory() as temp:
-            exercise(Path(temp).resolve(), derive, publish)
+            generated = Path(temp).resolve()
+            def exercise_journal(source):
+                prefix = source/'success'
+                recorded(prefix, source)
+                rows = list(map(json.loads, prefix.with_suffix('.jsonl').read_text().splitlines()))
+                require([r['status'] for r in rows] == ['START','SUCCESS'], 'success journal')
+                try:
+                    recorded(source/'failure', source/'missing')
+                except FileNotFoundError:
+                    pass
+                failures = list(map(json.loads,(source/'failure.jsonl').read_text().splitlines()))
+                require([r['status'] for r in failures] == ['START','ERROR'], 'failure journal')
+                for r in rows+failures:
+                    require(datetime.fromisoformat(r['stamp']).tzinfo == timezone.utc, 'UTC')
+                print('PASS synthetic UTC START, SUCCESS and ERROR')
+                return tuple(json.loads((source/name).read_text()) for name in ('success.json','success_details.json'))
+            def run_once(source):
+                return derive(source) if (source/'success.json').exists() else exercise_journal(source)
+            exercise(generated, run_once, publish)
         days = pd.DataFrame([(str(i),pd.Timestamp(2018,1,j+1),value)
             for i,series in enumerate(([1.,-2.,1.], [1.,-2.,1.], [1.,-2.,1.], [1.,1.,-3.]))
             for j,value in enumerate(series)],columns=['ticker','den','net'])
@@ -214,10 +232,13 @@ def main():
         require(fsum(v['dd'] for v in table['drawdowns'].values()) == -9, 'separate drawdowns')
         print('PASS generated DD, synchronous loss')
         return
-    prefix = STATE/'analiz124_check'
+    recorded(STATE/'analiz124_check_02', ARCHIVE)
+
+
+def recorded(prefix, root):
     with prefix.with_suffix('.jsonl').open('x') as journal:
-        stamp = lambda: datetime.now().astimezone().isoformat()
-        emit(journal,dict(status='START',stamp=stamp))
+        stamp = lambda: datetime.now(timezone.utc).isoformat()
+        emit(journal,dict(status='START',stamp=stamp()))
         try:
             for src in ('analiz124_check.py','analiz124_effects_check.py','retro_check.py'):
                 verified(ROOT,str((HERE/src).relative_to(ROOT)))
@@ -225,11 +246,11 @@ def main():
                                    ('C124.md','aab184fd76ceec5c12d0667342abfad9a63a36b906fb6ff9bbfa826f60e83e82'),
                                    ('RETRO_R_PAIRS.md',None),('RETRO_R_121.md',None)]:
                 verified(ROOT,str((CARDS/card).relative_to(ROOT)),expected)
-            report, detail = derive(ARCHIVE)
+            report, detail = derive(root)
             hashes = publish(prefix,report,detail)
-            emit(journal,dict(status='SUCCESS',stamp=stamp,hashes=hashes,books=len(report['books'])))
+            emit(journal,dict(status='SUCCESS',stamp=stamp(),hashes=hashes,books=len(report['books'])))
         except BaseException as exc:
-            emit(journal,dict(status='ERROR',stamp=stamp,error=repr(exc),sources=SHA))
+            emit(journal,dict(status='ERROR',stamp=stamp(),error=repr(exc),sources=SHA))
             raise
 
 

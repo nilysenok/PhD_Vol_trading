@@ -55,11 +55,11 @@ def main():
     path = auth/'analysis.json'
     checks = [json.loads(x) for x in (auth/'journal.jsonl').read_text().splitlines()]
     check([x['status'] for x in checks]==['START','SUCCESS'] and sha(path)==checks[-1]['sha256'],'author')
-    own = [json.loads(x) for x in (STATE/'analiz124_check.jsonl').read_text().splitlines()]
+    own = [json.loads(x) for x in (STATE/'analiz124_check_02.jsonl').read_text().splitlines()]
     check([x['status'] for x in own]==['START','SUCCESS'],'independent')
     for name,value in own[-1]['hashes'].items():
         check(sha(STATE/name)==value,name)
-    print(validate(read(path),read(STATE/'analiz124_check.json'),read(STATE/'analiz124_check_details.json')))
+    print(validate(read(path),read(STATE/'analiz124_check_02.json'),read(STATE/'analiz124_check_02_details.json')))
 
 
 if __name__=='__main__':

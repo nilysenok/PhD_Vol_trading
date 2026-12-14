@@ -1,0 +1,156 @@
+{
+  "checker_sha256": "df82380f90504cdb8cee35039853b533f0772753d454e44491ae00f9dda8a360",
+  "fields": {
+    "DD": {
+      "count": 1224,
+      "field": "DD/CTRL-S5/MTSS/sync_dd",
+      "max_abs": 2.7755575615628914e-17
+    },
+    "W5": {
+      "count": 18,
+      "field": "W5/CTRL-S5",
+      "max_abs": 8.881784197001252e-16
+    },
+    "bar_net": {
+      "count": 72,
+      "field": "bar_net/CTRL-S5/0",
+      "max_abs": 4.440892098500626e-16
+    },
+    "books": {
+      "count": 864,
+      "field": "books/CTRL-S5/K",
+      "max_abs": 8.881784197001252e-16
+    },
+    "daily": {
+      "count": 216,
+      "field": "daily/CTRL-S6/net",
+      "max_abs": 8.881784197001252e-16
+    },
+    "effects": {
+      "count": 56,
+      "field": "effects/S6-3/prevented",
+      "max_abs": 6.661338147750939e-16
+    },
+    "gate": {
+      "count": 72,
+      "max_abs": 0.0
+    },
+    "metrics": {
+      "count": 96,
+      "field": "metrics/S5-1/ekspoziciya_pct",
+      "max_abs": 2.220446049250313e-15
+    },
+    "pairs": {
+      "count": 600,
+      "field": "pairs/S5-1/NOPEER/common/b",
+      "max_abs": 4.440892098500626e-16
+    },
+    "reasons": {
+      "count": 1239,
+      "max_abs": 0.0
+    },
+    "size": {
+      "count": 36,
+      "max_abs": 0.0
+    }
+  },
+  "inputs": {
+    "analiz124_author_01/analysis.json": "fe379a63be0059e4a1bd02181fbce3ee1598b6e02188590419ff22ee99461bb6",
+    "analiz124_check_02.json": "b9d1fea9d285a8d1b8921627ca6adb16e164286f2d9dfc6c4d6b67f39092800e",
+    "analiz124_check_02_details.json": "3daec5d7d44b611ab982f6c7139ff66316c3ffa4710d9a1e6e326178b253e87c"
+  },
+  "size_bridge": {
+    "CTRL-S5": {
+      "after_open": 54365,
+      "either_side": 55873.0,
+      "exits": 1508.0
+    },
+    "CTRL-S6": {
+      "after_open": 13485,
+      "either_side": 14532.0,
+      "exits": 1047.0
+    },
+    "EARLY-S5": {
+      "after_open": 725,
+      "either_side": 767.0,
+      "exits": 42.0
+    },
+    "EARLY-S6": {
+      "after_open": 1018,
+      "either_side": 1064.0,
+      "exits": 46.0
+    },
+    "NEUTRAL-S5": {
+      "after_open": 11979,
+      "either_side": 12948.0,
+      "exits": 969.0
+    },
+    "NEUTRAL-S6": {
+      "after_open": 8493,
+      "either_side": 9344.0,
+      "exits": 851.0
+    },
+    "NOPEER-S5": {
+      "after_open": 15010,
+      "either_side": 16141.0,
+      "exits": 1131.0
+    },
+    "NOPEER-S6": {
+      "after_open": 11868,
+      "either_side": 12866.0,
+      "exits": 998.0
+    },
+    "REF118-S5": {
+      "after_open": 12010,
+      "either_side": 12983.0,
+      "exits": 973.0
+    },
+    "REF118-S6": {
+      "after_open": 8423,
+      "either_side": 9267.0,
+      "exits": 844.0
+    },
+    "S5-1": {
+      "after_open": 12735,
+      "either_side": 13750.0,
+      "exits": 1015.0
+    },
+    "S5-2": {
+      "after_open": 11931,
+      "either_side": 12900.0,
+      "exits": 969.0
+    },
+    "S5-3": {
+      "after_open": 8114,
+      "either_side": 9096.0,
+      "exits": 982.0
+    },
+    "S6-1": {
+      "after_open": 9265,
+      "either_side": 10149.0,
+      "exits": 884.0
+    },
+    "S6-2": {
+      "after_open": 8382,
+      "either_side": 9229.0,
+      "exits": 847.0
+    },
+    "S6-3": {
+      "after_open": 6130,
+      "either_side": 7002.0,
+      "exits": 872.0
+    },
+    "UNCOND-S5": {
+      "after_open": 2177,
+      "either_side": 3180.0,
+      "exits": 1003.0
+    },
+    "UNCOND-S6": {
+      "after_open": 1898,
+      "either_side": 2824.0,
+      "exits": 926.0
+    }
+  },
+  "status": "PASS",
+  "utc": "2026-12-14T16:09:02.137171+00:00"
+}

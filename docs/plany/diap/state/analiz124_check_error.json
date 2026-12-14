@@ -1,0 +1,16 @@
+{
+  "status": "ERROR",
+  "phase": "START serialization",
+  "attempt": 1,
+  "exit": 1,
+  "observed_utc": "2026-12-14T16:06:49.296116+00:00",
+  "recorded_utc": "2026-12-14T16:07:19.553540+00:00",
+  "code": "aa5dd48e3",
+  "reader_sha256": "9ad1281e072a955422cf86132f21b35e9939d03b6d576508966e3b57999da964",
+  "error": "TypeError: Object of type function is not JSON serializable",
+  "reason": "stamp function passed instead of stamp()",
+  "archive_reads": 0,
+  "strategy_calls": 0,
+  "journal": "analiz124_check.jsonl",
+  "journal_bytes": 0
+}

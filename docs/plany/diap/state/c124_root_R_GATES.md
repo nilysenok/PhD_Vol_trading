@@ -9,3 +9,10 @@ START→SUCCESS по 18. По 9 строк без заголовка в четы
 Проверены идентификаторы run, attempt и provenance, имена,
 порядок и хэши каждого из 36 manifest. Оба процесса exit0.
 Суммы R 9403 и 11023 в saved_counts_124_R.md.
+
+G3 PASS. Команда c124_reproduce.py compare --author
+data/run/diap_c124_author_01 --independent data/run/diap_c124_independent_01.
+По 448 таблиц на сторону. REF118 два PASS. Максимум по метрикам
+1,4210854715202004e−14. state/c124_compare_01.json.
+G4 PASS проверки пяти условий и §5. S5-1 и S5-2 прошли пять,
+по дополнительным запретам ни один не допущен. krugi/c124_report.md.
