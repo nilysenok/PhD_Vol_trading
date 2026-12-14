@@ -1,0 +1,23 @@
+................................................................C112_BOTH_POSITIVE_PASS
+...........C112_BOTH_CASH_PASS
+...................................................
+=============================== warnings summary ===============================
+tests/diap/test_c112_research.py: 10 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c112_compare.py:54: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+    pd.testing.assert_series_equal(a, b, check_dtype=False, check_names=False, obj=label+'.'+key)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 12 durations =============================
+35.01s setup    tests/diap/test_c112_research.py::test_generated_both[False]
+22.09s setup    tests/diap/test_c112_research.py::test_generated_both[True]
+9.35s call     tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[False]
+9.13s call     tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[False]
+6.46s call     tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[True]
+6.39s call     tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[True]
+0.97s call     tests/diap/test_c112_research.py::test_independent_pipeline_forbids_author_book_and_actor
+0.27s call     tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-waiting_middle]
+0.11s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[missing-c112_independent_book]
+0.11s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[NaT-c112_book]
+0.11s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[reverse-c112_book]
+0.10s call     tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-waiting_middle]
+126 passed, 10 warnings in 92.96s (0:01:32)

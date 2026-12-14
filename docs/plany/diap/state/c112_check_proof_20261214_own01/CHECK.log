@@ -1,0 +1,618 @@
+................................................................C112_BOTH_POSITIVE_PASS
+......EEEEEE..............................
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_generated_both[True] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-middle_row] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-missing_start_success] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-metadata_variant] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-foreign_id] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+______ ERROR at setup of test_comparator_rejects_same_role_archive[True] _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x10a35f6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-767'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c104_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:109: in compare_saved
+    independent_evidence(roots[0], left, name)
+docs/plany/diap/krugi/c112_compare.py:70: in independent_evidence
+    numeric(actual, metrics(market, tables, strategy), name+'/independent saved metrics')
+docs/plany/diap/krugi/c107_independent_metrics.py:74: in metrics
+    w5 = best5_tables(days, tables['trades'])
+docs/plany/diap/krugi/c107_independent_book.py:56: in best5_tables
+    eligible = trades.loc[(trades['vhod'] >= WINDOW[0]) &
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py:76: in new_method
+    return method(self, other)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:60: in __ge__
+    return self._cmp_method(other, operator.ge)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/series.py:6138: in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([], dtype=float64), right = Timestamp('2015-01-01 00:00:00')
+op = <built-in function ge>
+
+    def comparison_op(left: ArrayLike, right: Any, op) -> ArrayLike:
+        """
+        Evaluate a comparison operation `=`, `!=`, `>=`, `>`, `<=`, or `<`.
+    
+        Note: the caller is responsible for ensuring that numpy warnings are
+        suppressed (with np.errstate(all="ignore")) if needed.
+    
+        Parameters
+        ----------
+        left : np.ndarray or ExtensionArray
+        right : object
+            Cannot be a DataFrame, Series, or Index.
+        op : {operator.eq, operator.ne, operator.gt, operator.ge, operator.lt, operator.le}
+    
+        Returns
+        -------
+        ndarray or ExtensionArray
+        """
+        # NB: We assume extract_array has already been called on left and right
+        lvalues = ensure_wrapped_if_datetimelike(left)
+        rvalues = ensure_wrapped_if_datetimelike(right)
+    
+        rvalues = lib.item_from_zerodim(rvalues)
+        if isinstance(rvalues, list):
+            # We don't catch tuple here bc we may be comparing e.g. MultiIndex
+            #  to a tuple that represents a single entry, see test_compare_tuple_strs
+            rvalues = np.asarray(rvalues)
+    
+        if isinstance(rvalues, (np.ndarray, ABCExtensionArray)):
+            # TODO: make this treatment consistent across ops and classes.
+            #  We are not catching all listlikes here (e.g. frozenset, tuple)
+            #  The ambiguous case is object-dtype.  See GH#27803
+            if len(lvalues) != len(rvalues):
+                raise ValueError(
+                    "Lengths must match to compare", lvalues.shape, rvalues.shape
+                )
+    
+        if should_extension_dispatch(lvalues, rvalues) or (
+            (isinstance(rvalues, (Timedelta, BaseOffset, Timestamp)) or right is NaT)
+            and lvalues.dtype != object
+        ):
+            # Call the method on lvalues
+>           res_values = op(lvalues, rvalues)
+E           TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py:330: TypeError
+=============================== warnings summary ===============================
+tests/diap/test_c112_research.py: 10 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c112_compare.py:54: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+    pd.testing.assert_series_equal(a, b, check_dtype=False, check_names=False, obj=label+'.'+key)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 12 durations =============================
+28.50s setup    tests/diap/test_c112_research.py::test_generated_both[False]
+20.04s setup    tests/diap/test_c112_research.py::test_generated_both[True]
+8.99s call     tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[False]
+0.97s call     tests/diap/test_c112_research.py::test_independent_pipeline_forbids_author_book_and_actor
+0.07s call     tests/diap/test_c112_research.py::test_own_first_source_oracle_and_burn_common_before_policy
+0.06s call     tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-middle_row]
+0.06s call     tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-metadata_variant]
+0.06s call     tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-foreign_id]
+0.05s call     tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-missing_start_success]
+0.03s call     tests/diap/test_c112_research.py::test_finite_variant_predicates_no_extra_search[2-K2-None-c112_independent_actor]
+0.03s call     tests/diap/test_c112_research.py::test_six_positive_known_entry_and_cap[1-1-S5-c112_independent_actor]
+0.02s call     tests/diap/test_c112_research.py::test_retest_source_wick_not_touch_and_zero_skip[c112_independent_actor]
+=========================== short test summary info ============================
+ERROR tests/diap/test_c112_research.py::test_generated_both[True] - TypeError...
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-middle_row]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-missing_start_success]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-metadata_variant]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-foreign_id]
+ERROR tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[True]
+100 passed, 10 warnings, 6 errors in 60.50s (0:01:00)

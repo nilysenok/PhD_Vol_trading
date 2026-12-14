@@ -1,0 +1,17 @@
+................................................................C112_BOTH_POSITIVE_PASS
+...........C112_BOTH_CASH_PASS
+...................................................
+============================= slowest 12 durations =============================
+26.23s setup    tests/diap/test_c112_research.py::test_generated_both[False]
+23.01s setup    tests/diap/test_c112_research.py::test_generated_both[True]
+9.17s call     tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[False]
+9.04s call     tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[False]
+6.78s call     tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[True]
+6.69s call     tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[True]
+1.02s call     tests/diap/test_c112_research.py::test_independent_pipeline_forbids_author_book_and_actor
+0.27s call     tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-waiting_middle]
+0.12s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[duplicate-c112_independent_book]
+0.12s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[empty-c112_independent_book]
+0.10s call     tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-waiting_middle]
+0.10s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[reverse-c112_book]
+126 passed in 85.51s (0:01:25)

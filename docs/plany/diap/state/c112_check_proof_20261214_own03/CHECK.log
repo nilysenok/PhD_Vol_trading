@@ -1,0 +1,1711 @@
+................................................................EEEEEEEEEEEEEEEEEEEEEE........................................
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_generated_both[False] _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[False-middle_row] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[False-missing_start_success] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[False-metadata_variant] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[False-foreign_id] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+______ ERROR at setup of test_comparator_rejects_same_role_archive[False] ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_only_forbids_source_actor_book_reexecution[False] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[False-waiting_middle] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[False-ledger_cross_id] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[False-instructions_middle] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[False-metadata_variant] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_False0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_________________ ERROR at setup of test_generated_both[True] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-middle_row] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-missing_start_success] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-metadata_variant] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_corruptions_without_strategy_rerun[True-foreign_id] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+______ ERROR at setup of test_comparator_rejects_same_role_archive[True] _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_only_forbids_source_actor_book_reexecution[True] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[True-waiting_middle] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[True-ledger_cross_id] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[True-instructions_middle] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+_ ERROR at setup of test_saved_semantic_mutants_without_integrity_shortcut[True-metadata_variant] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x105d3b6a0>, _basetemp=PosixPath...ders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779'), _retention_count=3, _retention_policy='all')
+request = <SubRequest 'generated_archive' for <Function test_generated_both[True]>>
+
+    @pytest.fixture(scope='module', params=(False,True))
+    def generated_archive(tmp_path_factory,request):
+        cash=request.param
+        tmp_path=tmp_path_factory.mktemp('c112_both_'+str(cash))
+        from c112_generated import markets, synthetic_provenance
+        from c112_reproduce import operations
+        from c112_reproduce import callbacks as author_callbacks
+        from c112_independent import callbacks as own_callbacks, score_result
+        from c112_stage import run_stage
+        from c112_compare import compare_saved
+        from c112_independent_spec import CENTRES
+        full, standard, original, sources = markets(cash=cash)
+        descriptors = operations()
+        provenance = synthetic_provenance(full)
+        outputs = {}
+        for role, factory in (('author',author_callbacks),('independent',own_callbacks)):
+            outputs[role] = tmp_path/role
+            result = run_stage(outputs[role],factory(full,standard,original,descriptors),provenance,
+                role=role,**({'scorer':score_result} if role == 'independent' else {}))
+            for name in CENTRES:
+                metrics = result[name]['primary']
+                assert len(metrics['years']) == 7
+                assert metrics['vhodov'] == 0 if cash else metrics['vhodov'] > 0
+                if cash:assert metrics['sharpe_ew'] == 0
+>       report = compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c112_research.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c112_compare.py:80: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c112_saved.py:150: in verify_artifacts
+    return verify_selected(root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-779/c112_both_True0/author')
+require_real = False
+
+    def verify_selected(out, require_real=False):
+        root = Path(out)
+        checked = verify(root)
+        if checked['status'] != 'PASS' or checked['failed_attempts'] or checked['attempts'] != 8:
+            raise ValueError('C112 requires exactly8 successful immutable attempts')
+        provenance = json.loads((root/'provenance.json').read_text())['provenance']
+        if provenance.get('round') != 'C112':
+            raise ValueError('Wrong C112 selected provenance namespace')
+        events = [json.loads(x) for x in (root/'lifecycle.jsonl').read_text().splitlines()]
+        actions = source_proof(root, provenance, events, require_real)
+        successful = [x for x in events if x['status'] == 'SUCCESS']
+        if [x['name'] for x in successful] != [*CONTROL_IDS, *CENTRES]:
+            raise ValueError('C112 fixed8 scientific callback order/IDs differ')
+        starts = {event['attempt_id']: event for event in events if event['status'] == 'START'}
+        if provenance.get('role') not in ('author', 'independent'):
+            raise ValueError('Missing C112 role')
+        manifests, count = [], 0
+        for event in successful:
+            manifest = json.loads(within(root, event['manifest']).read_text())
+            start = starts[event['attempt_id']]
+            stored = json.loads(within(root, str(Path(event['manifest']).parent/'START.json')).read_text())
+            if canonical(start) != canonical(stored) or any(
+                    start[k] != event[k] or event[k] != manifest[k]
+                    for k in ('name', 'strategy', 'attempt_id', 'run_id', 'provenance_sha256')):
+                raise ValueError('C112 START/SUCCESS/manifest identity mismatch')
+            manifests.append(manifest)
+            name, views = manifest['name'], manifest['views']
+            component = path_component(name)
+            if manifest.get('path_component') != component or Path(event['manifest']).parts[0] != component+'_'+event['attempt_id']:
+                raise ValueError('C112 scientific-ID/path encoding mismatch')
+>           if manifest['strategy'] != (name[5:7] if candidate else name[-2:]):
+E           NameError: name 'candidate' is not defined
+
+docs/plany/diap/krugi/c112_saved.py:126: NameError
+============================= slowest 12 durations =============================
+14.83s setup    tests/diap/test_c112_research.py::test_generated_both[False]
+11.67s setup    tests/diap/test_c112_research.py::test_generated_both[True]
+0.98s call     tests/diap/test_c112_research.py::test_independent_pipeline_forbids_author_book_and_actor
+0.15s call     tests/diap/test_c112_research.py::test_six_positive_known_entry_and_cap[1-1-S5-c112_independent_actor]
+0.11s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[empty-c112_independent_book]
+0.11s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[duplicate-c112_independent_book]
+0.10s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[NaT-c112_book]
+0.09s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[empty-c112_book]
+0.09s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[duplicate-c112_book]
+0.09s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[NaT-c112_independent_book]
+0.09s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[reverse-c112_book]
+0.09s call     tests/diap/test_c112_research.py::test_financial_calendar_required_before_preparation[reverse-c112_independent_book]
+=========================== short test summary info ============================
+ERROR tests/diap/test_c112_research.py::test_generated_both[False] - NameErro...
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-middle_row]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-missing_start_success]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-metadata_variant]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[False-foreign_id]
+ERROR tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[False]
+ERROR tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[False]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-waiting_middle]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-ledger_cross_id]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-instructions_middle]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[False-metadata_variant]
+ERROR tests/diap/test_c112_research.py::test_generated_both[True] - NameError...
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-middle_row]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-missing_start_success]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-metadata_variant]
+ERROR tests/diap/test_c112_research.py::test_saved_corruptions_without_strategy_rerun[True-foreign_id]
+ERROR tests/diap/test_c112_research.py::test_comparator_rejects_same_role_archive[True]
+ERROR tests/diap/test_c112_research.py::test_saved_only_forbids_source_actor_book_reexecution[True]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-waiting_middle]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-ledger_cross_id]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-instructions_middle]
+ERROR tests/diap/test_c112_research.py::test_saved_semantic_mutants_without_integrity_shortcut[True-metadata_variant]
+104 passed, 22 errors in 30.64s
