@@ -1,0 +1,19 @@
+PASS all17 papers have 252 rows;9 forecasts identical keys to152; raw-mean and M17 coverage limits coincide here
+ticker
+AFLT    252
+ALRS    252
+HYDR    252
+IRAO    252
+LKOH    252
+LSRG    252
+MGNT    252
+MOEX    252
+MTLR    252
+MTSS    252
+NVTK    252
+OGKB    252
+PHOR    252
+RTKM    252
+SBER    252
+TATN    252
+VTBR    252

@@ -1,0 +1,6 @@
+PASS CHANNELS 336 all3 h P22 T2019 mean_x and abs(x*b) mean before clipping
+PASS COVERAGE 336 six rows; exact signal/changed, raw sum share and sum/N
+PASS CHANNELS 337 all3 h P22 T2019 mean_x and abs(x*b) mean before clipping
+PASS COVERAGE 337 six rows; exact signal/changed, raw sum share and sum/N
+PASS CHANNELS 338 all3 h P22 T2019 mean_x and abs(x*b) mean before clipping
+PASS COVERAGE 338 six rows; exact signal/changed, raw sum share and sum/N
