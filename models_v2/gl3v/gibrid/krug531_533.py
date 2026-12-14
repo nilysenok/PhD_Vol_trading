@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==554:
+        from . import risk554
+        return risk554
     if n==553:
         from . import grid553
         return grid553
@@ -239,6 +242,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==554:
+        note = 'порядок переоценки RVI и бумаги'
     run(n,check,[f'P{k}' for k in K],calculate,note+', после full и 2019')
 
 
