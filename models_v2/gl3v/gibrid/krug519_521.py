@@ -12,7 +12,7 @@ from .krug513_515 import (raw,forecast,source,warmup,run,boundary,ROOT,save,KEY,
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_path519.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_path519.py','tests/gl3v_gibrid/test_episode520.py'],check=True)
 
 
 def profile(bars,dates):
@@ -150,6 +150,9 @@ def train(period,b):
 
 
 def calculate(base,period,h,n):
+    if n==520:
+        from .episode520 import calculate as episode
+        return episode(base,period,h,n)
     if n!=519:
         raise ValueError(n)
     p = source(period,h)
