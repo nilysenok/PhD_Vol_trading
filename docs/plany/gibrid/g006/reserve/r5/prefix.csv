@@ -1,0 +1,4 @@
+h,period,quarter,tau,boundary,key,known,n,last_tp
+22,val2018,2,2018-04-01,"tp<tau,date<tau",be5b953fc4ab3d7c4ece4a56219ef20906d1914fd47e4c723bc4c7ca6a9492d7,646,1088,2018-03-30
+22,val2018,3,2018-07-01,"tp<tau,date<tau",3fbeeb2c2de98dcc91e0e9320a85eca9e59e34d9ce123fe7a1fccf2b5ffa3c5b,1734,1105,2018-06-29
+22,val2018,4,2018-10-01,"tp<tau,date<tau",f8e2d990186505b6d29e175445af6405ca8aac9090becf63a030e6b13e9b23e1,2839,731,2018-09-28

@@ -1,0 +1,19 @@
+.........F...                                                            [100%]
+=================================== FAILURES ===================================
+________ test_ZG_postrow_identities_and_loss_average_not_mean_forecast _________
+
+    def test_ZG_postrow_identities_and_loss_average_not_mean_forecast():
+     q,h,names=fixture();p=a.predict(q,h,names);different=False
+     for i,row in p.iterrows():
+      y=.25+(i%13)/3
+      def loss(v):r=y/v;return r-math.log(r)-1
+      for l in ['M','C']:
+       B,T,ZG=[loss(row[f'{x}_{l}']) for x in ['B','T','ZG']];assert abs((B-ZG)-row.Z*(B-T))<1e-10;assert abs((T-ZG)+(1-row.Z)*(B-T))<1e-10
+       preds=[row[f'X{k}_{l}'] for k in range(1,17)];average=math.fsum(loss(v) for v in preds)/16;wrong=loss(math.fsum(preds)/16);different |= abs(average-wrong)>1e-10
+>    assert different
+E    assert False
+
+docs/plany/gibrid/g006/checks/r5/test_independent.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/g006/checks/r5/test_independent.py::test_ZG_postrow_identities_and_loss_average_not_mean_forecast
+1 failed, 12 passed in 1.64s

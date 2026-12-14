@@ -1,0 +1,5 @@
+C all16 foreign forecasts equal T_C exactly
+M positive_names 4 SBER 0 M17 0.00051176855092186129636829235040951730354571872414904778075183589993151015823731824
+C positive_names 0 SBER 0 M17 0
+PASS 144 high-precision signs; max absolute 3.102569504608941965184611897E-17
+PASS precision manifest 7

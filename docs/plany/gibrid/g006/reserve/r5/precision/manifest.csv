@@ -1,0 +1,8 @@
+file,sha256
+docs/plany/gibrid/g006/checks/r5/ADMISSION.json,d0d5335940484382e97d01072614994a2837f5dc3a3594a4f10155c9d3e29b6b
+docs/plany/gibrid/g006/reserve/precision_r5.py,62aa34074dc927944235b18cde5ea14ec0b6cf1e714c532a47d99e6647d968e5
+docs/plany/gibrid/g006/reserve/r5/manifest.csv,8b674022424bd4812190a05cf1f19b622b20a1bcdca455cfbfc4ab25513561eb
+docs/plany/gibrid/g006/reserve/r5/precision/delta80.csv,aa148a676ca1486b611aa13bbf873879f0fb9a53076f706cf425aad6911dea3c
+docs/plany/gibrid/g006/reserve/r5/precision/names.csv,1b2ccfed46b68bf1f9562ce3fda83186e786775ffa1660a7b71c5de1e903a3eb
+docs/plany/gibrid/g006/reserve/r5/precision/summary.csv,1e158ecfef7869449b77b9a7d4282fcd13f7402f51f25ae4ba3bd7bfcced3ec2
+docs/plany/gibrid/g006/reserve/r5/precision/tests.csv,52e38367e8f151cfdc590d747a4c83560420145e5db670a61aaeca34de990093
