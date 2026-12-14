@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c114_reproduce.py", line 107, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c114_reproduce.py", line 102, in main
+    result = compare_saved(args.author, args.independent)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c114_compare.py", line 77, in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c114_saved.py", line 128, in verify_artifacts
+    selected = verify_selected(root/'selected', require_real=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c114_saved.py", line 79, in verify_selected
+    checked = verify(root)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c104_artifacts.py", line 197, in verify
+    count, monetary = verify_success(root, event, actual,
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c104_artifacts.py", line 298, in verify_success
+    frame = verify_table(root, table)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c104_artifacts.py", line 170, in verify_table
+    raise ValueError(f'Artifact dtypes mismatch: {path}')
+ValueError: Artifact dtypes mismatch: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/data/run/diap_c114_author_01/selected/id_433131343a53352d31_593185dcfb524c15b09df1fd46b02b0d/primary/decisions.parquet

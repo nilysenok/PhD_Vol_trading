@@ -1,0 +1,153 @@
+{
+  "affected": {
+    "C114:S5-1": {
+      "artifact": {
+        "columns": [
+          "ticker",
+          "source_id",
+          "bar",
+          "decision_time",
+          "action",
+          "selected",
+          "reason"
+        ],
+        "dtypes": [
+          "object",
+          "object",
+          "Int64",
+          "datetime64[ns]",
+          "object",
+          "object",
+          "object"
+        ],
+        "path": "id_433131343a53352d31_593185dcfb524c15b09df1fd46b02b0d/primary/decisions.parquet",
+        "rows": 1077,
+        "sha256": "cf50c1475ebf2152db6da1ba68d50d51d2c6ac0caee0ca36e58c424bc54ae902"
+      },
+      "manifest": "id_433131343a53352d31_593185dcfb524c15b09df1fd46b02b0d/manifest.json",
+      "manifest_sha256": "58f145051afb325c2e5b301e0f3fa6be17776e329b1b2f2ff505128835d84050"
+    },
+    "C114:S5-2": {
+      "artifact": {
+        "columns": [
+          "ticker",
+          "source_id",
+          "bar",
+          "decision_time",
+          "action",
+          "selected",
+          "reason"
+        ],
+        "dtypes": [
+          "object",
+          "object",
+          "Int64",
+          "datetime64[ns]",
+          "object",
+          "object",
+          "object"
+        ],
+        "path": "id_433131343a53352d32_4bb92a35fb2c4131b8eafae6023c5180/primary/decisions.parquet",
+        "rows": 635,
+        "sha256": "7c23d98c0639ad19450a2ae7c3e87da039b037528e3149940ae02ad86208bd5c"
+      },
+      "manifest": "id_433131343a53352d32_4bb92a35fb2c4131b8eafae6023c5180/manifest.json",
+      "manifest_sha256": "19365f4942e7a32f9b6d112ab94c5d30082b20df1552404d834e31844c14483e"
+    },
+    "C114:S5-3": {
+      "artifact": {
+        "columns": [
+          "ticker",
+          "source_id",
+          "bar",
+          "decision_time",
+          "action",
+          "selected",
+          "reason"
+        ],
+        "dtypes": [
+          "object",
+          "object",
+          "Int64",
+          "datetime64[ns]",
+          "object",
+          "object",
+          "object"
+        ],
+        "path": "id_433131343a53352d33_b968a00287f749a0bf6b5913a8cd1e2f/primary/decisions.parquet",
+        "rows": 1025,
+        "sha256": "a38f6e0b75f64d68a6e22047c12fd282c8785a7f73edab2baea193cc7d6b72b1"
+      },
+      "manifest": "id_433131343a53352d33_b968a00287f749a0bf6b5913a8cd1e2f/manifest.json",
+      "manifest_sha256": "f78a13ce76b167d5e36fa20025b3b0d9542178111870de21316a259edbb41e00"
+    },
+    "C114:S6-2": {
+      "artifact": {
+        "columns": [
+          "ticker",
+          "source_id",
+          "bar",
+          "decision_time",
+          "action",
+          "selected",
+          "reason"
+        ],
+        "dtypes": [
+          "object",
+          "object",
+          "Int64",
+          "datetime64[ns]",
+          "object",
+          "object",
+          "object"
+        ],
+        "path": "id_433131343a53362d32_c1d0733c7ec343969d47497bb5608f3a/primary/decisions.parquet",
+        "rows": 283,
+        "sha256": "8305f592d4edf24f53555084073b2f3d0f7d7f9d53e599e451088d08b8c2eb72"
+      },
+      "manifest": "id_433131343a53362d32_c1d0733c7ec343969d47497bb5608f3a/manifest.json",
+      "manifest_sha256": "f99f992f0bf7e9697fb4765b9862d38880ac25b9b7a3b4b47d1970fc9c64c2f7"
+    },
+    "C114:S6-3": {
+      "artifact": {
+        "columns": [
+          "ticker",
+          "source_id",
+          "bar",
+          "decision_time",
+          "action",
+          "selected",
+          "reason"
+        ],
+        "dtypes": [
+          "object",
+          "object",
+          "Int64",
+          "datetime64[ns]",
+          "object",
+          "object",
+          "object"
+        ],
+        "path": "id_433131343a53362d33_229e803410ba459aa27562a1a4fc2ab2/primary/decisions.parquet",
+        "rows": 699,
+        "sha256": "b8c302b6329ae8f8c0e5f2995de273da9ec43531a07495d0661e3b8ad8a80f1f"
+      },
+      "manifest": "id_433131343a53362d33_229e803410ba459aa27562a1a4fc2ab2/manifest.json",
+      "manifest_sha256": "6ebdd05575b7ebdc3449237535e6905bf5424ea7e5bf97ca4f39584f6096c829"
+    }
+  },
+  "roots": {
+    "author": {
+      "completion.json": "c1e92ac55becedd0b4483cc24c309cb4fed515cb468b2d0b273f9aeee3f5e4a9",
+      "lifecycle.jsonl": "b3af1be22ab6f2b614c2baca43bf4103c1dcc0a3ef00b168128d6b9759dcd1aa",
+      "selected/completion.json": "c590d5022a4e21a5239d7d1ca6e7b46a42219c11fe4abc981f2aa70da304638a",
+      "selected/lifecycle.jsonl": "2068cf7695a0d4af5c90a6f2d7d0144880ac93e58de950e589b1916a648d7129"
+    },
+    "independent": {
+      "completion.json": "c5a282c840cfd3ba925bd6e3bd813f318facaf2946a75ee117124fa6e26a5616",
+      "lifecycle.jsonl": "daca4d89e48b51cb82abea661311dd1fe1165f8acea75e406f41795415c59ef5",
+      "selected/completion.json": "7261cd57f96c04ff3eb2ca9dffa58bdf04cdbc26491bdc4ab0bf64900db8f5b2",
+      "selected/lifecycle.jsonl": "c5febd3127508d1d015d3ac740ae2e4911f18138724e358bff696d3eac8be956"
+    }
+  }
+}
