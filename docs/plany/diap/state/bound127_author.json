@@ -1,0 +1,332 @@
+{
+  "result": {
+    "S5": {
+      "by": {
+        "AFLT": {
+          "bound": 0.011401412222940787,
+          "dd": 0.027661904782506713,
+          "active": 144,
+          "entries": 72,
+          "positive": 81,
+          "fixable": 33
+        },
+        "ALRS": {
+          "bound": 0.01949459147573372,
+          "dd": 0.020320110783319786,
+          "active": 106,
+          "entries": 53,
+          "positive": 64,
+          "fixable": 23
+        },
+        "HYDR": {
+          "bound": 0.012617944537632665,
+          "dd": 0.031591692210015405,
+          "active": 109,
+          "entries": 54,
+          "positive": 64,
+          "fixable": 24
+        },
+        "IRAO": {
+          "bound": 0.023499383300063143,
+          "dd": 0.04926064330252203,
+          "active": 114,
+          "entries": 57,
+          "positive": 64,
+          "fixable": 23
+        },
+        "LKOH": {
+          "bound": 0.018091550397637247,
+          "dd": 0.06798533726622623,
+          "active": 100,
+          "entries": 50,
+          "positive": 56,
+          "fixable": 20
+        },
+        "LSRG": {
+          "bound": 0.022068053877321192,
+          "dd": 0.023941569242406625,
+          "active": 94,
+          "entries": 47,
+          "positive": 62,
+          "fixable": 22
+        },
+        "MGNT": {
+          "bound": 0.021273157989006974,
+          "dd": 0.08494211131499438,
+          "active": 110,
+          "entries": 55,
+          "positive": 65,
+          "fixable": 22
+        },
+        "MOEX": {
+          "bound": 0.013877844541839107,
+          "dd": 0.06006470860560491,
+          "active": 119,
+          "entries": 59,
+          "positive": 61,
+          "fixable": 25
+        },
+        "MTLR": {
+          "bound": 0.038198370157752196,
+          "dd": 0.07986701612149899,
+          "active": 162,
+          "entries": 81,
+          "positive": 100,
+          "fixable": 33
+        },
+        "MTSS": {
+          "bound": 0.019183061935733103,
+          "dd": 0.03769965231689332,
+          "active": 98,
+          "entries": 49,
+          "positive": 44,
+          "fixable": 27
+        },
+        "NVTK": {
+          "bound": 0.02240703924237066,
+          "dd": 0.07159774865711616,
+          "active": 100,
+          "entries": 50,
+          "positive": 50,
+          "fixable": 24
+        },
+        "OGKB": {
+          "bound": 0.022129507710148794,
+          "dd": 0.03747308537232985,
+          "active": 156,
+          "entries": 78,
+          "positive": 88,
+          "fixable": 40
+        },
+        "PHOR": {
+          "bound": 0.016760520871780392,
+          "dd": 0.05020160810899818,
+          "active": 88,
+          "entries": 44,
+          "positive": 46,
+          "fixable": 24
+        },
+        "RTKM": {
+          "bound": 0.02164949713008245,
+          "dd": 0.03875667397739668,
+          "active": 100,
+          "entries": 50,
+          "positive": 52,
+          "fixable": 21
+        },
+        "SBER": {
+          "bound": 0.012096819349420302,
+          "dd": 0.06178167384400139,
+          "active": 144,
+          "entries": 72,
+          "positive": 85,
+          "fixable": 28
+        },
+        "TATN": {
+          "bound": 0.015301088971748053,
+          "dd": 0.06840632384703613,
+          "active": 72,
+          "entries": 36,
+          "positive": 39,
+          "fixable": 16
+        },
+        "VTBR": {
+          "bound": 0.015488011851818046,
+          "dd": 0.02697501068680272,
+          "active": 132,
+          "entries": 66,
+          "positive": 82,
+          "fixable": 29
+        }
+      },
+      "n": 973,
+      "dd": 4.932511002586291,
+      "floor": 1.9149285621354633,
+      "risk_gap": 0.014928562135463341,
+      "win": 56.25983295842216,
+      "upper": 78.65352314099286,
+      "need": 1.5401670415778383,
+      "share": 0.06877683084034851,
+      "income": 3.0426439297081997,
+      "goal": {
+        "total_bp": 0.0,
+        "per_entry_bp": 0.0,
+        "round_trips": 0.0
+      },
+      "measure": {
+        "total_bp": 0.0,
+        "per_entry_bp": 0.0,
+        "round_trips": 0.0
+      }
+    },
+    "S6": {
+      "by": {
+        "AFLT": {
+          "bound": 0.020665100844187493,
+          "dd": 0.022858724949466613,
+          "active": 128,
+          "entries": 64,
+          "positive": 81,
+          "fixable": 27
+        },
+        "ALRS": {
+          "bound": 0.011446947946758972,
+          "dd": 0.04242254857750244,
+          "active": 86,
+          "entries": 43,
+          "positive": 44,
+          "fixable": 21
+        },
+        "HYDR": {
+          "bound": 0.020110968488618795,
+          "dd": 0.04293395705294634,
+          "active": 110,
+          "entries": 55,
+          "positive": 69,
+          "fixable": 24
+        },
+        "IRAO": {
+          "bound": 0.02999545807965036,
+          "dd": 0.041687444526543535,
+          "active": 104,
+          "entries": 52,
+          "positive": 63,
+          "fixable": 21
+        },
+        "LKOH": {
+          "bound": 0.013890340059584292,
+          "dd": 0.028339063211645754,
+          "active": 66,
+          "entries": 33,
+          "positive": 35,
+          "fixable": 19
+        },
+        "LSRG": {
+          "bound": 0.014241627852296292,
+          "dd": 0.027651743229793288,
+          "active": 96,
+          "entries": 48,
+          "positive": 56,
+          "fixable": 18
+        },
+        "MGNT": {
+          "bound": 0.03818650480734367,
+          "dd": 0.06425906680819907,
+          "active": 78,
+          "entries": 39,
+          "positive": 38,
+          "fixable": 18
+        },
+        "MOEX": {
+          "bound": 0.014306017723791874,
+          "dd": 0.07572126783476812,
+          "active": 105,
+          "entries": 52,
+          "positive": 56,
+          "fixable": 25
+        },
+        "MTLR": {
+          "bound": 0.029660562221897488,
+          "dd": 0.05489613732821452,
+          "active": 162,
+          "entries": 81,
+          "positive": 93,
+          "fixable": 36
+        },
+        "MTSS": {
+          "bound": 0.008762233726541252,
+          "dd": 0.015430264829028682,
+          "active": 72,
+          "entries": 36,
+          "positive": 37,
+          "fixable": 19
+        },
+        "NVTK": {
+          "bound": 0.017789616790519467,
+          "dd": 0.05049313178836747,
+          "active": 98,
+          "entries": 49,
+          "positive": 51,
+          "fixable": 20
+        },
+        "OGKB": {
+          "bound": 0.012143081074738535,
+          "dd": 0.02423607997103331,
+          "active": 132,
+          "entries": 66,
+          "positive": 83,
+          "fixable": 25
+        },
+        "PHOR": {
+          "bound": 0.009303242766598356,
+          "dd": 0.041494449132574635,
+          "active": 85,
+          "entries": 42,
+          "positive": 45,
+          "fixable": 21
+        },
+        "RTKM": {
+          "bound": 0.01534816561670099,
+          "dd": 0.06164048967273952,
+          "active": 90,
+          "entries": 45,
+          "positive": 47,
+          "fixable": 18
+        },
+        "SBER": {
+          "bound": 0.03951932356444223,
+          "dd": 0.07779533691765488,
+          "active": 100,
+          "entries": 50,
+          "positive": 58,
+          "fixable": 22
+        },
+        "TATN": {
+          "bound": 0.013092394627823144,
+          "dd": 0.03572514666637854,
+          "active": 70,
+          "entries": 35,
+          "positive": 35,
+          "fixable": 13
+        },
+        "VTBR": {
+          "bound": 0.017226793805313258,
+          "dd": 0.025986427782730255,
+          "active": 108,
+          "entries": 54,
+          "positive": 67,
+          "fixable": 23
+        }
+      },
+      "n": 844,
+      "dd": 4.315125178115217,
+      "floor": 1.9158139999812145,
+      "risk_gap": -2.784186000018786,
+      "win": 55.88702889107358,
+      "upper": 78.03287861886506,
+      "need": 5.512971108926422,
+      "share": 0.24893924490095454,
+      "income": 2.6945843086677486,
+      "goal": {
+        "total_bp": 11960.93706222286,
+        "per_entry_bp": 14.171726377041303,
+        "round_trips": 1.4171726377041303
+      },
+      "measure": {
+        "total_bp": 6482.264052374315,
+        "per_entry_bp": 7.680407644993264,
+        "round_trips": 0.7680407644993263
+      }
+    }
+  },
+  "hashes": {
+    "c126_evidence.json": "804dc26705c8641229bc6b37571c838eff241b607d8a0387be93c430c5778686",
+    "retro_books.py": "c67a99aa5a0c6ce94942d4458aeaef11cbe9a46f0213c5989060375eb48942f8",
+    "C127_BOUND.md": "fc820d9f9642b1c157240079311812372bad819cf1ce397558f01affdf098ac2",
+    "data/run/diap_c126_author_01/selected/lifecycle.jsonl": "a41d192c65ed8f16ddef16f76436d5df8d7a0be94f0289d0d5784c59e039ecb9",
+    "data/run/diap_c126_author_01/selected/id_433132363a5245463131382d5335_544bf470d48c41c793342c28bf1671c3/manifest.json": "4bc6ea2ad0558a7f19665f49a10e1567e7ffa3a4d92e512815a891daef7405df",
+    "id_433132363a5245463131382d5335_544bf470d48c41c793342c28bf1671c3/primary/dni.parquet": "91abf529db66cfeded3d1cfbbf445b0bd55979801b3c189c63102b595cff87f1",
+    "data/run/diap_c126_author_01/selected/id_433132363a5245463131382d5336_07fcc5b91d634c41a5dfc81b8e526136/manifest.json": "3d8d96361dadc989f7557e086496ac2bb86b27c65e7be795e4e2f91fd369a915",
+    "id_433132363a5245463131382d5336_07fcc5b91d634c41a5dfc81b8e526136/primary/dni.parquet": "9d428335685d7a767505fe733bb0f99da22eaf89fd7476ac54ab06b0ea87e928"
+  }
+}
