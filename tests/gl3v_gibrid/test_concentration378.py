@@ -29,3 +29,14 @@ def test_direct(common):
             if common:
                 assert o['vc'][i]>0
                 assert o['u'][i]==pytest.approx(len(q)/(len(q)+1))
+
+
+def test_cancellation():
+    p = pd.DataFrame(dict(date=pd.to_datetime(['2018-01-01']*2+['2018-01-04']),
+                          ticker=['A','B','A'],H152_P22=1.,rv=[1.1,.521,1.]))
+    p['tp'] = p.date+pd.Timedelta(days=1)
+    x = np.zeros((3,3))
+    x[:,0]=1.
+    k,b,o = next(support(p,x,stable=True))
+    assert k==5
+    assert o['u'][2]==.5

@@ -19,7 +19,7 @@ def outer(x,y):
     return (x[:,:,None]*y[:,None,:]).reshape(len(x),9)
 
 
-def support(p,x):
+def support(p,x,stable=False):
     if p.duplicated(['ticker','tp']).any():
         raise ValueError('Повтор цели')
     v = x*((p.rv/p.H152_P22).clip(1/8,8)-1).to_numpy()[:,None]
@@ -43,6 +43,16 @@ def support(p,x):
         if w.min() < -1e-12:
             raise ValueError('Отрицательная энергия')
         z = (x*b).sum(axis=1)
+        if stable:
+            mask = (vg+vl>0)&(w<=.01*(vg+vl))
+            daily = frame.groupby(p.tp.to_numpy()).sum()
+            loc = daily.index.get_indexer(p.tp)
+            for i in np.flatnonzero(mask):
+                end = daily.index.searchsorted(p.date.iloc[i],side='left')
+                own_idx = (loc<end)&(p.ticker.to_numpy()==p.ticker.iloc[i])
+                value = daily.to_numpy()[:end]@a[i]
+                value[loc[own_idx]] += v[own_idx]@r[i]
+                w[i] = z[i]**2 if end==1 else value@value
         den = z*z+w.clip(0)
         u = np.divide(z*z,den,out=np.zeros_like(z),where=den>0)
         yield k,b*u[:,None],dict(vg=vg,vl=vl,vc=vc,z=z,u=u)
