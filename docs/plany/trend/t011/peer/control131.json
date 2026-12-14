@@ -1,0 +1,767 @@
+{
+  "RAW_reads": 0,
+  "S3_2022_2025_deficit": 0.614117647058821,
+  "goals": {
+    "passed": 15,
+    "rows": [
+      {
+        "margin": 0.29500000000000004,
+        "metric": "sharpe",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S3",
+        "target": 0.62,
+        "value": 0.915
+      },
+      {
+        "margin": 0.3335294117647081,
+        "metric": "ret",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S3",
+        "target": 16.4,
+        "value": 16.733529411764707
+      },
+      {
+        "margin": 23.572941176470586,
+        "metric": "dd",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S3",
+        "target": 34.9,
+        "value": -11.327058823529413
+      },
+      {
+        "margin": 1.5529411764705898,
+        "metric": "wr",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S3",
+        "target": 51.6,
+        "value": 53.15294117647059
+      },
+      {
+        "margin": 0.21999999999999986,
+        "metric": "sharpe",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S4",
+        "target": 0.92,
+        "value": 1.14
+      },
+      {
+        "margin": 2.8941176470588204,
+        "metric": "ret",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S4",
+        "target": 14.8,
+        "value": 17.69411764705882
+      },
+      {
+        "margin": 18.675882352941176,
+        "metric": "dd",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S4",
+        "target": 28.0,
+        "value": -9.324117647058824
+      },
+      {
+        "margin": 1.241176470588229,
+        "metric": "wr",
+        "passed": true,
+        "period": "MAIN",
+        "strategy": "S4",
+        "target": 52.2,
+        "value": 53.44117647058823
+      },
+      {
+        "margin": 0.21599999999999997,
+        "metric": "sharpe",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S3",
+        "target": 0.62,
+        "value": 0.836
+      },
+      {
+        "margin": -0.614117647058821,
+        "metric": "ret",
+        "passed": false,
+        "period": "2022_2025",
+        "strategy": "S3",
+        "target": 16.4,
+        "value": 15.785882352941178
+      },
+      {
+        "margin": 23.572941176470586,
+        "metric": "dd",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S3",
+        "target": 34.9,
+        "value": -11.327058823529413
+      },
+      {
+        "margin": 1.382352941176471,
+        "metric": "wr",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S3",
+        "target": 51.6,
+        "value": 52.98235294117647
+      },
+      {
+        "margin": 0.11599999999999999,
+        "metric": "sharpe",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S4",
+        "target": 0.92,
+        "value": 1.036
+      },
+      {
+        "margin": 1.7358823529411715,
+        "metric": "ret",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S4",
+        "target": 14.8,
+        "value": 16.535882352941172
+      },
+      {
+        "margin": 18.675882352941176,
+        "metric": "dd",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S4",
+        "target": 28.0,
+        "value": -9.324117647058824
+      },
+      {
+        "margin": 1.088235294117652,
+        "metric": "wr",
+        "passed": true,
+        "period": "2022_2025",
+        "strategy": "S4",
+        "target": 52.2,
+        "value": 53.288235294117655
+      }
+    ],
+    "stop": false,
+    "total": 16
+  },
+  "new_models": 0,
+  "periods": {
+    "2022_2025": {
+      "S3": {
+        "dd": -11.327058823529413,
+        "per_ticker": [
+          {
+            "days": 1062,
+            "dd": -14.68,
+            "return_calendar": -0.34,
+            "return_unrounded": -0.34423262325900816,
+            "ticker": "AFLT",
+            "wr": 46.3
+          },
+          {
+            "days": 1062,
+            "dd": -15.22,
+            "return_calendar": 17.57,
+            "return_unrounded": 17.566774038066608,
+            "ticker": "ALRS",
+            "wr": 58.3
+          },
+          {
+            "days": 1062,
+            "dd": -16.6,
+            "return_calendar": -20.69,
+            "return_unrounded": -20.69431480357328,
+            "ticker": "HYDR",
+            "wr": 39.6
+          },
+          {
+            "days": 1060,
+            "dd": -4.52,
+            "return_calendar": 15.02,
+            "return_unrounded": 15.018064821499385,
+            "ticker": "IRAO",
+            "wr": 63.3
+          },
+          {
+            "days": 1062,
+            "dd": -9.74,
+            "return_calendar": 9.91,
+            "return_unrounded": 9.909931982305022,
+            "ticker": "LKOH",
+            "wr": 51.4
+          },
+          {
+            "days": 1052,
+            "dd": -10.73,
+            "return_calendar": 55.05,
+            "return_unrounded": 55.050708895274994,
+            "ticker": "LSRG",
+            "wr": 60.0
+          },
+          {
+            "days": 1062,
+            "dd": -15.91,
+            "return_calendar": 51.12,
+            "return_unrounded": 51.11794123018094,
+            "ticker": "MGNT",
+            "wr": 60.4
+          },
+          {
+            "days": 1062,
+            "dd": -13.12,
+            "return_calendar": 37.06,
+            "return_unrounded": 37.064334122217346,
+            "ticker": "MOEX",
+            "wr": 51.5
+          },
+          {
+            "days": 1060,
+            "dd": -24.89,
+            "return_calendar": -23.83,
+            "return_unrounded": -23.8296896960199,
+            "ticker": "MTLR",
+            "wr": 39.1
+          },
+          {
+            "days": 1061,
+            "dd": -6.26,
+            "return_calendar": 10.27,
+            "return_unrounded": 10.27425463957788,
+            "ticker": "MTSS",
+            "wr": 53.4
+          },
+          {
+            "days": 1058,
+            "dd": -9.1,
+            "return_calendar": 22.74,
+            "return_unrounded": 22.74025348222157,
+            "ticker": "NVTK",
+            "wr": 54.9
+          },
+          {
+            "days": 1056,
+            "dd": -8.57,
+            "return_calendar": -8.42,
+            "return_unrounded": -8.419043715289263,
+            "ticker": "OGKB",
+            "wr": 51.6
+          },
+          {
+            "days": 1060,
+            "dd": -14.25,
+            "return_calendar": 10.29,
+            "return_unrounded": 10.292928327406074,
+            "ticker": "PHOR",
+            "wr": 48.9
+          },
+          {
+            "days": 1062,
+            "dd": -8.94,
+            "return_calendar": -1.07,
+            "return_unrounded": -1.0720850526612578,
+            "ticker": "RTKM",
+            "wr": 50.0
+          },
+          {
+            "days": 1062,
+            "dd": -5.65,
+            "return_calendar": 71.61,
+            "return_unrounded": 71.60955902072357,
+            "ticker": "SBER",
+            "wr": 57.8
+          },
+          {
+            "days": 1060,
+            "dd": -5.88,
+            "return_calendar": 18.72,
+            "return_unrounded": 18.721427699072535,
+            "ticker": "TATN",
+            "wr": 53.2
+          },
+          {
+            "days": 1058,
+            "dd": -8.5,
+            "return_calendar": 3.35,
+            "return_unrounded": 3.350312705939658,
+            "ticker": "VTBR",
+            "wr": 61.0
+          }
+        ],
+        "ret": 15.785882352941178,
+        "ret_unrounded_diagnostic": 15.785713239628402,
+        "sessions": 1062,
+        "sharpe": 0.836,
+        "sharpe_exact": 0.835620095757208,
+        "wr": 52.98235294117647,
+        "years": 4
+      },
+      "S4": {
+        "dd": -9.324117647058824,
+        "per_ticker": [
+          {
+            "days": 1062,
+            "dd": -14.06,
+            "return_calendar": 5.91,
+            "return_unrounded": 5.910690960130404,
+            "ticker": "AFLT",
+            "wr": 47.1
+          },
+          {
+            "days": 1062,
+            "dd": -13.12,
+            "return_calendar": 10.31,
+            "return_unrounded": 10.313386522315703,
+            "ticker": "ALRS",
+            "wr": 58.3
+          },
+          {
+            "days": 1062,
+            "dd": -11.07,
+            "return_calendar": -14.17,
+            "return_unrounded": -14.17405058018652,
+            "ticker": "HYDR",
+            "wr": 39.6
+          },
+          {
+            "days": 1060,
+            "dd": -4.24,
+            "return_calendar": 9.05,
+            "return_unrounded": 9.046114644363467,
+            "ticker": "IRAO",
+            "wr": 60.7
+          },
+          {
+            "days": 1062,
+            "dd": -7.43,
+            "return_calendar": 11.15,
+            "return_unrounded": 11.150893447315966,
+            "ticker": "LKOH",
+            "wr": 49.3
+          },
+          {
+            "days": 1052,
+            "dd": -8.95,
+            "return_calendar": 42.14,
+            "return_unrounded": 42.14338226902897,
+            "ticker": "LSRG",
+            "wr": 61.5
+          },
+          {
+            "days": 1062,
+            "dd": -12.13,
+            "return_calendar": 40.88,
+            "return_unrounded": 40.87751861319889,
+            "ticker": "MGNT",
+            "wr": 58.6
+          },
+          {
+            "days": 1062,
+            "dd": -15.41,
+            "return_calendar": 38.35,
+            "return_unrounded": 38.35337227942843,
+            "ticker": "MOEX",
+            "wr": 48.8
+          },
+          {
+            "days": 1060,
+            "dd": -18.18,
+            "return_calendar": 5.32,
+            "return_unrounded": 5.316545564856096,
+            "ticker": "MTLR",
+            "wr": 57.8
+          },
+          {
+            "days": 1061,
+            "dd": -6.06,
+            "return_calendar": 3.72,
+            "return_unrounded": 3.7225036149939132,
+            "ticker": "MTSS",
+            "wr": 53.4
+          },
+          {
+            "days": 1058,
+            "dd": -7.68,
+            "return_calendar": 17.49,
+            "return_unrounded": 17.48522642204894,
+            "ticker": "NVTK",
+            "wr": 55.2
+          },
+          {
+            "days": 1056,
+            "dd": -8.95,
+            "return_calendar": -9.98,
+            "return_unrounded": -9.983001706031208,
+            "ticker": "OGKB",
+            "wr": 45.5
+          },
+          {
+            "days": 1060,
+            "dd": -11.53,
+            "return_calendar": 10.52,
+            "return_unrounded": 10.523285157225732,
+            "ticker": "PHOR",
+            "wr": 49.7
+          },
+          {
+            "days": 1062,
+            "dd": -4.05,
+            "return_calendar": 2.61,
+            "return_unrounded": 2.6087768931149604,
+            "ticker": "RTKM",
+            "wr": 46.4
+          },
+          {
+            "days": 1062,
+            "dd": -4.52,
+            "return_calendar": 70.78,
+            "return_unrounded": 70.77597666637622,
+            "ticker": "SBER",
+            "wr": 56.8
+          },
+          {
+            "days": 1060,
+            "dd": -4.13,
+            "return_calendar": 35.32,
+            "return_unrounded": 35.31537203078097,
+            "ticker": "TATN",
+            "wr": 59.0
+          },
+          {
+            "days": 1058,
+            "dd": -7.0,
+            "return_calendar": 1.71,
+            "return_unrounded": 1.7113986260837661,
+            "ticker": "VTBR",
+            "wr": 58.2
+          }
+        ],
+        "ret": 16.535882352941172,
+        "ret_unrounded_diagnostic": 16.535140672061456,
+        "sessions": 1062,
+        "sharpe": 1.036,
+        "sharpe_exact": 1.0363737021172867,
+        "wr": 53.288235294117655,
+        "years": 4
+      }
+    },
+    "MAIN": {
+      "S3": {
+        "dd": -11.327058823529413,
+        "per_ticker": [
+          {
+            "days": 1089,
+            "dd": -14.68,
+            "return_calendar": -0.34,
+            "return_unrounded": -0.33639868136422624,
+            "ticker": "AFLT",
+            "wr": 46.3
+          },
+          {
+            "days": 1089,
+            "dd": -15.22,
+            "return_calendar": 17.17,
+            "return_unrounded": 17.16699470922172,
+            "ticker": "ALRS",
+            "wr": 58.3
+          },
+          {
+            "days": 1089,
+            "dd": -16.6,
+            "return_calendar": -20.22,
+            "return_unrounded": -20.22335984820414,
+            "ticker": "HYDR",
+            "wr": 39.6
+          },
+          {
+            "days": 1087,
+            "dd": -4.52,
+            "return_calendar": 33.83,
+            "return_unrounded": 33.82730927018837,
+            "ticker": "IRAO",
+            "wr": 64.9
+          },
+          {
+            "days": 1089,
+            "dd": -9.74,
+            "return_calendar": 9.68,
+            "return_unrounded": 9.684404748437307,
+            "ticker": "LKOH",
+            "wr": 51.4
+          },
+          {
+            "days": 1079,
+            "dd": -10.73,
+            "return_calendar": 53.8,
+            "return_unrounded": 53.7978815174709,
+            "ticker": "LSRG",
+            "wr": 60.0
+          },
+          {
+            "days": 1089,
+            "dd": -15.91,
+            "return_calendar": 49.95,
+            "return_unrounded": 49.95461458906573,
+            "ticker": "MGNT",
+            "wr": 60.4
+          },
+          {
+            "days": 1089,
+            "dd": -13.12,
+            "return_calendar": 36.22,
+            "return_unrounded": 36.22083521983757,
+            "ticker": "MOEX",
+            "wr": 51.5
+          },
+          {
+            "days": 1087,
+            "dd": -24.89,
+            "return_calendar": -23.29,
+            "return_unrounded": -23.287380827435783,
+            "ticker": "MTLR",
+            "wr": 39.1
+          },
+          {
+            "days": 1088,
+            "dd": -6.26,
+            "return_calendar": 8.59,
+            "return_unrounded": 8.585959736488094,
+            "ticker": "MTSS",
+            "wr": 52.2
+          },
+          {
+            "days": 1085,
+            "dd": -9.1,
+            "return_calendar": 22.22,
+            "return_unrounded": 22.22273767338922,
+            "ticker": "NVTK",
+            "wr": 54.9
+          },
+          {
+            "days": 1083,
+            "dd": -8.57,
+            "return_calendar": -8.23,
+            "return_unrounded": -8.227445665543726,
+            "ticker": "OGKB",
+            "wr": 51.6
+          },
+          {
+            "days": 1087,
+            "dd": -14.25,
+            "return_calendar": 10.06,
+            "return_unrounded": 10.058684978589605,
+            "ticker": "PHOR",
+            "wr": 48.9
+          },
+          {
+            "days": 1089,
+            "dd": -8.94,
+            "return_calendar": -1.05,
+            "return_unrounded": -1.0476868653851663,
+            "ticker": "RTKM",
+            "wr": 50.0
+          },
+          {
+            "days": 1089,
+            "dd": -5.65,
+            "return_calendar": 68.43,
+            "return_unrounded": 68.43103013128622,
+            "ticker": "SBER",
+            "wr": 57.7
+          },
+          {
+            "days": 1087,
+            "dd": -5.88,
+            "return_calendar": 18.3,
+            "return_unrounded": 18.295371111543442,
+            "ticker": "TATN",
+            "wr": 53.2
+          },
+          {
+            "days": 1085,
+            "dd": -8.5,
+            "return_calendar": 9.35,
+            "return_unrounded": 9.35268931312874,
+            "ticker": "VTBR",
+            "wr": 63.6
+          }
+        ],
+        "ret": 16.733529411764707,
+        "ret_unrounded_diagnostic": 16.733896535924345,
+        "sessions": 1089,
+        "sharpe": 0.915,
+        "sharpe_exact": 0.9150397829507272,
+        "wr": 53.15294117647059,
+        "years": 4.093150684931507
+      },
+      "S4": {
+        "dd": -9.324117647058824,
+        "per_ticker": [
+          {
+            "days": 1089,
+            "dd": -14.06,
+            "return_calendar": 5.78,
+            "return_unrounded": 5.776177243500929,
+            "ticker": "AFLT",
+            "wr": 47.1
+          },
+          {
+            "days": 1089,
+            "dd": -13.12,
+            "return_calendar": 10.08,
+            "return_unrounded": 10.078677592088974,
+            "ticker": "ALRS",
+            "wr": 58.3
+          },
+          {
+            "days": 1089,
+            "dd": -11.07,
+            "return_calendar": -13.85,
+            "return_unrounded": -13.851481825349612,
+            "ticker": "HYDR",
+            "wr": 39.6
+          },
+          {
+            "days": 1087,
+            "dd": -4.24,
+            "return_calendar": 30.77,
+            "return_unrounded": 30.774255066236563,
+            "ticker": "IRAO",
+            "wr": 62.5
+          },
+          {
+            "days": 1089,
+            "dd": -7.43,
+            "return_calendar": 10.9,
+            "return_unrounded": 10.897124787872366,
+            "ticker": "LKOH",
+            "wr": 49.3
+          },
+          {
+            "days": 1079,
+            "dd": -8.95,
+            "return_calendar": 41.18,
+            "return_unrounded": 41.1842959255571,
+            "ticker": "LSRG",
+            "wr": 61.5
+          },
+          {
+            "days": 1089,
+            "dd": -12.13,
+            "return_calendar": 39.95,
+            "return_unrounded": 39.94724041182756,
+            "ticker": "MGNT",
+            "wr": 58.6
+          },
+          {
+            "days": 1089,
+            "dd": -15.41,
+            "return_calendar": 37.48,
+            "return_unrounded": 37.480537836656964,
+            "ticker": "MOEX",
+            "wr": 48.8
+          },
+          {
+            "days": 1087,
+            "dd": -18.18,
+            "return_calendar": 5.2,
+            "return_unrounded": 5.195553229377444,
+            "ticker": "MTLR",
+            "wr": 57.8
+          },
+          {
+            "days": 1088,
+            "dd": -6.06,
+            "return_calendar": 2.67,
+            "return_unrounded": 2.6681369876689796,
+            "ticker": "MTSS",
+            "wr": 52.5
+          },
+          {
+            "days": 1085,
+            "dd": -7.68,
+            "return_calendar": 17.09,
+            "return_unrounded": 17.087302929177678,
+            "ticker": "NVTK",
+            "wr": 55.2
+          },
+          {
+            "days": 1083,
+            "dd": -8.95,
+            "return_calendar": -9.76,
+            "return_unrounded": -9.7558115734977,
+            "ticker": "OGKB",
+            "wr": 45.5
+          },
+          {
+            "days": 1087,
+            "dd": -11.53,
+            "return_calendar": 10.28,
+            "return_unrounded": 10.28379941736919,
+            "ticker": "PHOR",
+            "wr": 49.7
+          },
+          {
+            "days": 1089,
+            "dd": -4.05,
+            "return_calendar": 2.55,
+            "return_unrounded": 2.5494071378499616,
+            "ticker": "RTKM",
+            "wr": 46.4
+          },
+          {
+            "days": 1089,
+            "dd": -4.52,
+            "return_calendar": 68.13,
+            "return_unrounded": 68.13270492871447,
+            "ticker": "SBER",
+            "wr": 56.7
+          },
+          {
+            "days": 1087,
+            "dd": -4.13,
+            "return_calendar": 34.51,
+            "return_unrounded": 34.51167547854098,
+            "ticker": "TATN",
+            "wr": 59.0
+          },
+          {
+            "days": 1085,
+            "dd": -7.0,
+            "return_calendar": 7.84,
+            "return_unrounded": 7.838095646069625,
+            "ticker": "VTBR",
+            "wr": 60.0
+          }
+        ],
+        "ret": 17.69411764705882,
+        "ret_unrounded_diagnostic": 17.693981836450675,
+        "sessions": 1089,
+        "sharpe": 1.14,
+        "sharpe_exact": 1.1401256556673194,
+        "wr": 53.44117647058823,
+        "years": 4.093150684931507
+      }
+    }
+  },
+  "short2026": {
+    "S3": {
+      "annual_Sharpe": null,
+      "net_period_pct": 5.351507109078074,
+      "sessions": 27
+    },
+    "S4": {
+      "annual_Sharpe": null,
+      "net_period_pct": 6.283571184787904,
+      "sessions": 27
+    }
+  },
+  "status": "PASS_CONTROL131_15_OF16"
+}
