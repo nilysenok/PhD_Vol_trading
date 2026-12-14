@@ -137,3 +137,35 @@ best5_selected относительно C124. Подмена REF исключе�
 bridge02 SUCCESS. 4×192 сравнения в общей части, максимум
 1,388e−17. Кварталы проверены между ролями A, отсутствуют в F.
 HTML fc884cf13ab32436f2932c25f1d00858d4d1155d00a7f12ac5670d1e47366cbf.
+
+Проверен B check_freeze d58e4016a4c5, 25 файлов, 27 PASS.
+Generated publication 877d80c57cfb прошла publication и reconcile.
+
+G3. Промежуточный 87 PASS за 27,61 с. После последней правки
+reader и теста выполнен личный python3 -B -m pytest -q tests/diap/test_revision_counter*.py tests/diap/test_revision_market_author.py --tb=short
+89 PASS за 30,00 с, хэши до/после совпали. На общем generated
+обе derive и все свёртки совпали точно.
+```text
+e8e942e9b2101be965ead85907362a24cf34152efd2bac943c56646ff7caff79  docs/plany/diap/krugi/revision_counter_author.py
+946e55681b2983ab81e205c42dabb35fee2e5f0a56e36000cc9277c7bf6811ce  docs/plany/diap/krugi/revision_counter_check.py
+57d328b90389e46f1aa0f3b19e3024d545e5d7aab9bdd6d1db49b8eb385d720c  docs/plany/diap/krugi/revision_counter_check_io.py
+36d5f2646a0c29b82343ed85b3fcbb7650b94d0e0b05cfb4dd41dd0d28fef3b6  docs/plany/diap/krugi/revision_counter_check_money.py
+eba5360566161ed379a96574aa99539aea59b533633fd443d8742fab94d31185  docs/plany/diap/krugi/revision_counter_check_rank.py
+89dc21ef8af178a9c7a6e3fdfbb9e16183270fd7599767ad1b093b46e53a44a6  docs/plany/diap/krugi/revision_counter_check_reader.py
+4e9e832e1d1e145116a475eaf1d57b39365cbcaef69a30578f8addee3a1b9a49  docs/plany/diap/krugi/revision_counter_check_run.py
+318a6e265f226eba5ac72733cee5f1232a4d73796a06f5fadbbded41d85814fe  docs/plany/diap/krugi/revision_counter_slices.py
+c082f1aeab7bc0fd51aa31f3412ab41ce141170ebfc9b4ab4bab5be0bd294acd  docs/plany/diap/krugi/revision_counter_verify.py
+9d1672bf2605c9c031bc7b7206818571da5292a01154af38bf31a928fa68b9c1  tests/diap/test_revision_counter_check.py
+e9e9b9719f56174f40dab563762753eb03dbb00faee14486505d153bb385f61a  tests/diap/test_revision_counter_slices.py
+0c80ed5ae8adf626e7bcfba548477aed711c83aaede6cd913a7ceed39e625c62  tests/diap/test_revision_counter_verify.py
+```
+
+Дирижёр разрешает только по одному диагностическому проходу B
+после фиксации, 36 единиц и 12 пар на сторону, четыре недоступны.
+По протоколу 560921bd2 с поправкой a0153d504 и после c072859c1.
+Затем сравнение всех публикаций и свёртки по обоим выходам.
+Все оценки с будущим недостижимы, новых торговых путей нет.
+```sh
+python3 -B docs/plany/diap/krugi/revision_counter_author.py --approved D212_COUNTER_B --source docs/plany/diap/state/revision_market_author_01 --pin 5cda4299e6583d09bb1c51780cdd3a6a439e75857eb831b332d62d1d82b85cb7 --comparison docs/plany/diap/state/revision_market_compare_01.json --compare_sha a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219 --out docs/plany/diap/state/revision_counter_author_01
+python3 -B docs/plany/diap/krugi/revision_counter_check_run.py --allow-live --source-proof docs/plany/diap/state/revision_counter_check_freeze.json --market-A docs/plany/diap/state/revision_market_check_02 --market-A-sha 3438d4e322e00685a6aff3f0b341345a2175c4b6c9832858334c90f197be4f7e --market-A-compare docs/plany/diap/state/revision_market_compare_01.json --market-A-compare-sha a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219 --out docs/plany/diap/state/revision_counter_check_01
+```

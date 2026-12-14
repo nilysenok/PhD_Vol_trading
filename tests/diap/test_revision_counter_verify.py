@@ -44,3 +44,18 @@ def test_reduction(panel):
     b['V'].attrs['pairs']=pairs
     result=reduce(b)
     assert nested(result,json.loads(json.dumps(result,allow_nan=False)))==0
+
+
+def test_independent_derive(panel):
+    import revision_counter_check as independent
+    from revision_market_verify import compare,nested,reconcile as book_ties
+    from revision_counter_slices import reduce
+    generated=books()
+    a=derive(generated)
+    z=independent.derive(a['D'],a['T'],a['F'],
+                         {i:t['positions'] for i,t in generated.items()},ref())
+    book_ties(z,'B')
+    reconcile(z,a['T'],a['F'],ref(),z['V'].attrs['pairs'])
+    for k in z:
+        assert compare(k,panel[0][k],z[k])<=2e-12
+    assert nested(reduce(panel[0]),reduce(z))<=2e-12
