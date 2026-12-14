@@ -1,0 +1,11 @@
+PASS analytic interval optimum, direction labels, unequal-paper M17 and 1/17 contributions
+PASS envelopes full 1
+PASS envelopes full 5
+PASS envelopes full 22
+PASS envelopes T2019 1
+PASS envelopes T2019 5
+PASS envelopes T2019 22
+PASS envelopes extended 1
+PASS envelopes extended 5
+PASS envelopes extended 22
+{"status": "PASS", "diagnostics": 18, "papers": 306, "unique_source_files": 972, "key_goal_member_row_checks": 51890967, "maximum_summary_difference": 2.220446049250313e-16, "new_forecasts": 0}
