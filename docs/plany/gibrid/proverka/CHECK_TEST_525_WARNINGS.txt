@@ -1,0 +1,72 @@
+test_constant (__main__.Tests) ... ok
+test_cut (__main__.Tests) ... /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+ok
+test_foreign (__main__.Tests) ... /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+ok
+test_gamma (__main__.Tests) ... ok
+test_incomplete (__main__.Tests) ... /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: divide by zero encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: overflow encountered in matmul
+  score=u@v.T
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug525.py:45: RuntimeWarning: invalid value encountered in matmul
+  score=u@v.T
+ok
+test_lr (__main__.Tests) ... ok
+test_runs (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.635s
+
+OK

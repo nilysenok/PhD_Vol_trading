@@ -1,0 +1,8 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet525.py:21: PerformanceWarning: indexing past lexsort depth may impact performance.
+  q=val.loc[(year,k,22)]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet525.py", line 22, in <module>
+    assert q.control>q.model
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 1580, in __nonzero__
+    raise ValueError(
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().

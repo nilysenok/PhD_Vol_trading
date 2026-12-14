@@ -1,0 +1,21 @@
+PASS unchanged V0 in 162 rows
+5 1 T2019 inner 8 / 12 outer change 0.009240877719356888
+5 1 full inner 3 / 4 outer change -0.0020768660272458828
+5 5 T2019 inner 7 / 12 outer change 0.000894274787747229
+5 5 full inner 2 / 4 outer change -0.0027172126693943977
+5 22 T2019 inner 3 / 12 outer change -0.005774099207699002
+5 22 full inner 2 / 4 outer change -0.0014787531630364725
+22 1 T2019 inner 10 / 12 outer change 0.00015130550678771337
+22 1 full inner 3 / 4 outer change -6.091761795939954e-05
+22 5 T2019 inner 8 / 12 outer change -0.00037873221018880354
+22 5 full inner 3 / 4 outer change -0.00031778435486889967
+22 22 T2019 inner 10 / 12 outer change -0.00018053837702686204
+22 22 full inner 4 / 4 outer change -9.847745557439724e-05
+63 1 T2019 inner 11 / 12 outer change 0.009171210135971497
+63 1 full inner 4 / 4 outer change -0.0014559901212574111
+63 5 T2019 inner 10 / 12 outer change 0.00493104681499662
+63 5 full inner 4 / 4 outer change -0.0005105500747488168
+63 22 T2019 inner 5 / 12 outer change -0.0035946598849455613
+63 22 full inner 1 / 4 outer change 1.717620444163792e-05
+K528.20 [(np.int64(22), np.int64(5)), (np.int64(22), np.int64(22))]
+PASS K528.17, counts and gamma bounds 0.0004978551496116312

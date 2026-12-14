@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet525.py", line 58, in <module>
+    assert not errors,errors
+AssertionError: [(np.float64(0.00018053837702686204), '0,000181')]

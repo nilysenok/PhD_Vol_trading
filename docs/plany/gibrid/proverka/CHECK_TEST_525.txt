@@ -1,0 +1,12 @@
+test_constant (__main__.Tests) ... ok
+test_cut (__main__.Tests) ... ok
+test_foreign (__main__.Tests) ... ok
+test_gamma (__main__.Tests) ... ok
+test_incomplete (__main__.Tests) ... ok
+test_lr (__main__.Tests) ... ok
+test_runs (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.610s
+
+OK
