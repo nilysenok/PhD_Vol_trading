@@ -12,7 +12,7 @@ from .krug150_152 import sums
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_phase504.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_phase504.py','tests/gl3v_gibrid/test_liquidity505.py'],check=True)
 
 
 @lru_cache(None)
@@ -91,6 +91,9 @@ def predict(p,x,n,signs):
 def calculate(base,period,h,n):
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
+    if n==505:
+        from .liquidity505 import signals,history
+        return predict(p,signals(p,history(period)),n,(-1,1,1))
     return predict(p,align(p,features(period,n)),n,{504:(-1,1,1)}[n])
 
 
