@@ -12,3 +12,11 @@ G1 PASS. На обеих первых синтетических авторск�
 порча SHA и обе независимые фикстуры, CLI --generated.
 python3 -m pytest -q tests/diap/test_{analiz125,analiz124,retro_r121}.py
 18 PASS. Повреждения и отказ START/ERROR проверены.
+
+G2 PASS. Д-204, оба журнала по одному START/SUCCESS.
+G3 PASS. 16 книг, 18 сравнений, 2872 проверки Δ8,88e−16.
+Независимая сверка 3992 Δ8,88e−16, включая 972 счётчика.
+G4 PASS. krugi/c125_report.md, c125_tables.md, ZNANIYA_R.md
+и cel/otchet_C121_C125.md. Четыре прохода от условий и сверки
+источников до парных различий и стратегического вывода.
+CHECK python3 -B docs/plany/diap/krugi/analiz125_verify.py

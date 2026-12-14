@@ -1,0 +1,64 @@
+{
+  "checks": 3992,
+  "fields": {
+    "DD": {
+      "count": 1088,
+      "field": "DD/CTRL-S5/MTSS/sync_dd",
+      "max_abs": 2.7755575615628914e-17
+    },
+    "W5": {
+      "count": 16,
+      "field": "W5/CTRL-S5",
+      "max_abs": 8.881784197001252e-16
+    },
+    "bar_net": {
+      "count": 64,
+      "field": "bar_net/CTRL-S5/0",
+      "max_abs": 4.440892098500626e-16
+    },
+    "books": {
+      "count": 768,
+      "field": "books/CTRL-S5/K",
+      "max_abs": 8.881784197001252e-16
+    },
+    "daily": {
+      "count": 192,
+      "field": "daily/CTRL-S6/net",
+      "max_abs": 8.881784197001252e-16
+    },
+    "effects": {
+      "count": 144,
+      "field": "effects/S5-3/direct_net",
+      "max_abs": 2.220446049250313e-16
+    },
+    "gate": {
+      "count": 80,
+      "max_abs": 0.0
+    },
+    "metrics": {
+      "count": 96,
+      "field": "metrics/S5-2/years/2017",
+      "max_abs": 1.1102230246251565e-16
+    },
+    "pairs": {
+      "count": 540,
+      "field": "pairs/S5-1/REF118/control/b",
+      "max_abs": 4.440892098500626e-16
+    },
+    "reasons": {
+      "count": 972,
+      "max_abs": 0.0
+    },
+    "size": {
+      "count": 32,
+      "max_abs": 0.0
+    }
+  },
+  "inputs": {
+    "analiz125_author_01/analysis.json": "109a19bea3c6de927be6145530f9d977bda308365a6ed18620064f520a7bb9f5",
+    "analiz125_check.json": "2ff85f838591289348fc717e213ee79aa82698b63491c9a8f2942d1a27579fb8",
+    "analiz125_check_details.json": "f940d0b84688c8295c34dc298f34bf1ee963cb51ecaf5a2dc25455184df011b9"
+  },
+  "status": "PASS",
+  "utc": "2026-12-14T16:45:20.062922+00:00"
+}
