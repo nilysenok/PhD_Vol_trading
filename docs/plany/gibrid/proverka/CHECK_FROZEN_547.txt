@@ -1,0 +1,30 @@
+          exceed       maximum  max_excess
+col
+B              0  2.581269e-14         0.0
+H547_P22       0  9.714451e-17         0.0
+H547_P5        0  9.714451e-17         0.0
+H547_P63       0  8.326673e-17         0.0
+b1             0  0.000000e+00         0.0
+b2             0  0.000000e+00         0.0
+b3             0  0.000000e+00         0.0
+x1             0  9.714451e-17         0.0
+x2             0  9.714451e-17         0.0
+x3             0  8.326673e-17         0.0
+Independent replay collection complete; original tolerances unchanged; failures counted explicitly
+PASS 547 full 1
+PASS 547 T2019 1
+PASS 547 extended 1
+PASS 547 full 5
+PASS 547 T2019 5
+PASS 547 extended 5
+PASS 547 full 22
+PASS 547 T2019 22
+PASS 547 extended 22
+547 36 registered metrics; 18 opening rows: PASS
+547 12784731 comparisons; max 2.581268532253489e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+547 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+547 h1 RMSE compared with all3 original108 rows on identical keys PASS
+547 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+547 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+547 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+547 CHANNELS PASS; separate method fallbacks verified

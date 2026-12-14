@@ -1,0 +1,17 @@
+          exceed       maximum    max_excess
+col
+B             18  3.197442e-14  7.222280e-15
+H547_P22       0  2.900458e-15  0.000000e+00
+H547_P5        0  7.632783e-17  0.000000e+00
+H547_P63       0  2.456368e-15  0.000000e+00
+b1             0  0.000000e+00  0.000000e+00
+b2             0  0.000000e+00  0.000000e+00
+b3             0  0.000000e+00  0.000000e+00
+x1             0  8.326673e-17  0.000000e+00
+x2             0  2.955969e-15  0.000000e+00
+x3             0  2.511880e-15  0.000000e+00
+Independent replay collection complete; original tolerances unchanged; failures counted explicitly
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug547.py", line 388, in <module>
+    pd.DataFrame(B_AUDIT).to_csv(FINAL_OUT/'TRANSFER_547.csv',index=False)
+AssertionError

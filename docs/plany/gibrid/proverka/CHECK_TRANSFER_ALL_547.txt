@@ -1,0 +1,12 @@
+gamma max deviation 4.221067939624845e-13 outside strict numeric threshold 5
+gain max deviation 4.605205106145149e-13 outside strict numeric threshold 20
+4845 matched 4641 accepted 2887 minimum margin B 4.597359499152675e-06
+pg      9.947598e-14
+pg_w    1.012523e-13
+pg0     9.947598e-14
+dtype: float64
+PASS decisions and supports
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/transfer547.py", line 26, in <module>
+    assert bad.empty
+AssertionError

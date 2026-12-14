@@ -1,0 +1,25 @@
+test_derivatives (test_krug546.Checks) ... ok
+test_duplicate_zero_boundary_and_permutation (test_krug546.Checks) ... ok
+test_interaction_contrast (test_krug546.Checks) ... ok
+test_legacy_controls_maturity_and_profile (test_krug546.Checks) ... ok
+test_order_and_joint (test_krug546.Checks) ... ok
+test_cells (__main__.Shift) ... ok
+test_optimizer (__main__.Shift) ... ERROR
+test_prefix (__main__.Shift) ... ok
+test_score (__main__.Shift) ... ok
+test_spacing (__main__.Shift) ... ok
+
+======================================================================
+ERROR: test_optimizer (__main__.Shift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug547.py", line 28, in test_optimizer
+    b,pg=m.optimize(X,y,w)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug547.py", line 56, in optimize
+    H=(Xf.T*yy)@Xf+22*np.eye(free.sum())
+RuntimeWarning: divide by zero encountered in matmul
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.107s
+
+FAILED (errors=1)

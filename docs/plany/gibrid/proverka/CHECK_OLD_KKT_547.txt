@@ -1,0 +1,10 @@
+checked old baseline 2016-12-31
+checked old baseline 2018-12-31
+checked old baseline 2019-12-31
+checked old baseline 2025-12-31
+checked old baseline 2026-02-03
+inactive rows 340
+old KKT passed 4641 23545 9.794387523243131e-12
+max gamma 1.7763568394002505e-15 exceedances 0
+max gain 4.1744385725905886e-14 exceedances 0
+PASS old coefficients KKT, moves, thresholds, decisions

@@ -1,0 +1,52 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.609024107869118e-15
+validation delta max 2.5951463200613034e-15
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.609024107869118e-15
+PASS 162 validation
+diagnostics aux max 1.8189894035458565e-12
+PASS 306 diagnostics
+decomposition market max 2.0816681711721685e-16
+decomposition personal max 4.163336342344337e-16
+decomposition total max 3.885780586188048e-16
+PASS 30 decomposition
+trust local max 2.220446049250313e-16
+trust constant max 1.6653345369377348e-16
+trust count max 2.7755575615628914e-16
+PASS 6 trust
+PASS 162 C/D/J controls retained
+918 pg      7.505108e-14
+pg_w    4.352074e-14
+pg0     4.751755e-14
+dtype: float64
+eligible 714 accepted 531
+T2019 1 5 0.08333333333333333 False False True
+T2019 1 22 0.3333333333333333 True True True
+T2019 1 63 0.3333333333333333 True True True
+T2019 5 5 0.08333333333333333 False False True
+T2019 5 22 0.16666666666666666 True True True
+T2019 5 63 0.25 True True True
+T2019 22 5 0.0 False True True
+T2019 22 22 0.0 False True True
+T2019 22 63 0.0 False True True
+full 1 5 0.0 False False True
+full 1 22 0.0 False True True
+full 1 63 0.0 False True False
+full 5 5 0.0 False False True
+full 5 22 0.0 False True True
+full 5 63 0.0 False True False
+full 22 5 0.0 False False True
+full 22 22 0.0 False True True
+full 22 63 0.0 False True False
+1   2
+1   5     False
+    22    False
+    63    False
+5   5     False
+    22    False
+    63    False
+22  5     False
+    22    False
+    63    False
+Name: 3, dtype: bool
