@@ -1,0 +1,54 @@
+PASS 17 normalized source hashes, OHLC bounds and cutoff full
+PASS 408 full 1
+PASS 17 normalized source hashes, OHLC bounds and cutoff T2019
+PASS 408 T2019 1
+PASS 17 normalized source hashes, OHLC bounds and cutoff extended
+PASS 408 extended 1
+PASS 408 full 5
+PASS 408 T2019 5
+PASS 408 extended 5
+PASS 408 full 22
+PASS 408 T2019 22
+PASS 408 extended 22
+408 36 registered metrics; 18 opening rows: PASS
+408 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+408 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+408 h1 RMSE compared with all3 original108 rows on identical keys PASS
+408 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+408 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+408 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+408 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS 409 full 1
+PASS 409 T2019 1
+PASS 409 extended 1
+PASS 409 full 5
+PASS 409 T2019 5
+PASS 409 extended 5
+PASS 409 full 22
+PASS 409 T2019 22
+PASS 409 extended 22
+409 36 registered metrics; 18 opening rows: PASS
+409 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+409 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+409 h1 RMSE compared with all3 original108 rows on identical keys PASS
+409 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+409 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+409 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+409 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS 410 full 1
+PASS 410 T2019 1
+PASS 410 extended 1
+PASS 410 full 5
+PASS 410 T2019 5
+PASS 410 extended 5
+PASS 410 full 22
+PASS 410 T2019 22
+PASS 410 extended 22
+410 36 registered metrics; 18 opening rows: PASS
+410 12784731 comparisons; max 2.220446049250313e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+410 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+410 h1 RMSE compared with all3 original108 rows on identical keys PASS
+410 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+410 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+410 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+410 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "commit": "681fc41e4",
+  "card_sha256": "d81763650b1c8d3e2883c8acc8a4a71bba97d24681247b4342f0dcc42fafbfff",
+  "tests": 8,
+  "gate": "individual REZ and CHANNELS both required",
+  "scope": "Only card specified checks; no additional diagnostics",
+  "ratio_guard_lower": 0.1,
+  "ratio_guard_upper": 10.0,
+  "guard_bounds_inclusive": true,
+  "calendar": "adjacent dates in union of any grid bar",
+  "corporate_exclusion": "IRAO prev<2015-01-20<=current before guard"
+}
