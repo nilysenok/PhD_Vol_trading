@@ -1,0 +1,37 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 462 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS 462 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS 462 extended 1
+PASS 462 full 5
+PASS 462 T2019 5
+PASS 462 extended 5
+PASS 462 full 22
+PASS 462 T2019 22
+PASS 462 extended 22
+462 36 registered metrics; 18 opening rows: PASS
+462 12784731 comparisons; max 1.940114735532461e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+462 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+462 h1 RMSE compared with all3 original108 rows on identical keys PASS
+462 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+462 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+462 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 462
+PASS 463 full 1
+PASS 463 T2019 1
+PASS 463 extended 1
+PASS 463 full 5
+PASS 463 T2019 5
+PASS 463 extended 5
+PASS 463 full 22
+PASS 463 T2019 22
+PASS 463 extended 22
+463 36 registered metrics; 18 opening rows: PASS
+463 12784731 comparisons; max 7.591149930874508e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+463 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+463 h1 RMSE compared with all3 original108 rows on identical keys PASS
+463 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+463 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+463 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 463
