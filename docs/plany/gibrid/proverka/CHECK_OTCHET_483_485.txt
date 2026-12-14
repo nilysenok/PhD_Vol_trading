@@ -1,0 +1,4 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.029711095211746738 distance 0.08145137379238637 attempts 20313 openings (1784, 1723, 5354, 5172) no new forecasts or scores
+PASS published narrative: T2019 signs, negative-part channels, full mass harm, correlations/oracles/gap/counts, tables<=60
+No new forecasts or diagnostic cuts

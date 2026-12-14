@@ -1,0 +1,7 @@
+{
+  "commit": "b3d83dae64883c1daea54cfe64d8a55fbc0bde75",
+  "path": "docs/plany/gibrid/kartochki/K486_488_krugi483_485.md",
+  "sha256": "27cbab47fca0d23d21ae8792c81939f543c745448b391e40490ecd7c7bb34666",
+  "tests": "8PASS before evaluation",
+  "readiness": "root individually confirmed483,484,485 CHANNELS before runs; CLI flag required"
+}
