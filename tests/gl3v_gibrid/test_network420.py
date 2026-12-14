@@ -35,3 +35,13 @@ def test_dates():
         z.iloc[275,0] *= 3
         u = build(z,n,1)[0]
         assert b.iloc[0,2]!=u.iloc[0,2]
+
+
+def test_inverse421():
+    from models_v2.gl3v.gibrid.precision421 import inverse,D,localcontext
+    with localcontext() as ctx:
+        ctx.prec = 50
+        a = np.full((17,17),D('0.9'))
+        np.fill_diagonal(a,D(1))
+        err = a@inverse(a)-np.eye(17,dtype=int)
+        assert np.max(abs(err))<D('1e-45')

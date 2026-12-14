@@ -47,6 +47,10 @@ def build(rv,n,h,transform=None):
     e = y.sub(y.median(axis=1),axis=0)
     if a.shape[1]!=17 or len(y)<=252:
         raise ValueError('Нужны полные дни')
+    if n==421:
+        from .precision421 import precise
+        channels = precise(y.to_numpy(),e.to_numpy())
+        return {t:pd.DataFrame(channels[:,i],index=e.index[252:]) for i,t in enumerate(rv.columns)}
     windows = np.lib.stride_tricks.sliding_window_view(
         (e if n==422 else y).to_numpy(),252,axis=0)[:-1].swapaxes(1,2)
     w = weights(windows,n,h)
