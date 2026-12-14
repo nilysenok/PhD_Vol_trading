@@ -83,3 +83,37 @@ def r58(f,case):
                             l=np.searchsorted(b.cal,day)
                             if b.c[l]>max(b.o[l],b.c[k-1]):break
     return apply_days(f,w),dict(events=n)
+
+def r59(f,case):
+    pos={}
+    n=back=0
+    for j,t in enumerate(T):
+        b=f.m.bars['H1'][t]
+        day=b.cal[b.didx]
+        x=f.base[t]
+        v=x.copy()
+        starts,ends=edges(x)
+        for z,(i,k) in enumerate(zip(starts,np.r_[ends,len(x)])):
+            if case=='A':
+                if i+50>=k or b.c[i+50]>b.c[i]:continue
+                level=b.h[i+1:i+51].max()
+                go=np.flatnonzero(b.c[i+51:k]>level)
+                v[i+50:i+51+go[0] if go.size else k]=.5
+                n+=1
+                back+=int(go.size>0)
+            elif case=='B':
+                go=np.flatnonzero(b.c[i+1:k]>f.signal[t][1][i+1:k])
+                v[i:i+1+go[0] if go.size else k]=.5
+                n+=1
+                back+=int(go.size>0)
+            else:
+                assert case=='C'
+                d=day[i]
+                if not z or f.start[d]!=f.start[day[ends[z-1]]]:continue
+                other=f.seat[d].copy()
+                other[j]=False
+                if f.fresh[d-1,other].all() and f.on[d-1,other].any():
+                    v[i:k]=.5
+                    n+=1
+        pos[t]=v
+    return pos,dict(n=n,restored=back)

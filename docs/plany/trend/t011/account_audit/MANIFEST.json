@@ -1,0 +1,17 @@
+{
+  "MAIN_market_reads": 0,
+  "RAW_reads": 0,
+  "actual_exit_code": 0,
+  "actual_session": 30255,
+  "actual_terminal_chunk": "fb3536",
+  "files": {
+    "GATES.md": "ffd05a6acad7c91e6d8e692ae17f45ef7c69daa1d103d86625223fd42d1c8314",
+    "REPORT.md": "aa8ee884a5a10806f9932b91202988e9a01b9e372388ee792ea5f707f5592510",
+    "RESULT.json": "1d8eef2c154c65143acf62a32c06102c9c50ec15596ecf7ee93b54981acf851a",
+    "check.py": "1e3348b95c35b35a97c296a42ef35ceb65db227ab90ffb82b00151802381d9c0"
+  },
+  "git_operations": 0,
+  "new_models": 0,
+  "scope": "supplied saved weights; independent daily money and trade-phase accounting, not signal reconstruction",
+  "status": "PASS_INDEPENDENT_TRAIN_SAVED_WEIGHT_ACCOUNTING"
+}
