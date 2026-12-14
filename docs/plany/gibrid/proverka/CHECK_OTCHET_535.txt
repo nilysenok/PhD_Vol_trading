@@ -1,0 +1,10 @@
+full h5 gain 0.0002594623035244159
+T2019 h5 gain 0.0002580449902931381
+full_bez2022 h5 gain -9.605210497598549e-05
+PASS annual gaps and H530_P22 comparisons
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet535.py", line 61, in <module>
+    token(d.p2,5)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet535.py", line 13, in token
+    assert f'{value:.{precision}f}'.replace('.',',') in text,(value,precision)
+AssertionError: (np.float64(0.2109849740861136), 5)
