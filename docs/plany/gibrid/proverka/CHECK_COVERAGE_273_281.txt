@@ -1,0 +1,3 @@
+PASS 243 rows; all three x identical across k; strict tp<t per active coordinate
+PASS rows, signals, papers, prior same-paper coordinate, changed, all-row M17 and changed-row contribution
+Maximum residual contribution outside threshold 0.0

@@ -21,7 +21,7 @@ def plans():
     path = folder/'meetings_ACTIVE_INDEPENDENT.csv'
     if meta['status']!='PASS' or hashlib.sha256(path.read_bytes()).hexdigest()!=meta['sha256']:
         raise ValueError('Календарь не подтверждён')
-    cfg = dict(dtype=str,parse_dates=['date','known','plan'])
+    cfg = dict(dtype={k:str for k in ('ticker','isin','ref','code','id')},parse_dates=['date','known','plan'])
     e = pd.read_csv(ROOT/'ACTIVE.csv',**cfg)
     pd.testing.assert_frame_equal(e,pd.read_csv(path,**cfg),check_exact=True)
     if not (e.known.le(e.date)&e.plan.ge(e.date)).all():
