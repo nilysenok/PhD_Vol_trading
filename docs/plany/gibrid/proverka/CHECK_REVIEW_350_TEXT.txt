@@ -1,0 +1,4 @@
+[{'h': 1, 'mean_within_tp_percent': 78.34521751060913, 'best_constant_paper_loss': 0.2213618605727015}, {'h': 5, 'mean_within_tp_percent': 70.53639127457329, 'best_constant_paper_loss': 0.309172526201054}, {'h': 22, 'mean_within_tp_percent': 66.0164419029746, 'best_constant_paper_loss': 0.359358060405724}]
+remaining_without_single=0.3274049071310731
+allT2019h22equalsbase=True
+PASS numeric statements; bibliography not evaluated

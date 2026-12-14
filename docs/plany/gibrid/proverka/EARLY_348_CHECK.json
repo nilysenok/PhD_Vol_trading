@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "fits": 18,
+  "beta_sha256": "5242d0a6c02a7d317b82816efc6fb5ce2e87944c729bf88ede0bb2fca7c108f3",
+  "choice_sha256": "6b797f392cf20e71e96bf749b965fe6327a5aa1dbe8c32f4fd1f54121b3faa0e",
+  "card_sha256": "4e6eec88a788e89ac701fdd69d366d92836fc61844d6b29121b36641c51c72df",
+  "git_ref": "0a0b9f0db",
+  "max_beta_delta": 7.879488554685121e-11,
+  "max_mixed_gradient": 5.7132350282998456e-11,
+  "training_checker_uses_only_early_rows": true,
+  "chronology_note": "Before this early audit, reviewer accidentally viewed initial CHANNELS348 lines for semantics; no forecast/QLIKE/DEEP rows read, no choices or coefficients changed. CHANNELS definitions subsequently fixed by owner:mean|x| and mean|x*a*beta| before clip(u)."
+}

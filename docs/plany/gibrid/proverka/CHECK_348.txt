@@ -1,0 +1,17 @@
+PASS 348 full 1
+PASS 348 T2019 1
+PASS 348 extended 1
+PASS 348 full 5
+PASS 348 T2019 5
+PASS 348 extended 5
+PASS 348 full 22
+PASS 348 T2019 22
+PASS 348 extended 22
+348 36 registered metrics; 18 opening rows: PASS
+348 14288817 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+348 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+348 h1 RMSE compared with all3 original108 rows on identical keys PASS
+348 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+348 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+348 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+348 CHANNELS: mean|x|, mean|x*a*beta| before clip(u),all3 horizons PASS
