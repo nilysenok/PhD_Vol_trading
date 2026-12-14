@@ -15,3 +15,13 @@ Positive 5014 проверок, максимум Δ4,26e−13. Cash 3492 Δ0.
 python3 -B docs/plany/diap/krugi/analiz126_check.py --generated PASS
 python3 -m pytest -q tests/diap/test_{analiz126,analiz125,analiz124,retro_r121}.py
 24 PASS. Реальные свёртки не выполнялись.
+
+G2 PASS. Д-206, оба архива и два журнала свёрток START/SUCCESS.
+Преждевременный вызов verify до второго SUCCESS отказал.
+G3 PASS. 7713 проверок Δ4,88e−15 и независимо 9333 Δ7,11e−15.
+Поимённая проверка договорных множеств §5 вынесена из свёрток.
+Только события и сделки, все 22 списка точны. Журнал и SHA
+state/analiz126_identity.jsonl. Никаких новых торговых попыток.
+G4 PASS. Четыре прохода от источников до проверки причин отказов.
+krugi/c126_report.md, c126_tables.md, карта и передача.
+CHECK python3 -B docs/plany/diap/krugi/analiz126_verify.py

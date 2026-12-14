@@ -1,0 +1,77 @@
+{
+  "checks": 9333,
+  "fields": {
+    "DD": {
+      "count": 1768,
+      "field": "DD/CTRL-S5/MTSS/sync_dd",
+      "max_abs": 2.7755575615628914e-17
+    },
+    "W5": {
+      "count": 26,
+      "field": "W5/CTRL-S5",
+      "max_abs": 8.881784197001252e-16
+    },
+    "bar_net": {
+      "count": 104,
+      "field": "bar_net/CTRL-S5/0",
+      "max_abs": 4.440892098500626e-16
+    },
+    "books": {
+      "count": 1248,
+      "field": "books/S5-3/K",
+      "max_abs": 1.3322676295501878e-15
+    },
+    "daily": {
+      "count": 312,
+      "field": "daily/CTRL-S6/net",
+      "max_abs": 8.881784197001252e-16
+    },
+    "effects": {
+      "count": 674,
+      "field": "effects/S6-2/split/PRICEDOWN-S6/common/base/same/same/1",
+      "max_abs": 4.884981308350689e-15
+    },
+    "exit_count": {
+      "count": 22,
+      "max_abs": 0.0
+    },
+    "gate": {
+      "count": 124,
+      "max_abs": 0.0
+    },
+    "metrics": {
+      "count": 96,
+      "field": "metrics/S5-1/ekspoziciya_pct",
+      "max_abs": 7.105427357601002e-15
+    },
+    "pairs": {
+      "count": 840,
+      "field": "pairs/S5-3/CTRL-S5/common/b",
+      "max_abs": 8.881784197001252e-16
+    },
+    "reasons": {
+      "count": 2200,
+      "max_abs": 0.0
+    },
+    "rights": {
+      "count": 1815,
+      "max_abs": 0.0
+    },
+    "size": {
+      "count": 52,
+      "max_abs": 0.0
+    },
+    "sync_parts": {
+      "count": 52,
+      "field": "sync_parts/CTRL-S5/1",
+      "max_abs": 4.440892098500626e-16
+    }
+  },
+  "inputs": {
+    "analiz126_author_01/analysis.json": "116fd351343321d744aadb168ef245482e69891c695a89ab47d438a73dc47632",
+    "analiz126_check.json": "3e5a79bb5bab6ce2159b4d2629a35618c1f0bbf8e11cbf2c4e82e4c0dde75c34",
+    "analiz126_check_details.json": "e577f4e61ab4739427209083ec8fa787bb98e6d62a8436b5dad060879fac1609"
+  },
+  "status": "PASS",
+  "utc": "2026-12-14T17:37:19.311671+00:00"
+}
