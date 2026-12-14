@@ -52,7 +52,7 @@ class Writer(TableWriter):
         data = frame.to_parquet(index=False,engine='pyarrow',compression='zstd',compression_level=5,**options)
         full = digest(data)
         index = self.starts if options else self.files
-        key = digest(data[:BLOCK]) if options else full
+        key = (digest(data[:BLOCK]),tuple(frame.columns),tuple(map(str,frame.dtypes))) if options else full
         prior = index.get(key)
         charge = self.budget.roundup(len(data))
         old = None if prior is None else self._prior(prior)

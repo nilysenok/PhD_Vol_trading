@@ -31,3 +31,8 @@ Writer проверить RED, затем GREEN на одинаковом нач
 CTRL, REF118, BASE, LEFT, RIGHT, OLD, DAY, T. Те же данные
 по пути. Малые парные generated cash_04, positive_02 только
 после freeze, G6 PASS и проверки без R, по 8/11 каждой роли.
+
+G6 PASS. 03 совпали все 22 SHA и оценки клонов, 12.695s.
+Независимо 4 RED на 2e7798b5, 79 PASS на 395cb517.
+Root python3 -B -m pytest -q -p no:cacheprovider tests/diap/test_{c131*,analiz131*}.py --tb=short
+388 PASS 27.89s. GO только к двум малым generated по очереди.

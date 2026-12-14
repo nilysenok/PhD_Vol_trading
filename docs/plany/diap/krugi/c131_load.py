@@ -45,18 +45,24 @@ def expand(schema, original, seed):
 
 def measure(root,event,emit):
     prior = {}
+    origin = {}
     totals = [0,0]
     files = event['files']
     ensure(all(digest(checked_bytes(root/k))==v for k,v in files.items()),'Fixture drift')
     paths = [k for k in files if k.endswith('/positions.parquet')]
     order = ['original_unmasked_standard','original_cut_standard','normalized_cut_standard',
              'normalized_cut_fullraw','primary']
-    paths.sort(key=lambda k:order.index(Path(k).parent.name))
+    ids = ['C131:'+x+'-S6' for x in 'CTRL REF118 BASE LEFT RIGHT OLD DAY T'.split()]
+    def sequence(k):
+        code = bytes.fromhex(Path(k).parents[1].name.split('_')[1]).decode()
+        return ids.index(code),order.index(Path(k).parent.name)
+    seeds = {k:13100+i for i,k in enumerate(sorted(paths,key=lambda k:sequence(k)[1]))}
+    paths.sort(key=sequence)
     ensure(len(paths)==11,'Count')
     block = os.statvfs(root).f_frsize
     for i,k in enumerate(paths):
         schema = pq.read_schema(root/k)
-        frame = expand(schema,i<2,13100+i)
+        frame = expand(schema,i<2,seeds[k])
         raw = frame.to_parquet(index=False,engine='pyarrow',compression='zstd',
                                compression_level=5,row_group_size=len(frame))
         prefix = digest(raw[:BLOCK])
@@ -67,7 +73,10 @@ def measure(root,event,emit):
         totals[0] += full
         totals[1] += diff
         emit(dict(role=root.name,path=k,rows=len(frame),logical=len(raw),rounded=full,
+                  schema_sha=digest(json.dumps(key[1:]).encode()),prior=origin.get(key),
+                  blocks=patch_bytes(prior[key],raw)//BLOCK if key in origin else None,
                   clone_estimate=diff,sha=digest(raw),prefix=prefix))
+        origin.setdefault(key,k)
         del raw, frame
     return totals
 
