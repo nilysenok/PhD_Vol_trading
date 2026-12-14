@@ -1,0 +1,18 @@
+slot,page,kind,evidence,dates
+2015-04,1,title,STEO,April 2
+2015-04,5,window,oil_option,April 2
+2015-04,9,window,oil_option,April 2
+2015-04,11,word,posted,March 20
+2015-04,12,window,gas_option,April 2
+2015-04,16,window,oil_option,"Apr. 2, 2015"
+2015-04,17,window,gas_option,"Apr. 2, 2015"
+2015-04,18,word,change,Jan 20
+2015-04,18,title,Short-Term Energy Outlook,Jul 2
+2015-04,23,word,change,Jan 2
+2015-10,8,window,oil_option,October 1
+2015-10,12,window,gas_option,October 1
+2015-10,15,word,issued,May 29
+2015-10,17,window,oil_option,"Oct. 1, 2015"
+2015-10,18,window,gas_option,"Oct. 1, 2015"
+2015-10,23,title,Short-Term Energy Outlook,Jan 20
+2015-10,31,word,corrected,

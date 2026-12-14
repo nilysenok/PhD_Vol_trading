@@ -1,0 +1,609 @@
+slot,page,kind,evidence,dates
+2014-01,8,window,gas_option,"December 5, 2013"
+2014-01,10,word,revised,December 28
+2014-01,12,window,oil_option,"Jan. 2, 2014"
+2014-01,13,window,gas_option,"Jan. 2, 2014"
+2014-01,26,word,corrected,
+2014-01,31,word,published,January 2
+2014-02,5,title,Short-Term Energy Outlook,January 31
+2014-02,7,window,gas_option,"February 6, 2014"
+2014-02,10,word,revised,February 1
+2014-02,12,window,oil_option,"Feb. 6, 2014"
+2014-02,13,window,gas_option,"Feb. 6, 2014"
+2014-02,17,title,Short-Term Energy Outlook,Jan 20
+2014-02,18,title,Short-Term Energy Outlook,Jan 2
+2014-02,26,word,corrected,
+2014-03,7,window,gas_option,"March 6, 2014"
+2014-03,12,window,oil_option,"Mar. 6, 2014"
+2014-03,13,window,gas_option,"Mar. 6, 2014"
+2014-03,19,word,change,Jan 2
+2014-03,26,word,corrected,
+2014-04,1,window,oil_option,"April 3, 2014"
+2014-04,4,window,oil_option,"April 3, 2014"
+2014-04,5,window,oil_option,April 3
+2014-04,8,window,gas_option,"April 3, 2014"
+2014-04,13,window,oil_option,"Apr. 3, 2014"
+2014-04,14,window,gas_option,"Apr. 3, 2014"
+2014-04,20,word,change,Jan 2
+2014-05,1,title,STEO,May 20
+2014-05,5,window,option,May 1
+2014-05,6,window,gas_option,May 1
+2014-05,7,word,changes,April 29
+2014-05,7,word,replace,April 29
+2014-05,11,window,oil_option,"May. 1, 2014"
+2014-05,12,window,gas_option,"May. 1, 2014"
+2014-06,4,window,oil_option,June 5
+2014-06,7,window,gas_option,June 5
+2014-06,12,window,oil_option,"Jun. 5, 2014"
+2014-06,13,window,gas_option,"Jun. 5, 2014"
+2014-06,14,title,Short-Term Energy Outlook,Jul 20
+2014-06,19,word,change,Jan 20
+2014-07,4,window,oil_option,July 2
+2014-07,6,window,option,July 2
+2014-07,7,window,gas_option,July 2
+2014-07,12,window,oil_option,"Jul. 2, 2014"
+2014-07,13,window,gas_option,"Jul. 2, 2014"
+2014-07,14,title,Short-Term Energy Outlook,Jul 20
+2014-07,19,word,change,Jan 20
+2014-08,4,window,oil_option,August 7
+2014-08,7,window,gas_option,August 7
+2014-08,12,window,oil_option,"Aug. 7, 2014"
+2014-08,13,window,gas_option,"Aug. 7, 2014"
+2014-08,14,word,change,Jan 2
+2014-09,4,window,oil_option,September 4
+2014-09,7,window,gas_option,September 4
+2014-09,12,window,oil_option,"Sep. 4, 2014"
+2014-09,13,window,gas_option,"Sep. 4, 2014"
+2014-09,17,title,Short-Term Energy Outlook,Jan 2
+2014-10,3,word,changes,September 26
+2014-10,7,window,oil_option,October 2
+2014-10,9,window,gas_option,October 2
+2014-10,13,window,oil_option,"Oct. 2, 2014"
+2014-10,14,window,gas_option,"Oct. 2, 2014"
+2014-10,19,title,Short-Term Energy Outlook,Jan 20
+2014-10,27,word,corrected,
+2014-11,1,title,Short-Term Energy Outlook,October 1
+2014-11,1,title,STEO,October 1
+2014-11,4,window,oil_option,November 6
+2014-11,5,title,Short-Term Energy Outlook,November 3
+2014-11,6,window,option,"November 6, 2014"
+2014-11,8,window,gas_option,November 6
+2014-11,10,title,STEO,November 2
+2014-11,13,window,oil_option,"Nov. 6, 2014"
+2014-11,14,window,gas_option,"Nov. 6, 2014"
+2014-11,18,title,Short-Term Energy Outlook,Jan 20
+2014-11,19,title,Short-Term Energy Outlook,Jan 2
+2014-11,27,word,corrected,
+2014-12,1,window,oil_option,December 4
+2014-12,5,window,oil_option,December 4
+2014-12,7,word,revises,November 21
+2014-12,7,window,unknown,"December 4, 2014"
+2014-12,9,window,gas_option,December 4
+2014-12,13,window,oil_option,"Dec. 4, 2014"
+2014-12,14,window,gas_option,"Dec. 4, 2014"
+2014-12,18,title,Short-Term Energy Outlook,Jan 20
+2014-12,19,title,Short-Term Energy Outlook,Jan 2
+2014-12,27,word,corrected,
+2015-01,1,window,oil_option,January 8
+2015-01,2,title,Short-Term Energy Outlook,January 2
+2015-01,4,window,oil_option,January 8
+2015-01,7,window,option,"January 8, 2015"
+2015-01,9,window,gas_option,January 8
+2015-01,13,window,oil_option,"Jan. 8, 2015"
+2015-01,14,window,gas_option,"Jan. 8, 2015"
+2015-01,19,title,Short-Term Energy Outlook,Jan 20
+2015-01,27,word,corrected,
+2015-02,1,window,oil_option,February 5
+2015-02,4,window,oil_option,February 5
+2015-02,7,window,option,"February 5, 2015"
+2015-02,8,window,gas_option,February 5
+2015-02,13,window,oil_option,"Feb. 5, 2015"
+2015-02,14,window,gas_option,"Feb. 5, 2015"
+2015-02,18,title,Short-Term Energy Outlook,Jan 20
+2015-02,19,title,Short-Term Energy Outlook,Jan 2
+2015-02,27,word,corrected,
+2015-03,1,window,oil_option,March 5
+2015-03,2,title,Short-Term Energy Outlook,February 27
+2015-03,4,window,oil_option,March 5
+2015-03,7,window,option,"March 5, 2015"
+2015-03,9,window,gas_option,March 5
+2015-03,13,window,oil_option,"Mar. 5, 2015"
+2015-03,14,window,gas_option,"Mar. 5, 2015"
+2015-03,15,word,change,Jan 20
+2015-03,15,title,Short-Term Energy Outlook,Jul 2
+2015-03,20,word,change,Jan 2
+2015-03,27,word,corrected,
+2015-05,1,title,STEO,May 1
+2015-05,3,word,revised,April 2
+2015-05,5,window,oil_option,May 7
+2015-05,7,window,oil_gas_option,May 7
+2015-05,9,window,gas_option,May 7
+2015-05,13,window,oil_option,"May. 7, 2015"
+2015-05,14,window,gas_option,"May. 7, 2015"
+2015-05,23,title,Short-Term Energy Outlook,Jan 20
+2015-06,3,word,change,June 5
+2015-06,5,title,Short-Term Energy Outlook,May 29
+2015-06,5,window,oil_option,June 4
+2015-06,7,window,oil_gas_option,June 4
+2015-06,8,title,Short-Term Energy Outlook,June 4
+2015-06,9,title,Short-Term Energy Outlook,May 29
+2015-06,9,window,gas_option,June 4
+2015-06,11,word,issued,May 29
+2015-06,14,window,oil_option,"Jun. 4, 2015"
+2015-06,15,window,gas_option,"Jun. 4, 2015"
+2015-06,16,title,Short-Term Energy Outlook,Jul 20
+2015-06,21,word,change,Jan 20
+2015-06,24,title,Short-Term Energy Outlook,Jan 2
+2015-07,3,word,change,June 5
+2015-07,4,window,oil_option,July 1
+2015-07,7,window,oil_gas_option,July 1
+2015-07,9,window,gas_option,July 1
+2015-07,11,word,issued,May 29
+2015-07,13,window,oil_option,"Jul. 1, 2015"
+2015-07,14,window,gas_option,"Jul. 1, 2015"
+2015-07,15,title,Short-Term Energy Outlook,Jul 20
+2015-07,20,word,change,Jan 20
+2015-07,23,title,Short-Term Energy Outlook,Jan 2
+2015-08,2,title,Short-Term Energy Outlook,July 31
+2015-08,4,word,updated,
+2015-08,5,word,updated,
+2015-08,5,window,oil_option,August 6
+2015-08,8,window,oil_gas_option,August 6
+2015-08,10,window,gas_option,August 6
+2015-08,13,word,issued,May 29
+2015-08,15,window,oil_option,"Aug. 6, 2015"
+2015-08,16,window,gas_option,"Aug. 6, 2015"
+2015-08,17,word,change,Jan 2
+2015-09,1,word,changes,August 27|September 1
+2015-09,1,title,STEO,August 28
+2015-09,4,word,changes,August 26|August 31|September 1
+2015-09,5,word,updated,
+2015-09,5,window,oil_option,September 3
+2015-09,9,window,gas_option,September 3
+2015-09,12,word,issued,May 29
+2015-09,14,window,oil_option,"Sep. 3, 2015"
+2015-09,15,window,gas_option,"Sep. 3, 2015"
+2015-09,19,title,Short-Term Energy Outlook,Jan 20
+2015-11,5,window,oil_option,November 5
+2015-11,10,window,gas_option,November 5
+2015-11,12,word,issued,May 29
+2015-11,14,window,oil_option,"Nov. 5, 2015"
+2015-11,15,window,gas_option,"Nov. 5, 2015"
+2015-11,16,word,change,Jan 2
+2015-11,20,title,Short-Term Energy Outlook,Jan 2
+2015-11,28,word,corrected,
+2015-12,5,window,oil_option,December 3
+2015-12,8,word,updated,November 19
+2015-12,9,window,gas_option,December 3
+2015-12,14,window,oil_option,"Dec. 3, 2015"
+2015-12,15,window,gas_option,"Dec. 3, 2015"
+2015-12,16,word,change,Jan 2
+2015-12,20,title,Short-Term Energy Outlook,Jan 2
+2015-12,28,word,corrected,
+2016-01,5,window,oil_option,January 7
+2016-01,10,window,gas_option,January 7
+2016-01,16,window,oil_option,"Jan. 7, 2016"
+2016-01,17,window,gas_option,"Jan. 7, 2016"
+2016-01,18,word,change,Jan 20
+2016-01,18,title,Short-Term Energy Outlook,Jul 2
+2016-01,22,title,Short-Term Energy Outlook,Jan 20
+2016-01,30,word,corrected,
+2016-02,5,window,oil_option,February 4
+2016-02,9,window,gas_option,February 4
+2016-02,14,window,oil_option,"Feb. 4, 2016"
+2016-02,15,window,gas_option,"Feb. 4, 2016"
+2016-02,20,title,Short-Term Energy Outlook,Jan 2
+2016-02,26,word,Change,"February 9, 2016|January 12, 2015"
+2016-02,26,word,change,"February 9, 2016|January 12, 2015"
+2016-02,26,title,Short-Term Energy Outlook,"February 9, 2016|January 12, 2015"
+2016-02,36,word,corrected,
+2016-03,4,word,updates,
+2016-03,5,window,oil_option,March 3
+2016-03,9,window,gas_option,March 3
+2016-03,13,window,oil_option,"Mar. 3, 2016"
+2016-03,14,window,gas_option,"Mar. 3, 2016"
+2016-03,20,word,change,Jan 2
+2016-03,25,title,Short-Term Energy Outlook,"March 8, 2016|February 9, 2016"
+2016-03,35,word,corrected,
+2016-04,1,window,oil_option,April 7
+2016-04,4,window,oil_option,April 7
+2016-04,8,window,oil_option,April 7
+2016-04,10,window,gas_option,April 7
+2016-04,14,window,oil_option,"Apr. 7, 2016"
+2016-04,15,window,gas_option,"Apr. 7, 2016"
+2016-04,21,word,change,Jan 2
+2016-04,50,word,amended,
+2016-05,1,window,oil_option,May 5
+2016-05,3,word,revised,May 4
+2016-05,5,window,oil_option,May 5
+2016-05,10,window,gas_option,May 5
+2016-05,14,window,oil_option,"May. 5, 2016"
+2016-05,15,window,gas_option,"May. 5, 2016"
+2016-05,19,title,Short-Term Energy Outlook,Jan 2
+2016-05,20,title,Short-Term Energy Outlook,Jan 20
+2016-05,24,title,Short-Term Energy Outlook,Jan 20
+2016-06,1,window,oil_option,June 2
+2016-06,5,window,oil_option,June 2
+2016-06,9,window,gas_option,June 2
+2016-06,11,word,released,"November 30, 2015|May 18, 2016"
+2016-06,13,window,oil_option,"Jun 2, 2016"
+2016-06,14,window,gas_option,"Jun 2, 2016"
+2016-06,19,title,Short-Term Energy Outlook,Jan 2
+2016-06,20,word,change,Jan 20
+2016-06,23,title,Short-Term Energy Outlook,Jan 2
+2016-06,49,word,amended,
+2016-07,1,window,oil_option,July 7
+2016-07,5,window,oil_option,July 7
+2016-07,9,window,gas_option,July 7
+2016-07,11,word,released,"November 30, 2015|May 18, 2016"
+2016-07,13,window,oil_option,"Jul 7, 2016"
+2016-07,14,window,gas_option,"Jul 7, 2016"
+2016-07,19,title,Short-Term Energy Outlook,Jan 2
+2016-07,20,word,change,Jan 20
+2016-07,23,title,Short-Term Energy Outlook,Jan 2
+2016-08,1,window,oil_option,August 4
+2016-08,4,window,oil_option,August 4
+2016-08,8,window,gas_option,August 4
+2016-08,10,word,released,"November 30, 2015|May 18, 2016"
+2016-08,12,window,oil_option,"Aug 4, 2016"
+2016-08,13,window,gas_option,"Aug 4, 2016"
+2016-08,48,word,amended,
+2016-09,1,window,oil_option,September 1
+2016-09,4,window,oil_option,September 1
+2016-09,8,window,gas_option,September 1
+2016-09,10,word,released,"November 30, 2015|May 18, 2016"
+2016-09,12,window,oil_option,"Sep 1, 2016"
+2016-09,13,window,gas_option,"Sep 1, 2016"
+2016-10,1,window,oil_option,October 6
+2016-10,2,window,gas,October 6
+2016-10,2,window,gas,October 6
+2016-10,6,title,Short-Term Energy Outlook,October 6
+2016-10,10,window,gas_option,October 6
+2016-10,10,window,gas_option,September 1
+2016-10,12,window,oil_gas,October 6
+2016-10,12,window,oil_gas,September 1
+2016-10,15,window,oil_option,"Oct 6, 2016"
+2016-10,16,window,gas_option,"Oct 6, 2016"
+2016-10,29,word,corrected,
+2016-10,51,word,amended,
+2016-11,1,window,oil_option,November 3
+2016-11,2,window,gas,November 3
+2016-11,9,word,change,November 3
+2016-11,11,word,updated,
+2016-11,13,window,oil_option,"Nov 3, 2016"
+2016-11,14,window,gas_option,"Nov 3, 2016"
+2016-11,27,word,corrected,
+2016-12,1,window,oil_option,December 1
+2016-12,1,window,gas,December 1
+2016-12,12,window,oil_option,"Dec 1, 2016"
+2016-12,13,window,gas_option,"Dec 1, 2016"
+2016-12,26,word,corrected,
+2016-12,48,word,amended,
+2017-01,1,window,oil_option,January 5
+2017-01,6,window,oil_option,January 5
+2017-01,11,window,gas_option,January 5
+2017-01,19,window,oil_option,"Jan 5, 2017"
+2017-01,20,window,gas_option,"Jan 5, 2017"
+2017-01,33,word,corrected,
+2017-02,1,window,oil_gas,February 2
+2017-02,2,window,gas,February 2
+2017-02,3,word,originally,January 22
+2017-02,4,word,updates,
+2017-02,12,word,changes,February 3
+2017-02,12,word,Revisions,November 30
+2017-02,12,word,change,November 30
+2017-02,12,title,Short-Term Energy Outlook,February 3
+2017-02,12,title,STEO,November 30
+2017-02,14,window,oil_option,"Feb 2, 2017"
+2017-02,15,window,gas_option,"Feb 2, 2017"
+2017-02,28,word,corrected,
+2017-02,50,word,amended,
+2017-03,1,window,oil,March 2
+2017-03,2,window,gas,March 2
+2017-03,6,word,change,February 1|March 2
+2017-03,6,title,Short-Term Energy Outlook,February 24
+2017-03,9,word,posted,February 3|February 17|February 24
+2017-03,9,word,change,February 3|February 17|February 24
+2017-03,10,word,changes,March 2
+2017-03,10,word,updates,
+2017-03,10,title,Short-Term Energy Outlook,March 2
+2017-03,12,window,oil_option,"Mar 2, 2017"
+2017-03,13,window,gas_option,"Mar 2, 2017"
+2017-03,19,word,change,Jan 2
+2017-03,26,word,corrected,
+2017-04,1,window,oil_gas,April 6
+2017-04,2,window,gas,April 6
+2017-04,9,title,Short-Term Energy Outlook,March 31
+2017-04,11,window,oil_option,"Apr 6, 2017"
+2017-04,12,window,gas_option,"Apr 6, 2017"
+2017-04,18,word,change,Jan 2
+2017-04,47,word,amended,
+2017-05,1,window,oil,May 4
+2017-05,2,window,gas,May 4
+2017-05,10,window,oil_option,"May 4, 2017"
+2017-05,11,window,gas_option,"May 4, 2017"
+2017-05,15,title,Short-Term Energy Outlook,Jan 2
+2017-05,16,title,Short-Term Energy Outlook,Jan 20
+2017-05,20,title,Short-Term Energy Outlook,Jan 20
+2017-06,1,word,originally,May 25
+2017-06,1,window,oil,June 1
+2017-06,2,window,gas,June 1
+2017-06,3,word,originally,May 25
+2017-06,5,title,STEO,May 25
+2017-06,10,word,changes,May 25
+2017-06,10,title,STEO,May 25
+2017-06,11,window,oil_option,"Jun 1, 2017"
+2017-06,12,window,gas_option,"Jun 1, 2017"
+2017-06,17,title,Short-Term Energy Outlook,Jan 2
+2017-06,18,word,change,Jan 20
+2017-06,21,title,Short-Term Energy Outlook,Jan 2
+2017-06,47,word,amended,
+2017-07,1,window,oil,July 6
+2017-07,5,window,oil_option,July 6
+2017-07,10,window,gas_option,July 6
+2017-07,16,word,release,June 30
+2017-07,16,word,changes,June 30
+2017-07,17,window,oil_option,"Jul 6, 2017"
+2017-07,18,window,gas_option,"Jul 6, 2017"
+2017-07,23,title,Short-Term Energy Outlook,Jan 2
+2017-07,24,word,change,Jan 20
+2017-07,27,title,Short-Term Energy Outlook,Jan 2
+2017-08,2,title,Short-Term Energy Outlook,August 3
+2017-08,2,window,gas,August 3
+2017-08,5,window,oil,August 3
+2017-08,11,window,oil_option,"Aug 3, 2017"
+2017-08,12,window,gas_option,"Aug 3, 2017"
+2017-08,48,word,amended,
+2017-09,2,window,oil_gas,September 7
+2017-09,2,window,gas,September 7
+2017-09,3,word,changes,August 1
+2017-09,9,title,Short-Term Energy Outlook,September 4
+2017-09,13,window,oil_option,"Sep 7, 2017"
+2017-09,14,window,gas_option,"Sep 7, 2017"
+2017-10,1,window,oil,October 5
+2017-10,2,window,gas,October 5
+2017-10,11,window,oil_option,"Oct 5, 2017"
+2017-10,12,window,gas_option,"Oct 5, 2017"
+2017-10,25,word,corrected,
+2017-10,48,word,amended,
+2017-11,1,window,oil,November 2
+2017-11,2,window,gas,November 2
+2017-11,5,word,issuance,November 30
+2017-11,5,word,issued,November 30
+2017-11,12,window,oil_option,"Nov 2, 2017"
+2017-11,13,window,gas_option,"Nov 2, 2017"
+2017-11,26,word,corrected,
+2017-12,1,window,oil,"December 7, 2017"
+2017-12,2,window,gas,"December 7, 2017"
+2017-12,10,word,updated,
+2017-12,11,window,oil_option,"Dec 7, 2017"
+2017-12,12,window,gas_option,"Dec 7, 2017"
+2017-12,25,word,corrected,
+2017-12,48,word,amended,
+2018-01,1,window,oil,January 4
+2018-01,1,window,gas,January 4
+2018-01,2,title,Short-Term Energy Outlook,January 4
+2018-01,7,window,oil_option,January 4
+2018-01,11,word,updated,"January 11, 2018|January 9, 2018"
+2018-01,11,word,originally,"January 11, 2018|January 9, 2018"
+2018-01,11,word,published,"January 11, 2018|January 9, 2018"
+2018-01,12,title,Short-Term Energy Outlook,"December 29, 2017"
+2018-01,12,window,gas_option,January 4
+2018-01,17,title,Short-Term Energy Outlook,January 4
+2018-01,21,window,oil_option,"Jan 4, 2018"
+2018-01,22,window,gas_option,"Jan 4, 2018"
+2018-01,35,word,corrected,
+2018-02,1,window,oil,"February 1, 2018"
+2018-02,2,window,gas,"February 1, 2018"
+2018-02,8,word,updated,
+2018-02,11,word,changed,"January 3, 2018"
+2018-02,12,word,change,"December 26, 2017|January 24, 2018"
+2018-02,12,word,changes,February 1
+2018-02,12,title,STEO,January 31
+2018-02,14,window,oil_option,"Feb 1, 2018"
+2018-02,15,window,gas_option,"Feb 1, 2018"
+2018-02,49,word,amended,
+2018-03,1,window,oil,"March 1, 2018"
+2018-03,2,window,gas,"March 1, 2018"
+2018-03,4,word,publishing,"February 23, 2018"
+2018-03,5,word,publishing,"February 16, 2018"
+2018-03,6,word,changed,March 1
+2018-03,11,window,oil_option,"Mar 1, 2018"
+2018-03,12,window,gas_option,"Mar 1, 2018"
+2018-03,18,word,change,Jan 2
+2018-03,25,word,corrected,
+2018-04,1,window,oil_option,"April 5, 2018"
+2018-04,2,window,gas_option,"April 5, 2018"
+2018-04,4,word,postings,April 5
+2018-04,5,window,oil_option,April 5
+2018-04,11,window,oil_option,"Apr 5, 2018"
+2018-04,12,window,gas_option,"Apr 5, 2018"
+2018-04,18,word,change,Jan 2
+2018-04,48,word,amended,
+2018-05,1,window,oil_option,"May 3, 2018"
+2018-05,2,window,gas_option,"May 3, 2018"
+2018-05,3,word,changes,May 3
+2018-05,5,title,Short-Term Energy Outlook,April 2
+2018-05,12,window,oil_option,"May 3, 2018"
+2018-05,13,window,gas_option,"May 3, 2018"
+2018-05,17,title,Short-Term Energy Outlook,Jan 2
+2018-05,18,title,Short-Term Energy Outlook,Jan 20
+2018-05,22,title,Short-Term Energy Outlook,Jan 20
+2018-06,1,window,oil_option,"June 7, 2018"
+2018-06,2,window,gas_option,"June 7, 2018"
+2018-06,3,word,changes,June 7
+2018-06,5,title,Short-Term Energy Outlook,March 1|June 7
+2018-06,7,window,option,June 7
+2018-06,11,window,oil_option,"Jun 7, 2018"
+2018-06,12,window,gas_option,"Jun 7, 2018"
+2018-06,17,title,Short-Term Energy Outlook,Jan 2
+2018-06,18,word,change,Jan 20
+2018-06,21,title,Short-Term Energy Outlook,Jan 2
+2018-06,46,word,amended,
+2018-07,1,window,oil_option,"July 5, 2018"
+2018-07,2,window,gas_option,"July 5, 2018"
+2018-07,12,window,gas_option,"July 5, 2018"
+2018-07,16,word,released,"June 26, 2018"
+2018-07,16,title,Short-Term Energy Outlook,"June 26, 2018"
+2018-07,21,title,Short-Term Energy Outlook,"July 10, 2018"
+2018-07,21,title,Short-Term Energy Outlook,"July 10, 2018"
+2018-07,21,window,oil_option,"Jul 5, 2018"
+2018-07,22,window,oil_gas_option,"Jul 5, 2018"
+2018-07,29,title,Short-Term Energy Outlook,July 2
+2018-08,1,window,oil_option,"August 2, 2018"
+2018-08,2,window,gas_option,"August 2, 2018"
+2018-08,4,word,changes,July 3|August 2|July 2
+2018-08,8,title,Short-Term Energy Outlook,July 27
+2018-08,11,window,oil_option,"Aug 2, 2018"
+2018-08,12,window,oil_gas_option,"Aug 2, 2018"
+2018-08,16,word,change,August 2
+2018-08,16,word,change,August 2
+2018-08,16,title,Short-Term Energy Outlook,January 20
+2018-08,47,word,amended,
+2018-09,1,window,oil_option,"September 6, 2018"
+2018-09,2,window,gas_option,"September 6, 2018"
+2018-09,12,window,oil_option,"Sep 6, 2018"
+2018-09,13,window,oil_gas_option,"Sep 6, 2018"
+2018-09,14,title,Short-Term Energy Outlook,September 2
+2018-09,15,word,change,September 2
+2018-09,15,word,change,September 20
+2018-09,15,word,change,September 20
+2018-10,1,window,oil_gas_option,"October 4, 2018"
+2018-10,2,window,gas_option,"October 4, 2018"
+2018-10,5,title,Short-Term Energy Outlook,September 4
+2018-10,8,title,Short-Term Energy Outlook,September 28
+2018-10,13,window,oil_option,"Oct 4, 2018"
+2018-10,14,window,oil_gas_option,"Oct 4, 2018"
+2018-10,19,title,Short-Term Energy Outlook,January 2
+2018-10,21,title,Short-Term Energy Outlook,Jan 20
+2018-10,28,word,corrected,
+2018-10,51,word,amended,
+2018-11,1,window,oil_option,"November 1, 2018"
+2018-11,2,window,gas_option,"November 1, 2018"
+2018-11,10,word,updated,
+2018-11,12,window,oil_option,"Nov 1, 2018"
+2018-11,13,window,oil_gas_option,"Nov 1, 2018"
+2018-11,14,title,Short-Term Energy Outlook,November 20
+2018-11,15,word,change,November 20
+2018-11,19,title,Short-Term Energy Outlook,Jan 2
+2018-11,27,word,corrected,
+2018-12,1,window,oil_option,"December 6, 2018"
+2018-12,2,title,Short-Term Energy Outlook,"December 6, 2018"
+2018-12,7,title,Short-Term Energy Outlook,November 30
+2018-12,11,title,Short-Term Energy Outlook,December 6
+2018-12,12,word,revised,December 3
+2018-12,12,title,STEO,"January 1, 2019"
+2018-12,13,window,oil_option,"Dec 6, 2018"
+2018-12,14,window,oil_gas_option,"Dec 6, 2018"
+2018-12,16,title,Short-Term Energy Outlook,December 20
+2018-12,17,word,change,December 20
+2018-12,21,title,Short-Term Energy Outlook,Jan 2
+2018-12,28,word,corrected,
+2018-12,51,word,amended,
+2019-01,1,window,oil_option,"January 10, 2019"
+2019-01,2,window,gas_option,"January 10, 2019"
+2019-01,5,title,STEO,"January 1, 2019"
+2019-01,8,window,oil_option,January 10
+2019-01,13,title,Short-Term Energy Outlook,January 10
+2019-01,14,window,gas_option,January 10
+2019-01,21,window,oil_option,"Jan 10, 2019"
+2019-01,22,window,oil_gas_option,"Jan 10, 2019"
+2019-01,27,title,Short-Term Energy Outlook,January 2
+2019-01,29,title,Short-Term Energy Outlook,Jan 20
+2019-02,1,window,gas_option,"February 7, 2019"
+2019-02,9,word,change,January 30
+2019-02,11,word,updated,
+2019-02,12,window,oil_option,"Feb 7, 2019"
+2019-02,13,window,oil_gas_option,"Feb 7, 2019"
+2019-02,20,title,Short-Term Energy Outlook,Jan 2
+2019-02,48,word,amended,
+2019-03,1,window,gas_option,"March 7, 2019"
+2019-03,5,word,changed,March 1
+2019-03,8,title,Short-Term Energy Outlook,March 1
+2019-03,10,window,oil_option,"Mar 7, 2019"
+2019-03,11,window,oil_gas_option,"Mar 7, 2019"
+2019-03,16,word,change,March 20
+2019-03,16,word,change,March 20
+2019-03,22,title,Short-Term Energy Outlook,January 2
+2019-04,5,title,Short-Term Energy Outlook,March 20
+2019-04,12,word,updates,
+2019-04,12,word,updated,
+2019-04,14,window,oil_option,"Apr 4, 2019"
+2019-04,15,window,oil_gas_option,"Apr 4, 2019"
+2019-04,20,word,change,April 20
+2019-04,20,word,change,April 20
+2019-04,26,title,Short-Term Energy Outlook,January 2
+2019-04,52,word,amended,
+2019-05,5,word,amended,May 2
+2019-05,10,word,change,May 2
+2019-05,12,word,updated,
+2019-05,12,title,STEO,May 2
+2019-05,14,title,Short-Term Energy Outlook,"May 7, 2019"
+2019-05,14,title,Short-Term Energy Outlook,"May 7, 2019"
+2019-05,14,window,oil_option,"May 2, 2019"
+2019-05,15,window,oil_gas_option,"May 2, 2019"
+2019-05,24,title,Short-Term Energy Outlook,Jan 2
+2019-05,24,title,Short-Term Energy Outlook,Jan 2
+2019-05,25,title,Short-Term Energy Outlook,Jan 2
+2019-05,26,title,Short-Term Energy Outlook,January 2
+2019-06,5,title,Short-Term Energy Outlook,June 6|May 1
+2019-06,10,word,published,"May 21, 2019|December 26, 2017"
+2019-06,11,word,changes,June 6
+2019-06,11,title,Short-Term Energy Outlook,June 6
+2019-06,12,window,oil_option,"Jun 6, 2019"
+2019-06,13,window,oil_gas_option,"Jun 6, 2019"
+2019-06,21,title,Short-Term Energy Outlook,June 2
+2019-06,24,title,Short-Term Energy Outlook,January 2
+2019-06,48,word,amended,
+2019-07,1,window,oil_option,"July 3, 2019"
+2019-07,2,word,updated,
+2019-07,2,window,gas_option,"July 3, 2019"
+2019-07,8,window,oil_option,July 3
+2019-07,14,window,gas_option,July 3
+2019-07,23,window,oil_option,"Jul 3, 2019"
+2019-07,24,window,oil_gas_option,"Jul 3, 2019"
+2019-07,32,title,Short-Term Energy Outlook,July 2
+2019-07,35,title,Short-Term Energy Outlook,January 2
+2019-08,1,word,updated,
+2019-08,10,word,published,"May 21, 2019|August 23, 2016"
+2019-08,12,word,updates,
+2019-08,12,word,updated,
+2019-08,13,window,oil_option,"Aug 1, 2019"
+2019-08,14,window,oil_gas_option,"Aug 1, 2019"
+2019-08,19,word,change,August 2
+2019-08,19,word,change,August 2
+2019-08,19,title,Short-Term Energy Outlook,January 20
+2019-08,25,title,Short-Term Energy Outlook,January 2
+2019-08,49,word,amended,
+2019-09,6,word,changes,August 1|September 5
+2019-09,10,title,Short-Term Energy Outlook,August 11
+2019-09,13,window,oil_option,"Sep 5, 2019"
+2019-09,14,window,oil_gas_option,"Sep 5, 2019"
+2019-09,17,title,Short-Term Energy Outlook,Jan 20
+2019-09,18,title,Short-Term Energy Outlook,Jan 20
+2019-10,6,title,Short-Term Energy Outlook,"September 3, 2019"
+2019-10,10,title,Short-Term Energy Outlook,September 27
+2019-10,12,word,updates,
+2019-10,14,window,oil_option,"Oct 3, 2019"
+2019-10,15,window,oil_gas_option,"Oct 3, 2019"
+2019-10,16,title,Short-Term Energy Outlook,Jan 20
+2019-10,19,title,Short-Term Energy Outlook,January 2
+2019-10,21,title,Short-Term Energy Outlook,Jan 20
+2019-10,29,word,corrected,
+2019-10,52,word,amended,
+2019-10,52,title,Short-Term Energy Outlook,Sep 2
+2019-11,9,word,issues,October 1|November 7
+2019-11,10,title,Short-Term Energy Outlook,October 9
+2019-11,14,window,oil_option,"Nov 7, 2019"
+2019-11,15,window,oil_gas_option,"Nov 7, 2019"
+2019-11,17,title,Short-Term Energy Outlook,Jan 2
+2019-11,22,title,Short-Term Energy Outlook,Jan 2
+2019-12,1,word,originally,December 6
+2019-12,4,word,released,November 27
+2019-12,11,word,change,November 27
+2019-12,13,window,oil_option,"Dec 5, 2019"
+2019-12,14,window,oil_gas_option,"Dec 5, 2019"
+2019-12,16,title,Short-Term Energy Outlook,Jan 2
+2019-12,21,title,Short-Term Energy Outlook,Jan 2
+2019-12,49,word,amended,
+2019-12,49,title,Short-Term Energy Outlook,Nov 2
