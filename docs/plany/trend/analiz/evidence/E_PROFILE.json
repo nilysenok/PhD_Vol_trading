@@ -1,0 +1,63 @@
+{
+  "kind": "RETRO131_ACTUAL_C_TAPE_ACCOUNTING_INPUTS",
+  "fixed_refs": {
+    "tape": {
+      "path": "/tmp/retroC/TAPE.parquet",
+      "sha256": "1a0c141556589e93c8213238d3924bd848bcff62c122fa37b7bc04cb1a1d9fe8"
+    },
+    "C_replay_source": {
+      "path": "/tmp/retroC/replay_fixed.py",
+      "sha256": "5bad2f6d0c0591b3e083490f63870e2281212d1f60c2147ad6a52529f75012fa"
+    },
+    "S3h": {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.parquet",
+      "sha256": "5b6ee7b095ef061165ec9d299c5231dc4efd24c0a2512646c1a8db1f5e77e742"
+    },
+    "A128": {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.parquet",
+      "sha256": "bf9d885ba5b3976c667d3e59d8bad14d3076677f290826b4210956052a9c6fbc"
+    },
+    "S4_131": {
+      "path": "/tmp/ROUND50_A2_ACTUAL/S4.parquet",
+      "sha256": "bc9218affa45efd9c52829694e8a1ebe622348fc6d1383512668e1d9d9cb3339"
+    },
+    "opening131_result": {
+      "path": "/tmp/ROUND50_A2_ACTUAL/RESULT.json",
+      "sha256": "5c4015f507758176b7bfd715576fe0ad3606dfa20ba85c2e1a62e8feccac2872"
+    },
+    "opening131_parent_check": {
+      "path": "/tmp/round50_parent_main_crosscheck.json",
+      "sha256": "e29b47e50e04230ddb518c9223fb7e181ca1a255dc38014a4dc02c2f009a2266"
+    },
+    "C_finalization": {
+      "path": "/tmp/retroC/REPLAY_FINALIZATION.json",
+      "sha256": "645b6ebde18a0609d829d2cdf98cd7f4e9e344f7ef179d0977f1dad4ef4ab394"
+    },
+    "C_summary": {
+      "path": "/tmp/retroC/SUMMARY.json",
+      "sha256": "9b33834048ee5091c342b19dc6d5d83c3a580c6e0092c3a5efac1a49ad377c19"
+    },
+    "C_next": {
+      "path": "/tmp/retroC/NEXT_OPEN_ATTRIBUTION.json",
+      "sha256": "0420628f54647216de8a0304b7c9214803f652fe087f0c789ac539c75f01e798"
+    },
+    "C_buckets": {
+      "path": "/tmp/retroC/DURATION_BUCKETS.json",
+      "sha256": "3b6c75a23db47e9cbb52bb30628aadaa6b63ea740c7eb2f24cff6ec3f9b88ea2"
+    },
+    "C_episodes": {
+      "path": "/tmp/retroC/MODEL_TRADE_EPISODES.csv",
+      "sha256": "03e953da9267682be22db3e6824714cbf534967e2bf120445d949ccabea84aa5"
+    },
+    "C_daily_binding": {
+      "path": "/tmp/retroC/DAILY_BINDING.json",
+      "sha256": "bff22905ea1b83e6641d16c06aa63c0a7f6b9ea36e427cece9b6ed5ce38ff271"
+    },
+    "C_delivery": {
+      "path": "/tmp/retroC/DELIVERY_MANIFEST.json",
+      "sha256": "aa326b375e92707f23c89f8d11f2209cd9318dd9106912cb0b1ffcda834a89e6"
+    }
+  },
+  "RAW_originals_read_by_E": 0,
+  "actual_C_process_finalization": "CLOSED_POSTPROCESS_PASS_NO_MODEL_RERUN; initialdynamicreadcountsUNKNOWN"
+}

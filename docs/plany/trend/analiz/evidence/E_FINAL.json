@@ -1,0 +1,53 @@
+{
+  "status": "FINAL_PASS_T010_RETRO131_INDEPENDENT_E",
+  "SOURCE": {
+    "path": "/private/tmp/retroE/SOURCE_MANIFEST_REV1.json",
+    "sha256": "302f3b50ff75a29fcc25535a8b1e2756b0a77566052ee7f450f016acd8a1d10e"
+  },
+  "profile": {
+    "path": "/private/tmp/retroE/ACTUAL_INPUTS_REV2.json",
+    "sha256": "4e8f02980ea5751bf777356efe34a356ebd3ef4f46f1e0e913365140374074f7"
+  },
+  "report": {
+    "path": "/private/tmp/retroE/REPORT.md",
+    "sha256": "03af769bac0b0e74678163748e3b01702a3fbf9539c17c394af37223a1153092"
+  },
+  "actual_check_receipt": {
+    "path": "/private/tmp/retroE/checks/990a3d2322de4711bddbe1fc14185d94/ACTUAL_RECEIPT.json",
+    "sha256": "0c92575c64d3961170e8a567cb67ea75f7d08321d8a7784f0f467f361807ddd0"
+  },
+  "actual_returncodes": [
+    0,
+    0,
+    0
+  ],
+  "actual_E_result": {
+    "path": "/private/tmp/retroE/runs/e73b40e95f6443a8910a68f80dbeeb54/RESULT.json",
+    "sha256": "891944c1377adacc131ba7f36bb4d5d08d0456a8ee5ce8f1d0ed470c7f959c17"
+  },
+  "actual_C_comparison": {
+    "path": "/private/tmp/retroE/comparisons/4135ae5521f5409ea17b5c92d157fd9d/RESULT.json",
+    "sha256": "107e5c3bac4f6379a35a379fcbba6db2e56253f69aa0bf6d23bb2a7743906bdd"
+  },
+  "compared_numeric_values": 3818,
+  "max_C_E_absolute_error_pp_or_ratio": 2.45553577471469e-13,
+  "max_daily_native_error": 8.881784197001252e-16,
+  "completed_inside_MAIN": {
+    "S3h": 115,
+    "A128": 96,
+    "S4_131": 211
+  },
+  "C_METADATA_delta": {
+    "path": "/private/tmp/retroE/C_FINALIZATION_METADATA_DELTA.json",
+    "sha256": "d48989c5c9a42ff72764ea89b0bb1d3635b8ae52db3b8ce653c581852ae7fd1c"
+  },
+  "actual_RAW_payload_reads_by_E": 0,
+  "actual_new_models_by_E": 0,
+  "ROOT_writes": false,
+  "CHECK": "sh /tmp/retroE/CHECK_REV1.txt",
+  "known_limits": [
+    "C initialprocessexit1postprocessdtype; no modelrerun; dynamicreadcountsUNKNOWN",
+    "Accounting/source-nativeevent check ofC replay, not independently recomputed signals",
+    "Source labels do not certify physicalbrokerfills/UTCclose"
+  ]
+}

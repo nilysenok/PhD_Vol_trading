@@ -1,0 +1,42 @@
+{
+  "daily_rows": 2875,
+  "expected_full_q_sha256": "1fb95cea80432e9cda0c5c4fb4ca5d8bc898dc5e59a400e75c6abbaf976189c9",
+  "filters": "begin < '2026-02-04'",
+  "first": "2014-08-26 00:00:00",
+  "full_q_rows": 143624,
+  "full_q_sha256": "1fb95cea80432e9cda0c5c4fb4ca5d8bc898dc5e59a400e75c6abbaf976189c9",
+  "last": "2026-02-03 00:00:00",
+  "materialized_ge_upper": 0,
+  "model_calls": 0,
+  "normalization": "unchanged D.read_imoex: normalize begin date; sort source begin; last close per day; no ffill",
+  "original_STAT_after": {
+    "ctime_ns": 1796377100465354124,
+    "device": 16777232,
+    "inode": 208459315,
+    "mtime_ns": 1796377100465354124,
+    "size": 5846117
+  },
+  "original_STAT_before": {
+    "ctime_ns": 1796377100465354124,
+    "device": 16777232,
+    "inode": 208459315,
+    "mtime_ns": 1796377100465354124,
+    "size": 5846117
+  },
+  "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
+  "physical_encoded_pages": "UNKNOWN",
+  "portfolio_sessions": {
+    "path": "/tmp/retroC/PORTFOLIO_SESSIONS_FULLPREFIX.csv",
+    "role": "actual H1 ownbar union17 from fullprefix TAPE; no fabricated dates",
+    "rows": 2998,
+    "sha256": "dc1662508def52ec8c127fcc1b8ea55e8f6d9df3755bf5e45da1b2173e79d51b"
+  },
+  "raw_payload_sha256": null,
+  "regime": "not computed here; consumer must freeze previous-session/no-fill definition",
+  "sidecar": {
+    "path": "/tmp/retroC/IMOEX_DAILY_CLOSED.csv",
+    "sha256": "74694584d6e896f928231b8b72e0f143a7e459842a79268a7b377b7c7334057b"
+  },
+  "source_profile_sha256": "dca0f495e40064f068331d5cbe55900c1f5ba7e403744ecef22aceb86a0496b8",
+  "status": "PASS_DATA_ONLY_BOUNDED_IMOEX_SIDECAR"
+}

@@ -1,0 +1,98 @@
+{
+  "A128": {
+    "definition": "number of distinct actual own sessions with p>0; not hours and not calendar days, completed only",
+    "rows": [
+      {
+        "completed_count": 18,
+        "fee_pp": 0.48055555555555557,
+        "held_sessions": "<=5",
+        "median_native_event_calendar_days": 4.5,
+        "negative_net_sum_pp": -8.00745957721194,
+        "net_close_pp": -4.481303306421165,
+        "positive_net_sum_pp": 3.5261562707907745
+      },
+      {
+        "completed_count": 52,
+        "fee_pp": 1.663888888888889,
+        "held_sessions": "6-20",
+        "median_native_event_calendar_days": 15.0,
+        "negative_net_sum_pp": -23.912109515373984,
+        "net_close_pp": -8.013766883716631,
+        "positive_net_sum_pp": 15.89834263165735
+      },
+      {
+        "completed_count": 26,
+        "fee_pp": 0.9027777777777779,
+        "held_sessions": ">20",
+        "median_native_event_calendar_days": 32.5,
+        "negative_net_sum_pp": -0.6192447157715333,
+        "net_close_pp": 85.24148148218723,
+        "positive_net_sum_pp": 85.86072619795877
+      }
+    ]
+  },
+  "S3h": {
+    "definition": "number of distinct actual own sessions with p>0; not hours and not calendar days, completed only",
+    "rows": [
+      {
+        "completed_count": 35,
+        "fee_pp": 1.1666666666666672,
+        "held_sessions": "<=5",
+        "median_native_event_calendar_days": 4.0,
+        "negative_net_sum_pp": -17.912671772259163,
+        "net_close_pp": -15.110652312665767,
+        "positive_net_sum_pp": 2.802019459593394
+      },
+      {
+        "completed_count": 60,
+        "fee_pp": 2.0000000000000004,
+        "held_sessions": "6-20",
+        "median_native_event_calendar_days": 15.0,
+        "negative_net_sum_pp": -27.803280472292066,
+        "net_close_pp": 11.051816948620264,
+        "positive_net_sum_pp": 38.85509742091233
+      },
+      {
+        "completed_count": 20,
+        "fee_pp": 0.6666666666666667,
+        "held_sessions": ">20",
+        "median_native_event_calendar_days": 32.0,
+        "negative_net_sum_pp": -0.8371705380210037,
+        "net_close_pp": 71.43075020941478,
+        "positive_net_sum_pp": 72.26792074743578
+      }
+    ]
+  },
+  "S4_131": {
+    "definition": "number of distinct actual own sessions with p>0; not hours and not calendar days, completed only",
+    "rows": [
+      {
+        "completed_count": 53,
+        "fee_pp": 0.9379629629629632,
+        "held_sessions": "<=5",
+        "median_native_event_calendar_days": 4.0,
+        "negative_net_sum_pp": -14.610934373910085,
+        "net_close_pp": -11.567535977250898,
+        "positive_net_sum_pp": 3.0433983966591875
+      },
+      {
+        "completed_count": 112,
+        "fee_pp": 1.887962962962963,
+        "held_sessions": "6-20",
+        "median_native_event_calendar_days": 15.0,
+        "negative_net_sum_pp": -26.506223486652697,
+        "net_close_pp": 4.696622337841298,
+        "positive_net_sum_pp": 31.202845824494002
+      },
+      {
+        "completed_count": 46,
+        "fee_pp": 0.7453703703703707,
+        "held_sessions": ">20",
+        "median_native_event_calendar_days": 32.0,
+        "negative_net_sum_pp": -0.7645285972711802,
+        "net_close_pp": 76.03432730033892,
+        "positive_net_sum_pp": 76.79885589761011
+      }
+    ]
+  }
+}

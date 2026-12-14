@@ -1,0 +1,131 @@
+{
+  "A128": {
+    "by_change": [
+      {
+        "accounting_bar_count": 98,
+        "change": "entry",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": -0.5974694697290256,
+        "net_next_minus_close_pp": -0.5974694697290064
+      },
+      {
+        "accounting_bar_count": 98,
+        "change": "exit",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.16487103304570308,
+        "net_next_minus_close_pp": 0.1648710330457031
+      },
+      {
+        "accounting_bar_count": 44,
+        "change": "resize_up",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.11221309947986005,
+        "net_next_minus_close_pp": 0.11221309947986718
+      },
+      {
+        "accounting_bar_count": 35,
+        "change": "resize_down",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.23716056392239837,
+        "net_next_minus_close_pp": 0.23716056392240129
+      },
+      {
+        "accounting_bar_count": 54940,
+        "change": "unchanged",
+        "div_timing_shift_pp": 0.08527750033560706,
+        "gap_shift_pp": 0.0,
+        "net_next_minus_close_pp": 0.08527750033572168
+      }
+    ],
+    "cost_difference_pp": 0,
+    "fixed_schedule": true,
+    "formula": "(pp-p)*ln(o/prev_c) + pp*ln1p(div/o)-p*ln1p(div/c); oldsameC; intrabar cancels",
+    "net_next_minus_close_pp": 0.002052727054686837
+  },
+  "S3h": {
+    "by_change": [
+      {
+        "accounting_bar_count": 116,
+        "change": "entry",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.4553680190144773,
+        "net_next_minus_close_pp": 0.4553680190144989
+      },
+      {
+        "accounting_bar_count": 117,
+        "change": "exit",
+        "div_timing_shift_pp": 2.0716069875977414,
+        "gap_shift_pp": -4.685509957624788,
+        "net_next_minus_close_pp": -2.613902970027047
+      },
+      {
+        "accounting_bar_count": 0,
+        "change": "resize_up",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.0,
+        "net_next_minus_close_pp": 0.0
+      },
+      {
+        "accounting_bar_count": 0,
+        "change": "resize_down",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.0,
+        "net_next_minus_close_pp": 0.0
+      },
+      {
+        "accounting_bar_count": 165558,
+        "change": "unchanged",
+        "div_timing_shift_pp": -0.1769994103479471,
+        "gap_shift_pp": 0.0,
+        "net_next_minus_close_pp": -0.17699941034819267
+      }
+    ],
+    "cost_difference_pp": 0,
+    "fixed_schedule": true,
+    "formula": "(pp-p)*ln(o/prev_c) + pp*ln1p(div/o)-p*ln1p(div/c); oldsameC; intrabar cancels",
+    "net_next_minus_close_pp": -2.3355343613607413
+  },
+  "S4_131": {
+    "by_change": [
+      {
+        "accounting_bar_count": 214,
+        "change": "entry",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.10442218943330962,
+        "net_next_minus_close_pp": 0.10442218943333048
+      },
+      {
+        "accounting_bar_count": 215,
+        "change": "exit",
+        "div_timing_shift_pp": 1.3810713250651607,
+        "gap_shift_pp": -3.0687162940679578,
+        "net_next_minus_close_pp": -1.687644969002797
+      },
+      {
+        "accounting_bar_count": 44,
+        "change": "resize_up",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.03740436649328669,
+        "net_next_minus_close_pp": 0.037404366493289064
+      },
+      {
+        "accounting_bar_count": 35,
+        "change": "resize_down",
+        "div_timing_shift_pp": 0.0,
+        "gap_shift_pp": 0.07905352130746614,
+        "net_next_minus_close_pp": 0.07905352130746708
+      },
+      {
+        "accounting_bar_count": 220498,
+        "change": "unchanged",
+        "div_timing_shift_pp": -0.08957377345342905,
+        "gap_shift_pp": 0.0,
+        "net_next_minus_close_pp": -0.08957377345355451
+      }
+    ],
+    "cost_difference_pp": 0,
+    "fixed_schedule": true,
+    "formula": "(pp-p)*ln(o/prev_c) + pp*ln1p(div/o)-p*ln1p(div/c); oldsameC; intrabar cancels",
+    "net_next_minus_close_pp": -1.5563386652222657
+  }
+}

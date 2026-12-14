@@ -1,0 +1,177 @@
+round,strat,selection_state,origin,recorded_reason,rows
+1,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,154
+1,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+1,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,143
+1,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+2,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,68
+2,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+2,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,69
+2,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+3,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,62
+3,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+3,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,39
+3,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+4,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,37
+4,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+4,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,59
+4,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+5,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,28
+5,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+5,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,28
+5,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+6,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,47
+6,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+6,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,60
+6,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+7,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,33
+7,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+7,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,33
+7,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+8,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,58
+8,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,4
+8,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,89
+8,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,6
+9,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,52
+9,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,4
+9,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,41
+9,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,7
+10,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,40
+10,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,4
+10,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,70
+10,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+11,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,200
+11,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,6
+12,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,122
+12,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,6
+13,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,25
+13,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+13,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,87
+13,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+14,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,15
+14,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+14,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,73
+14,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,7
+15,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,11
+15,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+15,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,45
+15,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+16,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,35
+16,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+16,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,35
+16,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+17,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,15
+17,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+17,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,36
+17,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+18,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,35
+18,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+18,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+18,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+19,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,21
+19,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+19,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+19,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+20,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+20,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+21,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,16
+21,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,16
+22,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+22,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+22,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+22,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+23,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+23,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+23,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+23,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+24,S3,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,8
+24,S3,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+24,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,8
+24,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+25,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,13
+25,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+26,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+26,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+27,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+28,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+28,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,2
+29,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+30,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,11
+30,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,3
+31,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,7
+31,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+32,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+33,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,14
+34,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+35,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+36,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,12
+37,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,11
+37,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+38,S4,not_opened_unknown_selection,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,21
+38,S4,opened,UNKNOWN_other_gates,EMPTY_NOT_A_REASON,1
+39,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,1
+39,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,1
+39,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,9
+39,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,6
+39,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,4
+39,S4,recorded_ineligible,recorded_selection,exact base P/G/C duplicate,1
+39,S4,recorded_ineligible,recorded_selection,orig17 below control,2
+40,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,7
+40,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,15
+40,S4,recorded_ineligible,recorded_selection,orig17 below control,2
+41,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,1
+41,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,15
+41,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,2
+41,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,4
+41,S4,recorded_ineligible,recorded_selection,calendar income; orig17 below control,2
+42,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,1
+42,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,8
+42,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,4
+42,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,8
+42,S4,recorded_ineligible,recorded_selection,exact base P/G/C duplicate,3
+43,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,2
+43,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,1
+43,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,1
+43,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,14
+43,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,4
+43,S4,recorded_ineligible,recorded_selection,exact base P/G/C duplicate,2
+44,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,3
+44,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,1
+44,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,4
+44,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,8
+44,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,6
+44,S4,recorded_ineligible,recorded_selection,orig17 below control,2
+45,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,5
+45,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,2
+45,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,8
+45,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income,2
+45,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,1
+45,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,2
+45,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,4
+46,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,1
+46,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,1
+46,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income,4
+46,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,12
+46,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,1
+46,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,5
+47,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,7
+47,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income,1
+47,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,8
+47,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,5
+47,S4,recorded_ineligible,recorded_selection,calendar income,1
+47,S4,recorded_ineligible,recorded_selection,orig17 below control,2
+48,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,3
+48,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,2
+48,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,7
+48,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income,2
+48,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; calendar income; orig17 below control,2
+48,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves; orig17 below control,3
+48,S4,recorded_ineligible,recorded_selection,admitted/next; Sharpe whole/halves; calendar income; orig17 below control,4
+48,S4,recorded_ineligible,recorded_selection,orig17 below control,1
+49,S4,eligible_not_opened,recorded_selection,EMPTY_NOT_A_REASON,3
+49,S4,opened,recorded_selection,EMPTY_NOT_A_REASON,1
+49,S4,recorded_ineligible,recorded_selection,Sharpe whole/halves,4
+50,S4,eligible_not_opened,recorded_round50,EMPTY_NOT_A_REASON,2
+50,S4,opened,recorded_round50,EMPTY_NOT_A_REASON,1
+50,S4,recorded_ineligible,recorded_round50,Sharpe whole/halves,1
+50,S4,recorded_ineligible,recorded_round50,Sharpe whole/halves;orig17 below historical floor,6
+50,S4,recorded_ineligible,recorded_round50,orig17 below historical floor,2

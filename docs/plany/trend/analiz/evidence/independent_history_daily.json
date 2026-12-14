@@ -1,0 +1,2061 @@
+{
+  "A_history": {
+    "ROOTwrites": 0,
+    "actual_daily_or_RAW_reads": 0,
+    "base_gate_counts": {
+      "S3": {
+        "base_pass": 688,
+        "base_reject": 155,
+        "rows": 843
+      },
+      "S4": {
+        "base_pass": 1543,
+        "base_reject": 307,
+        "rows": 1850
+      }
+    },
+    "first_unique_comparable": {
+      "S3": {
+        "MAIN_lower": 43,
+        "median_MAIN_minus_TRAIN": -0.69,
+        "repeated_median_MAIN_minus_TRAIN": -0.3749999999999999,
+        "repeated_observations": 128,
+        "unique_first_comparable": 43
+      },
+      "S4": {
+        "MAIN_lower": 97,
+        "median_MAIN_minus_TRAIN": -0.484,
+        "repeated_median_MAIN_minus_TRAIN": -0.40499999999999997,
+        "repeated_observations": 124,
+        "unique_first_comparable": 103
+      }
+    },
+    "first_unique_rows": [
+      {
+        "MAIN": -0.346,
+        "TRAIN": 0.461,
+        "delta": -0.8069999999999999,
+        "name": "S3-H1-N100-MN-L-f0",
+        "opening": 1,
+        "strat": "S3",
+        "train_num": 112.0
+      },
+      {
+        "MAIN": -0.169,
+        "TRAIN": 0.345,
+        "delta": -0.514,
+        "name": "S4-D-p10-m4-L-own",
+        "opening": 1,
+        "strat": "S4",
+        "train_num": 173.0
+      },
+      {
+        "MAIN": -0.54,
+        "TRAIN": 0.307,
+        "delta": -0.847,
+        "name": "S3-D-N20-MN-L-f0",
+        "opening": 2,
+        "strat": "S3",
+        "train_num": 4.0
+      },
+      {
+        "MAIN": -0.122,
+        "TRAIN": 1.101,
+        "delta": -1.2229999999999999,
+        "name": "S3-G-L",
+        "opening": 3,
+        "strat": "S3",
+        "train_num": 439.0
+      },
+      {
+        "MAIN": -0.209,
+        "TRAIN": 1.109,
+        "delta": -1.318,
+        "name": "S4-G-L",
+        "opening": 3,
+        "strat": "S4",
+        "train_num": 440.0
+      },
+      {
+        "MAIN": -0.124,
+        "TRAIN": 0.505,
+        "delta": -0.629,
+        "name": "S3-H1-N25-MN-L-f0",
+        "opening": 4,
+        "strat": "S3",
+        "train_num": 301.0
+      },
+      {
+        "MAIN": -0.072,
+        "TRAIN": 0.569,
+        "delta": -0.6409999999999999,
+        "name": "S4-H4-p40-m3-L-f0+prof252",
+        "opening": 4,
+        "strat": "S4",
+        "train_num": 427.0
+      },
+      {
+        "MAIN": 0.04,
+        "TRAIN": 1.006,
+        "delta": -0.966,
+        "name": "S3-H1-N100-MN2-L-f0+top4wNu",
+        "opening": 5,
+        "strat": "S3",
+        "train_num": 540.0
+      },
+      {
+        "MAIN": -0.273,
+        "TRAIN": 0.621,
+        "delta": -0.894,
+        "name": "S4-H4-p40-m3-L-f0+prof252+time20",
+        "opening": 5,
+        "strat": "S4",
+        "train_num": 519.0
+      },
+      {
+        "MAIN": 0.234,
+        "TRAIN": 0.474,
+        "delta": -0.23999999999999996,
+        "name": "S3-H1-N25-MN2-Ibb",
+        "opening": 6,
+        "strat": "S3",
+        "train_num": 451.0
+      },
+      {
+        "MAIN": -0.546,
+        "TRAIN": 0.428,
+        "delta": -0.974,
+        "name": "S4-H4-p40-m3-Ibb",
+        "opening": 6,
+        "strat": "S4",
+        "train_num": 464.0
+      },
+      {
+        "MAIN": -0.037,
+        "TRAIN": 0.545,
+        "delta": -0.5820000000000001,
+        "name": "S3-H1-N200-MN-J252",
+        "opening": 7,
+        "strat": "S3",
+        "train_num": 480.0
+      },
+      {
+        "MAIN": 0.133,
+        "TRAIN": 0.367,
+        "delta": -0.23399999999999999,
+        "name": "S4-Dh-p10-m4-J252",
+        "opening": 7,
+        "strat": "S4",
+        "train_num": 487.0
+      },
+      {
+        "MAIN": 0.08,
+        "TRAIN": 0.841,
+        "delta": -0.761,
+        "name": "S4-H4-p40-m3-L-f0+lm63top2wNu",
+        "opening": 8,
+        "strat": "S4",
+        "train_num": 569.0
+      },
+      {
+        "MAIN": 0.426,
+        "TRAIN": 0.988,
+        "delta": -0.562,
+        "name": "S3-H1-N50-MN-L-f0+lm63top3wNu",
+        "opening": 8,
+        "strat": "S3",
+        "train_num": 550.0
+      },
+      {
+        "MAIN": -0.183,
+        "TRAIN": 0.975,
+        "delta": -1.158,
+        "name": "S3-H1-N50-MN-L-f0+dm3wNu",
+        "opening": 9,
+        "strat": "S3",
+        "train_num": 601.0
+      },
+      {
+        "MAIN": -0.042,
+        "TRAIN": 0.733,
+        "delta": -0.775,
+        "name": "S4-H4-p40-m3-L-f0+dm3wNu",
+        "opening": 9,
+        "strat": "S4",
+        "train_num": 607.0
+      },
+      {
+        "MAIN": 0.086,
+        "TRAIN": 0.771,
+        "delta": -0.685,
+        "name": "S4-H4-p40-m3-L-f0+lm63top3wNu",
+        "opening": 10,
+        "strat": "S4",
+        "train_num": 570.0
+      },
+      {
+        "MAIN": 0.16,
+        "TRAIN": 0.917,
+        "delta": -0.757,
+        "name": "S4-H4-p40-m3-L-f0+lm63top1wNu",
+        "opening": 11,
+        "strat": "S4",
+        "train_num": 664.0
+      },
+      {
+        "MAIN": 0.449,
+        "TRAIN": 0.541,
+        "delta": -0.09200000000000003,
+        "name": "S3-H1-N50-MN-L-f0+sw200top3wNu",
+        "opening": 12,
+        "strat": "S3",
+        "train_num": 687.0
+      },
+      {
+        "MAIN": -0.113,
+        "TRAIN": 0.545,
+        "delta": -0.658,
+        "name": "S4-H4-p40-m3-L-f0+sw200top2wNu",
+        "opening": 12,
+        "strat": "S4",
+        "train_num": 692.0
+      },
+      {
+        "MAIN": 0.139,
+        "TRAIN": 1.15,
+        "delta": -1.011,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu",
+        "opening": 13,
+        "strat": "S3",
+        "train_num": 665.0
+      },
+      {
+        "MAIN": 0.184,
+        "TRAIN": 0.753,
+        "delta": -0.569,
+        "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu",
+        "opening": 13,
+        "strat": "S4",
+        "train_num": 675.0
+      },
+      {
+        "MAIN": 0.186,
+        "TRAIN": 0.844,
+        "delta": -0.6579999999999999,
+        "name": "S3-H1-N50-MN-L-f0+lm126top2wNu",
+        "opening": 14,
+        "strat": "S3",
+        "train_num": 553.0
+      },
+      {
+        "MAIN": -0.352,
+        "TRAIN": 0.91,
+        "delta": -1.262,
+        "name": "S4-H1-p200-m4-L-f0+lm63top2wNu",
+        "opening": 14,
+        "strat": "S4",
+        "train_num": 761.0
+      },
+      {
+        "MAIN": -0.343,
+        "TRAIN": 0.972,
+        "delta": -1.315,
+        "name": "S3-H1-N100-MN-L-f0+lm63top3wNu",
+        "opening": 15,
+        "strat": "S3",
+        "train_num": 780.0
+      },
+      {
+        "MAIN": -0.039,
+        "TRAIN": 0.668,
+        "delta": -0.7070000000000001,
+        "name": "S4-H1-p100-m6-L-f0+lm63top3wNu",
+        "opening": 15,
+        "strat": "S4",
+        "train_num": 756.0
+      },
+      {
+        "MAIN": -0.226,
+        "TRAIN": 0.949,
+        "delta": -1.175,
+        "name": "S4-H1-ensP2-L-f0+lm63top2wNu",
+        "opening": 16,
+        "strat": "S4",
+        "train_num": 869.0
+      },
+      {
+        "MAIN": -0.7,
+        "TRAIN": 0.885,
+        "delta": -1.585,
+        "name": "S3-H1-N100-MN-L-f0+ew63_126top2wNu",
+        "opening": 16,
+        "strat": "S3",
+        "train_num": 833.0
+      },
+      {
+        "MAIN": 0.12,
+        "TRAIN": 1.015,
+        "delta": -0.8949999999999999,
+        "name": "S3-H1-N50-MN-L-f0+cs200top2wNu+r7",
+        "opening": 17,
+        "strat": "S3",
+        "train_num": 874.0
+      },
+      {
+        "MAIN": -0.093,
+        "TRAIN": 0.877,
+        "delta": -0.97,
+        "name": "S4-H1-p200-m4-L-f0+cs200top2wNu",
+        "opening": 17,
+        "strat": "S4",
+        "train_num": 882.0
+      },
+      {
+        "MAIN": -0.369,
+        "TRAIN": 0.919,
+        "delta": -1.288,
+        "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu",
+        "opening": 19,
+        "strat": "S4",
+        "train_num": 971.0
+      },
+      {
+        "MAIN": -0.629,
+        "TRAIN": 0.775,
+        "delta": -1.404,
+        "name": "S3-H1-N100-MN-L-f0+lm126top3wNu",
+        "opening": 20,
+        "strat": "S3",
+        "train_num": 904.0
+      },
+      {
+        "MAIN": -0.314,
+        "TRAIN": 0.955,
+        "delta": -1.269,
+        "name": "S4-H1-p200-m4-L-f0+lm63top3wNu",
+        "opening": 20,
+        "strat": "S4",
+        "train_num": 762.0
+      },
+      {
+        "MAIN": 0.566,
+        "TRAIN": 1.034,
+        "delta": -0.4680000000000001,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu",
+        "opening": 21,
+        "strat": "S3",
+        "train_num": 668.0
+      },
+      {
+        "MAIN": 0.068,
+        "TRAIN": 0.976,
+        "delta": -0.9079999999999999,
+        "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu",
+        "opening": 21,
+        "strat": "S4",
+        "train_num": 948.0
+      },
+      {
+        "MAIN": -0.279,
+        "TRAIN": 0.77,
+        "delta": -1.049,
+        "name": "S3-H1-N100-MN-L-f0+sq50+lm63top3wNu",
+        "opening": 22,
+        "strat": "S3",
+        "train_num": 998.0
+      },
+      {
+        "MAIN": 0.097,
+        "TRAIN": 0.519,
+        "delta": -0.42200000000000004,
+        "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu",
+        "opening": 22,
+        "strat": "S4",
+        "train_num": 1006.0
+      },
+      {
+        "MAIN": 0.071,
+        "TRAIN": 1.013,
+        "delta": -0.942,
+        "name": "S3-H1-N50-MN-L-f0+ev63top2wNu",
+        "opening": 23,
+        "strat": "S3",
+        "train_num": 1007.0
+      },
+      {
+        "MAIN": -0.247,
+        "TRAIN": 0.735,
+        "delta": -0.982,
+        "name": "S4-H1-p200-m4-L-f0+ev63top3wNu",
+        "opening": 23,
+        "strat": "S4",
+        "train_num": 1017.0
+      },
+      {
+        "MAIN": 0.046,
+        "TRAIN": 1.019,
+        "delta": -0.9729999999999999,
+        "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu",
+        "opening": 24,
+        "strat": "S4",
+        "train_num": 1037.0
+      },
+      {
+        "MAIN": 0.519,
+        "TRAIN": 1.294,
+        "delta": -0.775,
+        "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu",
+        "opening": 24,
+        "strat": "S3",
+        "train_num": 1033.0
+      },
+      {
+        "MAIN": -0.505,
+        "TRAIN": 0.938,
+        "delta": -1.443,
+        "name": "S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu",
+        "opening": 25,
+        "strat": "S4",
+        "train_num": 967.0
+      },
+      {
+        "MAIN": 0.075,
+        "TRAIN": 0.882,
+        "delta": -0.807,
+        "name": "S3i-H1-k1-D5-L-cb+lm63top3wNu",
+        "opening": 26,
+        "strat": "S3",
+        "train_num": 1133.0
+      },
+      {
+        "MAIN": -1.016,
+        "TRAIN": 0.3,
+        "delta": -1.316,
+        "name": "S4i-H1-p50-m3-L-ev+lm63top3wNu",
+        "opening": 26,
+        "strat": "S4",
+        "train_num": 1146.0
+      },
+      {
+        "MAIN": 0.914,
+        "TRAIN": 1.289,
+        "delta": -0.3749999999999999,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv",
+        "opening": 27,
+        "strat": "S3",
+        "train_num": 1055.0
+      },
+      {
+        "MAIN": 0.476,
+        "TRAIN": 1.045,
+        "delta": -0.569,
+        "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv",
+        "opening": 27,
+        "strat": "S4",
+        "train_num": 1067.0
+      },
+      {
+        "MAIN": 0.869,
+        "TRAIN": 1.308,
+        "delta": -0.43900000000000006,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+dvs",
+        "opening": 28,
+        "strat": "S3",
+        "train_num": 1079.0
+      },
+      {
+        "MAIN": 0.356,
+        "TRAIN": 0.969,
+        "delta": -0.613,
+        "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs",
+        "opening": 28,
+        "strat": "S4",
+        "train_num": 1091.0
+      },
+      {
+        "MAIN": 0.821,
+        "TRAIN": 1.276,
+        "delta": -0.45500000000000007,
+        "name": "S3-H1-N50-MN-L-f0+lm63top3wNu+exd",
+        "opening": 29,
+        "strat": "S3",
+        "train_num": 1100.0
+      },
+      {
+        "MAIN": 0.545,
+        "TRAIN": 0.948,
+        "delta": -0.4029999999999999,
+        "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+exd",
+        "opening": 29,
+        "strat": "S4",
+        "train_num": 1104.0
+      },
+      {
+        "MAIN": 0.332,
+        "TRAIN": 1.022,
+        "delta": -0.69,
+        "name": "S3-H1-N50-MN-L-f0+lm63top1wNu+dv",
+        "opening": 30,
+        "strat": "S3",
+        "train_num": 1255.0
+      },
+      {
+        "MAIN": 0.465,
+        "TRAIN": 1.074,
+        "delta": -0.609,
+        "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+dv",
+        "opening": 30,
+        "strat": "S4",
+        "train_num": 1261.0
+      },
+      {
+        "MAIN": 0.475,
+        "TRAIN": 1.341,
+        "delta": -0.866,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top2wNu+dv",
+        "opening": 31,
+        "strat": "S3",
+        "train_num": 1156.0
+      },
+      {
+        "MAIN": 0.443,
+        "TRAIN": 1.037,
+        "delta": -0.5939999999999999,
+        "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+dv",
+        "opening": 31,
+        "strat": "S4",
+        "train_num": 1167.0
+      },
+      {
+        "MAIN": 0.626,
+        "TRAIN": 1.556,
+        "delta": -0.93,
+        "name": "S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu+dv",
+        "opening": 32,
+        "strat": "S3",
+        "train_num": 1242.0
+      },
+      {
+        "MAIN": 0.012,
+        "TRAIN": 1.126,
+        "delta": -1.1139999999999999,
+        "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv",
+        "opening": 32,
+        "strat": "S4",
+        "train_num": 1235.0
+      },
+      {
+        "MAIN": 0.355,
+        "TRAIN": 0.924,
+        "delta": -0.5690000000000001,
+        "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv",
+        "opening": 33,
+        "strat": "S4",
+        "train_num": 1170.0
+      },
+      {
+        "MAIN": 0.502,
+        "TRAIN": 0.716,
+        "delta": -0.21399999999999997,
+        "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd",
+        "opening": 34,
+        "strat": "S4",
+        "train_num": 1213.0
+      },
+      {
+        "MAIN": 0.324,
+        "TRAIN": 1.112,
+        "delta": -0.788,
+        "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+exd",
+        "opening": 36,
+        "strat": "S4",
+        "train_num": 1264.0
+      },
+      {
+        "MAIN": 0.386,
+        "TRAIN": 0.63,
+        "delta": -0.244,
+        "name": "S4-Dh-p10-m4-J252+dv",
+        "opening": 37,
+        "strat": "S4",
+        "train_num": 1267.0
+      },
+      {
+        "MAIN": 0.195,
+        "TRAIN": 0.563,
+        "delta": -0.36799999999999994,
+        "name": "S4-Dh-p10-m4-J252+exd",
+        "opening": 38,
+        "strat": "S4",
+        "train_num": 1268.0
+      },
+      {
+        "MAIN": 0.313,
+        "TRAIN": 1.2,
+        "delta": -0.887,
+        "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv",
+        "opening": 39,
+        "strat": "S4",
+        "train_num": 1073.0
+      },
+      {
+        "MAIN": 0.174,
+        "TRAIN": 1.042,
+        "delta": -0.8680000000000001,
+        "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd",
+        "opening": 40,
+        "strat": "S4",
+        "train_num": 1220.0
+      },
+      {
+        "MAIN": 0.424,
+        "TRAIN": 1.04,
+        "delta": -0.6160000000000001,
+        "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+dv",
+        "opening": 41,
+        "strat": "S4",
+        "train_num": 1064.0
+      },
+      {
+        "MAIN": 0.461,
+        "TRAIN": 0.803,
+        "delta": -0.342,
+        "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+exd",
+        "opening": 43,
+        "strat": "S4",
+        "train_num": 1207.0
+      },
+      {
+        "MAIN": 0.243,
+        "TRAIN": 0.726,
+        "delta": -0.483,
+        "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv",
+        "opening": 44,
+        "strat": "S4",
+        "train_num": 1074.0
+      },
+      {
+        "MAIN": 0.328,
+        "TRAIN": 0.566,
+        "delta": -0.23799999999999993,
+        "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd",
+        "opening": 45,
+        "strat": "S4",
+        "train_num": 1254.0
+      },
+      {
+        "MAIN": 0.269,
+        "TRAIN": 1.258,
+        "delta": -0.989,
+        "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv",
+        "opening": 46,
+        "strat": "S4",
+        "train_num": 1241.0
+      },
+      {
+        "MAIN": 0.333,
+        "TRAIN": 1.096,
+        "delta": -0.7630000000000001,
+        "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd",
+        "opening": 47,
+        "strat": "S4",
+        "train_num": 1249.0
+      },
+      {
+        "MAIN": 0.809,
+        "TRAIN": 1.106,
+        "delta": -0.29700000000000004,
+        "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv",
+        "opening": 48,
+        "strat": "S4",
+        "train_num": 1290.0
+      },
+      {
+        "MAIN": -0.25,
+        "TRAIN": 0.796,
+        "delta": -1.046,
+        "name": "S4-H1-p200-m4-L-f0+lm63top5wNu+dv",
+        "opening": 49,
+        "strat": "S4",
+        "train_num": 1319.0
+      },
+      {
+        "MAIN": -0.038,
+        "TRAIN": 0.67,
+        "delta": -0.7080000000000001,
+        "name": "S4-H4-p40-m3-L-f0+lm63top5wiv126+dv",
+        "opening": 50,
+        "strat": "S4",
+        "train_num": 1313.0
+      },
+      {
+        "MAIN": 0.235,
+        "TRAIN": 1.053,
+        "delta": -0.818,
+        "name": "S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv",
+        "opening": 51,
+        "strat": "S4",
+        "train_num": 1340.0
+      },
+      {
+        "MAIN": -0.166,
+        "TRAIN": 1.199,
+        "delta": -1.365,
+        "name": "S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv",
+        "opening": 52,
+        "strat": "S4",
+        "train_num": 1366.0
+      },
+      {
+        "MAIN": 0.506,
+        "TRAIN": 0.741,
+        "delta": -0.235,
+        "name": "S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv",
+        "opening": 53,
+        "strat": "S4",
+        "train_num": 1386.0
+      },
+      {
+        "MAIN": 0.9,
+        "TRAIN": 1.309,
+        "delta": -0.4089999999999999,
+        "name": "S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd",
+        "opening": 54,
+        "strat": "S3",
+        "train_num": 1193.0
+      },
+      {
+        "MAIN": 0.943,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+        "opening": 54,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.621,
+        "TRAIN": 1.114,
+        "delta": -0.4930000000000001,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv",
+        "opening": 55,
+        "strat": "S4",
+        "train_num": 1544.0
+      },
+      {
+        "MAIN": 0.433,
+        "TRAIN": 1.073,
+        "delta": -0.6399999999999999,
+        "name": "S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv",
+        "opening": 56,
+        "strat": "S4",
+        "train_num": 1545.0
+      },
+      {
+        "MAIN": 0.54,
+        "TRAIN": 1.04,
+        "delta": -0.5,
+        "name": "S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv",
+        "opening": 57,
+        "strat": "S4",
+        "train_num": 1530.0
+      },
+      {
+        "MAIN": 0.584,
+        "TRAIN": 0.904,
+        "delta": -0.32000000000000006,
+        "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv",
+        "opening": 58,
+        "strat": "S4",
+        "train_num": 1539.0
+      },
+      {
+        "MAIN": 0.58,
+        "TRAIN": 0.889,
+        "delta": -0.30900000000000005,
+        "name": "S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv",
+        "opening": 59,
+        "strat": "S4",
+        "train_num": 1500.0
+      },
+      {
+        "MAIN": 0.304,
+        "TRAIN": 0.837,
+        "delta": -0.5329999999999999,
+        "name": "S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv",
+        "opening": 60,
+        "strat": "S4",
+        "train_num": 1520.0
+      },
+      {
+        "MAIN": 0.756,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+        "opening": 61,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": -0.023,
+        "TRAIN": 1.136,
+        "delta": -1.1589999999999998,
+        "name": "S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv",
+        "opening": 62,
+        "strat": "S4",
+        "train_num": 1640.0
+      },
+      {
+        "MAIN": -0.045,
+        "TRAIN": 1.082,
+        "delta": -1.127,
+        "name": "S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv",
+        "opening": 63,
+        "strat": "S4",
+        "train_num": 1641.0
+      },
+      {
+        "MAIN": 0.708,
+        "TRAIN": 1.115,
+        "delta": -0.40700000000000003,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv",
+        "opening": 64,
+        "strat": "S4",
+        "train_num": 1664.0
+      },
+      {
+        "MAIN": 0.388,
+        "TRAIN": 1.299,
+        "delta": -0.9109999999999999,
+        "name": "S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+dv",
+        "opening": 65,
+        "strat": "S3",
+        "train_num": 1626.0
+      },
+      {
+        "MAIN": 0.621,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+        "opening": 66,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.426,
+        "TRAIN": 1.009,
+        "delta": -0.583,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv",
+        "opening": 67,
+        "strat": "S4",
+        "train_num": 1760.0
+      },
+      {
+        "MAIN": 0.468,
+        "TRAIN": 1.141,
+        "delta": -0.673,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv",
+        "opening": 68,
+        "strat": "S4",
+        "train_num": 1732.0
+      },
+      {
+        "MAIN": 0.683,
+        "TRAIN": 1.181,
+        "delta": -0.498,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv",
+        "opening": 69,
+        "strat": "S4",
+        "train_num": 1747.0
+      },
+      {
+        "MAIN": 0.716,
+        "TRAIN": 1.07,
+        "delta": -0.3540000000000001,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv",
+        "opening": 70,
+        "strat": "S4",
+        "train_num": 1753.0
+      },
+      {
+        "MAIN": 0.987,
+        "TRAIN": 1.009,
+        "delta": -0.02199999999999991,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv",
+        "opening": 71,
+        "strat": "S4",
+        "train_num": 1756.0
+      },
+      {
+        "MAIN": 0.835,
+        "TRAIN": 1.123,
+        "delta": -0.28800000000000003,
+        "name": "S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv",
+        "opening": 72,
+        "strat": "S4",
+        "train_num": 1768.0
+      },
+      {
+        "MAIN": 0.908,
+        "TRAIN": 1.287,
+        "delta": -0.3789999999999999,
+        "name": "S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv",
+        "opening": 73,
+        "strat": "S3",
+        "train_num": 1774.0
+      },
+      {
+        "MAIN": 0.94,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+        "opening": 74,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.737,
+        "TRAIN": 1.039,
+        "delta": -0.30199999999999994,
+        "name": "S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv",
+        "opening": 75,
+        "strat": "S4",
+        "train_num": 1832.0
+      },
+      {
+        "MAIN": 0.203,
+        "TRAIN": 1.028,
+        "delta": -0.825,
+        "name": "S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv",
+        "opening": 76,
+        "strat": "S4",
+        "train_num": 1839.0
+      },
+      {
+        "MAIN": 0.914,
+        "TRAIN": 0.943,
+        "delta": -0.028999999999999915,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv",
+        "opening": 77,
+        "strat": "S4",
+        "train_num": 1840.0
+      },
+      {
+        "MAIN": 0.838,
+        "TRAIN": 1.258,
+        "delta": -0.42000000000000004,
+        "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv",
+        "opening": 78,
+        "strat": "S3",
+        "train_num": 1855.0
+      },
+      {
+        "MAIN": 0.809,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd",
+        "opening": 80,
+        "strat": "S3",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.827,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd",
+        "opening": 80,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.84,
+        "TRAIN": 0.868,
+        "delta": -0.028000000000000025,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv",
+        "opening": 81,
+        "strat": "S4",
+        "train_num": 1888.0
+      },
+      {
+        "MAIN": 0.756,
+        "TRAIN": 1.114,
+        "delta": -0.3580000000000001,
+        "name": "S3-H1-N50-MN-L-f0+hy4+dm63a63top3wNu+dv",
+        "opening": 82,
+        "strat": "S3",
+        "train_num": 1894.0
+      },
+      {
+        "MAIN": 1.056,
+        "TRAIN": 1.04,
+        "delta": 0.016000000000000014,
+        "name": "S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv",
+        "opening": 83,
+        "strat": "S4",
+        "train_num": 1758.0
+      },
+      {
+        "MAIN": 0.867,
+        "TRAIN": 0.931,
+        "delta": -0.06400000000000006,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv",
+        "opening": 84,
+        "strat": "S4",
+        "train_num": 1974.0
+      },
+      {
+        "MAIN": 0.766,
+        "TRAIN": 1.086,
+        "delta": -0.32000000000000006,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv",
+        "opening": 85,
+        "strat": "S4",
+        "train_num": 1982.0
+      },
+      {
+        "MAIN": 0.619,
+        "TRAIN": 1.287,
+        "delta": -0.6679999999999999,
+        "name": "S3-H1-N55-MN-L-f0+xd+dm63a63top3wNu+dv",
+        "opening": 86,
+        "strat": "S3",
+        "train_num": 1962.0
+      },
+      {
+        "MAIN": 0.728,
+        "TRAIN": 1.157,
+        "delta": -0.42900000000000005,
+        "name": "S3-H1-NE45.50.55-MN-L-f0+xd+ea+dm63a63top3wNu+dv",
+        "opening": 87,
+        "strat": "S3",
+        "train_num": 2024.0
+      },
+      {
+        "MAIN": 0.615,
+        "TRAIN": 1.383,
+        "delta": -0.768,
+        "name": "S3-H1-N50-MN-L-f0+ks+dm63a63top3wNu+dv",
+        "opening": 88,
+        "strat": "S3",
+        "train_num": 2032.0
+      },
+      {
+        "MAIN": 0.356,
+        "TRAIN": 1.288,
+        "delta": -0.932,
+        "name": "S3-H1-N50-MN-L-f0+xd+dm63a63top2wNu+dv",
+        "opening": 89,
+        "strat": "S3",
+        "train_num": 2037.0
+      },
+      {
+        "MAIN": 0.942,
+        "TRAIN": 1.181,
+        "delta": -0.2390000000000001,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv",
+        "opening": 90,
+        "strat": "S4",
+        "train_num": 2029.0
+      },
+      {
+        "MAIN": 0.743,
+        "TRAIN": 0.97,
+        "delta": -0.22699999999999998,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv",
+        "opening": 91,
+        "strat": "S4",
+        "train_num": 2030.0
+      },
+      {
+        "MAIN": 0.344,
+        "TRAIN": 0.972,
+        "delta": -0.628,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv",
+        "opening": 92,
+        "strat": "S4",
+        "train_num": 2034.0
+      },
+      {
+        "MAIN": 0.828,
+        "TRAIN": 1.262,
+        "delta": -0.43400000000000005,
+        "name": "S3-H1-N50-MN-L-f0+xd+nt15g2+dm63a63top3wNu+dv",
+        "opening": 93,
+        "strat": "S3",
+        "train_num": 2068.0
+      },
+      {
+        "MAIN": 0.524,
+        "TRAIN": 1.247,
+        "delta": -0.7230000000000001,
+        "name": "S3-H1-N50-MN-L-f0+xo+dm63a63top3wNu+dv",
+        "opening": 94,
+        "strat": "S3",
+        "train_num": 2086.0
+      },
+      {
+        "MAIN": 0.871,
+        "TRAIN": 0.881,
+        "delta": -0.010000000000000009,
+        "name": "S3-H1-N50-MN-L-f0+xd+rb126a63top3wNu+dv",
+        "opening": 95,
+        "strat": "S3",
+        "train_num": 2084.0
+      },
+      {
+        "MAIN": 0.808,
+        "TRAIN": 0.967,
+        "delta": -0.15899999999999992,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv",
+        "opening": 96,
+        "strat": "S4",
+        "train_num": 2081.0
+      },
+      {
+        "MAIN": 0.771,
+        "TRAIN": 1.145,
+        "delta": -0.374,
+        "name": "S3-H1-N50-MN-L-f0+xd+ts5+dm63a63top3wNu+dv",
+        "opening": 97,
+        "strat": "S3",
+        "train_num": 2168.0
+      },
+      {
+        "MAIN": 0.947,
+        "TRAIN": 0.935,
+        "delta": 0.0119999999999999,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv",
+        "opening": 98,
+        "strat": "S4",
+        "train_num": 2166.0
+      },
+      {
+        "MAIN": 0.77,
+        "TRAIN": 0.974,
+        "delta": -0.20399999999999996,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv",
+        "opening": 99,
+        "strat": "S4",
+        "train_num": 2170.0
+      },
+      {
+        "MAIN": 0.488,
+        "TRAIN": 1.334,
+        "delta": -0.8460000000000001,
+        "name": "S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv",
+        "opening": 100,
+        "strat": "S3",
+        "train_num": 2208.0
+      },
+      {
+        "MAIN": 0.825,
+        "TRAIN": 1.309,
+        "delta": -0.484,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv",
+        "opening": 101,
+        "strat": "S4",
+        "train_num": 2206.0
+      },
+      {
+        "MAIN": 0.64,
+        "TRAIN": 1.028,
+        "delta": -0.388,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv",
+        "opening": 102,
+        "strat": "S4",
+        "train_num": 2197.0
+      },
+      {
+        "MAIN": 0.915,
+        "TRAIN": 1.161,
+        "delta": -0.246,
+        "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+        "opening": 103,
+        "strat": "S3",
+        "train_num": 2230.0
+      },
+      {
+        "MAIN": 0.768,
+        "TRAIN": 1.143,
+        "delta": -0.375,
+        "name": "S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv",
+        "opening": 104,
+        "strat": "S3",
+        "train_num": 2233.0
+      },
+      {
+        "MAIN": 0.926,
+        "TRAIN": 1.026,
+        "delta": -0.09999999999999998,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv",
+        "opening": 105,
+        "strat": "S4",
+        "train_num": 2228.0
+      },
+      {
+        "MAIN": 0.951,
+        "TRAIN": 0.923,
+        "delta": 0.027999999999999914,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv",
+        "opening": 106,
+        "strat": "S4",
+        "train_num": 2232.0
+      },
+      {
+        "MAIN": 0.863,
+        "TRAIN": 0.987,
+        "delta": -0.124,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv",
+        "opening": 108,
+        "strat": "S4",
+        "train_num": 2245.0
+      },
+      {
+        "MAIN": 0.99,
+        "TRAIN": 1.124,
+        "delta": -0.13400000000000012,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv",
+        "opening": 109,
+        "strat": "S4",
+        "train_num": 2247.0
+      },
+      {
+        "MAIN": 0.738,
+        "TRAIN": 1.151,
+        "delta": -0.41300000000000003,
+        "name": "S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv",
+        "opening": 110,
+        "strat": "S4",
+        "train_num": 2251.0
+      },
+      {
+        "MAIN": 0.658,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd",
+        "opening": 111,
+        "strat": "S3",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.465,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+        "opening": 111,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.921,
+        "TRAIN": 1.039,
+        "delta": -0.11799999999999988,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv",
+        "opening": 112,
+        "strat": "S4",
+        "train_num": 2260.0
+      },
+      {
+        "MAIN": 0.938,
+        "TRAIN": 1.194,
+        "delta": -0.256,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv",
+        "opening": 113,
+        "strat": "S4",
+        "train_num": 2264.0
+      },
+      {
+        "MAIN": 0.349,
+        "TRAIN": null,
+        "delta": null,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+        "opening": 114,
+        "strat": "S4",
+        "train_num": null
+      },
+      {
+        "MAIN": 0.862,
+        "TRAIN": 1.012,
+        "delta": -0.15000000000000002,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv",
+        "opening": 115,
+        "strat": "S4",
+        "train_num": 2288.0
+      },
+      {
+        "MAIN": 0.642,
+        "TRAIN": 0.955,
+        "delta": -0.31299999999999994,
+        "name": "S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv",
+        "opening": 116,
+        "strat": "S4",
+        "train_num": 2293.0
+      },
+      {
+        "MAIN": 0.744,
+        "TRAIN": 1.369,
+        "delta": -0.625,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv",
+        "opening": 117,
+        "strat": "S4",
+        "train_num": 2316.0
+      },
+      {
+        "MAIN": 0.926,
+        "TRAIN": 1.122,
+        "delta": -0.19600000000000006,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv",
+        "opening": 118,
+        "strat": "S4",
+        "train_num": 2320.0
+      },
+      {
+        "MAIN": 0.401,
+        "TRAIN": 1.349,
+        "delta": -0.948,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv",
+        "opening": 119,
+        "strat": "S4",
+        "train_num": 2321.0
+      },
+      {
+        "MAIN": 1.003,
+        "TRAIN": 1.215,
+        "delta": -0.2120000000000002,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "opening": 120,
+        "strat": "S4",
+        "train_num": 2332.0
+      },
+      {
+        "MAIN": 0.982,
+        "TRAIN": 1.071,
+        "delta": -0.08899999999999997,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv",
+        "opening": 121,
+        "strat": "S4",
+        "train_num": 2402.0
+      },
+      {
+        "MAIN": 1.063,
+        "TRAIN": 1.163,
+        "delta": -0.10000000000000009,
+        "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 122,
+        "strat": "S4",
+        "train_num": 2420.0
+      },
+      {
+        "MAIN": 0.927,
+        "TRAIN": 1.286,
+        "delta": -0.359,
+        "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "opening": 123,
+        "strat": "S4",
+        "train_num": 2536.0
+      },
+      {
+        "MAIN": 1.063,
+        "TRAIN": 1.068,
+        "delta": -0.0050000000000001155,
+        "name": "S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 124,
+        "strat": "S4",
+        "train_num": 2563.0
+      },
+      {
+        "MAIN": 1.115,
+        "TRAIN": 1.158,
+        "delta": -0.04299999999999993,
+        "name": "S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 125,
+        "strat": "S4",
+        "train_num": 2578.0
+      },
+      {
+        "MAIN": 1.063,
+        "TRAIN": 1.068,
+        "delta": -0.0050000000000001155,
+        "name": "S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 126,
+        "strat": "S4",
+        "train_num": 2587.0
+      },
+      {
+        "MAIN": 1.431,
+        "TRAIN": 0.999,
+        "delta": 0.43200000000000005,
+        "name": "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 127,
+        "strat": "S4",
+        "train_num": 2609.0
+      },
+      {
+        "MAIN": 1.334,
+        "TRAIN": 1.043,
+        "delta": 0.29100000000000015,
+        "name": "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 128,
+        "strat": "S4",
+        "train_num": 2653.0
+      },
+      {
+        "MAIN": 0.729,
+        "TRAIN": 1.072,
+        "delta": -0.3430000000000001,
+        "name": "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 129,
+        "strat": "S4",
+        "train_num": 2657.0
+      },
+      {
+        "MAIN": 1.16,
+        "TRAIN": 1.106,
+        "delta": 0.053999999999999826,
+        "name": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "opening": 130,
+        "strat": "S4",
+        "train_num": 2676.0
+      },
+      {
+        "MAIN": 1.14,
+        "TRAIN": 1.228,
+        "delta": -0.08800000000000008,
+        "name": "G50A-a2+dv",
+        "opening": 131,
+        "strat": "S4",
+        "train_num": 2684.0
+      }
+    ],
+    "interpretation": "first opening of exact name; earliest stored TRAIN row, not proven chronological selection; MAIN is selected/revisited, not untouched OOS",
+    "metadata_inputs_verified": 96,
+    "metric_profiles_verified": 2693,
+    "near_all": 2547,
+    "near_ranking_note": "A descriptive SUM-distance reproduced; not historical K or D MAX-distance",
+    "near_top3_verified": 216,
+    "new_models": 0,
+    "openings": 131,
+    "registry": 2693,
+    "rounds": 50,
+    "status": "PASS_INDEPENDENT_HISTORY_COUNTS_AND_EXACT_NAME_TRANSFERS",
+    "stored_base_admitted_disagreements": 0,
+    "transfer_rows": 262,
+    "unmatched": 10
+  },
+  "B_numeric": {
+    "ROOTwrites": 0,
+    "actual_RAW_reads": 0,
+    "actual_new_models": 0,
+    "episode_counts": {
+      "MAIN_S3": 50,
+      "MAIN_S4": 54,
+      "TRAIN_S3": 61,
+      "TRAIN_S4": 64
+    },
+    "inputs_after_exact": true,
+    "market_classification": "previous PORTFOLIO session t-1/t-21, nofill, no compressed IMOEX calendar",
+    "market_sidecar_proof_verified": true,
+    "physical_trade_count_and_top5_trades": "UNKNOWN_NOT_IDENTIFIABLE_FROM_AGGREGATE_DAILY",
+    "status": "PASS_INDEPENDENT_131_DAILY_SUMS_EPISODES_REGIMES_AND_EXPOSURE",
+    "summary": {
+      "MAIN_S3": {
+        "days": 1089,
+        "dd_pp": -13.332087342542746,
+        "negative": 352,
+        "net_pp": 68.49436006759169,
+        "net_sharpe": 1.3793993569185314,
+        "positive": 407
+      },
+      "MAIN_S4": {
+        "days": 1089,
+        "dd_pp": -10.449090174426777,
+        "negative": 376,
+        "net_pp": 72.42413387303371,
+        "net_sharpe": 1.6382773260480543,
+        "positive": 433
+      },
+      "TRAIN_S3": {
+        "days": 1765,
+        "dd_pp": -20.610006580502272,
+        "negative": 759,
+        "net_pp": 158.61132337098326,
+        "net_sharpe": 1.4895255140355355,
+        "positive": 829
+      },
+      "TRAIN_S4": {
+        "days": 1765,
+        "dd_pp": -18.194075108980822,
+        "negative": 779,
+        "net_pp": 151.2213774649982,
+        "net_sharpe": 1.5678301527592127,
+        "positive": 858
+      }
+    },
+    "tail_counts": {
+      "MAIN_S3_best": 55,
+      "MAIN_S3_worst": 55,
+      "MAIN_S4_best": 55,
+      "MAIN_S4_worst": 55,
+      "TRAIN_S3_best": 89,
+      "TRAIN_S3_worst": 89,
+      "TRAIN_S4_best": 89,
+      "TRAIN_S4_worst": 89
+    }
+  },
+  "RAW_reads": 0,
+  "ROOTwrites": 0,
+  "WR128_131": {
+    "added_ticker_days": 385,
+    "common_ticker_days": 1473,
+    "delta_mean17_pp": 1.5941176470588232,
+    "interpretation": "sequential descriptive decomposition; replace signs on common-active days at old denominator, then change active population; not causal; target rounds each paper0.1 before original17 mean",
+    "new_mean17": 53.44117647058823,
+    "old_mean17": 51.84705882352941,
+    "per_ticker": [
+      {
+        "WR_intermediate": 44.7,
+        "WR_intermediate_exact": 44.73684210526316,
+        "WR_new": 47.1,
+        "WR_new_exact": 47.12643678160919,
+        "WR_old": 46.1,
+        "WR_old_exact": 46.05263157894737,
+        "added": 11,
+        "added_profit": 7,
+        "common": 76,
+        "common_profit_new": 34,
+        "common_profit_old": 35,
+        "common_profit_transitions": {
+          "False->False": 41,
+          "False->True": 0,
+          "True->False": 1,
+          "True->True": 34
+        },
+        "days": 1089,
+        "new_active": 87,
+        "old_active": 76,
+        "population_effect_exact_pp": 2.389594676346036,
+        "population_effect_rounded_pp": 2.3999999999999986,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.07380520266182344,
+        "sign_effect_exact_pp": -1.3157894736842124,
+        "sign_effect_rounded_pp": -1.3999999999999986,
+        "ticker": "AFLT",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 58.3,
+        "WR_intermediate_exact": 58.333333333333336,
+        "WR_new": 58.3,
+        "WR_new_exact": 58.333333333333336,
+        "WR_old": 58.3,
+        "WR_old_exact": 58.333333333333336,
+        "added": 36,
+        "added_profit": 21,
+        "common": 12,
+        "common_profit_new": 7,
+        "common_profit_old": 7,
+        "common_profit_transitions": {
+          "False->False": 5,
+          "False->True": 0,
+          "True->False": 0,
+          "True->True": 7
+        },
+        "days": 1089,
+        "new_active": 48,
+        "old_active": 12,
+        "population_effect_exact_pp": 0.0,
+        "population_effect_rounded_pp": 0.0,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.0,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "ALRS",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 45.5,
+        "WR_intermediate_exact": 45.45454545454545,
+        "WR_new": 39.6,
+        "WR_new_exact": 39.583333333333336,
+        "WR_old": 36.4,
+        "WR_old_exact": 36.36363636363637,
+        "added": 37,
+        "added_profit": 14,
+        "common": 11,
+        "common_profit_new": 5,
+        "common_profit_old": 4,
+        "common_profit_transitions": {
+          "False->False": 6,
+          "False->True": 1,
+          "True->False": 0,
+          "True->True": 4
+        },
+        "days": 1089,
+        "new_active": 48,
+        "old_active": 11,
+        "population_effect_exact_pp": -5.8712121212121176,
+        "population_effect_rounded_pp": -5.899999999999999,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.019696969696965994,
+        "sign_effect_exact_pp": 9.090909090909086,
+        "sign_effect_rounded_pp": 9.100000000000001,
+        "ticker": "HYDR",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 58.9,
+        "WR_intermediate_exact": 58.92857142857143,
+        "WR_new": 62.5,
+        "WR_new_exact": 62.5,
+        "WR_old": 58.9,
+        "WR_old_exact": 58.92857142857143,
+        "added": 32,
+        "added_profit": 22,
+        "common": 56,
+        "common_profit_new": 33,
+        "common_profit_old": 33,
+        "common_profit_transitions": {
+          "False->False": 22,
+          "False->True": 1,
+          "True->False": 1,
+          "True->True": 32
+        },
+        "days": 1087,
+        "new_active": 88,
+        "old_active": 56,
+        "population_effect_exact_pp": 3.5714285714285694,
+        "population_effect_rounded_pp": 3.6000000000000014,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.028571428571432023,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "IRAO",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 46.9,
+        "WR_intermediate_exact": 46.875,
+        "WR_new": 49.3,
+        "WR_new_exact": 49.3421052631579,
+        "WR_old": 46.9,
+        "WR_old_exact": 46.875,
+        "added": 56,
+        "added_profit": 30,
+        "common": 96,
+        "common_profit_new": 45,
+        "common_profit_old": 45,
+        "common_profit_transitions": {
+          "False->False": 50,
+          "False->True": 1,
+          "True->False": 1,
+          "True->True": 44
+        },
+        "days": 1089,
+        "new_active": 152,
+        "old_active": 96,
+        "population_effect_exact_pp": 2.4671052631578974,
+        "population_effect_rounded_pp": 2.3999999999999986,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.06710526315789878,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "LKOH",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 62.2,
+        "WR_intermediate_exact": 62.16216216216216,
+        "WR_new": 61.5,
+        "WR_new_exact": 61.53846153846154,
+        "WR_old": 62.2,
+        "WR_old_exact": 62.16216216216216,
+        "added": 17,
+        "added_profit": 10,
+        "common": 74,
+        "common_profit_new": 46,
+        "common_profit_old": 46,
+        "common_profit_transitions": {
+          "False->False": 27,
+          "False->True": 1,
+          "True->False": 1,
+          "True->True": 45
+        },
+        "days": 1079,
+        "new_active": 91,
+        "old_active": 74,
+        "population_effect_exact_pp": -0.6237006237006213,
+        "population_effect_rounded_pp": -0.7000000000000028,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.07629937629938155,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "LSRG",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 57.1,
+        "WR_intermediate_exact": 57.142857142857146,
+        "WR_new": 58.6,
+        "WR_new_exact": 58.641975308641975,
+        "WR_old": 55.7,
+        "WR_old_exact": 55.714285714285715,
+        "added": 22,
+        "added_profit": 15,
+        "common": 140,
+        "common_profit_new": 80,
+        "common_profit_old": 78,
+        "common_profit_transitions": {
+          "False->False": 59,
+          "False->True": 3,
+          "True->False": 1,
+          "True->True": 77
+        },
+        "days": 1089,
+        "new_active": 162,
+        "old_active": 140,
+        "population_effect_exact_pp": 1.4991181657848287,
+        "population_effect_rounded_pp": 1.5,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.027689594356260727,
+        "sign_effect_exact_pp": 1.4285714285714306,
+        "sign_effect_rounded_pp": 1.3999999999999986,
+        "ticker": "MGNT",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 49.1,
+        "WR_intermediate_exact": 49.056603773584904,
+        "WR_new": 48.8,
+        "WR_new_exact": 48.75,
+        "WR_old": 49.7,
+        "WR_old_exact": 49.685534591194966,
+        "added": 1,
+        "added_profit": 0,
+        "common": 159,
+        "common_profit_new": 78,
+        "common_profit_old": 79,
+        "common_profit_transitions": {
+          "False->False": 79,
+          "False->True": 1,
+          "True->False": 2,
+          "True->True": 77
+        },
+        "days": 1089,
+        "new_active": 160,
+        "old_active": 159,
+        "population_effect_exact_pp": -0.30660377358490365,
+        "population_effect_rounded_pp": -0.30000000000000426,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.03553459119495983,
+        "sign_effect_exact_pp": -0.6289308176100619,
+        "sign_effect_rounded_pp": -0.6000000000000014,
+        "ticker": "MOEX",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 61.8,
+        "WR_intermediate_exact": 61.8421052631579,
+        "WR_new": 57.8,
+        "WR_new_exact": 57.77777777777778,
+        "WR_old": 61.8,
+        "WR_old_exact": 61.8421052631579,
+        "added": 14,
+        "added_profit": 5,
+        "common": 76,
+        "common_profit_new": 47,
+        "common_profit_old": 47,
+        "common_profit_transitions": {
+          "False->False": 29,
+          "False->True": 0,
+          "True->False": 0,
+          "True->True": 47
+        },
+        "days": 1087,
+        "new_active": 90,
+        "old_active": 76,
+        "population_effect_exact_pp": -4.064327485380119,
+        "population_effect_rounded_pp": -4.0,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.06432748538011879,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "MTLR",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 50.0,
+        "WR_intermediate_exact": 50.0,
+        "WR_new": 52.5,
+        "WR_new_exact": 52.5,
+        "WR_old": 48.5,
+        "WR_old_exact": 48.529411764705884,
+        "added": 52,
+        "added_profit": 29,
+        "common": 68,
+        "common_profit_new": 34,
+        "common_profit_old": 33,
+        "common_profit_transitions": {
+          "False->False": 34,
+          "False->True": 1,
+          "True->False": 0,
+          "True->True": 33
+        },
+        "days": 1088,
+        "new_active": 120,
+        "old_active": 68,
+        "population_effect_exact_pp": 2.5,
+        "population_effect_rounded_pp": 2.5,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.029411764705884025,
+        "sign_effect_exact_pp": 1.470588235294116,
+        "sign_effect_rounded_pp": 1.5,
+        "ticker": "MTSS",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 55.2,
+        "WR_intermediate_exact": 55.172413793103445,
+        "WR_new": 55.2,
+        "WR_new_exact": 55.208333333333336,
+        "WR_old": 54.0,
+        "WR_old_exact": 54.02298850574713,
+        "added": 9,
+        "added_profit": 5,
+        "common": 87,
+        "common_profit_new": 48,
+        "common_profit_old": 47,
+        "common_profit_transitions": {
+          "False->False": 39,
+          "False->True": 1,
+          "True->False": 0,
+          "True->True": 47
+        },
+        "days": 1085,
+        "new_active": 96,
+        "old_active": 87,
+        "population_effect_exact_pp": 0.035919540229890856,
+        "population_effect_rounded_pp": 0.0,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.014655172413796436,
+        "sign_effect_exact_pp": 1.1494252873563156,
+        "sign_effect_rounded_pp": 1.2000000000000028,
+        "ticker": "NVTK",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 44.6,
+        "WR_intermediate_exact": 44.61538461538461,
+        "WR_new": 45.5,
+        "WR_new_exact": 45.45454545454545,
+        "WR_old": 40.0,
+        "WR_old_exact": 40.0,
+        "added": 1,
+        "added_profit": 1,
+        "common": 65,
+        "common_profit_new": 29,
+        "common_profit_old": 26,
+        "common_profit_transitions": {
+          "False->False": 36,
+          "False->True": 3,
+          "True->False": 0,
+          "True->True": 26
+        },
+        "days": 1083,
+        "new_active": 66,
+        "old_active": 65,
+        "population_effect_exact_pp": 0.83916083916084,
+        "population_effect_rounded_pp": 0.8999999999999986,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.045454545454546746,
+        "sign_effect_exact_pp": 4.615384615384613,
+        "sign_effect_rounded_pp": 4.600000000000001,
+        "ticker": "OGKB",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 50.7,
+        "WR_intermediate_exact": 50.72463768115942,
+        "WR_new": 49.7,
+        "WR_new_exact": 49.685534591194966,
+        "WR_old": 49.3,
+        "WR_old_exact": 49.27536231884058,
+        "added": 21,
+        "added_profit": 9,
+        "common": 138,
+        "common_profit_new": 70,
+        "common_profit_old": 68,
+        "common_profit_transitions": {
+          "False->False": 68,
+          "False->True": 2,
+          "True->False": 0,
+          "True->True": 68
+        },
+        "days": 1087,
+        "new_active": 159,
+        "old_active": 138,
+        "population_effect_exact_pp": -1.0391030899644562,
+        "population_effect_rounded_pp": -1.0,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.010172272354381562,
+        "sign_effect_exact_pp": 1.4492753623188435,
+        "sign_effect_rounded_pp": 1.4000000000000057,
+        "ticker": "PHOR",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 40.6,
+        "WR_intermediate_exact": 40.625,
+        "WR_new": 46.4,
+        "WR_new_exact": 46.42857142857143,
+        "WR_old": 40.6,
+        "WR_old_exact": 40.625,
+        "added": 24,
+        "added_profit": 13,
+        "common": 32,
+        "common_profit_new": 13,
+        "common_profit_old": 13,
+        "common_profit_transitions": {
+          "False->False": 19,
+          "False->True": 0,
+          "True->False": 0,
+          "True->True": 13
+        },
+        "days": 1089,
+        "new_active": 56,
+        "old_active": 32,
+        "population_effect_exact_pp": 5.803571428571431,
+        "population_effect_rounded_pp": 5.799999999999997,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.0035714285714334437,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "RTKM",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 56.2,
+        "WR_intermediate_exact": 56.2043795620438,
+        "WR_new": 56.7,
+        "WR_new_exact": 56.68449197860963,
+        "WR_old": 56.2,
+        "WR_old_exact": 56.2043795620438,
+        "added": 50,
+        "added_profit": 29,
+        "common": 137,
+        "common_profit_new": 77,
+        "common_profit_old": 77,
+        "common_profit_transitions": {
+          "False->False": 59,
+          "False->True": 1,
+          "True->False": 1,
+          "True->True": 76
+        },
+        "days": 1089,
+        "new_active": 187,
+        "old_active": 137,
+        "population_effect_exact_pp": 0.4801124165658308,
+        "population_effect_rounded_pp": 0.5,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.019887583434169187,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "SBER",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 59.7,
+        "WR_intermediate_exact": 59.65909090909091,
+        "WR_new": 59.0,
+        "WR_new_exact": 58.98876404494382,
+        "WR_old": 59.7,
+        "WR_old_exact": 59.65909090909091,
+        "added": 2,
+        "added_profit": 0,
+        "common": 176,
+        "common_profit_new": 105,
+        "common_profit_old": 105,
+        "common_profit_transitions": {
+          "False->False": 70,
+          "False->True": 1,
+          "True->False": 1,
+          "True->True": 104
+        },
+        "days": 1087,
+        "new_active": 178,
+        "old_active": 176,
+        "population_effect_exact_pp": -0.6703268641470856,
+        "population_effect_rounded_pp": -0.7000000000000028,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": -0.0296731358529172,
+        "sign_effect_exact_pp": 0.0,
+        "sign_effect_rounded_pp": 0.0,
+        "ticker": "TATN",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      },
+      {
+        "WR_intermediate": 60.0,
+        "WR_intermediate_exact": 60.0,
+        "WR_new": 60.0,
+        "WR_new_exact": 60.0,
+        "WR_old": 57.1,
+        "WR_old_exact": 57.142857142857146,
+        "added": 0,
+        "added_profit": 0,
+        "common": 70,
+        "common_profit_new": 42,
+        "common_profit_old": 40,
+        "common_profit_transitions": {
+          "False->False": 28,
+          "False->True": 2,
+          "True->False": 0,
+          "True->True": 40
+        },
+        "days": 1085,
+        "new_active": 70,
+        "old_active": 70,
+        "population_effect_exact_pp": 0.0,
+        "population_effect_rounded_pp": 0.0,
+        "removed": 0,
+        "removed_profit": 0,
+        "rounding_residual_pp": 0.04285714285714448,
+        "sign_effect_exact_pp": 2.857142857142854,
+        "sign_effect_rounded_pp": 2.8999999999999986,
+        "ticker": "VTBR",
+        "zero_old_active_convention": "old and intermediate WR=0; all new-rate effect assigned to added population"
+      }
+    ],
+    "population_effect_exact_mean17_pp": 0.4123962907797659,
+    "population_effect_rounded_mean17_pp": 0.4117647058823521,
+    "removed_ticker_days": 0,
+    "rounding_residual_mean17_pp": -0.0016066781728830105,
+    "sign_effect_exact_mean17_pp": 1.1833280344519403,
+    "sign_effect_rounded_mean17_pp": 1.182352941176471
+  },
+  "new_models": 0,
+  "scope": {
+    "A_metadata_manifest_sha256": "143a9fa3d19cf712f53dd2c4b0c9d4e039003ac836befd3c19a4ebcc0e1f3f85",
+    "B_addendum_sha256": "1ff697c3ca65739d0ae1d70bf8ba470991cfa549ecc891d672decb3e6282506f",
+    "B_definitions_sha256": "c479571450b045ac32f8f67097f932c354a01d2aa0cb13211da98ec5cd65eb8b",
+    "B_input_sha256": "fe4a3350f7fb891914384218e5e864ea48661e50b4c4d1330893f717f0cbce49",
+    "B_input_supplement_sha256": "f46910f0a76aeaa14c407d2239d0efc95d08506df979f6c2206ba0474c3d16ae",
+    "C_sidecar_proof_sha256": "a50d690d5e53ad6c610b24e8e8157811387c5cd6f3bbf82f3268a526709ba087"
+  },
+  "status": "PASS_INDEPENDENT_RETRO_D_KEY_CHECKS",
+  "synthetic_tests_passed": 14
+}

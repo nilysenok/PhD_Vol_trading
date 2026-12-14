@@ -1,0 +1,11 @@
+period,field,max_abs_error
+TRAIN,pos,0
+TRAIN,g_close,0
+TRAIN,g_next,0
+TRAIN,cost,0
+TRAIN,entries,0
+MAIN,pos,0
+MAIN,g_close,0
+MAIN,g_next,0
+MAIN,cost,0
+MAIN,entries,0

@@ -1,0 +1,12 @@
+{
+  "kind": "EXACT_ONE_FIELD_METADATA_DELTA_CONFIRMED_BY_HASH_EQUIVALENCE_NOT_RECONSTRUCTED_ORIGINAL_FILE",
+  "old_known_file_sha256": "6693f4d92ac2a27d8a10dca7f8f9ed16dc69a0f17a4af861ca2dbe32524d6b23",
+  "new_frozen_file_sha256": "645b6ebde18a0609d829d2cdf98cd7f4e9e344f7ef179d0977f1dad4ef4ab394",
+  "json_field": "future_corrected_reproducer.sha256",
+  "old_value": "7181003c86efc5f37da0052d2708540b7081fb2e81f761af7dd5d8771904eaea",
+  "new_value": "b9f5ae3765d9f127d35dc2efe5b02c3f6e216a3a965e47fb99688239b6e1f774",
+  "old_hash_matched_by_only_in_memory_literal_substitution": true,
+  "original_old_bytes_not_retained": true,
+  "actual_executed": false,
+  "financial_numeric_artifacts_unchanged": true
+}

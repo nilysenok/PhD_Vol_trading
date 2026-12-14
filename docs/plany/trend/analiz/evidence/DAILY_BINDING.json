@@ -1,0 +1,60 @@
+{
+  "A128": {
+    "TAPE_to_saved_max_errors": {
+      "cost": 4.336808689942018e-19,
+      "entries": 0.0,
+      "g_close": 5.551115123125783e-17,
+      "g_next": 5.551115123125783e-17,
+      "pos": 8.881784197001252e-16,
+      "scale": 0.0
+    },
+    "episode_residual_pp": -1.4210854715202004e-14,
+    "episodes_sum_net_pp": 80.28368148391777,
+    "max_bar_gap_intraday_div_residual": 2.4147350785597155e-15,
+    "original_replay_to_saved": {
+      "cost": 4.336808689942018e-19,
+      "entries": 0.0,
+      "g_close": 0.0,
+      "g_next": 0.0,
+      "pos": 0.0,
+      "scale": 0.0
+    },
+    "saved_rows": 18480,
+    "saved_sum_net_pp": 80.28368148391779
+  },
+  "S3h": {
+    "TAPE_to_saved_max_errors": {
+      "cost": 0.0,
+      "entries": 0.0,
+      "g_close": 1.1102230246251565e-16,
+      "g_next": 1.1102230246251565e-16,
+      "pos": 8.881784197001252e-16,
+      "scale": 0.0
+    },
+    "episode_residual_pp": 2.842170943040401e-14,
+    "episodes_sum_net_pp": 68.4943600675917,
+    "max_bar_gap_intraday_div_residual": 1.734723475976807e-15,
+    "original_replay_to_saved": {
+      "cost": 0.0,
+      "entries": 0.0,
+      "g_close": 0.0,
+      "g_next": 0.0,
+      "pos": 8.881784197001252e-16,
+      "scale": 0.0
+    },
+    "saved_rows": 18480,
+    "saved_sum_net_pp": 68.49436006759167
+  },
+  "S4_131": {
+    "date_normalization": "exact naive midnight datetime64[ms]\u2192[ns] only; no row removal/innerjoin",
+    "max_errors": {
+      "cost": 8.673617379884035e-19,
+      "entries": 8.881784197001252e-16,
+      "g_close": 1.1102230246251565e-16,
+      "g_next": 1.1102230246251565e-16,
+      "pos": 8.881784197001252e-16
+    },
+    "saved_sum_net_pp": 72.42413387303372,
+    "weighted_trade_net_pp": 72.42413387303372
+  }
+}

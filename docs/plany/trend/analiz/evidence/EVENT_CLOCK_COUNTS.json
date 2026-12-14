@@ -1,0 +1,47 @@
+{
+  "A128": {
+    "accounting_day_fill_counts": {
+      "entry": 98,
+      "exit": 98,
+      "resize_down": 35,
+      "resize_up": 44
+    },
+    "clock": "native events at own sourceclose versus cash p-delta/E/C oneownbar later; joint counts retain bothaccounts",
+    "native_event_day_counts": {
+      "entry": 98,
+      "exit": 98,
+      "resize_down": 35,
+      "resize_up": 44
+    }
+  },
+  "S3h": {
+    "accounting_day_fill_counts": {
+      "entry": 116,
+      "exit": 117,
+      "resize_down": 0,
+      "resize_up": 0
+    },
+    "clock": "native events at own sourceclose versus cash p-delta/E/C oneownbar later; joint counts retain bothaccounts",
+    "native_event_day_counts": {
+      "entry": 117,
+      "exit": 117,
+      "resize_down": 0,
+      "resize_up": 0
+    }
+  },
+  "S4_131": {
+    "accounting_day_fill_counts": {
+      "entry": 214,
+      "exit": 215,
+      "resize_down": 35,
+      "resize_up": 44
+    },
+    "clock": "native events at own sourceclose versus cash p-delta/E/C oneownbar later; joint counts retain bothaccounts",
+    "native_event_day_counts": {
+      "entry": 215,
+      "exit": 215,
+      "resize_down": 35,
+      "resize_up": 44
+    }
+  }
+}

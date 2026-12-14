@@ -1,0 +1,568 @@
+{
+  "status": "PASS_INDEPENDENT_RETRO131_BAR_ACCOUNTING",
+  "input_profile_sha256": "4e8f02980ea5751bf777356efe34a356ebd3ef4f46f1e0e913365140374074f7",
+  "rows": 609960,
+  "MAIN_daily_rows_per_book": 18480,
+  "checks": {
+    "max_s_p_pp_diff": 0.0,
+    "max_gap_decomposition_diff": 2.57519700008757e-15
+  },
+  "daily_max_abs_errors": {
+    "S3h": {
+      "P": 8.881784197001252e-16,
+      "G": 1.1102230246251565e-16,
+      "Gn": 1.1102230246251565e-16,
+      "C": 0.0,
+      "E": 0.0
+    },
+    "A128": {
+      "P": 8.881784197001252e-16,
+      "G": 5.551115123125783e-17,
+      "Gn": 5.551115123125783e-17,
+      "C": 4.336808689942018e-19,
+      "E": 0.0
+    }
+  },
+  "outer131_max_abs_errors": {
+    "P": 8.881784197001252e-16,
+    "G": 1.1102230246251565e-16,
+    "Gn": 1.1102230246251565e-16,
+    "C": 1.0842021724855044e-19,
+    "E": 0.0
+  },
+  "books": {
+    "S3h": {
+      "observed_trade_episode_fragments": 118,
+      "native_entry_events_in_MAIN": 117,
+      "native_exit_events_in_MAIN": 117,
+      "native_resize_events_in_MAIN": 0,
+      "entries_with_money_bar_in_MAIN": 116,
+      "tail_target_events_pending_legacy_accounting": 1,
+      "entrymass_native": 657.3333333333334,
+      "left_censored": 2,
+      "right_censored": 1,
+      "winner_fragments": 64,
+      "median_active_bars": 74.5,
+      "net_portfolio": 0.6849436006759169,
+      "fee_portfolio": 0.03883333333333333,
+      "gap_portfolio": 0.42690752196525983,
+      "intraday_portfolio": 0.07594871384403774,
+      "div_portfolio": 0.22092069819995042,
+      "top5pct_count": 6,
+      "top5pct_net_portfolio": 0.4208789795584022,
+      "top5pct_share_of_net": 0.6144724604231209,
+      "physical_UTC_fill_certified": false
+    },
+    "A128": {
+      "observed_trade_episode_fragments": 100,
+      "native_entry_events_in_MAIN": 98,
+      "native_exit_events_in_MAIN": 98,
+      "native_resize_events_in_MAIN": 79,
+      "entries_with_money_bar_in_MAIN": 98,
+      "tail_target_events_pending_legacy_accounting": 0,
+      "entrymass_native": 463.72222222222223,
+      "left_censored": 2,
+      "right_censored": 2,
+      "winner_fragments": 49,
+      "median_active_bars": 34.0,
+      "net_portfolio": 0.8028368148391777,
+      "fee_portfolio": 0.031138888888888893,
+      "gap_portfolio": 0.35130919086156287,
+      "intraday_portfolio": 0.3016891910295971,
+      "div_portfolio": 0.18097732183690812,
+      "top5pct_count": 5,
+      "top5pct_net_portfolio": 0.5255129759485231,
+      "top5pct_share_of_net": 0.6545701022116088,
+      "physical_UTC_fill_certified": false
+    }
+  },
+  "completed_only": {
+    "S3h": {
+      "completed_fully_inside": 115,
+      "top5_count": 6,
+      "net_portfolio": 0.6737191484536926,
+      "positive_net_gains": 1.139250376279415,
+      "top5_net": 0.4208789795584022,
+      "top5_share_positive_net_gains": 0.36943501474444673,
+      "top5_share_total_net": 0.6247098372139127,
+      "remaining_net": 0.25284016889529043,
+      "remaining_positive_gains": 0.7183713967210128,
+      "wins": 62,
+      "losses": 53,
+      "median_native_bars": 79.0,
+      "median_own_sessions": 9.0,
+      "entry_one_native_bar_pct_median": -0.01431946734028385,
+      "exit_to_peak_native_close_pct_median": -3.128513749703437,
+      "postexit_one_native_bar_pct_median": -0.04177400325317007,
+      "close_price_capture_ratio_median": 0.07001146279346424,
+      "top": [
+        {
+          "book": "S3h",
+          "ticker": "LSRG",
+          "entry_bar": 20011,
+          "exit_bar": 20327.0,
+          "contrib": 0.13253527082732483
+        },
+        {
+          "book": "S3h",
+          "ticker": "SBER",
+          "entry_bar": 19604,
+          "exit_bar": 19820.0,
+          "contrib": 0.08708150371972066
+        },
+        {
+          "book": "S3h",
+          "ticker": "NVTK",
+          "entry_bar": 24029,
+          "exit_bar": 24199.0,
+          "contrib": 0.055308883377494684
+        },
+        {
+          "book": "S3h",
+          "ticker": "MGNT",
+          "entry_bar": 21455,
+          "exit_bar": 21637.0,
+          "contrib": 0.04922245833155899
+        },
+        {
+          "book": "S3h",
+          "ticker": "MOEX",
+          "entry_bar": 20867,
+          "exit_bar": 21250.0,
+          "contrib": 0.04869785263704805
+        },
+        {
+          "book": "S3h",
+          "ticker": "ALRS",
+          "entry_bar": 20378,
+          "exit_bar": 20674.0,
+          "contrib": 0.04803301066525499
+        }
+      ]
+    },
+    "A128": {
+      "completed_fully_inside": 96,
+      "top5_count": 5,
+      "net_portfolio": 0.7274641129204944,
+      "positive_net_gains": 1.052852251004069,
+      "top5_net": 0.5191401188766842,
+      "top5_share_positive_net_gains": 0.4930797444575895,
+      "top5_share_total_net": 0.7136298679979307,
+      "remaining_net": 0.2083239940438102,
+      "remaining_positive_gains": 0.5337121321273848,
+      "wins": 46,
+      "losses": 50,
+      "median_native_bars": 35.5,
+      "median_own_sessions": 13.0,
+      "entry_one_native_bar_pct_median": 0.07970660166943117,
+      "exit_to_peak_native_close_pct_median": -3.8450144298041486,
+      "postexit_one_native_bar_pct_median": -0.06944189327920969,
+      "close_price_capture_ratio_median": -0.06322568150591722,
+      "top": [
+        {
+          "book": "A128",
+          "ticker": "MTLR",
+          "entry_bar": 6537,
+          "exit_bar": 6663.0,
+          "contrib": 0.1544006329406662
+        },
+        {
+          "book": "A128",
+          "ticker": "SBER",
+          "entry_bar": 6533,
+          "exit_bar": 6605.0,
+          "contrib": 0.12640972185343125
+        },
+        {
+          "book": "A128",
+          "ticker": "TATN",
+          "entry_bar": 6839,
+          "exit_bar": 7007.0,
+          "contrib": 0.10292710616296741
+        },
+        {
+          "book": "A128",
+          "ticker": "MOEX",
+          "entry_bar": 6923,
+          "exit_bar": 7079.0,
+          "contrib": 0.07556281838547009
+        },
+        {
+          "book": "A128",
+          "ticker": "LKOH",
+          "entry_bar": 6854,
+          "exit_bar": 6923.0,
+          "contrib": 0.0598398395341493
+        }
+      ]
+    },
+    "S4_131": {
+      "completed_fully_inside": 211,
+      "top5_count": 11,
+      "net_portfolio": 0.6916341366092932,
+      "positive_net_gains": 1.110451001187633,
+      "top5_net": 0.4706273048103437,
+      "top5_share_positive_net_gains": 0.42381636317766874,
+      "top5_share_total_net": 0.6804570218548985,
+      "remaining_net": 0.22100683179894948,
+      "remaining_positive_gains": 0.6398236963772892,
+      "wins": 108,
+      "losses": 103,
+      "median_native_bars": 51.0,
+      "median_own_sessions": 11.0,
+      "entry_one_native_bar_pct_median": 0.0,
+      "exit_to_peak_native_close_pct_median": -3.623729156689696,
+      "postexit_one_native_bar_pct_median": -0.048969199352782544,
+      "close_price_capture_ratio_median": 0.01793935121095815,
+      "top": [
+        {
+          "book": "S3h",
+          "ticker": "LSRG",
+          "entry_bar": 20011,
+          "exit_bar": 20327.0,
+          "contrib": 0.08835684721821654
+        },
+        {
+          "book": "S3h",
+          "ticker": "SBER",
+          "entry_bar": 19604,
+          "exit_bar": 19820.0,
+          "contrib": 0.058054335813147104
+        },
+        {
+          "book": "A128",
+          "ticker": "MTLR",
+          "entry_bar": 6537,
+          "exit_bar": 6663.0,
+          "contrib": 0.05146687764688873
+        },
+        {
+          "book": "A128",
+          "ticker": "SBER",
+          "entry_bar": 6533,
+          "exit_bar": 6605.0,
+          "contrib": 0.042136573951143744
+        },
+        {
+          "book": "S3h",
+          "ticker": "NVTK",
+          "entry_bar": 24029,
+          "exit_bar": 24199.0,
+          "contrib": 0.03687258891832979
+        },
+        {
+          "book": "A128",
+          "ticker": "TATN",
+          "entry_bar": 6839,
+          "exit_bar": 7007.0,
+          "contrib": 0.034309035387655805
+        },
+        {
+          "book": "S3h",
+          "ticker": "MGNT",
+          "entry_bar": 21455,
+          "exit_bar": 21637.0,
+          "contrib": 0.032814972221039324
+        },
+        {
+          "book": "S3h",
+          "ticker": "MOEX",
+          "entry_bar": 20867,
+          "exit_bar": 21250.0,
+          "contrib": 0.03246523509136537
+        },
+        {
+          "book": "S3h",
+          "ticker": "ALRS",
+          "entry_bar": 20378,
+          "exit_bar": 20674.0,
+          "contrib": 0.03202200711016999
+        },
+        {
+          "book": "S3h",
+          "ticker": "LKOH",
+          "entry_bar": 20567,
+          "exit_bar": 20774.0,
+          "contrib": 0.031388433482715195
+        },
+        {
+          "book": "S3h",
+          "ticker": "IRAO",
+          "entry_bar": 26526,
+          "exit_bar": 26742.0,
+          "contrib": 0.030740397969672102
+        }
+      ]
+    }
+  },
+  "duration_buckets_completed": {
+    "S3h": {
+      "<=5": {
+        "completed": 35,
+        "net_portfolio": -0.15110652312665765,
+        "positive_net_gains": 0.028020194595933943,
+        "wins": 12,
+        "fees_portfolio": 0.011666666666666669
+      },
+      "6-20": {
+        "completed": 60,
+        "net_portfolio": 0.11051816948620259,
+        "positive_net_gains": 0.38855097420912327,
+        "wins": 32,
+        "fees_portfolio": 0.020000000000000004
+      },
+      ">20": {
+        "completed": 20,
+        "net_portfolio": 0.7143075020941477,
+        "positive_net_gains": 0.7226792074743578,
+        "wins": 18,
+        "fees_portfolio": 0.006666666666666668
+      }
+    },
+    "A128": {
+      "<=5": {
+        "completed": 18,
+        "net_portfolio": -0.04481303306421165,
+        "positive_net_gains": 0.03526156270790774,
+        "wins": 6,
+        "fees_portfolio": 0.004805555555555556
+      },
+      "6-20": {
+        "completed": 52,
+        "net_portfolio": -0.08013766883716633,
+        "positive_net_gains": 0.1589834263165735,
+        "wins": 17,
+        "fees_portfolio": 0.01663888888888889
+      },
+      ">20": {
+        "completed": 26,
+        "net_portfolio": 0.8524148148218723,
+        "positive_net_gains": 0.8586072619795877,
+        "wins": 23,
+        "fees_portfolio": 0.009027777777777779
+      }
+    },
+    "S4_131": {
+      "<=5": {
+        "completed": 53,
+        "net_portfolio": -0.11567535977250899,
+        "positive_net_gains": 0.030433983966591877,
+        "wins": 18,
+        "fees_portfolio": 0.00937962962962963
+      },
+      "6-20": {
+        "completed": 112,
+        "net_portfolio": 0.046966223378412955,
+        "positive_net_gains": 0.31202845824494,
+        "wins": 49,
+        "fees_portfolio": 0.01887962962962963
+      },
+      ">20": {
+        "completed": 46,
+        "net_portfolio": 0.7603432730033892,
+        "positive_net_gains": 0.7679885589761011,
+        "wins": 41,
+        "fees_portfolio": 0.007453703703703705
+      }
+    }
+  },
+  "gap_H1_resolution": {
+    "membership_groups_verified": 152418,
+    "books": {
+      "S3h": {
+        "overnight": 0.41499393217093894,
+        "inter_H1": 0.011913589794320908,
+        "H1_body": 0.07594871384403776,
+        "div": 0.22092069819995042,
+        "next_overnight": 0.37477950449571756,
+        "next_inter_H1": 0.009826598083439183
+      },
+      "A128": {
+        "overnight": 0.33910987740251697,
+        "inter_H1": -0.004446934923925401,
+        "H1_body": 0.3183354394125635,
+        "div": 0.18097732183690812,
+        "native_same_session_gap": 0.012199313459045878,
+        "internal_H1_gap_in_H4": -0.01664624838297128,
+        "next_overnight": 0.3378823146091494,
+        "next_inter_H1": -0.004051619863368434
+      },
+      "S4_131": {
+        "overnight": 0.3896992472481316,
+        "inter_H1": 0.006460081554905471,
+        "H1_body": 0.15674428903354634,
+        "div": 0.20760623941226963,
+        "next_overnight": 0.36248044120019485,
+        "next_inter_H1": 0.00520052543450331
+      }
+    },
+    "unit": "fraction of full strategy capital, additive over MAIN",
+    "clock": "Observed own-session change vs SAME-session H1 close-to-open; H4 internal H1 gaps included. Source labels do not certify physical UTC closes."
+  },
+  "next_close_changes": {
+    "direction": "NEXT_MINUS_CLOSE, same signal/position schedule and same legacyfee; no repricing/selection",
+    "books": {
+      "S3h": {
+        "entry": {
+          "gap": 0.004553680190144772,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.004553680190144772,
+          "rows": 116
+        },
+        "exit": {
+          "gap": -0.04685509957624788,
+          "div": 0.020716069875977412,
+          "net_NEXT_minus_CLOSE": -0.026139029700270468,
+          "rows": 117
+        },
+        "resize_up": {
+          "gap": 0.0,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.0,
+          "rows": 0
+        },
+        "resize_down": {
+          "gap": 0.0,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.0,
+          "rows": 0
+        },
+        "unchanged": {
+          "gap": 0.0,
+          "div": -0.001769994103479471,
+          "net_NEXT_minus_CLOSE": -0.001769994103479471,
+          "rows": 165558
+        }
+      },
+      "A128": {
+        "entry": {
+          "gap": -0.005974694697290256,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": -0.005974694697290256,
+          "rows": 98
+        },
+        "exit": {
+          "gap": 0.0016487103304570307,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.0016487103304570307,
+          "rows": 98
+        },
+        "resize_up": {
+          "gap": 0.0011221309947986007,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.0011221309947986007,
+          "rows": 44
+        },
+        "resize_down": {
+          "gap": 0.002371605639223984,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.002371605639223984,
+          "rows": 35
+        },
+        "unchanged": {
+          "gap": 0.0,
+          "div": 0.0008527750033560706,
+          "net_NEXT_minus_CLOSE": 0.0008527750033560706,
+          "rows": 54940
+        }
+      },
+      "S4_131": {
+        "entry": {
+          "gap": 0.001044221894333096,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.001044221894333096,
+          "rows": 214
+        },
+        "exit": {
+          "gap": -0.030687162940679573,
+          "div": 0.013810713250651608,
+          "net_NEXT_minus_CLOSE": -0.016876449690027967,
+          "rows": 215
+        },
+        "resize_up": {
+          "gap": 0.00037404366493286697,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.00037404366493286697,
+          "rows": 44
+        },
+        "resize_down": {
+          "gap": 0.0007905352130746613,
+          "div": 0.0,
+          "net_NEXT_minus_CLOSE": 0.0007905352130746613,
+          "rows": 35
+        },
+        "unchanged": {
+          "gap": 0.0,
+          "div": -0.0008957377345342906,
+          "net_NEXT_minus_CLOSE": -0.0008957377345342906,
+          "rows": 220498
+        }
+      }
+    }
+  },
+  "outer131_net": 0.7242413387303372,
+  "old131_daily_net": 0.7242413387303372,
+  "model_replays_by_E": 0,
+  "original_RAW_reads_by_E": 0,
+  "ROOT_writes": false,
+  "limits": "Checks the supplied authenticated fixed-model replay accounting, not an independent second signal reconstruction. Native source-event labels are not broker fills/physicalUTCclose certification. True entries/exits/resizes and money episodes are distinct from daily exposure and weightedentrymass.",
+  "C_dynamic_read_counts": "UNKNOWN_IF_NOT_PERSISTED_BY_C",
+  "input_refs": {
+    "tape": {
+      "path": "/tmp/retroC/TAPE.parquet",
+      "sha256": "1a0c141556589e93c8213238d3924bd848bcff62c122fa37b7bc04cb1a1d9fe8"
+    },
+    "C_replay_source": {
+      "path": "/tmp/retroC/replay_fixed.py",
+      "sha256": "5bad2f6d0c0591b3e083490f63870e2281212d1f60c2147ad6a52529f75012fa"
+    },
+    "S3h": {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.parquet",
+      "sha256": "5b6ee7b095ef061165ec9d299c5231dc4efd24c0a2512646c1a8db1f5e77e742"
+    },
+    "A128": {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/128/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.parquet",
+      "sha256": "bf9d885ba5b3976c667d3e59d8bad14d3076677f290826b4210956052a9c6fbc"
+    },
+    "S4_131": {
+      "path": "/tmp/ROUND50_A2_ACTUAL/S4.parquet",
+      "sha256": "bc9218affa45efd9c52829694e8a1ebe622348fc6d1383512668e1d9d9cb3339"
+    },
+    "opening131_result": {
+      "path": "/tmp/ROUND50_A2_ACTUAL/RESULT.json",
+      "sha256": "5c4015f507758176b7bfd715576fe0ad3606dfa20ba85c2e1a62e8feccac2872"
+    },
+    "opening131_parent_check": {
+      "path": "/tmp/round50_parent_main_crosscheck.json",
+      "sha256": "e29b47e50e04230ddb518c9223fb7e181ca1a255dc38014a4dc02c2f009a2266"
+    },
+    "C_finalization": {
+      "path": "/tmp/retroC/REPLAY_FINALIZATION.json",
+      "sha256": "645b6ebde18a0609d829d2cdf98cd7f4e9e344f7ef179d0977f1dad4ef4ab394"
+    },
+    "C_summary": {
+      "path": "/tmp/retroC/SUMMARY.json",
+      "sha256": "9b33834048ee5091c342b19dc6d5d83c3a580c6e0092c3a5efac1a49ad377c19"
+    },
+    "C_next": {
+      "path": "/tmp/retroC/NEXT_OPEN_ATTRIBUTION.json",
+      "sha256": "0420628f54647216de8a0304b7c9214803f652fe087f0c789ac539c75f01e798"
+    },
+    "C_buckets": {
+      "path": "/tmp/retroC/DURATION_BUCKETS.json",
+      "sha256": "3b6c75a23db47e9cbb52bb30628aadaa6b63ea740c7eb2f24cff6ec3f9b88ea2"
+    },
+    "C_episodes": {
+      "path": "/tmp/retroC/MODEL_TRADE_EPISODES.csv",
+      "sha256": "03e953da9267682be22db3e6824714cbf534967e2bf120445d949ccabea84aa5"
+    },
+    "C_daily_binding": {
+      "path": "/tmp/retroC/DAILY_BINDING.json",
+      "sha256": "bff22905ea1b83e6641d16c06aa63c0a7f6b9ea36e427cece9b6ed5ce38ff271"
+    },
+    "C_delivery": {
+      "path": "/tmp/retroC/DELIVERY_MANIFEST.json",
+      "sha256": "aa326b375e92707f23c89f8d11f2209cd9318dd9106912cb0b1ffcda834a89e6"
+    }
+  }
+}

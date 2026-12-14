@@ -1,0 +1,3 @@
+period,days,S3_negative,S4_negative,joint_negative,either_negative,corr_noRF,P_S4negative_if_S3negative
+TRAIN,1765,759,779,708,830,0.960252441875925,0.932806324110672
+MAIN,1089,352,376,332,396,0.964350476536403,0.943181818181818
