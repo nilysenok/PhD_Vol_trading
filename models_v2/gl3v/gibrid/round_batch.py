@@ -37,6 +37,9 @@ def batch(n,check,only=None):
     guard(n,check,only)
     module = importlib.import_module(f'.krug{n}_{n+2}',__package__)
     start = monotonic()
+    if n>=366:
+        # Любой ненулевой код прекращает запуск до чтения оценочных прогнозов.
+        module.preflight()
     module.warmup()
     print('cache',round(monotonic()-start,2),flush=True)
 
