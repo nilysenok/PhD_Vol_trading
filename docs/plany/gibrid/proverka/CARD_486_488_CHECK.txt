@@ -1,0 +1,4 @@
+PASS card matches Git
+0a5fe714896948afac9c81acebacea74c2d5661a
+sha256 5fb3779b7ed44649b1d36412dcabdd718eed378574f2c51390d44834bd1a3781
+Parent explicit488 binary64 order U=w*K+(1-w)*L;a=(U-K)/F;b=((M-1)*U)/F;c=(F-M*U)/F;individual compression; exact ties.

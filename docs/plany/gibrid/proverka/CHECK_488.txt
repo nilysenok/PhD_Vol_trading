@@ -1,0 +1,17 @@
+PASS 488 full 1
+PASS 488 T2019 1
+PASS 488 extended 1
+PASS 488 full 5
+PASS 488 T2019 5
+PASS 488 extended 5
+PASS 488 full 22
+PASS 488 T2019 22
+PASS 488 extended 22
+488 36 registered metrics; 18 opening rows: PASS
+488 12784731 comparisons; max 2.220446049250313e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+488 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+488 h1 RMSE compared with all3 original108 rows on identical keys PASS
+488 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+488 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+488 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 488 novelty without second compression

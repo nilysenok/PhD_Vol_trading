@@ -1,0 +1,34 @@
+PASS 486 full 1
+PASS 486 T2019 1
+PASS 486 extended 1
+PASS 486 full 5
+PASS 486 T2019 5
+PASS 486 extended 5
+PASS 486 full 22
+PASS 486 T2019 22
+PASS 486 extended 22
+486 36 registered metrics; 18 opening rows: PASS
+486 12784731 comparisons; max 3.3306690738754696e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+486 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+486 h1 RMSE compared with all3 original108 rows on identical keys PASS
+486 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+486 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+486 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 486 novelty without second compression
+PASS 487 full 1
+PASS 487 T2019 1
+PASS 487 extended 1
+PASS 487 full 5
+PASS 487 T2019 5
+PASS 487 extended 5
+PASS 487 full 22
+PASS 487 T2019 22
+PASS 487 extended 22
+487 36 registered metrics; 18 opening rows: PASS
+487 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+487 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+487 h1 RMSE compared with all3 original108 rows on identical keys PASS
+487 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+487 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+487 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 487 novelty without second compression

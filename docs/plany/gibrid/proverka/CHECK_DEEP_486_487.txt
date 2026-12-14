@@ -1,0 +1,2 @@
+{"round": 486, "status": "PASS", "summaries": 18, "groups": 1722, "joint": 0, "scalar_comparisons": 14100, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+{"round": 487, "status": "PASS", "summaries": 18, "groups": 1722, "joint": 0, "scalar_comparisons": 14100, "maximum_difference": 8.881784197001252e-16, "diagnostic_openings": 0, "new_forecasts": 0}
