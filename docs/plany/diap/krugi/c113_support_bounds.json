@@ -1,0 +1,77 @@
+{
+  "result": {
+    "fit": 0,
+    "ledger": "a9812abff251f8cd14b0af08773c6d6e4c05f0f4088bbf4ca3e6574a6f843a14",
+    "teacher": 0,
+    "upper_bounds": {
+      "S5_1": {
+        "N": 1906,
+        "counts": {
+          "MISSING": 2176,
+          "OPEN": 16,
+          "SELECTED": 1906,
+          "UNFILLED": 5,
+          "WARMUP": 334
+        },
+        "status": "VALID"
+      },
+      "S6_1": {
+        "N": 1916,
+        "counts": {
+          "MISSING": 2175,
+          "OPEN": 16,
+          "SELECTED": 1916,
+          "WARMUP": 330
+        },
+        "status": "VALID"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "S5_1_independent",
+      "status": "START"
+    },
+    {
+      "name": "S5_1_independent",
+      "sha256": "8b6c8c0333deabc85a92ed0fc507d1a08202ed317f1da8ba49b1773b53352653",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "S5_1_author",
+      "status": "START"
+    },
+    {
+      "name": "S5_1_author",
+      "sha256": "89dbbcc72e280fbc39ddf6f65b00caaa0cb8e26d1d143fa8fe8fa26939baaee7",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "S6_1_independent",
+      "status": "START"
+    },
+    {
+      "name": "S6_1_independent",
+      "sha256": "cebfc4f65de95b70acf81b804c04db6c0c81b9edcee3b36f84d4774331fb7507",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "S6_1_author",
+      "status": "START"
+    },
+    {
+      "name": "S6_1_author",
+      "sha256": "5ae86ea6e6597736d7460754d947f829cd9f8619c71946e47019ad9902140fab",
+      "status": "SUCCESS"
+    }
+  ],
+  "files": {
+    "result.json": "ee66fcffc19abc45be383fc81742a2de617cad00e975b343c3a4fa1a0378d000",
+    "authority.json": "a322e3b4217db94f5c72cf6a6958ccabb9d7d975f9942cef8750eb6bb5f367b7",
+    "S5_1_author.json": "89dbbcc72e280fbc39ddf6f65b00caaa0cb8e26d1d143fa8fe8fa26939baaee7",
+    "S6_1_author.json": "5ae86ea6e6597736d7460754d947f829cd9f8619c71946e47019ad9902140fab",
+    "lifecycle.jsonl": "a9812abff251f8cd14b0af08773c6d6e4c05f0f4088bbf4ca3e6574a6f843a14",
+    "S6_1_independent.json": "cebfc4f65de95b70acf81b804c04db6c0c81b9edcee3b36f84d4774331fb7507",
+    "S5_1_independent.json": "8b6c8c0333deabc85a92ed0fc507d1a08202ed317f1da8ba49b1773b53352653"
+  }
+}
