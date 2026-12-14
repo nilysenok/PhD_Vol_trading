@@ -9,16 +9,17 @@ def close(x,y,label):
     np.testing.assert_allclose(np.asarray(x,float),np.asarray(y,float),rtol=1e-10,atol=1e-10,err_msg=label)
 
 
-def main():
-    own=pd.read_csv(a.OUT/'SUMMARY.csv').set_index(['rule','h','period'])
-    lags=pd.read_csv(a.OUT/'LAGS.csv').set_index(['rule','h','period','j'])
-    contributions=pd.read_csv(a.OUT/'CONTRIBUTIONS.csv').rename(columns={'kind':'axis','d':'delta'}).set_index(['rule','h','period','axis','key'])
+def main(rounds=None):
+    suffix='' if rounds is None else '_'+str(rounds[0])
+    own=pd.read_csv(a.OUT/f'SUMMARY{suffix}.csv').set_index(['rule','h','period'])
+    lags=pd.read_csv(a.OUT/f'LAGS{suffix}.csv').set_index(['rule','h','period','j'])
+    contributions=pd.read_csv(a.OUT/f'CONTRIBUTIONS{suffix}.csv').rename(columns={'kind':'axis','d':'delta'}).set_index(['rule','h','period','axis','key'])
     checks=0
     mapping={'T':'T','lag':'lag','mean_d':'mean_d','lrv':'lrv','dm':'dm','p2':'p2','dm_hln':'dm_hln','p2_hln':'p2_hln',
         'exceed':'bootstrap_count','p_boot':'p_boot','total':'sum_d','positive_days':'positive_fraction',
         'positive_years':'positive_years','positive_tickers':'positive_papers','max_share':'max_abs_share','net_of_best':'sum_without_largest_positive'}
     exact=('T','lag','exceed','positive_years','positive_tickers')
-    for n in (152,510):
+    for n in ((152,510) if rounds is None else rounds):
         root=a.DOC/f'g006/significance/r{n}'
         s=pd.read_csv(root/'summary.csv').set_index(['rule','h','period']).sort_index()
         q=own.loc[s.index]
@@ -45,4 +46,7 @@ def main():
     print('PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling')
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--round',type=int,choices=(511,512));args=parser.parse_args()
+    main(None if args.round is None else (args.round,))
