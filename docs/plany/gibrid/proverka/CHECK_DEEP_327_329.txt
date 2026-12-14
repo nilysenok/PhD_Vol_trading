@@ -1,0 +1,3 @@
+{"round": 327, "status": "PASS", "summaries": 18, "groups": 1722, "joint": 0, "scalar_comparisons": 14100, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+{"round": 328, "status": "PASS", "summaries": 18, "groups": 1710, "joint": 0, "scalar_comparisons": 14004, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+{"round": 329, "status": "PASS", "summaries": 18, "groups": 1716, "joint": 18, "scalar_comparisons": 14178, "maximum_difference": 3.552713678800501e-15, "diagnostic_openings": 0, "new_forecasts": 0}

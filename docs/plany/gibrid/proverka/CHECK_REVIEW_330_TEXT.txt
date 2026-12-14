@@ -1,0 +1,5 @@
+1 mean within/date % 78.76852941981052 min within_ticker 0.2221214441239024 min after removing single 0.18507267872552957
+5 mean within/date % 70.32846299546009 min within_ticker 0.3103989604287658 min after removing single 0.28201162113860045
+22 mean within/date % 65.73351062602354 min within_ticker 0.3607313692628248 min after removing single 0.32906837596062777
+h22mean_x1 0.0292947848360288
+last at329 [np.int64(1316), np.int64(1255)]
