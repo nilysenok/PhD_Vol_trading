@@ -1,0 +1,51 @@
+"""Literal independent range-exit/return/terminal-suffix votes, exact binary weights."""
+from fractions import Fraction
+import json,math
+
+
+def threshold(q):
+    if type(q) is not tuple or len(q)!=2 or any(type(v) is not int for v in q) or q not in ((0,1),(-1,10),(1,10)):
+        raise ValueError('Unknown fixed q')
+    return Fraction(*q)
+
+
+def witness(states,mechanism):
+    j=k=l=start=-1;d=count=0
+    if mechanism in (1,2):
+        j=next((x for x,s in enumerate(states) if s),-1)
+        if j>=0:
+            if mechanism==1:d=states[j];count=1
+            else:
+                k=next((x for x in range(j+1,len(states)) if states[x]==0),-1)
+                if k>=0:l=next((x for x in range(k+1,len(states)) if states[x]),-1)
+                if l>=0:d=states[l];count=1
+    elif states[-1]:
+        d=states[-1];start=len(states)-1
+        while start>0 and states[start-1]==d:start-=1
+        count=len(states)-start
+    return j,k,l,start,d,count
+
+
+def statistics(raw,bars,mechanism):
+    if type(mechanism) is not int or mechanism not in (1,2,3):raise ValueError('Unknown mechanism')
+    if len(bars)<2:raise ValueError('Short shape')
+    lows,highs,closes,volumes=([float(raw.iloc[i][name]) for i in bars] for name in ('low','high','close','volume'))
+    if any(not math.isfinite(x) or x<=0 for xs in (lows,highs,closes,volumes) for x in xs):raise ValueError('Bad range/weight')
+    if any(lo>c or c>hi for lo,c,hi in zip(lows,closes,highs)):raise ValueError('Bad geometry')
+    mass=score=Fraction(0);votes=[]
+    for i in range(len(bars)-1):
+        states=[int(c>highs[i])-int(c<lows[i]) for c in closes[i+1:]]
+        j,k,l,start,d,count=witness(states,mechanism)
+        indices=[-1 if x<0 else int(bars[i+1+x]) for x in (j,k,l,start)]
+        votes.append(indices+[d,count]);weight=Fraction(volumes[i])*count
+        mass+=weight;score+=weight*d
+    return dict(M=str(mass),S=str(score),bars=[int(i) for i in bars],votes=votes,
+        lows=[x.hex() for x in lows],highs=[x.hex() for x in highs],closes=[x.hex() for x in closes],weights=[x.hex() for x in volumes])
+
+
+def admitted(stats,q=(0,1)):
+    q=threshold(q);m,s=(Fraction(stats[k]) for k in ('M','S'))
+    return bool(m>0 and s>q*m)
+
+
+def canonical(stats):return json.dumps(stats,sort_keys=True,separators=(',',':'),allow_nan=False)

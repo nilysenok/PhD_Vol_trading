@@ -1,0 +1,31 @@
+"""Native source then upper exit, return and repeated upper exit with terminal support."""
+import pandas as pd
+from c112_independent_fixtures import markets as rate_frames,TICKERS
+from c107_book import prepare_market_boundary
+
+
+def raw(cash=False):
+    plan={d:False for d in pd.bdate_range('2014-10-01',periods=25)}
+    for year in range(2015,2022):
+        dates=pd.bdate_range(f'{year}-01-05',periods=3)
+        plan.update({d:i==1 for i,d in enumerate(dates)});plan[pd.Timestamp(f'{year}-12-30')]=False
+    rows=[]
+    for day,signal in sorted(plan.items()):
+        active=signal and not cash
+        for minute in (600,610,630,660,670,680,690,1060,1070,1080):
+            c=({660:130.,670:140.,680:130.,690:150.,1060:160.,1070:160.,1080:160.}.get(minute,100.) if active else 100.)
+            v=1000. if minute in (600,610,630) else {660:3000.,670:500.,680:2000.,690:1000.,1060:3000.}.get(minute,20.) if active else 20.
+            o=c
+            rows.append(dict(vremya=day+pd.Timedelta(minutes=minute),open=o,high=max(o,c)+1.,low=min(o,c)-1.,
+                close=c,volume=v,div=.0001 if minute==610 else 0.,zapret_div=False))
+    return pd.DataFrame(rows)
+
+
+def markets(cash=False):
+    full,standard,original,sources=rate_frames();outputs=[];basket={t:raw(cash) for t in TICKERS}
+    for template in (full,standard,original):
+        market={k:v for k,v in template.items() if k not in ('setka','dni')}
+        market['bary']={t:b.copy(deep=True) for t,b in basket.items()};outputs.append(prepare_market_boundary(market))
+    sources=dict(sources);joined=pd.concat([b.assign(ticker=t) for t,b in basket.items()],ignore_index=True)
+    sources.update(original_raw=joined.copy(),normalized_raw=joined.copy())
+    return (*outputs,sources)

@@ -1,0 +1,291 @@
+"""Generated C122 independent range-vote, execution, money and saved evidence checks."""
+from pathlib import Path
+from fractions import Fraction
+import sys,json,copy
+import pandas as pd
+import numpy as np
+import pytest
+sys.path[:0]=[str(Path(__file__).resolve().parents[2]/'docs/plany/diap/krugi'),str(Path(__file__).resolve().parents[2]/'scripts/diap')]
+import c122_independent_pipeline as OWN
+import c122_pipeline as AUTHOR
+import c122_independent_math as MATH
+import c122_evening as AMATH
+from c122_independent_fixtures import markets
+ROLES=(OWN,AUTHOR)
+
+
+def points(prices,volumes=None,lows=None,highs=None):
+    n=len(prices);volumes=[1.]*n if volumes is None else volumes
+    return pd.DataFrame(dict(bar=np.arange(n),open=prices,high=prices if highs is None else highs,
+        low=prices if lows is None else lows,close=prices,volume=volumes))
+
+
+def exact_parity(raw,mechanism,q=(0,1)):
+    stats=MATH.statistics(raw,list(range(len(raw))),mechanism)
+    text,reason,accepted=AMATH.statistics(list(raw.itertuples()),q,mechanism)
+    assert MATH.canonical(stats)==text
+    assert MATH.admitted(stats,q)==accepted
+    assert reason==('empty' if stats['M']=='0' else 'accepted' if accepted else 'rejected')
+    return stats,accepted
+
+
+@pytest.mark.parametrize('mechanism',(1,2,3))
+@pytest.mark.parametrize('volumes',((.1,.2,.3,.4),(1.,2.,3.,4.),(2.**-1000,1.,2.**900,.5),(2.**-1000,)*4))
+def test_exact_binaryweights_and_huge_integers(volumes,mechanism):
+    stats,_=exact_parity(points([10.,30.,20.,40.],volumes),mechanism)
+    assert set(stats)=={'M','S','bars','lows','highs','closes','weights','votes'}
+    assert stats['weights']==[v.hex() for v in volumes]
+    assert json.loads(MATH.canonical(stats))==stats
+    assert len(stats['votes'])==3
+    if volumes[0]==2.**-1000:
+        assert max(max(abs(Fraction(stats[k]).numerator).bit_length(),Fraction(stats[k]).denominator.bit_length()) for k in ('M','S'))>64
+
+
+@pytest.mark.parametrize('mechanism,first',((1,[1,-1,-1,-1,1,1]),(2,[1,3,4,-1,-1,1]),(3,[-1,-1,-1,4,-1,2])))
+def test_published_toy_range_votes(mechanism,first):
+    raw=points([10.,12.,8.,11.,8.,8.],[3.,1.,1.,1.,1.,1.],lows=[9.,12.,8.,11.,8.,8.],highs=[11.,12.,8.,11.,8.,8.])
+    stats,_=exact_parity(raw,mechanism);assert stats['votes'][0]==first
+    raw.loc[0,['low','high']]=[7.,13.]
+    stats,_=exact_parity(raw,mechanism);assert stats['votes'][0][-2:]==[0,0]
+
+
+@pytest.mark.parametrize('mechanism',(1,2,3))
+def test_both_boundary_equalities_and_zero_range(mechanism):
+    raw=points([10.,11.,9.,10.],lows=[9.,11.,9.,10.],highs=[11.,11.,9.,10.])
+    stats,_=exact_parity(raw,mechanism);assert stats['votes'][0][-2:]==[0,0]
+    zero,_=exact_parity(points([10.,10.]),mechanism)
+    assert zero['M']==zero['S']=='0' and not MATH.admitted(zero,(-1,10))
+
+
+def test_direct_side_jump_is_not_return_and_incomplete_witness():
+    stats,_=exact_parity(points([10.,12.,8.],lows=[9.,12.,8.],highs=[11.,12.,8.]),2)
+    assert stats['votes'][0]==[1,-1,-1,-1,0,0]
+    stats,_=exact_parity(points([10.,12.,11.],lows=[9.,12.,11.],highs=[11.,12.,11.]),2)
+    assert stats['votes'][0]==[1,2,-1,-1,0,0]
+
+
+def test_terminal_suffix_forgets_prior_run():
+    raw=points([10.,12.,12.,10.,12.],lows=[9.,12.,12.,10.,12.],highs=[11.,12.,12.,10.,12.])
+    stats,_=exact_parity(raw,3);assert stats['votes'][0]==[-1,-1,-1,4,1,1]
+    raw.loc[3,['open','high','low','close']]=12.
+    stats,_=exact_parity(raw,3);assert stats['votes'][0]==[-1,-1,-1,1,1,4]
+
+
+@pytest.mark.parametrize('q',((0,1),(-1,10),(1,10)))
+def test_empty_mass_and_strict_q(q):
+    assert not MATH.admitted(dict(M='0',S='0'),q)
+    x=Fraction(*q);assert not MATH.admitted(dict(M='10',S=str(10*x)),q)
+    assert MATH.admitted(dict(M='10',S=str(10*x+Fraction(1,2))),q)
+
+
+@pytest.fixture(scope='module')
+def market():return markets()[0]
+
+
+def changed(market):
+    value=dict(market);value['bary']={t:b.copy(deep=True) for t,b in market['bary'].items()}
+    return value
+
+
+def tables(role,market,name='C122:S5-1',**options):
+    return role.central_result(market,name,**options)['views']['primary']['tables']
+
+
+def date():return pd.bdate_range('2015-01-05',periods=3)[1]
+
+
+@pytest.mark.parametrize('strategy',('S5','S6'))
+@pytest.mark.parametrize('mechanism',(1,2,3))
+def test_genuine_all_six_native_evening_book_parity(market,strategy,mechanism):
+    name=f'C122:{strategy}-{mechanism}';a=tables(AUTHOR,market,name);b=tables(OWN,market,name)
+    assert len(b['events'])>0 and b['ledger'].x.eq(1).sum()>0 and b['ledger'].x.eq(0).sum()>0
+    for key in ('sources','evening','events','decisions','cancellations'):
+        sort=['ticker','bar'] if key!='cancellations' else ['ticker','bar']
+        pd.testing.assert_frame_equal(a[key].sort_values(sort).reset_index(drop=True),
+            b[key].sort_values(sort).reset_index(drop=True),check_dtype=False)
+    assert b['events'].signal_start.dt.strftime('%H:%M').eq('17:40').all()
+    assert b['events'].signal_time.dt.strftime('%H:%M').eq('17:50').all()
+    assert b['ledger'].loc[b['ledger'].x==1,'timestamp'].dt.strftime('%H:%M').eq('17:50').all()
+    assert b['decisions'].selected.dtype==bool
+    assert b['positions'].loc[b['positions'].vremya.dt.year<2015,'position'].eq(0).all()
+
+
+@pytest.mark.parametrize('role',ROLES)
+@pytest.mark.parametrize('kind',('missing','zero','short'))
+def test_evening_unavailable_no_replacement(market,role,kind):
+    value=changed(market);day=date();b=value['bary']['AFLT'];last=day+pd.Timedelta(minutes=1060)
+    if kind=='missing':value['bary']['AFLT']=b.loc[b.vremya!=last]
+    elif kind=='zero':b.loc[b.vremya==last,'volume']=0.
+    else:
+        # Move the first native source to the final slot; S5 can see it, but U has one point.
+        mask=b.vremya.dt.normalize()==day
+        b.loc[mask & (b.vremya.dt.hour<17),'volume']=0.
+        b.loc[mask & (b.vremya.dt.hour<17),['open','high','low','close']]=[100.,101.,99.,100.]
+        b.loc[b.vremya==last,'volume']=3000.
+    result=tables(role,value)
+    candidates=result['evening'].loc[result['evening'].ticker=='AFLT']
+    if kind!='short':assert candidates.reason.eq(kind).any()
+    else:assert candidates.reason.eq('short').any()
+    assert not result['events'].loc[(result['events'].ticker=='AFLT')&(result['events'].signal_date==day)].shape[0]
+
+
+@pytest.mark.parametrize('role',ROLES)
+def test_v0_actual_open_gap_div_and_no_fee(market,role):
+    value=changed(market);at=date()+pd.Timedelta(minutes=1070);b=value['bary']['AFLT']
+    b.loc[b.vremya==at,['open','high','low','close','volume']]=[50.,51.,49.,50.,0.]
+    result=tables(role,value)
+    row=result['ledger'].loc[(result['ledger'].ticker=='AFLT')&(result['ledger'].timestamp==at)].iloc[0]
+    assert row.price==50. and row.fee==.0005
+    b.loc[b.vremya==at,'zapret_div']=True
+    result=tables(role,value)
+    assert not result['ledger'].loc[(result['ledger'].ticker=='AFLT')&(result['ledger'].timestamp==at)].shape[0]
+    assert result['cancellations'].loc[result['cancellations'].ticker=='AFLT'].shape[0]>=1
+
+
+@pytest.mark.parametrize('role',ROLES)
+def test_first_out_of_window_source_burns_later_ready(market,role):
+    value=changed(market);day=date();b=value['bary']['AFLT']
+    b.loc[b.vremya==day+pd.Timedelta(minutes=630),['open','high','low','close','volume']]=[130.,131.,129.,130.,3000.]
+    result=tables(role,value)
+    source=result['sources'].loc[(result['sources'].ticker=='AFLT')&(result['sources'].signal_date==day)]
+    assert len(source)==1 and source.reason.iloc[0]=='window'
+    row=result['evening'].loc[result['evening'].source_id==source.source_id.iloc[0]].iloc[0]
+    assert row.reason=='window' and row.end_bar==-1 and row.stats=='' and not row.admitted
+
+
+@pytest.mark.parametrize('role',ROLES)
+@pytest.mark.parametrize('minute,field,val',((670,'high',np.nan),(1070,'low',-1.),(1070,'open',-1.)))
+def test_late_error_preserves_known_evening_and_prior_fills(market,role,minute,field,val):
+    value=changed(market);b=value['bary']['AFLT'];stamp=date()+pd.Timedelta(minutes=minute)
+    b.loc[b.vremya==stamp,field]=val
+    with pytest.raises(ValueError) as error:role.central_result(value,'C122:S5-1')
+    partial=error.value.c122_partial
+    assert {'sources','evening','events'}.issubset(partial)
+    if minute==670:assert partial['evening'].empty
+    elif field=='open':assert len(partial['events'])>0 and partial['ledger'].empty
+    else:assert len(partial['events'])>0 and len(partial['ledger'])>0
+
+
+@pytest.mark.parametrize('role',ROLES)
+def test_source_and_evening_future_valid_edit_preserves_past(market,role):
+    value=changed(market)
+    for b in value['bary'].values():b.loc[b.vremya.dt.year>=2021,['open','high','low','close']]*=2
+    before=tables(role,market);after=tables(role,value)
+    for key in ('sources','evening','events','decisions'):
+        early=lambda f:f.loc[f.bar<300].sort_values(['ticker','bar']).reset_index(drop=True)
+        pd.testing.assert_frame_equal(early(before[key]),early(after[key]),check_dtype=False)
+
+
+@pytest.mark.parametrize('role',ROLES)
+@pytest.mark.parametrize('q',((0,1),(-1,10),(1,10)))
+def test_finite_q_neighbours_no_other_changes(market,role,q):
+    result=tables(role,market,q=q)
+    assert result['events'].source_id.str.endswith('|'+str(q[0])+'/'+str(q[1])).all()
+    assert result['ledger'].x.eq(1).sum()>0
+
+
+@pytest.mark.parametrize('role',ROLES)
+@pytest.mark.parametrize('q',([0,1],(True,1),(0.,1),(0,2),(1,2),(0,)))
+def test_invalid_q_type_or_off_registry(market,role,q):
+    with pytest.raises(ValueError):role.central_result(market,'C122:S5-1',q=q)
+
+
+@pytest.fixture(scope='module',params=(False,True))
+def both_archive(tmp_path_factory,request):
+    from c122_generated import markets,synthetic_provenance
+    from c122_reproduce import operations
+    from c122_stage import run_stage
+    from c122_compare import compare_saved
+    cash=request.param;out=tmp_path_factory.mktemp('c122_both_'+str(cash))
+    full,standard,original,_=markets(cash=cash);descriptors=operations();outputs={}
+    for role,module in (('author',AUTHOR),('independent',OWN)):
+        outputs[role]=out/role
+        result=run_stage(outputs[role],module.callbacks(full,standard,original,descriptors),
+            synthetic_provenance(full),role=role,scorer=module.score_result)
+        for name in OWN.CENTRES:
+            metrics=result[name]['primary'];assert len(metrics['years'])==7
+            if cash:assert metrics['vhodov']==0 and metrics['sharpe_ew']==0
+            else:assert metrics['vhodov']>0
+    comparison=compare_saved(outputs['author'],outputs['independent'])
+    assert comparison['money_views']==14 and comparison['position_arrays']==238
+    return outputs,comparison,cash
+
+
+def test_generated_both(both_archive):
+    _,compared,cash=both_archive
+    assert compared['money_views']==14 and compared['position_arrays']==238
+    print('C122_BOTH_CASH_PASS' if cash else 'C122_BOTH_POSITIVE_PASS',flush=True)
+
+
+def primary(out):
+    events=[json.loads(line) for line in (out/'lifecycle.jsonl').read_text().splitlines()]
+    event=next(e for e in events if e['status']=='SUCCESS' and e['name']=='C122:S5-1')
+    return out/event['manifest']
+
+
+@pytest.mark.parametrize('which',('positions','sources','evening','events','decisions','ledger','cancellations'))
+def test_saved_corruptions_no_strategy_repeat(both_archive,tmp_path,which):
+    import shutil
+    from c122_saved import verify_artifacts
+    outputs,_,_=both_archive;target=tmp_path/'broken';shutil.copytree(outputs['independent'],target)
+    manifest=json.loads(primary(target).read_text());record=manifest['views']['primary']['artifacts'][which]
+    path=target/record['path'];frame=pd.read_parquet(path)
+    if len(frame):frame=frame.drop(index=len(frame)//2)
+    else:frame['foreign']=[]
+    frame.to_parquet(path,index=False)
+    with pytest.raises((ValueError,AssertionError)):verify_artifacts(target)
+
+
+@pytest.mark.parametrize('which',('M','S','weights','lows','highs','closes','bars','votes','source_level','admitted','event_clock','decision_time','fee'))
+def test_resealed_leaf_corruptions(both_archive,which):
+    from c122_saved_policy import verify_policy
+    outputs,_,cash=both_archive;root=outputs['independent']
+    view=json.loads(primary(root).read_text())['views']['primary']
+    items={k:pd.read_parquet(root/r['path']) for k,r in view['artifacts'].items()}
+    if cash:
+        items['evening'].loc[0]=dict(ticker='AFLT',source_id='forged',bar=0,end_bar=0,reason=which,stats='{}',admitted=True)
+        with pytest.raises((ValueError,AssertionError,KeyError)):
+            verify_policy(items,view['metadata'],{},'C122:S5-1')
+        return
+    raw={t:f.reset_index(drop=True) for t,f in items['positions'].groupby('ticker',sort=False)}
+    row=items['evening'].index[items['evening'].stats!=''][0]
+    if which in ('M','S','weights','lows','highs','closes','bars','votes'):
+        stats=json.loads(items['evening'].loc[row,'stats'])
+        if which in ('M','S'):stats[which]=str(Fraction(stats[which])+1)
+        elif which in ('lows','highs','closes'):stats[which][0]=(float.fromhex(stats[which][0])+1.).hex()
+        elif which=='votes':stats['votes'][0][-1]+=1
+        elif which=='weights':stats['weights'][0]=(float.fromhex(stats['weights'][0])+1.).hex()
+        else:stats['bars']=stats['bars'][1:]
+        items['evening'].loc[row,'stats']=json.dumps(stats,sort_keys=True,separators=(',',':'),allow_nan=False)
+    elif which=='source_level':items['sources'].loc[0,'L_star']+=1.
+    elif which=='admitted':items['evening'].loc[row,'admitted']=not bool(items['evening'].loc[row,'admitted'])
+    elif which=='event_clock':items['events'].loc[0,'signal_time']+=pd.Timedelta(minutes=1)
+    elif which=='decision_time':items['decisions'].loc[0,'decision_time']+=pd.Timedelta(minutes=1)
+    else:items['ledger'].loc[0,'fee']+=.00001
+    with pytest.raises((ValueError,AssertionError,KeyError)):
+        from c110_saved_source import verify_source
+        verify_source(items,view['metadata'],'S5')
+        verify_policy(items,view['metadata'],raw,'C122:S5-1')
+
+
+@pytest.mark.parametrize('role',ROLES)
+def test_late_error_stage_attempt_partials(market,tmp_path,role):
+    from c122_stage import guarded
+    from c122_store import RunStore
+    from c122_generated import synthetic_provenance
+    from c104_artifacts import file_sha
+    value=changed(market);b=value['bary']['AFLT'];start=date()+pd.Timedelta(minutes=1070)
+    b.loc[b.vremya==start,'high']=np.nan
+    name='C122:S5-1';store=RunStore(tmp_path/role.__name__,dict(synthetic_provenance(market),role='independent' if role is OWN else 'author'))
+    with pytest.raises(ValueError):store.evaluate(name,'S5',lambda:guarded(lambda:role.central_result(value,name),name,store))
+    events=[json.loads(line) for line in (store.root/'lifecycle.jsonl').read_text().splitlines()]
+    starts=[r for r in events if r['status']=='START'];errors=[r for r in events if r['status']=='ERROR'];partials=[r for r in events if r['status']=='PARTIAL_TRACE']
+    assert len(starts)==len(errors)==len(partials)==1
+    partial=json.loads((store.root/partials[0]['manifest']).read_text())
+    assert partial['attempt_id']==starts[0]['attempt_id']==errors[0]['attempt_id']
+    assert {'sources','evening','events','decisions','ledger'}.issubset(partial['artifacts'])
+    assert len(pd.read_parquet(store.root/partial['artifacts']['ledger']['path']))>0
+    for r in partial['artifacts'].values():assert file_sha(store.root/r['path'])==r['sha256']
+    assert not (store.root/'completion.json').exists()
+
+
