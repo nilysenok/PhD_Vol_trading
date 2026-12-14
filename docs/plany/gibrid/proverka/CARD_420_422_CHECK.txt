@@ -1,0 +1,4 @@
+PASS card matches cd8f0a3e5
+SHA256 0a0466ae5cc1a7ffbfe41efcf0d3d9ecfccb91b23bb0c3b1ad11183834738392
+Independent new source normalization and weights written without reading author implementation.
+Gate: REZ and CHANNELS of each individual round.

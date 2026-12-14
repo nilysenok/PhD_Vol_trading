@@ -1,0 +1,37 @@
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_future_mutation_with_fixed_queries ____________________
+
+    def test_future_mutation_with_fixed_queries():
+     rng=np.random.default_rng(4);dates=pd.date_range('2018-01-01',periods=290);Y=pd.DataFrame(rng.normal(size=(290,3)),index=dates,columns=['A','B','C']);E=Y.sub(Y.median(axis=1),axis=0)
+     query=pd.DataFrame({'ticker':['A'],'date':[dates[275]]});after=Y.copy();after.loc[after.index>=dates[275]]*=1000;EE=after.sub(after.median(axis=1),axis=0)
+     for n in (420,421,422):
+      x,d=a.old.features(query,a.daily(Y,E,5,n),5);y,e=a.old.features(query,a.daily(after,EE,5,n),5)
+>     np.testing.assert_array_equal(x,y);np.testing.assert_array_equal(d,e)
+
+tests/gl3v_gibrid/test_krugi420_422_audit.py:69:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([[-0.04971178, -0.17267498,  0.29093479]]), array([[-0.04971178, -0.17267498,  0.29093479]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 2 / 3 (66.7%)
+E           Max absolute difference among violations: 1.66533454e-16
+E           Max relative difference among violations: 9.64433023e-16
+E            ACTUAL: array([[-0.049712, -0.172675,  0.290935]])
+E            DESIRED: array([[-0.049712, -0.172675,  0.290935]])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi420_422_audit.py::test_future_mutation_with_fixed_queries
+1 failed, 7 passed in 0.97s

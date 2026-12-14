@@ -1,0 +1,31 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py:33: RuntimeWarning: divide by zero encountered in matmul
+  return np.divide(L.T@R,den,out=np.zeros(den.shape),where=(den>0)&finite)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py:33: RuntimeWarning: overflow encountered in matmul
+  return np.divide(L.T@R,den,out=np.zeros(den.shape),where=(den>0)&finite)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py:33: RuntimeWarning: invalid value encountered in matmul
+  return np.divide(L.T@R,den,out=np.zeros(den.shape),where=(den>0)&finite)
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py", line 121, in <module>
+    for n in args.n:audit(n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py", line 113, in audit
+    require_gate(n);metrics.audit(n,predict=forecasts,rules=RULES[n],extra_columns=(BASE,'x1','x2','x3','b1','b2','b3','B'));core.binding.RULES[n]=RULES[n];core.binding.retained_baseline(n);metrics.old.rmse_comparison(n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 90, in audit
+    predicted=predict(period,h,n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi420_422.py", line 97, in forecasts
+    for col in ('x1','x2','x3','b1','b2','b3','B',name):np.testing.assert_allclose(p[col],saved[col],rtol=1e-12,atol=1e-14,err_msg=col)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+x2
+Mismatched elements: 44 / 39488 (0.111%)
+Max absolute difference among violations: 3.19122506e-12
+Max relative difference among violations: 5.38116165e-11
+ ACTUAL: array([ 0.487507,  0.385531,  0.489155, ..., -0.740268, -0.036433,
+        0.281341])
+ DESIRED: array([ 0.487507,  0.385531,  0.489155, ..., -0.740268, -0.036433,
+        0.281341])

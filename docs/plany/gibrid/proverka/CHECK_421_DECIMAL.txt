@@ -1,0 +1,25 @@
+PASS precision preparation: exact rolling/direct moments, Decimal60 Gauss-Jordan reference, Cholesky, constants, future prefix, closed gate
+PASS corrected card 33ce46699; SHA 94ec92ac7a8fa1aedb61d1746037f991a9d6390d2baebed51d4530822232f74f
+BEGIN exact integer / Decimal60 Cholesky full 2896
+PASS Decimal60 all registered dates full 2644
+PASS 421 full 1
+BEGIN exact integer / Decimal60 Cholesky T2019 1354
+PASS Decimal60 all registered dates T2019 1102
+PASS 421 T2019 1
+BEGIN exact integer / Decimal60 Cholesky extended 2923
+PASS Decimal60 all registered dates extended 2671
+PASS 421 extended 1
+PASS 421 full 5
+PASS 421 T2019 5
+PASS 421 extended 5
+PASS 421 full 22
+PASS 421 T2019 22
+PASS 421 extended 22
+421 36 registered metrics; 18 opening rows: PASS
+421 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+421 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+421 h1 RMSE compared with all3 original108 rows on identical keys PASS
+421 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+421 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+421 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS corrected 421 CHANNELS; only registered forecasts, metrics and comparisons
