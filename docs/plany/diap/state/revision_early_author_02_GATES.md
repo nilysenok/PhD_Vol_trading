@@ -39,3 +39,5 @@ G3 и G4 PENDING. Реальные входы не открывал. Тольк�
 ```sh
 python3 -B docs/plany/diap/krugi/revision_early_author02.py --author
 ```
+
+G4 PASS root. Оба журнала 02 START SUCCESS, cmp и json.load совпали, SHA 265f0143fc6e. Границы и разбор в krugi/revision_early_report.md.

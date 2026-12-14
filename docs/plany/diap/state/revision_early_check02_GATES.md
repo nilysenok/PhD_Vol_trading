@@ -19,3 +19,5 @@ G3 PASS. python3 -m pytest -q tests/diap/test_revision_early_check02.py
     68fe407a4abdcf70bd07a44e78c7f50a4373b8ccef8fe65ebdbb7912c249150a  tests/diap/test_revision_early_check02.py
 
 G4 PENDING. Новых проходов по реальным сводкам нет.
+
+G4 PASS root. Оба журнала 02 START SUCCESS, cmp и json.load совпали, SHA 265f0143fc6e. Границы и разбор в krugi/revision_early_report.md.

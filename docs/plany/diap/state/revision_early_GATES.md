@@ -33,3 +33,5 @@ m_razvedka.py:56–92, m_reestr.py. Разные определения сето
 закрыто. Код 457bae5a408a, b432ddc4f446. Оба изолированы от test.
 
 02. Личный python3 -m pytest -q tests/diap/test_revision_early_*02.py — 80 PASS за 0,87 с. SHA автора d40e51c2 и проверки 916946cc, оба теста совпали с freeze. GO на один проход B+C каждой роли по 6042acd83 после коммита. Старые ERROR остаются.
+
+G4 PASS root. Оба журнала 02 START SUCCESS, cmp и json.load совпали, SHA 265f0143fc6e. Границы и разбор в krugi/revision_early_report.md.
