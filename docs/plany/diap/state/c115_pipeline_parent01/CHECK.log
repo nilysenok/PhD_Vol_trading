@@ -1,0 +1,17 @@
+......................................................C115_BOTH_POSITIVE_PASS
+...................C115_BOTH_CASH_PASS
+.....................
+============================= slowest 12 durations =============================
+14.44s setup    tests/diap/test_c115_pipeline.py::test_generated_both[False]
+11.98s setup    tests/diap/test_c115_pipeline.py::test_generated_both[True]
+6.10s call     tests/diap/test_c115_pipeline.py::test_saved_only_no_source_or_execution_or_book[False]
+4.90s call     tests/diap/test_c115_pipeline.py::test_saved_only_no_source_or_execution_or_book[True]
+1.98s call     tests/diap/test_c115_pipeline.py::test_v0_actual_open_gap_div_and_no_fee[c115_independent_pipeline]
+1.93s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[3-S6]
+1.84s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[1-S5]
+1.80s call     tests/diap/test_c115_pipeline.py::test_source_and_evening_future_valid_edit_preserves_past[c115_independent_pipeline]
+1.64s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[3-S5]
+1.62s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[2-S6]
+1.59s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[2-S5]
+1.58s call     tests/diap/test_c115_pipeline.py::test_genuine_all_six_native_evening_book_parity[1-S6]
+94 passed in 73.74s (0:01:13)
