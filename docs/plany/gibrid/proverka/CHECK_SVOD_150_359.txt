@@ -1,0 +1,7 @@
+PASS 630 formulas x 12 existing scores = 7560 values; 3780 deltas; strict flags and exact equality counts
+maximum score difference 0.0 maximum delta difference 0.0
+PASS 468 earlier summary rows exactly retained
+{"all_full_goals": 613, "any_test_goal": 0, "better": 848, "equal": 159, "improve_all": 0, "improve_full": 24, "improve_test": 15, "level0": 453, "level1": 630, "level2": 0, "level3": 0, "worse": 2773}
+PASS text CSV six-M17 tuples: unique 630 total 630 duplicate rows 0 max multiplicity 1 source lexical differences 0
+multiplicity histogram {"1": 630}
+PASS no new forecasts, losses, openings or choice
