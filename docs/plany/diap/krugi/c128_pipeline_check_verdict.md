@@ -1,6 +1,6 @@
 # C128. Независимая synthetic проверка
 
-**Generated code PASS; 4/5 гейтов, ожидается только личный parent CHECK.**
+**Generated code PASS; 5/5 гейтов.**
 Договор и API прочитаны, гейты записаны до собственной реализации.
 Новые алгоритмы автора до завершения собственных не читались.
 
@@ -42,7 +42,10 @@ own publisher: пустые pieces исключены, audit.bar задан int6
 Own02 proof SHA256:
 `500fde2c9596cf4f5c297e682c728d76d1326fcc803f6f506d1ce2d277958faf`.
 Лично сверены все162 code и33 contract SHA, before==after и SHA лога.
-Source/test frozen; generated архивы временные. Parent repeat отдельный.
+Source/test frozen; generated архивы временные.
+Личный parent01 CHECK: 154 PASS за155.51 s, wrapper156.079812875 s,
+peak591314944 bytes. Parent proof PASS, code/contracts равны own02,
+before==after, markers1/1 и SHA лога лично перепроверены.
 История, реальные рынки, R/V/OOS и коммиты не выполнялись.
 Допуск к историческому исполнению этим не выдаётся.
 

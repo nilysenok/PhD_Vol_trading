@@ -7,7 +7,7 @@ API согласован по FINAL 8a5394861 и C128_PIPELINE.
 2. G2 независимое исполнение, деньги, REF118 parity — PASS.
 3. G3 causal prefix, damage, missing REF, границы и отрицательные случаи — PASS.
 4. G4 обе generated матрицы 12 calls/18 views/306 arrays, saved corruptions — PASS.
-5. G5 immutable proof, hashes и личный parent CHECK — PENDING только parent repeat.
+5. G5 immutable proof, hashes и личный parent CHECK — PASS.
 
 CHECK: python3 -m pytest tests/diap/test_c128_pipeline.py -q
 Личный own02: 154 PASS за 153.24 s; wrapper 153.747618667 s;
@@ -28,3 +28,8 @@ SHA256: 500fde2c9596cf4f5c297e682c728d76d1326fcc803f6f506d1ce2d277958faf.
 предыдущий отказ own01 остаётся. Обе матрицы BOTH positive/cash.
 G5 независимой роли закрыт, 5/5. G2–G5 автора закрыты.
 Само по себе не даёт разрешения на R.
+
+Parent01: 154 PASS за 155.51 s; wrapper 156.079812875 s;
+maxrss 591314944 bytes. Proof PASS, before==after, markers1/1;
+code/contracts полностью совпадают с own02, SHA лога лично сверён.
+Итого 5/5 PASS только generated code.

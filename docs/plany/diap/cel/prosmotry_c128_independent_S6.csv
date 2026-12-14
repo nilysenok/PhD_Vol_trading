@@ -1,0 +1,6 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C128:CTRL-S6; START; loss memory and group recovery and controls; offset0; attempt_id=c59d4e92be4643dd8864ae6a8e5c3478; run_id=b35b75c73a434a9396a722599944d38e; provenance_sha256=3744b6fe4f3bbb1ac87900c0189150671457338cf85ac844536e1cfd04ed22ab,,,,,,
+2,C128:REF118-S6; START; loss memory and group recovery and controls; offset0; attempt_id=fd334dd227624439bf6946edca45dc1f; run_id=b35b75c73a434a9396a722599944d38e; provenance_sha256=3744b6fe4f3bbb1ac87900c0189150671457338cf85ac844536e1cfd04ed22ab,,,,,,
+3,C128:ALL-S6; START; loss memory and group recovery and controls; offset0; attempt_id=2dfc0787515343759c770971a9194060; run_id=b35b75c73a434a9396a722599944d38e; provenance_sha256=3744b6fe4f3bbb1ac87900c0189150671457338cf85ac844536e1cfd04ed22ab,,,,,,
+4,C128:BROAD-S6; START; loss memory and group recovery and controls; offset0; attempt_id=b927ea15bb664c46aa4e8a2cf444a64a; run_id=b35b75c73a434a9396a722599944d38e; provenance_sha256=3744b6fe4f3bbb1ac87900c0189150671457338cf85ac844536e1cfd04ed22ab,,,,,,
+5,C128:S6-1; START; loss memory and group recovery and controls; offset0; attempt_id=841522c224154e9bb40109325da8e837; run_id=b35b75c73a434a9396a722599944d38e; provenance_sha256=3744b6fe4f3bbb1ac87900c0189150671457338cf85ac844536e1cfd04ed22ab,,,,,,
