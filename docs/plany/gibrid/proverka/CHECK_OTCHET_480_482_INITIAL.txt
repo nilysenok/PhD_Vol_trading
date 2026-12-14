@@ -1,0 +1,8 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.02931938918347906 distance 0.08145137379238637 attempts 20205 openings (1775, 1714, 5327, 5145) no new forecasts or scores
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet480_482.py", line 77, in <module>
+    audit();registered_prose()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet480_482.py", line 68, in registered_prose
+    for value in (min(j[['c12','c13','c23']]),max(j[['c12','c13','c23']])):assert f'{value:.3f}'.replace('.',',').replace('-','−') in text
+AssertionError
