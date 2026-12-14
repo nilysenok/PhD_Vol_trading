@@ -11,7 +11,7 @@ from .krug522_524 import validation
 
 
 def preflight():
-    paths = ['pool513','day528','projection529']
+    paths = ['pool513','day528','projection529','flow530']
     subprocess.run([sys.executable,'-m','pytest','-q',
         *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
 
@@ -127,6 +127,9 @@ def early(n,engine,check):
 
 @lru_cache(None)
 def engine(n):
+    if n==530:
+        from . import flow530
+        return flow530
     if n==529:
         from . import projection529
         return projection529
