@@ -1,0 +1,4244 @@
+{
+  "turnover": {
+    "author": {
+      "C126:REF118-S5": {
+        "sums": {
+          "r": 0.21292259779148956,
+          "total": 0.770676117183617,
+          "excess": 0.19390899389594576
+        },
+        "orders": {
+          "filled": 973,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "none": 29976,
+          "accepted": 1069,
+          "rejected": 784,
+          "missing": 512
+        },
+        "fills": {
+          "entry": 973,
+          "cap": 973
+        },
+        "decisions": {
+          "selected": 978,
+          "warmup": 61,
+          "occupied_or_closed_day": 30
+        }
+      },
+      "C126:REF118-S6": {
+        "sums": {
+          "r": 0.1885655713334638,
+          "total": 0.7488351425225418,
+          "excess": 0.17206801923487053
+        },
+        "orders": {
+          "filled": 844,
+          "div": 3
+        },
+        "evening": {
+          "none": 30007,
+          "accepted": 993,
+          "rejected": 829,
+          "missing": 512
+        },
+        "fills": {
+          "entry": 844,
+          "cap": 844
+        },
+        "decisions": {
+          "selected": 847,
+          "occupied_or_closed_day": 85,
+          "warmup": 61
+        }
+      },
+      "C126:AGE-S5": {
+        "sums": {
+          "r": 0.20831845691486353,
+          "total": 0.7475296118827373,
+          "excess": 0.17076248859506593
+        },
+        "orders": {
+          "filled": 1818,
+          "div": 10,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "extra": 916,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1818,
+          "cap": 1817
+        },
+        "decisions": {
+          "selected": 1829,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      },
+      "C126:AGE-S6": {
+        "sums": {
+          "r": 0.19732772426959755,
+          "total": 0.7428185415910329,
+          "excess": 0.16605141830336162
+        },
+        "orders": {
+          "filled": 1545,
+          "div": 6
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "extra": 798,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384
+        },
+        "fills": {
+          "entry": 1545,
+          "cap": 1544
+        },
+        "decisions": {
+          "selected": 1551,
+          "occupied_or_closed_day": 179,
+          "warmup": 61
+        }
+      },
+      "C126:SELL-S5": {
+        "sums": {
+          "r": 0.20945746672314758,
+          "total": 0.7552699033687276,
+          "excess": 0.17850278008105622
+        },
+        "orders": {
+          "filled": 1602,
+          "div": 9,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "extra": 669,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1602,
+          "cap": 1602
+        },
+        "decisions": {
+          "selected": 1612,
+          "occupied_or_closed_day": 65,
+          "warmup": 61
+        }
+      },
+      "C126:SELL-S6": {
+        "sums": {
+          "r": 0.18783456970033083,
+          "total": 0.73699129139377,
+          "excess": 0.16022416810609869
+        },
+        "orders": {
+          "filled": 1408,
+          "div": 8
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "extra": 676,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384
+        },
+        "fills": {
+          "entry": 1408,
+          "cap": 1408
+        },
+        "decisions": {
+          "selected": 1416,
+          "occupied_or_closed_day": 192,
+          "warmup": 61
+        }
+      },
+      "C126:LAG-S5": {
+        "sums": {
+          "r": 0.21487460804520275,
+          "total": 0.7579203583793147,
+          "excess": 0.18115323509164344
+        },
+        "orders": {
+          "filled": 1658,
+          "div": 6,
+          "expired": 2
+        },
+        "evening": {
+          "group": 22314,
+          "history": 2229,
+          "price": 2111,
+          "sign": 1585,
+          "base": 1069,
+          "sell": 784,
+          "extra": 720,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370,
+          "incomplete": 51
+        },
+        "fills": {
+          "entry": 1658,
+          "cap": 1658
+        },
+        "decisions": {
+          "selected": 1666,
+          "occupied_or_closed_day": 62,
+          "warmup": 61
+        }
+      },
+      "C126:LAG-S6": {
+        "sums": {
+          "r": 0.18530592396227175,
+          "total": 0.734071382240443,
+          "excess": 0.15730425895277172
+        },
+        "orders": {
+          "filled": 1403,
+          "div": 8,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22897,
+          "history": 2218,
+          "price": 1798,
+          "sign": 1474,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "extra": 588,
+          "missing": 512,
+          "calendar": 384,
+          "incomplete": 44
+        },
+        "fills": {
+          "entry": 1403,
+          "cap": 1403
+        },
+        "decisions": {
+          "selected": 1412,
+          "occupied_or_closed_day": 108,
+          "warmup": 61
+        }
+      },
+      "C126:PRICEUP-S5": {
+        "sums": {
+          "r": 0.22739933350376784,
+          "total": 0.7771266608949801,
+          "excess": 0.2003595376073088
+        },
+        "orders": {
+          "filled": 1345,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 521,
+          "missing": 512,
+          "extra": 395,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1345,
+          "cap": 1344
+        },
+        "decisions": {
+          "selected": 1351,
+          "warmup": 61,
+          "occupied_or_closed_day": 52
+        }
+      },
+      "C126:PRICEUP-S6": {
+        "sums": {
+          "r": 0.1850460615973854,
+          "total": 0.7396647355653365,
+          "excess": 0.16289761227766528
+        },
+        "orders": {
+          "filled": 1117,
+          "div": 5
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 485,
+          "calendar": 384,
+          "extra": 313
+        },
+        "fills": {
+          "entry": 1117,
+          "cap": 1116
+        },
+        "decisions": {
+          "selected": 1122,
+          "occupied_or_closed_day": 123,
+          "warmup": 61
+        }
+      },
+      "C126:PRICEDOWN-S5": {
+        "sums": {
+          "r": 0.21550938996868585,
+          "total": 0.7715496725429248,
+          "excess": 0.19478254925525365
+        },
+        "orders": {
+          "filled": 1059,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 580,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 89
+        },
+        "fills": {
+          "entry": 1059,
+          "cap": 1059
+        },
+        "decisions": {
+          "selected": 1065,
+          "warmup": 61,
+          "occupied_or_closed_day": 32
+        }
+      },
+      "C126:PRICEDOWN-S6": {
+        "sums": {
+          "r": 0.1967946837678789,
+          "total": 0.7555845827983576,
+          "excess": 0.1788174595106863
+        },
+        "orders": {
+          "filled": 917,
+          "div": 4
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "price": 600,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 76
+        },
+        "fills": {
+          "entry": 917,
+          "cap": 917
+        },
+        "decisions": {
+          "selected": 921,
+          "occupied_or_closed_day": 87,
+          "warmup": 61
+        }
+      },
+      "C126:OLDUP-S5": {
+        "sums": {
+          "r": 0.21412445947299408,
+          "total": 0.764124623244999,
+          "excess": 0.1873574999573278
+        },
+        "orders": {
+          "filled": 1358,
+          "div": 7,
+          "expired": 2
+        },
+        "evening": {
+          "sign": 25864,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "price": 476,
+          "extra": 441,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1358,
+          "cap": 1358
+        },
+        "decisions": {
+          "selected": 1367,
+          "occupied_or_closed_day": 82,
+          "warmup": 61
+        }
+      },
+      "C126:OLDUP-S6": {
+        "sums": {
+          "r": 0.19453344915936588,
+          "total": 0.7485553257924662,
+          "excess": 0.17178820250479498
+        },
+        "orders": {
+          "filled": 1150,
+          "div": 5
+        },
+        "evening": {
+          "sign": 25976,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 443,
+          "calendar": 384,
+          "extra": 382
+        },
+        "fills": {
+          "entry": 1150,
+          "cap": 1150
+        },
+        "decisions": {
+          "selected": 1155,
+          "occupied_or_closed_day": 159,
+          "warmup": 61
+        }
+      },
+      "C126:OLDDOWN-S5": {
+        "sums": {
+          "r": 0.21054100241881685,
+          "total": 0.7673729746787463,
+          "excess": 0.19060585139107505
+        },
+        "orders": {
+          "filled": 1021,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26115,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "price": 617,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 49
+        },
+        "fills": {
+          "entry": 1021,
+          "cap": 1021
+        },
+        "decisions": {
+          "selected": 1026,
+          "warmup": 61,
+          "occupied_or_closed_day": 31
+        }
+      },
+      "C126:OLDDOWN-S6": {
+        "sums": {
+          "r": 0.19213910445303742,
+          "total": 0.751541298012945,
+          "excess": 0.1747741747252738
+        },
+        "orders": {
+          "filled": 893,
+          "div": 3
+        },
+        "evening": {
+          "sign": 26128,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "price": 620,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 53
+        },
+        "fills": {
+          "entry": 893,
+          "cap": 893
+        },
+        "decisions": {
+          "selected": 896,
+          "occupied_or_closed_day": 89,
+          "warmup": 61
+        }
+      },
+      "C126:OLDLAG-S5": {
+        "sums": {
+          "r": 0.20648612488364848,
+          "total": 0.7609550711090993,
+          "excess": 0.18418794782142814
+        },
+        "orders": {
+          "filled": 1145,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22243,
+          "history": 2229,
+          "price": 2198,
+          "sign": 1583,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "breadth": 528,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 181,
+          "incomplete": 48
+        },
+        "fills": {
+          "entry": 1145,
+          "cap": 1145
+        },
+        "decisions": {
+          "selected": 1151,
+          "warmup": 61,
+          "occupied_or_closed_day": 38
+        }
+      },
+      "C126:OLDLAG-S6": {
+        "sums": {
+          "r": 0.1845161543392873,
+          "total": 0.7420652957378245,
+          "excess": 0.16529817245015327
+        },
+        "orders": {
+          "filled": 998,
+          "div": 4
+        },
+        "evening": {
+          "group": 22826,
+          "history": 2218,
+          "price": 1827,
+          "sign": 1498,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "breadth": 476,
+          "calendar": 384,
+          "extra": 165,
+          "incomplete": 9
+        },
+        "fills": {
+          "entry": 998,
+          "cap": 998
+        },
+        "decisions": {
+          "selected": 1002,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      },
+      "C126:S5-1": {
+        "sums": {
+          "r": 0.22965092519677596,
+          "total": 0.7781545954570569,
+          "excess": 0.20138747216938568
+        },
+        "orders": {
+          "filled": 1390,
+          "div": 7,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "price": 466,
+          "extra": 450,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1390,
+          "cap": 1389
+        },
+        "decisions": {
+          "selected": 1398,
+          "warmup": 61,
+          "occupied_or_closed_day": 60
+        }
+      },
+      "C126:S5-2": {
+        "sums": {
+          "r": 0.20607414573488342,
+          "total": 0.7624947560188957,
+          "excess": 0.1857276327312244
+        },
+        "orders": {
+          "filled": 1051,
+          "div": 6,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 585,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 84
+        },
+        "fills": {
+          "entry": 1051,
+          "cap": 1051
+        },
+        "decisions": {
+          "selected": 1058,
+          "warmup": 61,
+          "occupied_or_closed_day": 34
+        }
+      },
+      "C126:S5-3": {
+        "sums": {
+          "r": 0.2236113256561191,
+          "total": 0.777914114084505,
+          "excess": 0.20114699079683365
+        },
+        "orders": {
+          "filled": 1166,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22314,
+          "history": 2229,
+          "price": 2111,
+          "sign": 1585,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "breadth": 520,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 200,
+          "incomplete": 51
+        },
+        "fills": {
+          "entry": 1166,
+          "cap": 1166
+        },
+        "decisions": {
+          "selected": 1171,
+          "warmup": 61,
+          "occupied_or_closed_day": 37
+        }
+      },
+      "C126:S6-1": {
+        "sums": {
+          "r": 0.19706381215456698,
+          "total": 0.7506236813812446,
+          "excess": 0.17385655809357348
+        },
+        "orders": {
+          "filled": 1166,
+          "div": 6
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 432,
+          "calendar": 384,
+          "extra": 366
+        },
+        "fills": {
+          "entry": 1166,
+          "cap": 1166
+        },
+        "decisions": {
+          "selected": 1172,
+          "occupied_or_closed_day": 126,
+          "warmup": 61
+        }
+      },
+      "C126:S6-2": {
+        "sums": {
+          "r": 0.19292984675961694,
+          "total": 0.7519086890099241,
+          "excess": 0.17514156572225292
+        },
+        "orders": {
+          "filled": 909,
+          "div": 4
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "price": 606,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 70
+        },
+        "fills": {
+          "entry": 909,
+          "cap": 909
+        },
+        "decisions": {
+          "selected": 913,
+          "occupied_or_closed_day": 89,
+          "warmup": 61
+        }
+      },
+      "C126:S6-3": {
+        "sums": {
+          "r": 0.17618170431425767,
+          "total": 0.7328565257931128,
+          "excess": 0.15608940250544157
+        },
+        "orders": {
+          "filled": 1033,
+          "div": 3,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22897,
+          "history": 2218,
+          "price": 1798,
+          "sign": 1474,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "breadth": 388,
+          "calendar": 384,
+          "extra": 200,
+          "incomplete": 44
+        },
+        "fills": {
+          "entry": 1033,
+          "cap": 1033
+        },
+        "decisions": {
+          "selected": 1037,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      }
+    },
+    "independent": {
+      "C126:REF118-S5": {
+        "sums": {
+          "r": 0.21292259779148956,
+          "total": 0.770676117183617,
+          "excess": 0.19390899389594576
+        },
+        "orders": {
+          "filled": 973,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "none": 29976,
+          "accepted": 1069,
+          "rejected": 784,
+          "missing": 512
+        },
+        "fills": {
+          "entry": 973,
+          "cap": 973
+        },
+        "decisions": {
+          "selected": 978,
+          "warmup": 61,
+          "occupied_or_closed_day": 30
+        }
+      },
+      "C126:REF118-S6": {
+        "sums": {
+          "r": 0.1885655713334638,
+          "total": 0.7488351425225418,
+          "excess": 0.17206801923487053
+        },
+        "orders": {
+          "filled": 844,
+          "div": 3
+        },
+        "evening": {
+          "none": 30007,
+          "accepted": 993,
+          "rejected": 829,
+          "missing": 512
+        },
+        "fills": {
+          "entry": 844,
+          "cap": 844
+        },
+        "decisions": {
+          "selected": 847,
+          "occupied_or_closed_day": 85,
+          "warmup": 61
+        }
+      },
+      "C126:AGE-S5": {
+        "sums": {
+          "r": 0.20831845691486353,
+          "total": 0.7475296118827373,
+          "excess": 0.17076248859506593
+        },
+        "orders": {
+          "filled": 1818,
+          "div": 10,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "extra": 916,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1818,
+          "cap": 1817
+        },
+        "decisions": {
+          "selected": 1829,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      },
+      "C126:AGE-S6": {
+        "sums": {
+          "r": 0.19732772426959755,
+          "total": 0.7428185415910329,
+          "excess": 0.16605141830336162
+        },
+        "orders": {
+          "filled": 1545,
+          "div": 6
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "extra": 798,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384
+        },
+        "fills": {
+          "entry": 1545,
+          "cap": 1544
+        },
+        "decisions": {
+          "selected": 1551,
+          "occupied_or_closed_day": 179,
+          "warmup": 61
+        }
+      },
+      "C126:SELL-S5": {
+        "sums": {
+          "r": 0.20945746672314758,
+          "total": 0.7552699033687276,
+          "excess": 0.17850278008105622
+        },
+        "orders": {
+          "filled": 1602,
+          "div": 9,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "extra": 669,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1602,
+          "cap": 1602
+        },
+        "decisions": {
+          "selected": 1612,
+          "occupied_or_closed_day": 65,
+          "warmup": 61
+        }
+      },
+      "C126:SELL-S6": {
+        "sums": {
+          "r": 0.18783456970033083,
+          "total": 0.73699129139377,
+          "excess": 0.16022416810609869
+        },
+        "orders": {
+          "filled": 1408,
+          "div": 8
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "extra": 676,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384
+        },
+        "fills": {
+          "entry": 1408,
+          "cap": 1408
+        },
+        "decisions": {
+          "selected": 1416,
+          "occupied_or_closed_day": 192,
+          "warmup": 61
+        }
+      },
+      "C126:LAG-S5": {
+        "sums": {
+          "r": 0.21487460804520275,
+          "total": 0.7579203583793147,
+          "excess": 0.18115323509164344
+        },
+        "orders": {
+          "filled": 1658,
+          "div": 6,
+          "expired": 2
+        },
+        "evening": {
+          "group": 22314,
+          "history": 2229,
+          "price": 2111,
+          "sign": 1585,
+          "base": 1069,
+          "sell": 784,
+          "extra": 720,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370,
+          "incomplete": 51
+        },
+        "fills": {
+          "entry": 1658,
+          "cap": 1658
+        },
+        "decisions": {
+          "selected": 1666,
+          "occupied_or_closed_day": 62,
+          "warmup": 61
+        }
+      },
+      "C126:LAG-S6": {
+        "sums": {
+          "r": 0.18530592396227175,
+          "total": 0.734071382240443,
+          "excess": 0.15730425895277172
+        },
+        "orders": {
+          "filled": 1403,
+          "div": 8,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22897,
+          "history": 2218,
+          "price": 1798,
+          "sign": 1474,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "extra": 588,
+          "missing": 512,
+          "calendar": 384,
+          "incomplete": 44
+        },
+        "fills": {
+          "entry": 1403,
+          "cap": 1403
+        },
+        "decisions": {
+          "selected": 1412,
+          "occupied_or_closed_day": 108,
+          "warmup": 61
+        }
+      },
+      "C126:PRICEUP-S5": {
+        "sums": {
+          "r": 0.22739933350376784,
+          "total": 0.7771266608949801,
+          "excess": 0.2003595376073088
+        },
+        "orders": {
+          "filled": 1345,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 521,
+          "missing": 512,
+          "extra": 395,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1345,
+          "cap": 1344
+        },
+        "decisions": {
+          "selected": 1351,
+          "warmup": 61,
+          "occupied_or_closed_day": 52
+        }
+      },
+      "C126:PRICEUP-S6": {
+        "sums": {
+          "r": 0.1850460615973854,
+          "total": 0.7396647355653365,
+          "excess": 0.16289761227766528
+        },
+        "orders": {
+          "filled": 1117,
+          "div": 5
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 485,
+          "calendar": 384,
+          "extra": 313
+        },
+        "fills": {
+          "entry": 1117,
+          "cap": 1116
+        },
+        "decisions": {
+          "selected": 1122,
+          "occupied_or_closed_day": 123,
+          "warmup": 61
+        }
+      },
+      "C126:PRICEDOWN-S5": {
+        "sums": {
+          "r": 0.21550938996868585,
+          "total": 0.7715496725429248,
+          "excess": 0.19478254925525365
+        },
+        "orders": {
+          "filled": 1059,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 580,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 89
+        },
+        "fills": {
+          "entry": 1059,
+          "cap": 1059
+        },
+        "decisions": {
+          "selected": 1065,
+          "warmup": 61,
+          "occupied_or_closed_day": 32
+        }
+      },
+      "C126:PRICEDOWN-S6": {
+        "sums": {
+          "r": 0.1967946837678789,
+          "total": 0.7555845827983576,
+          "excess": 0.1788174595106863
+        },
+        "orders": {
+          "filled": 917,
+          "div": 4
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "price": 600,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 76
+        },
+        "fills": {
+          "entry": 917,
+          "cap": 917
+        },
+        "decisions": {
+          "selected": 921,
+          "occupied_or_closed_day": 87,
+          "warmup": 61
+        }
+      },
+      "C126:OLDUP-S5": {
+        "sums": {
+          "r": 0.21412445947299408,
+          "total": 0.764124623244999,
+          "excess": 0.1873574999573278
+        },
+        "orders": {
+          "filled": 1358,
+          "div": 7,
+          "expired": 2
+        },
+        "evening": {
+          "sign": 25864,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "price": 476,
+          "extra": 441,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1358,
+          "cap": 1358
+        },
+        "decisions": {
+          "selected": 1367,
+          "occupied_or_closed_day": 82,
+          "warmup": 61
+        }
+      },
+      "C126:OLDUP-S6": {
+        "sums": {
+          "r": 0.19453344915936588,
+          "total": 0.7485553257924662,
+          "excess": 0.17178820250479498
+        },
+        "orders": {
+          "filled": 1150,
+          "div": 5
+        },
+        "evening": {
+          "sign": 25976,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 443,
+          "calendar": 384,
+          "extra": 382
+        },
+        "fills": {
+          "entry": 1150,
+          "cap": 1150
+        },
+        "decisions": {
+          "selected": 1155,
+          "occupied_or_closed_day": 159,
+          "warmup": 61
+        }
+      },
+      "C126:OLDDOWN-S5": {
+        "sums": {
+          "r": 0.21054100241881685,
+          "total": 0.7673729746787463,
+          "excess": 0.19060585139107505
+        },
+        "orders": {
+          "filled": 1021,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26115,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "price": 617,
+          "unready": 596,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 49
+        },
+        "fills": {
+          "entry": 1021,
+          "cap": 1021
+        },
+        "decisions": {
+          "selected": 1026,
+          "warmup": 61,
+          "occupied_or_closed_day": 31
+        }
+      },
+      "C126:OLDDOWN-S6": {
+        "sums": {
+          "r": 0.19213910445303742,
+          "total": 0.751541298012945,
+          "excess": 0.1747741747252738
+        },
+        "orders": {
+          "filled": 893,
+          "div": 3
+        },
+        "evening": {
+          "sign": 26128,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "price": 620,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 53
+        },
+        "fills": {
+          "entry": 893,
+          "cap": 893
+        },
+        "decisions": {
+          "selected": 896,
+          "occupied_or_closed_day": 89,
+          "warmup": 61
+        }
+      },
+      "C126:OLDLAG-S5": {
+        "sums": {
+          "r": 0.20648612488364848,
+          "total": 0.7609550711090993,
+          "excess": 0.18418794782142814
+        },
+        "orders": {
+          "filled": 1145,
+          "div": 5,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22243,
+          "history": 2229,
+          "price": 2198,
+          "sign": 1583,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "breadth": 528,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 181,
+          "incomplete": 48
+        },
+        "fills": {
+          "entry": 1145,
+          "cap": 1145
+        },
+        "decisions": {
+          "selected": 1151,
+          "warmup": 61,
+          "occupied_or_closed_day": 38
+        }
+      },
+      "C126:OLDLAG-S6": {
+        "sums": {
+          "r": 0.1845161543392873,
+          "total": 0.7420652957378245,
+          "excess": 0.16529817245015327
+        },
+        "orders": {
+          "filled": 998,
+          "div": 4
+        },
+        "evening": {
+          "group": 22826,
+          "history": 2218,
+          "price": 1827,
+          "sign": 1498,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "breadth": 476,
+          "calendar": 384,
+          "extra": 165,
+          "incomplete": 9
+        },
+        "fills": {
+          "entry": 998,
+          "cap": 998
+        },
+        "decisions": {
+          "selected": 1002,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      },
+      "C126:S5-1": {
+        "sums": {
+          "r": 0.22965092519677596,
+          "total": 0.7781545954570569,
+          "excess": 0.20138747216938568
+        },
+        "orders": {
+          "filled": 1390,
+          "div": 7,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 25865,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "missing": 512,
+          "price": 466,
+          "extra": 450,
+          "calendar": 370
+        },
+        "fills": {
+          "entry": 1390,
+          "cap": 1389
+        },
+        "decisions": {
+          "selected": 1398,
+          "warmup": 61,
+          "occupied_or_closed_day": 60
+        }
+      },
+      "C126:S5-2": {
+        "sums": {
+          "r": 0.20607414573488342,
+          "total": 0.7624947560188957,
+          "excess": 0.1857276327312244
+        },
+        "orders": {
+          "filled": 1051,
+          "div": 6,
+          "expired": 1
+        },
+        "evening": {
+          "sign": 26112,
+          "history": 2229,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "price": 585,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 84
+        },
+        "fills": {
+          "entry": 1051,
+          "cap": 1051
+        },
+        "decisions": {
+          "selected": 1058,
+          "warmup": 61,
+          "occupied_or_closed_day": 34
+        }
+      },
+      "C126:S5-3": {
+        "sums": {
+          "r": 0.2236113256561191,
+          "total": 0.777914114084505,
+          "excess": 0.20114699079683365
+        },
+        "orders": {
+          "filled": 1166,
+          "div": 4,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22314,
+          "history": 2229,
+          "price": 2111,
+          "sign": 1585,
+          "base": 1069,
+          "sell": 784,
+          "unready": 596,
+          "breadth": 520,
+          "missing": 512,
+          "calendar": 370,
+          "extra": 200,
+          "incomplete": 51
+        },
+        "fills": {
+          "entry": 1166,
+          "cap": 1166
+        },
+        "decisions": {
+          "selected": 1171,
+          "warmup": 61,
+          "occupied_or_closed_day": 37
+        }
+      },
+      "C126:S6-1": {
+        "sums": {
+          "r": 0.19706381215456698,
+          "total": 0.7506236813812446,
+          "excess": 0.17385655809357348
+        },
+        "orders": {
+          "filled": 1166,
+          "div": 6
+        },
+        "evening": {
+          "sign": 26003,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "price": 432,
+          "calendar": 384,
+          "extra": 366
+        },
+        "fills": {
+          "entry": 1166,
+          "cap": 1166
+        },
+        "decisions": {
+          "selected": 1172,
+          "occupied_or_closed_day": 126,
+          "warmup": 61
+        }
+      },
+      "C126:S6-2": {
+        "sums": {
+          "r": 0.19292984675961694,
+          "total": 0.7519086890099241,
+          "excess": 0.17514156572225292
+        },
+        "orders": {
+          "filled": 909,
+          "div": 4
+        },
+        "evening": {
+          "sign": 26125,
+          "history": 2218,
+          "base": 993,
+          "sell": 829,
+          "price": 606,
+          "unready": 604,
+          "missing": 512,
+          "calendar": 384,
+          "extra": 70
+        },
+        "fills": {
+          "entry": 909,
+          "cap": 909
+        },
+        "decisions": {
+          "selected": 913,
+          "occupied_or_closed_day": 89,
+          "warmup": 61
+        }
+      },
+      "C126:S6-3": {
+        "sums": {
+          "r": 0.17618170431425767,
+          "total": 0.7328565257931128,
+          "excess": 0.15608940250544157
+        },
+        "orders": {
+          "filled": 1033,
+          "div": 3,
+          "expired": 1
+        },
+        "evening": {
+          "group": 22897,
+          "history": 2218,
+          "price": 1798,
+          "sign": 1474,
+          "base": 993,
+          "sell": 829,
+          "unready": 604,
+          "missing": 512,
+          "breadth": 388,
+          "calendar": 384,
+          "extra": 200,
+          "incomplete": 44
+        },
+        "fills": {
+          "entry": 1033,
+          "cap": 1033
+        },
+        "decisions": {
+          "selected": 1037,
+          "occupied_or_closed_day": 95,
+          "warmup": 61
+        }
+      }
+    }
+  },
+  "audit": {
+    "audits": {
+      "author": {
+        "boot": {
+          "attempts": 0,
+          "checked_tables": 0,
+          "failed_attempts": 0,
+          "historical_reruns": 0,
+          "integrity": "PASS",
+          "run_id": "2f65a743df214059bd522ad55e5ad22b",
+          "saved_money_views": 0,
+          "status": "PASS"
+        },
+        "selected": {
+          "attempts": 26,
+          "checked_tables": 592,
+          "external_market_calls": 0,
+          "failed_attempts": 0,
+          "fit_calls": 0,
+          "historical_reruns": 0,
+          "integrity": "PASS",
+          "production_views": 32,
+          "run_id": "2f65a743df214059bd522ad55e5ad22b",
+          "saved_money_views": 32,
+          "scope": "saved source/scalar witnesses/recorded ledger/canonical financial audits only",
+          "source_calls": 0,
+          "status": "PASS",
+          "strategy_calls": 0,
+          "teacher_calls": 0
+        }
+      },
+      "independent": {
+        "boot": {
+          "attempts": 0,
+          "checked_tables": 0,
+          "failed_attempts": 0,
+          "historical_reruns": 0,
+          "integrity": "PASS",
+          "run_id": "8defa2c9ea5646d88e35f1a882ceb294",
+          "saved_money_views": 0,
+          "status": "PASS"
+        },
+        "selected": {
+          "attempts": 26,
+          "checked_tables": 592,
+          "external_market_calls": 0,
+          "failed_attempts": 0,
+          "fit_calls": 0,
+          "historical_reruns": 0,
+          "integrity": "PASS",
+          "production_views": 32,
+          "run_id": "8defa2c9ea5646d88e35f1a882ceb294",
+          "saved_money_views": 32,
+          "scope": "saved source/scalar witnesses/recorded ledger/canonical financial audits only",
+          "source_calls": 0,
+          "status": "PASS",
+          "strategy_calls": 0,
+          "teacher_calls": 0
+        }
+      }
+    },
+    "external_market_calls": 0,
+    "fit_calls": 0,
+    "money_views": 32,
+    "position_arrays": 544,
+    "reference": [
+      "PASS",
+      "PASS"
+    ],
+    "status": "PASS",
+    "strategy_calls": 0
+  },
+  "compare_sha256": "32ff5234203b29b89a535d5265104d81fe5767dbc962a596d48f188f79f78c0c",
+  "sha256": {
+    "docs/plany/diap/cel/prosmotry_c126_author_S5.csv": "697e614118b095d0cee39153721d92a8e2df14b1dc723b93d091915fc39ebc9c",
+    "docs/plany/diap/cel/prosmotry_c126_author_S6.csv": "db3857c0a4225fe9caa5b8e1a96529a51027e03fcbe2fe16b5c2717c36938314",
+    "data/run/diap_c126_author_01/provenance.json": "5078c317847c7ff14f1b70e238c46e9e88a1e3918c31af59774d07bd6a4cb619",
+    "data/run/diap_c126_author_01/lifecycle.jsonl": "16e74e25c443cec2e881f8e1ba978646e8590fc7e5891817b5a4bd0ea46aaebd",
+    "data/run/diap_c126_author_01/completion.json": "905f4fb923a613f8914f86b8752a7d645ea60a053932d0a2c00b44e6aaf6aaef",
+    "data/run/diap_c126_author_01/result.json": "2ba1f6d0ce700eaef57817c17cd0a8cd4c5a5c51cbe7737a3c73418e1c4948a7",
+    "data/run/diap_c126_author_01/selected/provenance.json": "3ce712c242482fed3c9cf5dc0caf595edf5d225e89209f2565e4541fa1db6b53",
+    "data/run/diap_c126_author_01/selected/lifecycle.jsonl": "a41d192c65ed8f16ddef16f76436d5df8d7a0be94f0289d0d5784c59e039ecb9",
+    "data/run/diap_c126_author_01/selected/completion.json": "3debe2fda744dcef7c9c11505c7adadfed139ed0a3592be421d745be40df8ac9",
+    "data/run/diap_c126_author_01/selected/result.json": "e97cd9bfa1d7928f014d7ed3115fa38bfdf10f5072ef4d8217ae23bc750ee1de",
+    "data/run/diap_c126_author_01/selected/id_433132363a4354524c2d5335_514eb18ef59d46d48392ddb962e25ebf/manifest.json": "21a27952e595ac96cc3673a9900ecb6f8c3872e1ba0480d8e766474c3b7039eb",
+    "data/run/diap_c126_author_01/selected/id_433132363a4354524c2d5336_9bd2580cf8ff4220bd35062858501c0a/manifest.json": "f39c26cc666a81500e5542de0d9e750f0e3f2da363a56138bd29c26be7d4c867",
+    "data/run/diap_c126_author_01/selected/id_433132363a5245463131382d5335_544bf470d48c41c793342c28bf1671c3/manifest.json": "4bc6ea2ad0558a7f19665f49a10e1567e7ffa3a4d92e512815a891daef7405df",
+    "data/run/diap_c126_author_01/selected/id_433132363a5245463131382d5336_07fcc5b91d634c41a5dfc81b8e526136/manifest.json": "3d8d96361dadc989f7557e086496ac2bb86b27c65e7be795e4e2f91fd369a915",
+    "data/run/diap_c126_author_01/selected/id_433132363a4147452d5335_bc9a4d8ddf2140d3ac47cc8f17ced775/manifest.json": "81febdd261707cb0db895bd6e13875e11f85d99bee589685e6edb26b45cccc58",
+    "data/run/diap_c126_author_01/selected/id_433132363a4147452d5336_59e15ca01f314371a22bef7b4186a273/manifest.json": "ddf7858e4c6e36b6b26f85549e9ccb57fd38920da5ce638c95406893de228a31",
+    "data/run/diap_c126_author_01/selected/id_433132363a53454c4c2d5335_52be7a409ebe40f5a62ad20853d3a57d/manifest.json": "33f55504bb4c777c9daff1de693fd7af2861a5cd74c23f6b535105fac11ecafa",
+    "data/run/diap_c126_author_01/selected/id_433132363a53454c4c2d5336_a626598fd8e947aba5aac5e79a654e37/manifest.json": "a0d0964bfb2fc594f030092d14a8d3eb0df1a996771f48c86a97c3b380a4b2ac",
+    "data/run/diap_c126_author_01/selected/id_433132363a4c41472d5335_9a84d71facf34142a3d8e1f78ac1838e/manifest.json": "324f65202a0c019c825cb518f3270751b2ce567fd26d8f79e966439dd897d949",
+    "data/run/diap_c126_author_01/selected/id_433132363a4c41472d5336_84213c732c8a461fa17b022f5bc792ba/manifest.json": "a16ad8cfd3e64a671385d7db920b52a1c24a4ad1647afa6d0fbf9a3214aa3fb2",
+    "data/run/diap_c126_author_01/selected/id_433132363a505249434555502d5335_404ffdb1b4c74927985abc2e34218b7b/manifest.json": "07afef08b70cc924830948e1524089b551a278cd1426c8deea2551060c99218b",
+    "data/run/diap_c126_author_01/selected/id_433132363a505249434555502d5336_3b969c19669048feb2403405fd98ac36/manifest.json": "ef28b7c3fd70d5b57315bbbcb0a3b805a6691a3d2817fb25394af07d291f9da9",
+    "data/run/diap_c126_author_01/selected/id_433132363a5052494345444f574e2d5335_7fb50a4492fd4ceb84ded416f8c4d505/manifest.json": "fc9043ac4e23ded12ab84c7a6db66e8d5e7212874955dc6c3dd969b9d429d4fc",
+    "data/run/diap_c126_author_01/selected/id_433132363a5052494345444f574e2d5336_ba9b9ec73cb048219bf0b98f5f87015b/manifest.json": "4d49dd548c01ef5b6d12a3d5ea3d96e738bc1e21aa5feb0869c3943a827d9698",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c4455502d5335_6649f1f1512c4e5f901d43b95656d90d/manifest.json": "4756756863d632028195da8bd8022913d4806361976c5f620f7914995459ba8d",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c4455502d5336_08cb01804d054ce19d2f4d3e55db33e7/manifest.json": "f0db60b28831a833d58c4849ae1446fd35592706d12db1ee2fe77cbfeee69207",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c44444f574e2d5335_2f04ccf2e3da4e4ab3c48274685958d7/manifest.json": "c3f380d84ace7f9deb224367647853780b3dfeeb118e577a22ba8b17870e1c47",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c44444f574e2d5336_2b55a6742e4c47699a91ff4526dd9b88/manifest.json": "8da7821ed67176ea7d63c31821076ddf17e94a4348fa785b887c24418e157295",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c444c41472d5335_c91e4a58455047678865d63ecf83fafc/manifest.json": "cd92238c1dd6bd5f53b7e8468e89f8a3793bc7db06553a590f9339365c04be81",
+    "data/run/diap_c126_author_01/selected/id_433132363a4f4c444c41472d5336_984bed6ed23748e39ada77bdd92d3810/manifest.json": "f682977342afc430b956969092bc02917a0ac8a52c949918be7130f38ebac06e",
+    "data/run/diap_c126_author_01/selected/id_433132363a53352d31_17e8934a15774751b50844591f91d122/manifest.json": "6d7c306f5ae78cac3051d5990d5f8c19aa267db5702dd81d9731a043c0e1d8c9",
+    "data/run/diap_c126_author_01/selected/id_433132363a53352d32_d6b1e7d7afa942949f2781a6b17ea14b/manifest.json": "64585887551f3768522f045098a35717fbe8ff4785bfc036b99f45a78c2ea96c",
+    "data/run/diap_c126_author_01/selected/id_433132363a53352d33_fd23e6de1e89490c8320f3d840c2c916/manifest.json": "a0086edd27dbf22d901d59cf4592a2b8116683375c9fa8eae1665a42235d0a84",
+    "data/run/diap_c126_author_01/selected/id_433132363a53362d31_35db49154b5647e6865226ab9c53461e/manifest.json": "496528b9faa8f042a576628489b4d88712914d2dee6653e153a2256513dec428",
+    "data/run/diap_c126_author_01/selected/id_433132363a53362d32_188b966d9d8c4597a7b141aa7c1d8159/manifest.json": "c559a6da783bcf6506c5acebe149d2920a98f05752114d14d7fa029f53936b31",
+    "data/run/diap_c126_author_01/selected/id_433132363a53362d33_81dc282d33c941c28d05cb70205e6d76/manifest.json": "e3ee35bb46ad816384468c7532ef4699c2360fa4b52c996abcf08d24e8799e91",
+    "docs/plany/diap/cel/prosmotry_c126_independent_S5.csv": "d1abb8bc4cffdd46ea0aec5175eb475ab7482436f184456496e6d20d811b9a8b",
+    "docs/plany/diap/cel/prosmotry_c126_independent_S6.csv": "3feb71d0d23efee94c6c6aede1dbcd83f0fb993174eee392116628090ab37192",
+    "data/run/diap_c126_independent_01/provenance.json": "88be04db151325b7c70f9dc33007ddc9f9b4c950704a8b40dd2bcd2ed6c13583",
+    "data/run/diap_c126_independent_01/lifecycle.jsonl": "119238a5beee04c2b04d488fd47f908b91449f4259b8c12f28ca6cdd7ebdbc16",
+    "data/run/diap_c126_independent_01/completion.json": "d197017e3259e4d2beab912dcadf05541ed51fa203012f71209309d34749bd50",
+    "data/run/diap_c126_independent_01/result.json": "11e1f9a403bac45072a06d4f1c6893393b967cc3ae5d3209f6bd4dc7711e8d32",
+    "data/run/diap_c126_independent_01/selected/provenance.json": "db6ff07d0762957928aec654d38dad7374e50dd8217858ddfb9af7ffd586f038",
+    "data/run/diap_c126_independent_01/selected/lifecycle.jsonl": "96dbb7d9d65d2ba9382f9782d58d3e166ac37dbba63057a8afda3038c84fc646",
+    "data/run/diap_c126_independent_01/selected/completion.json": "6cd4a93d1b4abf647b72f23e282264edb4d2d3ec138be93a5d7ceb37d0ee2981",
+    "data/run/diap_c126_independent_01/selected/result.json": "e28082d170d9f82add4f617c5470c254256368a4def72033e69a364eef576929",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4354524c2d5335_d144ce4a4cc14c13a3978c3d2307bf5d/manifest.json": "c2d3d9e817d9455a2af39200df9f30dbda4247c01d0603906b3d6e34eaed2bd6",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4354524c2d5336_f6d257420474468d831026376ce1c659/manifest.json": "43a35a990162feb9368db541dd89acba79ba75793879edac68580a283d2814a6",
+    "data/run/diap_c126_independent_01/selected/id_433132363a5245463131382d5335_06b478bdb9a6453baccf7d60bf94c899/manifest.json": "0e81fdc2dce31aff289f20a500b8de39dbdfe297041291aa892a03c978e42791",
+    "data/run/diap_c126_independent_01/selected/id_433132363a5245463131382d5336_cf388bf3325d4153bb6173696bae6679/manifest.json": "2c006e9663e26f1c30dfa0594accd26b201e0fd2df2f9fd52f7810c08a624551",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4147452d5335_acca6f36bbf249e282ac73a1fabc8498/manifest.json": "a6caf30dad90389f272519975954c6b901317d7406b44b76894a09fe1e29d63e",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4147452d5336_a751241653674b4cb19864756c69d01c/manifest.json": "1c6bf91c390b5b62ea5a16666a8c5998303b38094413d89f746eb5148b89d549",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53454c4c2d5335_e523b7e992bd4dffbfd39aded215fe51/manifest.json": "09b7d3a8a59bfcb96902691d995c28afd59e75e1c43a7610ac69f216524055c3",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53454c4c2d5336_5a581bc56529408f8c0305806a913f4a/manifest.json": "587d2e9b40fc437de9822810662609e67f0bd3d63f453b4fdafcd32a8679916e",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4c41472d5335_efa5af45d51c48f182c4d6e3d206e08f/manifest.json": "6ad9a70d554577aa59172c8b6fa33742a5c4b506a3233e9b5b06f41e00bcbe57",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4c41472d5336_3b060814d3e64af0944249b9ce6eab51/manifest.json": "fbb35b447c347c93b9a77187da9f0ad253e17bc6f80b0854b5e04e6f9d8097ad",
+    "data/run/diap_c126_independent_01/selected/id_433132363a505249434555502d5335_93758a3aa07c4ad78add69286b1b3dde/manifest.json": "c0752d4063673ad9fe950c5948ab81326b06ec28ee4525d7d21e9849e3853a7c",
+    "data/run/diap_c126_independent_01/selected/id_433132363a505249434555502d5336_e1dc410e626649c2aff0f4e80086a285/manifest.json": "9b5d2bf7716bd136616f70d7cc90b9cfdfb2ec5d667c13c15047df966c3f6d16",
+    "data/run/diap_c126_independent_01/selected/id_433132363a5052494345444f574e2d5335_c26edc048c624b98a969246f2aa48e2f/manifest.json": "3491bef136d48bd481d67dbf1a895e2d17d4263a97dbf8251ab0325971579f36",
+    "data/run/diap_c126_independent_01/selected/id_433132363a5052494345444f574e2d5336_6daab266af7946fe9ff50c40b752933f/manifest.json": "d0d887f45336530ad828c37da7ba1dba5001a112af7a6205d65cf06cb2e7b4e7",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c4455502d5335_5cd85f1c75f2411d89733c005dd79557/manifest.json": "1ad266b42662ec06a9494a0d95e0ca5d8d224ca57a6246bdea7a8895879d5b70",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c4455502d5336_d4e7d7ff324e4e51b07250770e07150f/manifest.json": "f96d7700d9e5fe6365fed10a4f8847a491e5468ee42527af7d0c28b027339f18",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c44444f574e2d5335_22adb0619d1049d8b4c0e0c5892fa748/manifest.json": "bc9214348ebb0b3a1fef7d49030cac4b475dcf0f7b9d55fa80dce276edfaa20e",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c44444f574e2d5336_4e42574cd7a1446b9d5a874f262221ee/manifest.json": "8cdfc2080670edba0613e98650503461fe060096f7a05034f898ecb6261422d9",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c444c41472d5335_fcc042ca6b0644b9a2edc0e3d5a6456c/manifest.json": "573ac9dfa71f4aa0303ccc98d3a4ac4dfc5501ea0a00d9db140638d00333c0e7",
+    "data/run/diap_c126_independent_01/selected/id_433132363a4f4c444c41472d5336_788768d13f6c490999c41e8bd39e4d90/manifest.json": "4a567a8a85c7737554e3ce238b8b4022e7db3ee1f738ae679b0513e6a09b4d00",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53352d31_17fe6f21958f424d88e7e37ee27cc8af/manifest.json": "eee2c98cc1a5b17d6a422c997a6d034a8a5c981506213dbe69713524f1c187d1",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53352d32_ddf2108bdbde417faae19fe166c72646/manifest.json": "44f19f6c1c5cc7a44dc225e43e2901dd3496deb0a2dc007fd8a9ece3090ef052",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53352d33_9ac8e92a09e846aeab3e2be8cb62a490/manifest.json": "61cb9599e01558b2976412b1a17a77a10d30b9b09e7f9ed7bd4d1116038969c1",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53362d31_b08af930065146f4921ae71b109f3f13/manifest.json": "c74554e8db17ecc25e2d906d1a1dce28a4f2223abab95109456e0e6882021fec",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53362d32_a6ef47f44fee4cf1b3fc320070d041c8/manifest.json": "40f6b4b36b1c2a290c48fb28342fb5a241d3fd78cdff6f6ce2005943a8a04eee",
+    "data/run/diap_c126_independent_01/selected/id_433132363a53362d33_01e844ae01784bf69f37a8d8d79fe352/manifest.json": "9e8f79e47dbdf1cf08614c1b759cf77508c317afa2d626da712e879519771ce7"
+  },
+  "max_metric_delta": 5.684341886080802e-14,
+  "attempts": 52,
+  "passed_five": [
+    "C126:S5-2",
+    "C126:S5-3"
+  ],
+  "metrics": {
+    "author": {
+      "C126:AGE-S5": {
+        "primary": {
+          "R1": 1.4527464450594558,
+          "R2": 1.9810736693999502,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.07837898150339427,
+            "prosadka_pct": 3.6717255037190792,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3639,
+          "dohodnost_pct": 2.9768511888949107,
+          "dolya_pribylnyh_dnej_pct": 53.26969486910381,
+          "ekspoziciya_pct": 6.78294056398618,
+          "kurtosis": 25.619487852170383,
+          "let": 6.997946611909651,
+          "mera": 3.6717255037190792,
+          "n_dnej": 1765,
+          "prosadka_pct": -8.87627845706625,
+          "removed_best5": 91,
+          "sdelok_vhodov_v_god": 15.281793703396852,
+          "sharpe_den": 0.10442460105397589,
+          "sharpe_ew": 1.6584022074936298,
+          "sharpe_ew_252": 1.6576891508757212,
+          "skos": -0.469118419349886,
+          "vhodov": 1818,
+          "without_best5": -0.19317754694107508,
+          "years": {
+            "2015": 1.9962195012995458,
+            "2016": 3.0291118398701733,
+            "2017": -0.23023516935163343,
+            "2018": 0.2698998376746464,
+            "2019": 1.6651303212377224,
+            "2020": 3.371636694775213,
+            "2021": 0.3451090299657573
+          }
+        }
+      },
+      "C126:AGE-S6": {
+        "primary": {
+          "R1": 1.7597755494774037,
+          "R2": 1.763817311948143,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2378933374627744,
+            "dolya_pribylnyh_dnej_pct": 0.14273191175465594,
+            "prosadka_pct": 0.5897727800351601,
+            "sharpe_ew": 0.14844294807455552
+          },
+          "dnej_v_pozicii": 3091,
+          "dohodnost_pct": 2.8197946513877348,
+          "dolya_pribylnyh_dnej_pct": 52.636260618264124,
+          "ekspoziciya_pct": 5.729648751617749,
+          "kurtosis": 20.52517339464325,
+          "let": 6.997946611909651,
+          "mera": 0.5897727800351601,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.471932066165253,
+          "removed_best5": 77,
+          "sdelok_vhodov_v_god": 12.98700289975145,
+          "sharpe_den": 0.11045717398446796,
+          "sharpe_ew": 1.7542075269664157,
+          "sharpe_ew_252": 1.7534532773153741,
+          "skos": 1.5439742833307757,
+          "vhodov": 1545,
+          "without_best5": 0.05033981085126436,
+          "years": {
+            "2015": 2.6951805804057005,
+            "2016": 2.4773775718648015,
+            "2017": 0.07505284484227936,
+            "2018": 1.318044153871672,
+            "2019": 1.5267397238010867,
+            "2020": 1.745465740188253,
+            "2021": 2.3271181742872433
+          }
+        }
+      },
+      "C126:CTRL-S5": {
+        "normalized_cut_fullraw": {
+          "R1": 2.0149231928241953,
+          "R2": 2.2041311924139957,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08288249221370068,
+            "prosadka_pct": 4.497020137788658,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2978,
+          "dohodnost_pct": 4.7993088470128695,
+          "dolya_pribylnyh_dnej_pct": 53.0093919500481,
+          "ekspoziciya_pct": 7.598599213882651,
+          "kurtosis": 18.85990942696541,
+          "let": 6.997946611909651,
+          "mera": 4.497020137788658,
+          "n_dnej": 1765,
+          "prosadka_pct": -10.44433826179845,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.131942743712906,
+          "sharpe_ew": 2.0954270854541934,
+          "sharpe_ew_252": 2.0945261229832823,
+          "skos": 2.297738137527605,
+          "vhodov": 1508,
+          "without_best5": 0.18478722949093154,
+          "years": {
+            "2015": 3.3751732732346316,
+            "2016": 2.4981852454473064,
+            "2017": 0.7325124959376886,
+            "2018": 0.8200487042698199,
+            "2019": 0.9910982363112204,
+            "2020": 2.8075731704339284,
+            "2021": 2.4113840697177387
+          }
+        },
+        "normalized_cut_standard": {
+          "R1": 2.004143951851428,
+          "R2": 2.1661112538179874,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034572,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.799308847012865,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.476949804656157,
+          "kurtosis": 18.79555125365807,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034572,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065688,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13059342840992805,
+          "sharpe_ew": 2.0710583974516643,
+          "sharpe_ew_252": 2.073106406591921,
+          "skos": 2.309875815046615,
+          "vhodov": 1508,
+          "without_best5": 0.18456817752955157,
+          "years": {
+            "2015": 3.37432822750287,
+            "2016": 2.4974408702602795,
+            "2017": 0.7299998785385489,
+            "2018": 0.7665531134093967,
+            "2019": 1.0505130169416668,
+            "2020": 2.6690226852668415,
+            "2021": 2.4226755601086563
+          }
+        },
+        "original_cut_standard": {
+          "R1": 2.007617641067342,
+          "R2": 2.1661112538179843,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034574,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.804689824678466,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.477265110881563,
+          "kurtosis": 18.775363009830848,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034574,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065691,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13071151319853763,
+          "sharpe_ew": 2.072931083512815,
+          "sharpe_ew_252": 2.074980944497605,
+          "skos": 2.3088832271734785,
+          "vhodov": 1508,
+          "without_best5": 0.18703713704043837,
+          "years": {
+            "2015": 3.3847393695672428,
+            "2016": 2.4974408702602777,
+            "2017": 0.729999878538553,
+            "2018": 0.7665531134094037,
+            "2019": 1.0505130169416625,
+            "2020": 2.669022685266839,
+            "2021": 2.4226755601086523
+          }
+        },
+        "original_unmasked_standard": {
+          "R1": 2.007617641067342,
+          "R2": 2.1661112538179843,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034574,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.804689824678466,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.477265110881563,
+          "kurtosis": 18.775363009830848,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034574,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065691,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13071151319853763,
+          "sharpe_ew": 2.072931083512815,
+          "sharpe_ew_252": 2.074980944497605,
+          "skos": 2.3088832271734785,
+          "vhodov": 1508,
+          "without_best5": 0.18703713704043823,
+          "years": {
+            "2015": 3.3847393695672428,
+            "2016": 2.4974408702602777,
+            "2017": 0.729999878538553,
+            "2018": 0.7665531134094037,
+            "2019": 1.0505130169416625,
+            "2020": 2.669022685266839,
+            "2021": 2.4226755601086523
+          }
+        }
+      },
+      "C126:CTRL-S6": {
+        "normalized_cut_fullraw": {
+          "R1": 3.072597249589448,
+          "R2": 2.730813307726091,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06906785254431767,
+            "prosadka_pct": 0.12446696801485711,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1822,
+          "dohodnost_pct": 3.966848495916948,
+          "dolya_pribylnyh_dnej_pct": 57.15923385377889,
+          "ekspoziciya_pct": 3.501841752917279,
+          "kurtosis": 23.78617720616518,
+          "let": 6.997946611909651,
+          "mera": 0.12446696801485711,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.284994749669829,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.800900994200498,
+          "sharpe_den": 0.18328066988944386,
+          "sharpe_ew": 2.910741956088059,
+          "sharpe_ew_252": 2.9094904359167555,
+          "skos": 2.9050343619610315,
+          "vhodov": 1047,
+          "without_best5": 1.2414211037521121,
+          "years": {
+            "2015": 4.5057202759035695,
+            "2016": 3.6402883959368433,
+            "2017": 1.047861771516049,
+            "2018": 2.5845821074896143,
+            "2019": 2.6601764915923787,
+            "2020": 3.244466789554033,
+            "2021": 2.330698849558692
+          }
+        },
+        "normalized_cut_standard": {
+          "R1": 3.0730148036560103,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.0654354976613252,
+            "prosadka_pct": 0.11803541195558286,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1820,
+          "dohodnost_pct": 3.9668484959169508,
+          "dolya_pribylnyh_dnej_pct": 57.38226044359463,
+          "ekspoziciya_pct": 3.3709747491416957,
+          "kurtosis": 23.833557264707668,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558286,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.25476643619124,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.800900994200498,
+          "sharpe_den": 0.18412728801575645,
+          "sharpe_ew": 2.9200425372709127,
+          "sharpe_ew_252": 2.922930082022731,
+          "skos": 2.8968984511875946,
+          "vhodov": 1047,
+          "without_best5": 1.2494931564006202,
+          "years": {
+            "2015": 4.505572429620778,
+            "2016": 3.6395172200554056,
+            "2017": 1.047271673546832,
+            "2018": 2.584766995863314,
+            "2019": 2.6526685500651226,
+            "2020": 3.2647617297698655,
+            "2021": 2.377876772531017
+          }
+        },
+        "original_cut_standard": {
+          "R1": 3.0207034834180853,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+            "prosadka_pct": 0.11803541195558115,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1818,
+          "dohodnost_pct": 3.9285092003130613,
+          "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+          "ekspoziciya_pct": 3.3673754073070596,
+          "kurtosis": 23.85260990483153,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558115,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.254766436191232,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.792495167080917,
+          "sharpe_den": 0.1822671981281085,
+          "sharpe_ew": 2.8905436962592814,
+          "sharpe_ew_252": 2.8934020704690755,
+          "skos": 2.8989544192863135,
+          "vhodov": 1046,
+          "without_best5": 1.2394688339297912,
+          "years": {
+            "2015": 4.336727522979974,
+            "2016": 3.639517220055409,
+            "2017": 1.0472716735468393,
+            "2018": 2.584766995863322,
+            "2019": 2.6526685500651177,
+            "2020": 3.26476172976987,
+            "2021": 2.3778767725310153
+          }
+        },
+        "original_unmasked_standard": {
+          "R1": 3.0207034834180853,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+            "prosadka_pct": 0.11803541195558115,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1818,
+          "dohodnost_pct": 3.9285092003130613,
+          "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+          "ekspoziciya_pct": 3.3673754073070596,
+          "kurtosis": 23.85260990483153,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558115,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.254766436191232,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.792495167080917,
+          "sharpe_den": 0.1822671981281085,
+          "sharpe_ew": 2.8905436962592814,
+          "sharpe_ew_252": 2.8934020704690755,
+          "skos": 2.8989544192863135,
+          "vhodov": 1046,
+          "without_best5": 1.2394688339297915,
+          "years": {
+            "2015": 4.336727522979974,
+            "2016": 3.639517220055409,
+            "2017": 1.0472716735468393,
+            "2018": 2.584766995863322,
+            "2019": 2.6526685500651177,
+            "2020": 3.26476172976987,
+            "2021": 2.3778767725310153
+          }
+        }
+      },
+      "C126:LAG-S5": {
+        "primary": {
+          "R1": 1.6188225466870723,
+          "R2": 2.0462529981505035,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08392683602297064,
+            "prosadka_pct": 3.0179170230394896,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3320,
+          "dohodnost_pct": 3.0705379729464135,
+          "dolya_pribylnyh_dnej_pct": 52.949028877872294,
+          "ekspoziciya_pct": 6.220182428797285,
+          "kurtosis": 22.209579468267293,
+          "let": 6.997946611909651,
+          "mera": 3.0179170230394896,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.634042343775031,
+          "removed_best5": 83,
+          "sdelok_vhodov_v_god": 13.936861364264015,
+          "sharpe_den": 0.11343222469859407,
+          "sharpe_ew": 1.801455307871626,
+          "sharpe_ew_252": 1.8006807432796712,
+          "skos": 1.3842723198920663,
+          "vhodov": 1658,
+          "without_best5": 0.14256736067781953,
+          "years": {
+            "2015": 2.6897741258285732,
+            "2016": 1.6185108355415712,
+            "2017": 1.1932083744891893,
+            "2018": 0.3978025633849758,
+            "2019": 1.89740618099862,
+            "2020": 3.3741533581639183,
+            "2021": 0.3315773627199431
+          }
+        }
+      },
+      "C126:LAG-S6": {
+        "primary": {
+          "R1": 2.3045416993483347,
+          "R2": 1.183949810468235,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2843231746476784,
+            "dolya_pribylnyh_dnej_pct": 0.14321816212797236,
+            "prosadka_pct": 0.2890581839758234,
+            "sharpe_ew": 0.12801142332180118
+          },
+          "dnej_v_pozicii": 2808,
+          "dohodnost_pct": 2.64800425380359,
+          "dolya_pribylnyh_dnej_pct": 52.606404845342496,
+          "ekspoziciya_pct": 5.2146193572922686,
+          "kurtosis": 25.08187862860512,
+          "let": 6.997946611909651,
+          "mera": 0.2890581839758234,
+          "n_dnej": 1765,
+          "prosadka_pct": -6.05857346468637,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.793375448771059,
+          "sharpe_den": 0.1131073880591211,
+          "sharpe_ew": 1.7962964679570896,
+          "sharpe_ew_252": 1.7955241214910664,
+          "skos": 1.7573319245093353,
+          "vhodov": 1403,
+          "without_best5": 0.09926379430457104,
+          "years": {
+            "2015": 2.932281124943409,
+            "2016": 3.591180670447602,
+            "2017": 1.1447938851235377,
+            "2018": 1.1846975397196597,
+            "2019": 1.511846119827303,
+            "2020": 1.1228818639197795,
+            "2021": 1.2965273850041759
+          }
+        }
+      },
+      "C126:OLDDOWN-S5": {
+        "primary": {
+          "R1": 2.326881707460362,
+          "R2": 2.575587074535609,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.031390666853135726,
+            "prosadka_pct": 1.8765532080976617,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2044,
+          "dohodnost_pct": 3.008611155456685,
+          "dolya_pribylnyh_dnej_pct": 55.98561945588875,
+          "ekspoziciya_pct": 3.8155066005727614,
+          "kurtosis": 18.652949395812577,
+          "let": 6.997946611909651,
+          "mera": 1.8765532080976617,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.465451095385557,
+          "removed_best5": 51,
+          "sdelok_vhodov_v_god": 8.582349489091413,
+          "sharpe_den": 0.15191407440741486,
+          "sharpe_ew": 2.4125985046032032,
+          "sharpe_ew_252": 2.41156116919549,
+          "skos": 2.235622610538458,
+          "vhodov": 1021,
+          "without_best5": 1.056362303526707,
+          "years": {
+            "2015": 3.6558504319567655,
+            "2016": 2.6761125420195864,
+            "2017": 1.3834685190806937,
+            "2018": 1.0088095126826673,
+            "2019": 2.6184705470143803,
+            "2020": 4.339029602800213,
+            "2021": 0.23114382905149716
+          }
+        }
+      },
+      "C126:OLDDOWN-S6": {
+        "primary": {
+          "R1": 2.741333580961983,
+          "R2": 1.8148109982873069,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2579324969179892,
+            "dolya_pribylnyh_dnej_pct": 0.09242098861807861,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1788,
+          "dohodnost_pct": 2.74564976140344,
+          "dolya_pribylnyh_dnej_pct": 55.72535129884997,
+          "ekspoziciya_pct": 3.3151733792636175,
+          "kurtosis": 37.40441547654159,
+          "let": 6.997946611909651,
+          "mera": 0.2579324969179892,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.2830247486393365,
+          "removed_best5": 45,
+          "sdelok_vhodov_v_god": 7.506403617785143,
+          "sharpe_den": 0.14536574294937554,
+          "sharpe_ew": 2.3086022505040464,
+          "sharpe_ew_252": 2.3076096299531317,
+          "skos": 3.122635928970007,
+          "vhodov": 893,
+          "without_best5": 0.9673214881660924,
+          "years": {
+            "2015": 3.960140672351533,
+            "2016": 3.49778227641209,
+            "2017": 1.033665475128091,
+            "2018": 2.075885393756488,
+            "2019": 1.7388255258085759,
+            "2020": 2.102013049836575,
+            "2021": 1.782292396370663
+          }
+        }
+      },
+      "C126:OLDLAG-S5": {
+        "primary": {
+          "R1": 2.2154434340650906,
+          "R2": 2.29468947930115,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.05143514398865124,
+            "prosadka_pct": 1.9314539976447336,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2292,
+          "dohodnost_pct": 2.9506673362188036,
+          "dolya_pribylnyh_dnej_pct": 54.827048677455956,
+          "ekspoziciya_pct": 4.295965956838185,
+          "kurtosis": 20.714936504576592,
+          "let": 6.997946611909651,
+          "mera": 1.9314539976447336,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.569762595524994,
+          "removed_best5": 57,
+          "sdelok_vhodov_v_god": 9.62467205191936,
+          "sharpe_den": 0.1407518520390254,
+          "sharpe_ew": 2.2353274972981003,
+          "sharpe_ew_252": 2.2343663824021243,
+          "skos": 2.2116747817018245,
+          "vhodov": 1145,
+          "without_best5": 0.8021511074284016,
+          "years": {
+            "2015": 3.6740689178096737,
+            "2016": 2.2877174508152787,
+            "2017": 1.2594406414978536,
+            "2018": 1.0492616652881719,
+            "2019": 1.8218180083965378,
+            "2020": 3.907723047016474,
+            "2021": 0.6343143318954174
+          }
+        }
+      },
+      "C126:OLDLAG-S6": {
+        "primary": {
+          "R1": 2.6346432065867287,
+          "R2": 1.4254059057857873,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.28737337296002324,
+            "dolya_pribylnyh_dnej_pct": 0.10703683695075146,
+            "prosadka_pct": 0.0940131165661286,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1998,
+          "dohodnost_pct": 2.636718520047914,
+          "dolya_pribylnyh_dnej_pct": 54.82793821122386,
+          "ekspoziciya_pct": 3.7196786498202736,
+          "kurtosis": 33.86272444264517,
+          "let": 6.997946611909651,
+          "mera": 0.28737337296002324,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.141861647860805,
+          "removed_best5": 50,
+          "sdelok_vhodov_v_god": 8.389015465341068,
+          "sharpe_den": 0.13133468684151914,
+          "sharpe_ew": 2.0857703297892285,
+          "sharpe_ew_252": 2.08487351939524,
+          "skos": 2.778034693236803,
+          "vhodov": 998,
+          "without_best5": 0.6844968135854664,
+          "years": {
+            "2015": 3.9870153934784245,
+            "2016": 3.3882626837987733,
+            "2017": 0.7830091353377849,
+            "2018": 1.7074721793619156,
+            "2019": 1.947497754262518,
+            "2020": 1.7562491525416877,
+            "2021": 0.8731449774765417
+          }
+        }
+      },
+      "C126:OLDUP-S5": {
+        "primary": {
+          "R1": 2.0532071448645484,
+          "R2": 2.454637440763689,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06210162079293437,
+            "prosadka_pct": 2.310182361266967,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2718,
+          "dohodnost_pct": 3.059818420286036,
+          "dolya_pribylnyh_dnej_pct": 54.21052631816839,
+          "ekspoziciya_pct": 5.064428046395836,
+          "kurtosis": 15.4063712740126,
+          "let": 6.997946611909651,
+          "mera": 2.310182361266967,
+          "n_dnej": 1765,
+          "prosadka_pct": -6.289346486407238,
+          "removed_best5": 68,
+          "sdelok_vhodov_v_god": 11.415113228389949,
+          "sharpe_den": 0.13944116243909777,
+          "sharpe_ew": 2.2145119949747025,
+          "sharpe_ew_252": 2.2135598300376804,
+          "skos": 1.6500648814195076,
+          "vhodov": 1358,
+          "without_best5": 0.564244331242491,
+          "years": {
+            "2015": 3.4209078521961978,
+            "2016": 2.3356322947113757,
+            "2017": 0.6189597667029983,
+            "2018": 1.174971606980773,
+            "2019": 2.3073923312377533,
+            "2020": 3.9179369654142437,
+            "2021": 0.6419255915144205
+          }
+        }
+      },
+      "C126:OLDUP-S6": {
+        "primary": {
+          "R1": 2.586757242446375,
+          "R2": 1.580599109388355,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.24868521015249337,
+            "dolya_pribylnyh_dnej_pct": 0.12019698579355631,
+            "prosadka_pct": 0.25836599718453324,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2303,
+          "dohodnost_pct": 2.7798647224357746,
+          "dolya_pribylnyh_dnej_pct": 54.01990507227564,
+          "ekspoziciya_pct": 4.269695134241387,
+          "kurtosis": 28.19019085590385,
+          "let": 6.997946611909651,
+          "mera": 0.25836599718453324,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.9143201867673065,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.666701187517262,
+          "sharpe_den": 0.13328275398323228,
+          "sharpe_ew": 2.116708239204779,
+          "sharpe_ew_252": 2.115798126560617,
+          "skos": 2.1186278392141062,
+          "vhodov": 1150,
+          "without_best5": 0.5382596883066397,
+          "years": {
+            "2015": 3.8395224114416284,
+            "2016": 3.7197360044489707,
+            "2017": 0.4938717028774327,
+            "2018": 1.687476473342146,
+            "2019": 2.0354297162021386,
+            "2020": 1.5448219557541238,
+            "2021": 1.7087631411516448
+          }
+        }
+      },
+      "C126:PRICEDOWN-S5": {
+        "primary": {
+          "R1": 2.452655172966322,
+          "R2": 2.4108185801886646,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.03100600839453648,
+            "prosadka_pct": 1.5970228095115504,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2120,
+          "dohodnost_pct": 3.07960894702905,
+          "dolya_pribylnyh_dnej_pct": 56.00785271479579,
+          "ekspoziciya_pct": 3.9528464609394662,
+          "kurtosis": 18.031024429059244,
+          "let": 6.997946611909651,
+          "mera": 1.5970228095115504,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.934343338071946,
+          "removed_best5": 53,
+          "sdelok_vhodov_v_god": 8.90177091963546,
+          "sharpe_den": 0.15237293698209017,
+          "sharpe_ew": 2.4198858554678186,
+          "sharpe_ew_252": 2.418845386746764,
+          "skos": 2.0273203547544694,
+          "vhodov": 1059,
+          "without_best5": 1.0560654732313373,
+          "years": {
+            "2015": 3.512140748316996,
+            "2016": 2.539902902200715,
+            "2017": 1.7111510079050347,
+            "2018": 1.8121648868980378,
+            "2019": 2.287555205858596,
+            "2020": 3.7811293246051347,
+            "2021": 0.7721271747662815
+          }
+        }
+      },
+      "C126:PRICEDOWN-S6": {
+        "primary": {
+          "R1": 2.8233098804823205,
+          "R2": 1.6736906051405158,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.23995201279218187,
+            "dolya_pribylnyh_dnej_pct": 0.09167578068164615,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1836,
+          "dohodnost_pct": 2.812177552668927,
+          "dolya_pribylnyh_dnej_pct": 55.771107066146925,
+          "ekspoziciya_pct": 3.403862333814418,
+          "kurtosis": 37.62432493478391,
+          "let": 6.997946611909651,
+          "mera": 0.23995201279218187,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.549330980594085,
+          "removed_best5": 46,
+          "sdelok_vhodov_v_god": 7.708143468655068,
+          "sharpe_den": 0.14343834087343585,
+          "sharpe_ew": 2.277992529947738,
+          "sharpe_ew_252": 2.2770130705369356,
+          "skos": 3.319669492907898,
+          "vhodov": 917,
+          "without_best5": 0.9546667124012514,
+          "years": {
+            "2015": 4.183458568577043,
+            "2016": 3.384456438120435,
+            "2017": 1.3642038119292268,
+            "2018": 1.9155876599980275,
+            "2019": 1.613780450655556,
+            "2020": 1.6533964562528316,
+            "2021": 2.219621292238192
+          }
+        }
+      },
+      "C126:PRICEUP-S5": {
+        "primary": {
+          "R1": 1.9048640024542565,
+          "R2": 2.599074442416398,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.053285315945435556,
+            "prosadka_pct": 2.82981604248467,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2693,
+          "dohodnost_pct": 3.2495151237187487,
+          "dolya_pribylnyh_dnej_pct": 54.72010873835382,
+          "ekspoziciya_pct": 5.012074433955204,
+          "kurtosis": 35.11611869949415,
+          "let": 6.997946611909651,
+          "mera": 2.82981604248467,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.276650480720873,
+          "removed_best5": 67,
+          "sdelok_vhodov_v_god": 11.305837475835407,
+          "sharpe_den": 0.13681791778579727,
+          "sharpe_ew": 2.172851364434388,
+          "sharpe_ew_252": 2.171917112153403,
+          "skos": -0.29049413746495584,
+          "vhodov": 1345,
+          "without_best5": 0.6116925482717501,
+          "years": {
+            "2015": 2.6395812530395877,
+            "2016": 3.3113605221610114,
+            "2017": 0.052624235212434485,
+            "2018": 0.8688371944880454,
+            "2019": 2.192474292807613,
+            "2020": 4.103741156286028,
+            "2021": 0.9208554553161141
+          }
+        }
+      },
+      "C126:PRICEUP-S6": {
+        "primary": {
+          "R1": 2.1970747272996065,
+          "R2": 1.6708908933851994,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2853267986460576,
+            "dolya_pribylnyh_dnej_pct": 0.11762257334831977,
+            "prosadka_pct": 0.239042456576717,
+            "sharpe_ew": 0.0552407176115128
+          },
+          "dnej_v_pozicii": 2235,
+          "dohodnost_pct": 2.644290845009587,
+          "dolya_pribylnyh_dnej_pct": 54.177973996413165,
+          "ekspoziciya_pct": 4.143282283421102,
+          "kurtosis": 26.85714180782762,
+          "let": 6.997946611909651,
+          "mera": 0.2853267986460576,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.82349954591057,
+          "removed_best5": 56,
+          "sdelok_vhodov_v_god": 9.389308892571114,
+          "sharpe_den": 0.12254662232233236,
+          "sharpe_ew": 1.9462041217202837,
+          "sharpe_ew_252": 1.9453673200550887,
+          "skos": 2.402148884168728,
+          "vhodov": 1117,
+          "without_best5": 0.42735377930346435,
+          "years": {
+            "2015": 3.3628930574504863,
+            "2016": 3.262096401167704,
+            "2017": -0.1933166193290337,
+            "2018": 1.7512460585303673,
+            "2019": 1.0054918435210203,
+            "2020": 1.8092333317876816,
+            "2021": 2.3368767445164056
+          }
+        }
+      },
+      "C126:REF118-S5": {
+        "primary": {
+          "R1": 2.464857779603385,
+          "R2": 2.6087655304954875,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.026646488608613,
+            "prosadka_pct": 1.5960584224138374,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1948,
+          "dohodnost_pct": 3.0426439297082,
+          "dolya_pribylnyh_dnej_pct": 56.259832958422166,
+          "ekspoziciya_pct": 3.6296748816396214,
+          "kurtosis": 19.675549555616822,
+          "let": 6.997946611909651,
+          "mera": 1.5960584224138374,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.932511002586291,
+          "removed_best5": 49,
+          "sdelok_vhodov_v_god": 8.178869787351562,
+          "sharpe_den": 0.15786060056808038,
+          "sharpe_ew": 2.5070372863867116,
+          "sharpe_ew_252": 2.5059593455106537,
+          "skos": 2.3955176593687155,
+          "vhodov": 973,
+          "without_best5": 1.1825669639847987,
+          "years": {
+            "2015": 3.6612109137669027,
+            "2016": 2.71677517728407,
+            "2017": 1.6436161192044791,
+            "2018": 1.4223128513204004,
+            "2019": 2.542985470078999,
+            "2020": 4.330528666508744,
+            "2021": 0.3809338987603101
+          }
+        }
+      },
+      "C126:REF118-S6": {
+        "primary": {
+          "R1": 2.7180361042134416,
+          "R2": 1.7815270274399218,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2717339706303383,
+            "dolya_pribylnyh_dnej_pct": 0.08978780307697744,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1690,
+          "dohodnost_pct": 2.6945843086677486,
+          "dolya_pribylnyh_dnej_pct": 55.887028891073584,
+          "ekspoziciya_pct": 3.131828524236355,
+          "kurtosis": 38.16021856103349,
+          "let": 6.997946611909651,
+          "mera": 0.2717339706303383,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.315125178115217,
+          "removed_best5": 42,
+          "sdelok_vhodov_v_god": 7.094518088925711,
+          "sharpe_den": 0.14370780934466118,
+          "sharpe_ew": 2.282272049361932,
+          "sharpe_ew_252": 2.281290749903145,
+          "skos": 3.1931023608221634,
+          "vhodov": 844,
+          "without_best5": 0.9945310151325363,
+          "years": {
+            "2015": 3.925949978371448,
+            "2016": 3.559012545369596,
+            "2017": 1.1147340708524227,
+            "2018": 1.8592908272873203,
+            "2019": 1.7500938610440901,
+            "2020": 1.8703988761580876,
+            "2021": 2.0663120905396806
+          }
+        }
+      },
+      "C126:S5-1": {
+        "primary": {
+          "R1": 1.9247260874102652,
+          "R2": 2.610608705890071,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.05615567428553794,
+            "prosadka_pct": 2.8410542712085576,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2783,
+          "dohodnost_pct": 3.2816901575947743,
+          "dolya_pribylnyh_dnej_pct": 54.554202026295904,
+          "ekspoziciya_pct": 5.180244512210265,
+          "kurtosis": 34.86995037981176,
+          "let": 6.997946611909651,
+          "mera": 2.8410542712085576,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -7.298003115296259,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.684099696216515,
+          "sharpe_den": 0.1374039685610879,
+          "sharpe_ew": 2.182158633886564,
+          "sharpe_ew_252": 2.1812203797958567,
+          "skos": -0.3696313041209676,
+          "vhodov": 1390,
+          "without_best5": 0.5635953877447313,
+          "years": {
+            "2015": 2.3713852647352405,
+            "2016": 3.267523654045712,
+            "2017": 0.3927355614790471,
+            "2018": 1.2421305418950477,
+            "2019": 2.23020801348781,
+            "2020": 4.071934912358117,
+            "2021": 0.970109793780529
+          }
+        }
+      },
+      "C126:S5-2": {
+        "primary": {
+          "R1": 2.3587203433643076,
+          "R2": 2.232717341075773,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.03643937630223597,
+            "prosadka_pct": 1.9678144660881693,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2104,
+          "dohodnost_pct": 2.9447801928664394,
+          "dolya_pribylnyh_dnej_pct": 55.69380404973076,
+          "ekspoziciya_pct": 3.9304719103904318,
+          "kurtosis": 19.948754493702882,
+          "let": 6.997946611909651,
+          "mera": 1.9678144660881693,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": true,
+            "years": true
+          },
+          "prosadka_pct": -5.6388474855675215,
+          "removed_best5": 53,
+          "sdelok_vhodov_v_god": 8.834524302678819,
+          "sharpe_den": 0.1442413885349548,
+          "sharpe_ew": 2.2907459999264956,
+          "sharpe_ew_252": 2.289761056956802,
+          "skos": 1.685239517658149,
+          "vhodov": 1051,
+          "without_best5": 0.9145855933941814,
+          "years": {
+            "2015": 3.6505610364032366,
+            "2016": 2.431212964616359,
+            "2017": 1.4943609928022465,
+            "2018": 1.4570352708520518,
+            "2019": 2.1413052215603594,
+            "2020": 3.6108211831051125,
+            "2021": 0.5124162675533408
+          }
+        }
+      },
+      "C126:S5-3": {
+        "primary": {
+          "R1": 2.334193563269778,
+          "R2": 2.435244340398446,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.044979614531705875,
+            "prosadka_pct": 1.737081507684946,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2336,
+          "dohodnost_pct": 3.1953848472573365,
+          "dolya_pribylnyh_dnej_pct": 55.2001782800674,
+          "ekspoziciya_pct": 4.373419681614946,
+          "kurtosis": 23.945754800560547,
+          "let": 6.997946611909651,
+          "mera": 1.737081507684946,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": true,
+            "years": true
+          },
+          "prosadka_pct": -5.200454864601397,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.801194421430544,
+          "sharpe_den": 0.14904784099305834,
+          "sharpe_ew": 2.367078887831061,
+          "sharpe_ew_252": 2.3660611243123846,
+          "skos": 2.534327718957261,
+          "vhodov": 1166,
+          "without_best5": 0.971467591578973,
+          "years": {
+            "2015": 3.3412498716474985,
+            "2016": 2.8697580382691728,
+            "2017": 1.5562880465793218,
+            "2018": 1.102293623595577,
+            "2019": 2.2599206796841744,
+            "2020": 3.9753611287185096,
+            "2021": 0.3355659024047093
+          }
+        }
+      },
+      "C126:S6-1": {
+        "primary": {
+          "R1": 2.3781407648985793,
+          "R2": 1.6478451582809803,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.23891260215015447,
+            "dolya_pribylnyh_dnej_pct": 0.11463944742537663,
+            "prosadka_pct": 0.19381419251927604,
+            "sharpe_ew": 0.009201793817316516
+          },
+          "dnej_v_pozicii": 2334,
+          "dohodnost_pct": 2.8160233720444285,
+          "dolya_pribylnyh_dnej_pct": 54.361137928081874,
+          "ekspoziciya_pct": 4.323823402430409,
+          "kurtosis": 27.48395206168584,
+          "let": 6.997946611909651,
+          "mera": 0.23891260215015447,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": false,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -5.6109267048405975,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.801194421430544,
+          "sharpe_den": 0.1285184235118062,
+          "sharpe_ew": 2.041044304736328,
+          "sharpe_ew_252": 2.0401667250138935,
+          "skos": 2.3613254117266034,
+          "vhodov": 1166,
+          "without_best5": 0.46874518712808977,
+          "years": {
+            "2015": 3.6638890292497615,
+            "2016": 3.4952467561776492,
+            "2017": 0.11280723960216371,
+            "2018": 1.5861540690047018,
+            "2019": 1.3508362010369672,
+            "2020": 1.617050292849661,
+            "2021": 2.3286158138438453
+          }
+        }
+      },
+      "C126:S6-2": {
+        "primary": {
+          "R1": 2.7657402879769903,
+          "R2": 1.6816918685295472,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2548785419685522,
+            "dolya_pribylnyh_dnej_pct": 0.09497558892163627,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1820,
+          "dohodnost_pct": 2.756949394716357,
+          "dolya_pribylnyh_dnej_pct": 55.56849884021153,
+          "ekspoziciya_pct": 3.3746571814241166,
+          "kurtosis": 35.77592292820178,
+          "let": 6.997946611909651,
+          "mera": 0.2548785419685522,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -4.5145709798190605,
+          "removed_best5": 45,
+          "sdelok_vhodov_v_god": 7.640896851698426,
+          "sharpe_den": 0.14283024121559226,
+          "sharpe_ew": 2.2683350947766647,
+          "sharpe_ew_252": 2.2673597877349496,
+          "skos": 3.047006145614307,
+          "vhodov": 909,
+          "without_best5": 0.9519372356308299,
+          "years": {
+            "2015": 4.255830136324605,
+            "2016": 3.150900994120019,
+            "2017": 1.1735818954974317,
+            "2018": 1.9257495503978541,
+            "2019": 1.4551872110324482,
+            "2020": 1.7087608050602874,
+            "2021": 2.1423550140864647
+          }
+        }
+      },
+      "C126:S6-3": {
+        "primary": {
+          "R1": 2.479923341653906,
+          "R2": 1.4035356547959588,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.31956215898170043,
+            "dolya_pribylnyh_dnej_pct": 0.12124637809524712,
+            "prosadka_pct": 0.05199034633097435,
+            "sharpe_ew": 0.036897937646241045
+          },
+          "dnej_v_pozicii": 2068,
+          "dohodnost_pct": 2.5176200117677086,
+          "dolya_pribylnyh_dnej_pct": 53.955472384951825,
+          "ekspoziciya_pct": 3.824858032081438,
+          "kurtosis": 33.8530027196177,
+          "let": 6.997946611909651,
+          "mera": 0.31956215898170043,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -4.94435462775558,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.683219414526375,
+          "sharpe_den": 0.12492590111921588,
+          "sharpe_ew": 1.9839902484487435,
+          "sharpe_ew_252": 1.983137200032545,
+          "skos": 2.708450556534648,
+          "vhodov": 1033,
+          "without_best5": 0.4974988989292991,
+          "years": {
+            "2015": 3.6662098254722597,
+            "2016": 3.360812701397856,
+            "2017": 0.8756494294678895,
+            "2018": 1.4968047512788247,
+            "2019": 1.6373115491320265,
+            "2020": 1.2493149595101414,
+            "2021": 1.841285126243636
+          }
+        }
+      },
+      "C126:SELL-S5": {
+        "primary": {
+          "R1": 1.814733378055636,
+          "R2": 0.9675674012387453,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.07242117735681167,
+            "prosadka_pct": 3.520497531582156,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3210,
+          "dohodnost_pct": 2.993127532106012,
+          "dolya_pribylnyh_dnej_pct": 53.61405594877628,
+          "ekspoziciya_pct": 6.00098713740299,
+          "kurtosis": 215.50131729097365,
+          "let": 6.997946611909651,
+          "mera": 3.520497531582156,
+          "n_dnej": 1765,
+          "prosadka_pct": -8.588945310006096,
+          "removed_best5": 80,
+          "sdelok_vhodov_v_god": 13.466135045567523,
+          "sharpe_den": 0.08506063925509363,
+          "sharpe_ew": 1.350876618035168,
+          "sharpe_ew_252": 1.3502957869749368,
+          "skos": -8.186912765651078,
+          "vhodov": 1602,
+          "without_best5": 0.0875946905022956,
+          "years": {
+            "2015": 2.9707637226517076,
+            "2016": 1.947624774270977,
+            "2017": 0.9458687568834148,
+            "2018": 1.1534841943397602,
+            "2019": 3.091373493098869,
+            "2020": 0.7646106734926513,
+            "2021": 0.8189859518927057
+          }
+        }
+      },
+      "C126:SELL-S6": {
+        "primary": {
+          "R1": 2.3016910084716726,
+          "R2": 0.9108810287448806,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2745571989273162,
+            "dolya_pribylnyh_dnej_pct": 0.11575722396462229,
+            "prosadka_pct": 0.5743989476504178,
+            "sharpe_ew": 0.20150774375053818
+          },
+          "dnej_v_pozicii": 2818,
+          "dohodnost_pct": 2.68413836396893,
+          "dolya_pribylnyh_dnej_pct": 54.29250644857219,
+          "ekspoziciya_pct": 5.252582190492919,
+          "kurtosis": 32.474006659438324,
+          "let": 6.997946611909651,
+          "mera": 0.5743989476504178,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.399675053956964,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.835404584368959,
+          "sharpe_den": 0.10357403285472316,
+          "sharpe_ew": 1.6448940478738914,
+          "sharpe_ew_252": 1.6441867993057848,
+          "skos": -0.2162667583429831,
+          "vhodov": 1408,
+          "without_best5": 0.09157480644951467,
+          "years": {
+            "2015": 4.337127124946094,
+            "2016": 2.219287140747901,
+            "2017": 0.7666063147306658,
+            "2018": 1.3415501878810094,
+            "2019": 1.2867443890967432,
+            "2020": 0.17474357005107755,
+            "2021": 2.3839148288429315
+          }
+        }
+      }
+    },
+    "independent": {
+      "C126:AGE-S5": {
+        "primary": {
+          "R1": 1.4527464450594558,
+          "R2": 1.9810736693999502,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.07837898150339427,
+            "prosadka_pct": 3.6717255037190792,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3639,
+          "dohodnost_pct": 2.9768511888949103,
+          "dolya_pribylnyh_dnej_pct": 53.26969486910381,
+          "ekspoziciya_pct": 6.7829405639861715,
+          "kurtosis": 25.619487852170394,
+          "let": 6.997946611909651,
+          "mera": 3.6717255037190792,
+          "n_dnej": 1765,
+          "prosadka_pct": -8.87627845706625,
+          "removed_best5": 91,
+          "sdelok_vhodov_v_god": 15.281793703396852,
+          "sharpe_den": 0.10442460105397589,
+          "sharpe_ew": 1.6584022074936298,
+          "sharpe_ew_252": 1.6576891508757212,
+          "skos": -0.4691184193498865,
+          "vhodov": 1818,
+          "without_best5": -0.19317754694107514,
+          "years": {
+            "2015": 1.9962195012995456,
+            "2016": 3.0291118398701733,
+            "2017": -0.23023516935163355,
+            "2018": 0.2698998376746463,
+            "2019": 1.6651303212377226,
+            "2020": 3.371636694775213,
+            "2021": 0.3451090299657572
+          }
+        }
+      },
+      "C126:AGE-S6": {
+        "primary": {
+          "R1": 1.7597755494774037,
+          "R2": 1.7638173119481437,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2378933374627744,
+            "dolya_pribylnyh_dnej_pct": 0.14273191175465594,
+            "prosadka_pct": 0.5897727800351601,
+            "sharpe_ew": 0.1484429480745554
+          },
+          "dnej_v_pozicii": 3091,
+          "dohodnost_pct": 2.8197946513877348,
+          "dolya_pribylnyh_dnej_pct": 52.636260618264124,
+          "ekspoziciya_pct": 5.7296487516177415,
+          "kurtosis": 20.525173394643254,
+          "let": 6.997946611909651,
+          "mera": 0.5897727800351601,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.471932066165253,
+          "removed_best5": 77,
+          "sdelok_vhodov_v_god": 12.98700289975145,
+          "sharpe_den": 0.11045717398446797,
+          "sharpe_ew": 1.754207526966416,
+          "sharpe_ew_252": 1.7534532773153744,
+          "skos": 1.5439742833307761,
+          "vhodov": 1545,
+          "without_best5": 0.05033981085126439,
+          "years": {
+            "2015": 2.6951805804057005,
+            "2016": 2.4773775718648015,
+            "2017": 0.07505284484227932,
+            "2018": 1.318044153871672,
+            "2019": 1.5267397238010867,
+            "2020": 1.7454657401882534,
+            "2021": 2.3271181742872433
+          }
+        }
+      },
+      "C126:CTRL-S5": {
+        "normalized_cut_fullraw": {
+          "R1": 2.0149231928241953,
+          "R2": 2.2041311924139957,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08288249221370068,
+            "prosadka_pct": 4.497020137788658,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2978,
+          "dohodnost_pct": 4.7993088470128695,
+          "dolya_pribylnyh_dnej_pct": 53.0093919500481,
+          "ekspoziciya_pct": 7.598599213882651,
+          "kurtosis": 18.859909426965416,
+          "let": 6.997946611909651,
+          "mera": 4.497020137788658,
+          "n_dnej": 1765,
+          "prosadka_pct": -10.44433826179845,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.131942743712906,
+          "sharpe_ew": 2.0954270854541934,
+          "sharpe_ew_252": 2.0945261229832823,
+          "skos": 2.2977381375276056,
+          "vhodov": 1508,
+          "without_best5": 0.1847872294909316,
+          "years": {
+            "2015": 3.3751732732346316,
+            "2016": 2.498185245447307,
+            "2017": 0.7325124959376885,
+            "2018": 0.8200487042698199,
+            "2019": 0.9910982363112204,
+            "2020": 2.807573170433928,
+            "2021": 2.4113840697177387
+          }
+        },
+        "normalized_cut_standard": {
+          "R1": 2.0041439518514284,
+          "R2": 2.1661112538179874,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034572,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.799308847012865,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.476949804656155,
+          "kurtosis": 18.79555125365806,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034572,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065688,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13059342840992805,
+          "sharpe_ew": 2.0710583974516643,
+          "sharpe_ew_252": 2.0731064065919216,
+          "skos": 2.3098758150466145,
+          "vhodov": 1508,
+          "without_best5": 0.18456817752955165,
+          "years": {
+            "2015": 3.37432822750287,
+            "2016": 2.4974408702602795,
+            "2017": 0.7299998785385486,
+            "2018": 0.7665531134093967,
+            "2019": 1.050513016941667,
+            "2020": 2.669022685266841,
+            "2021": 2.4226755601086563
+          }
+        },
+        "original_cut_standard": {
+          "R1": 2.007617641067342,
+          "R2": 2.1661112538179843,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034574,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.804689824678467,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.477265110881563,
+          "kurtosis": 18.775363009830848,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034574,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065691,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13071151319853763,
+          "sharpe_ew": 2.072931083512815,
+          "sharpe_ew_252": 2.074980944497605,
+          "skos": 2.3088832271734776,
+          "vhodov": 1508,
+          "without_best5": 0.18703713704043842,
+          "years": {
+            "2015": 3.3847393695672428,
+            "2016": 2.4974408702602777,
+            "2017": 0.729999878538553,
+            "2018": 0.7665531134094037,
+            "2019": 1.0505130169416625,
+            "2020": 2.6690226852668384,
+            "2021": 2.4226755601086523
+          }
+        },
+        "original_unmasked_standard": {
+          "R1": 2.007617641067342,
+          "R2": 2.1661112538179843,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+            "prosadka_pct": 4.509171930034574,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2973,
+          "dohodnost_pct": 4.804689824678467,
+          "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+          "ekspoziciya_pct": 7.477265110881563,
+          "kurtosis": 18.775363009830848,
+          "let": 6.997946611909651,
+          "mera": 4.509171930034574,
+          "n_dnej": 1760,
+          "prosadka_pct": -10.467426667065691,
+          "removed_best5": 75,
+          "sdelok_vhodov_v_god": 12.675987296326984,
+          "sharpe_den": 0.13071151319853763,
+          "sharpe_ew": 2.072931083512815,
+          "sharpe_ew_252": 2.074980944497605,
+          "skos": 2.3088832271734776,
+          "vhodov": 1508,
+          "without_best5": 0.18703713704043815,
+          "years": {
+            "2015": 3.3847393695672428,
+            "2016": 2.4974408702602777,
+            "2017": 0.729999878538553,
+            "2018": 0.7665531134094037,
+            "2019": 1.0505130169416625,
+            "2020": 2.6690226852668384,
+            "2021": 2.4226755601086523
+          }
+        }
+      },
+      "C126:CTRL-S6": {
+        "normalized_cut_fullraw": {
+          "R1": 3.072597249589448,
+          "R2": 2.7308133077260908,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06906785254431767,
+            "prosadka_pct": 0.12446696801485711,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1822,
+          "dohodnost_pct": 3.9668484959169463,
+          "dolya_pribylnyh_dnej_pct": 57.15923385377889,
+          "ekspoziciya_pct": 3.5018417529172763,
+          "kurtosis": 23.786177206165178,
+          "let": 6.997946611909651,
+          "mera": 0.12446696801485711,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.284994749669829,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.800900994200498,
+          "sharpe_den": 0.18328066988944386,
+          "sharpe_ew": 2.910741956088059,
+          "sharpe_ew_252": 2.9094904359167555,
+          "skos": 2.9050343619610315,
+          "vhodov": 1047,
+          "without_best5": 1.2414211037521121,
+          "years": {
+            "2015": 4.505720275903569,
+            "2016": 3.6402883959368433,
+            "2017": 1.047861771516049,
+            "2018": 2.584582107489614,
+            "2019": 2.6601764915923787,
+            "2020": 3.244466789554033,
+            "2021": 2.330698849558692
+          }
+        },
+        "normalized_cut_standard": {
+          "R1": 3.0730148036560103,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.0654354976613252,
+            "prosadka_pct": 0.11803541195558286,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1820,
+          "dohodnost_pct": 3.9668484959169517,
+          "dolya_pribylnyh_dnej_pct": 57.38226044359463,
+          "ekspoziciya_pct": 3.3709747491416984,
+          "kurtosis": 23.833557264707668,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558286,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.25476643619124,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.800900994200498,
+          "sharpe_den": 0.18412728801575645,
+          "sharpe_ew": 2.9200425372709127,
+          "sharpe_ew_252": 2.922930082022731,
+          "skos": 2.8968984511875946,
+          "vhodov": 1047,
+          "without_best5": 1.2494931564006202,
+          "years": {
+            "2015": 4.505572429620778,
+            "2016": 3.639517220055406,
+            "2017": 1.047271673546832,
+            "2018": 2.5847669958633146,
+            "2019": 2.6526685500651226,
+            "2020": 3.2647617297698655,
+            "2021": 2.377876772531017
+          }
+        },
+        "original_cut_standard": {
+          "R1": 3.020703483418085,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+            "prosadka_pct": 0.11803541195558115,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1818,
+          "dohodnost_pct": 3.9285092003130613,
+          "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+          "ekspoziciya_pct": 3.3673754073070623,
+          "kurtosis": 23.85260990483153,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558115,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.254766436191232,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.792495167080917,
+          "sharpe_den": 0.1822671981281085,
+          "sharpe_ew": 2.8905436962592814,
+          "sharpe_ew_252": 2.8934020704690755,
+          "skos": 2.8989544192863135,
+          "vhodov": 1046,
+          "without_best5": 1.239468833929791,
+          "years": {
+            "2015": 4.336727522979974,
+            "2016": 3.639517220055409,
+            "2017": 1.047271673546839,
+            "2018": 2.584766995863322,
+            "2019": 2.6526685500651177,
+            "2020": 3.26476172976987,
+            "2021": 2.377876772531015
+          }
+        },
+        "original_unmasked_standard": {
+          "R1": 3.020703483418085,
+          "R2": 2.75342972389959,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+            "prosadka_pct": 0.11803541195558115,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1818,
+          "dohodnost_pct": 3.9285092003130613,
+          "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+          "ekspoziciya_pct": 3.3673754073070623,
+          "kurtosis": 23.85260990483153,
+          "let": 6.997946611909651,
+          "mera": 0.11803541195558115,
+          "n_dnej": 1760,
+          "prosadka_pct": -5.254766436191232,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.792495167080917,
+          "sharpe_den": 0.1822671981281085,
+          "sharpe_ew": 2.8905436962592814,
+          "sharpe_ew_252": 2.8934020704690755,
+          "skos": 2.8989544192863135,
+          "vhodov": 1046,
+          "without_best5": 1.2394688339297917,
+          "years": {
+            "2015": 4.336727522979974,
+            "2016": 3.639517220055409,
+            "2017": 1.047271673546839,
+            "2018": 2.584766995863322,
+            "2019": 2.6526685500651177,
+            "2020": 3.26476172976987,
+            "2021": 2.377876772531015
+          }
+        }
+      },
+      "C126:LAG-S5": {
+        "primary": {
+          "R1": 1.6188225466870723,
+          "R2": 2.0462529981505035,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.08392683602297064,
+            "prosadka_pct": 3.0179170230394896,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3320,
+          "dohodnost_pct": 3.0705379729464126,
+          "dolya_pribylnyh_dnej_pct": 52.949028877872294,
+          "ekspoziciya_pct": 6.220182428797275,
+          "kurtosis": 22.2095794682673,
+          "let": 6.997946611909651,
+          "mera": 3.0179170230394896,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.634042343775031,
+          "removed_best5": 83,
+          "sdelok_vhodov_v_god": 13.936861364264015,
+          "sharpe_den": 0.11343222469859407,
+          "sharpe_ew": 1.801455307871626,
+          "sharpe_ew_252": 1.800680743279671,
+          "skos": 1.3842723198920668,
+          "vhodov": 1658,
+          "without_best5": 0.14256736067781955,
+          "years": {
+            "2015": 2.6897741258285732,
+            "2016": 1.6185108355415712,
+            "2017": 1.1932083744891893,
+            "2018": 0.3978025633849758,
+            "2019": 1.89740618099862,
+            "2020": 3.374153358163919,
+            "2021": 0.3315773627199429
+          }
+        }
+      },
+      "C126:LAG-S6": {
+        "primary": {
+          "R1": 2.3045416993483347,
+          "R2": 1.1839498104682353,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.28432317464767853,
+            "dolya_pribylnyh_dnej_pct": 0.14321816212797236,
+            "prosadka_pct": 0.2890581839758234,
+            "sharpe_ew": 0.12801142332180118
+          },
+          "dnej_v_pozicii": 2808,
+          "dohodnost_pct": 2.6480042538035895,
+          "dolya_pribylnyh_dnej_pct": 52.606404845342496,
+          "ekspoziciya_pct": 5.21461935729226,
+          "kurtosis": 25.08187862860513,
+          "let": 6.997946611909651,
+          "mera": 0.2890581839758234,
+          "n_dnej": 1765,
+          "prosadka_pct": -6.05857346468637,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.793375448771059,
+          "sharpe_den": 0.1131073880591211,
+          "sharpe_ew": 1.7962964679570896,
+          "sharpe_ew_252": 1.7955241214910664,
+          "skos": 1.7573319245093355,
+          "vhodov": 1403,
+          "without_best5": 0.09926379430457098,
+          "years": {
+            "2015": 2.932281124943409,
+            "2016": 3.591180670447602,
+            "2017": 1.1447938851235377,
+            "2018": 1.1846975397196595,
+            "2019": 1.511846119827303,
+            "2020": 1.1228818639197795,
+            "2021": 1.2965273850041759
+          }
+        }
+      },
+      "C126:OLDDOWN-S5": {
+        "primary": {
+          "R1": 2.326881707460362,
+          "R2": 2.5755870745356084,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.031390666853135726,
+            "prosadka_pct": 1.8765532080976617,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2044,
+          "dohodnost_pct": 3.008611155456685,
+          "dolya_pribylnyh_dnej_pct": 55.98561945588875,
+          "ekspoziciya_pct": 3.815506600572758,
+          "kurtosis": 18.652949395812577,
+          "let": 6.997946611909651,
+          "mera": 1.8765532080976617,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.465451095385557,
+          "removed_best5": 51,
+          "sdelok_vhodov_v_god": 8.582349489091413,
+          "sharpe_den": 0.15191407440741486,
+          "sharpe_ew": 2.4125985046032032,
+          "sharpe_ew_252": 2.41156116919549,
+          "skos": 2.235622610538458,
+          "vhodov": 1021,
+          "without_best5": 1.0563623035267071,
+          "years": {
+            "2015": 3.6558504319567655,
+            "2016": 2.6761125420195864,
+            "2017": 1.3834685190806937,
+            "2018": 1.0088095126826675,
+            "2019": 2.6184705470143803,
+            "2020": 4.339029602800214,
+            "2021": 0.23114382905149716
+          }
+        }
+      },
+      "C126:OLDDOWN-S6": {
+        "primary": {
+          "R1": 2.741333580961983,
+          "R2": 1.8148109982873069,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2579324969179892,
+            "dolya_pribylnyh_dnej_pct": 0.09242098861807861,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1788,
+          "dohodnost_pct": 2.74564976140344,
+          "dolya_pribylnyh_dnej_pct": 55.72535129884997,
+          "ekspoziciya_pct": 3.315173379263616,
+          "kurtosis": 37.404415476541594,
+          "let": 6.997946611909651,
+          "mera": 0.2579324969179892,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.2830247486393365,
+          "removed_best5": 45,
+          "sdelok_vhodov_v_god": 7.506403617785143,
+          "sharpe_den": 0.14536574294937554,
+          "sharpe_ew": 2.3086022505040464,
+          "sharpe_ew_252": 2.3076096299531317,
+          "skos": 3.122635928970007,
+          "vhodov": 893,
+          "without_best5": 0.9673214881660921,
+          "years": {
+            "2015": 3.960140672351533,
+            "2016": 3.49778227641209,
+            "2017": 1.033665475128091,
+            "2018": 2.075885393756488,
+            "2019": 1.738825525808576,
+            "2020": 2.1020130498365757,
+            "2021": 1.782292396370663
+          }
+        }
+      },
+      "C126:OLDLAG-S5": {
+        "primary": {
+          "R1": 2.215443434065091,
+          "R2": 2.29468947930115,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.05143514398865124,
+            "prosadka_pct": 1.9314539976447336,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2292,
+          "dohodnost_pct": 2.950667336218803,
+          "dolya_pribylnyh_dnej_pct": 54.827048677455956,
+          "ekspoziciya_pct": 4.295965956838182,
+          "kurtosis": 20.714936504576592,
+          "let": 6.997946611909651,
+          "mera": 1.9314539976447336,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.569762595524994,
+          "removed_best5": 57,
+          "sdelok_vhodov_v_god": 9.62467205191936,
+          "sharpe_den": 0.1407518520390254,
+          "sharpe_ew": 2.2353274972981003,
+          "sharpe_ew_252": 2.2343663824021247,
+          "skos": 2.2116747817018245,
+          "vhodov": 1145,
+          "without_best5": 0.8021511074284016,
+          "years": {
+            "2015": 3.6740689178096737,
+            "2016": 2.2877174508152796,
+            "2017": 1.2594406414978534,
+            "2018": 1.049261665288172,
+            "2019": 1.8218180083965376,
+            "2020": 3.9077230470164737,
+            "2021": 0.6343143318954175
+          }
+        }
+      },
+      "C126:OLDLAG-S6": {
+        "primary": {
+          "R1": 2.6346432065867287,
+          "R2": 1.425405905785787,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.28737337296002324,
+            "dolya_pribylnyh_dnej_pct": 0.10703683695075146,
+            "prosadka_pct": 0.0940131165661286,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1998,
+          "dohodnost_pct": 2.636718520047914,
+          "dolya_pribylnyh_dnej_pct": 54.82793821122386,
+          "ekspoziciya_pct": 3.7196786498202723,
+          "kurtosis": 33.86272444264517,
+          "let": 6.997946611909651,
+          "mera": 0.28737337296002324,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.141861647860805,
+          "removed_best5": 50,
+          "sdelok_vhodov_v_god": 8.389015465341068,
+          "sharpe_den": 0.13133468684151914,
+          "sharpe_ew": 2.0857703297892285,
+          "sharpe_ew_252": 2.08487351939524,
+          "skos": 2.7780346932368025,
+          "vhodov": 998,
+          "without_best5": 0.6844968135854663,
+          "years": {
+            "2015": 3.9870153934784236,
+            "2016": 3.3882626837987733,
+            "2017": 0.7830091353377847,
+            "2018": 1.7074721793619159,
+            "2019": 1.947497754262518,
+            "2020": 1.7562491525416877,
+            "2021": 0.8731449774765417
+          }
+        }
+      },
+      "C126:OLDUP-S5": {
+        "primary": {
+          "R1": 2.0532071448645484,
+          "R2": 2.4546374407636895,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.06210162079293437,
+            "prosadka_pct": 2.310182361266967,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2718,
+          "dohodnost_pct": 3.059818420286036,
+          "dolya_pribylnyh_dnej_pct": 54.21052631816839,
+          "ekspoziciya_pct": 5.06442804639583,
+          "kurtosis": 15.406371274012598,
+          "let": 6.997946611909651,
+          "mera": 2.310182361266967,
+          "n_dnej": 1765,
+          "prosadka_pct": -6.289346486407238,
+          "removed_best5": 68,
+          "sdelok_vhodov_v_god": 11.415113228389949,
+          "sharpe_den": 0.13944116243909777,
+          "sharpe_ew": 2.2145119949747025,
+          "sharpe_ew_252": 2.213559830037681,
+          "skos": 1.650064881419508,
+          "vhodov": 1358,
+          "without_best5": 0.564244331242491,
+          "years": {
+            "2015": 3.420907852196197,
+            "2016": 2.3356322947113757,
+            "2017": 0.618959766702998,
+            "2018": 1.1749716069807723,
+            "2019": 2.307392331237754,
+            "2020": 3.9179369654142437,
+            "2021": 0.6419255915144205
+          }
+        }
+      },
+      "C126:OLDUP-S6": {
+        "primary": {
+          "R1": 2.586757242446375,
+          "R2": 1.5805991093883551,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.24868521015249337,
+            "dolya_pribylnyh_dnej_pct": 0.12019698579355631,
+            "prosadka_pct": 0.25836599718453324,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2303,
+          "dohodnost_pct": 2.7798647224357746,
+          "dolya_pribylnyh_dnej_pct": 54.01990507227564,
+          "ekspoziciya_pct": 4.269695134241384,
+          "kurtosis": 28.19019085590385,
+          "let": 6.997946611909651,
+          "mera": 0.25836599718453324,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.9143201867673065,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.666701187517262,
+          "sharpe_den": 0.13328275398323228,
+          "sharpe_ew": 2.116708239204779,
+          "sharpe_ew_252": 2.1157981265606165,
+          "skos": 2.1186278392141062,
+          "vhodov": 1150,
+          "without_best5": 0.5382596883066397,
+          "years": {
+            "2015": 3.8395224114416293,
+            "2016": 3.7197360044489707,
+            "2017": 0.4938717028774326,
+            "2018": 1.687476473342146,
+            "2019": 2.0354297162021386,
+            "2020": 1.544821955754124,
+            "2021": 1.7087631411516446
+          }
+        }
+      },
+      "C126:PRICEDOWN-S5": {
+        "primary": {
+          "R1": 2.452655172966322,
+          "R2": 2.4108185801886646,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.03100600839453648,
+            "prosadka_pct": 1.5970228095115504,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2120,
+          "dohodnost_pct": 3.0796089470290506,
+          "dolya_pribylnyh_dnej_pct": 56.00785271479579,
+          "ekspoziciya_pct": 3.952846460939464,
+          "kurtosis": 18.031024429059247,
+          "let": 6.997946611909651,
+          "mera": 1.5970228095115504,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.934343338071946,
+          "removed_best5": 53,
+          "sdelok_vhodov_v_god": 8.90177091963546,
+          "sharpe_den": 0.15237293698209015,
+          "sharpe_ew": 2.419885855467818,
+          "sharpe_ew_252": 2.4188453867467636,
+          "skos": 2.0273203547544694,
+          "vhodov": 1059,
+          "without_best5": 1.0560654732313373,
+          "years": {
+            "2015": 3.512140748316996,
+            "2016": 2.5399029022007156,
+            "2017": 1.7111510079050347,
+            "2018": 1.812164886898038,
+            "2019": 2.2875552058585953,
+            "2020": 3.7811293246051347,
+            "2021": 0.7721271747662815
+          }
+        }
+      },
+      "C126:PRICEDOWN-S6": {
+        "primary": {
+          "R1": 2.8233098804823205,
+          "R2": 1.6736906051405158,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.23995201279218198,
+            "dolya_pribylnyh_dnej_pct": 0.09167578068164615,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1836,
+          "dohodnost_pct": 2.8121775526689268,
+          "dolya_pribylnyh_dnej_pct": 55.771107066146925,
+          "ekspoziciya_pct": 3.4038623338144167,
+          "kurtosis": 37.6243249347839,
+          "let": 6.997946611909651,
+          "mera": 0.23995201279218198,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.549330980594085,
+          "removed_best5": 46,
+          "sdelok_vhodov_v_god": 7.708143468655068,
+          "sharpe_den": 0.14343834087343585,
+          "sharpe_ew": 2.277992529947738,
+          "sharpe_ew_252": 2.2770130705369356,
+          "skos": 3.319669492907898,
+          "vhodov": 917,
+          "without_best5": 0.9546667124012514,
+          "years": {
+            "2015": 4.183458568577043,
+            "2016": 3.384456438120435,
+            "2017": 1.3642038119292268,
+            "2018": 1.9155876599980275,
+            "2019": 1.613780450655556,
+            "2020": 1.6533964562528316,
+            "2021": 2.219621292238192
+          }
+        }
+      },
+      "C126:PRICEUP-S5": {
+        "primary": {
+          "R1": 1.9048640024542565,
+          "R2": 2.599074442416398,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.053285315945435556,
+            "prosadka_pct": 2.82981604248467,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2693,
+          "dohodnost_pct": 3.249515123718748,
+          "dolya_pribylnyh_dnej_pct": 54.72010873835382,
+          "ekspoziciya_pct": 5.012074433955199,
+          "kurtosis": 35.11611869949419,
+          "let": 6.997946611909651,
+          "mera": 2.82981604248467,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.276650480720873,
+          "removed_best5": 67,
+          "sdelok_vhodov_v_god": 11.305837475835407,
+          "sharpe_den": 0.13681791778579724,
+          "sharpe_ew": 2.1728513644343876,
+          "sharpe_ew_252": 2.1719171121534027,
+          "skos": -0.2904941374649574,
+          "vhodov": 1345,
+          "without_best5": 0.61169254827175,
+          "years": {
+            "2015": 2.6395812530395872,
+            "2016": 3.3113605221610114,
+            "2017": 0.052624235212434485,
+            "2018": 0.8688371944880453,
+            "2019": 2.1924742928076135,
+            "2020": 4.103741156286028,
+            "2021": 0.9208554553161141
+          }
+        }
+      },
+      "C126:PRICEUP-S6": {
+        "primary": {
+          "R1": 2.1970747272996065,
+          "R2": 1.6708908933851994,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2853267986460577,
+            "dolya_pribylnyh_dnej_pct": 0.11762257334831977,
+            "prosadka_pct": 0.239042456576717,
+            "sharpe_ew": 0.0552407176115128
+          },
+          "dnej_v_pozicii": 2235,
+          "dohodnost_pct": 2.6442908450095866,
+          "dolya_pribylnyh_dnej_pct": 54.177973996413165,
+          "ekspoziciya_pct": 4.143282283421098,
+          "kurtosis": 26.857141807827613,
+          "let": 6.997946611909651,
+          "mera": 0.2853267986460577,
+          "n_dnej": 1765,
+          "prosadka_pct": -5.82349954591057,
+          "removed_best5": 56,
+          "sdelok_vhodov_v_god": 9.389308892571114,
+          "sharpe_den": 0.12254662232233236,
+          "sharpe_ew": 1.9462041217202837,
+          "sharpe_ew_252": 1.9453673200550885,
+          "skos": 2.402148884168728,
+          "vhodov": 1117,
+          "without_best5": 0.4273537793034644,
+          "years": {
+            "2015": 3.3628930574504863,
+            "2016": 3.262096401167704,
+            "2017": -0.1933166193290339,
+            "2018": 1.7512460585303673,
+            "2019": 1.0054918435210203,
+            "2020": 1.8092333317876816,
+            "2021": 2.3368767445164056
+          }
+        }
+      },
+      "C126:REF118-S5": {
+        "primary": {
+          "R1": 2.464857779603385,
+          "R2": 2.6087655304954867,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.026646488608613,
+            "prosadka_pct": 1.5960584224138374,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1948,
+          "dohodnost_pct": 3.042643929708199,
+          "dolya_pribylnyh_dnej_pct": 56.259832958422166,
+          "ekspoziciya_pct": 3.629674881639619,
+          "kurtosis": 19.67554955561681,
+          "let": 6.997946611909651,
+          "mera": 1.5960584224138374,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.932511002586291,
+          "removed_best5": 49,
+          "sdelok_vhodov_v_god": 8.178869787351562,
+          "sharpe_den": 0.15786060056808038,
+          "sharpe_ew": 2.5070372863867116,
+          "sharpe_ew_252": 2.505959345510654,
+          "skos": 2.3955176593687146,
+          "vhodov": 973,
+          "without_best5": 1.1825669639847987,
+          "years": {
+            "2015": 3.6612109137669027,
+            "2016": 2.71677517728407,
+            "2017": 1.6436161192044791,
+            "2018": 1.4223128513204004,
+            "2019": 2.5429854700789987,
+            "2020": 4.330528666508744,
+            "2021": 0.3809338987603101
+          }
+        }
+      },
+      "C126:REF118-S6": {
+        "primary": {
+          "R1": 2.7180361042134416,
+          "R2": 1.781527027439922,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2717339706303384,
+            "dolya_pribylnyh_dnej_pct": 0.08978780307697744,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1690,
+          "dohodnost_pct": 2.694584308667748,
+          "dolya_pribylnyh_dnej_pct": 55.887028891073584,
+          "ekspoziciya_pct": 3.1318285242363535,
+          "kurtosis": 38.160218561033496,
+          "let": 6.997946611909651,
+          "mera": 0.2717339706303384,
+          "n_dnej": 1765,
+          "prosadka_pct": -4.315125178115217,
+          "removed_best5": 42,
+          "sdelok_vhodov_v_god": 7.094518088925711,
+          "sharpe_den": 0.14370780934466118,
+          "sharpe_ew": 2.282272049361932,
+          "sharpe_ew_252": 2.281290749903145,
+          "skos": 3.193102360822164,
+          "vhodov": 844,
+          "without_best5": 0.9945310151325363,
+          "years": {
+            "2015": 3.9259499783714484,
+            "2016": 3.559012545369596,
+            "2017": 1.1147340708524227,
+            "2018": 1.8592908272873205,
+            "2019": 1.7500938610440901,
+            "2020": 1.8703988761580876,
+            "2021": 2.0663120905396806
+          }
+        }
+      },
+      "C126:S5-1": {
+        "primary": {
+          "R1": 1.9247260874102647,
+          "R2": 2.610608705890071,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.05615567428553794,
+            "prosadka_pct": 2.8410542712085576,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2783,
+          "dohodnost_pct": 3.281690157594774,
+          "dolya_pribylnyh_dnej_pct": 54.554202026295904,
+          "ekspoziciya_pct": 5.180244512210258,
+          "kurtosis": 34.86995037981179,
+          "let": 6.997946611909651,
+          "mera": 2.8410542712085576,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -7.298003115296259,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.684099696216515,
+          "sharpe_den": 0.1374039685610879,
+          "sharpe_ew": 2.182158633886564,
+          "sharpe_ew_252": 2.1812203797958567,
+          "skos": -0.36963130412096906,
+          "vhodov": 1390,
+          "without_best5": 0.5635953877447311,
+          "years": {
+            "2015": 2.3713852647352396,
+            "2016": 3.2675236540457115,
+            "2017": 0.39273556147904687,
+            "2018": 1.2421305418950477,
+            "2019": 2.23020801348781,
+            "2020": 4.071934912358117,
+            "2021": 0.970109793780529
+          }
+        }
+      },
+      "C126:S5-2": {
+        "primary": {
+          "R1": 2.3587203433643076,
+          "R2": 2.232717341075773,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.03643937630223597,
+            "prosadka_pct": 1.9678144660881693,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2104,
+          "dohodnost_pct": 2.944780192866439,
+          "dolya_pribylnyh_dnej_pct": 55.69380404973076,
+          "ekspoziciya_pct": 3.930471910390429,
+          "kurtosis": 19.948754493702882,
+          "let": 6.997946611909651,
+          "mera": 1.9678144660881693,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": true,
+            "years": true
+          },
+          "prosadka_pct": -5.6388474855675215,
+          "removed_best5": 53,
+          "sdelok_vhodov_v_god": 8.834524302678819,
+          "sharpe_den": 0.1442413885349548,
+          "sharpe_ew": 2.2907459999264956,
+          "sharpe_ew_252": 2.2897610569568023,
+          "skos": 1.685239517658149,
+          "vhodov": 1051,
+          "without_best5": 0.9145855933941811,
+          "years": {
+            "2015": 3.6505610364032366,
+            "2016": 2.431212964616359,
+            "2017": 1.494360992802246,
+            "2018": 1.4570352708520518,
+            "2019": 2.1413052215603594,
+            "2020": 3.6108211831051125,
+            "2021": 0.5124162675533408
+          }
+        }
+      },
+      "C126:S5-3": {
+        "primary": {
+          "R1": 2.3341935632697774,
+          "R2": 2.435244340398446,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.044979614531705875,
+            "prosadka_pct": 1.737081507684946,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 2336,
+          "dohodnost_pct": 3.195384847257336,
+          "dolya_pribylnyh_dnej_pct": 55.2001782800674,
+          "ekspoziciya_pct": 4.373419681614942,
+          "kurtosis": 23.945754800560547,
+          "let": 6.997946611909651,
+          "mera": 1.737081507684946,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": true,
+            "sharpe": true,
+            "without_best5": true,
+            "years": true
+          },
+          "prosadka_pct": -5.200454864601397,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.801194421430544,
+          "sharpe_den": 0.14904784099305834,
+          "sharpe_ew": 2.367078887831061,
+          "sharpe_ew_252": 2.3660611243123846,
+          "skos": 2.534327718957261,
+          "vhodov": 1166,
+          "without_best5": 0.9714675915789732,
+          "years": {
+            "2015": 3.341249871647498,
+            "2016": 2.8697580382691728,
+            "2017": 1.5562880465793218,
+            "2018": 1.102293623595577,
+            "2019": 2.2599206796841744,
+            "2020": 3.9753611287185096,
+            "2021": 0.33556590240470935
+          }
+        }
+      },
+      "C126:S6-1": {
+        "primary": {
+          "R1": 2.3781407648985793,
+          "R2": 1.6478451582809805,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.23891260215015447,
+            "dolya_pribylnyh_dnej_pct": 0.11463944742537663,
+            "prosadka_pct": 0.19381419251927604,
+            "sharpe_ew": 0.009201793817316516
+          },
+          "dnej_v_pozicii": 2334,
+          "dohodnost_pct": 2.8160233720444285,
+          "dolya_pribylnyh_dnej_pct": 54.361137928081874,
+          "ekspoziciya_pct": 4.323823402430405,
+          "kurtosis": 27.48395206168584,
+          "let": 6.997946611909651,
+          "mera": 0.23891260215015447,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": false,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -5.6109267048405975,
+          "removed_best5": 58,
+          "sdelok_vhodov_v_god": 9.801194421430544,
+          "sharpe_den": 0.12851842351180623,
+          "sharpe_ew": 2.041044304736328,
+          "sharpe_ew_252": 2.040166725013894,
+          "skos": 2.3613254117266034,
+          "vhodov": 1166,
+          "without_best5": 0.46874518712808977,
+          "years": {
+            "2015": 3.663889029249762,
+            "2016": 3.4952467561776492,
+            "2017": 0.11280723960216374,
+            "2018": 1.5861540690047018,
+            "2019": 1.3508362010369672,
+            "2020": 1.6170502928496608,
+            "2021": 2.3286158138438453
+          }
+        }
+      },
+      "C126:S6-2": {
+        "primary": {
+          "R1": 2.7657402879769903,
+          "R2": 1.6816918685295472,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2548785419685522,
+            "dolya_pribylnyh_dnej_pct": 0.09497558892163627,
+            "prosadka_pct": 0.0,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 1820,
+          "dohodnost_pct": 2.756949394716357,
+          "dolya_pribylnyh_dnej_pct": 55.56849884021153,
+          "ekspoziciya_pct": 3.3746571814241157,
+          "kurtosis": 35.775922928201766,
+          "let": 6.997946611909651,
+          "mera": 0.2548785419685522,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -4.5145709798190605,
+          "removed_best5": 45,
+          "sdelok_vhodov_v_god": 7.640896851698426,
+          "sharpe_den": 0.14283024121559226,
+          "sharpe_ew": 2.2683350947766647,
+          "sharpe_ew_252": 2.2673597877349496,
+          "skos": 3.047006145614305,
+          "vhodov": 909,
+          "without_best5": 0.9519372356308299,
+          "years": {
+            "2015": 4.255830136324606,
+            "2016": 3.150900994120019,
+            "2017": 1.1735818954974317,
+            "2018": 1.9257495503978543,
+            "2019": 1.4551872110324484,
+            "2020": 1.7087608050602874,
+            "2021": 2.1423550140864647
+          }
+        }
+      },
+      "C126:S6-3": {
+        "primary": {
+          "R1": 2.4799233416539055,
+          "R2": 1.4035356547959588,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.31956215898170043,
+            "dolya_pribylnyh_dnej_pct": 0.12124637809524712,
+            "prosadka_pct": 0.05199034633097435,
+            "sharpe_ew": 0.03689793764624083
+          },
+          "dnej_v_pozicii": 2068,
+          "dohodnost_pct": 2.5176200117677086,
+          "dolya_pribylnyh_dnej_pct": 53.955472384951825,
+          "ekspoziciya_pct": 3.824858032081436,
+          "kurtosis": 33.853002719617706,
+          "let": 6.997946611909651,
+          "mera": 0.31956215898170043,
+          "n_dnej": 1765,
+          "primary_screen": {
+            "drawdown": true,
+            "measure": false,
+            "sharpe": true,
+            "without_best5": false,
+            "years": true
+          },
+          "prosadka_pct": -4.94435462775558,
+          "removed_best5": 52,
+          "sdelok_vhodov_v_god": 8.683219414526375,
+          "sharpe_den": 0.1249259011192159,
+          "sharpe_ew": 1.983990248448744,
+          "sharpe_ew_252": 1.9831372000325453,
+          "skos": 2.7084505565346473,
+          "vhodov": 1033,
+          "without_best5": 0.49749889892929905,
+          "years": {
+            "2015": 3.6662098254722597,
+            "2016": 3.3608127013978555,
+            "2017": 0.8756494294678895,
+            "2018": 1.4968047512788247,
+            "2019": 1.6373115491320265,
+            "2020": 1.2493149595101414,
+            "2021": 1.8412851262436358
+          }
+        }
+      },
+      "C126:SELL-S5": {
+        "primary": {
+          "R1": 1.814733378055636,
+          "R2": 0.9675674012387453,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.0,
+            "dolya_pribylnyh_dnej_pct": 0.07242117735681167,
+            "prosadka_pct": 3.520497531582156,
+            "sharpe_ew": 0.0
+          },
+          "dnej_v_pozicii": 3210,
+          "dohodnost_pct": 2.9931275321060116,
+          "dolya_pribylnyh_dnej_pct": 53.61405594877628,
+          "ekspoziciya_pct": 6.00098713740298,
+          "kurtosis": 215.5013172909737,
+          "let": 6.997946611909651,
+          "mera": 3.520497531582156,
+          "n_dnej": 1765,
+          "prosadka_pct": -8.588945310006096,
+          "removed_best5": 80,
+          "sdelok_vhodov_v_god": 13.466135045567523,
+          "sharpe_den": 0.0850606392550936,
+          "sharpe_ew": 1.3508766180351677,
+          "sharpe_ew_252": 1.3502957869749366,
+          "skos": -8.186912765651078,
+          "vhodov": 1602,
+          "without_best5": 0.08759469050229558,
+          "years": {
+            "2015": 2.9707637226517076,
+            "2016": 1.947624774270977,
+            "2017": 0.9458687568834148,
+            "2018": 1.1534841943397605,
+            "2019": 3.091373493098869,
+            "2020": 0.7646106734926512,
+            "2021": 0.8189859518927061
+          }
+        }
+      },
+      "C126:SELL-S6": {
+        "primary": {
+          "R1": 2.3016910084716726,
+          "R2": 0.9108810287448807,
+          "bumag_s_vhodami": 17,
+          "deviations": {
+            "dohodnost_pct": 0.2745571989273162,
+            "dolya_pribylnyh_dnej_pct": 0.11575722396462229,
+            "prosadka_pct": 0.5743989476504178,
+            "sharpe_ew": 0.2015077437505381
+          },
+          "dnej_v_pozicii": 2818,
+          "dohodnost_pct": 2.68413836396893,
+          "dolya_pribylnyh_dnej_pct": 54.29250644857219,
+          "ekspoziciya_pct": 5.252582190492911,
+          "kurtosis": 32.474006659438324,
+          "let": 6.997946611909651,
+          "mera": 0.5743989476504178,
+          "n_dnej": 1765,
+          "prosadka_pct": -7.399675053956964,
+          "removed_best5": 70,
+          "sdelok_vhodov_v_god": 11.835404584368959,
+          "sharpe_den": 0.10357403285472318,
+          "sharpe_ew": 1.6448940478738916,
+          "sharpe_ew_252": 1.644186799305785,
+          "skos": -0.2162667583429831,
+          "vhodov": 1408,
+          "without_best5": 0.09157480644951463,
+          "years": {
+            "2015": 4.337127124946094,
+            "2016": 2.219287140747901,
+            "2017": 0.7666063147306658,
+            "2018": 1.3415501878810097,
+            "2019": 1.2867443890967432,
+            "2020": 0.17474357005107777,
+            "2021": 2.3839148288429315
+          }
+        }
+      }
+    }
+  },
+  "null_nan_paths": []
+}
