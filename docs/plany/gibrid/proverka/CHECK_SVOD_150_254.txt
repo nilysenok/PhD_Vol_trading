@@ -1,0 +1,6 @@
+PASS 315 rules x 12 existing scores; 1890 deltas; strict signs/goals/flags; max score difference 0.0
+{"all_full_goals": 298, "any_test_goal": 0, "improve_all": 0, "improve_full": 13, "improve_test": 8, "level0": 188, "level1": 315, "level2": 0, "level3": 0}
+REFERENCE_COMPARISON (227, 'H227_P5') {"delta_full_h1": -0.0009145364628834751, "delta_full_h5": 0.0007684793786690847, "delta_full_h22": 0.005508434444188692, "delta_T2019_h1": -0.00016989476627971012, "delta_T2019_h5": -0.0013855071274880837, "delta_T2019_h22": -0.0018375499585774335}
+REFERENCE_COMPARISON (230, 'H230_P22') {"delta_full_h1": 0.00010612694705491865, "delta_full_h5": 0.0016150984452077966, "delta_full_h22": 0.0007003320202829677, "delta_T2019_h1": 9.194313670751741e-05, "delta_T2019_h5": 4.961470287034864e-05, "delta_T2019_h22": 0.0005789543750708837}
+PASS ADAPTACIYA examples, six goal deviations and full/without2022 benchmark p/Holm values
+PASS no new forecasts, losses, openings or choice
