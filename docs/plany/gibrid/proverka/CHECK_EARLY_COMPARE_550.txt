@@ -1,0 +1,20 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 3.0184188481996443e-16
+validation control max 2.220446049250313e-16
+validation v0 max 1.6653345369377348e-16
+validation diagonal max 3.3306690738754696e-16
+PASS 162 validation
+diagnostics j max 0
+diagnostics common max 0
+diagnostics reordered max 0
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 1.6653345369377348e-16
+PASS 30 decomposition
+transfer m17 max 3.3306690738754696e-16
+transfer changed_names max 0
+transfer changed_rows max 0
+PASS 288 transfer
+PASS162D controls retain independent549D within unchanged numerical tolerance

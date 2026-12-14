@@ -1,0 +1,22 @@
+                 model  beats   quarter  contrast  changed  distinct  previous   pass
+branch h  k
+full   1  5   0.299358  False  0.000000 -0.003563        7         2      True  False
+          22  0.293715  False  0.000000 -0.007349        4         2      True  False
+          63  0.286775  False  0.000000  0.000000        0         1      True  False
+       5  5   0.330703  False  0.250000 -0.004396        2         2      True  False
+          22  0.334322  False  0.000000 -0.013529        7         2     False  False
+          63  0.335945  False  0.250000 -0.003606        2         3     False  False
+       22 5   0.395726  False  0.000000 -0.002094        1         2      True  False
+          22  0.377448  False  0.000000 -0.005069        2         2      True  False
+          63  0.402048  False  0.000000 -0.015247        3         2     False  False
+T2019  1  5   0.467663  False  0.083333  0.009431        8         2      True  False
+          22  0.434731  False  0.000000 -0.002589        1         2      True  False
+          63  0.434612  False  0.000000 -0.004032        1         2      True  False
+       5  5   0.517484  False  0.166667  0.002387        7         3      True  False
+          22  0.500943  False  0.000000 -0.006703        3         2      True  False
+          63  0.508349  False  0.083333 -0.005319        4         2     False  False
+       22 5   0.479940  False  0.083333  0.000000        0         1      True  False
+          22  0.521074  False  0.083333 -0.015455        4         2     False  False
+          63  0.542555  False  0.000000 -0.006490        9         2     False  False
+both 0
+avg over 16 changes 0 14 0 3542
