@@ -1,0 +1,17 @@
+........................................................C116_BOTH_POSITIVE_PASS
+...................C116_BOTH_CASH_PASS
+.....................................
+============================= slowest 12 durations =============================
+15.54s setup    tests/diap/test_c116_pipeline.py::test_generated_both[False]
+12.79s setup    tests/diap/test_c116_pipeline.py::test_generated_both[True]
+5.25s call     tests/diap/test_c116_pipeline.py::test_saved_only_no_source_or_execution_or_book[False]
+4.62s call     tests/diap/test_c116_pipeline.py::test_saved_only_no_source_or_execution_or_book[True]
+2.89s call     tests/diap/test_c116_pipeline.py::test_future_edits_and_permutation_preserve_past[c116_independent_pipeline]
+2.19s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[3-S5]
+2.03s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[1-S5]
+1.99s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[2-S6]
+1.98s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[2-S5]
+1.98s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[3-S6]
+1.91s call     tests/diap/test_c116_pipeline.py::test_all_six_native_sources_delayed_own_books[1-S6]
+1.86s call     tests/diap/test_c116_pipeline.py::test_k_neighbours[5-c116_independent_pipeline]
+112 passed in 84.98s (0:01:24)
