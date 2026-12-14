@@ -1,0 +1,17 @@
+................................C126_BOTH_POSITIVE_PASS
+..................C126_BOTH_CASH_PASS
+.....................................................
+============================= slowest 12 durations =============================
+59.19s setup    tests/diap/test_c126_pipeline.py::test_generated_both[False]
+44.30s setup    tests/diap/test_c126_pipeline.py::test_generated_both[True]
+25.50s call     tests/diap/test_c126_pipeline.py::test_saved_only_no_controller_or_assembler[False]
+19.79s call     tests/diap/test_c126_pipeline.py::test_saved_only_no_controller_or_assembler[True]
+4.60s call     tests/diap/test_c126_pipeline.py::test_reference_exact_to_frozen118[S6]
+4.40s call     tests/diap/test_c126_pipeline.py::test_reference_exact_to_frozen118[S5]
+3.97s call     tests/diap/test_c126_pipeline.py::test_future_edit_and_ticker_permutation_preserve_earlier_evidence[c126_independent_pipeline]
+2.07s call     tests/diap/test_c126_pipeline.py::test_cache_calendar_years_and_diagnostic_offset[c126_independent_pipeline]
+1.62s call     tests/diap/test_c126_pipeline.py::test_future_edit_and_ticker_permutation_preserve_earlier_evidence[c126_pipeline]
+1.29s call     tests/diap/test_c126_pipeline.py::test_late_error_stage_attempt_partials[c126_independent_pipeline]
+1.26s call     tests/diap/test_c126_pipeline.py::test_late_damage_boundary_history[high-1100-c126_independent_pipeline]
+1.17s call     tests/diap/test_c126_pipeline.py::test_late_damage_boundary_history[close-1060-c126_independent_pipeline]
+103 passed in 184.51s (0:03:04)
