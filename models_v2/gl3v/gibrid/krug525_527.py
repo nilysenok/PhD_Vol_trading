@@ -13,7 +13,8 @@ SIGNALS = ['step','runs','shared']
 
 def preflight():
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_break525.py',
-                    'tests/gl3v_gibrid/test_memory517.py','tests/gl3v_gibrid/test_peers518.py'],check=True)
+                    'tests/gl3v_gibrid/test_memory517.py','tests/gl3v_gibrid/test_peers518.py',
+                    'tests/gl3v_gibrid/test_measurement526.py','tests/gl3v_gibrid/test_parts522.py'],check=True)
 
 
 def posterior(values):
@@ -163,6 +164,9 @@ def train(period,b):
 
 
 def calculate(base,period,h,n):
+    if n==526:
+        from .measurement526 import calculate as measured
+        return measured(base,period,h,n)
     if n!=525:
         raise ValueError(n)
     p = source(period,h)
