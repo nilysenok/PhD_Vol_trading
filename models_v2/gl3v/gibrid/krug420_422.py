@@ -39,7 +39,7 @@ def weights(a,n,h):
     return w
 
 
-def build(rv,n,h):
+def build(rv,n,h,transform=None):
     rv = rv.sort_index()
     ok = rv.gt(0)&np.isfinite(rv)
     a = rv.loc[ok.all(axis=1)&(rv.index!=pd.Timestamp('2015-01-20'))]
@@ -50,6 +50,8 @@ def build(rv,n,h):
     windows = np.lib.stride_tricks.sliding_window_view(
         (e if n==422 else y).to_numpy(),252,axis=0)[:-1].swapaxes(1,2)
     w = weights(windows,n,h)
+    if transform is not None:
+        w = transform(w)
     now = e.to_numpy()[252:]
     def avg(v):
         den = v.sum(axis=2)
