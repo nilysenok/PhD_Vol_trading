@@ -13,7 +13,7 @@ EXTRA = ('unbounded.csv', 'ray.csv')
 def preflight():
     mem.preflight()
     subprocess.run([sys.executable, '-m', 'pytest', '-q',
-                    'tests/gl3v_gibrid/test_ray552.py'], check=True)
+                    'tests/gl3v_gibrid/test_ray552.py', 'tests/gl3v_gibrid/test_grid553.py'], check=True)
 
 
 def design(f, edges):
