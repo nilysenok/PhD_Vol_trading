@@ -1,0 +1,4 @@
+PASS card matches Git 6c3abefcf82212ae07dc920478035387d5ddda33
+SHA256 a61672ae81538a1226173a3c4ab1b4e795513856f04699e99fc4567532b32da9
+Independent new filter written without reading author implementation.
+Individual REZ and CHANNELS required before result reads.
