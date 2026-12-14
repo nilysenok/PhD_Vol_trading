@@ -1,0 +1,5 @@
+PASS registered prose arithmetic 1
+PASS registered prose arithmetic 5
+PASS registered prose arithmetic 22
+PASS registered loss comparisons450/447–449 against retained baseline
+No sector data or external literature checked; no new metrics or cuts
