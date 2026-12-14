@@ -1,0 +1,7 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+PASS 543 common/personal decomposition,1/3 names and10185=1890+8085+210 calls;544 own better1/4,rounded gain2e-6 fromPHOR;545 complete coverage,2022 contribution,baseline deltas,JOINT,scenario
+PASS primary22527,pairs1964/1903,numbers5912/5730; reserve160 and early72=18+12+24+18 =>22759,pairs1964/1906,numbers5912/5733
+PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all543–545numeric references bound to existing tables; no new forecasts
+PASS status references and warnings against post-selection inference
+
+exit_code=0

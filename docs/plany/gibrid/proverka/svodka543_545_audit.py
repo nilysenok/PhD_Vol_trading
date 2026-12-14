@@ -95,6 +95,9 @@ def main():
     for branch,expected in [('full',1),('T2019',4)]:
         q=transfer[transfer.branch.eq(branch)&transfer.h.eq(22)&transfer.k.eq(63)].iloc[0]
         assert q.better==expected
+        diagnostic544=pd.read_csv(ROOT/'early_544/diagnostics.csv')
+        active=diagnostic544[diagnostic544.branch.eq(branch)&diagnostic544.h.eq(22)&diagnostic544.k.eq(63)]
+        assert active.changed.gt(0).sum()==4
     gain=score[543].loc[('T2019',22,'H543_P63'),'m17']-score[544].loc[('T2019',22,'H544_P22'),'m17']
     assert russian(gain)=='0,000002' and russian(gain) in text
     groups=pd.read_csv(ROOT/'deep_544/DELTA_GROUPS.csv')
