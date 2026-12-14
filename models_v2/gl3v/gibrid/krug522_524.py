@@ -15,7 +15,8 @@ SIGNALS = ['above_'+c for c in PARTS+['rv']]
 
 def preflight():
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_parts522.py',
-                    'tests/gl3v_gibrid/test_component522.py','tests/gl3v_gibrid/test_opening523.py'],check=True)
+                    'tests/gl3v_gibrid/test_component522.py','tests/gl3v_gibrid/test_opening523.py',
+                    'tests/gl3v_gibrid/test_index524.py'],check=True)
 
 
 @lru_cache(None)
@@ -106,7 +107,7 @@ def adjust(q,h,model):
 def validation(branch,engine=None):
     engine = engine or sys.modules[__name__]
     year = VAL[branch]
-    data = engine.dataset(history(f'{year}-12-31'))
+    data = build(engine,f'{year}-12-31')
     _,a,_ = data
     blocks = list(pd.period_range('2015Q1',f'{year-1}Q4',freq='Q'))+[pd.Period(str(year),freq='Y')]
     scores,details = [],[]
@@ -135,6 +136,9 @@ def validation(branch,engine=None):
 
 @lru_cache(None)
 def engine(n):
+    if n==524:
+        from . import index524
+        return index524
     if n==523:
         from . import opening523
         return opening523
@@ -143,9 +147,13 @@ def engine(n):
     return sys.modules[__name__]
 
 
+def build(mod,end):
+    return mod.prepare(end) if hasattr(mod,'prepare') else mod.dataset(history(end))
+
+
 @lru_cache(None)
 def panels_data(period,n):
-    return engine(n).dataset(history(ENDS[period]))
+    return build(engine(n),ENDS[period])
 
 
 @lru_cache(maxsize=44)
