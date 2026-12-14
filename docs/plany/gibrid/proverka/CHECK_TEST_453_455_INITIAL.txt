@@ -1,0 +1,36 @@
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_zero_market_any_sector_rms_and_zero_Y_rules _______________
+
+    def test_zero_market_any_sector_rms_and_zero_Y_rules():
+     H,d=random();z=H.copy();z[:,7]=0.
+     for n in a.RULES:np.testing.assert_array_equal(a.projection(z,d,n),0.)
+     z=H.copy();z[:,0]=z[:,7]
+>    for n in a.RULES:np.testing.assert_array_equal(a.projection(z,d,n),0.)
+
+tests/gl3v_gibrid/test_krugi453_455_audit.py:42:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([-3.,  3.,  3.]), 0.0)
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 3 / 3 (100%)
+E           Max absolute difference among violations: 3.
+E           Max relative difference among violations: inf
+E            ACTUAL: array([-3.,  3.,  3.])
+E            DESIRED: array(0.)
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi453_455_audit.py::test_zero_market_any_sector_rms_and_zero_Y_rules
+1 failed, 7 passed in 1.14s
