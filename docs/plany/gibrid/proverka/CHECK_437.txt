@@ -1,0 +1,17 @@
+PASS 437 full 1
+PASS 437 T2019 1
+PASS 437 extended 1
+PASS 437 full 5
+PASS 437 T2019 5
+PASS 437 extended 5
+PASS 437 full 22
+PASS 437 T2019 22
+PASS 437 extended 22
+437 36 registered metrics; 18 opening rows: PASS
+437 13536774 comparisons; max 8.396061623727746e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+437 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+437 h1 RMSE compared with all3 original108 rows on identical keys PASS
+437 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+437 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+437 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 437 fixed b=1, log_steps360 before clip, all3h
