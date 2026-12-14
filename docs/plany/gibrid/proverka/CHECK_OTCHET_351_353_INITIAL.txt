@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet351_353.py", line 56, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet351_353.py", line 51, in audit
+    assert re.search(r'тремя\s+P22\s+и\s+базой',text)
+AssertionError
