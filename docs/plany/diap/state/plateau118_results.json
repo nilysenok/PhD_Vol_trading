@@ -1,0 +1,200 @@
+{
+  "author": {
+    "results": {
+      "C118:S5-1:offset-1": {
+        "R1": 2.4633267374014194,
+        "R2": 2.607684679947824,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.02895379184664341,
+          "prosadka_pct": 1.6712168890619639,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 2206,
+        "dohodnost_pct": 3.3551609763160832,
+        "dolya_pribylnyh_dnej_pct": 56.12647083126401,
+        "ekspoziciya_pct": 4.1139538562635405,
+        "kurtosis": 30.189669894543655,
+        "let": 6.997946611909651,
+        "mera": 1.6712168890619639,
+        "n_dnej": 1765,
+        "prosadka_pct": -5.075312089217731,
+        "removed_best5": 55,
+        "sdelok_vhodov_v_god": 9.263221485777411,
+        "sharpe_den": 0.15839429091964125,
+        "sharpe_ew": 2.5155130023407435,
+        "sharpe_ew_252": 2.5144314171947224,
+        "skos": 3.134539613832164,
+        "vhodov": 1102,
+        "without_best5": 1.0906654008944643,
+        "years": {
+          "2015": 3.781881313224974,
+          "2016": 2.716007693394932,
+          "2017": 1.5210363349277947,
+          "2018": 1.3086446244513592,
+          "2019": 2.5653753624836546,
+          "2020": 4.233783762018135,
+          "2021": 1.1197430968117372
+        }
+      },
+      "C118:S5-1:offset1": {
+        "R1": 2.4388361253008943,
+        "R2": 2.586635458862375,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.01381010062833824,
+          "prosadka_pct": 1.2406850714315973,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 1688,
+        "dohodnost_pct": 2.862235423628902,
+        "dolya_pribylnyh_dnej_pct": 57.00177618368205,
+        "ekspoziciya_pct": 3.139739567364373,
+        "kurtosis": 22.066965125710414,
+        "let": 6.997946611909651,
+        "mera": 1.2406850714315973,
+        "n_dnej": 1765,
+        "prosadka_pct": -4.257301635720035,
+        "removed_best5": 42,
+        "sdelok_vhodov_v_god": 7.0861122618061305,
+        "sharpe_den": 0.15601230835843385,
+        "sharpe_ew": 2.4776839362217755,
+        "sharpe_ew_252": 2.476618616289237,
+        "skos": 2.6005697355855877,
+        "vhodov": 843,
+        "without_best5": 1.2306625576697547,
+        "years": {
+          "2015": 3.3585328955798777,
+          "2016": 3.079296151195477,
+          "2017": 1.4633134065893016,
+          "2018": 1.4665592782884833,
+          "2019": 2.5052860326454227,
+          "2020": 4.0721993203871145,
+          "2021": 0.714499436689775
+        }
+      }
+    },
+    "gates": {
+      "C118:S5-1:offset-1": {
+        "sharpe": true,
+        "years": true,
+        "measure": false
+      },
+      "C118:S5-1:offset1": {
+        "sharpe": true,
+        "years": true,
+        "measure": true
+      }
+    },
+    "sha": {
+      "docs/plany/diap/cel/prosmotry_c118_pair_author_S5.csv": "9636d6cdde8a39e028899fb5a2ea6ea50e6cd38e6b025895e45ee080f13ed1a0",
+      "data/run/diap_c118_pair_author_01/provenance.json": "d8c3ae2937e7822ac3f2c91423bfdcb3e50d109bed2377d2d04c0a18eaea2f9f",
+      "data/run/diap_c118_pair_author_01/result.json": "6477c69203b2f572212f555d76f691f9ba9d60597e5c21edbea36d49ae1c5238",
+      "data/run/diap_c118_pair_author_01/lifecycle.jsonl": "23d3722e7e91c78a8100ffab0f0b8fcdf4571e4363854d5f647fc26f9a65fd9f",
+      "data/run/diap_c118_pair_author_01/completion.json": "1d108893fcc0b3b085c49f1d3b79981367a6b29bf1f26a61803fef42274c53f3",
+      "data/run/diap_c118_pair_author_01/id_433131383a53352d313a6f666673657431_78947ccd5ee54ce6981109eab94aa81b/manifest.json": "4f9226bf7cf5b38e3933cdd4f8082e250555bee2cab949ec8e10b764ae3ace4e",
+      "data/run/diap_c118_pair_author_01/id_433131383a53352d313a6f66667365742d31_f74811cc8dfa40eb9796a897c0d2232c/manifest.json": "ac2f360a822c7ecf6872075825f4015fb11b7f499ecf83de384e7aecab99e3d2"
+    }
+  },
+  "independent": {
+    "results": {
+      "C118:S5-1:offset-1": {
+        "R1": 2.4633267374014194,
+        "R2": 2.6076846799478237,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.02895379184664341,
+          "prosadka_pct": 1.6712168890619639,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 2206,
+        "dohodnost_pct": 3.355160976316083,
+        "dolya_pribylnyh_dnej_pct": 56.12647083126401,
+        "ekspoziciya_pct": 4.113953856263536,
+        "kurtosis": 30.18966989454367,
+        "let": 6.997946611909651,
+        "mera": 1.6712168890619639,
+        "n_dnej": 1765,
+        "prosadka_pct": -5.075312089217731,
+        "removed_best5": 55,
+        "sdelok_vhodov_v_god": 9.263221485777411,
+        "sharpe_den": 0.15839429091964125,
+        "sharpe_ew": 2.5155130023407435,
+        "sharpe_ew_252": 2.514431417194722,
+        "skos": 3.134539613832165,
+        "vhodov": 1102,
+        "without_best5": 1.0906654008944643,
+        "years": {
+          "2015": 3.781881313224974,
+          "2016": 2.716007693394932,
+          "2017": 1.5210363349277949,
+          "2018": 1.3086446244513592,
+          "2019": 2.5653753624836537,
+          "2020": 4.233783762018136,
+          "2021": 1.1197430968117372
+        }
+      },
+      "C118:S5-1:offset1": {
+        "R1": 2.4388361253008943,
+        "R2": 2.5866354588623754,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.01381010062833824,
+          "prosadka_pct": 1.2406850714315973,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 1688,
+        "dohodnost_pct": 2.8622354236289014,
+        "dolya_pribylnyh_dnej_pct": 57.00177618368205,
+        "ekspoziciya_pct": 3.1397395673643715,
+        "kurtosis": 22.066965125710414,
+        "let": 6.997946611909651,
+        "mera": 1.2406850714315973,
+        "n_dnej": 1765,
+        "prosadka_pct": -4.257301635720035,
+        "removed_best5": 42,
+        "sdelok_vhodov_v_god": 7.0861122618061305,
+        "sharpe_den": 0.15601230835843385,
+        "sharpe_ew": 2.4776839362217755,
+        "sharpe_ew_252": 2.4766186162892376,
+        "skos": 2.6005697355855877,
+        "vhodov": 843,
+        "without_best5": 1.2306625576697547,
+        "years": {
+          "2015": 3.3585328955798777,
+          "2016": 3.079296151195477,
+          "2017": 1.4633134065893016,
+          "2018": 1.4665592782884833,
+          "2019": 2.5052860326454227,
+          "2020": 4.0721993203871145,
+          "2021": 0.714499436689775
+        }
+      }
+    },
+    "gates": {
+      "C118:S5-1:offset-1": {
+        "sharpe": true,
+        "years": true,
+        "measure": false
+      },
+      "C118:S5-1:offset1": {
+        "sharpe": true,
+        "years": true,
+        "measure": true
+      }
+    },
+    "sha": {
+      "docs/plany/diap/cel/prosmotry_c118_pair_independent_S5.csv": "6264cd0dc9fa6848bcc7561c25075803d1164349cfe92099d6bf7f448727a259",
+      "data/run/diap_c118_pair_independent_01/provenance.json": "ad8915211ed9e9e1c56769a1ee8727672033095719fb931a795c547b2a5cedfe",
+      "data/run/diap_c118_pair_independent_01/result.json": "a024feae287a1d1feb2e4c83cceab02fcf09f4c5c63bcfc44eeec92206c33624",
+      "data/run/diap_c118_pair_independent_01/lifecycle.jsonl": "9bd4d4a2fc6c00bbb9fa05d978643192fd016204fb27fa99bd82afed5c721b32",
+      "data/run/diap_c118_pair_independent_01/completion.json": "965c0b1333c3fad97e04503b35a2c0521c2b4074e60dac8bec62e15ad2ac2770",
+      "data/run/diap_c118_pair_independent_01/id_433131383a53352d313a6f66667365742d31_3f25d331e0624c60b3a6e50d032b30b9/manifest.json": "bab1c3f8b7efac4148e60bc4362542730d766561af8c6ece247d1c1391fc102a",
+      "data/run/diap_c118_pair_independent_01/id_433131383a53352d313a6f666673657431_ebc7de16c5d24412ba15b071871b6c90/manifest.json": "ab83bf612cb7994f39f93e49ec85b48091cdc917594c7ee4f163425fef39aaf7"
+    }
+  }
+}

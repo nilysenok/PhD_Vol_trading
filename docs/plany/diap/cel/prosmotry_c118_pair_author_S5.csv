@@ -1,0 +1,3 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C118:S5-1:offset-1; START; size1; two sides fixed neighbour and B0; attempt_id=f74811cc8dfa40eb9796a897c0d2232c; run_id=74b502728c6a44239a8615a2d404a27c; provenance_sha256=0bec1c4c0c1b9f40d120528920e5438b39f62dbae604d07f52120ebe31cb9bbd,,,,,,
+2,C118:S5-1:offset1; START; size1; two sides fixed neighbour and B0; attempt_id=78947ccd5ee54ce6981109eab94aa81b; run_id=74b502728c6a44239a8615a2d404a27c; provenance_sha256=0bec1c4c0c1b9f40d120528920e5438b39f62dbae604d07f52120ebe31cb9bbd,,,,,,
