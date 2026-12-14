@@ -1,0 +1,14 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_paper_empty_follows_market_and_strict_maturity ______________
+
+    def test_paper_empty_follows_market_and_strict_maturity():
+>    p,F=sample();m,w=a.weights(p,F,5);np.testing.assert_array_equal(m[:4],0.);np.testing.assert_array_equal(w[:4],0.);assert (m[4:]>0).all()
+E    assert np.False_
+E     +  where np.False_ = <built-in method all of numpy.ndarray object at 0x12a730e70>()
+E     +    where <built-in method all of numpy.ndarray object at 0x12a730e70> = array([0., 0., 0., 0., 0., 0.]) > 0.all
+
+tests/gl3v_gibrid/test_krugi465_467_audit.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi465_467_audit.py::test_paper_empty_follows_market_and_strict_maturity
+1 failed, 6 passed in 1.16s

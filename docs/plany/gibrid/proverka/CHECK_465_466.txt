@@ -1,0 +1,91 @@
+PASS 17 normalized source hashes and cutoff full
+PASS direct derivative64bisections 465 full 1 P5
+PASS direct derivative64bisections 465 full 1 P22
+PASS direct derivative64bisections 465 full 1 P63
+PASS 465 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS direct derivative64bisections 465 T2019 1 P5
+PASS direct derivative64bisections 465 T2019 1 P22
+PASS direct derivative64bisections 465 T2019 1 P63
+PASS 465 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS direct derivative64bisections 465 extended 1 P5
+PASS direct derivative64bisections 465 extended 1 P22
+PASS direct derivative64bisections 465 extended 1 P63
+PASS 465 extended 1
+PASS direct derivative64bisections 465 full 5 P5
+PASS direct derivative64bisections 465 full 5 P22
+PASS direct derivative64bisections 465 full 5 P63
+PASS 465 full 5
+PASS direct derivative64bisections 465 T2019 5 P5
+PASS direct derivative64bisections 465 T2019 5 P22
+PASS direct derivative64bisections 465 T2019 5 P63
+PASS 465 T2019 5
+PASS direct derivative64bisections 465 extended 5 P5
+PASS direct derivative64bisections 465 extended 5 P22
+PASS direct derivative64bisections 465 extended 5 P63
+PASS 465 extended 5
+PASS direct derivative64bisections 465 full 22 P5
+PASS direct derivative64bisections 465 full 22 P22
+PASS direct derivative64bisections 465 full 22 P63
+PASS 465 full 22
+PASS direct derivative64bisections 465 T2019 22 P5
+PASS direct derivative64bisections 465 T2019 22 P22
+PASS direct derivative64bisections 465 T2019 22 P63
+PASS 465 T2019 22
+PASS direct derivative64bisections 465 extended 22 P5
+PASS direct derivative64bisections 465 extended 22 P22
+PASS direct derivative64bisections 465 extended 22 P63
+PASS 465 extended 22
+465 36 registered metrics; 18 opening rows: PASS
+465 15040860 comparisons; max 2.7929047963226594e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+465 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+465 h1 RMSE compared with all3 original108 rows on identical keys PASS
+465 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+465 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+465 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS internal expert before weight; WEIGHTS9 row-weighted controls 465
+PASS direct derivative64bisections 466 full 1 P5
+PASS direct derivative64bisections 466 full 1 P22
+PASS direct derivative64bisections 466 full 1 P63
+PASS 466 full 1
+PASS direct derivative64bisections 466 T2019 1 P5
+PASS direct derivative64bisections 466 T2019 1 P22
+PASS direct derivative64bisections 466 T2019 1 P63
+PASS 466 T2019 1
+PASS direct derivative64bisections 466 extended 1 P5
+PASS direct derivative64bisections 466 extended 1 P22
+PASS direct derivative64bisections 466 extended 1 P63
+PASS 466 extended 1
+PASS direct derivative64bisections 466 full 5 P5
+PASS direct derivative64bisections 466 full 5 P22
+PASS direct derivative64bisections 466 full 5 P63
+PASS 466 full 5
+PASS direct derivative64bisections 466 T2019 5 P5
+PASS direct derivative64bisections 466 T2019 5 P22
+PASS direct derivative64bisections 466 T2019 5 P63
+PASS 466 T2019 5
+PASS direct derivative64bisections 466 extended 5 P5
+PASS direct derivative64bisections 466 extended 5 P22
+PASS direct derivative64bisections 466 extended 5 P63
+PASS 466 extended 5
+PASS direct derivative64bisections 466 full 22 P5
+PASS direct derivative64bisections 466 full 22 P22
+PASS direct derivative64bisections 466 full 22 P63
+PASS 466 full 22
+PASS direct derivative64bisections 466 T2019 22 P5
+PASS direct derivative64bisections 466 T2019 22 P22
+PASS direct derivative64bisections 466 T2019 22 P63
+PASS 466 T2019 22
+PASS direct derivative64bisections 466 extended 22 P5
+PASS direct derivative64bisections 466 extended 22 P22
+PASS direct derivative64bisections 466 extended 22 P63
+PASS 466 extended 22
+466 36 registered metrics; 18 opening rows: PASS
+466 15040860 comparisons; max 1.7763568394002505e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+466 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+466 h1 RMSE compared with all3 original108 rows on identical keys PASS
+466 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+466 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+466 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS internal expert before weight; WEIGHTS9 row-weighted controls 466
