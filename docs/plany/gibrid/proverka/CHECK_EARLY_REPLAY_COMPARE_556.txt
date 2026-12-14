@@ -1,0 +1,10 @@
+PASS 162 validation max 2.7755575615628914e-16
+pg maximum 9.370282327836321e-14 5.912381695338809e-12
+PASS 306 diagnostics max 5.8759663801311035e-12
+PASS 30 decomposition max 1.6653345369377348e-16
+PASS 102 stability max 3.0531133177191805e-16
+PASS 5304 tasks 5304 active beta gap 1.0688672169578695e-13
+PASS primary KKT 9.81326131466176e-12
+c maximum 3.3306690738754696e-16 outside relative tolerance 0
+m maximum 1.8908485888147197e-15 outside relative tolerance 0
+Same personal activity as 555

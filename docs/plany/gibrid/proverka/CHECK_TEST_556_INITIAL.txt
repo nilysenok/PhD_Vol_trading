@@ -1,0 +1,46 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________________ test_peers __________________________________
+
+    def test_peers():
+        raw,obs,stocks,index=fixtures(10)
+        a,b=m.TICKERS[:2]
+        d=index.index[-2]
+        pre=m.histories(raw,stocks,index)
+        changed=raw[~(raw.ticker.eq(b)&raw.date.gt(d))]
+        for who in m.TICKERS:
+>           np.testing.assert_array_equal(m.histories(changed,stocks,index)[who][1][-2 if who!=b else -1],pre[who][1][-2])
+
+test_krug556.py:70:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([ 0.39880754,  1.0021361 ,  1.08898565,  1.        ,  0.51      ,
+        0.3434    ,  ... 1.        ,
+        1.        ,  1.        ,  1.        , -0.17583851, -0.17325186,
+       -0.06787237, -0.06528727]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 7 / 42 (16.7%)
+E           Max absolute difference among violations: 1.11022302e-16
+E           Max relative difference among violations: 9.36535739e-16
+E            ACTUAL: array([ 0.398808,  1.002136,  1.088986,  1.      ,  0.51    ,  0.3434  ,
+E                   0.546491,  0.383459,  0.457385,  0.295339,  0.017827,  0.040037,
+E                   0.505702,  0.010246,  0.005557,  0.98529 ,  1.      ,  0.068043,...
+E            DESIRED: array([ 0.398808,  1.002136,  1.088986,  1.      ,  0.51    ,  0.3434  ,
+E                   0.546491,  0.383459,  0.457385,  0.295339,  0.017827,  0.040037,
+E                   0.505702,  0.010246,  0.005557,  0.98529 ,  1.      ,  0.068043,...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED test_krug556.py::test_peers - AssertionError:
+1 failed, 5 passed in 2.86s
