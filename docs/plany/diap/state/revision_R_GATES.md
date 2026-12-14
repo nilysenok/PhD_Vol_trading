@@ -76,3 +76,10 @@ python3 -B -m pytest -p no:cacheprovider -q $(git ls-files 'tests/diap/test_revi
 Общий agent-check остановился на 126 старых превышениях лимита
 500 строк, отдельно проверены изменённые Python-файлы.
 В общий синтез добавлена ссылка на прежний инцидент C19/C53.
+
+Дополнение после Д-216. Полный CHECK в 38a157fe8
+python3 -B -m pytest -p no:cacheprovider -q $(git ls-files 'tests/diap/test_revision*.py') --tb=short
+831 passed 96.72s. В том числе 55 Д-214, 78 Д-215, 84 Д-216.
+Проверены изменённые Python через kanon-check, код 0.
+Общий agent-check вновь остановился на 126 старых превышениях
+лимита 500 строк. В проверку не внесены исключения.
