@@ -141,27 +141,29 @@ def read_analysis(base,kind,role):
 def pair(kind,notify=None):
     from c131_compare import compare_views, compare_analysis
     ensure(kind in ('cash','positive'),'Synthetic only')
-    with tempfile.TemporaryDirectory(prefix='synthetic_C131_') as folder:
-        paths = {}
-        report = {}
-        for role in ('author','independent'):
-            p = Path(folder).resolve()/role
-            p.mkdir()
-            paths[role] = p
-            # Additional reservation for the second small synthetic publication.
-            b = Budget(p, pending=2**30 if role=='author' else 0)
-            try:
-                generate(b,kind,role)
-                analyse(b,kind,role)
-            finally:
-                if notify is not None:
-                    proof = {str(f.relative_to(p)):digest(checked_bytes(f)) for f in p.rglob('*') if f.is_file()}
-                    log = p/'selected/lifecycle.jsonl'
-                    events = [parse_entry(x) for x in read(log).splitlines()] if log.exists() else []
-                    notify(dict(role=role,kind=kind,events=events,files=proof,
-                                logical=b.logical,charged=b.charged,observed=b.observed))
-            report[role] = dict(logical=b.logical,charged=b.charged,observed=b.observed,
-                                inputs=binding(p),analysis=digest(read(p/'analysis/SUCCESS.json')))
-        report['books'] = compare_views(*(saved(p,r,kind) for r,p in paths.items()))
-        report['tables'] = compare_analysis(*(read_analysis(p,kind,r) for r,p in paths.items()))
-        return report
+    folder = tempfile.mkdtemp(prefix='synthetic_C131_')
+    if notify is not None:
+        notify(dict(kind=kind,synthetic_root=folder))
+    paths = {}
+    report = {}
+    for role in ('author','independent'):
+        p = Path(folder).resolve()/role
+        p.mkdir()
+        paths[role] = p
+        # Additional reservation for the second small synthetic publication.
+        b = Budget(p, pending=2**30 if role=='author' else 0)
+        try:
+            generate(b,kind,role)
+            analyse(b,kind,role)
+        finally:
+            if notify is not None:
+                proof = {str(f.relative_to(p)):digest(checked_bytes(f)) for f in p.rglob('*') if f.is_file()}
+                log = p/'selected/lifecycle.jsonl'
+                events = [parse_entry(x) for x in read(log).splitlines()] if log.exists() else []
+                notify(dict(role=role,kind=kind,events=events,files=proof,
+                            logical=b.logical,charged=b.charged,observed=b.observed))
+        report[role] = dict(logical=b.logical,charged=b.charged,observed=b.observed,
+                            inputs=binding(p),analysis=digest(read(p/'analysis/SUCCESS.json')))
+    report['books'] = compare_views(*(saved(p,r,kind) for r,p in paths.items()))
+    report['tables'] = compare_analysis(*(read_analysis(p,kind,r) for r,p in paths.items()))
+    return report

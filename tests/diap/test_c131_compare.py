@@ -308,3 +308,37 @@ def test_nonempty_orders_status(books):
     right[c.ID[1]]['primary']['tables']['edges'].loc[0,'legacy_status'] = 'expired'
     with pytest.raises(ValueError,match='edges/legacy_status'):
         c.compare_views(left,right)
+
+
+def test_public_elapsed(books):
+    left,right = deepcopy(books)
+    for book,value in [(left,0.),(right,7.25)]:
+        for v in c.CTRL:
+            book[c.ID[0]][v]['metadata']['public_aux']['aux_sekund'] = value
+    result = c.compare_views(left,right)
+    assert result['aux_sekund']=={c.ID[0]+'/'+v:dict(author=0.,independent=7.25) for v in c.CTRL}
+    assert result['max_abs']==0.
+    assert right[c.ID[0]][c.CTRL[0]]['metadata']['public_aux']['aux_sekund']==7.25
+    json.dumps(result,allow_nan=False)
+
+
+@pytest.mark.parametrize('bad',[False,1,'0',-1.,np.inf,-np.inf,np.nan,None,'missing','extra'])
+def test_public_elapsed_invalid(books,bad):
+    left,right = deepcopy(books)
+    if bad!='extra':
+        left[c.ID[0]][c.CTRL[0]]['metadata']['public_aux']['aux_sekund'] = 1.
+    if bad!='missing':
+        right[c.ID[0]][c.CTRL[0]]['metadata']['public_aux']['aux_sekund'] = 1. if bad=='extra' else bad
+    with pytest.raises(ValueError,match='public_aux/aux_sekund'):
+        c.compare_views(left,right)
+
+
+@pytest.mark.parametrize('key',['aux_other_seconds','nested','aux_sekund_more'])
+def test_elapsed_scope(books,key):
+    left,right = deepcopy(books)
+    for book,value in [(left,0.),(right,1.e-15)]:
+        aux = book[c.ID[0]][c.CTRL[0]]['metadata']['public_aux']
+        aux['aux_sekund'] = value
+        aux[key] = {'aux_sekund':value} if key=='nested' else value
+    with pytest.raises(ValueError,match='public_aux/'+key):
+        c.compare_views(left,right)

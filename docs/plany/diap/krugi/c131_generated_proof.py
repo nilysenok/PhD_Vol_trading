@@ -48,7 +48,7 @@ def proof(path,kind):
             before = versions()
             record(dict(status='FROZEN',context=before,commit=subprocess.check_output(
                 ['git','rev-parse','HEAD'],cwd=HERE,text=True).strip()))
-            result = pair(kind,lambda info:record(dict(status='ROLE',**info)))
+            result = pair(kind,lambda info:record(dict(status='ROLE' if 'role' in info else 'TEMP',**info)))
             ensure(versions()==before,'Source or environment changed')
             record(dict(status='SUCCESS',result=result,elapsed=time.monotonic()-start,
                         peak_native=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

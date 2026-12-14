@@ -267,7 +267,18 @@ def views(author,independent):
             nested(a['metrics'],b['metrics'],label+'/metrics',report)
             if ctrl:
                 for k in CONTROL-{'internal_rank','transition_journal'}:
-                    nested(a['metadata'][k],b['metadata'][k],label+'/'+k,report,True)
+                    x,y = a['metadata'][k],b['metadata'][k]
+                    if k=='public_aux' and ('aux_sekund' in x or 'aux_sekund' in y):
+                        # E publishes elapsed perf_counter time, independently per role.
+                        x,y = x.copy(),y.copy()
+                        times = {}
+                        for role,obj in [('author',x),('independent',y)]:
+                            value = obj.pop('aux_sekund',None)
+                            require(type(value) is float and np.isfinite(value) and value>=0,
+                                    label+'/public_aux/aux_sekund/'+role)
+                            times[role] = value
+                        report.setdefault('aux_sekund',{})[label] = times
+                    nested(x,y,label+'/'+k,report,True)
             else:
                 nested(a['metadata'],b['metadata'],label+'/metadata',report,True)
             left,right = a['tables'],b['tables']
