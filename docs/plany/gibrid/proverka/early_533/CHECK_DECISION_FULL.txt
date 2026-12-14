@@ -1,0 +1,8 @@
+T2019 1 P63 beyond P22, D, C False 5 12
+full 1 P63 beyond P22, D, C True 1 4
+T2019 5 P63 beyond P22, D, C False 3 12
+full 5 P63 beyond P22, D, C True 1 4
+T2019 22 P63 beyond P22, D, C False 2 12
+full 22 P63 beyond P22, D, C False 1 4
+PASS K536 p.20 no admitted pair, six Brier losses, lower event MAE with P63 than P22 on six
+PASS K536 annual margins and 2015 blocks
