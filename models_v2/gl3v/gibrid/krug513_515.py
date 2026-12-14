@@ -109,3 +109,57 @@ def early(check):
 
 if __name__=='__main__':
     early('--check' in sys.argv)
+
+
+def boundary(period,b):
+    if b==pd.Period(f'{VAL[period]+1}Q1'):
+        return pd.Timestamp(VAL[period],1,1)
+    return b.start_time
+
+
+@lru_cache(None)
+def history(period):
+    x = design(raw(ENDS[period]))
+    return x,labels(x)
+
+
+@lru_cache(None)
+def fit(period,b,k):
+    return posterior(history(period)[1],k,boundary(period,b))
+
+
+def forecast(p,q,n):
+    u = p.w*p.f_harj+(1-p.w)*p.L
+    result = {}
+    for j,k in enumerate(K):
+        ok = q[k].notna()
+        v = q[k].where(ok,u)
+        f = (p.C*(p.M*(.75*u+.25*v)+p.D)).where(ok,p.H152_P22)
+        if not (np.isfinite(f)&f.gt(0)).all():
+            raise ValueError('positive forecast')
+        result[f'P{k}'] = p.assign(**{f'x{i+1}':q[key].fillna(u) for i,key in enumerate(K)},
+            **{f'b{i+1}':(.25*p.C*p.M).where(ok,0.) if i==j else 0. for i in range(3)},
+            B=np.log(f/p.H152_P22),**{f'H{n}_P{k}':f})
+    return result
+
+
+def calculate(base,period,h,n):
+    if n!=513:
+        raise ValueError(n)
+    p = source(period,h)
+    pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
+    q = p[KEY].merge(history(period)[0][KEY+['B',*K]],on=KEY,how='left',
+                     validate='one_to_one').assign(h=h)
+    pd.testing.assert_frame_equal(q[KEY],p[KEY])
+    v = pd.DataFrame(index=q.index,columns=list(K),dtype=float)
+    for b,g in q.groupby(q.date.dt.to_period('Q')):
+        for k in K:
+            v.loc[g.index,k] = estimate(g,k,fit(period,b,k))
+    return forecast(p,v,n)
+
+
+def execute(n,check):
+    path = ROOT/'early_513/validation.csv'
+    if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
+        raise ValueError('early validation')
+    run(n,check,[f'P{k}' for k in K],calculate,'51 задач по датам реализации, после full и 2019')

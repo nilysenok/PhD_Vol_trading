@@ -54,3 +54,18 @@ def test_repeated_target():
     assert post[0].loc[0]==g
     assert post[1].loc[0,1]==(22*g+4)/23
     assert posterior(a,5,date)[0].empty
+
+
+def test_boundary():
+    from models_v2.gl3v.gibrid.krug513_515 import boundary
+    for branch,y in [('full',2017),('extended',2017),('T2019',2019)]:
+        assert boundary(branch,pd.Period(f'{y}Q1'))==pd.Timestamp(y-1,1,1)
+        assert boundary(branch,pd.Period(f'{y}Q2'))==pd.Timestamp(y,4,1)
+
+
+def test_fallback():
+    from models_v2.gl3v.gibrid.krug513_515 import forecast
+    p = pd.DataFrame(dict(C=[1.],M=1.,w=.5,L=1.,f_harj=1.,D=0.,H152_P22=1.))
+    out = forecast(p,pd.DataFrame({5:[2.],22:[1.],63:[np.nan]}),513)
+    assert out['P63'].H513_P63.iloc[0]==1. and out['P63'].b3.iloc[0]==0.
+    assert out['P5'].H513_P5.iloc[0]==1.25
