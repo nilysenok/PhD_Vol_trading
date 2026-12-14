@@ -60,3 +60,25 @@ dfb82fb85678d38b43fe046994e03acafea96b4542f8810673c19b0eda8cade5  tests/diap/tes
 Вспомогательные проверки B на сгенерированных книгах
 python3 -m pytest -q tests/diap/test_revision_counter_{verify,slices}.py
 31 PASS за 3,35 с. Условие двойной проверки B сохраняется.
+
+Внештатный author synthetic 103851065fc1 содержит единственную
+единицу run и пустые inputs. Полный verifier ожидаемо отверг
+его по units. Для generated только сравнение таблиц по их SHA с
+fb9b310f7b9a на восьми таблицах даёт максимум 4,34e−19.
+Штатная передача проверена test_publication_handoff и test_slices.
+У реальных публикаций требуется полный журнал, без исключений.
+
+G1 PASS. Независимый proof SHA256 2c93a9be9ea2bb867094927b4e71250d1b17a9b71a95b2533fbaa30ddafe4745
+лично проверен check_freeze, 12 привязок кода, независимые 50 PASS.
+Всем №1–4 замечаниям соответствуют проверки. Подтверждена
+идентичность 20 SHA предыдущего root CHECK.
+
+G2 решение дирижёра Д-212 после фиксации в git. Только A по
+560921bd2, ровно по одному проходу каждой стороны с нулями
+торговых вызовов. Без обмена до двух SUCCESS. Затем write A
+и только при PASS проверка по кварталам и годам, slices по обеим
+публикациям, сводка J/L/P и отчёт. B пока запрещён.
+```sh
+python3 -B docs/plany/diap/krugi/revision_market_author.py --approved D212_MARKET_A --out docs/plany/diap/state/revision_market_author_01
+python3 -B docs/plany/diap/krugi/revision_market_check_run.py --allow-live --out docs/plany/diap/state/revision_market_check_01 --source-proof docs/plany/diap/state/revision_market_check_freeze.json
+```
