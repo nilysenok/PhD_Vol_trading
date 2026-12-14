@@ -1,0 +1,11 @@
+test_constant (__main__.Synthetic) ... ok
+test_curvature (__main__.Synthetic) ... ok
+test_gap (__main__.Synthetic) ... ok
+test_graph (__main__.Synthetic) ... ok
+test_lag (__main__.Synthetic) ... ok
+test_truncate_and_replace (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.681s
+
+OK

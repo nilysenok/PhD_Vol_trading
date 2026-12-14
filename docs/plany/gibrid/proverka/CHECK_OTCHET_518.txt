@@ -1,0 +1,1 @@
+PASS K521 early status, signs, groups, error measures, D0 and DM arithmetic. Global totals separate.
