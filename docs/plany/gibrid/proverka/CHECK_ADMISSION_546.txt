@@ -1,0 +1,19 @@
+full 1 5 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 1 5 external False quarters 1 12 personal False extra-variant-win True admit False
+full 1 22 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 1 22 external True quarters 3 12 personal False extra-variant-win True admit False
+full 1 63 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 1 63 external True quarters 3 12 personal False extra-variant-win False admit False
+full 5 5 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 5 5 external True quarters 1 12 personal False extra-variant-win True admit False
+full 5 22 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 5 22 external True quarters 3 12 personal False extra-variant-win False admit False
+full 5 63 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 5 63 external True quarters 3 12 personal True extra-variant-win True admit False
+full 22 5 external False quarters 0 4 personal False extra-variant-win True admit False
+T2019 22 5 external False quarters 0 12 personal True extra-variant-win True admit False
+full 22 22 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 22 22 external False quarters 0 12 personal True extra-variant-win False admit False
+full 22 63 external False quarters 0 4 personal True extra-variant-win True admit False
+T2019 22 63 external False quarters 0 12 personal True extra-variant-win False admit False
+PASS no h/k admits; C,D,U,archived545P22,personal and joint/restricted variant criterion unchanged

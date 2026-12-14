@@ -1,0 +1,14 @@
+validation base max 1.1102230246251565e-16
+validation model max 5.773159728050814e-15
+validation delta max 5.800915303666443e-15
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.220446049250313e-16
+PASS 162 validation
+pgjoint max own/author 1.9948487306464813e-12 9.848122317634989e-12
+PASS 306 diagnostics
+decomposition market max 4.163336342344337e-16
+decomposition personal max 4.996003610813204e-16
+decomposition total max 5.551115123125783e-16
+PASS 30 decomposition
+PASS162C/D/U controls precisely retained from545

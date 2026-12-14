@@ -1,0 +1,10 @@
+test_derivatives (__main__.Checks) ... ok
+test_duplicate_zero_boundary_and_permutation (__main__.Checks) ... ok
+test_interaction_contrast (__main__.Checks) ... ok
+test_legacy_controls_maturity_and_profile (__main__.Checks) ... ok
+test_order_and_joint (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.509s
+
+OK

@@ -1,0 +1,11 @@
+test_a522_first_and_covariance (__main__.Checks) ... ok
+test_market_profile_and_own_exclusion (__main__.Checks) ... ok
+test_model_units_zero_inner_and_maturity (__main__.Checks) ... ok
+test_prefix_and_query (__main__.Checks) ... ok
+test_spell_counts_and_zero (__main__.Checks) ... ok
+test_sums_and_broken (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.802s
+
+OK

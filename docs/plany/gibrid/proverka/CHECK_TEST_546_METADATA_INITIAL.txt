@@ -1,0 +1,20 @@
+test_derivatives (__main__.Checks) ... ok
+test_duplicate_zero_boundary_and_permutation (__main__.Checks) ... ok
+test_interaction_contrast (__main__.Checks) ... ok
+test_legacy_controls_maturity_and_profile (__main__.Checks) ... ERROR
+test_order_and_joint (__main__.Checks) ... ok
+
+======================================================================
+ERROR: test_legacy_controls_maturity_and_profile (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug546.py", line 47, in test_legacy_controls_maturity_and_profile
+    pairs=m.pairs(raw);model=m.fit(pairs,cut);v,C,U,_,_=m.predict(q,model)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug546.py", line 32, in pairs
+    p.attrs["source_end"]=SOURCE_END[id(raw)]
+KeyError: 5026313984
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.199s
+
+FAILED (errors=1)

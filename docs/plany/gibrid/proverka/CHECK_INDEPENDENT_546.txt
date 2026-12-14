@@ -1,0 +1,13 @@
+          exceed       maximum    max_excess
+col
+B             24  3.670675e-14  1.189397e-14
+H546_P22       0  1.998401e-15  0.000000e+00
+H546_P5        0  7.632783e-17  0.000000e+00
+H546_P63       0  2.532696e-16  0.000000e+00
+b1             0  0.000000e+00  0.000000e+00
+b2             0  0.000000e+00  0.000000e+00
+b3             0  0.000000e+00  0.000000e+00
+x1             0  8.326673e-17  0.000000e+00
+x2             0  2.040035e-15  0.000000e+00
+x3             0  6.522560e-16  0.000000e+00
+Independent replay collection complete; original tolerances unchanged; failures counted explicitly

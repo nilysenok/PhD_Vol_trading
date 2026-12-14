@@ -1,0 +1,5 @@
+PASS K549 equals registered e12185465 d0dce473f622d3a92997d9e76c5ced9ef3c0fc81b09d9c9f967fde6f514d4513
+PASS source85S02+5RV and85A522 open-close hashes
+Frozen27 rows 752043 positions; max x 9.714451465470121e-17 B 6.265821195228227e-15 forecast 9.714451465470121e-17
+FrozenprimaryparametersSHA256 26430d10133f9bf5a50109b16fe83e01fa2f84c710d8a24ad584156781f292a6
+PASS primary constant-coordinate and inactive coefficients exactly zero
