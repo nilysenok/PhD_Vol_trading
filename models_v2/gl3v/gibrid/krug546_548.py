@@ -11,37 +11,38 @@ from .krug531_533 import warmup,execute
 
 def preflight():
     mix.scale.preflight()
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_order546.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_order546.py',
+                    'tests/gl3v_gibrid/test_shift547.py'],check=True)
 
 
 def product(x,b):
     return np.einsum('ij,j->i',x,b)
 
 
-def derivatives(x,r,b):
-    level = r*np.exp(-product(x,b))
-    return np.einsum('ij,i->j',x,1-level)+22*b, np.einsum('ni,nj,n->ij',x,x,level)+22*np.eye(len(b)), level
+def derivatives(x,r,b,weight=1.):
+    level = weight*r*np.exp(-product(x,b))
+    return np.einsum('ij,i->j',x,weight-level)+22*b, np.einsum('ni,nj,n->ij',x,x,level)+22*np.eye(len(b)), level
 
 
 def residual(b,g):
     return np.max(np.abs(b-np.clip(b-g,-1.,1.)))
 
 
-def change(x,level,b,d):
+def change(x,level,b,d,weight=1.):
     step = product(x,d)
-    return (level*np.expm1(-step)+step).sum()+11*(d@(2*b+d))
+    return (level*np.expm1(-step)+weight*step).sum()+11*(d@(2*b+d))
 
 
-def joint(x,r):
+def joint(x,r,weight=1.,target=1.e-11):
     b = np.zeros(x.shape[1])
     if len(r)<22:
         return b,0.
     if not (np.isfinite(x).all() and np.isfinite(r).all() and (r>=0).all()):
         raise ValueError('invalid QLIKE arguments')
     for _ in range(120):
-        g,H,level = derivatives(x,r,b)
+        g,H,level = derivatives(x,r,b,weight)
         pg = residual(b,g)
-        if pg<=1.e-11:
+        if pg<=target:
             return b,pg
         free = ~(((b==1.)&(g<0))|((b==-1.)&(g>0)))
         d = np.zeros_like(b)
@@ -59,7 +60,7 @@ def joint(x,r):
                 trial = np.clip(b+step*proposal,-1.,1.)
                 delta = trial-b
                 slope = delta@g
-                if slope<0 and change(x,level,b,delta)<=.0001*slope:
+                if slope<0 and change(x,level,b,delta,weight)<=.0001*slope:
                     break
                 step *= .5
             else:
