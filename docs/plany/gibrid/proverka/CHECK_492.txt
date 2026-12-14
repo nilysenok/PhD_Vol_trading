@@ -1,0 +1,20 @@
+PASS 17 normalized source hashes, OHLC bounds/grid and cutoff full
+PASS 492 full 1
+PASS 17 normalized source hashes, OHLC bounds/grid and cutoff T2019
+PASS 492 T2019 1
+PASS 17 normalized source hashes, OHLC bounds/grid and cutoff extended
+PASS 492 extended 1
+PASS 492 full 5
+PASS 492 T2019 5
+PASS 492 extended 5
+PASS 492 full 22
+PASS 492 T2019 22
+PASS 492 extended 22
+492 36 registered metrics; 18 opening rows: PASS
+492 12784731 comparisons; max 5.551115123125783e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+492 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+492 h1 RMSE compared with all3 original108 rows on identical keys PASS
+492 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+492 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+492 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+492 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS

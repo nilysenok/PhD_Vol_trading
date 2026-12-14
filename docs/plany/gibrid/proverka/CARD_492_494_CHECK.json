@@ -1,0 +1,8 @@
+{
+  "commit": "a8b9bf45f1f31a337203e5a724753561fce65973",
+  "path": "docs/plany/gibrid/kartochki/K495_497_krugi492_494.md",
+  "sha256": "c8895ac247104ae524138aa8128fe18204cace7ebc12aca8d5e67411be8b7a65",
+  "tests": "8PASS before evaluation",
+  "readiness": "root individually confirmed492,493,494 CHANNELS before runs; CLI flag required",
+  "neighbor_policy": ">=12 other available perbar; neighbors need not have full days"
+}
