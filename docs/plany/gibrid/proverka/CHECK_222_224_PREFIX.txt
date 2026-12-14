@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi222_224.py", line 58, in <module>
+    for n in args.n or RULES:audit(n,not args.no_benchmarks)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi222_224.py", line 48, in audit
+    metrics.audit(n,predict=forecasts,rules=RULES[n],extra_columns=(BASE,'N','Vrel','B'))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 95, in audit
+    np.testing.assert_allclose(p[col],saved[col],rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 8 / 39488 (0.0203%)
+Max absolute difference among violations: 1.69777387e-14
+Max relative difference among violations: 1.61239945e-11
+ ACTUAL: array([ 0.      ,  0.      ,  0.026367, ..., -0.032861, -0.042038,
+       -0.028185])
+ DESIRED: array([ 0.      ,  0.      ,  0.026367, ..., -0.032861, -0.042038,
+       -0.028185])
