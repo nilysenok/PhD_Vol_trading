@@ -1,0 +1,7 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+PASS 540 annual Brier/QLIKE and shared quarterly wins; 541 events19/LSRG17,714 signs,43record/18group changes; 542 peer3834/deltas/JOINT; EIA71/72,scenario
+PASS primary22419,pairs1955/1894,numbers5885/5703; reserve160 and early54=18+12+24 =>22633,pairs1955/1897,numbers5885/5706
+PASS wording separates initial PHOR discrepancy from complete precision reconciliation; independent status references preserved
+PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all540–542numeric references bound to existing tables; no new forecasts
+
+exit_code=0
