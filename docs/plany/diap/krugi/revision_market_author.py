@@ -174,9 +174,10 @@ def run(out):
     with pub.unit('run'):
         code(pub,'A')
         roots = archives(pub)
-        ref = {f'{n}:{s}':r.comparable(roots[124],s) for n,r in roots.items() for s in ('S5','S6')}
+        reasons = {f'{n}:{s}':r.ref_reasons(roots[124],s) for n,r in roots.items() for s in ('S5','S6')}
+        ref = {k:not why for k,why in reasons.items()}
         tables = reduce_books(lambda i:roots[int(IDS[i][1:4])].tables(i),pub.unit)
-        pub.finish(tables,KEYS,ref=ref,stage='A',ids=IDS)
+        pub.finish(tables,KEYS,ref=ref,ref_reasons={k:v for k,v in reasons.items() if v},stage='A',ids=IDS)
 
 
 if __name__=='__main__':

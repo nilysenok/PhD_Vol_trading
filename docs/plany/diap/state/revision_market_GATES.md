@@ -81,3 +81,22 @@ ff5d72ef91f5e165e5f5a89a62031cf72bc161f26ca166c8766273441280622b  test_revision_
 ```
 Ожидается независимая сверка и проверка дирижёра. Доступа
 к реальным архивам и разрешения исполнения нет. Коммитит дирижёр.
+
+G10 CHECK до повторной фиксации по критике. Повторить G7 и G8,
+добавить точный math.log и math.fsum, dtypes проекции, границы
+rate до проекции, причины недоступности REF. EXPECT synthetic PASS
+и равенство исходного SHA модуля B. EVIDENCE pending.
+
+G10 PASS. 30 passed in 4.07s. Scoped kanon-check exit 0.
+Отдельное тестирование расщепления дневного потока, первой
+проекции метаданных, прогрева и недоступных REF. Фиксация
+после замечаний критика. Старый G9 остаётся исторической записью.
+```text
+e287943758681e19162cdbd81708f492e8fff794620dac6ebf0ee158d961e743  revision_market_author.py
+ee607f508e52191aca43c7efefd94d4c5425fe7d58b1e888d786933d117b3443  revision_market_author_book.py
+407b84832d215204d540215163748e3dbd73ce3663208fb8f6a6fba108ca6607  revision_market_author_io.py
+e8e942e9b2101be965ead85907362a24cf34152efd2bac943c56646ff7caff79  revision_counter_author.py
+dfb82fb85678d38b43fe046994e03acafea96b4542f8810673c19b0eda8cade5  test_revision_market_author.py
+```
+Модуль B не менялся. Реальные книги не открыты. Статус
+независимой проверки обновит дирижёр.

@@ -164,7 +164,7 @@ def test_io(tmp_path):
         Publish(p.path,[])
 
 
-@pytest.mark.parametrize('bad',[None,'manifest','source','attempt','provenance','path'])
+@pytest.mark.parametrize('bad',[None,'manifest','source','attempt','provenance','path','dtype','projection'])
 def test_synthetic_archive(tmp_path,monkeypatch,bad):
     import revision_market_author_io as api
     monkeypatch.setattr(api,'ROOT',tmp_path)
@@ -190,7 +190,9 @@ def test_synthetic_archive(tmp_path,monkeypatch,bad):
         for k,x in sample(i).items():
             path = f'{i}/{k}.parquet'
             value = x.to_parquet(index=False)
-            records[k] = dict(path=path,sha256=put(path,value),rows=len(x),columns=list(x))
+            records[k] = dict(path=path,sha256=put(path,value),rows=len(x),columns=list(x),dtypes=list(map(str,x.dtypes)))
+        if i==0 and bad in ('dtype','projection'):
+            records['positions']['dtypes'][0] = 'fake'
         if i==0 and bad=='path':
             records['positions']['path'] = '../other'
         path = f'{i}/manifest.json'
@@ -206,7 +208,7 @@ def test_synthetic_archive(tmp_path,monkeypatch,bad):
         (root/'0/manifest.json').write_bytes(b'changed')
     if bad:
         with pytest.raises(ValueError):
-            Archive(124,{}).tables(0)
+            Archive(124,{}).tables(0,prices_only=bad=='projection')
     else:
         source = Archive(124,{})
         assert source.comparable(source,'S5')
@@ -235,8 +237,8 @@ def test_pair_split():
 def test_publication_handoff(monkeypatch,tmp_path):
     import revision_market_author_io as api
     class Fake:
-        def comparable(self,first,s):
-            return True
+        def ref_reasons(self,first,s):
+            return ['different_sha_dni'] if s=='S5' else []
 
         def tables(self,i,prices_only=False):
             return sample(i)
@@ -253,6 +255,9 @@ def test_publication_handoff(monkeypatch,tmp_path):
     monkeypatch.setattr(b,'archives',generated)
     source = tmp_path/'stageA'
     a.run(source)
+    metadata = parse((source/'manifest.json').read_bytes())
+    assert metadata['ref_reasons']['128:S5']==['different_sha_dni']
+    assert not metadata['ref']['128:S5'] and metadata['ref']['128:S6']
     pin = sha((source/'manifest.json').read_bytes())
     proof = tmp_path/'proof'
     payload = api.canonical(dict(check_sha256='0'*64,author_sha256=pin,status='PASS'))
@@ -294,4 +299,44 @@ def test_identity_and_disjoint():
     p = p.iloc[:3].copy()
     p.loc[1,'volume'] = 0.
     assert path(p,1,2)[0]==1
+
+
+
+@pytest.mark.parametrize('day',['2013-12-31','2021-12-31','2015-01-05','2015-01-06 09:00'])
+def test_rate_inventory(day):
+    m = sample(0)
+    m['rate'].loc[2] = [pd.Timestamp(day),.03]
+    with pytest.raises(ValueError,match='rate dates'):
+        bind(m)
+
+
+def test_rate_warmup():
+    m = sample(0)
+    before = bind(m)[0]
+    m['rate'].loc[2] = [pd.Timestamp('2014-12-29'),.03]
+    warm = bind(m)[0]
+    assert before!=warm
+    m['rate'].loc[2,'rate'] = .04
+    assert bind(m)[0]!=warm
+
+
+def test_scalar_and_fsum():
+    m = sample(0)
+    _,tapes,rate = bind(m)
+    t = BASKET[0]
+    b = tapes[t]
+    # Exercise cancellation of large opposite contributions in one session.
+    series = b.iloc[[0,1,1,1,1,1,2]].copy().reset_index(drop=True)
+    series.loc[1:5,'vremya'] = pd.date_range('2015-01-05 18:00',periods=5,freq='10min')
+    series.loc[1:5,'close'] = [87.9,95.3,106.7,99.81,100.1]
+    series.loc[1:5,'open'] = [100.,87.9,95.3,106.7,99.81]
+    logs = [math.log(c/o) for o,c in zip(series.open[1:6],series.close[1:6])]
+    cash = [logs[0]-.0005,*logs[1:]]
+    tapes[t] = series
+    m['dni'].loc[0,['eksp','net']] = [5/6,math.fsum(cash)]
+    m['dni'].loc[1,'net'] = math.log(102./100.1)+.87*.002-.0005
+    D,H = panel(0,tapes,rate,m['dni'])
+    assert D.b.iat[0]==H.b.iat[0]==math.fsum(logs)
+    assert H.net.iat[0]==math.fsum(cash)
+    assert D.gn.iat[1]==math.log(102./100.1)
 

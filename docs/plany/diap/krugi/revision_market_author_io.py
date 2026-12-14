@@ -124,9 +124,19 @@ class Archive:
         return self.views[key]
 
     def comparable(self,first,s):
+        return not self.ref_reasons(first,s)
+
+    def ref_reasons(self,first,s):
         a,b = (x.view(f'C{x.n}:REF118-'+s) for x in (self,first))
-        return (self.ref and first.ref and self.pins==first.pins and
-                all(a[k]['sha256']==b[k]['sha256'] for k in ('dni','trades','rate','best5_selected')))
+        reasons = []
+        if not (self.ref and first.ref):
+            reasons.append('reference_pass_or_contract_missing')
+        if self.pins!=first.pins:
+            reasons.append('different_c118_pins')
+        for k in ('dni','trades','rate','best5_selected'):
+            if a[k]['sha256']!=b[k]['sha256']:
+                reasons.append('different_sha_'+k)
+        return reasons
 
     def tables(self,i,prices_only=False):
         view = self.view(IDS[i])
@@ -137,6 +147,10 @@ class Archive:
             b = pd.read_parquet(io.BytesIO(self.get(record['path'],record['sha256'])),columns=cols)
             need(len(b)==record['rows'] and list(b)==(cols or record['columns']) and
                  b.columns.is_unique,'saved schema',key)
+            need(len(record['columns'])==len(record['dtypes'])==len(set(record['columns'])),
+                 'dtype metadata',key)
+            types = dict(zip(record['columns'],record['dtypes']))
+            need([str(x) for x in b.dtypes]==[types[c] for c in b],'saved dtypes',key)
             out[key] = b
         return out
 

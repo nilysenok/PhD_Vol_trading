@@ -17,3 +17,46 @@ G1 промежуточный. Две derive A на общем books(), расх
 Сверены SHA автора и свёрток. SHA256 verify 0de7a3ae11d2,
 test 81c8a9b67616. Для B пока только авторская reconcile.
 Нужны freeze независимого reader и повтор общей матрицы.
+
+Промежуточный общий прогон на 9e6b3a65e.
+python3 -B -m pytest -p no:cacheprovider -q $(git ls-files 'tests/diap/test_revision*.py')
+366 PASS 17,64 с. Включены 01 и 02 ранних схем. Не включает
+ещё незакреплённый reader второй стороны и не заменяет финальный
+прогон. До допуска A независимый критик выявил четыре замечания
+к ca5710ab4. Требуются проверка dtypes, math.log и math.fsum,
+запрет скрытого усечения календаря ставки, причины false в ref.
+Сохранение C128 через CompactViews совместимо. Во втором reader
+выявлено ensure_ascii=False вместо True, нужен отдельный witness.
+Для G3 добавить связи B с A по журналам и SHA, проверку O/U
+на тех же ключах и запрет чисел для недоступных пар.
+
+Промежуточный 138 PASS за 30,10 с не принят за freeze,
+изменились run/io и тест. После четырёх исправлений и witness
+кириллицы личный повтор до и после SHA без изменений
+python3 -B -m pytest -q tests/diap/test_revision_market*.py tests/diap/test_revision_{stats_bridge,joint_market}.py --tb=short
+139 PASS за 29,87 с. SHA ниже.
+```text
+e287943758681e19162cdbd81708f492e8fff794620dac6ebf0ee158d961e743  docs/plany/diap/krugi/revision_market_author.py
+ee607f508e52191aca43c7efefd94d4c5425fe7d58b1e888d786933d117b3443  docs/plany/diap/krugi/revision_market_author_book.py
+407b84832d215204d540215163748e3dbd73ce3663208fb8f6a6fba108ca6607  docs/plany/diap/krugi/revision_market_author_io.py
+2c67a363cfda227a3f8e22f4c531ff239a8860eba9b15af1b166ebac136cc37b  docs/plany/diap/krugi/revision_market_check.py
+21d022dd59e702bf006ccee391949cf1da9ce9fce48e57ca9b83957f647a0996  docs/plany/diap/krugi/revision_market_check_core.py
+337bde1d42bdd843f82417c06e0ab0d91dec2d78f4772e38ac533c9a872d1c4e  docs/plany/diap/krugi/revision_market_check_fixtures.py
+a040938c11646154c87f1e6bf0041e48bf8597580e67b6bb13d46f14812e7fb1  docs/plany/diap/krugi/revision_market_check_io.py
+099122ca1690465d80c6ea4a9b59d69bdbe2a1decbb2334b8cabe4c30d9c88bb  docs/plany/diap/krugi/revision_market_check_labels.py
+ea2e91ab4057bbbe1e286a5d68d6ff34a1b44f28aa6720cbd53fa516b83c7870  docs/plany/diap/krugi/revision_market_check_pairs.py
+a166e0f30c84538837a4d8d83545e795802aee5909100d9e23ce0fc0c20ab145  docs/plany/diap/krugi/revision_market_check_paths.py
+8d2b7e33e1bac9a0cf2771f762aace693935ebdd87603305f89c710b44ce1113  docs/plany/diap/krugi/revision_market_check_reader.py
+96474159979c88d0cf126f284f656913eb1c5551c0f0f6dbbb2f74d0191c80ff  docs/plany/diap/krugi/revision_market_check_reader_fixtures.py
+68adbec49d5910dd59217ef9c1fbb62750aa84b8f8904cee16eab2438bb855e3  docs/plany/diap/krugi/revision_market_check_run.py
+8b483565339634a745edda0dbda15faf2de91f12d85aaab9e19e2c82a87bde53  docs/plany/diap/krugi/revision_market_check_signals.py
+bd833c1538371b22eccfe7412c7b102efd534fdfb4d51426bff7f01eb4c93ae1  docs/plany/diap/krugi/revision_market_slices.py
+0de7a3ae11d2d49e45f6768a71e1036a940c4faa275ddc357bc0c247ddb73c2c  docs/plany/diap/krugi/revision_market_verify.py
+dfb82fb85678d38b43fe046994e03acafea96b4542f8810673c19b0eda8cade5  tests/diap/test_revision_market_author.py
+31cda005ed03bece9a317dc5a3fdb00e948f336599c975f2370d52789ca1448d  tests/diap/test_revision_market_check.py
+112ddcdd4166e64b63534d0fba033b2866c8511bb0aa3a5be2adfc9dd2996f2c  tests/diap/test_revision_market_slices.py
+81c8a9b676160d4bb152a194bd7c0eb689d4467cdef722644fad229b6e93a2d3  tests/diap/test_revision_market_verify.py
+```
+Вспомогательные проверки B на сгенерированных книгах
+python3 -m pytest -q tests/diap/test_revision_counter_{verify,slices}.py
+31 PASS за 3,35 с. Условие двойной проверки B сохраняется.

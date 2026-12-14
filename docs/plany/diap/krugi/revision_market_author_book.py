@@ -49,9 +49,14 @@ def bind(tables):
     need(sorted(tapes)==BASKET and sum(map(len,tapes.values()))==len(pos),'basket')
     dates = pd.DatetimeIndex(pos.vremya).normalize().unique().sort_values()
     dates = dates[dates>=BEGIN]
-    rate = tables['rate'].set_index('date').rate.reindex(dates).astype(float)
+    original = tables['rate'].set_index('date').rate.astype(float).sort_index()
+    calendar = pd.DatetimeIndex(original.index)
+    need(calendar.is_unique and not calendar.hasnans and calendar.tz is None
+         and (calendar==calendar.normalize()).all() and (calendar>=pd.Timestamp('2014-01-01')).all()
+         and (calendar<=END).all(),'rate dates')
+    rate = original.reindex(dates)
     need(np.isfinite(rate).all(),'rate availability')
-    hashes['rate'] = sha(rate.to_numpy().tobytes())
+    hashes['rate'] = (sha(calendar.as_unit('ns').asi8.tobytes()),sha(original.to_numpy().tobytes()))
     return hashes,tapes,rate
 
 
@@ -62,11 +67,16 @@ def flows(b):
     x = np.r_[0.,y[:-1]]
     o,c = b.open.to_numpy(float),b.close.to_numpy(float)
     night = np.r_[True,d[1:]!=d[:-1]]
-    gap = x*np.log(o/np.r_[o[0],c[:-1]])
+    gap,body = np.zeros(len(o)),np.zeros(len(o))
+    for j in np.flatnonzero(x):
+        gap[j] = math.log(float(o[j])/float(c[j-1]))
+    for j in np.flatnonzero(y):
+        body[j] = math.log(float(c[j])/float(o[j]))
+    dv = x*.87*b['div'].to_numpy(float)
     turnover = abs(y-x)
     return pd.DataFrame(dict(day=d,h=np.searchsorted([11,14,18],times.hour,side='right'),
-        carry=x,end=y,gn=gap*night,gi=gap*~night,b=y*np.log(c/o),
-        dv=x*.87*b['div'].to_numpy(float),u=turnover,fee=turnover*.0005,
+        carry=x,end=y,gn=gap*night,gi=gap*~night,b=body,
+        dv=dv,u=turnover,fee=turnover*.0005,net=((gap+dv)+body)-turnover*.0005,
         buy=y>x,sell=y<x))
 
 
@@ -81,7 +91,8 @@ def panel(i,ts,rate,rows):
         a = flows(b)
         a = a.loc[a.day>=BEGIN]
         groups = a.groupby('day')
-        q = groups[cash+['buy','sell']].sum().reindex(days,fill_value=0)
+        q = groups[cash+['net','buy','sell']].agg(math.fsum).reindex(days,fill_value=0)
+        q[['buy','sell']] = q[['buy','sell']].astype(int)
         q['present'] = days.isin(groups.size().index).astype(int)
         q['carry'] = groups.end.last().reindex(days).ffill().shift().fillna(0.)
         q['exp'] = np.maximum(q.carry,groups.end.mean().reindex(days,fill_value=0))*q.present
@@ -90,7 +101,7 @@ def panel(i,ts,rate,rows):
              'daily inventory',t)
         observed = observed.reindex(days,fill_value=0)
         equal(q.exp,observed.eksp,'exposure')
-        equal(q.gn+q.gi+q.dv+q.b-q.fee,observed.net,'daily money')
+        equal(q.net,observed.net,'daily money')
         need((observed.net[q.present==0]==0).all() and (observed.eksp[q.present==0]==0).all(),
              'absent accrual')
         q['net'],q['exp'] = observed.net,observed.eksp
@@ -98,9 +109,8 @@ def panel(i,ts,rate,rows):
         q['xs'] = q.net-q.rf
         q['i'],q['t'],q['d'] = i,t,days.strftime('%Y-%m-%d')
         result.append(q)
-        h = a.loc[(a.carry+a.end)>0].groupby(['day','h'])[cash].sum().reset_index()
+        h = a.loc[(a.carry+a.end)>0].groupby(['day','h'])[cash+['net']].agg(math.fsum).reset_index()
         h['i'],h['t'],h['d'] = i,t,h.day.dt.strftime('%Y-%m-%d')
-        h['net'] = h.gn+h.gi+h.dv+h.b-h.fee
         session.append(h)
     D = pd.concat(result,ignore_index=True)['i t d present carry exp gn gi b dv u fee net rf xs buy sell'.split()]
     H = pd.concat(session,ignore_index=True)['i t d h gn gi b dv u fee net'.split()]
