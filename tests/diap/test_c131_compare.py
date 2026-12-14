@@ -342,3 +342,49 @@ def test_elapsed_scope(books,key):
         aux[key] = {'aux_sekund':value} if key=='nested' else value
     with pytest.raises(ValueError,match='public_aux/'+key):
         c.compare_views(left,right)
+
+
+def enriched(book,view):
+    tables = book[c.ID[0]][view]['tables']
+    frame = tables['positions']
+    tables['positions'] = frame.assign(**{k:float(n) for n,k in enumerate(c.ENRICHED)})
+    return tables['positions']
+
+
+def test_enriched_standard(books):
+    left,right = deepcopy(books)
+    assert len(set(c.ENRICHED))==17
+    for view in c.CTRL[:3]:
+        for book in (left,right):
+            enriched(book,view).loc[0,'atr'] = np.nan
+    assert c.compare_views(left,right)['max_abs']==0.
+
+
+@pytest.mark.parametrize('bad',['author','independent','both_missing_one','fullraw','primary','nan','dtype'])
+def test_bad_enriched(books,bad):
+    left,right = deepcopy(books)
+    for book,role in [(left,'author'),(right,'independent')]:
+        if bad=='primary':
+            t = book[c.ID[1]]['primary']['tables']
+            t['positions'] = t['positions'].assign(**dict.fromkeys(c.ENRICHED,0.))
+        elif bad!=role:
+            f = enriched(book,c.CTRL[-1] if bad=='fullraw' else c.CTRL[0])
+            if bad=='both_missing_one':
+                del f['S2']
+            if bad=='nan' and role=='author':
+                f.loc[0,'tr_bum_50'] = np.nan
+            if bad=='dtype' and role=='independent':
+                f['P'] = f.P.astype('float32')
+    with pytest.raises(ValueError,match='positions'):
+        c.compare_views(left,right)
+
+
+@pytest.mark.parametrize('field',c.ENRICHED)
+def test_enriched_exact(books,field):
+    left,right = deepcopy(books)
+    view = c.CTRL[c.ENRICHED.index(field)%3]
+    enriched(left,view)
+    frame = enriched(right,view)
+    frame.loc[0,field] += 1.e-14
+    with pytest.raises(ValueError,match='positions/'+field):
+        c.compare_views(left,right)

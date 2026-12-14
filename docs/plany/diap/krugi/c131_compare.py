@@ -20,6 +20,8 @@ CONTROL = set(('potential_events transition_journal internal_rank best5_trade_co
                'inherited_auxiliary_from public_aux input_arrays rate_view_id rate_view_proof rate_evidence_schema').split())
 CTRL_REASON = ['legacy_position_transition','transition']
 AUX = ['decision_time','typical','vplus','minute']
+ENRICHED = ('P R1 S1 R2 S2 atr obem_sr tr_bum_50 tr_bum_100 tr_bum_200 tr_rynok_50 '
+            'tr_rynok_100 tr_rynok_200 vwap_den vwap_ned vwap_mes ind_izm').split()
 TRADE = 'trade_id:ticker vhod vyhod storona ves cena_vhoda cena_vyhoda barov rezultat prichina'
 MONEY = dict(positions='ticker bar:vremya den open high low close volume div zapret_div i_setki i_dnya position',
              dni='ticker den:net eksp vhody oborot komissiya',rate='date:rate',source_calendar='date:',
@@ -295,6 +297,8 @@ def views(author,independent):
                     compare_table(x,y,[],path,report,exact=True)
                     continue
                 keys,cols = schema(spec[k])
+                if ctrl and name in CTRL[:3] and k=='positions' and set(ENRICHED).intersection(set(x)|set(y)):
+                    cols += ENRICHED
                 for f in (x,y):
                     columns(f,cols,path,k in TRACE and not ctrl)
                     check_key(f,keys,path,False)

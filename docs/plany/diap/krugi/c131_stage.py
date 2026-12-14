@@ -64,6 +64,31 @@ def validate(result,name):
                    and view['metadata']['feature_version']=='C131:T-S6:1','Missing policy evidence')
 
 
+STANDARD_FACTS = ('P R1 S1 R2 S2 atr obem_sr tr_bum_50 tr_bum_100 tr_bum_200 '
+                  'tr_rynok_50 tr_rynok_100 tr_rynok_200 vwap_den vwap_ned vwap_mes ind_izm').split()
+
+
+def standard_facts(frame,market):
+    """Preserve all of E's own feature inputs, without reconstructing the decisions."""
+    import pandas as pd
+    pieces = []
+    ensure(set(frame.ticker)==set(market['bary']),'Standard universe')
+    for ticker,part in frame.groupby('ticker',sort=False):
+        source = market['bary'][ticker].reset_index(drop=True)
+        ensure(part.bar.tolist()==list(range(len(source))) and
+               part.vremya.reset_index(drop=True).equals(source.vremya),'Standard order')
+        piece = source[STANDARD_FACTS].copy()
+        piece.index = part.index
+        pieces.append(piece)
+    expanded = pd.concat(pieces).reindex(frame.index)
+    present = set(frame)&set(STANDARD_FACTS)
+    if present:
+        ensure(len(present)==len(STANDARD_FACTS) and frame[STANDARD_FACTS].equals(expanded),
+               'Changed standard facts')
+        return frame
+    return pd.concat([frame,expanded],axis=1)
+
+
 class Publication:
     """One isolated sequential publication. No historical driver."""
     def __init__(self,budget,role,kind):
@@ -177,7 +202,10 @@ class Publication:
             validate(value,name)
             views = {}
             for v,view in value['views'].items():
-                records = self.save_tables(folder/safe_component(v),view['tables'])
+                tables = dict(view['tables'])
+                if name==ALL[0] and v in VIEWS[:3] and 'market' in view:
+                    tables['positions'] = standard_facts(tables['positions'],view['market'])
+                records = self.save_tables(folder/safe_component(v),tables)
                 views[v] = dict(artifacts=records,metadata=view['metadata'])
             metrics = score(value,'S6')
             ensure(expect(metrics,name) and all(SCORES<=m.keys() for m in metrics.values()),'Scores')

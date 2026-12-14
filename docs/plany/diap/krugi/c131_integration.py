@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 
 from c104_artifacts import canonical, verify, verify_table
-from c131_stage import (ALL, DESCRIPTOR, HERE, accounting, expect, goals, packed,
+from c131_stage import (STANDARD_FACTS, ALL, DESCRIPTOR, HERE, accounting, expect, goals, packed,
                         generate, validate, primary_screen, VIEWS)
 from c131_budget import Budget, digest, checked_bytes, ensure, parse_entry
 
@@ -71,6 +71,8 @@ def saved(base,role,kind):
             for k,rc in obj['artifacts'].items():
                 ensure(rc['path']==folder+'/'+v+'/'+k+'.parquet','Wrong table location')
                 tables[k] = table(root,rc)
+            if name==ALL[0] and v in VIEWS[:3]:
+                ensure(set(STANDARD_FACTS)<=set(tables['positions']),'Missing standard inputs')
             items[v] = dict(tables=tables,metadata=obj['metadata'],metrics=obj['metrics'])
         validate(dict(views=items),name)
         ensure(canonical(total[name])==canonical({v:o['metrics'] for v,o in items.items()}),'Summary')
