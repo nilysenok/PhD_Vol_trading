@@ -1,0 +1,5 @@
+base 5.551115123125783e-17 ('T2019', '2017Q3', np.int64(22), np.int64(5))
+control 2.220446049250313e-16 ('T2019', '2015Q1', np.int64(22), np.int64(5))
+model 4.440892098500626e-16 ('T2019', '2015Q1', np.int64(22), np.int64(63))
+delta 2.220446049250313e-16 ('T2019', '2015Q1', np.int64(22), np.int64(63))
+PASS 162 rows, including early proxy only for P5

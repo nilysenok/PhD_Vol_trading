@@ -95,5 +95,5 @@ def main(rounds=None):
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser();parser.add_argument('--round',type=int,choices=(511,512));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--round',type=int,choices=(511,512,513));args=parser.parse_args()
     main(None if args.round is None else (args.round,))

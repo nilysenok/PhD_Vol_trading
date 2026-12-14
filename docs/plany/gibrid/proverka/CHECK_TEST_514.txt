@@ -1,0 +1,12 @@
+test_constant (__main__.Synthetic) ... ok
+test_fallback (__main__.Synthetic) ... ok
+test_irregular_calendar (__main__.Synthetic) ... ok
+test_last_label_and_zero (__main__.Synthetic) ... ok
+test_median_and_concentration (__main__.Synthetic) ... ok
+test_odd_split (__main__.Synthetic) ... ok
+test_truncate_and_replace (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.556s
+
+OK
