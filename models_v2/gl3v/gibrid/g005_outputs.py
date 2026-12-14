@@ -20,7 +20,7 @@ def write_csv(path, frame, check):
 
 def register(n,scores,note):
     pop = scores.rename(columns={'h':'gorizont'}).assign(nomer=range(1,len(scores)+1),
-            krug=n,kartochka=('K410R' if n==407 else f'K{n+3}'),pometka=note)
+            krug=n,kartochka={407:'K410R',421:'K424R'}.get(n,f'K{n+3}'),pometka=note)
     opened = pop.loc[pop.period.isin(['full','T2019'])].assign(vid='основное')
     otk = novye_otkrytiya(opened,pd.DataFrame(columns=POP_COLS),pd.DataFrame(columns=OTK_COLS))
     return {f'POPYTKI_k{n}':pop[POP_COLS],f'OTKRYTIYA_k{n}':otk}
