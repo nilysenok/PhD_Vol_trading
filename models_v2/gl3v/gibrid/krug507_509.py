@@ -8,7 +8,7 @@ from .state66 import source as raw
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory507.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory507.py','tests/gl3v_gibrid/test_load508.py'],check=True)
 
 
 def kernel(h):
@@ -68,6 +68,9 @@ def calculate(base,period,h,n):
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
     if n==507:
         return predict(p,*levels(p,raw(ENDS[period]),h),n)
+    if n==508:
+        from .load508 import factors
+        return predict(p,*factors(p,raw(ENDS[period]),kernel(h)),n)
     raise ValueError(n)
 
 
