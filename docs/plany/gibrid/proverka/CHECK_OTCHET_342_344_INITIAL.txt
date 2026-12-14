@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet342_344.py", line 55, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet342_344.py", line 47, in audit
+    assert counts==expected==(1343,1273,3968,3786)
+AssertionError
