@@ -73,8 +73,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
     check = parser.parse_args().check
-    DOC.mkdir(parents=True,exist_ok=True)
-    OUT.mkdir(parents=True,exist_ok=True)
+    build(check,DOC,OUT,NAMES,lambda p,d,rule,period,h:decomposition(p,d,rule))
+
+
+def build(check,doc,out,names,parts_for):
+    doc.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True,exist_ok=True)
     summary,annual,papers,parts,tests,manifest = [],[],[],[],[],[]
     for h in HS:
         for period in PERIODS:
@@ -84,10 +88,10 @@ def main():
             controls = losses.copy()
             strategy = p[['ticker','date','HARJ_K14','LightGBM_component']].copy()
             facts = p[KEY].copy()
-            for rule in NAMES:
+            for rule in names:
                 i = rule.partition('_')[0][1:]
                 d = pd.read_parquet(DATA/f'krug_{i}/{rule}_{period}_h{h}.parquet')
-                g = decomposition(p,d,rule)
+                g = parts_for(p,d,rule,period,h)
                 strategy[rule] = pred[rule] = d[rule].to_numpy()
                 for col in g:
                     strategy[f'{col}_{rule}'] = g[col]
@@ -98,7 +102,7 @@ def main():
                 lg = np.asarray(losses[model])
                 key = dict(period=period,h=h,model=model)
                 row = dict(**key,**metrics(p,f,lg))
-                if model in NAMES:
+                if model in names:
                     i = model.partition('_')[0][1:]
                     r = pd.read_csv(ROOT/f'krug_{i}/REZ.csv')
                     ref = r.loc[r.pravilo.eq(model)&r.h.eq(h)&r.period.eq(period),'m17'].item()
@@ -109,7 +113,7 @@ def main():
                 for ticker,g in p.groupby('ticker'):
                     papers.append(dict(**key,ticker=ticker,**metrics(g,f[g.index],lg[g.index])))
             for name,t in [('STRATEGY',strategy),('FACTS',facts)]:
-                store_table(OUT/f'{name}_{period}_h{h}.parquet',t,check,manifest)
+                store_table(out/f'{name}_{period}_h{h}.parquet',t,check,manifest)
             print(period,h,len(p),flush=True)
     pair = adjusted(tests)
     summary = pd.DataFrame(summary)
@@ -125,8 +129,8 @@ def main():
                   TABL_3_5=wide[wide.period.eq('T2019')],TABL_3_6=wide[wide.period.ne('T2019')],
                   TABL_3_7=pair,TABL_3_8=tab)
     for name,t in tables.items():
-        store_table(DOC/f'{name}.csv',t,check,manifest)
-    store_table(DOC/'MANIFEST.csv',pd.DataFrame(manifest),check,[])
+        store_table(doc/f'{name}.csv',t,check,manifest)
+    store_table(doc/'MANIFEST.csv',pd.DataFrame(manifest),check,[])
 
 
 if __name__=='__main__':
