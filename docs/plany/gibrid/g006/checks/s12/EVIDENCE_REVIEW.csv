@@ -1,0 +1,8 @@
+id,url,page,scope,terms,fx_candidate_from_excerpt,tenor_in_excerpt,public_release_date_confirmed,raw_pdf_hash_confirmed,independently_retrieved,manual_note_used_as_evidence
+WEB-0-13,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2016/may-2016.pdf,13,indexed_extract,implied volatility,True,,False,False,False,False
+WEB-1-9,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2019/february/inflation-report-february-2019.pdf,9,indexed_extract,implied volatility|risk reversal,True,six months,False,False,False,False
+WEB-2-22,https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2019/november/monetary-policy-report-november-2019.pdf,22,indexed_extract,implied volatility,False,three months,False,False,False,False
+WEB-2-44,https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2019/november/monetary-policy-report-november-2019.pdf,44,indexed_extract,implied volatility|option implied,False,three months,False,False,False,False
+TITLE-2014,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2014/february-2014.pdf,1,title_only,,False,,False,False,False,False
+TITLE-2017,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2017/february-2017.pdf,1,title_only,,False,,False,False,False,False
+TITLE-2018,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2018/february-2018.pdf,,unreadable,,False,,False,False,False,False

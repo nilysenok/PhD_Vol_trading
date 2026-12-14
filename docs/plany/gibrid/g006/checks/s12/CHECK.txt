@@ -1,0 +1,1 @@
+{"status": "PASS_LOCAL_METADATA_ONLY", "slots": 24, "denied": 1, "not_checked": 23, "request_rows": 1, "first_status": 403, "pdf_contents_verified": 0, "pdf_hashes_verified": 0, "publication_dates_verified": 0, "numerical_series_verified": 0, "network_requests_by_independent_auditor": 0}

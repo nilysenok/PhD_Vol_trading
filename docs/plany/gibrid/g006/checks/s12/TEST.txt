@@ -1,0 +1,9 @@
+test_non_currency_false_positive (__main__.Checks) ... ok
+test_scope_and_hosts (__main__.Checks) ... ok
+test_series_rename_and_title (__main__.Checks) ... ok
+test_terms_and_line_breaks (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

@@ -1,0 +1,17 @@
+test_non_currency_false_positive (__main__.Checks) ... ok
+test_scope_and_hosts (__main__.Checks) ... ok
+test_series_rename_and_title (__main__.Checks) ... ok
+test_terms_and_line_breaks (__main__.Checks) ... FAIL
+
+======================================================================
+FAIL: test_terms_and_line_breaks (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/s12/test_audit.py", line 18, in test_terms_and_line_breaks
+    self.assertIn('option implied',m.candidates('option-\nimplied'))
+AssertionError: 'option implied' not found in []
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (failures=1)

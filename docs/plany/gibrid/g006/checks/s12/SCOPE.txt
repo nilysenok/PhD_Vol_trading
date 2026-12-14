@@ -1,0 +1,4 @@
+PASS S12_CARD git blob0daee04729fb93efa6e253a75b9e5a0a6508fbcc
+Source report observed git blobf03d5ffc02bebfa4be9d0e7d885fdfee6e0758d6
+Network requests by independent auditor:0
+No data extraction, model computation, or metric openings.
