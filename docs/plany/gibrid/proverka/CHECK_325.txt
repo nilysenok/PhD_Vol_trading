@@ -1,0 +1,17 @@
+PASS 325 full 1
+PASS 325 T2019 1
+PASS 325 extended 1
+PASS 325 full 5
+PASS 325 T2019 5
+PASS 325 extended 5
+PASS 325 full 22
+PASS 325 T2019 22
+PASS 325 extended 22
+325 36 registered metrics; 18 opening rows: PASS
+325 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+325 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+325 h1 RMSE compared with all3 original108 rows on identical keys PASS
+325 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+325 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+325 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 325 three abs(x*b) mean before clipping
