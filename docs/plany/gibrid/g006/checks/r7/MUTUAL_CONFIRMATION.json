@@ -1,0 +1,1 @@
+{"status":"PASS","queries":69,"pair_rows":2448,"cell_rows":2992,"forecast_rows":3036,"max_pair_absolute":"8.01e-95","max_forecast_coefficient_absolute":"2.19e-76","counterparty":"reserve","basis":"independent Decimal120 Gaussian-Newton vs primary Decimal96 Newton, full/incomplete target-date groups"}

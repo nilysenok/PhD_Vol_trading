@@ -1,0 +1,4 @@
+h,period,quarter,tau,boundary,anchors,query,card,key,known,n,last_tp
+22,val2018,2,2018-04-01,"tp<tau,date<tau","K14,K11","ticker,date,F,G",4da49f22a,02464417b4af49dfdd13a1411dceaae5596878aaf32a60d37605d9018c1c8b04,646,1088,2018-03-30
+22,val2018,3,2018-07-01,"tp<tau,date<tau","K14,K11","ticker,date,F,G",4da49f22a,2cee9094d2da93e8fb1de560b8d28eb3df32bdad2453ab763df90c9ae5961609,1734,1105,2018-06-29
+22,val2018,4,2018-10-01,"tp<tau,date<tau","K14,K11","ticker,date,F,G",4da49f22a,b73d354c1e7fe9ca878941c6d61a8092fc5882cabe94aa98796a439ec0eb4bdc,2839,731,2018-09-28

@@ -1,0 +1,29 @@
+DECOMPOSITION PASS K14 raw 0 rows 2924
+DECOMPOSITION PASS K14 raw 2 rows 1088
+DECOMPOSITION PASS K14 raw 3 rows 1105
+DECOMPOSITION PASS K14 raw 4 rows 731
+DECOMPOSITION PASS K14 clip 0 rows 2924
+DECOMPOSITION PASS K14 clip 2 rows 1088
+DECOMPOSITION PASS K14 clip 3 rows 1105
+DECOMPOSITION PASS K14 clip 4 rows 731
+DECOMPOSITION PASS K11 raw 0 rows 2924
+DECOMPOSITION PASS K11 raw 2 rows 1088
+DECOMPOSITION PASS K11 raw 3 rows 1105
+DECOMPOSITION PASS K11 raw 4 rows 731
+DECOMPOSITION PASS K11 clip 0 rows 2924
+DECOMPOSITION PASS K11 clip 2 rows 1088
+DECOMPOSITION PASS K11 clip 3 rows 1105
+DECOMPOSITION PASS K11 clip 4 rows 731
+hypothesis anchor  supported  passed
+         A    K14       True   False
+         A    K11       True   False
+         A   both       True   False
+         B    K14       True   False
+         B    K11       True   False
+         B   both       True   False
+         C    K14       True   False
+         C    K11       True   False
+         C   both       True   False
+ increment    K14       True   False
+ increment    K11       True   False
+ increment   both       True   False

@@ -1,0 +1,164 @@
+[
+  {
+    "quarter": 2,
+    "anchor": "K14",
+    "rule": "A",
+    "T": 3,
+    "residual": "2.9E-120",
+    "steps": 5,
+    "sum_theta": "8E-121"
+  },
+  {
+    "quarter": 2,
+    "anchor": "K14",
+    "rule": "B",
+    "T": 3,
+    "residual": "3.41E-120",
+    "steps": 5,
+    "sum_theta": "3E-121"
+  },
+  {
+    "quarter": 2,
+    "anchor": "K14",
+    "rule": "C",
+    "T": 3,
+    "residual": "2.1E-120",
+    "steps": 5,
+    "sum_theta": "7E-121"
+  },
+  {
+    "quarter": 2,
+    "anchor": "K11",
+    "rule": "A",
+    "T": 3,
+    "residual": "2.4E-120",
+    "steps": 5,
+    "sum_theta": "5E-121"
+  },
+  {
+    "quarter": 2,
+    "anchor": "K11",
+    "rule": "B",
+    "T": 3,
+    "residual": "4.5E-120",
+    "steps": 5,
+    "sum_theta": "8E-121"
+  },
+  {
+    "quarter": 2,
+    "anchor": "K11",
+    "rule": "C",
+    "T": 3,
+    "residual": "4.1E-120",
+    "steps": 5,
+    "sum_theta": "-1.1E-120"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K14",
+    "rule": "A",
+    "T": 6,
+    "residual": "5.3E-120",
+    "steps": 5,
+    "sum_theta": "-3E-121"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K14",
+    "rule": "B",
+    "T": 6,
+    "residual": "1.1E-119",
+    "steps": 5,
+    "sum_theta": "3E-121"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K14",
+    "rule": "C",
+    "T": 6,
+    "residual": "1.0E-119",
+    "steps": 5,
+    "sum_theta": "2E-121"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K11",
+    "rule": "A",
+    "T": 6,
+    "residual": "6.8E-120",
+    "steps": 5,
+    "sum_theta": "-1.3E-120"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K11",
+    "rule": "B",
+    "T": 6,
+    "residual": "3.3E-120",
+    "steps": 5,
+    "sum_theta": "-1.0E-120"
+  },
+  {
+    "quarter": 3,
+    "anchor": "K11",
+    "rule": "C",
+    "T": 6,
+    "residual": "3.8E-120",
+    "steps": 5,
+    "sum_theta": "-7E-121"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K14",
+    "rule": "A",
+    "T": 8,
+    "residual": "3.956E-117",
+    "steps": 5,
+    "sum_theta": "-3E-121"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K14",
+    "rule": "B",
+    "T": 8,
+    "residual": "2.518E-117",
+    "steps": 5,
+    "sum_theta": "1E-121"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K14",
+    "rule": "C",
+    "T": 8,
+    "residual": "6.534E-117",
+    "steps": 5,
+    "sum_theta": "-4E-121"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K11",
+    "rule": "A",
+    "T": 8,
+    "residual": "4.1390E-116",
+    "steps": 5,
+    "sum_theta": "-8E-121"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K11",
+    "rule": "B",
+    "T": 8,
+    "residual": "6.448E-117",
+    "steps": 5,
+    "sum_theta": "-1.0E-120"
+  },
+  {
+    "quarter": 4,
+    "anchor": "K11",
+    "rule": "C",
+    "T": 8,
+    "residual": "8.5419E-116",
+    "steps": 5,
+    "sum_theta": "-1.8E-120"
+  }
+]

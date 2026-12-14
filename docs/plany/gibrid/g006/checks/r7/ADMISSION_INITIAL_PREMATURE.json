@@ -1,0 +1,47 @@
+{
+  "status": "PASS_VAL2018_OFFLINE",
+  "tickers": [
+    "AFLT",
+    "ALRS",
+    "HYDR",
+    "IRAO",
+    "LKOH",
+    "LSRG",
+    "MGNT",
+    "MOEX",
+    "MTLR",
+    "MTSS",
+    "NVTK",
+    "OGKB",
+    "PHOR",
+    "RTKM",
+    "SBER",
+    "TATN",
+    "VTBR"
+  ],
+  "card_sha256": "d9a09dc7286f4f1d83ae102a00dbc7d4bbd279f05fed883f7f3ff422e77b1288",
+  "card_commit": "4da49f22a",
+  "scope": "R7 only; h22 val2018 Q2-Q4; no full/test2019",
+  "source_files": 6,
+  "fit_target_bound": "2017-12-31",
+  "fit_basis": "unchanged source code, K11 training journal, mandatory K14 target guard independently reviewed in checks/r2",
+  "calendar_preserves_zero_rv": true,
+  "short_quotes_before_short_rv_mask": true,
+  "quarter_counts": {
+    "2": 1088,
+    "3": 1105,
+    "4": 731
+  },
+  "query_contains_targets": false,
+  "query_allowed_columns": [
+    "ticker",
+    "date",
+    "F",
+    "G"
+  ],
+  "synthetic_tests": 14,
+  "mutual_fixture_queries": 69,
+  "architecture_selection_posthoc": true,
+  "performance_calculations": 0,
+  "full_test_row_reads": 0
+}

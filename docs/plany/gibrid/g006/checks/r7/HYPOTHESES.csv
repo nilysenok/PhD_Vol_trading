@@ -1,0 +1,13 @@
+hypothesis,anchor,supported,passed
+A,K14,True,False
+A,K11,True,False
+A,both,True,False
+B,K14,True,False
+B,K11,True,False
+B,both,True,False
+C,K14,True,False
+C,K11,True,False
+C,both,True,False
+increment,K14,True,False
+increment,K11,True,False
+increment,both,True,False

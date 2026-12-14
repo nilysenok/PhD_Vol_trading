@@ -1,0 +1,25 @@
+PASS SCORES.csv rows 352
+PASS CONTRASTS.csv rows 7776
+PASS PROJECTION.csv rows 3888
+PASS CONCENTRATION.csv rows 36
+PASS TESTS.csv rows 108
+PASS HYPOTHESES.csv rows 12
+REGISTRY PASS88, numeric_and_flag_cells 13424 max_absolute 1.84979474413103644424666794836313927973883591605929859E-68
+CLIP V_A hypothesis anchor scale contrast   part                                                                                                                         gain quarters names passed
+         A    K14  clip      V_A  total 0.00841393815194605652875919167311936599070143271296388681481969342908359431337882807284927525064300919551357093288020625446        3     8  False
+         A    K14  clip      V_A within 0.00609248330038748566453709964233143594143232833686156005650883242296760884275120528256943797282693311520508983579002845825        3     8  False
+         A    K11  clip      V_A  total 0.00881680672574425642036586741604369214006363249711195294749211514367760468781369954314721164096836348271908002648219309702        3     8  False
+         A    K11  clip      V_A within 0.00601137275718383867388298609659960547961173708809778447445528245211144138829914366280493979202976315503830663678606105787        3    10   True
+hypothesis anchor  supported  passed
+         A    K14       True   False
+         A    K11       True   False
+         A   both       True   False
+         B    K14       True   False
+         B    K11       True   False
+         B   both       True   False
+         C    K14       True   False
+         C    K11       True   False
+         C   both       True   False
+ increment    K14       True   False
+ increment    K11       True   False
+ increment   both       True   False

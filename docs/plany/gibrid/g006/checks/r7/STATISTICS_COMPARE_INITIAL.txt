@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r7/compare_statistics.py", line 32, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r7/compare_statistics.py", line 19, in main
+    own=pd.read_csv(HERE/ownfile,dtype=str,keep_default_na=False).set_index(keys);other=pd.read_csv(OUT/otherfile,dtype=str,keep_default_na=False).set_index(keys);assert not own.index.duplicated().any() and not other.index.duplicated().any();assert set(own.index)==set(other.index),(ownfile,len(own),len(other));other=other.loc[own.index]
+AssertionError: ('SCORES.csv', 368, 352)

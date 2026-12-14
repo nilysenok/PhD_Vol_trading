@@ -1,0 +1,1 @@
+PASS R6 repetitions after forecast freeze: 20468 values; max_relative 0.0

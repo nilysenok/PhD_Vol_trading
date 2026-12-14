@@ -1,0 +1,1 @@
+PASS 38 manifest hashes; 3 independent cache keys; source files6; 3 exact QUERY/HISTORY/FACTS; 88 registry rows=64 assignments+4 repeats+20 other; forecast freeze before facts and final admission after14 PASS

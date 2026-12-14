@@ -1,0 +1,10 @@
+{
+  "final_admission_sha256": "92da565a41d4026f546bc42951321fdb074b696d068edd9451196284aeceda04",
+  "final_tests_sha256": "408e4c482200ae381f2925b20f8ed0d574e453633beed860a04fcf78b96025ca",
+  "mutual_sha256": "99cd1cee4989c6a58a679a9574425d606b9c7b24e9863cc6896d6467c5d28612",
+  "final_tests_mtime": 1797282962.9964979,
+  "final_admission_mtime": 1797282975.0884905,
+  "author_freeze_mtime": 1797283001.173244,
+  "early_file_invalidated": true,
+  "author_explicitly_confirmed_no_historical_run_before_final_chat_admission": true
+}

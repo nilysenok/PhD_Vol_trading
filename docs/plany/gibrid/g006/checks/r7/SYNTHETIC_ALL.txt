@@ -1,0 +1,20 @@
+...........F..                                                           [100%]
+=================================== FAILURES ===================================
+____ test_covariance_identities_and_external_weight_not_ratio_of_pair_means ____
+
+    def test_covariance_identities_and_external_weight_not_ratio_of_pair_means():
+     with localcontext() as ctx:
+      ctx.prec=120;zi=[Decimal(1),Decimal(3),Decimal(7)];zj=[Decimal(4),Decimal(2),Decimal(1)];p=[x/(x+y) for x,y in zip(zi,zj)];w=[(x+y)/2 for x,y in zip(zi,zj)];e=[Decimal(3),Decimal(1),Decimal(5)]
+      for weight in [w,e]:
+       meanp=sum(p)/3;meanw=sum(weight)/3;cov=sum((x*y for x,y in zip(p,weight)))/3-meanp*meanw;weighted=sum((x*y for x,y in zip(p,weight)))/sum(weight);assert abs(weighted-meanp-cov/meanw)<Decimal('1e-55')
+>     ratio=sum(zi)/(sum(zi)+sum(zj));assert abs(sum((x*y for x,y in zip(p,w)))/sum(w)-ratio)<Decimal('1e-55');assert abs(sum((x*y for x,y in zip(p,e)))/sum(e)-ratio)>Decimal('.01')
+E     AssertionError: assert Decimal('0.008333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333') > Decimal('0.01')
+E      +  where Decimal('0.008333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333') = abs(((Decimal('5.575') / Decimal('9')) - Decimal('0.611111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111')))
+E      +    where Decimal('5.575') = sum(<generator object test_covariance_identities_and_external_weight_not_ratio_of_pair_means.<locals>.<genexpr> at 0x10fb2b580>)
+E      +    and   Decimal('9') = sum([Decimal('3'), Decimal('1'), Decimal('5')])
+E      +  and   Decimal('0.01') = Decimal('.01')
+
+docs/plany/gibrid/g006/checks/r7/test_independent.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/g006/checks/r7/test_independent.py::test_covariance_identities_and_external_weight_not_ratio_of_pair_means
+1 failed, 13 passed in 6.57s
