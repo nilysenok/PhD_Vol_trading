@@ -36,11 +36,15 @@ def evaluate(p,n):
         for name,y,prior,mask in [('C',z-j,1.,complete),('P',(j>0)*1.,0.,complete),
                                   ('S',j,0.,complete&(j>0))]:
             values[key+name] = pooled(q,y,mask,prior,key)
+    return combine(q,values,n,n-431)
+
+
+def combine(q,values,n,stage):
     out = {}
     for k in K:
         c,r,s,c0,r0,s0 = [values[a][k] for a in ('GC','GP','GS','UC','UP','US')]
         t = np.column_stack((c0+r0*s0,c+r0*s0,c+r*s0,c+r*s))
-        t[:,n-430:] = t[:,[n-431]]
+        t[:,stage+1:] = t[:,[stage]]
         x = log_steps(t)
         b = x.sum(1).clip(-np.log(2),np.log(2))
         pred = apply(q,b)
