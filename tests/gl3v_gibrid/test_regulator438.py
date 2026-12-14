@@ -31,3 +31,21 @@ def test_common_day():
     np.testing.assert_allclose(weight(p,f,440),a)
     p.loc[p.ticker=='b','B'] = 0.
     np.testing.assert_allclose(weight(p,np.exp(p.B),440),a)
+
+
+def test_decimal439():
+    from decimal import Decimal as D, localcontext
+    p = panel().iloc[::-1].reset_index(drop=True)
+    f = np.exp(p.B)
+    a = weight(p,f,439)
+    with localcontext() as ctx:
+        ctx.prec = 55
+        for i,row in p.iterrows():
+            def loss(x):
+                return x-x.ln()-1
+            L = D(0)
+            for j in p.index[(p.ticker==row.ticker)&(p.tp<row.date)]:
+                y = D.from_float(float(p.rv[j]))
+                delta = loss(y)-loss(y/D.from_float(float(f[j])))
+                L += (1+delta/(1+abs(delta))).ln()
+            assert a[i]==float(1-(-max(D(0),L)).exp())

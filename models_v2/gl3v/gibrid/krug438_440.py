@@ -22,6 +22,9 @@ def history(q,v):
 def weight(p,f,n):
     if (p.tp<=p.date).any() or p.duplicated(['tp','ticker']).any():
         raise ValueError('Хронология или повтор')
+    if n==439:
+        from .precision439 import own
+        return own(p,f)
     delta = p.rv/p.H152_P22-p.rv/f-np.log(f/p.H152_P22)
     v = (delta/(1+abs(delta))).to_numpy()
     keys = p.assign(s=np.sign(p.B) if n==440 else 1)
