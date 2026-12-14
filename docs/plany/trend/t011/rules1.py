@@ -91,3 +91,48 @@ def r52(f,case):
         added+=diff[hi].sum()
         lost+=diff[~hi].sum()
     return pos,dict(days=changed,bigger_pp=added,rest_pp=lost)
+
+def edges(x):
+    return np.flatnonzero(np.diff(np.r_[0,x])>0),np.flatnonzero(np.diff(np.r_[0,x])<0)
+
+
+def r53(f,case):
+    pos={}
+    counts=bad=0
+    night=[]
+    for j,t in enumerate(T):
+        b=f.m.bars['H1'][t]
+        day=b.cal[b.didx]
+        x=f.base[t]
+        v=x.copy()
+        starts,ends=edges(x)
+        hour=f.labels[t].astype('datetime64[h]').astype(int)%24
+        z=np.flatnonzero(np.r_[np.diff(day)!=0,True])
+        med=pd.Series(np.where((hour[z]==18)&(b.v[z]>0),b.v[z],np.nan)).shift().rolling(20).median().values
+        if case=='A':
+            for i in ends:
+                if hour[i]!=18 or not f.seat[day[i],j]:continue
+                q=med[b.didx[i]]
+                if not np.isfinite(q) or not np.isfinite(b.v[i]):bad+=1
+                elif b.v[i]>q:
+                    v[i]=1.
+                    counts+=1
+                    if i+1<len(x):night.append((np.log(b.o[i+1]/b.c[i]),np.log(b.c[i+1]/b.o[i+1])))
+        elif case=='B':
+            for a,e in zip(starts,np.r_[ends,len(x)]):
+                hits=np.flatnonzero((hour[a+1:e]==18)&(b.c[a+1:e]<b.l[a]))
+                if hits.size:
+                    v[a+1+hits[0]:e]=0
+                    counts+=1
+        else:
+            assert case=='C'
+            for a,e,u,l in zip(starts,ends,starts[1:],np.r_[ends,len(x)][1:]):
+                result=np.log(b.c[e]/b.c[a])+np.log1p(b.div[a+1:e+1]/b.c[a+1:e+1]).sum()-.001
+                if result>=0 or f.start[day[u]]!=f.start[day[e]]:continue
+                level=b.c[a:e+1].max()
+                go=np.flatnonzero((b.c[u:l]>level)|(f.start[day[u:l]]!=f.start[day[e]]))
+                v[u:u+go[0] if go.size else l]=0
+                counts+=1
+        pos[t]=v
+    return pos,dict(events=counts,invalid=bad,night=(np.array(night).sum(0)*100/3).tolist() if night else [],
+                    worst_gap=min([a*100/3 for a,b in night],default=None))

@@ -62,9 +62,11 @@ def bootstrap(months,affected):
         value=np.full(10000,-np.inf);np.divide(num,den,out=value,where=den>0);means.append(value);empty.append(int((den==0).sum()))
     lower=float(np.sort(np.minimum(*means))[166]);return dict(lower_quantile=lower if math.isfinite(lower) else None,empty_half_repeats=empty,positive=lower>0,quantile_order_index0=166,replicates=10000,seed=131)
 def round_check(round_no):
-    need(51<=round_no<=59,'round51..59');baseline=load(BASE/'cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet','2015-01-05','2021-12-30');rate=rates(True);out={}
+    need(51<=round_no<=59,'round51..59');basepath=BASE/'cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet'
+    need(sha(basepath)=='c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d','immutable TRAIN control')
+    baseline=load(basepath,'2015-01-05','2021-12-30');rate=rates(True);out={}
     for suffix in 'ABC':
-        path=BASE/f't011/R{round_no}/{round_no}{suffix}.parquet';q=load(path,'2015-01-05','2021-12-30')
+        path=BASE/f't011/R{round_no}/{round_no}{suffix}.parquet';digest=sha(path);q=load(path,'2015-01-05','2021-12-30')
         a=baseline.set_index(['date','ticker']).sort_index();b=q.set_index(['date','ticker']).sort_index();need(a.index.equals(b.index),'exact original calendar/presence; no fill/crop')
         delta=(b.g_close-b.cost)-(a.g_close-a.cost);changed=((b.pos-a.pos).abs()>1e-12)|(delta.abs()>1e-12)|((b.cost-a.cost).abs()>1e-12)
         dates=pd.DatetimeIndex(a.index.get_level_values('date'));months=dates.to_period('M');effects=[];flags=[];halves={}
@@ -80,7 +82,9 @@ def round_check(round_no):
         leave={}
         for year in range(2015,2022):
             c=metrics(q[q.date.dt.year!=year],rate,6);z=metrics(baseline[baseline.date.dt.year!=year],rate,6);leave[str(year)]=dict(ret_delta=c['ret']-z['ret'],candidate=c,control=z)
-        out[f'{round_no}{suffix}']=dict(sha256=sha(path),metrics=halves,leave_one_year=leave,bootstrap=bootstrap(effects,flags),scope='DAILY_NUMERIC_ONLY_NOT_SIGNAL_TRADE_RECONSTRUCTION',new_models=0)
+        need(sha(path)==digest,'candidate after changed')
+        out[f'{round_no}{suffix}']=dict(sha256=digest,metrics=halves,leave_one_year=leave,bootstrap=bootstrap(effects,flags),scope='DAILY_NUMERIC_ONLY_NOT_SIGNAL_TRADE_RECONSTRUCTION',new_models=0)
+    need(sha(basepath)=='c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d','TRAIN control after changed')
     return dict(round=round_no,candidates=out,status='INDEPENDENT_TRAIN_NUMERIC_CHECK_ONLY')
 def control():
     expected={'S3':'884ceec7adf65261c2033c7370a749136f59a6b7ec5b9339c6d239f10df10eec','S4':'bc9218affa45efd9c52829694e8a1ebe622348fc6d1383512668e1d9d9cb3339'}

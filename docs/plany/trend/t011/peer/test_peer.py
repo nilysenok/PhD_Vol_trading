@@ -49,3 +49,18 @@ def test_independent_metric_known_answer_and_next_execution():
     full=metrics(q,rate,4);later=metrics(q,rate,4,'g_next')
     assert full['ret']==9 and full['wr']==100 and full['dd']==0 and full['sharpe']==0
     assert later['ret']==4 and len(full['per_ticker'])==17
+
+def test_synthetic_round_coverage_without_reading_any_candidate(monkeypatch):
+    import check as C
+    dates=pd.DatetimeIndex([pd.Timestamp(y,m,5)+pd.Timedelta(days=i) for y in range(2015,2022) for m in range(1,13) for i in range(4)])
+    parts=[pd.DataFrame(dict(date=dates,ticker=t,pos=.1,g_close=.0005,g_next=.00045,cost=.0001,entries=0.,scale=17/3)) for t in TICKERS]
+    baseline=pd.concat(parts,ignore_index=True).sort_values(['date','ticker']);candidate=baseline.copy();change=candidate.ticker.isin(TICKERS[:3]);candidate.loc[change,'pos']+=.01;candidate.loc[change,'g_close']+=.0001;candidate.loc[change,'cost']+=.00001
+    monkeypatch.setattr(C,'load',lambda path,*args:baseline.copy() if str(path).endswith('daily.parquet') else candidate.copy())
+    monkeypatch.setattr(C,'rates',lambda train:pd.Series(0.,index=pd.date_range('2015-01-01','2021-12-30')))
+    monkeypatch.setattr(C,'sha',lambda path:'c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d' if str(path).endswith('daily.parquet') else 'inert-artificial-input-not-an-actual-file')
+    r=C.round_check(51)
+    assert set(r['candidates'])=={'51A','51B','51C'}
+    for row in r['candidates'].values():
+        assert row['metrics']['h1']['affected_months']==48 and row['metrics']['h2']['affected_months']==36
+        assert row['metrics']['h1']['affected_tickers']==row['metrics']['h2']['affected_tickers']==3
+        assert row['metrics']['h1']['coverage_sufficient'] and row['bootstrap']['positive']

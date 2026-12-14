@@ -1,0 +1,26 @@
+{
+  "RAW_reads": 0,
+  "actual_new_candidate_parquet_reads_by_D": 0,
+  "actual_new_models": 0,
+  "control_command": "python3 docs/plany/trend/t011/peer/check.py control",
+  "control_sha256": "d5c9d5878d0a830c3eb4aec279aa2108902cd795ceda04577bacb3dedd386797",
+  "existing_parallel_parent_outputs_not_modified": [
+    "51.json",
+    "52.json"
+  ],
+  "files": {
+    "FORMULAS.md": "81734abd469217998a123ec6e82c9fececc5f24c40e2e2b07d6a7d60568c5710",
+    "GATES.md": "a005be5cf03c821ee91acc8179c02f5b7459b51f7009f68e35a242213de92eb9",
+    "check.py": "1c4f1f0812e6690dc6e8f9d2a140c9fdd86e11e6fd5da0e93f79c2aa844683c6",
+    "control131.json": "d5c9d5878d0a830c3eb4aec279aa2108902cd795ceda04577bacb3dedd386797",
+    "test_peer.py": "cdaea9ea1aad34dc158fda48765e971c378a1b2b4315f30c9dea48abe1ee0c5c",
+    "train_report_rf.json": "ef0bda75f667577401826562c9c807aa1c16d4c011949fc8f9484c3fd2bea4da"
+  },
+  "future_output": "docs/plany/trend/t011/peer/51.json",
+  "future_round_command": "python3 docs/plany/trend/t011/peer/check.py 51",
+  "git_operations": 0,
+  "parallel_parent_outputs_observation": "51/52 existence; 51 top-level status/keys inspected only, no candidate metrics used to change code",
+  "scope": "independent daily metrics/coverage/bootstrap only; trading rules not implemented; signal/trade reconstruction not claimed",
+  "status": "SOURCE_READY_CONTROL131_PASS_15_OF16",
+  "synthetic_passed": 9
+}
