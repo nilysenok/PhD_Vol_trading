@@ -1,0 +1,3 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C117:S5-3:q-1/10; START; size1; evening fixed neighbour and B0; attempt_id=f73a6b61a12c47968522a9536361521c; run_id=bff7d3df88ea472d881af405313b27fd; provenance_sha256=60723855c71b43eaa6772c90cff87096c71a8fe754294817ae39d00d4ccbf289,,,,,,
+2,C117:S5-3:q1/10; START; size1; evening fixed neighbour and B0; attempt_id=6b16fee2eb16445195ddec3ba63d5424; run_id=bff7d3df88ea472d881af405313b27fd; provenance_sha256=60723855c71b43eaa6772c90cff87096c71a8fe754294817ae39d00d4ccbf289,,,,,,

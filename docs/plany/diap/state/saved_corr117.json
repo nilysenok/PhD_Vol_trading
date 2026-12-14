@@ -1,0 +1,46 @@
+{
+  "author": {
+    "values": {
+      "1734": [
+        0.5769930935601368,
+        0.6617030928060502,
+        0.665337483714599
+      ],
+      "355_scaled_diagnostic": [
+        0.2951039028762115,
+        0.4622362950678796,
+        0.3986725448485771
+      ]
+    },
+    "days": 1760,
+    "sha": {
+      "data/run/diap_c117_author_01/selected/id_433131373a53352d33_ff532edcb53f4fbcbcdafcd84a352b02/primary/dni.parquet": "05c9476ac2e50418013627418dad939f40c86edd8dbd162dea92e4d07fd56a64",
+      "data/run/diap_s5_1734_R_author_01/base/payload_4.parquet": "ef3d15404f76b0d8650f4e1866022dba4395fc5d5b38263c8acb5cd71deaad1d",
+      "data/run/diap_c117_author_01/selected/id_433131373a4354524c2d5336_97a7892c4eef4341bcc0292c9245e38a/original_unmasked_standard/dni.parquet": "26fd4de1ce3618470ab30aea5f9f8a0fc73b13ce53d4bff00c795ef97bf9201d",
+      "data/run/diap_c117_author_01/selected/id_433131373a53352d33_ff532edcb53f4fbcbcdafcd84a352b02/primary/rate.parquet": "4dcd35c4352a66794bdc91ae213216d4bc7499543eaba9201024241c83b46366",
+      "data/run/diap_c117_author_01/selected/id_433131373a4354524c2d5336_97a7892c4eef4341bcc0292c9245e38a/original_unmasked_standard/rate.parquet": "6116d93f961630c32bbb46a5214072768cfa6ae85b0499539d91a299d9de370a"
+    }
+  },
+  "independent": {
+    "values": {
+      "1734": [
+        0.5769930935601368,
+        0.6617030928060502,
+        0.6653374837145988
+      ],
+      "355_scaled_diagnostic": [
+        0.2951039028762115,
+        0.4622362950678795,
+        0.3986725448485771
+      ]
+    },
+    "days": 1760,
+    "sha": {
+      "data/run/diap_c117_independent_01/selected/id_433131373a53352d33_23e03f13090449b2983aa46bbb031f48/primary/dni.parquet": "05c9476ac2e50418013627418dad939f40c86edd8dbd162dea92e4d07fd56a64",
+      "data/run/diap_s5_1734_R_independent_01/base/payload_1.parquet": "516bb09b67481314f95774245ff3ef6969815a23ef3d988719d529704ef888a0",
+      "data/run/diap_c117_independent_01/selected/id_433131373a4354524c2d5336_60582c600c7441b3a1b3fba99f34f1e1/original_unmasked_standard/dni.parquet": "26fd4de1ce3618470ab30aea5f9f8a0fc73b13ce53d4bff00c795ef97bf9201d",
+      "data/run/diap_c117_independent_01/selected/id_433131373a53352d33_23e03f13090449b2983aa46bbb031f48/primary/rate.parquet": "4dcd35c4352a66794bdc91ae213216d4bc7499543eaba9201024241c83b46366",
+      "data/run/diap_c117_independent_01/selected/id_433131373a4354524c2d5336_60582c600c7441b3a1b3fba99f34f1e1/original_unmasked_standard/rate.parquet": "6116d93f961630c32bbb46a5214072768cfa6ae85b0499539d91a299d9de370a"
+    }
+  }
+}
