@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet541.py", line 60, in <module>
+    token(100*(f.lrv/f.lrv0-1),2);token(100*(f['mean']/f.mean0-1),2)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet541.py", line 13, in token
+    value=f'{x:.{precision}f}'.replace('.',',');assert value in text,(value,precision)
+AssertionError: ('11,49', 2)

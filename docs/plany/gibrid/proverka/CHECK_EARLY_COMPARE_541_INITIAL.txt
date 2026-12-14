@@ -1,0 +1,42 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.983724378680108e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.220446049250313e-16
+PASS 162 validation
+diagnostics beta max 3.885780586188048e-16
+diagnostics gamma max 0.0
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+PASS 34 support
+placebo model max 1.1102230246251565e-16
+placebo personal max 1.1102230246251565e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare541.py", line 28, in <module>
+    assert len(audit('placebo',['branch','h','k','variant']))==42
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare541.py", line 14, in audit
+    np.testing.assert_array_equal(a[col],b[col],err_msg=col)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Arrays are not equal
+names
+Mismatched elements: 2 / 42 (4.76%)
+Max absolute difference among violations: 1
+Max relative difference among violations: 1.
+ ACTUAL: array([ 4, 10,  1,  1,  1,  2,  3,  2, 11,  0,  0,  0,  3,  3,  4, 10,  1,
+        1,  1,  2,  2,  3, 10,  0,  0,  0,  4,  4,  2, 10,  0,  1,  0,  5,
+        5,  2,  8,  0,  0,  0,  1,  1])
+ DESIRED: array([ 4, 10,  1,  1,  1,  2,  3,  2, 11,  0,  0,  0,  3,  3,  4, 10,  1,
+        1,  1,  2,  2,  3, 10,  0,  1,  0,  4,  4,  2, 10,  0,  0,  0,  5,
+        5,  2,  8,  0,  0,  0,  1,  1])

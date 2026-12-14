@@ -1,0 +1,17 @@
+PASS 541 full 1
+PASS 541 T2019 1
+PASS 541 extended 1
+PASS 541 full 5
+PASS 541 T2019 5
+PASS 541 extended 5
+PASS 541 full 22
+PASS 541 T2019 22
+PASS 541 extended 22
+541 36 registered metrics; 18 opening rows: PASS
+541 12784731 comparisons; max 5.10702591327572e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+541 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+541 h1 RMSE compared with all3 original108 rows on identical keys PASS
+541 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+541 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+541 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+541 CHANNELS PASS; separate method fallbacks verified

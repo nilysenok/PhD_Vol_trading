@@ -1,0 +1,35 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.983724378680108e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.220446049250313e-16
+PASS 162 validation
+diagnostics beta max 3.885780586188048e-16
+diagnostics gamma max 0.0
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+PASS 34 support
+PASS42 placebo values; archival names disagree in2preserved rows, independently reconciled by714K544A signs; no original count overwritten
+full 1 5 quarter wins 0 / 4 branch admission False
+T2019 1 5 quarter wins 1 / 12 branch admission False
+full 1 22 quarter wins 0 / 4 branch admission False
+T2019 1 22 quarter wins 0 / 12 branch admission False
+full 1 63 quarter wins 0 / 4 branch admission False
+T2019 1 63 quarter wins 1 / 12 branch admission False
+full 5 5 quarter wins 0 / 4 branch admission False
+T2019 5 5 quarter wins 1 / 12 branch admission False
+full 5 22 quarter wins 0 / 4 branch admission False
+T2019 5 22 quarter wins 0 / 12 branch admission False
+full 5 63 quarter wins 2 / 4 branch admission False
+T2019 5 63 quarter wins 2 / 12 branch admission False
+full 22 5 quarter wins 1 / 4 branch admission False
+T2019 22 5 quarter wins 3 / 12 branch admission False
+full 22 22 quarter wins 0 / 4 branch admission False
+T2019 22 22 quarter wins 0 / 12 branch admission False
+full 22 63 quarter wins 2 / 4 branch admission False
+T2019 22 63 quarter wins 4 / 12 branch admission False
+PASS no h/k admits under K544, including precise714signs, both outer years and3/4quarters; original strict count FAIL retained

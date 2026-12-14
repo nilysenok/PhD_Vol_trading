@@ -1,0 +1,19 @@
+test_control_and_maturity (__main__.Checks) ... ok
+test_donors_and_missing_edge (__main__.Checks) ... ok
+test_endpoints_and_bad (__main__.Checks) ... ok
+test_exact_lags_with_gaps (__main__.Checks) ... FAIL
+test_prefix_and_query (__main__.Checks) ... ok
+test_strict_beta_and_J (__main__.Checks) ... ok
+
+======================================================================
+FAIL: test_exact_lags_with_gaps (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug541.py", line 40, in test_exact_lags_with_gaps
+    self.assertLess(c[3],0.)
+AssertionError: np.float64(-0.0) not less than 0.0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.744s
+
+FAILED (failures=1)
