@@ -1,0 +1,41 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.0122792321330962e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 1.1102230246251565e-16
+PASS 162 validation
+PASS 306 diagnostics
+decomposition market max 1.1102230246251565e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+support q max 0.0
+support p max 0.0
+support s max 5.551115123125783e-17
+support brier0 max 0.0
+support brier max 0.0
+support brier_s max 0.0
+support loss_s max 1.1102230246251565e-16
+support cost max 4.946672411965114e-18
+PASS 18 support
+PASS 12 independent S controls and 6 repeated P5
+T2019 1 5 external False quarters 2 12 brier False support True
+T2019 1 22 external False quarters 1 12 brier False support True
+T2019 1 63 external False quarters 3 12 brier False support False
+T2019 5 5 external False quarters 1 12 brier False support True
+T2019 5 22 external True quarters 2 12 brier False support False
+T2019 5 63 external True quarters 1 12 brier True support False
+T2019 22 5 external False quarters 1 12 brier False support True
+T2019 22 22 external False quarters 2 12 brier False support False
+T2019 22 63 external True quarters 2 12 brier True support True
+full 1 5 external False quarters 1 4 brier False support True
+full 1 22 external False quarters 0 4 brier False support False
+full 1 63 external False quarters 2 4 brier False support True
+full 5 5 external False quarters 0 4 brier False support True
+full 5 22 external True quarters 1 4 brier False support False
+full 5 63 external False quarters 0 4 brier True support True
+full 22 5 external False quarters 0 4 brier False support True
+full 22 22 external False quarters 1 4 brier False support False
+full 22 63 external False quarters 0 4 brier True support True
+p20 accepted set()
