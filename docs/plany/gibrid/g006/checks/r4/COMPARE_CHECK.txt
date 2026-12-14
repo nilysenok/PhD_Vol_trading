@@ -1,0 +1,10 @@
+AUTHOR PASS exact columns 20 forecast columns 9 absolute columns 10 max_relative 2.2066443455849443e-16 max_absolute_fields 4.440892098500626e-16 aggregate_cells 112 aggregate_max_absolute 1.1102230246251565e-16
+group pair      gain  positive_quarters  passed_component  passed
+    A  B_D  0.013043                  3              True    True
+    A  U_D  0.015751                  3              True    True
+    B  B_T  0.010350                  3              True    True
+    B M0_T  0.011578                  3              True    True
+    C  W_E  0.000056                  1             False   False
+    C  T_S -0.000215                  2             False   False
+    C  R_E  0.016462                  3              True   False
+OUTPUT SHA256 17a0a8db3efcb87970aba9f248e8a9cdea12d7acb3c1c591264fe0548914cb44

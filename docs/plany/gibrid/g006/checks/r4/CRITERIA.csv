@@ -1,0 +1,8 @@
+group,pair,gain,positive_quarters,passed_component,passed
+A,B_D,0.013043125630907483,3,True,True
+A,U_D,0.015751276776895844,3,True,True
+B,B_T,0.01034987314121852,3,True,True
+B,M0_T,0.011578078788212732,3,True,True
+C,W_E,5.608457375957338e-05,1,False,False
+C,T_S,-0.00021490710189078568,2,False,False
+C,R_E,0.016462244032635936,3,True,False
