@@ -1,0 +1,5 @@
+PASS registered prose arithmetic 1
+PASS registered prose arithmetic 5
+PASS registered prose arithmetic 22
+PASS published457P22 overall gain smaller than registered December contribution
+No453 rerun or external literature/calendar validation; no new forecast/cut/score
