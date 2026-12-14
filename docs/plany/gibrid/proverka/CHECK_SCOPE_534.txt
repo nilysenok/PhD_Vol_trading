@@ -1,0 +1,4 @@
+PASS independent early support  year  dates  available
+ 2016    252          0
+ 2018    254        149
+PASS original card SHA 4baf67d07ee95c9ddb06cffd8aca515828210475a34aa4b2bc6911d18dc73492

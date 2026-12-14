@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet534.py", line 33, in <module>
+    token(q.loc[5,'diagonal']-q.loc[5,'control'],6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet534.py", line 15, in token
+    assert value in text,(value,precision)
+AssertionError: ('0,000069', 6)

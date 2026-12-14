@@ -1,0 +1,43 @@
+test_causality_and_maturity (__main__.Tests) ... FAIL
+test_completed_calendar_and_exclusion (__main__.Tests) ... ok
+test_current_presence_and_duplicate_requests (__main__.Tests) ... ok
+test_lead_equation (__main__.Tests) ... ok
+test_profile_sign_and_gaps (__main__.Tests) ... ok
+test_ridge (__main__.Tests) ... ok
+test_zero_and_alignment (__main__.Tests) ... ok
+
+======================================================================
+FAIL: test_causality_and_maturity (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug534.py", line 153, in test_causality_and_maturity
+    np.testing.assert_array_equal(v,run(raw,pp))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug534.py", line 136, in run
+    install(x,g)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug534.py", line 24, in install
+    m.CLOCKS[id(raw)]=m.group_features(raw,pp)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug534.py", line 52, in group_features
+    np.testing.assert_allclose(amp,p.P22.to_numpy()[keep],rtol=1e-12,atol=1e-14,equal_nan=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 1 / 84 (1.19%)
+Max absolute difference among violations: 998.9975764
+Max relative difference among violations: 412196.36135516
+ ACTUAL: array([1.962215e-03, 2.372958e-03, 2.318118e-03, 2.743848e-03,
+       1.927829e-03, 2.700448e-03, 2.286048e-03, 2.360592e-03,
+       2.344035e-03, 2.566836e-03, 2.461356e-03, 2.445317e-03,...
+ DESIRED: array([0.001962, 0.002373, 0.002318, 0.002744, 0.001928, 0.0027  ,
+       0.002286, 0.002361, 0.002344, 0.002567, 0.002461, 0.002445,
+       0.002575, 0.002468, 0.002304, 0.002499, 0.002141, 0.0024  ,...
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.785s
+
+FAILED (failures=1)

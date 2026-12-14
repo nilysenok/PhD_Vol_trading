@@ -1,0 +1,12 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka531_533_audit.py:48: PerformanceWarning: indexing past lexsort depth may impact performance.
+  h=int(h);b=bench.loc[('full',h)]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka531_533_audit.py", line 161, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka531_533_audit.py", line 49, in main
+    assert [p,h3,h9]==[russian(v,5) for v in (b.p2,b.p2_holm3_harj,b.p2_holm9)]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka531_533_audit.py", line 49, in <listcomp>
+    assert [p,h3,h9]==[russian(v,5) for v in (b.p2,b.p2_holm3_harj,b.p2_holm9)]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka531_533_audit.py", line 16, in russian
+    def russian(x,d=6):return f'{x:.{d}f}'.replace('.',',').replace('-','−')
+TypeError: unsupported format string passed to Series.__format__

@@ -1,0 +1,12 @@
+test_causality_and_maturity (__main__.Tests) ... ok
+test_completed_calendar_and_exclusion (__main__.Tests) ... ok
+test_current_presence_and_duplicate_requests (__main__.Tests) ... ok
+test_lead_equation (__main__.Tests) ... ok
+test_profile_sign_and_gaps (__main__.Tests) ... ok
+test_ridge (__main__.Tests) ... ok
+test_zero_and_alignment (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.012s
+
+OK

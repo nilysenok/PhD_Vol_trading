@@ -1,0 +1,4 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+PASS minima6, early531quartercounts, diagnostic532, sixBrier,533deltas,oracle/correlations and theoretical scenario
+PASS primary22095; pair1928/1867,num5804/5622; reserve160=[3,9,8,6,40,6,88]; combined22255,1928/1870,5804/5625;fourrepeatmarks and storedR6equalities
+PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all531–533numeric references bound to existing tables; no new forecasts
