@@ -82,3 +82,13 @@ G2 решение дирижёра Д-212 после фиксации в git. Т
 python3 -B docs/plany/diap/krugi/revision_market_author.py --approved D212_MARKET_A --out docs/plany/diap/state/revision_market_author_01
 python3 -B docs/plany/diap/krugi/revision_market_check_run.py --allow-live --out docs/plany/diap/state/revision_market_check_01 --source-proof docs/plany/diap/state/revision_market_check_freeze.json
 ```
+
+Результат 75c91e5bc. У автора exit 0. У проверяющего ошибка
+соответствия событий и решений C124:REF118-S5, остальные 11
+прерваны. См. c5fe63ebe. Независимый исследователь и критик
+подтвердили причину по c124_independent_actor.py и c118_independent_source.py.
+В c116_independent_execution.py и c128_independent_actor.py
+решения прогрева обязательны. Критика 02 принята до кода.
+У раннего формата route проверять на NIGHT, время сигнала 17:50,
+у последующих проверять bar решений и заявок, связь с тикером,
+отдельное поле open_bar. Запрещены пропуски решений в R.

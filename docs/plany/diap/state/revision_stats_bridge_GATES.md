@@ -40,3 +40,9 @@ python3 docs/plany/diap/krugi/revision_stats_bridge.py
 35f8de0f473eb888c3644773e9c67f26160828e487f3945143fb0c4a57bc2258  krugi/revision_stats_verify.py
 0de7a3ae11d2d49e45f6768a71e1036a940c4faa275ddc357bc0c247ddb73c2c  krugi/revision_market_verify.py
 fe38af8cec38cdee4fa5e07c1164abcf79c43149a3d8c42a42744fc4301842d6  tests/diap/test_revision_stats_bridge.py
+
+По c5fe63ebe для check_02 копия только с новым путём проверки.
+CHECK python3 -m pytest -q tests/diap/test_revision_stats_bridge02.py
+Ожидается 15 PASS. Авторский каталог и имя сравнения остаются 01.
+
+15 PASS за 0,65 с. SHA256 27583b7f930b92fb4e066bb6524797e1f8d9fdc19b04f502dc4194c3d5eb2733. Запуск после двух SUCCESS и сверки всех таблиц.
