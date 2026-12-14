@@ -1,0 +1,20 @@
+PASS C=H528 P22
+5 1 T2019 inner 10 / 12 outer True vs P5 0.0 unbounded - model -0.00014933947458362073
+5 1 full inner 2 / 4 outer True vs P5 0.0 unbounded - model 0.009909453621398001
+5 5 T2019 inner 8 / 12 outer True vs P5 0.0 unbounded - model -0.013097866544057202
+5 5 full inner 1 / 4 outer True vs P5 0.0 unbounded - model 0.010650067099728822
+5 22 T2019 inner 4 / 12 outer True vs P5 0.0 unbounded - model -0.013632632009005885
+5 22 full inner 0 / 4 outer False vs P5 0.0 unbounded - model 0.027765983344322454
+22 1 T2019 inner 5 / 12 outer True vs P5 -0.0011993578861434484 unbounded - model -0.0023722148933727483
+22 1 full inner 1 / 4 outer True vs P5 -0.000609436505517702 unbounded - model 0.012086561033112009
+22 5 T2019 inner 2 / 12 outer False vs P5 7.665007450774475e-05 unbounded - model -0.01471796311822754
+22 5 full inner 0 / 4 outer False vs P5 0.0023499127796128283 unbounded - model 0.014340751109237382
+22 22 T2019 inner 3 / 12 outer True vs P5 -0.0005883501078616238 unbounded - model -0.013133106682749474
+22 22 full inner 0 / 4 outer False vs P5 0.0008803838297906097 unbounded - model 0.029535461898165916
+63 1 T2019 inner 3 / 12 outer True vs P5 -0.004878917144963912 unbounded - model 0.15482846861847843
+63 1 full inner 0 / 4 outer False vs P5 0.003386318009526823 unbounded - model 0.26632009456689354
+63 5 T2019 inner 1 / 12 outer False vs P5 0.009681789120365547 unbounded - model 0.01907521293812131
+63 5 full inner 0 / 4 outer False vs P5 0.011559103800304116 unbounded - model 0.20013277781954458
+63 22 T2019 inner 3 / 12 outer False vs P5 2.019682470788542e-05 unbounded - model -0.013681657477076892
+63 22 full inner 0 / 4 outer False vs P5 0.001603793807622711 unbounded - model 0.0379052410550082
+PASS K532 §17 and §20, simultaneous comparisons, no accepted task

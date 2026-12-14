@@ -1,0 +1,26 @@
+B evaluated separately below on all rows, with original tolerances
+PASS 529 full 1
+PASS 529 T2019 1
+PASS 529 extended 1
+PASS 529 full 5
+PASS 529 T2019 5
+PASS 529 extended 5
+PASS 529 full 22
+PASS 529 T2019 22
+PASS 529 extended 22
+529 36 registered metrics; 18 opening rows: PASS
+529 12032688 comparisons; max 3.651592916931179e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+529 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+529 h1 RMSE compared with all3 original108 rows on identical keys PASS
+529 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+529 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+529 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS
+B absolute max 3.6637359812630166e-14 F absolute max 1.0321604682062002e-16
+  period  h     rule ticker       date        B  reference
+    full  1 H529_P63   HYDR 2021-11-25 0.004062   0.004062
+extended  1 H529_P63   HYDR 2021-11-25 0.004062   0.004062
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/metrics529.py", line 64, in <module>
+    assert not violations, 'STRICT FAIL B'
+AssertionError: STRICT FAIL B

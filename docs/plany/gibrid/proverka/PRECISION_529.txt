@@ -1,0 +1,13 @@
+longdouble mantissa 52
+five B5 np.float64(0.0004100542567430981) estimate np.float64(0.00040726487508656507) b np.float64(2.2395883637217606)
+free sum 2059.098413170072 n 30924 den 927
+stable subtracted np.longdouble('2.239588363721929') predicted level np.longdouble('0.00040726487508659564')
+quicksort subtracted np.longdouble('2.2395883637219525') predicted level np.longdouble('0.0004072648750865999')
+sum derivative direct -6.750155989720952e-14
+sum derivative inferred 1.3949374988442287e-10
+rolling B5 np.float64(0.0004100542567430982) estimate np.float64(0.00040726487508656507) b np.float64(2.2395883637217606)
+free sum 2059.098413170072 n 30924 den 927
+stable subtracted np.longdouble('2.239588363721929') predicted level np.longdouble('0.00040726487508659564')
+quicksort subtracted np.longdouble('2.2395883637219525') predicted level np.longdouble('0.0004072648750865999')
+sum derivative direct -6.750155989720952e-14
+sum derivative inferred 1.3949374988442287e-10

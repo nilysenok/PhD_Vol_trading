@@ -1,0 +1,11 @@
+PASS empty, fixed, interior and dominant fixed contribution
+{'period': 'full', 'h': 1, 'n': 39488, 'without_B22': 88, 'max_dF': 9.020562075079397e-17, 'max_dB': 7.882583474838611e-15, 'sha256_filtered': 'ec2496e4645fc80e63d7f5ec35b100d377113f1dfe031eb2b2ee76143baa1996'}
+{'period': 'full', 'h': 5, 'n': 39488, 'without_B22': 88, 'max_dF': 5.551115123125783e-17, 'max_dB': 6.4299694041425326e-15, 'sha256_filtered': '4b45a557965ccc6f82a2f0143451753915e761cbc655bd1fce45bf0c31f43530'}
+{'period': 'full', 'h': 22, 'n': 39488, 'without_B22': 88, 'max_dF': 2.42861286636753e-17, 'max_dB': 4.3923198411732756e-15, 'sha256_filtered': 'bd19bd41fcdfd07df11c8f53b0a6649162e3665061dadba165da530bb6d7d97a'}
+{'period': 'T2019', 'h': 1, 'n': 4284, 'without_B22': 0, 'max_dF': 8.673617379884035e-19, 'max_dB': 2.0816681711721685e-15, 'sha256_filtered': '94126e9824b26b8de9378343df351ae82a70a416af6ade34ea6a98a21f7a1ce2'}
+{'period': 'T2019', 'h': 5, 'n': 4284, 'without_B22': 0, 'max_dF': 7.589415207398531e-19, 'max_dB': 1.5890067039947553e-15, 'sha256_filtered': '0cf5948d4625b4af0a75778037b21e812135e486e8c10e5a44e12df52e03b473'}
+{'period': 'T2019', 'h': 22, 'n': 4284, 'without_B22': 0, 'max_dF': 1.6263032587282567e-18, 'max_dB': 3.164135620181696e-15, 'sha256_filtered': 'de42f845e61269527084b2c815e36b89a747293ffe964d801442835427936f22'}
+{'period': 'extended', 'h': 1, 'n': 39930, 'without_B22': 88, 'max_dF': 9.020562075079397e-17, 'max_dB': 8.229528170033973e-15, 'sha256_filtered': '9869dddf807f9b9fb2992548e0d118e82eda4d14073b5751f341024f584649cc'}
+{'period': 'extended', 'h': 5, 'n': 39862, 'without_B22': 88, 'max_dF': 5.551115123125783e-17, 'max_dB': 6.4299694041425326e-15, 'sha256_filtered': '883d74282dde2372fe0bd6f3ec455f0e017882e68cfc64fb730681f873382102'}
+{'period': 'extended', 'h': 22, 'n': 39573, 'without_B22': 88, 'max_dF': 2.42861286636753e-17, 'max_dB': 4.3923198411732756e-15, 'sha256_filtered': '7173b1023fbc023e16d564b5bf858a21c31e6ba0cb0deb2e0ac970918a03c56c'}
+PASS 250681 positions on 9 matched arrays, no evaluation losses or statistics

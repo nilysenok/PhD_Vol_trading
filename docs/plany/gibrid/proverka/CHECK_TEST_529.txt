@@ -1,0 +1,11 @@
+test_cut (__main__.Tests) ... ok
+test_empty_and_fixed (__main__.Tests) ... ok
+test_lags (__main__.Tests) ... ok
+test_projection (__main__.Tests) ... ok
+test_sweep (__main__.Tests) ... ok
+test_tie (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.218s
+
+OK

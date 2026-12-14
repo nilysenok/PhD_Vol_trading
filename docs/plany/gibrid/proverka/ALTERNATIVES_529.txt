@@ -1,0 +1,42 @@
+five full 1
+five full 5
+five full 22
+five extended 1
+five extended 5
+five extended 22
+five T2019 1
+five T2019 5
+five T2019 22
+rolling full 1
+rolling full 5
+rolling full 22
+rolling extended 1
+rolling extended 5
+rolling extended 22
+rolling T2019 1
+rolling T2019 5
+rolling T2019 22
+                          max_F         max_X         max_B
+B5      style
+five    P22        3.469447e-17  4.857226e-17  8.229528e-15
+        P5         3.469447e-17  4.510281e-17  8.229528e-15
+        direct     1.032160e-16  3.651593e-16  3.663736e-14
+        quicksort  9.020562e-17  1.387779e-16  1.082467e-14
+        stable     9.020562e-17  1.387779e-16  1.054712e-14
+rolling P22        3.469447e-17  4.857226e-17  7.063794e-15
+        P5         3.469447e-17  4.510281e-17  7.063794e-15
+        direct     1.032160e-16  3.651593e-16  3.663736e-14
+        quicksort  9.020562e-17  1.387779e-16  1.082467e-14
+        stable     9.020562e-17  1.387779e-16  1.054712e-14
+                   fail_F  fail_X  fail_B
+B5      style
+five    P22             0       0       0
+        P5              0       0       0
+        direct          0       0       2
+        quicksort       0       0       0
+        stable          0       0       0
+rolling P22             0       0       0
+        P5              0       0       0
+        direct          0       0       2
+        quicksort       0       0       0
+        stable          0       0       0

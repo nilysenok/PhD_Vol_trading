@@ -1,0 +1,1 @@
+PASS K532 diagnostics, H528_P22, DEEP, D0 and DM arithmetic
