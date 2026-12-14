@@ -1,0 +1,4 @@
+file,url,index_html_sha256,json_sha256,records,min_dt,max_dt
+div_0001.json,https://www.region-dk.ru/news/?y=2014&q=%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4,7b2ad81630fceb924562fd1c425b1cca26526141604b51ef16fcdbfc67a3b974,11af6a247c3fee7e6598414c2f7867b4cbcf35ab76e482af6109c924da3bf8a4,10,2014-06-30T13:50:00,2014-12-24T11:37:00
+div_0002.json,https://www.region-dk.ru/news/?PAGEN_1=2&y=2014&q=%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4,a062384e083a2eee79487332f7ede7a98df9e37965e7d9a98d01fc6f79df9f57,0fd9a3ebf6454f053c83f225bcffdc3673381d6c2230f4a5e64e07043ddedad6,1,2014-06-30T13:46:00,2014-06-30T13:46:00
+dvca_0001.json,https://www.region-dk.ru/news/?y=2014&q=DVCA,5517a571d25e60e7b4e530104e3bdccdfb31423900cce80e21698fc0b3b3801f,9812d6490f8c6aac3bf1be7794019175bdf18c41cd6fb9c43dfad816d4727b3a,0,,

@@ -1,0 +1,8 @@
+year,html_sources,parsed_rows,ordinary_security_rows,ordinary_dvca_rows,ordinary_fields_complete,body_index_date_mismatch,attachment_sources,explicit_update_rows,explicit_cancellation_rows
+2014,2,2,0,0,0,0,2,0,0
+2015,33,40,21,0,0,0,11,0,0
+2016,122,137,110,50,15,0,14,0,0
+2017,133,164,124,104,99,0,3,0,0
+2018,126,157,116,110,108,0,0,0,0
+2019,168,244,187,135,148,0,0,2,0
+2020,178,258,202,139,153,0,0,0,0

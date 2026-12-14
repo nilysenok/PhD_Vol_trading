@@ -1,0 +1,8 @@
+year,matched_explicit_ordinary_dvca_rows,record_disagreements,amount_disagreements,note
+2014,0,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2015,0,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2016,32,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2017,88,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2018,95,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2019,125,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
+2020,129,0,0,exact ID+ISIN+depositary code matches only; missing fields and extra class rows are not equality claims
