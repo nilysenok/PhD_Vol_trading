@@ -1,0 +1,1 @@
+PASS504registered analysis:all3hypotheses fail both required slices;CHANNELS/tails/months/papers/states/RMSE/MAE/NW/DM arithmetic;no additional slices

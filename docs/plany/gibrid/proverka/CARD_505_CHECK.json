@@ -1,0 +1,8 @@
+{
+  "commit": "5c83e5358bf35777342fe66203636d2da8b7ed92",
+  "registered_commit": "5c83e5358",
+  "sha256": "3ca758beb3d78c9c026a8e2d443ddee16e5a3f5090261ba83701b5279abc11e8",
+  "tests": "8 PASS before first real run",
+  "root_signal": "505 results ready",
+  "channels": "published P22 convention; all3 rule coefficients checked separately"
+}

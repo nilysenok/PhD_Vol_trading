@@ -1,0 +1,20 @@
+505 source17 and private daily input PASS full
+PASS 505 full 1
+505 source17 and private daily input PASS T2019
+PASS 505 T2019 1
+505 source17 and private daily input PASS extended
+PASS 505 extended 1
+PASS 505 full 5
+PASS 505 T2019 5
+PASS 505 extended 5
+PASS 505 full 22
+PASS 505 T2019 22
+PASS 505 extended 22
+505 36 registered metrics; 18 opening rows: PASS
+505 12784731 comparisons; max 2.6645352591003757e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+505 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+505 h1 RMSE compared with all3 original108 rows on identical keys PASS
+505 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+505 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+505 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+505 published P22 CHANNELS PASS; all3 rules separately checked in forecasts

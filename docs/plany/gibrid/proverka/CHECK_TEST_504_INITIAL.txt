@@ -1,0 +1,24 @@
+....F...                                                                 [100%]
+=================================== FAILURES ===================================
+___ test_direct_hierarchical17_unclipped_labels_and_only_active_coefficient ____
+
+    def test_direct_hierarchical17_unclipped_labels_and_only_active_coefficient():
+     p,X=sample();y=(p.rv/p[a.BASE]-1).to_numpy()
+     for j in range(3):
+      F,B,beta=a.slopes(p,X,j)
+      for i,row in p.iterrows():
+       mature=p.tp<row.date;own=mature&p.ticker.eq(row.ticker);x=X[:,j];g=np.sum(x[mature]*y[mature])/(17+np.sum(x[mature]**2));u=(np.sum(x[own]*y[own])+17*g)/(17+np.sum(x[own]**2));expected=np.clip(u,-.5,0) if j==0 else max(0,u)
+       np.testing.assert_allclose(beta[i,j],expected,rtol=1e-12,atol=1e-14);np.testing.assert_array_equal(np.delete(beta[i],j),0.)
+      np.testing.assert_allclose(F,p[a.BASE]*(1+beta[:,j]*X[:,j]),rtol=1e-12,atol=1e-14);np.testing.assert_allclose(B,np.log(F/p[a.BASE]),rtol=1e-12,atol=1e-14)
+      if j==0:assert (F>=.5*p[a.BASE]).all() and (F<=p[a.BASE]).all()
+>     else:assert (F>=p[a.BASE]).all() and (F>2*p[a.BASE]).any()
+E     assert (np.True_ and np.False_)
+E      +  where np.True_ = all()
+E      +    where all = array([1.        , 1.09090909, 1.18181818, 1.27272727, 1.97824618,\n       2.81364665, 1.54545455, 1.63636364, 1.72727273, 1.81818182,\n       2.76954466, 3.86876415]) >= 0     1.000000\n1     1.090909\n2     1.181818\n3     1.272727\n4     1.363636\n5     1.454545\n6     1.545455\n7     1.636364\n8     1.727273\n9     1.818182\n10    1.909091\n11    2.000000\nName: H152_P22, dtype: float64.all
+E      +  and   np.False_ = any()
+E      +    where any = array([1.        , 1.09090909, 1.18181818, 1.27272727, 1.97824618,\n       2.81364665, 1.54545455, 1.63636364, 1.72727273, 1.81818182,\n       2.76954466, 3.86876415]) > (2 * 0     1.000000\n1     1.090909\n2     1.181818\n3     1.272727\n4     1.363636\n5     1.454545\n6     1.545455\n7     1.636364\n8     1.727273\n9     1.818182\n10    1.909091\n11    2.000000\nName: H152_P22, dtype: float64).any
+
+tests/gl3v_gibrid/test_krug504_audit.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krug504_audit.py::test_direct_hierarchical17_unclipped_labels_and_only_active_coefficient
+1 failed, 7 passed in 1.13s

@@ -1,0 +1,3 @@
+PASS 505 report 27 goal/fact/delta/status rows; 45 p/Holm cells; width<=60
+No additional cuts or metrics
+PASS505 registered prose: channels, signs, failure criterion, concentration, tails, DM, RMSE/MAE; no new cuts

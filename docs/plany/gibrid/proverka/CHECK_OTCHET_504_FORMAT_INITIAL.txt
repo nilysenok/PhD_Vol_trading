@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet504.py", line 28, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet504.py", line 18, in audit
+    for axis,key in [('state','0'),('state','2'),('month','2019-08'),('month','2019-11'),('ticker','VTBR'),('ticker','OGKB')]:token(group(test,axis,key).dq,6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet504.py", line 12, in token
+    def token(value,precision):assert f'{value:.{precision}f}'.replace('.',',') in text,(value,precision)
+AssertionError: (np.float64(-1.0157288468604457e-05), 6)

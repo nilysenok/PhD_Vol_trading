@@ -1,0 +1,1 @@
+PASS504report27target/fact/delta/status rows, 45 p/Holm cells;central filtered36attempts/18openings identical to local;other-circle results not opened
