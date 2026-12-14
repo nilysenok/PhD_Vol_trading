@@ -1,0 +1,37 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________________ test_cut ___________________________________
+
+    def test_cut():
+        a = raw()
+        cut = pd.Timestamp('2014-08-03')
+        def fit(b):
+            x,z = dataset(b)
+            g = x[x.date.eq(cut)].assign(h=5)
+            return adjust(g,5,parameters(z,cut),sorted(x.ticker.unique()),g.B)
+        v = fit(a)
+        for b in (a[a.date<=cut],a.assign(rv=a.rv.where(a.date<cut,0))):
+>           pd.testing.assert_frame_equal(v,fit(b))
+
+tests/gl3v_gibrid/test_reliable514.py:20:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pandas/_libs/testing.pyx:55: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   ???
+E   AssertionError: DataFrame.index are different
+E
+E   DataFrame.index values are different (94.11765 %)
+E   [left]:  Index([  63,  153,  243,  333,  423,  513,  603,  693,  783,  873,  963, 1053,
+E          1143, 1233, 1323, 1413, 1503],
+E         dtype='int64')
+E   [right]: Index([  63,  127,  191,  255,  319,  383,  447,  511,  575,  639,  703,  767,
+E           831,  895,  959, 1023, 1087],
+E         dtype='int64')
+E   At positional index 1, first diff: 153 != 127
+
+pandas/_libs/testing.pyx:173: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_reliable514.py::test_cut - AssertionError: Data...
+1 failed, 2 passed in 1.01s

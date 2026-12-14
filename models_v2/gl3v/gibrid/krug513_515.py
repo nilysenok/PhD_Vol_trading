@@ -16,7 +16,7 @@ BREAK = pd.Timestamp('2015-01-20')
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pool513.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pool513.py','tests/gl3v_gibrid/test_reliable514.py'],check=True)
 
 
 def design(a):
@@ -144,6 +144,9 @@ def forecast(p,q,n):
 
 
 def calculate(base,period,h,n):
+    if n==514:
+        from .reliable514 import calculate as reliable
+        return reliable(base,period,h,n)
     if n!=513:
         raise ValueError(n)
     p = source(period,h)
@@ -159,7 +162,7 @@ def calculate(base,period,h,n):
 
 
 def execute(n,check):
-    path = ROOT/'early_513/validation.csv'
+    path = ROOT/f'early_{n}/validation.csv'
     if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
         raise ValueError('early validation')
     run(n,check,[f'P{k}' for k in K],calculate,'51 задач по датам реализации, после full и 2019')
