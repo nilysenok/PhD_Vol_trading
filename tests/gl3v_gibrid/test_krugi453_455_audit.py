@@ -85,3 +85,37 @@ def test_decimal_source_formula_and_three_by_three_solver():
   H=[[Decimal(2),Decimal(1),Decimal(0)],[Decimal(1),Decimal(3),Decimal(0)],[Decimal(0),Decimal(0),Decimal(4)]];beta=[Decimal(1),Decimal(2),Decimal(3)];rhs=[sum((u*v for u,v in zip(row,beta)),Decimal(0)) for row in H]
   got=d.solve(H,rhs)
   for x,y in zip(got,beta):assert abs(x-y)<Decimal('1e-55')
+
+
+def repeat_module():
+ spec=importlib.util.spec_from_file_location('r453',Path(a.__file__).with_name('krugi453_455_r453.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+
+def test_decimal165_manual_priors_and_maturity_mutations():
+ from decimal import Decimal,localcontext
+ r=repeat_module();dates=pd.date_range('2000-01-01',periods=6);p=pd.DataFrame(dict(ticker=['A','B']*6,date=dates.repeat(2),tp=(dates+pd.Timedelta(days=1)).repeat(2),rv=[2.]*12));p[a.BASE]=1.
+ with localcontext() as c:
+  c.prec=60;X=np.full((12,3),Decimal(0),dtype=object);X[:,0]=Decimal(1);answer=r.predict(p,X,(5,))
+  for i in range(len(p)):
+   m=int(p.tp.lt(p.date.iloc[i]).sum());own=int((p.tp.lt(p.date.iloc[i])&p.ticker.eq(p.ticker.iloc[i])).sum());exact=(Decimal(own)+Decimal(5)*Decimal(m)/(Decimal(m)+17))/(Decimal(own)+5)
+   assert answer[5][0][i]==float(exact)
+  cutoff=dates[3];past=p.date.le(cutoff).to_numpy();future=p.tp.ge(cutoff).to_numpy();changed=p.copy();changed.loc[future,'rv']=1e6
+  for other in (r.predict(changed,X,(5,),query_mask=past),r.predict(p,X,(5,),query_mask=past,history_mask=~future)):
+   for lhs,rhs in zip(answer[5],other[5]):np.testing.assert_array_equal(lhs[past],rhs[past])
+
+
+def test_decimal_design_h_strict_query_age_and_zero_cold_start():
+ from decimal import Decimal,localcontext
+ r=repeat_module();table=pd.DataFrame([[Decimal(1),Decimal(2),Decimal(3)]]*4,index=pd.date_range('2000-01-01',periods=4),columns=['x1','x2','x3']);p=pd.DataFrame(dict(ticker=['A']*4,date=pd.to_datetime(['2000-01-01','2000-01-04','2000-01-11','2000-01-12'])))
+ with localcontext() as c:
+  c.prec=60;x=r.design(p,{'A':table},2);assert x[0].tolist()==[Decimal(0)]*3;assert x[1].tolist()==[Decimal(1),Decimal(2),Decimal(3)];assert x[2].tolist()==x[1].tolist();assert x[3].tolist()==[Decimal(0)]*3
+  np.testing.assert_array_equal(r.design(p,{'A':table},5),Decimal(0))
+
+
+def test_decimal_source_signals_future_value_and_row_removal():
+ from decimal import Decimal,localcontext
+ r=repeat_module();rng=np.random.default_rng(99);dates=pd.date_range('2000-01-01',periods=69);raw=pd.DataFrame([[Decimal.from_float(float(v)) for v in row] for row in rng.normal(size=(69,8))],index=dates,columns=a.sector.NAMES);cut=dates[66];query=pd.DataFrame(dict(ticker=['A']*3,date=dates[64:67]));altered=raw.copy();altered.loc[altered.index>=cut]*=Decimal(7)
+ with localcontext() as c:
+  c.prec=60;base=r.design(query,{'A':r.exact.signals(raw)},2)
+  for version in (altered,raw.loc[raw.index<cut]):
+   np.testing.assert_array_equal(base,r.design(query,{'A':r.exact.signals(version)},2))

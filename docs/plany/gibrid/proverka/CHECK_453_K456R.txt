@@ -1,0 +1,80 @@
+PASS Decimal60 sector source full AFLT 2730
+PASS Decimal60 sector source full ALRS 2771
+PASS Decimal60 sector source full HYDR 2785
+PASS Decimal60 sector source full IRAO 2630
+PASS Decimal60 sector source full LKOH 2786
+PASS Decimal60 sector source full LSRG 1808
+PASS Decimal60 sector source full MGNT 2783
+PASS Decimal60 sector source full MOEX 2785
+PASS Decimal60 sector source full MTLR 2699
+PASS Decimal60 sector source full MTSS 2769
+PASS Decimal60 sector source full NVTK 2754
+PASS Decimal60 sector source full OGKB 2123
+PASS Decimal60 sector source full PHOR 2067
+PASS Decimal60 sector source full RTKM 2763
+PASS Decimal60 sector source full SBER 2786
+PASS Decimal60 sector source full TATN 2772
+PASS Decimal60 sector source full VTBR 2782
+PASS 17 normalized source hashes and cutoff full
+PASS Decimal60 all sources/x/two165/B/forecast full 1
+PASS 453 full 1
+PASS Decimal60 sector source T2019 AFLT 1291
+PASS Decimal60 sector source T2019 ALRS 1332
+PASS Decimal60 sector source T2019 HYDR 1346
+PASS Decimal60 sector source T2019 IRAO 1191
+PASS Decimal60 sector source T2019 LKOH 1347
+PASS Decimal60 sector source T2019 LSRG 387
+PASS Decimal60 sector source T2019 MGNT 1344
+PASS Decimal60 sector source T2019 MOEX 1346
+PASS Decimal60 sector source T2019 MTLR 1260
+PASS Decimal60 sector source T2019 MTSS 1331
+PASS Decimal60 sector source T2019 NVTK 1315
+PASS Decimal60 sector source T2019 OGKB 701
+PASS Decimal60 sector source T2019 PHOR 628
+PASS Decimal60 sector source T2019 RTKM 1324
+PASS Decimal60 sector source T2019 SBER 1347
+PASS Decimal60 sector source T2019 TATN 1333
+PASS Decimal60 sector source T2019 VTBR 1347
+PASS 17 normalized source hashes and cutoff T2019
+PASS Decimal60 all sources/x/two165/B/forecast T2019 1
+PASS 453 T2019 1
+PASS Decimal60 sector source extended AFLT 2747
+PASS Decimal60 sector source extended ALRS 2788
+PASS Decimal60 sector source extended HYDR 2802
+PASS Decimal60 sector source extended IRAO 2647
+PASS Decimal60 sector source extended LKOH 2803
+PASS Decimal60 sector source extended LSRG 1824
+PASS Decimal60 sector source extended MGNT 2800
+PASS Decimal60 sector source extended MOEX 2802
+PASS Decimal60 sector source extended MTLR 2716
+PASS Decimal60 sector source extended MTSS 2786
+PASS Decimal60 sector source extended NVTK 2771
+PASS Decimal60 sector source extended OGKB 2140
+PASS Decimal60 sector source extended PHOR 2084
+PASS Decimal60 sector source extended RTKM 2780
+PASS Decimal60 sector source extended SBER 2803
+PASS Decimal60 sector source extended TATN 2789
+PASS Decimal60 sector source extended VTBR 2799
+PASS 17 normalized source hashes and cutoff extended
+PASS Decimal60 all sources/x/two165/B/forecast extended 1
+PASS 453 extended 1
+PASS Decimal60 all sources/x/two165/B/forecast full 5
+PASS 453 full 5
+PASS Decimal60 all sources/x/two165/B/forecast T2019 5
+PASS 453 T2019 5
+PASS Decimal60 all sources/x/two165/B/forecast extended 5
+PASS 453 extended 5
+PASS Decimal60 all sources/x/two165/B/forecast full 22
+PASS 453 full 22
+PASS Decimal60 all sources/x/two165/B/forecast T2019 22
+PASS 453 T2019 22
+PASS Decimal60 all sources/x/two165/B/forecast extended 22
+PASS 453 extended 22
+453 36 registered metrics; 18 opening rows: PASS
+453 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+453 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+453 h1 RMSE compared with all3 original108 rows on identical keys PASS
+453 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+453 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+453 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 453 sector direction/strength/dispersion before B clip

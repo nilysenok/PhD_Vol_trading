@@ -1,0 +1,6 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.05266363269105122 distance 0.08145137379238637 attempts 19197 openings (1694, 1633, 5075, 4893) no new forecasts or scores
+PASS all nine rules worse than H152 on all6; all full goals; registered P22 oracle/correlation/counts/relative harms; tables<=60
+No forecasts or new diagnostic cuts
+PASS repeat453 after461:36attempts,18opening rows,unique pairs unchanged,+9numbers per period 19449 (1712, 1651, 5138, 4956)
+PASS registered maximum changes REZ 7.771561172376096e-16 JOINT 6.59472476627343e-14

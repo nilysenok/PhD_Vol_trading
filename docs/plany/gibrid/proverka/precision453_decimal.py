@@ -14,19 +14,19 @@ spec=importlib.util.spec_from_file_location('checked453',Path(__file__).with_nam
 D=Decimal;ZERO=D(0);ONE=D(1);QKEYS=[('PHOR',pd.Timestamp('2022-09-21')),('SBER',pd.Timestamp('2024-06-25'))];STOP=max(d for t,d in QKEYS)
 MANIFEST=[]
 
-def exact_indices():
+def exact_indices(stop=STOP):
  columns=[]
  for name in a.sector.NAMES:
-  raw=pq.read_table(a.sector.ARCHIVE/f'{name}.parquet',columns=['begin','end','close'],filters=[('begin','>=','2014-01-01'),('begin','<',str(STOP.date())),('end','<',str(STOP.date()))]).to_pandas()
-  assert pd.to_datetime(raw.begin).lt(STOP).all() and pd.to_datetime(raw.end).lt(STOP).all()
+  raw=pq.read_table(a.sector.ARCHIVE/f'{name}.parquet',columns=['begin','end','close'],filters=[('begin','>=','2014-01-01'),('begin','<',str(stop.date())),('end','<',str(stop.date()))]).to_pandas()
+  assert pd.to_datetime(raw.begin).lt(stop).all() and pd.to_datetime(raw.end).lt(stop).all()
   stats=a.sector.daily(raw);values=[(D.from_float(float(r))/D.from_float(float(e))).ln() for r,e in zip(stats.r,stats.e)]
   columns.append(pd.Series(values,index=pd.DatetimeIndex(stats.date),name=name,dtype=object))
   MANIFEST.append(dict(kind=name,rows=len(raw),first=str(stats.date.min()),last=str(stats.date.max()),sha256=hashlib.sha256(pd.util.hash_pandas_object(raw,index=False).to_numpy().tobytes()).hexdigest()))
  return pd.concat(columns,axis=1).dropna().sort_index()
 
-def stock_calendar(ticker):
- raw=pd.read_parquet(a.source.old.bars.DIR/f'{ticker}.parquet',columns=['timestamp','open','high','low','close'],filters=[('timestamp','>=',pd.Timestamp('2014-01-01')),('timestamp','<',STOP)])
- assert raw.timestamp.lt(STOP).all() and raw.timestamp.ge('2014-01-01').all() and not raw.timestamp.duplicated().any()
+def stock_calendar(ticker,stop=STOP):
+ raw=pd.read_parquet(a.source.old.bars.DIR/f'{ticker}.parquet',columns=['timestamp','open','high','low','close'],filters=[('timestamp','>=',pd.Timestamp('2014-01-01')),('timestamp','<',stop)])
+ assert raw.timestamp.lt(stop).all() and raw.timestamp.ge('2014-01-01').all() and not raw.timestamp.duplicated().any()
  p=raw.loc[raw.timestamp.dt.time.ge(dt.time(10))&raw.timestamp.dt.time.le(dt.time(18,20))].copy()
  prices=p[['open','high','low','close']].to_numpy();assert np.isfinite(prices).all() and (prices>0).all() and p.high.ge(p.low).all()
  p['date']=p.timestamp.dt.normalize();p['minute']=(p.timestamp-p.date).dt.total_seconds()/60
