@@ -120,6 +120,12 @@ def main():
     r7=(ROOT/'g006/checks/r7/VERDIKT.md').read_text()
     assert 'PASS после исправления преждевременного статуса допуска до' in r7
     assert re.search(r'минимум(?:е)?\s+9',text) and '8 имён из 17' in text
+    assert 'После ограничения на каждой опоре' in text
+    assert 'Все три круга проверены независимым кодом.' in text
+    final536=(ROOT/'proverka/CHECK_536.txt').read_text()
+    assert '536 12784731 comparisons;' in final536 and '536 CHANNELS PASS;' in final536
+    assert '"status": "PASS"' in (ROOT/'proverka/CHECK_DEEP_536.txt').read_text()
+    assert 'PASS all D0 bootstrap counts exactly' in (ROOT/'proverka/CHECK_D0_536.txt').read_text()
     print('PASS minima6, allnineearlyconditions,534calendar/support,5354119/4284/controls,536Brier/severity/deltas,JOINT,scenario,R7cliptotal8names')
     # Cumulative counters, at the end of 536 even if later rows are appended.
     attempts=published_rows('POPYTKI.csv');opens=published_rows('OTKRYTIYA.csv')
@@ -177,6 +183,7 @@ def main():
         assert re.search(expected,report),name
     assert cells==135
     print('PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all534–536numeric references bound to existing tables; no new forecasts')
+    print('PASS updatedR7clipqualification and final536status matched existing independent check logs')
 
 
 if __name__=='__main__':main()
