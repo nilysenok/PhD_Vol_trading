@@ -15,7 +15,7 @@ SIGNALS = ['above_'+c for c in PARTS+['rv']]
 
 def preflight():
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_parts522.py',
-                    'tests/gl3v_gibrid/test_component522.py'],check=True)
+                    'tests/gl3v_gibrid/test_component522.py','tests/gl3v_gibrid/test_opening523.py'],check=True)
 
 
 @lru_cache(None)
@@ -103,18 +103,19 @@ def adjust(q,h,model):
     return out,details
 
 
-def validation(branch):
+def validation(branch,engine=None):
+    engine = engine or sys.modules[__name__]
     year = VAL[branch]
-    data = dataset(history(f'{year}-12-31'))
+    data = engine.dataset(history(f'{year}-12-31'))
     _,a,_ = data
     blocks = list(pd.period_range('2015Q1',f'{year-1}Q4',freq='Q'))+[pd.Period(str(year),freq='Y')]
     scores,details = [],[]
     for block in blocks:
-        model = fit(data,block.start_time)
+        model = engine.fit(data,block.start_time)
         q = a.loc[(a.date>=block.start_time)&(a.tp<=block.end_time)]
         for h,g in q.groupby('h'):
             z = g[g.y>0]
-            v,rows = adjust(z,h,model)
+            v,rows = engine.adjust(z,h,model)
             def loss(f):
                 r = z.y/f
                 if not (np.isfinite(r)&r.gt(0)).all():
@@ -125,32 +126,43 @@ def validation(branch):
                 val = loss(v[k])
                 scores.append(dict(branch=branch,block=str(block),h=h,k=k,n=len(z),zeros=len(g)-len(z),
                      base=base,model=val,delta=val-base,names=z.ticker.nunique(),control=control,v0=loss(v['v0'])))
+                if f'd{k}' in v:
+                    scores[-1]['diagonal'] = loss(v[f'd{k}'])
             if block==blocks[-1]:
                 details.extend(dict(branch=branch,**d) for d in rows)
     return scores,details
 
 
 @lru_cache(None)
-def panels(period):
-    return dataset(history(ENDS[period]))
+def engine(n):
+    if n==523:
+        from . import opening523
+        return opening523
+    if n!=522:
+        raise ValueError(n)
+    return sys.modules[__name__]
+
+
+@lru_cache(None)
+def panels_data(period,n):
+    return engine(n).dataset(history(ENDS[period]))
 
 
 @lru_cache(maxsize=44)
-def train(period,b):
-    return fit(panels(period),boundary(period,b))
+def train(period,b,n):
+    return engine(n).fit(panels_data(period,n),boundary(period,b))
 
 
 def calculate(base,period,h,n):
-    if n!=522:
-        raise ValueError(n)
+    mod = engine(n)
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
-    x = panels(period)[0]
-    q = p[KEY].merge(x[KEY+['B','offset']+SIGNALS],on=KEY,how='left',validate='one_to_one')
+    x = panels_data(period,n)[0]
+    q = p[KEY].merge(x[KEY+['B','offset']+SIGNALS+getattr(mod,'Z',[])],on=KEY,how='left',validate='one_to_one')
     pd.testing.assert_frame_equal(q[KEY],p[KEY])
     v = pd.DataFrame(index=q.index,columns=list(K),dtype=float)
     for b,g in q.groupby(q.date.dt.to_period('Q')):
-        v.loc[g.index] = adjust(g,h,train(period,b))[0][list(K)]
+        v.loc[g.index] = mod.adjust(g,h,train(period,b,n))[0][list(K)]
     return forecast(p,v,n)
 
 
@@ -161,9 +173,13 @@ def execute(n,check):
     run(n,check,[f'P{k}' for k in K],calculate,'слагаемые одной RV, после full и 2019')
 
 
-if __name__=='__main__':
-    preflight()
-    path = ROOT/'early_522'
+def early(n,validation):
+    path = ROOT/f'early_{n}'
     path.mkdir(exist_ok=True)
     for name,pair in zip(['validation','diagnostics'],zip(validation('full'),validation('T2019'))):
         save(path/f'{name}.csv',pd.DataFrame(pair[0]+pair[1]).to_csv(index=False),'--check' in sys.argv)
+
+
+if __name__=='__main__':
+    preflight()
+    early(522,validation)
