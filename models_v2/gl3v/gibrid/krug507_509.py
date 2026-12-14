@@ -8,7 +8,7 @@ from .state66 import source as raw
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory507.py','tests/gl3v_gibrid/test_load508.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory507.py','tests/gl3v_gibrid/test_amplitude509.py','tests/gl3v_gibrid/test_load508.py'],check=True)
 
 
 def kernel(h):
@@ -30,7 +30,23 @@ def profile(y,j,h):
         (w*c).sum(axis=1)+(w*w*j).sum(axis=1)/(w*w).sum()])
 
 
-def levels(p,a,h):
+def amplitude(y,j,h):
+    if not (np.isfinite(y)&(y>0)).all() or (j is not None and not (np.isfinite(j)&(j>=0)&(j<=y)).all()):
+        raise ValueError("Шкала входов")
+    log = np.log(y)
+    m = (kernel(h)*log).sum(axis=1)
+    ordered = log[:,::-1]
+    d = ordered[:,h:]-ordered[:,:-h]
+    mad = np.median(np.abs(d-np.median(d,axis=1,keepdims=True)),axis=1)
+    v = .5*(mad/.6744897501960817)**2
+    new,old = d[:,h:],d[:,:-h]
+    prod = new*old
+    b = np.pi/2*np.abs(prod).mean(axis=1)
+    z = np.where(prod>0,np.sign(new)*np.minimum(np.abs(new),np.abs(old)),0.)
+    return np.column_stack([np.exp(m+v/2),np.exp(m+b/2),np.exp(m)*np.exp(z).mean(axis=1)])
+
+
+def levels(p,a,h,method=profile):
     out = np.zeros((len(p),3))
     ok = np.zeros(len(p),dtype=bool)
     z = a.loc[a.rv.gt(0)&a.date.ge('2014-01-01')].sort_values(['ticker','date'])
@@ -44,7 +60,7 @@ def levels(p,a,h):
             continue
         take = pos[keep,None]-1-np.arange(252)
         ok[ix[keep]] = True
-        out[ix[keep]] = profile(b.rv.to_numpy()[take],b.jump.to_numpy()[take],h)
+        out[ix[keep]] = method(b.rv.to_numpy()[take],b.jump.to_numpy()[take],h)
     return out,ok
 
 
@@ -71,6 +87,8 @@ def calculate(base,period,h,n):
     if n==508:
         from .load508 import factors
         return predict(p,*factors(p,raw(ENDS[period]),kernel(h)),n)
+    if n==509:
+        return predict(p,*levels(p,raw(ENDS[period]),h,amplitude),n)
     raise ValueError(n)
 
 
