@@ -1,0 +1,7 @@
+{
+  "commit": "5e3cc1908",
+  "path": "docs/plany/gibrid/kartochki/K477_479_krugi474_476.md",
+  "sha256": "b70420027d3a5e881202dbc5dec3f62cfee7da18fc9011f630bf83cf138e6f4e",
+  "tests": "7PASS before evaluation",
+  "mapping": "474:1..50->1..50;475:2..50->1..49;476:1..49->2..50, within-day"
+}
