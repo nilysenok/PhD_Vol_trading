@@ -1,0 +1,5 @@
+slot,method,check,explicit,pos_october,pos_2014,pos_short,pos_term,pos_energy,pos_outlook,pos_and,pos_winter,pos_fuels,pos_steo
+2014-10,pypdf,no_month,False,69,76,33,38,2,62,48,51,57,128
+2014-10,layout,no_month,False,0,7,11,16,20,40,26,29,35,47
+2014-10,spans,no_month,False,69,76,33,38,2,62,48,51,57,128
+2014-10,sorted,no_month,False,0,7,11,16,20,40,26,29,35,47
