@@ -55,3 +55,20 @@ def test_mtss_combined_column():
     assert (r['ticker'],r['status'],r['plan'])==('MTSS','plan','2015-08-25')
     body = body.replace(b'RU0007775219',b'RU0007775219 / CODE/DR')
     assert extract(body,dict(meta,sha256=hashlib.sha256(body).hexdigest()))['status']=='security'
+
+
+def test_sber_and_vtbr_changes():
+    import pandas as pd
+    from models_v2.gl3v.gibrid.meetings_read import ROOT
+    from models_v2.gl3v.gibrid.meetings_state import active
+    e = pd.read_csv(ROOT/'READ_2020.csv',dtype={'ref':str})
+    e = e[e.ref.isin(['482266','486005'])]
+    days = pd.to_datetime(['2020-04-02','2020-04-03','2020-05-20','2020-05-21'])
+    a = active(e,days).sort_values('date')
+    assert a.plan.dt.strftime('%m-%d').tolist()==['04-24','06-26','06-26','09-25']
+    for day in days:
+        z = active(e[pd.to_datetime(e.known)<=day],[day])
+        assert z.plan.tolist()==a.loc[a.date==day,'plan'].tolist()
+    e = pd.read_csv(ROOT/'READ_2021.csv',dtype={'ref':str})
+    a = active(e[e.ref=='588372'],pd.to_datetime(['2021-05-05','2021-05-06']))
+    assert a.date.tolist()==[pd.Timestamp('2021-05-05')]

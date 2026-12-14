@@ -1,0 +1,4479 @@
+[
+  {
+    "dt": "2021-01-11T18:44:59",
+    "id": 70682,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "70f7b732b91d55e72126e7c6b4230a3575e49feacee2d9cb22f78f41e0f482a3"
+  },
+  {
+    "dt": "2021-01-11T22:14:58",
+    "id": 70683,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "676f135775a1e876dcb768c06fa55d92afe3f568be37851ec5d7841a4ba2d0d8"
+  },
+  {
+    "dt": "2021-01-18T09:40:03",
+    "id": 70710,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "8a26f7a9f9fa628931e77b14b02af1c2581f32f09fad6e010e260900e1ddbce2"
+  },
+  {
+    "dt": "2021-01-21T16:40:03",
+    "id": 70735,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "69211d0584084e28a854eccfdbfe116ce9beb8f109939d9b7a9269ee8c6d06a8"
+  },
+  {
+    "dt": "2021-02-01T16:00:00",
+    "id": 70814,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "add3c211c106ae3a386180cc1f45f86c676642ae9984de64367324d5bcf7694c"
+  },
+  {
+    "dt": "2021-02-09T17:29:59",
+    "id": 70871,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "1c448bc2c54858257b763cc63bf071d256304738f265cf26f734d3c174de8cf5"
+  },
+  {
+    "dt": "2021-02-15T12:40:03",
+    "id": 70917,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "4972c83b99bc793a40de546a788839d5b3d3eeff8ffabff039616a1c2b7df4ce"
+  },
+  {
+    "dt": "2021-02-17T18:35:00",
+    "id": 70931,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "fcbc99e262344b92d065f9250855709b32eb8a180927c9152bb6f13b0ca186a9",
+    "div": false,
+    "dvca": false,
+    "sha256": "68279bf87801ed5c4981346a82e00b7d6c043863a430e6a9bfbeb2e2ec918e4e"
+  },
+  {
+    "dt": "2021-03-09T15:54:59",
+    "id": 71087,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "be88145f303f7cf92038ce731888999cf799f49e452f7346e31054eb26c416e3"
+  },
+  {
+    "dt": "2021-03-19T12:35:03",
+    "id": 71186,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "77129623a301cfaec56c95b003b8cda2aaf9783b281c4e19bcbebde9aeeb4418"
+  },
+  {
+    "dt": "2021-03-19T12:55:05",
+    "id": 71187,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "a4101d692279c1dac63c26a9adaa9eab66281491373951414d993f33c2fcc038"
+  },
+  {
+    "dt": "2021-03-19T17:35:02",
+    "id": 71188,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "88b69a0dc2c52e6a64a04c61c70ac289b8555ee52ba23a9e448053b68a91253e",
+    "div": false,
+    "dvca": false,
+    "sha256": "de64d102640b0f9b5073521cad1cf6650e096c6cc1fe1af34b3b3d51b687f1eb"
+  },
+  {
+    "dt": "2021-03-19T20:00:02",
+    "id": 71190,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "834292c1b7be571c43d251975e8fed2ced01329870990d61bcc7148580f8fea6",
+    "div": false,
+    "dvca": false,
+    "sha256": "86f9e5ad95320da8fa9f95041b73926b3270c967c9e5a27c8914c218e555410a"
+  },
+  {
+    "dt": "2021-03-19T20:05:02",
+    "id": 71191,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "6f476edd85a4bef563cfeedb473b847c55581f9030a8a08f526966ac74e1bb57"
+  },
+  {
+    "dt": "2021-03-22T10:10:02",
+    "id": 71199,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "2ab3fbabad93a970466d43875a51b6b9b3b7dacccd03f83f3c01ee01b4f8861d"
+  },
+  {
+    "dt": "2021-03-26T18:49:57",
+    "id": 71253,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "c39be31ff8cee8285579cdc4a6ab0a9247d88a808e6998a4d063077ce641a2da"
+  },
+  {
+    "dt": "2021-03-29T13:44:58",
+    "id": 71269,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "88b69a0dc2c52e6a64a04c61c70ac289b8555ee52ba23a9e448053b68a91253e",
+    "div": false,
+    "dvca": false,
+    "sha256": "d691a68fb85c9933174b7d183d361fde223f647f0077cb3e399aa84f5cf5dc0e"
+  },
+  {
+    "dt": "2021-03-29T15:44:58",
+    "id": 71270,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "834292c1b7be571c43d251975e8fed2ced01329870990d61bcc7148580f8fea6",
+    "div": false,
+    "dvca": false,
+    "sha256": "9fc830416b659de8388b3fe2a0e43c4904270418403e4b149d3b0452fdad214e"
+  },
+  {
+    "dt": "2021-03-29T17:35:02",
+    "id": 71271,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "ed05573cc467d5a2592503723fb85a890e6b869a4b2f2749aa7ac8f19e75df81",
+    "div": false,
+    "dvca": false,
+    "sha256": "5076badad5884285f6d4dac1c2b55b67e13301fc3b5307db8fe2fe6e92676475"
+  },
+  {
+    "dt": "2021-03-29T17:35:02",
+    "id": 71274,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "834292c1b7be571c43d251975e8fed2ced01329870990d61bcc7148580f8fea6",
+    "div": false,
+    "dvca": false,
+    "sha256": "008a460d899aee544e79af227d65f0959b146686898cc5f4fcaba289f2c39d6f"
+  },
+  {
+    "dt": "2021-03-29T17:39:57",
+    "id": 71275,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "8aead9e11eda155a9efcef8a514797910ffd625ee6ee2a9786065ace57625189",
+    "div": true,
+    "dvca": false,
+    "sha256": "17b68bd45108e8fa81c85ecf2779691d281e2c0afa506e03c253581132bf1fd8"
+  },
+  {
+    "dt": "2021-03-30T10:20:03",
+    "id": 71282,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "87772abfad020ef069b6eb3e0b56660ab2a4814e3fbbb5715d5b6d91342f69b6"
+  },
+  {
+    "dt": "2021-03-30T13:00:01",
+    "id": 71283,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "e4359e0fe734fd83797f4e21ab3850d458eb6b6004822ccb82ad03de28083944",
+    "div": true,
+    "dvca": false,
+    "sha256": "bfc67656ccc268200290d61263b83f030c2c927a2092deab33dfd9d48f95e78f"
+  },
+  {
+    "dt": "2021-03-30T18:34:58",
+    "id": 71285,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "ed05573cc467d5a2592503723fb85a890e6b869a4b2f2749aa7ac8f19e75df81",
+    "div": false,
+    "dvca": false,
+    "sha256": "812e4bad4408452603c70ca758b5702f94002b8d8a157c0fb9840d341e17f7e9"
+  },
+  {
+    "dt": "2021-03-30T22:09:57",
+    "id": 71287,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "834292c1b7be571c43d251975e8fed2ced01329870990d61bcc7148580f8fea6",
+    "div": false,
+    "dvca": false,
+    "sha256": "6394b7d4e83731c0aaf103705b4406abdc9e46c6dc506334538af43b923df2aa"
+  },
+  {
+    "dt": "2021-03-31T11:40:08",
+    "id": 71298,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "69db5e46ae93e49490b07d519f4ef4a8f0195aaf7de54a50b6754a04cbcab95d"
+  },
+  {
+    "dt": "2021-03-31T22:05:04",
+    "id": 71301,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "88b69a0dc2c52e6a64a04c61c70ac289b8555ee52ba23a9e448053b68a91253e",
+    "div": false,
+    "dvca": false,
+    "sha256": "a502d08d18a9de69dda2f00d37ef920370d9fe27fd4d9c2ca2bf0835d9bf1e89"
+  },
+  {
+    "dt": "2021-04-01T12:00:01",
+    "id": 71310,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "1fbf6a6bfcce303234691b1f056df1367dd7e103a446e17a29e8e7a314571ef4"
+  },
+  {
+    "dt": "2021-04-02T16:49:57",
+    "id": 71331,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "ed05573cc467d5a2592503723fb85a890e6b869a4b2f2749aa7ac8f19e75df81",
+    "div": false,
+    "dvca": false,
+    "sha256": "cfbb8ec1a1c6093d1af9436c616c24849886c2b7b1140878e81f58821102da43"
+  },
+  {
+    "dt": "2021-04-02T17:49:59",
+    "id": 71333,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "88b69a0dc2c52e6a64a04c61c70ac289b8555ee52ba23a9e448053b68a91253e",
+    "div": false,
+    "dvca": false,
+    "sha256": "a2dc826feda6fe253925fcfc364cf8bfe58814ada751d875654058dd430f1380"
+  },
+  {
+    "dt": "2021-04-05T22:00:02",
+    "id": 71346,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "3444b4be447180f732e536aa18c2a0210cb7f0fecb4ae16d9af26d0783f9daf6"
+  },
+  {
+    "dt": "2021-04-06T22:24:59",
+    "id": 71357,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "ed05573cc467d5a2592503723fb85a890e6b869a4b2f2749aa7ac8f19e75df81",
+    "div": false,
+    "dvca": false,
+    "sha256": "e4c5ced6f857ccdc52306807c44b9c0ff0cd0cd838c254cb43aa58263a0dff35"
+  },
+  {
+    "dt": "2021-04-07T15:45:00",
+    "id": 71365,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "88ede36aaa26ead1902af307acf53f51da409437d8561fdb1ea5c0e17844a6f7"
+  },
+  {
+    "dt": "2021-04-08T10:40:03",
+    "id": 71373,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "a29056c6d5f1c58b411950e3e97b0bb73f5236c71d543ade68bd84c40cd99a63",
+    "div": false,
+    "dvca": false,
+    "sha256": "56babfe7b448f46a455572a862f818315e108ced18d4c65b1807e2aa8b32c82d"
+  },
+  {
+    "dt": "2021-04-16T16:25:03",
+    "id": 71437,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "830eccfabad059a21c393004233dc6fef6f69ca8794404d12ee88d7b3332aca6",
+    "div": false,
+    "dvca": false,
+    "sha256": "7ead044a650b2a356cbb4a679ed6321748d2d49d6ff169914447b9f778632fb4"
+  },
+  {
+    "dt": "2021-04-16T16:29:58",
+    "id": 71438,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "d105d5b3293005d7ff4340589760ea5d2a7a48595b037662ce13c4e2646c1150"
+  },
+  {
+    "dt": "2021-04-20T11:05:03",
+    "id": 71455,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "e5e6206bca034821ce9889daaa492d0e546259505f44d2414e7cdb898049caf4",
+    "div": false,
+    "dvca": false,
+    "sha256": "e5c302b66d5e2ae32822aae6c29807f42644bd88d95c5a624141f3603b92e4f8"
+  },
+  {
+    "dt": "2021-04-20T11:50:00",
+    "id": 71457,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "e3d6d1e7ece4380aa4bcbb2b401a358ee13a5dc2fade01f86199456bdef03998"
+  },
+  {
+    "dt": "2021-04-21T18:05:00",
+    "id": 71478,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "234377996d064537f93f9249c6ebf52fe1582afafe7514b8e0de6ec36abbb37d",
+    "div": false,
+    "dvca": false,
+    "sha256": "4e2d722c65b11fcb01969f7aecce398bc58e71b37cffedb19758df02cdd6f85f"
+  },
+  {
+    "dt": "2021-04-21T19:00:00",
+    "id": 71479,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "63dd19ebef72d59993ed1f54681acb006776545f5ed76041b34d53cf46f3b3cc"
+  },
+  {
+    "dt": "2021-04-23T14:29:58",
+    "id": 71505,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "1a81116c0023c64389fbbeb2e29fd1d2edb9e3f1da0b1e2df7cdd68ce1cee2a5",
+    "div": false,
+    "dvca": false,
+    "sha256": "29b0d14fe8f1e64c332930ccd00ca8c53315034af06dc7e0b6e0934a0ab7cfb5"
+  },
+  {
+    "dt": "2021-04-23T16:00:05",
+    "id": 71510,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "42d4523e6454d3c4f5329a05f09a804f5f4bd5fe4fadca817687db8b25c0d2b2"
+  },
+  {
+    "dt": "2021-04-23T17:44:59",
+    "id": 71513,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "df15092d85ff8943f14c9b19bcb4701ec9489f8e936bb17e6c0a2dc8d5d4724e",
+    "div": false,
+    "dvca": false,
+    "sha256": "ced4fec6afc868600d02fff6b965fa573658436fc21722f1fb35676ffd807d50"
+  },
+  {
+    "dt": "2021-04-26T09:35:09",
+    "id": 71521,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "31b8e4456e2ed1ea1cb1344af8459a5b1dacbaf5a97c716a520ed85565792d2d"
+  },
+  {
+    "dt": "2021-04-26T11:00:09",
+    "id": 71523,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "ea7225f7b8bd97e453de9ac162dfea3ac3906ec90bd1850da1af5c2c952911b0"
+  },
+  {
+    "dt": "2021-04-26T14:34:58",
+    "id": 71528,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6",
+      "RU000A0JX1X1"
+    ],
+    "title_sha": "e0d6721ac48670f7e72b111f5eb341f032dd86fad4c62b7c0fe8a0fa66bc83e2",
+    "div": false,
+    "dvca": false,
+    "sha256": "256a687d3862d93912e448423064d20ca23c8caa4d1e2328b3fc5235dc31bb08"
+  },
+  {
+    "dt": "2021-04-26T18:09:58",
+    "id": 71533,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "e378c68960abe0a432891af67c1b5f724e275e42d3382ce5d4f7ff442a223c20",
+    "div": false,
+    "dvca": false,
+    "sha256": "998c4b66c36896822bc46976b4ff88b36c7aa4c6a8c6cf56ad6c97ef14797ddf"
+  },
+  {
+    "dt": "2021-04-26T18:14:58",
+    "id": 71534,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "86d14844e8fe6aa68850d66772aa8c1ea19b0b962d5fc0fa248397e95ba1472d"
+  },
+  {
+    "dt": "2021-04-26T20:29:58",
+    "id": 71536,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "df15092d85ff8943f14c9b19bcb4701ec9489f8e936bb17e6c0a2dc8d5d4724e",
+    "div": false,
+    "dvca": false,
+    "sha256": "7a41f630a438c6770686dce47b07496772673a79ef0a5fee6bb2af634dbe878a"
+  },
+  {
+    "dt": "2021-04-26T20:39:58",
+    "id": 71537,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540"
+    ],
+    "title_sha": "1a81116c0023c64389fbbeb2e29fd1d2edb9e3f1da0b1e2df7cdd68ce1cee2a5",
+    "div": false,
+    "dvca": false,
+    "sha256": "39f6c3925b8a6506691e30ae73819ea557a665c69a5d3a01592fc2bae06f7489"
+  },
+  {
+    "dt": "2021-04-27T14:55:02",
+    "id": 71549,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "58fa5dd88c15f9980060afd51049f30c45353b1b60a229fec506dada8cba80db"
+  },
+  {
+    "dt": "2021-04-27T14:59:59",
+    "id": 71550,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "0b8fc3ff2c43c4a984ba9f13274b60cc4b3586bdf7319c778fd6f22718f34ba2"
+  },
+  {
+    "dt": "2021-04-27T18:44:58",
+    "id": 71557,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "dc1b0d03319d068f9c2d9fe3e2e77ef81ae55fc4178949e10451bab544de63c8"
+  },
+  {
+    "dt": "2021-04-28T15:34:58",
+    "id": 71581,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "f798f95d5e4a8fb95ce8bcfe3d9666f0d7f232704dc05762597162b087ba5317"
+  },
+  {
+    "dt": "2021-04-28T17:54:59",
+    "id": 71585,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "c82a28f784c2c7b3759c45dfe75978fe740edf9361211e13fe5fd08c474349ed",
+    "div": false,
+    "dvca": false,
+    "sha256": "e5de0ead0068c548987eb10f1a84f3ea2c4c8995c03097727bfec0bf1b8cbe04"
+  },
+  {
+    "dt": "2021-04-28T18:14:58",
+    "id": 71586,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "748a8e930996a879f5f75d4402044c6b460c0da2351a29fe152cff6bbbafb5fc",
+    "div": false,
+    "dvca": false,
+    "sha256": "18276f97dad3dc4212b23b453143020bd120720f0b3dc760c195cac9d1991058"
+  },
+  {
+    "dt": "2021-04-28T19:29:59",
+    "id": 71590,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "e4359e0fe734fd83797f4e21ab3850d458eb6b6004822ccb82ad03de28083944",
+    "div": true,
+    "dvca": false,
+    "sha256": "cfe165bd8d1c7cc6c2a45a0f9299f1eca5a7d0a75f50eb7874825a4fd909822d"
+  },
+  {
+    "dt": "2021-04-28T19:34:58",
+    "id": 71591,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "c625e210fe022b673be96d38862f44ffc801626fd296d5bcd3e0ffaa6f9a8f27"
+  },
+  {
+    "dt": "2021-04-29T14:34:59",
+    "id": 71603,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "3bb8125db93b0520db3532962b1d5ff788ceba912f840e456bb99a6d885082bf"
+  },
+  {
+    "dt": "2021-04-29T19:49:58",
+    "id": 71613,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "5813da3cf25ec10da2646fa5f4572ecabda55d992afa374c68717260ca648cff",
+    "div": false,
+    "dvca": false,
+    "sha256": "7d4a42d7003bbca055b2b34605f5fbcc46605d10a35795710d1ba2447e49cd8e"
+  },
+  {
+    "dt": "2021-04-30T13:30:00",
+    "id": 71632,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "5813da3cf25ec10da2646fa5f4572ecabda55d992afa374c68717260ca648cff",
+    "div": false,
+    "dvca": false,
+    "sha256": "0fb01601e8a225f9194c0e212a3d4d37e46ccfc0210b16ebd3610eb32a737dbc"
+  },
+  {
+    "dt": "2021-04-30T15:34:59",
+    "id": 71638,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "c82a28f784c2c7b3759c45dfe75978fe740edf9361211e13fe5fd08c474349ed",
+    "div": false,
+    "dvca": false,
+    "sha256": "51763673c4ef6d3f6ece5eccb4a66e20afa3b44092f7adffeceaeb79ef03289f"
+  },
+  {
+    "dt": "2021-04-30T15:59:59",
+    "id": 71644,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "8aead9e11eda155a9efcef8a514797910ffd625ee6ee2a9786065ace57625189",
+    "div": true,
+    "dvca": false,
+    "sha256": "67c09e75766abb6391a89b3f6256b17680c3f8aab86dababd75157534ceb6e34"
+  },
+  {
+    "dt": "2021-04-30T21:55:00",
+    "id": 71654,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "830eccfabad059a21c393004233dc6fef6f69ca8794404d12ee88d7b3332aca6",
+    "div": false,
+    "dvca": false,
+    "sha256": "5ed4307007d781bc1797a2228bf34435ed9286bc7b300be0943e0c3be4ec2aa1"
+  },
+  {
+    "dt": "2021-04-30T21:55:00",
+    "id": 71655,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "16452b37d907d54b6db3ff1fc1d342bc6684166c9849da40ac10d38e5cdc4e4e"
+  },
+  {
+    "dt": "2021-05-04T18:04:58",
+    "id": 71678,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "60690e1d340edd17c4bad9fd28029542c8930db6c2aaf2e338666c1ee52a0dd1"
+  },
+  {
+    "dt": "2021-05-05T10:55:10",
+    "id": 71689,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "8231cf9c166b6b4901aa4546893169e39e39c92bc2e75e770248f6c561bea9a3",
+    "div": false,
+    "dvca": false,
+    "sha256": "fc1960088c645f612e001a7989d3fb682c12a2151cbc0196c65c60ee919fa978"
+  },
+  {
+    "dt": "2021-05-05T18:05:05",
+    "id": 71690,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "e378c68960abe0a432891af67c1b5f724e275e42d3382ce5d4f7ff442a223c20",
+    "div": false,
+    "dvca": false,
+    "sha256": "10b2995dc5b7ae9fab4bb9d3e65d405a0f7b91801c63ba6cbae47d2c4723d24f"
+  },
+  {
+    "dt": "2021-05-05T18:15:05",
+    "id": 71691,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "6c6f2832a50360c3974ce13acbea77fadb47823e23a55b59f2bec09958663816",
+    "div": false,
+    "dvca": false,
+    "sha256": "2652c96b6de121928bda26d032d2b05f14edf2b004b22411ffd158f5cc95cd59"
+  },
+  {
+    "dt": "2021-05-06T13:49:57",
+    "id": 71695,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "e860a9e727ab482500fa655768d07e2fc68165d53a5a4aad48f025f74bb70093"
+  },
+  {
+    "dt": "2021-05-11T18:19:58",
+    "id": 71742,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "d07afe35c1ea0e626988104cfe0ad7b80e2bcf8d24b6a5b807a6f1512a6b4a5f"
+  },
+  {
+    "dt": "2021-05-13T12:30:00",
+    "id": 71761,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "8aead9e11eda155a9efcef8a514797910ffd625ee6ee2a9786065ace57625189",
+    "div": true,
+    "dvca": false,
+    "sha256": "b4a06718d29720d6136ec530bd9a87ae495d94ba57a3a8e02da87c6c4162d118"
+  },
+  {
+    "dt": "2021-05-13T14:29:58",
+    "id": 71766,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "5b34bcab491cc251c267a92a2c5141352c77768cb04dc505a2884a6f60abf8b7",
+    "div": false,
+    "dvca": false,
+    "sha256": "253a24f7bc60298d40d23ec7e8e8db9a1519120ce76abcb23087074b2354734f"
+  },
+  {
+    "dt": "2021-05-14T10:55:02",
+    "id": 71781,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "748a8e930996a879f5f75d4402044c6b460c0da2351a29fe152cff6bbbafb5fc",
+    "div": false,
+    "dvca": false,
+    "sha256": "ebed5c174111169c5d2b232bb124882a706f4ae51979a3de587005bfdfbeffad"
+  },
+  {
+    "dt": "2021-05-14T14:55:00",
+    "id": 71783,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "0587ee48c249dce5bceca72a6ef38aff1e29c323cda92760d1752d1dc7054bfb"
+  },
+  {
+    "dt": "2021-05-14T15:59:58",
+    "id": 71784,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "748a8e930996a879f5f75d4402044c6b460c0da2351a29fe152cff6bbbafb5fc",
+    "div": false,
+    "dvca": false,
+    "sha256": "1822f05b832908ccd169118213d6d0971949721f3d8af2ca477d6c50a8b59b43"
+  },
+  {
+    "dt": "2021-05-17T13:39:58",
+    "id": 71794,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "e4359e0fe734fd83797f4e21ab3850d458eb6b6004822ccb82ad03de28083944",
+    "div": true,
+    "dvca": false,
+    "sha256": "b8bce0c7bcb9dee08fdd47378588a8db16989045b04d690f971a55a833535431"
+  },
+  {
+    "dt": "2021-05-17T22:04:59",
+    "id": 71809,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "e378c68960abe0a432891af67c1b5f724e275e42d3382ce5d4f7ff442a223c20",
+    "div": false,
+    "dvca": false,
+    "sha256": "5dd9fcfb056708f5862626dcd867ac3e9569d7e2ae8e935ebed3b2a37bb763bf"
+  },
+  {
+    "dt": "2021-05-18T12:44:58",
+    "id": 71816,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "8aead9e11eda155a9efcef8a514797910ffd625ee6ee2a9786065ace57625189",
+    "div": true,
+    "dvca": false,
+    "sha256": "55610197736e5ea5d47e4caeec93b84c6e26830d174b2689d6cfced855eebf35"
+  },
+  {
+    "dt": "2021-05-18T16:04:58",
+    "id": 71821,
+    "symbols": [
+      "MTLR"
+    ],
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "title_sha": "6cfddecf1406503a6feb7e8fe9127b6663054ac654b0803e20f352e22b436d14",
+    "div": false,
+    "dvca": false,
+    "sha256": "9783030459fb1f85c8a9cc7565f9c44e8e7929e1c8e41f477be44a4b6babd07e"
+  },
+  {
+    "dt": "2021-05-18T18:59:58",
+    "id": 71825,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "5b34bcab491cc251c267a92a2c5141352c77768cb04dc505a2884a6f60abf8b7",
+    "div": false,
+    "dvca": false,
+    "sha256": "7b0a3381715b8478a388116d1ff86c426a69cfd9a6f101c7093d0128d7f15882"
+  },
+  {
+    "dt": "2021-05-19T19:34:58",
+    "id": 71838,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "5b34bcab491cc251c267a92a2c5141352c77768cb04dc505a2884a6f60abf8b7",
+    "div": false,
+    "dvca": false,
+    "sha256": "1ce2640a5d06d4c16a5e38d3c04462b063a1065daba9b0634ec0d156c5936d3b"
+  },
+  {
+    "dt": "2021-05-20T15:39:59",
+    "id": 71850,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "9b755289efaa05b455b651d50e878ef8f10210c6cd526a14011f95cbb5d0e4b5"
+  },
+  {
+    "dt": "2021-05-20T16:09:59",
+    "id": 71852,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "f2b0bc0d0a49e2d45259084e7b246c1b7017c08e61d03031e57aefe408a5a35a"
+  },
+  {
+    "dt": "2021-05-20T18:14:58",
+    "id": 71854,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "9315e55857f8de9455a52a660845ee3cc212f5ba9fc8656180622d0460ad74a8",
+    "div": true,
+    "dvca": false,
+    "sha256": "66965144cddbea0b4027529ab9d0079d13ecb61852461dd599adb2c9b7b01c05"
+  },
+  {
+    "dt": "2021-05-20T20:09:57",
+    "id": 71857,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "a86bf430b47cd10783bcb6f5cc424d22296474049c49938fcfd7ac34856e8fd1"
+  },
+  {
+    "dt": "2021-05-23T06:45:03",
+    "id": 71882,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "748a8e930996a879f5f75d4402044c6b460c0da2351a29fe152cff6bbbafb5fc",
+    "div": false,
+    "dvca": false,
+    "sha256": "662c7c5c3d7d1e5106036e4c0cc981cde87e7cf66b0f57b7b1be814fad5d26fc"
+  },
+  {
+    "dt": "2021-05-24T12:34:59",
+    "id": 71886,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "234377996d064537f93f9249c6ebf52fe1582afafe7514b8e0de6ec36abbb37d",
+    "div": false,
+    "dvca": false,
+    "sha256": "2b1899e6d5ade365a9b5ed3378375199431907d79dbda80cf506964bc9dfe425"
+  },
+  {
+    "dt": "2021-05-24T20:29:58",
+    "id": 71889,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "748a8e930996a879f5f75d4402044c6b460c0da2351a29fe152cff6bbbafb5fc",
+    "div": false,
+    "dvca": false,
+    "sha256": "aca3de3aa91aa119e12a0f76a7671b2d1e9e83298a7100273f352c7adba3f4b1"
+  },
+  {
+    "dt": "2021-05-24T21:55:01",
+    "id": 71892,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "5b34bcab491cc251c267a92a2c5141352c77768cb04dc505a2884a6f60abf8b7",
+    "div": false,
+    "dvca": false,
+    "sha256": "fcd8b3c2f6f1db737449625370caa7f03525cf259d9ca6ec96e8f5e2dfbc75c9"
+  },
+  {
+    "dt": "2021-05-25T16:55:00",
+    "id": 71910,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "53b617b012037299051e78b059dc0ce25136ae00551f8fb24db81e112af39cee"
+  },
+  {
+    "dt": "2021-05-25T21:04:57",
+    "id": 71912,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "6bb4cf2be40a97d38e9d7a6bfc2de46ec66521f4d3b004c92a332e12400e29b5",
+    "div": false,
+    "dvca": false,
+    "sha256": "b170a9a323dc1da1c5e05d6654056b6e70990506657172fee089bb0a5e2dfe55"
+  },
+  {
+    "dt": "2021-05-26T09:35:04",
+    "id": 71915,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "292934e2de449aac520406507754a52958e1e22ad408b5c1415f8da19a4a6ebb"
+  },
+  {
+    "dt": "2021-05-26T17:34:57",
+    "id": 71930,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "b6e520439ced6b8649bf6759609f2b1e784e551a961097f842c65c894e5c6f9b"
+  },
+  {
+    "dt": "2021-05-27T14:09:59",
+    "id": 71952,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b0e2899ab2b05b855d8cbfd397e234dffe7d2b637c5376c4137b778c4c20ab52",
+    "div": false,
+    "dvca": false,
+    "sha256": "87552d73e8af5ed54a07506fc56114494ab0beca537cd8c335c0bbcf9bfe9b91"
+  },
+  {
+    "dt": "2021-05-27T18:44:58",
+    "id": 71958,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b0e2899ab2b05b855d8cbfd397e234dffe7d2b637c5376c4137b778c4c20ab52",
+    "div": false,
+    "dvca": false,
+    "sha256": "c1f7cf975ec0073a29996b3793ab108689340f2cae04d0162791f88ee0d57e43"
+  },
+  {
+    "dt": "2021-05-27T19:35:01",
+    "id": 71962,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "6bb4cf2be40a97d38e9d7a6bfc2de46ec66521f4d3b004c92a332e12400e29b5",
+    "div": false,
+    "dvca": false,
+    "sha256": "0d61686afc6bc57bb2d082c2776a4a5b26b13b6aa1df659c2662c9583c55ed26"
+  },
+  {
+    "dt": "2021-05-27T19:35:02",
+    "id": 71963,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394",
+      "RU0009046700"
+    ],
+    "title_sha": "7ffdd4d57bccae2f91c6703d0075ddfee72100bf2227fb763724e1a45c46fe35",
+    "div": true,
+    "dvca": false,
+    "sha256": "f9d6076eb15b028a8057b1a55c77d7e4e06a391c46711345832f29980362aed7"
+  },
+  {
+    "dt": "2021-05-28T12:19:58",
+    "id": 71974,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6",
+      "RU000A0JX1X1"
+    ],
+    "title_sha": "e0d6721ac48670f7e72b111f5eb341f032dd86fad4c62b7c0fe8a0fa66bc83e2",
+    "div": false,
+    "dvca": false,
+    "sha256": "a190707565fadf2e47f663b48fe77951700f2adcd8662c8f90dc9dd3bef20365"
+  },
+  {
+    "dt": "2021-05-28T13:39:59",
+    "id": 71978,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "0b587d670f7014b36e49a6465693f280238f081fda01a65a4ecac67b49f5243b"
+  },
+  {
+    "dt": "2021-05-28T13:44:58",
+    "id": 71980,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "a19fd6aa418013e78f6f1ab80db67c16cc3e76f9d09b2e4e0da8efd3e0ea7668"
+  },
+  {
+    "dt": "2021-05-28T15:45:01",
+    "id": 71989,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a7bd34af9e87f17184e7aca7c4f2313b39e9d7dc2a06c2b28402e97f7a77362e",
+    "div": false,
+    "dvca": false,
+    "sha256": "84d64a77bf502c9b361ea4143fc731deee7785aa25fa89d358cfad8aaf2adcd6"
+  },
+  {
+    "dt": "2021-05-28T16:24:58",
+    "id": 71991,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a7bd34af9e87f17184e7aca7c4f2313b39e9d7dc2a06c2b28402e97f7a77362e",
+    "div": false,
+    "dvca": false,
+    "sha256": "e8ef62508b7413dff9db7a97174d69a073b01af8ffd09ecf42bcc940c11e0e66"
+  },
+  {
+    "dt": "2021-05-28T18:54:58",
+    "id": 71999,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "b2ad892345178cda81b24ab2cb919e350b1e2de3319e99440448d6ba3420196b",
+    "div": false,
+    "dvca": false,
+    "sha256": "4503306a82fafa17e7f144f581a1912d4cb223cd05af69d21076548368ad9ce0"
+  },
+  {
+    "dt": "2021-05-28T19:39:59",
+    "id": 72000,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "95c11ee7dff3121d5d0307f36a035f1510d3e2d39e7cee1551ff2ca8a42b182f"
+  },
+  {
+    "dt": "2021-05-28T19:40:00",
+    "id": 72002,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "287daeb1726b7591406e68e9afcb7eb4c489a56abdf23a57521ebbec7763c6d3",
+    "div": true,
+    "dvca": false,
+    "sha256": "73aa0f0ac1474f76557b5ff1326b0ba0d7665b29f458cbc4f1849c21a20f268b"
+  },
+  {
+    "dt": "2021-05-28T22:00:06",
+    "id": 72006,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "d5a34feaacd98af2856495b6c3d71e435dab80ae06a52f60c90ec913eaa233b8"
+  },
+  {
+    "dt": "2021-05-31T11:35:03",
+    "id": 72018,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "5b34bcab491cc251c267a92a2c5141352c77768cb04dc505a2884a6f60abf8b7",
+    "div": false,
+    "dvca": false,
+    "sha256": "c6b10772bbcf9979491a264a365848a017c295a7f94d39408d7398566726757f"
+  },
+  {
+    "dt": "2021-05-31T14:59:59",
+    "id": 72023,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "b2ad892345178cda81b24ab2cb919e350b1e2de3319e99440448d6ba3420196b",
+    "div": false,
+    "dvca": false,
+    "sha256": "c2aa8ac1c4135675e753d5df14588bdfcd9d6e9c505edb997f005ad549d0c904"
+  },
+  {
+    "dt": "2021-05-31T15:34:59",
+    "id": 72024,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "d4fdf9366c50ccd463d4c6fb79261d55ce915c6a7c4a3cde12a8578afa6eb808",
+    "div": false,
+    "dvca": false,
+    "sha256": "95c9ca0408f3f6179752f159d1eacaf3b34418c9f88e3dd1edaf0b28502173d6"
+  },
+  {
+    "dt": "2021-05-31T17:34:59",
+    "id": 72031,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "5842f5442df31986346ad59e362a0831da9abc7209e82585e98c79195babb4d5"
+  },
+  {
+    "dt": "2021-05-31T22:15:02",
+    "id": 72037,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "234377996d064537f93f9249c6ebf52fe1582afafe7514b8e0de6ec36abbb37d",
+    "div": false,
+    "dvca": false,
+    "sha256": "227fa8e06520ce76c625167274fe97b84818a0e4092c117bb74ec8b947d95387"
+  },
+  {
+    "dt": "2021-05-31T22:15:03",
+    "id": 72039,
+    "symbols": [
+      "MTLR"
+    ],
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "title_sha": "6cfddecf1406503a6feb7e8fe9127b6663054ac654b0803e20f352e22b436d14",
+    "div": false,
+    "dvca": false,
+    "sha256": "ffba87231f6ea3141df91090a047f3b0d458bb9c849d47da5f196292bc83617d"
+  },
+  {
+    "dt": "2021-06-01T16:58:08",
+    "id": 72051,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "234377996d064537f93f9249c6ebf52fe1582afafe7514b8e0de6ec36abbb37d",
+    "div": false,
+    "dvca": false,
+    "sha256": "f77c148296571b9abff04b3f1595a5eeef72bd19f10d13866552b1dbb593df36"
+  },
+  {
+    "dt": "2021-06-01T16:58:10",
+    "id": 72056,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "234377996d064537f93f9249c6ebf52fe1582afafe7514b8e0de6ec36abbb37d",
+    "div": false,
+    "dvca": false,
+    "sha256": "0c3ed3d0ce8e043e2fe89d838b1b6948523031f10e7a52df805385c8b75ff70b"
+  },
+  {
+    "dt": "2021-06-01T22:05:01",
+    "id": 72063,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "da69e134f8dc4efd4037333f079b6178518ed0ac459e983a8d61d0bd50e8bf74"
+  },
+  {
+    "dt": "2021-06-01T22:05:01",
+    "id": 72066,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "e5e6206bca034821ce9889daaa492d0e546259505f44d2414e7cdb898049caf4",
+    "div": false,
+    "dvca": false,
+    "sha256": "61b9367bd99006fae46e5259ce151bcf692bc5c234a63090e8a289941743f8a5"
+  },
+  {
+    "dt": "2021-06-02T13:59:59",
+    "id": 72073,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "f4cb2e45627e68091ce72836aca343a38134154735f0e6a1496db82b99f46a22"
+  },
+  {
+    "dt": "2021-06-02T14:19:58",
+    "id": 72074,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "e5e6206bca034821ce9889daaa492d0e546259505f44d2414e7cdb898049caf4",
+    "div": false,
+    "dvca": false,
+    "sha256": "aaddfcac0e477d70e49ba94eb22d1b8a78bdee30c03c77912a624a1fb84b0702"
+  },
+  {
+    "dt": "2021-06-02T18:59:58",
+    "id": 72084,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "e5e6206bca034821ce9889daaa492d0e546259505f44d2414e7cdb898049caf4",
+    "div": false,
+    "dvca": false,
+    "sha256": "e424b6ded0a73e283b66be4c1bc86ccb1b3d538249e6be4bd3f22ec5f4ac38cc"
+  },
+  {
+    "dt": "2021-06-03T10:35:03",
+    "id": 72091,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "05bf138b1f00c6cfa53fac006c344bef1689ad18d4807c71b93ac5c14bb467c4"
+  },
+  {
+    "dt": "2021-06-03T10:50:03",
+    "id": 72092,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "e5e6206bca034821ce9889daaa492d0e546259505f44d2414e7cdb898049caf4",
+    "div": false,
+    "dvca": false,
+    "sha256": "0b3058bfc5573711af3128f97ff933cfd100d5f1bc075b3dde06654cbb64b958"
+  },
+  {
+    "dt": "2021-06-03T12:54:59",
+    "id": 72096,
+    "symbols": [
+      "MTLR"
+    ],
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "title_sha": "6cfddecf1406503a6feb7e8fe9127b6663054ac654b0803e20f352e22b436d14",
+    "div": false,
+    "dvca": false,
+    "sha256": "fef2abcf09f089fed04b1757a2e25bc0da5bb89d7423f4aa3b0032137fd635e7"
+  },
+  {
+    "dt": "2021-06-04T11:35:04",
+    "id": 72107,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "a8fc19cc3feccdbb715f2bf185c0b499eec771133c25b6d0f282e0179ef541f4"
+  },
+  {
+    "dt": "2021-06-05T06:55:06",
+    "id": 72122,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "b2ad892345178cda81b24ab2cb919e350b1e2de3319e99440448d6ba3420196b",
+    "div": false,
+    "dvca": false,
+    "sha256": "2a242844254302c5637e292cb3bfa6c30356f38e6e27573a6351cd4326bea157"
+  },
+  {
+    "dt": "2021-06-06T06:55:02",
+    "id": 72125,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b0e2899ab2b05b855d8cbfd397e234dffe7d2b637c5376c4137b778c4c20ab52",
+    "div": false,
+    "dvca": false,
+    "sha256": "7b9c1efa2b0f5807dcf6ab7a70f27acb2bf47ea44e72776e7c8f8d51dac6d920"
+  },
+  {
+    "dt": "2021-06-07T17:54:59",
+    "id": 72142,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b0e2899ab2b05b855d8cbfd397e234dffe7d2b637c5376c4137b778c4c20ab52",
+    "div": false,
+    "dvca": false,
+    "sha256": "dab4fc9bfabf00d50f88ebcc31a148a2da3b365081b67bd3cd5efa67748b117a"
+  },
+  {
+    "dt": "2021-06-07T17:55:00",
+    "id": 72143,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "b2ad892345178cda81b24ab2cb919e350b1e2de3319e99440448d6ba3420196b",
+    "div": false,
+    "dvca": false,
+    "sha256": "176617075e5d4875d7696a8a5b2dcd719a531d41becfe57ca507a71aa3c44625"
+  },
+  {
+    "dt": "2021-06-07T21:59:57",
+    "id": 72153,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "d4fdf9366c50ccd463d4c6fb79261d55ce915c6a7c4a3cde12a8578afa6eb808",
+    "div": false,
+    "dvca": false,
+    "sha256": "6e03fe3f573c289ea62963a19581a934ffc9de3bb1080f29b655612dce57e803"
+  },
+  {
+    "dt": "2021-06-08T12:50:04",
+    "id": 72166,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "e4359e0fe734fd83797f4e21ab3850d458eb6b6004822ccb82ad03de28083944",
+    "div": true,
+    "dvca": false,
+    "sha256": "4005239e76c408b7bb5165a73700f981d52012caa2090a2691554c3130e69f07"
+  },
+  {
+    "dt": "2021-06-08T13:00:04",
+    "id": 72168,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "39e7db6091cd277ae0907aec6c23296584ba30edaed30615b4183c34c80bf24b"
+  },
+  {
+    "dt": "2021-06-08T17:40:04",
+    "id": 72172,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "d4fdf9366c50ccd463d4c6fb79261d55ce915c6a7c4a3cde12a8578afa6eb808",
+    "div": false,
+    "dvca": false,
+    "sha256": "e52c3f3dd0ca3a6628725cc26a492e039779facfc1d77e0ac13eb71fb6698f17"
+  },
+  {
+    "dt": "2021-06-09T10:00:05",
+    "id": 72184,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "5c7b2bbde4c8e27c2b9a10373d2f05b78d0457f9da4ec32029ef8d700656d0b2",
+    "div": false,
+    "dvca": false,
+    "sha256": "f48b243d149542b74dd71dc4736d3652907f06989603dcf7db1768ef139eb29a"
+  },
+  {
+    "dt": "2021-06-09T10:45:03",
+    "id": 72186,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b0e2899ab2b05b855d8cbfd397e234dffe7d2b637c5376c4137b778c4c20ab52",
+    "div": false,
+    "dvca": false,
+    "sha256": "57d5aad9c421b08f75528cb4a21906dd57755a94228935ef494f8a772f7b204f"
+  },
+  {
+    "dt": "2021-06-09T18:49:57",
+    "id": 72191,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "25ddcec699f3973906d95b17152dd97f1109ce8cbd250e1f60095ace455619e4"
+  },
+  {
+    "dt": "2021-06-09T20:44:59",
+    "id": 72192,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "d224341e99e0e59c8fc3a7293271a5eb46a3531efbf76ac08ca24c76dcfea853",
+    "div": true,
+    "dvca": false,
+    "sha256": "052422c72f3b222bd8978068099bc0ef50b66daaf4bbef15d5b34bac91bfaa38"
+  },
+  {
+    "dt": "2021-06-11T13:55:00",
+    "id": 72218,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "29d29f4068f2b38af82d7754b0b44936cb022c8ada2b20e6f5aa95fcdf171e22"
+  },
+  {
+    "dt": "2021-06-15T14:19:59",
+    "id": 72247,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "058038011b9a679229eba2580a368d50d206582ecafe7cb9aa7c76ab7ab37786",
+    "div": false,
+    "dvca": false,
+    "sha256": "f6d6e4694a937b959893a2c024be14d3327c10cbc6b4595ba78c0c6ab0976251"
+  },
+  {
+    "dt": "2021-06-15T17:39:59",
+    "id": 72262,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "0606f600ae8ab3877a99ba195ee1eb8fe1bdd70c3bbdd0a1aad34247f706153a"
+  },
+  {
+    "dt": "2021-06-15T17:39:59",
+    "id": 72263,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "98947687c1583cbc06fce5a83f896de10251aa5502f3bf6b9269539d14adcb7b"
+  },
+  {
+    "dt": "2021-06-16T17:34:58",
+    "id": 72282,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "6fd5bf5492c369b64f4c3a09fdd691654af84db72db2fd3d359649d43b9bb680"
+  },
+  {
+    "dt": "2021-06-17T16:24:59",
+    "id": 72299,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "8aead9e11eda155a9efcef8a514797910ffd625ee6ee2a9786065ace57625189",
+    "div": true,
+    "dvca": false,
+    "sha256": "a83a7462b82e6998c87e86e654bc1fdcd7ca42b7d34375644db217c021d91613"
+  },
+  {
+    "dt": "2021-06-17T19:39:58",
+    "id": 72300,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "e713d0ab2b1ddcda697fede818195e5c1940023c09c8d92dade8d45992f57ced",
+    "div": false,
+    "dvca": false,
+    "sha256": "edfb07902beddb2e853f80ccf061ecf2c2c71b31345417ac6a25378de639bc86"
+  },
+  {
+    "dt": "2021-06-17T22:04:56",
+    "id": 72301,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "d8efdb1d38ca1187373f00c2d2d053a549938a84929ad4e3927f36c4c1734e1c"
+  },
+  {
+    "dt": "2021-06-21T13:54:59",
+    "id": 72316,
+    "symbols": [
+      "SBER"
+    ],
+    "isin": [
+      "RU0009029540",
+      "RU0009029557"
+    ],
+    "title_sha": "a424de7254a96422c54746b4687b8e3d57da41e4505cf00104d034546b7c1ba9",
+    "div": true,
+    "dvca": false,
+    "sha256": "f70e725947ede414dce6b8213823dedf5a4d064941f45710cc8192024fb6b0d5"
+  },
+  {
+    "dt": "2021-06-22T15:49:58",
+    "id": 72332,
+    "symbols": [
+      "MOEX"
+    ],
+    "isin": [
+      "RU000A0JR4A1"
+    ],
+    "title_sha": "e4359e0fe734fd83797f4e21ab3850d458eb6b6004822ccb82ad03de28083944",
+    "div": true,
+    "dvca": false,
+    "sha256": "ee8b5f5d9d4f3d5afd57ec192fccf48c544eab90038c5626cb0a5549ac479ae6"
+  },
+  {
+    "dt": "2021-06-22T17:39:59",
+    "id": 72334,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "38a7965a340c66680dbe5763aee8a3dc61bdd9346507ace901471a8a6bc98cb2",
+    "div": false,
+    "dvca": false,
+    "sha256": "b21e4624675cf1df514d26deb3c107155b2e336005e735d48255249d3f15bd74"
+  },
+  {
+    "dt": "2021-06-22T19:34:57",
+    "id": 72337,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "9315e55857f8de9455a52a660845ee3cc212f5ba9fc8656180622d0460ad74a8",
+    "div": true,
+    "dvca": false,
+    "sha256": "086bcf9cb87c3622b470d1ff85b2bc63bf4b48065321b78d958a9d9d64e997ac"
+  },
+  {
+    "dt": "2021-06-24T18:34:58",
+    "id": 72360,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "1de4fc230986cf6de6d6969d9187a5a9325912e21554d7860826bfb53e5d4324",
+    "div": false,
+    "dvca": false,
+    "sha256": "29adc9c8c44b3cd9aa881e1c1b5dece442fb082f25c2d6c1544a8a0c687b5d8b"
+  },
+  {
+    "dt": "2021-06-24T19:34:58",
+    "id": 72362,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "38a7965a340c66680dbe5763aee8a3dc61bdd9346507ace901471a8a6bc98cb2",
+    "div": false,
+    "dvca": false,
+    "sha256": "21db484653e81ed5b589e86747bb1e12352fb40b658c25e1761ac8427cd611c4"
+  },
+  {
+    "dt": "2021-06-25T13:00:00",
+    "id": 72368,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "9b6247d9129444ea0968eb1732d8d95bbc558bb44ee4abd9f2484eb8041ef4a9",
+    "div": false,
+    "dvca": false,
+    "sha256": "9c264a6d72c86502698eac83ed2a6ba346a57ba1a3a1649400d14b6dc17679ad"
+  },
+  {
+    "dt": "2021-06-25T14:20:02",
+    "id": 72370,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "7ebb2d30ac7ca09b8ce9ab988839d7f3e1ea25babdd38919164fb885072b84a8"
+  },
+  {
+    "dt": "2021-06-25T14:20:02",
+    "id": 72371,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "8f8bbd766a4fe0e3bc09ef73d2dd31956eb33e65a167c84371286b0ef4d87097"
+  },
+  {
+    "dt": "2021-06-28T10:30:11",
+    "id": 72383,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "2ed8454e274c6db61fb351d3ad0b09862590eb83b27863430130f389ecc3dc3b",
+    "div": false,
+    "dvca": false,
+    "sha256": "ab470c342d8ca53b6b62cb32beeaf3650d7aa85e1fbe050db6dcedad33a35448"
+  },
+  {
+    "dt": "2021-06-28T12:05:04",
+    "id": 72387,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "eab805bf66f9e957098b48a47e0ca22bd5f2a68d41d9fb2368d4b66b3549adc4",
+    "div": true,
+    "dvca": false,
+    "sha256": "9f3c075d24468acae3e8b54f4879497f17f0a65036fc014bba5fe4c1fa265948"
+  },
+  {
+    "dt": "2021-06-28T12:10:04",
+    "id": 72388,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "7386ee69175f216b58c84f4647e7d31d1c2948e5caf33399a2ea2528f8d25056"
+  },
+  {
+    "dt": "2021-06-28T13:55:05",
+    "id": 72392,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "9b6247d9129444ea0968eb1732d8d95bbc558bb44ee4abd9f2484eb8041ef4a9",
+    "div": false,
+    "dvca": false,
+    "sha256": "594833ca379d03ad0ba4a3b600429feea5870603a8e481aedb1a5fe5699a6ea2"
+  },
+  {
+    "dt": "2021-06-28T15:40:03",
+    "id": 72394,
+    "symbols": [
+      "MTLR"
+    ],
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "title_sha": "42b6c132dd43fc9a8e4a0e56440f4b0814338928ef200d2d993e1b1310413de5",
+    "div": false,
+    "dvca": false,
+    "sha256": "95c25540fa7d6e5dd9774193ce619675b44aec87f520cf7a43d60025cc4cc62e"
+  },
+  {
+    "dt": "2021-06-28T17:35:03",
+    "id": 72395,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "7f417cf5672c3d1ad928d5a6d3b01d52786e6f528a6143e703ec671f80c62ec6"
+  },
+  {
+    "dt": "2021-06-28T17:35:04",
+    "id": 72396,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "e6a46d1b456b06d5e0717cfd53945720f9484fd9e57f7ffb2eebf5fedd0c15c6",
+    "div": false,
+    "dvca": false,
+    "sha256": "7f32abdcf9145892e2db8cc30a8d98ad52cf99266aec51ee9b3967ac0b3812a9"
+  },
+  {
+    "dt": "2021-06-28T17:40:04",
+    "id": 72398,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "c7d04ccf3a749b99802516c3d5783723381582259eced861d12781ea0eaac1e0"
+  },
+  {
+    "dt": "2021-06-28T18:25:03",
+    "id": 72400,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "a3d16f54ff3a068e101758719ca251a8d9c3ef146a65c55ddf1cb1b7b4ad338d"
+  },
+  {
+    "dt": "2021-06-28T20:40:02",
+    "id": 72401,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "2ed8454e274c6db61fb351d3ad0b09862590eb83b27863430130f389ecc3dc3b",
+    "div": false,
+    "dvca": false,
+    "sha256": "a4e309b3767f7005e335337c19243d24b88755cf2e369c39fff2623c6428a053"
+  },
+  {
+    "dt": "2021-06-29T13:34:59",
+    "id": 72408,
+    "symbols": [
+      "MTLR"
+    ],
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "title_sha": "42b6c132dd43fc9a8e4a0e56440f4b0814338928ef200d2d993e1b1310413de5",
+    "div": false,
+    "dvca": false,
+    "sha256": "33744d87859644798d36fad2824345ff7a669d366906eb70d31053f3955f31a7"
+  },
+  {
+    "dt": "2021-06-30T13:39:59",
+    "id": 72424,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "05312cd94dfd4e6b9f472c16068bdb4738da08d232acee7eefc20415d6ad207c",
+    "div": false,
+    "dvca": false,
+    "sha256": "89eadf70957879d514715573c6522261409ae925606dff3fb382edee626b5ec5"
+  },
+  {
+    "dt": "2021-06-30T17:59:59",
+    "id": 72426,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394",
+      "RU0009046700"
+    ],
+    "title_sha": "7ffdd4d57bccae2f91c6703d0075ddfee72100bf2227fb763724e1a45c46fe35",
+    "div": true,
+    "dvca": false,
+    "sha256": "814c310f601516dadd5cd6a1c11af6d526520be540a308ac66123dc422c04f3c"
+  },
+  {
+    "dt": "2021-06-30T18:05:01",
+    "id": 72429,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "05312cd94dfd4e6b9f472c16068bdb4738da08d232acee7eefc20415d6ad207c",
+    "div": false,
+    "dvca": false,
+    "sha256": "bb06f19a1708200ad8b15b3037f4819da1f93685078b7fe4e31e563f9d78210b"
+  },
+  {
+    "dt": "2021-07-01T18:19:59",
+    "id": 72448,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "0243050e15e74a16595ddc07edfff367e3fe7b6b2e4c6f46a7829b69c2f89c82",
+    "div": false,
+    "dvca": false,
+    "sha256": "c55f9934d5a63e1c7b4d9add8ce56b4cdecb5046e409e4c8fad2e42f7ce09512"
+  },
+  {
+    "dt": "2021-07-01T18:54:58",
+    "id": 72449,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "287daeb1726b7591406e68e9afcb7eb4c489a56abdf23a57521ebbec7763c6d3",
+    "div": true,
+    "dvca": false,
+    "sha256": "aee9c41259d9cda075887f535f230b1235b522d6a0dc786be53febce43088451"
+  },
+  {
+    "dt": "2021-07-02T10:25:08",
+    "id": 72455,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "0243050e15e74a16595ddc07edfff367e3fe7b6b2e4c6f46a7829b69c2f89c82",
+    "div": false,
+    "dvca": false,
+    "sha256": "b4c2bdf1d3586867686bb5ba7a1821e45eac61e3ca35d05ba4df853388945556"
+  },
+  {
+    "dt": "2021-07-02T17:59:58",
+    "id": 72463,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "279bfe3216ad311159bb23717a7d47e8832b06d32cda68c6fb83bf94c2ce0c99",
+    "div": false,
+    "dvca": false,
+    "sha256": "0219f131e394ac64cc16320dbc46f1e75ed28f404f3f4bb32361a570f7277606"
+  },
+  {
+    "dt": "2021-07-02T18:04:58",
+    "id": 72464,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "bd30ee56304b0964864ed3096ed34ca791097e0ca03aa9297813672a5f112999"
+  },
+  {
+    "dt": "2021-07-02T18:09:59",
+    "id": 72465,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "6e50aa10c6a281c3e6c957bd3ae284f17fe20cf4bec883ed4de7c298642ea3df"
+  },
+  {
+    "dt": "2021-07-02T18:09:59",
+    "id": 72466,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "0243050e15e74a16595ddc07edfff367e3fe7b6b2e4c6f46a7829b69c2f89c82",
+    "div": false,
+    "dvca": false,
+    "sha256": "a944a4bafc0789d77eb2bbd05bb8dadcc1d237c73ca6dabf76f1e4899f3c5f9d"
+  },
+  {
+    "dt": "2021-07-05T17:59:58",
+    "id": 72477,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "f172a5c4bccc5861e46aaee4acd8aa31064b87b89e3e93a2e280dc1de2ffdf2f"
+  },
+  {
+    "dt": "2021-07-05T18:05:00",
+    "id": 72478,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "9315e55857f8de9455a52a660845ee3cc212f5ba9fc8656180622d0460ad74a8",
+    "div": true,
+    "dvca": false,
+    "sha256": "9610450663d775fe8d69020de39077e3b11b5bdf23b17f120e4c155b348a9e73"
+  },
+  {
+    "dt": "2021-07-05T18:49:58",
+    "id": 72482,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "fda5d7f66d223e6b1156225361c8d191512ea02997b3aad6c9494b94c212664f"
+  },
+  {
+    "dt": "2021-07-06T09:40:03",
+    "id": 72489,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "71b4fd5fba01bf20dc24d0772f911edb3a19ec12f1d06757df9a4ed8292ecd2f",
+    "div": false,
+    "dvca": false,
+    "sha256": "00519f997bdceeead1a28718cce41242fd6f30e822d26c2dd0d537fb9df29505"
+  },
+  {
+    "dt": "2021-07-06T11:25:03",
+    "id": 72491,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "e279514e76be4bcba047133bec05b63806115bca81e3a5196dc03e93c47b2830"
+  },
+  {
+    "dt": "2021-07-08T13:25:05",
+    "id": 72526,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "b4218d42d34e87491744b736576076ed99c2445970b96fcdca7c73f8456c4abc"
+  },
+  {
+    "dt": "2021-07-09T16:24:58",
+    "id": 72539,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "9fb739eda32d2ba770fc80a08cbe2ae6d0d691f8b480ca51fe35cbecfdf3e6d8",
+    "div": false,
+    "dvca": false,
+    "sha256": "388b0ddd8342d6231eff5c13931fd5e230ed7a3c0cec7e8c6bdff44d34f14feb"
+  },
+  {
+    "dt": "2021-07-12T16:44:59",
+    "id": 72555,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "df6e26187313e0b74b5f55ade0b4d51d65a15c3f480ea698ac610c7ac3c0414e",
+    "div": true,
+    "dvca": false,
+    "sha256": "00e44d191d984598997c8a53a9cb91fc4dae6934f042d3e2c82447b78eb5991e"
+  },
+  {
+    "dt": "2021-07-12T16:49:58",
+    "id": 72556,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "6384957c5b6d37333c5df8ca01c1c0d38567f23107d7d018b8b0d86faea41b34",
+    "div": true,
+    "dvca": false,
+    "sha256": "d778fb361cdb749ef0750b986602e98b61494c05dba3abbb682772182c2e7133"
+  },
+  {
+    "dt": "2021-07-12T17:24:58",
+    "id": 72557,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "d7e2f2652fb5b6c66719c41bacf10f5d8e3351f0707a32399ec842bd8e723988",
+    "div": true,
+    "dvca": false,
+    "sha256": "63841fca334747ebe58fa1cde0066d7879dc98354552e552db14315e7c58b333"
+  },
+  {
+    "dt": "2021-07-12T17:29:59",
+    "id": 72558,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "d7e2f2652fb5b6c66719c41bacf10f5d8e3351f0707a32399ec842bd8e723988",
+    "div": true,
+    "dvca": false,
+    "sha256": "6d25ae9aa537e91583fb1a3ea3e5a24e162b2da45cae682599c13851fa9211de"
+  },
+  {
+    "dt": "2021-07-13T19:24:58",
+    "id": 72574,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b4cd8eb0ad3ccb5f63d2ca96ea100c1d60816f464e0b3262e1b4875e6f45b1da",
+    "div": true,
+    "dvca": false,
+    "sha256": "f2366526a35e0230d30fe0ed85dd1b674094aa559332440e042783a22f12a072"
+  },
+  {
+    "dt": "2021-07-13T20:34:58",
+    "id": 72575,
+    "symbols": [
+      "IRAO"
+    ],
+    "isin": [
+      "RU000A0JPNM1"
+    ],
+    "title_sha": "933333526931b2f2b6fc9fb81b856a1497d0f6d3b08729d5f40085eb3911dc38",
+    "div": true,
+    "dvca": false,
+    "sha256": "424a5ebb04f149269de3557e22f4a8a0276d3e8ccd213282f5c4ef58c5cbe6c4"
+  },
+  {
+    "dt": "2021-07-14T13:39:59",
+    "id": 72584,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "f54badf337e903b86fbed36eb019ebb2cfd0b1ca749d1da06b79209322a836ed",
+    "div": true,
+    "dvca": false,
+    "sha256": "9e9a98f848356a0d211d09f33178e20e74fad3e9cbcbc6e5a2b58419b055ced5"
+  },
+  {
+    "dt": "2021-07-14T13:39:59",
+    "id": 72585,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "f54badf337e903b86fbed36eb019ebb2cfd0b1ca749d1da06b79209322a836ed",
+    "div": true,
+    "dvca": false,
+    "sha256": "9efae99ca81c0d430b45fc347c4a0e02217f8ef2728986e0a43741643319ca01"
+  },
+  {
+    "dt": "2021-07-14T18:34:57",
+    "id": 72589,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "d8e14348ce597c1c3faf5140b8d908d900b04a7d6071a54d916300bb52000ae4",
+    "div": true,
+    "dvca": false,
+    "sha256": "14a6ae0b73fb37eb4ce58c9ddc3b710838e9ed75e5db8371fa132c557edbdcd6"
+  },
+  {
+    "dt": "2021-07-15T10:30:02",
+    "id": 72599,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "6f5482874f1a49dadac3bd33c66cbfd0f485de960b53bb482046af3eac1698d3",
+    "div": true,
+    "dvca": false,
+    "sha256": "2a2f931e3ba7947328b0fb6426e759a1db598f164a3ac42ff53bb2a43a6d4aa8"
+  },
+  {
+    "dt": "2021-07-15T11:40:04",
+    "id": 72602,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "d8e14348ce597c1c3faf5140b8d908d900b04a7d6071a54d916300bb52000ae4",
+    "div": true,
+    "dvca": false,
+    "sha256": "9b99e1b5664f914d4cb4b83e1d5438c1e8a7ca34f55de874d50eea32c9646a8c"
+  },
+  {
+    "dt": "2021-07-15T19:54:58",
+    "id": 72607,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394"
+    ],
+    "title_sha": "b4cd8eb0ad3ccb5f63d2ca96ea100c1d60816f464e0b3262e1b4875e6f45b1da",
+    "div": true,
+    "dvca": false,
+    "sha256": "a1479e289e17d65ff0efb42f9a6992e9a55b9a1089e26e6972b2cbf09dd38890"
+  },
+  {
+    "dt": "2021-07-16T10:50:03",
+    "id": 72612,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "445b4ca9ad6039fd5eb5f6466e294718a4d71c899c1106332c32022ab5ca6b96",
+    "div": false,
+    "dvca": false,
+    "sha256": "a04c5304e94470d4197f488bdc0ab680caaf3b36c9ff4b8e605bf2fb677552a3"
+  },
+  {
+    "dt": "2021-07-16T20:04:58",
+    "id": 72622,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "c137c9d4471d88dd142e62a2acd4f0e8689724bf4878e483f0ba1068d6123a72",
+    "div": true,
+    "dvca": false,
+    "sha256": "be74676da95fde0c6a039f486dd978a7c385ec31001ada29108ab0dcabb536e4"
+  },
+  {
+    "dt": "2021-07-16T20:10:01",
+    "id": 72623,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "c137c9d4471d88dd142e62a2acd4f0e8689724bf4878e483f0ba1068d6123a72",
+    "div": true,
+    "dvca": false,
+    "sha256": "48cf62ad66ff0640892550bcf32d5dc36c1c4b9d38c5ee2c40ba61dae6102abd"
+  },
+  {
+    "dt": "2021-07-20T10:10:06",
+    "id": 72634,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "445b4ca9ad6039fd5eb5f6466e294718a4d71c899c1106332c32022ab5ca6b96",
+    "div": false,
+    "dvca": false,
+    "sha256": "79df357596527c2a1b6cf3668ad891f33ab64aae48176c7321b8e78124620dd5"
+  },
+  {
+    "dt": "2021-07-23T16:49:58",
+    "id": 72696,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "df6e26187313e0b74b5f55ade0b4d51d65a15c3f480ea698ac610c7ac3c0414e",
+    "div": true,
+    "dvca": false,
+    "sha256": "d49bb08827832b2ad1b94f05be262dc2440abe3f4089895a8982e83dc24162d1"
+  },
+  {
+    "dt": "2021-07-29T13:44:58",
+    "id": 72740,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "3d1e636bed640da925e8f52ab408a9b47993028fddc80ce003bf1b38adcd02a7"
+  },
+  {
+    "dt": "2021-07-29T13:49:59",
+    "id": 72741,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "9028e69aa28f7ae85e17d6c038eaa46738b0a29c707ad24b7bf8a6d9a7648137"
+  },
+  {
+    "dt": "2021-08-02T13:59:58",
+    "id": 72776,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "2d678b485cfc4e6ce0cf880ea128015c9f602cb21e0705f0357260fa57b42a84"
+  },
+  {
+    "dt": "2021-08-02T15:24:58",
+    "id": 72782,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "d7f979d05312ad6cd9cd3d0bc4a0730c224c4e6608f8836b6e6b0e6b76b58eee"
+  },
+  {
+    "dt": "2021-08-02T17:29:58",
+    "id": 72783,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "d3b7c2e4559f67a6866f051d69108f4dcbf57a1f4b5415bb21c70ecba45936b2"
+  },
+  {
+    "dt": "2021-08-09T10:00:04",
+    "id": 72835,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "54416cbb8dd1e13274fe73321b0e3aba7d795f0abac1da3052334a15662984c1"
+  },
+  {
+    "dt": "2021-08-09T15:49:58",
+    "id": 72839,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "73566b6130e23e4ebd6c36ffbd372ed85cb8299e9f2ea334499a85907f92f5e6"
+  },
+  {
+    "dt": "2021-08-09T17:04:58",
+    "id": 72840,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "9cf34c632d8cf25eceab2a2764ed5e00ad2f4bb3d4c42901f6d35bf0a5eac6ab"
+  },
+  {
+    "dt": "2021-08-09T17:34:58",
+    "id": 72841,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "2b106b1cc0ff591592c5fcb971d184974f0f206eb4c516bb858d139df5736d3d"
+  },
+  {
+    "dt": "2021-08-10T12:25:07",
+    "id": 72856,
+    "symbols": [
+      "OGKB"
+    ],
+    "isin": [
+      "RU000A0JNG55"
+    ],
+    "title_sha": "9315e55857f8de9455a52a660845ee3cc212f5ba9fc8656180622d0460ad74a8",
+    "div": true,
+    "dvca": false,
+    "sha256": "96d0f519e71d55186ec7fac72f322430f75f0a505ec5a67ac803236831cf89dc"
+  },
+  {
+    "dt": "2021-08-10T14:20:07",
+    "id": 72857,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "f281cc4b9b2f77402a26568f8cb26803af18d6cfc9dd7dc4c99b0bcd5f6c32f4"
+  },
+  {
+    "dt": "2021-08-16T10:15:08",
+    "id": 72927,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "27d57adeb82dd58276574b88e436169bc621dd685d126c4482d2a4459389497a"
+  },
+  {
+    "dt": "2021-08-16T15:25:10",
+    "id": 72930,
+    "symbols": [
+      "HYDR"
+    ],
+    "isin": [
+      "RU000A0JPKH7"
+    ],
+    "title_sha": "287daeb1726b7591406e68e9afcb7eb4c489a56abdf23a57521ebbec7763c6d3",
+    "div": true,
+    "dvca": false,
+    "sha256": "f436a04fa47706b3430467030a33b3e72e369122621e2796fa334d39c3816ab1"
+  },
+  {
+    "dt": "2021-08-17T11:50:00",
+    "id": 72945,
+    "symbols": [
+      "RTKM"
+    ],
+    "isin": [
+      "RU0008943394",
+      "RU0009046700"
+    ],
+    "title_sha": "7ffdd4d57bccae2f91c6703d0075ddfee72100bf2227fb763724e1a45c46fe35",
+    "div": true,
+    "dvca": false,
+    "sha256": "799af09cd12dc94db65dc2fa65f2c29dc2fd5a5db0dfe792acf4a092d7dc671f"
+  },
+  {
+    "dt": "2021-08-17T13:24:57",
+    "id": 72948,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "9fb739eda32d2ba770fc80a08cbe2ae6d0d691f8b480ca51fe35cbecfdf3e6d8",
+    "div": false,
+    "dvca": false,
+    "sha256": "aa6752180867dd77b543fa8c16731fbc9b2598bc42fb359e94584018e8377347"
+  },
+  {
+    "dt": "2021-08-19T13:04:46",
+    "id": 72978,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "94e61d77eeca1235faf598c605de9ecc799acde52c0d4882bc42efb3d5b9305a"
+  },
+  {
+    "dt": "2021-08-19T13:04:47",
+    "id": 72979,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "5a22fa62cf94dcf3c9b3aa838970796a9e68d486aa220cb8d56bdcf6b4996b5c",
+    "div": true,
+    "dvca": false,
+    "sha256": "5243c944e7545901e4dd2ce348750f979cf7960927b8ac87e1e641c74ac46892"
+  },
+  {
+    "dt": "2021-08-19T21:39:43",
+    "id": 72991,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "8b6fa898910011fe7c2030ea8b7c2c039382c5a32a0de6a99478c16311dffd2e"
+  },
+  {
+    "dt": "2021-08-20T14:39:35",
+    "id": 73005,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "bdb0f985ebb329246fdfc6f11c5c7106031aa4540ec0764400e500e22d6f22e0"
+  },
+  {
+    "dt": "2021-08-27T09:55:02",
+    "id": 73062,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "2758fa082fd3503c8c01b697e1be32245a9f72f2ff95b84690f90770a602d062"
+  },
+  {
+    "dt": "2021-08-27T12:55:03",
+    "id": 73067,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "cc29fa514e554f7c40bcc7f4ce6c595b284f592ed33dcdf79dd6054ee9024a43"
+  },
+  {
+    "dt": "2021-08-27T17:35:04",
+    "id": 73072,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "04c3d6b37bc68e843d5520b639774b61349a38873d7b5aad57225368cc4fbfd9",
+    "div": false,
+    "dvca": false,
+    "sha256": "f76631e494f64dd3c9b933821b3135e8902d725618adec9f9016b8701ed2e106"
+  },
+  {
+    "dt": "2021-08-27T17:35:04",
+    "id": 73074,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "6cfc4cb144fa0b180880d8fa7334d30ffdbe2ae9b30d533368351f4a9b7ccc39"
+  },
+  {
+    "dt": "2021-08-27T21:50:00",
+    "id": 73080,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "6d6f70089c6cd7697d7ffbc2e57a87fba862fe5b257216ee02306608a33982a0"
+  },
+  {
+    "dt": "2021-08-30T18:30:01",
+    "id": 73093,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "1a6423d20fe39deba08d0c9dea7a3d3b72816c0f7994c9a60642fd038577e612"
+  },
+  {
+    "dt": "2021-08-30T18:35:00",
+    "id": 73094,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "aaa68ccb9a889efbe6efa305f1ea1c6c44a8c5c71344bc99dbaeae6f6d891b2f"
+  },
+  {
+    "dt": "2021-08-31T09:40:03",
+    "id": 73110,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "20f56f530b761eb3210aa83c21e6c42046f8015721dbd2755a2c529292415698",
+    "div": false,
+    "dvca": false,
+    "sha256": "d9a034d006579f7b9e31dffa8bc95f733b898bcbd7a73c6082ab3138efe78975"
+  },
+  {
+    "dt": "2021-08-31T09:50:03",
+    "id": 73112,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "f50b65e00ce3eb868d7868d8b6658a8e880ef67b630289965adff794ddabb415"
+  },
+  {
+    "dt": "2021-09-01T09:30:03",
+    "id": 73128,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "638fa33b05f6c38869ea388ac3631f450ff81b318d92f336fc55a78522479e2a"
+  },
+  {
+    "dt": "2021-09-01T09:40:02",
+    "id": 73129,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "20f56f530b761eb3210aa83c21e6c42046f8015721dbd2755a2c529292415698",
+    "div": false,
+    "dvca": false,
+    "sha256": "5fbb59e65ca675bf15438b9634a3438a363a96b7c25538eaca640b2fb24613a1"
+  },
+  {
+    "dt": "2021-09-02T17:35:01",
+    "id": 73148,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "20f56f530b761eb3210aa83c21e6c42046f8015721dbd2755a2c529292415698",
+    "div": false,
+    "dvca": false,
+    "sha256": "b699e74c97daf2bf8d904d67d57d74df05d0746fa478d738bcd24f931b27c684"
+  },
+  {
+    "dt": "2021-09-03T14:00:04",
+    "id": 73159,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "640102e7a405de9646853b8f48db5d15f9c2c755204deee29504f9b61fc60b45"
+  },
+  {
+    "dt": "2021-09-06T13:30:02",
+    "id": 73171,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "9aefd50deabf3e5c2eaa03f6ef16c38b232018eabc18f7c69d53f429e80a80da",
+    "div": false,
+    "dvca": false,
+    "sha256": "f50898e742a407c1beb36ce06dfc05a21d37fb86040f9db975208ca06a3f06ed"
+  },
+  {
+    "dt": "2021-09-06T21:49:58",
+    "id": 73177,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "60c823b95860ddc3fbb3b0e81e955128877a3e1ab94df739c85cf173fd343ba5"
+  },
+  {
+    "dt": "2021-09-06T21:49:58",
+    "id": 73178,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "20f56f530b761eb3210aa83c21e6c42046f8015721dbd2755a2c529292415698",
+    "div": false,
+    "dvca": false,
+    "sha256": "febf3af54ebb767594b74256aa6b59462e2a7396f40ebcfccff0bad79213c42f"
+  },
+  {
+    "dt": "2021-09-07T15:30:02",
+    "id": 73190,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "20f56f530b761eb3210aa83c21e6c42046f8015721dbd2755a2c529292415698",
+    "div": false,
+    "dvca": false,
+    "sha256": "6da05b7d62fd87a1399ebf0fba20b3a84040bab3791df3848dc6eaf9ce7746aa"
+  },
+  {
+    "dt": "2021-09-07T15:30:02",
+    "id": 73191,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "20cae36fcdafb6e70de5ee9537ca604b0af2e268580a743e5e14238b46abd42b"
+  },
+  {
+    "dt": "2021-09-07T21:44:57",
+    "id": 73196,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "04c3d6b37bc68e843d5520b639774b61349a38873d7b5aad57225368cc4fbfd9",
+    "div": false,
+    "dvca": false,
+    "sha256": "5a0ed5ff99ed5b67308da058a72bfdb199c35f5b2819300cbd39888fc8257859"
+  },
+  {
+    "dt": "2021-09-08T15:05:03",
+    "id": 73206,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "04c3d6b37bc68e843d5520b639774b61349a38873d7b5aad57225368cc4fbfd9",
+    "div": false,
+    "dvca": false,
+    "sha256": "5e2ea0df2f14960c087bcd62f08d6f7d1d7e7d9748d247e8d7a198c9ba828285"
+  },
+  {
+    "dt": "2021-09-13T14:10:03",
+    "id": 73254,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "f13ee9935a70b5eaa3772b197618cc9f2766aa9c20905dfb673020ecf6dd65b9",
+    "div": false,
+    "dvca": false,
+    "sha256": "2d78018b91a6732b41d6efb200892c601e27fe41d24b31e25d416107e16430b0"
+  },
+  {
+    "dt": "2021-09-14T12:25:02",
+    "id": 73267,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "aba83dad0dd56d2ddb6f2f7f4ab38afa439677b892c460316d4ace78daf5981c"
+  },
+  {
+    "dt": "2021-09-16T19:29:57",
+    "id": 73307,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "009cc08d48bce5da973e25e732d5c419c2b716f965863e3797327052249fc259"
+  },
+  {
+    "dt": "2021-09-16T19:34:57",
+    "id": 73308,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "e6a46d1b456b06d5e0717cfd53945720f9484fd9e57f7ffb2eebf5fedd0c15c6",
+    "div": false,
+    "dvca": false,
+    "sha256": "cf3d8a405784d9e13ec775311b98d8d759d4fe42c3756525b95dfb02f2db2446"
+  },
+  {
+    "dt": "2021-09-16T19:49:56",
+    "id": 73309,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "e6a46d1b456b06d5e0717cfd53945720f9484fd9e57f7ffb2eebf5fedd0c15c6",
+    "div": false,
+    "dvca": false,
+    "sha256": "f70f256437f81f6fde1ff3e08a6b3dc49cbb513ed573b48992db6e1a1c6778f0"
+  },
+  {
+    "dt": "2021-09-28T18:04:58",
+    "id": 73427,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "9b5e6c80a51a55506642b0b9164a8512479960b747282169d9855957480a7593"
+  },
+  {
+    "dt": "2021-09-30T16:44:59",
+    "id": 73458,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "d1798b9acbe61f63cc031229836e5096e021721310340366c4063a8a780d6962",
+    "div": false,
+    "dvca": false,
+    "sha256": "6dba58dbdf470301f1a877324cf8457d95d4f617f61c9f12d170014b904d5e62"
+  },
+  {
+    "dt": "2021-09-30T16:54:58",
+    "id": 73459,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "1063b81bfa4c13f4aff9f2d12bbedaae46470c707bc326b0fe62d0a1a8c6787e",
+    "div": false,
+    "dvca": false,
+    "sha256": "ff024a203b3bcdd6511aa86941125d4d0e1324c63ec5cef5c0200a94d9daaa27"
+  },
+  {
+    "dt": "2021-09-30T17:24:58",
+    "id": 73460,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "c69d6974883d1ebeb8cc922022f8ffdf4e69133e1fde65dcdbc8567869dccc65"
+  },
+  {
+    "dt": "2021-10-01T15:29:58",
+    "id": 73474,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "1063b81bfa4c13f4aff9f2d12bbedaae46470c707bc326b0fe62d0a1a8c6787e",
+    "div": false,
+    "dvca": false,
+    "sha256": "7562e2a7f9effae2039663e1ffa7f3fd6e85332906847ca3cbaf358e600b3ccb"
+  },
+  {
+    "dt": "2021-10-01T16:04:58",
+    "id": 73475,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "2378cee5b2ad1a8ae8f43c01a2c09e1d82c2cd660dd315918be06b94a3419b4f",
+    "div": false,
+    "dvca": false,
+    "sha256": "0e86252a650c842a3d667b3d471d2dd9de4f2a240394dff9147c5f1e2f260600"
+  },
+  {
+    "dt": "2021-10-01T17:34:59",
+    "id": 73476,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "5b23169b15d6b5712e6c0fed9cd991f84e32a1d021e98ea7755c3be527e05077"
+  },
+  {
+    "dt": "2021-10-01T17:39:59",
+    "id": 73477,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "ecc3e05463a1fd11da0a37f52a2d681d6c6fb41cb658a9b8016e8d436d55eba1"
+  },
+  {
+    "dt": "2021-10-01T19:04:59",
+    "id": 73478,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "fcbc99e262344b92d065f9250855709b32eb8a180927c9152bb6f13b0ca186a9",
+    "div": false,
+    "dvca": false,
+    "sha256": "a81cba305a21d7f1db4c788d9484cbb0b61f15731483f1b78278b12c4d2538eb"
+  },
+  {
+    "dt": "2021-10-01T20:04:58",
+    "id": 73481,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "a27aa28bc5f9ce0154905a90625cd258d1c87c5ade25cf060655671369ca1a41"
+  },
+  {
+    "dt": "2021-10-04T09:40:03",
+    "id": 73493,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "1063b81bfa4c13f4aff9f2d12bbedaae46470c707bc326b0fe62d0a1a8c6787e",
+    "div": false,
+    "dvca": false,
+    "sha256": "9bf5b08506aceb1108e2528e8f167dc16a47c043edb95b121070fa195d386e46"
+  },
+  {
+    "dt": "2021-10-07T11:35:02",
+    "id": 73536,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "b98c775227aa5c912fc56e4940b58e846792bc76b4a7ce17c700076be0dbabaa"
+  },
+  {
+    "dt": "2021-10-11T13:04:59",
+    "id": 73564,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "9567bac17dfbb881623772a518a82220145b9959e792303282bc223a2e7fcc2e"
+  },
+  {
+    "dt": "2021-10-11T17:54:58",
+    "id": 73572,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "a82be342015ad90a1ab086c4948531e837715916546c68f5c1eb4c0f972c7230"
+  },
+  {
+    "dt": "2021-10-12T17:04:58",
+    "id": 73578,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "513af9a4d6434664ffe1747b84434d7e6f3da080deae2e61e7e48e0a9a809322"
+  },
+  {
+    "dt": "2021-10-12T17:30:04",
+    "id": 73581,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "81c57f9aa66234527ef51372670ba7904fcf5f93f0c5cde1055b4cce86168448"
+  },
+  {
+    "dt": "2021-10-12T17:30:04",
+    "id": 73582,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "756aafc4cb6d3a5f0dcd2fc4a97a04d966f96d9e77da1d75e5d0cd8514080b4d"
+  },
+  {
+    "dt": "2021-10-12T19:24:58",
+    "id": 73585,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "bbd7f8d5833cb13bd1ec1d9a776d80a49ff95271c8b9c98afbd9d6e8351ad507"
+  },
+  {
+    "dt": "2021-10-12T19:24:59",
+    "id": 73586,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "d3277d4291a0af45adfe73c88c835f9218a8225f8c108398f49c124a78241f16"
+  },
+  {
+    "dt": "2021-10-13T16:39:59",
+    "id": 73593,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "ee5f48f8e27fdf08d825bc152281cf0adc4c0bab6ccf6ab7b5c4b8a80d5a5bbd",
+    "div": false,
+    "dvca": false,
+    "sha256": "2b2eef286c60272042014cf92966687fd137e357d8a6278a18ef20d2755caaa7"
+  },
+  {
+    "dt": "2021-10-13T18:04:59",
+    "id": 73594,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "049d990140ebd3d839904ddef9ea6b8fc58efb9095b475ec5f0b496957b920be"
+  },
+  {
+    "dt": "2021-10-20T16:30:03",
+    "id": 73661,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "9b731cf2051191b883258703aaba812cdcc59ba22aa11f400726669bbe54fd4d"
+  },
+  {
+    "dt": "2021-10-20T18:05:03",
+    "id": 73664,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "cba7f801766de5b82b3779401708127c0e170c5be3e503f66ed299e35699d953",
+    "div": false,
+    "dvca": false,
+    "sha256": "07d300ea97ccc3d62fddb2de8dc9c93edc2d4bcfb5ad0ab950839ecb8a014c6c"
+  },
+  {
+    "dt": "2021-10-22T11:50:02",
+    "id": 73696,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "cba7f801766de5b82b3779401708127c0e170c5be3e503f66ed299e35699d953",
+    "div": false,
+    "dvca": false,
+    "sha256": "aba82885f735f0e863bedd05408160688cc1dfced5a6e04b8b7d812283f2e542"
+  },
+  {
+    "dt": "2021-10-22T12:09:59",
+    "id": 73697,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "cba7f801766de5b82b3779401708127c0e170c5be3e503f66ed299e35699d953",
+    "div": false,
+    "dvca": false,
+    "sha256": "4bf18f105586efae81f0bf19160779b3fd2b4ffac2aa99dc71ea4f2a94ba28b4"
+  },
+  {
+    "dt": "2021-10-22T13:29:59",
+    "id": 73699,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "3e8da7df92b80b4d02da9d386299e7de42f8ae264bb883810bf93aa06e506618"
+  },
+  {
+    "dt": "2021-10-25T18:04:58",
+    "id": 73716,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "7ee4b8c20a14764c943af16cc35151d625244cf7db14a25cb12572d36aac92f3"
+  },
+  {
+    "dt": "2021-10-27T14:49:59",
+    "id": 73750,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "cfeb73c8cb88d0b24cc068e1565dc0ac5f5ab05418964b69942971701d4d2419"
+  },
+  {
+    "dt": "2021-10-28T20:55:12",
+    "id": 73777,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "1b64d1e0985d009e04e2dcee3b56628e2771aa8e464c32c9286f010881949b5a",
+    "div": false,
+    "dvca": false,
+    "sha256": "702afa5700f4b38a0a80dc89ddbf997a0d37ba655fc1475d9b35a019f1c738ae"
+  },
+  {
+    "dt": "2021-10-29T17:30:04",
+    "id": 73803,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "1b64d1e0985d009e04e2dcee3b56628e2771aa8e464c32c9286f010881949b5a",
+    "div": false,
+    "dvca": false,
+    "sha256": "6322dc5523c6d4b39b6c08b2363a16a5251fa14953e6e11580ca516f45c32f4d"
+  },
+  {
+    "dt": "2021-10-29T21:50:10",
+    "id": 73807,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "cba7f801766de5b82b3779401708127c0e170c5be3e503f66ed299e35699d953",
+    "div": false,
+    "dvca": false,
+    "sha256": "33baa773a36ff763584867920482a459c21506bb1acf35669e7ab7871c1935c5"
+  },
+  {
+    "dt": "2021-11-01T12:45:00",
+    "id": 73820,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "ee5f48f8e27fdf08d825bc152281cf0adc4c0bab6ccf6ab7b5c4b8a80d5a5bbd",
+    "div": false,
+    "dvca": false,
+    "sha256": "abd63ed9234926ab5ce8c15c6bdaa5579fa03996c5994ea11a0eff3f6e631c75"
+  },
+  {
+    "dt": "2021-11-01T12:49:59",
+    "id": 73821,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "96d3d45418a211becaee1e55b53c74c67c6cce629520687cdc6529af126e440d"
+  },
+  {
+    "dt": "2021-11-01T16:39:59",
+    "id": 73827,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "cba7f801766de5b82b3779401708127c0e170c5be3e503f66ed299e35699d953",
+    "div": false,
+    "dvca": false,
+    "sha256": "0b78a0f92a61914b104f76c348316d1ab30aeb97220c4d0325360c1bc6269eff"
+  },
+  {
+    "dt": "2021-11-02T18:04:58",
+    "id": 73849,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "2ea5a35a5c1ae949fc59112501740e747bdc9888366a361f9ed220790005fcc6"
+  },
+  {
+    "dt": "2021-11-08T14:09:59",
+    "id": 73901,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "1a176fee7bb53dfae4a7c7ec83ccd8c22c75184fc32c8586f5a7e0bd6050d9a7"
+  },
+  {
+    "dt": "2021-11-08T23:49:57",
+    "id": 73914,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "ee5f48f8e27fdf08d825bc152281cf0adc4c0bab6ccf6ab7b5c4b8a80d5a5bbd",
+    "div": false,
+    "dvca": false,
+    "sha256": "1e2a68146b11b7b5a6e67fdcd1db389f636cf37d76a43190ff661e11277aae1b"
+  },
+  {
+    "dt": "2021-11-09T10:55:03",
+    "id": 73930,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "ee5f48f8e27fdf08d825bc152281cf0adc4c0bab6ccf6ab7b5c4b8a80d5a5bbd",
+    "div": false,
+    "dvca": false,
+    "sha256": "e0a23677812c86890fda5d59312b3acdc2a0297647ca38db87ebeeabbdc02772"
+  },
+  {
+    "dt": "2021-11-11T12:34:59",
+    "id": 73963,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "9fb739eda32d2ba770fc80a08cbe2ae6d0d691f8b480ca51fe35cbecfdf3e6d8",
+    "div": false,
+    "dvca": false,
+    "sha256": "a6349336b763356a66d5420c5cf37d2c37b3d29a353adaadac8321583bf2b052"
+  },
+  {
+    "dt": "2021-11-12T11:45:00",
+    "id": 73976,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "326194c5ea3be0fcbdeb0861bb7480f4add7bf5e46439f7d273afd3c43814b9e"
+  },
+  {
+    "dt": "2021-11-12T16:59:58",
+    "id": 73982,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "9fb739eda32d2ba770fc80a08cbe2ae6d0d691f8b480ca51fe35cbecfdf3e6d8",
+    "div": false,
+    "dvca": false,
+    "sha256": "575395e20fe038c18c70d25f1ee5f2cc508ef594907350f1245bd56c1ae66d3e"
+  },
+  {
+    "dt": "2021-11-14T07:15:03",
+    "id": 73986,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "feffd8e392c45a3df7e568ddd7e54e4de8fc8c5e466d26605e454b26ab6c7eea"
+  },
+  {
+    "dt": "2021-11-15T16:49:58",
+    "id": 73993,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "a15668f80b8f53899dc1969d20b63b063043274ae887b7a0b05e9b603bb44b03",
+    "div": false,
+    "dvca": false,
+    "sha256": "58f34333db52f6f88c99cf73ffc6e8c08b893af4dded1a7f8b7b268c3289dcf6"
+  },
+  {
+    "dt": "2021-11-17T16:49:59",
+    "id": 74026,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "d132f02bb0d892c53ceed4a2d448d9b5edf1a06c88f58a96a611a7910a1c71c8",
+    "div": true,
+    "dvca": false,
+    "sha256": "5fcceab5ca4df3fd80e16b9e147c1214afb95332653161617071f89366ad5467"
+  },
+  {
+    "dt": "2021-11-18T14:40:02",
+    "id": 74036,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "4ad8fbbf3a1a5805c9f5d2d6b7724e8b808a86550eb327d37ef5e39c1fb45ad0"
+  },
+  {
+    "dt": "2021-11-22T09:55:04",
+    "id": 74077,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "126c1838a5a12a0b987544fa9543be83314272bad54daae5a4b9da8990628cb8",
+    "div": true,
+    "dvca": false,
+    "sha256": "c67b874f603022c7dd0539cbdb2e9f06631fd55291e92f31b46971d6e6ed5a62"
+  },
+  {
+    "dt": "2021-11-23T00:45:02",
+    "id": 74085,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "9fb739eda32d2ba770fc80a08cbe2ae6d0d691f8b480ca51fe35cbecfdf3e6d8",
+    "div": false,
+    "dvca": false,
+    "sha256": "02a257315a0ff2903e0f06da607f659fd8672f42bd3e033da4b1807038105537"
+  },
+  {
+    "dt": "2021-11-23T14:14:59",
+    "id": 74101,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "014fd1499ada0e2d21ddec2c93fe0dae5053ef140ec5711fe62da385e48cc632",
+    "div": false,
+    "dvca": false,
+    "sha256": "9db7bf5f57b27bb872a24144a4417ff1b5380be3841362dd915b3b0e7f760aee"
+  },
+  {
+    "dt": "2021-11-23T17:45:01",
+    "id": 74106,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "b37070004a4d4effe5507844d404d8c95ec324cc0d4ce6c7e6800dfe6fb1c665"
+  },
+  {
+    "dt": "2021-11-24T16:44:58",
+    "id": 74129,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "aba274d08e1594357c5a44afffbddb462bafe9b2f30544e462b0d04d27f6efcd"
+  },
+  {
+    "dt": "2021-11-25T17:04:59",
+    "id": 74147,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "title_sha": "014fd1499ada0e2d21ddec2c93fe0dae5053ef140ec5711fe62da385e48cc632",
+    "div": false,
+    "dvca": false,
+    "sha256": "b312c9e6b66be1d328166ce7e7f0328be28750686203a4601bfe349a2fa0c5b8"
+  },
+  {
+    "dt": "2021-11-26T12:10:00",
+    "id": 74176,
+    "symbols": [
+      "ALRS"
+    ],
+    "isin": [
+      "RU0007252813"
+    ],
+    "title_sha": "ec87feb4e8ed7480e0709e85f0677a5733571f304e68c787b2ab2bdc47728563",
+    "div": true,
+    "dvca": false,
+    "sha256": "02b1eacc64a9d61688ccad24db46c0267900563eddef67c6a9f9249224f34b37"
+  },
+  {
+    "dt": "2021-11-26T22:04:59",
+    "id": 74186,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "1b64d1e0985d009e04e2dcee3b56628e2771aa8e464c32c9286f010881949b5a",
+    "div": false,
+    "dvca": false,
+    "sha256": "810b66b5e0ca4a4fc0e526e54b91fa12048318eb877368a5838c437fced1596f"
+  },
+  {
+    "dt": "2021-11-29T11:50:11",
+    "id": 74200,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "feb0e9db8db4e384e543f0f0dea505eab0e644348450c7357ecef63f725cd4c0"
+  },
+  {
+    "dt": "2021-11-29T12:00:11",
+    "id": 74201,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "2af8385964f9c36564604218512d8c328d8e9a793ee2a7bb6ebedccd939350ce"
+  },
+  {
+    "dt": "2021-12-02T16:49:58",
+    "id": 74261,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "26992473130d5669865454406ac19c345988a870bd7b264cac7ed28d59aecbe1",
+    "div": false,
+    "dvca": false,
+    "sha256": "1c36d9d066d46bdfec03390a306f50912abdfb886524fe927cb5ee0e7bbebe07"
+  },
+  {
+    "dt": "2021-12-02T18:59:58",
+    "id": 74265,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "c15ebe7a5da5b4707995972b2157dec54938436a8426feacc4c6bee8ad4c9269"
+  },
+  {
+    "dt": "2021-12-03T09:45:04",
+    "id": 74276,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "26992473130d5669865454406ac19c345988a870bd7b264cac7ed28d59aecbe1",
+    "div": false,
+    "dvca": false,
+    "sha256": "e077a6256bc45f82a6063cf729d5ac46b2aa9fd405e8044353c9d14153e1ea02"
+  },
+  {
+    "dt": "2021-12-03T10:10:08",
+    "id": 74278,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "26992473130d5669865454406ac19c345988a870bd7b264cac7ed28d59aecbe1",
+    "div": false,
+    "dvca": false,
+    "sha256": "86b14d73a13612474dc524030064e20488228942280c354c56defc624b635aaf"
+  },
+  {
+    "dt": "2021-12-03T16:14:59",
+    "id": 74281,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "6e8c5e07777b7299c636f13cf3e92fac19c848ed68dcaa01556a67bb69149734"
+  },
+  {
+    "dt": "2021-12-05T07:15:08",
+    "id": 74289,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "1c21eae2a9f827878e6f5b2a73a6fa03ab09e7299e89723348deb18ba8a0c42d"
+  },
+  {
+    "dt": "2021-12-06T14:39:59",
+    "id": 74304,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "a170be17a81b08063342c086832e15a2f0463aac29a764fdf0d915b13dbad190",
+    "div": false,
+    "dvca": false,
+    "sha256": "1ac1a072852771b7b3654c435e1d0b34057c942055ba971e3456cf3339e166de"
+  },
+  {
+    "dt": "2021-12-13T18:00:09",
+    "id": 74423,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "e6a46d1b456b06d5e0717cfd53945720f9484fd9e57f7ffb2eebf5fedd0c15c6",
+    "div": false,
+    "dvca": false,
+    "sha256": "fc582d5a87b61e18783845a8311807fa5fccf57a411667d88acf14e932efed9a"
+  },
+  {
+    "dt": "2021-12-13T18:55:05",
+    "id": 74424,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "84485baf46cf4a10ba6c6897ab15e2cc013b048f8d8037665b4ddcfa63bed3da"
+  },
+  {
+    "dt": "2021-12-14T12:29:59",
+    "id": 74431,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "e6a46d1b456b06d5e0717cfd53945720f9484fd9e57f7ffb2eebf5fedd0c15c6",
+    "div": false,
+    "dvca": false,
+    "sha256": "292fc7facb839234c9b9448cb2f0c24b0123bc07443f0fb263a888843bb85d57"
+  },
+  {
+    "dt": "2021-12-20T15:24:58",
+    "id": 74506,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "f13ee9935a70b5eaa3772b197618cc9f2766aa9c20905dfb673020ecf6dd65b9",
+    "div": false,
+    "dvca": false,
+    "sha256": "afe9a4c3fed05c86b90b01896ec7b61ee8ca525757a3bedae0574d71d41d0408"
+  },
+  {
+    "dt": "2021-12-20T16:14:58",
+    "id": 74508,
+    "symbols": [
+      "MGNT"
+    ],
+    "isin": [
+      "RU000A0JKQU8"
+    ],
+    "title_sha": "0015a82208d95dbb329ac8f8711a8bf3f5e1e4d10f0e4bbf173dd312c5c6a644",
+    "div": true,
+    "dvca": false,
+    "sha256": "1f6c1ad21650dfed9ef6b39b5e25f064fd331e3aaf5c9e42c6cbec4be92cfbe0"
+  },
+  {
+    "dt": "2021-12-21T18:14:58",
+    "id": 74521,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "15b51acd60067575e3861e403aaf964459e5b92f01475fb75ff954e284080275",
+    "div": false,
+    "dvca": false,
+    "sha256": "ef4e08ab89545f29b17d7a3e47e7093189c6e7b5acd4f9c1c68ce2a2e91794d0"
+  },
+  {
+    "dt": "2021-12-22T12:15:03",
+    "id": 74536,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "739e14cf861932b19ece2263406074a8f77a01ef06b86623378ebf7a75b90796"
+  },
+  {
+    "dt": "2021-12-22T15:40:03",
+    "id": 74540,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "287665765baf9a2456184447571c12af7ce786bace7f828f7a76d35e034e3eb4"
+  },
+  {
+    "dt": "2021-12-22T15:45:03",
+    "id": 74541,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "5423fa840a07e965f9ab34a0731d0b0a31964b8dcfee6acc660eb81f9c6ec751"
+  },
+  {
+    "dt": "2021-12-22T21:45:06",
+    "id": 74547,
+    "symbols": [
+      "PHOR"
+    ],
+    "isin": [
+      "RU000A0JRKT8"
+    ],
+    "title_sha": "1edb85c0fd7d8dbcea83f46db2989d554666011130a1cb04d197cdf7963fef36",
+    "div": true,
+    "dvca": false,
+    "sha256": "25dcea65d942e5e883dae227139206d04a83bdc53dde9aed859d7b2cab3d01ac"
+  },
+  {
+    "dt": "2021-12-24T18:44:58",
+    "id": 74576,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "15b51acd60067575e3861e403aaf964459e5b92f01475fb75ff954e284080275",
+    "div": false,
+    "dvca": false,
+    "sha256": "8f1601ec7e2299e228579f8876469f41b096b50371205e0e39cecbea324bf2a6"
+  },
+  {
+    "dt": "2021-12-29T17:23:35",
+    "id": 74597,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "32b6819b16cb6cbc54a0f1c2a271e775d1739d379f1dc4efa09d24ea14fd341c"
+  },
+  {
+    "dt": "2021-12-29T18:25:21",
+    "id": 74633,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "6ee9ac720aab842e67bc634d27cadc25f52faaa003120b8fd0d5e3b05ff0be70",
+    "div": true,
+    "dvca": false,
+    "sha256": "ecc67f2a4461d53757461a78a87742173e171b5445e60648cbf387117fd403e8"
+  },
+  {
+    "dt": "2021-12-30T12:50:03",
+    "id": 74656,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0009033591"
+    ],
+    "title_sha": "1063b81bfa4c13f4aff9f2d12bbedaae46470c707bc326b0fe62d0a1a8c6787e",
+    "div": false,
+    "dvca": false,
+    "sha256": "6b0484a5fe41905a67d0bdc7c2035d39ee808206c0f369b404b4435528ca9b08"
+  },
+  {
+    "dt": "2021-12-30T14:30:06",
+    "id": 74657,
+    "symbols": [
+      "TATN"
+    ],
+    "isin": [
+      "RU0006944147"
+    ],
+    "title_sha": "7fa1a9b9fac7a3546bf182c9ee765918773d96d4a0fe779944a2635daba6a3fd",
+    "div": true,
+    "dvca": false,
+    "sha256": "3e46d5d9cc8263c73b6eb475acd6d6ce0ff278746d13a0d20aca6547160fbfe9"
+  }
+]
