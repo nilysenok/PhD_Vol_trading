@@ -1,0 +1,180 @@
+"""K534. Persistence of turnover displacement beyond contemporaneous amplitude."""
+from functools import lru_cache
+import sys
+import subprocess
+import numpy as np
+import pandas as pd
+from . import flow530 as flow, krug528_530 as day
+from .krug513_515 import KEY,HS,VAL,K,ENDS,ROOT,warmup,source,run,forecast,boundary
+
+SIGNALS = ['elapsed','exit_excess','dominance']
+FEATURES = ['B','speed','transport']+SIGNALS
+
+
+def preflight():
+    paths = ['pool513','day528','flow530','duration531']
+    subprocess.run([sys.executable,'-m','pytest','-q',
+        *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
+
+
+def spells(active):
+    size = len(active)
+    npairs,exits = np.zeros(size+1),np.zeros(size+1)
+    elapsed = np.full(size,np.nan)
+    excess = elapsed.copy()
+    age = total = events = 0
+    for i,flag in enumerate(active):
+        if not np.isfinite(flag):
+            age = 0
+            continue
+        if age:
+            npairs[age] += 1
+            total += 1
+            if not flag:
+                exits[age] += 1
+                events += 1
+        age = age+1 if flag else 0
+        elapsed[i] = age/(1+age)
+        p = (events+1)/(total+2)
+        excess[i] = (exits[age]+22*p)/(npairs[age]+22)-p if age else 0.
+    return elapsed,excess
+
+
+def shifted_state(m):
+    ref = m.shift().rolling(22).median()
+    return m.gt(ref).astype(float).where(m.notna()&ref.notna())
+
+
+def history(m):
+    elapsed,exit_excess = spells(shifted_state(m).to_numpy())
+    rows = m.rolling(22)
+    mass = rows.sum()
+    concentration = rows.max()/mass.where(mass>0,1.)
+    return np.column_stack((elapsed,exit_excess,concentration))
+
+
+@lru_cache(None)
+def checked(end):
+    x,z,inputs = flow.prepare(end)
+    sha = pd.read_csv(ROOT/'deep_530/sources.csv')
+    pd.testing.assert_frame_equal(pd.DataFrame(inputs),sha[sha.end.eq(end)].reset_index(drop=True))
+    return x,z
+
+
+@lru_cache(None)
+def prepare(end):
+    x,z = checked(end)
+    x = x.copy()
+    x[SIGNALS] = np.nan
+    for t,b in x.groupby('ticker'):
+        x.loc[b.index,SIGNALS] = history(b.transport)
+    z = z.merge(x[KEY+SIGNALS],on=KEY,validate='many_to_one')
+    return x,z,None
+
+
+def baseline(q,h,stat,delta=0.,a=0.,b=0.,slope=0.,gamma=0.):
+    x = q.speed.to_numpy()
+    c = q.B.to_numpy()*stat*np.exp(delta*x)
+    residual = q.transport.to_numpy()-b-slope*(x-a)
+    return c,c*np.exp(gamma*np.nan_to_num(residual,nan=0.))
+
+
+def base_fit(g,stat):
+    x = g.speed.to_numpy()
+    r = g.y.to_numpy()/(g.B.to_numpy()*stat)
+    delta = flow.coefficient(x,r)
+    amp = flow.estimate(x,r*np.exp(-delta*x),g.transport.to_numpy())
+    return (stat,delta,*amp[:-1])
+
+
+def estimate(w,m,r):
+    ok = np.isfinite(w).all(1)&np.isfinite(m)
+    if not ok.any():
+        return np.zeros(w.shape[1]),0.,np.zeros(w.shape[1]),0.,0
+    x,y = w[ok],m[ok]
+    a,b = x.mean(0),y.mean()
+    z = x-a
+    slope = np.linalg.solve(np.einsum("ni,nj->ij",z,z)+22*np.eye(z.shape[1]),np.einsum("ni,n->i",z,y-b))
+    u = y-b-np.einsum("ni,i->n",z,slope)
+    return a,b,slope,flow.coefficient(u,r[ok]),len(x)
+
+
+def predict(w,m,pars):
+    a,b,slope,gamma,n = pars
+    z = m-b-np.einsum("ni,i->n",w-a,slope)
+    ok = np.isfinite(z)
+    shift = np.where(ok,gamma*z,0.)
+    return shift,dict(n=n,gamma=gamma,available=int(ok.sum()),changed=int((abs(shift)>1.e-12).sum()))
+
+
+def fit(data,cut):
+    model = day.fit(data,cut)
+    z = data[1]
+    result = {}
+    for (h,t),g in z[(z.tp<cut)&~z.drop_train].groupby(['h','ticker']):
+        p = base_fit(g,model[h].loc[t,22])
+        r = g.y.to_numpy()/baseline(g,h,*p)[1]
+        w = g[['speed','transport']].to_numpy()
+        result[h,t] = p,[estimate(w,g[m].to_numpy(),r) for m in SIGNALS]
+    return model,result
+
+
+def adjust(q,h,model):
+    stat,params = model
+    v = pd.DataFrame(index=q.index,columns=[0,'v0',*K,*[f'd{k}' for k in K]],dtype=float)
+    details = []
+    for t,g in q.groupby('ticker'):
+        w = g[['speed','transport']].to_numpy()
+        if (h,t) in params:
+            p,par = params[h,t]
+        else:
+            p,par = (stat[h].loc[t,22],),[estimate(w[:0],w[:0,0],w[:0,0])]*3
+        c,d = baseline(g,h,*p)
+        v.loc[g.index,0] = c
+        v.loc[g.index,'v0'] = c
+        for k,m,theta in zip(K,SIGNALS,par):
+            shift,info = predict(w,g[m].to_numpy(),theta)
+            v.loc[g.index,k] = d*np.exp(shift)
+            v.loc[g.index,f'd{k}'] = d
+            details.append(dict(h=h,ticker=t,k=k,**info))
+    return v,details
+
+
+def engine(n):
+    if n!=531:
+        raise ValueError(n)
+    return sys.modules[__name__]
+
+
+@lru_cache(maxsize=48)
+def train(n,period,b):
+    e = engine(n)
+    return e.fit(e.prepare(ENDS[period]),boundary(period,b))
+
+
+def calculate(base,period,h,n):
+    p = source(period,h)
+    pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
+    e = engine(n)
+    x = e.prepare(ENDS[period])[0]
+    q = p[KEY].merge(x[KEY+e.FEATURES],on=KEY,how='left',validate='one_to_one')
+    pd.testing.assert_frame_equal(q[KEY],p[KEY])
+    v = pd.DataFrame(index=q.index,columns=list(K),dtype=float)
+    for b,g in q.groupby(q.date.dt.to_period('Q')):
+        v.loc[g.index] = e.adjust(g,h,train(n,period,b))[0][list(K)]
+    if not (np.isfinite(v[q.B.notna()])&v[q.B.notna()].gt(0)).all(axis=None):
+        raise ValueError('invalid forecast')
+    return forecast(p,v,n)
+
+
+def execute(n,check):
+    for name in ('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md',*getattr(engine(n),'EXTRA',())):
+        path = ROOT/f'early_{n}'/name
+        if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
+            raise ValueError('early validation')
+    run(n,check,[f'P{k}' for k in K],calculate,'время участия и риск, после full и 2019')
+
+
+if __name__=='__main__':
+    preflight()
+    day.early(531,engine(531),'--check' in sys.argv)
