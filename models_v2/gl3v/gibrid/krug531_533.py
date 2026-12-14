@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==544:
+        from . import shrink544
+        return shrink544
     if n==543:
         from . import krug543_545
         return krug543_545

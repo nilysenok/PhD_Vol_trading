@@ -12,7 +12,7 @@ FEATURES = ['B',*edge.COMMON,'edge','episode']
 
 
 def preflight():
-    paths = ['pool513','day528','flow530','duration531','edge541','precision541','scale543']
+    paths = ['pool513','day528','flow530','duration531','edge541','precision541','scale543','shrink544']
     subprocess.run([sys.executable,'-m','pytest','-q',
         *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
 
