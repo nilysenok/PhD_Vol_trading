@@ -15,3 +15,12 @@ def test_synthetic():
      else:raise AssertionError
     assert len(list(sources()))==19
     assert re.fullmatch(MASK,'prosmotry_c99_grid_S5.csv') and not re.fullmatch(MASK,'prosmotry_proverki.csv')
+
+
+def test_quarantine():
+    from revision_index_author02 import HEADER,parse
+    import io
+    records = io.StringIO(','.join(HEADER)+'\n1,x,0,,,1,2,3\n\n2,x,0\n3,x,0,,,1,2,3,z\n')
+    bad = []
+    assert parse(records,bad=bad)==[3,1]
+    assert bad==[[4,3],[5,9]]

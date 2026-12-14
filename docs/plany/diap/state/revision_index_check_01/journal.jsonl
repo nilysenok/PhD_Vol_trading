@@ -1,0 +1,2 @@
+{"protocol_sha256":"66864939d941e930b0e1816e62eda8d8702f33bd1e62d0afc5866b448e3cd056","source_git":"f8255e54bc48d2f47d2fc1f81bffdd4f05f138f3","source_sha256":"b6c0869b03f071df6fa80994bd4b25d4795896a5d95452b0f95934c022a2b889","status":"START","synthetic_sha256":"abd8b782fa094ff06acfdfceced14fa69e62b7aad13b919eb7d68d961d148489","utc":"2026-12-14T19:10:12.104840+00:00"}
+{"reason":"Strict index pass rejected input; no field values disclosed","status":"ERROR","type":"ValueError","utc":"2026-12-14T19:10:12.195282+00:00"}
