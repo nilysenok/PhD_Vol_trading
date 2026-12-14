@@ -1,0 +1,17 @@
+PASS 392 full 1
+PASS 392 T2019 1
+PASS 392 extended 1
+PASS 392 full 5
+PASS 392 T2019 5
+PASS 392 extended 5
+PASS 392 full 22
+PASS 392 T2019 22
+PASS 392 extended 22
+392 36 registered metrics; 18 opening rows: PASS
+392 19553118 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+392 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+392 h1 RMSE compared with all3 original108 rows on identical keys PASS
+392 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+392 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+392 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+392 CHANNELS: fixed b1,mean|x|=mean|x*b|,x1 zero,all3h PASS

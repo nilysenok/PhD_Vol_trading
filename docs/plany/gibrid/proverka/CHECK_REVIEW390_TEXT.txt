@@ -1,0 +1,2 @@
+PASS already-published review/SVOD claims [{'h': 1, 'within_date_share': 78.24549875068426, 'minimum_paper_scale': 0.2214834520292388}, {'h': 5, 'within_date_share': 70.29682092838821, 'minimum_paper_scale': 0.310028658916639}, {'h': 22, 'within_date_share': 66.03415146135383, 'minimum_paper_scale': 0.3597094615999084}] without_single 0.32778000847459954 SVOD720/713,516/720/0,698/0,improve_all3at370; h22month4/ticker6
+Bibliography not certified; no new model/loss decomposition

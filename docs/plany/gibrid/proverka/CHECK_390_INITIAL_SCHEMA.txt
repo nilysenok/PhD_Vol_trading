@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi390_392.py", line 79, in <module>
+    for n in args.n:audit(n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi390_392.py", line 71, in audit
+    require_gate(n);metrics.audit(n,predict=forecasts,rules=RULES[n],extra_columns=(BASE,'x1','x2','x3','b1','b2','b3','normal','prob','sizeJ','normal0','prob0','sizeJ0','B','gC','gP','gS'))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 90, in audit
+    predicted=predict(period,h,n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi390_392.py", line 46, in forecasts
+    np.testing.assert_array_equal(base.phase,prior.phase)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 6321, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'DataFrame' object has no attribute 'phase'

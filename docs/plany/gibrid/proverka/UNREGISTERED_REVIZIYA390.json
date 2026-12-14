@@ -1,0 +1,16 @@
+{
+  "status": "EXECUTED_WITHOUT_SEPARATE_CARD_NOT_USED",
+  "script": "reviziya390.py",
+  "outputs": [
+    "CHECK_REVIZIYA390.txt",
+    "REVIZIYA390_JUMP_GROUPS.csv",
+    "REVIZIYA390_SUMMARY.csv"
+  ],
+  "code_written_before_execution": true,
+  "separate_card": false,
+  "launched_before_parent_reminder": true,
+  "numeric_outputs_not_opened_by_reviewer": true,
+  "use_for_selection": false,
+  "use_for_numeric_critique": false,
+  "note": "Preserve artifacts and record exception in journal; continue only card-specified background/review checks"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "commit": "d22d2ee83",
+  "card_sha256": "91adb0ae80eefea1b3039c188217f946488b5984abdda4a607c2b55f39e7b3fb",
+  "tests": 6,
+  "independent_implementation_and_tests_before_author_read": true,
+  "fixed_k": 22,
+  "rule_semantics": {
+    "P5": "frequency",
+    "P22": "joint",
+    "P63": "severity"
+  },
+  "gate": "individual REZ required"
+}
