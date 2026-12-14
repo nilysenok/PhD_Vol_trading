@@ -21,3 +21,5 @@ G1–3 PASS, только синтетика после 8e4d9fa79. Проекц�
     f85438df62e07f73a9d1d4c5c6878bd1e493c49ac0649aceb050e34252247a4d  tests/diap/test_revision_support_author.py
 
 G4 PENDING. Реальные публикации не открывались.
+
+G4 закрыт root после freeze. См. revision_support_GATES.md.
