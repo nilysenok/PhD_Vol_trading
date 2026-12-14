@@ -1,0 +1,19 @@
+rule,h,period,card,new_qlike,diagnostic
+H514_P5,1,full,D0,0,DM decomposition and circular bootstrap
+H514_P5,1,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P5,5,full,D0,0,DM decomposition and circular bootstrap
+H514_P5,5,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P5,22,full,D0,0,DM decomposition and circular bootstrap
+H514_P5,22,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P22,1,full,D0,0,DM decomposition and circular bootstrap
+H514_P22,1,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P22,5,full,D0,0,DM decomposition and circular bootstrap
+H514_P22,5,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P22,22,full,D0,0,DM decomposition and circular bootstrap
+H514_P22,22,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P63,1,full,D0,0,DM decomposition and circular bootstrap
+H514_P63,1,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P63,5,full,D0,0,DM decomposition and circular bootstrap
+H514_P63,5,full_bez2022,D0,0,DM decomposition and circular bootstrap
+H514_P63,22,full,D0,0,DM decomposition and circular bootstrap
+H514_P63,22,full_bez2022,D0,0,DM decomposition and circular bootstrap
