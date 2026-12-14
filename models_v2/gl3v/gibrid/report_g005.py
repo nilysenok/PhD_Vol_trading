@@ -58,7 +58,7 @@ def accounting(first):
 def render(first):
     last = first+2
     intro = (ROOT/f'SVODKA_{first}_{last}.md').read_text().strip()
-    gates = pd.DataFrame([r for n in range(first,last+1) for r in summary(n)])
+    gates = pd.DataFrame([r for n in range(first+int(first==501),last+1) for r in summary(n)])
     parts = [f'# Круги {first}–{last}\n',intro,accounting(first)]
     rows = ['Правило        Лучше    Цели   Планки 0 1 2 3']
     for r in gates.itertuples():
@@ -78,7 +78,7 @@ def render(first):
 к трём горизонтам и девяти парам с закрытыми моделями.
 В последних столбцах исходные p без 2022 и для продления.
 Они не корректируют перебор семейств за все круги.""")
-    return '\n\n'.join(parts+[details(n) for n in range(first,last+1)]).rstrip()+'\n'
+    return '\n\n'.join(parts+[details(n) for n in range(first+int(first==501),last+1)]).rstrip()+'\n'
 
 
 def main():

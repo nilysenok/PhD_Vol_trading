@@ -21,7 +21,7 @@ def report(n,check):
     if n<141 or not card_path(n).exists():
         raise ValueError(n)
     last = n+2
-    for i in range(n,last+1):
+    for i in range(n+int(n==501),last+1):
         d = ROOT/f'krug_{i}'
         for key in ('REZ','DM_BENCHMARKS','BASELINE_COMPARISON','ZNACH'):
             if not (d/f'{key}.csv').exists():
@@ -30,7 +30,7 @@ def report(n,check):
         openings = pd.read_csv(d/f'OTKRYTIYA_k{i}.csv')
         if len(attempts)!=36 or len(openings)!=18:
             raise ValueError('Нарушена регистрация')
-    for i in range(n,last+1):
+    for i in range(n+int(n==501),last+1):
         d = ROOT/f'krug_{i}'
         save(d/'OTCHET.md',f'# Круг {i}\n\n'+details(i),check)
         msg = f"""# После круга {i}
@@ -41,6 +41,8 @@ def report(n,check):
 Сверка серии — python3 -m models_v2.gl3v.gibrid.round_batch {n} --check
 Независимый вердикт ведётся в proverka отдельно.
 """
+        if i>=502:
+            msg = msg.replace(f'{n} --check', f'{n} --only {i} --check')
         if i in (499,500):
             msg += f'Повтор по K502R_503R.md. Первичный расчёт в initial{i}.\n'
         if i==439:
