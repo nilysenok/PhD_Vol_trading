@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r3/audit_val.py", line 68, in <module>
+    registry=pd.read_csv(target/'registry.csv');assert len(registry)==13
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r3/audit_val.py", line 46, in independent
+    queryq=query.loc[query.date.dt.quarter.eq(q)].reset_index(drop=True);baseline=predict(queryq,history);cut=history.loc[history.date.lt(tau)&history.tp.lt(tau)].reset_index(drop=True);pd.testing.assert_frame_equal(baseline,predict(queryq,cut),check_exact=True);changed=history.copy();changed.loc[~(changed.date.lt(tau)&changed.tp.lt(tau)),'rv']=99999.;pd.testing.assert_frame_equal(baseline,predict(queryq,changed),check_exact=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r3/independent.py", line 26, in predict
+    parent=[v for v,st in zip(rows,state) if st[0]==s];child=[v for v,st in zip(rows,state) if st==(s,a)];N0,S0,n0,r0=stats(parent,row.ticker);N1,S1,n1,r1=stats(child,row.ticker);assert N1<=N0 and n1<=n0
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r3/independent.py", line 13, in stats
+    values=[frac(row.rv)/frac(row.F) for row in rows];own=[v for row,v in zip(rows,values) if row.ticker==paper];return len(values),sum(values,Fraction(0)),len(own),sum(own,Fraction(0))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 358, in forward
+    return monomorphic_operator(a, b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 386, in _add
+    return Fraction(a.numerator * db + b.numerator * da,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 158, in __new__
+    g = math.gcd(numerator, denominator)
+KeyboardInterrupt

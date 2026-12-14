@@ -1,0 +1,11 @@
+INDEPENDENT PASS rows 2924 D0 matches R2A exactly; 3 physical prefix/mutation checks
+AUTHOR PASS exact columns 20 numeric columns 11 max_relative 0.0 aggregate_cells 120 max_absolute 2.220446049250313e-16
+TESTS PASS 10 contrasts; REGISTRY PASS 13 scores
+OUTPUT SHA256 8c68aa9382b24f14a7c38aaa23bf27eea5c2e1fe8516ad107d63e5f6bd561fb3
+criterion contrast      gain  positive_quarters  passed_component  passed
+        A   D0_P00  0.000071                  2              True    True
+        A    F_P00  0.002334                  2              True    True
+        A    G_P00  0.005069                  3              True    True
+        B  P00_P10 -0.000025                  2             False   False
+        B   W0_P10 -0.000168                  2             False   False
+        D  P00_P01  0.010335                  3              True    True

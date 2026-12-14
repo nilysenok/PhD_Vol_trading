@@ -1,0 +1,7 @@
+criterion,contrast,gain,positive_quarters,passed_component,passed
+A,D0_P00,7.123425852060435e-05,2,True,True
+A,F_P00,0.0023336421178707712,2,True,True
+A,G_P00,0.005069168526497397,3,True,True
+B,P00_P10,-2.5168481800919758e-05,2,False,False
+B,W0_P10,-0.00016798508389105247,2,False,False
+D,P00_P01,0.010334974484919122,3,True,True

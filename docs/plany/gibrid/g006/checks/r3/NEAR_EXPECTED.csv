@@ -1,0 +1,2 @@
+ticker,date,F,G,f1,g1,f5,g5,quarter,s,a,N0,n0,N1,n1,m0,m1,mstar,P00,P01,P10,P11,W0,W1,D0,u,upper,lower,either,change0,change1
+A,2018-04-02,1.0,1.0,0.9999999999999998,1.0,1.0,1.0,2,0,-1,2,2,0,0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0,False,True,True,True,False
