@@ -1,0 +1,21 @@
+{"round": 506, "status": "PASS", "summaries": 18, "groups": 1704, "joint": 18, "scalar_comparisons": 14082, "maximum_difference": 4.551914400963142e-15, "diagnostic_openings": 0, "new_forecasts": 0}
+PASS all54 member variances; every undefined correlation iff a member is exactly constant
+period  h  k  round     variance  constant    max_daily      max_row
+  full 22  5    504 1.780003e-10     False 4.155428e-04 1.168585e-04
+  full 22  5    505 3.971946e-11     False 2.310429e-04 5.531730e-05
+  full 22  5    506 1.066733e-09     False 1.022014e-03 4.659669e-04
+  full 22 22    504 1.353291e-09     False 1.115921e-03 4.010597e-04
+  full 22 22    505 3.573609e-10     False 5.563397e-04 2.349048e-04
+  full 22 22    506 7.831216e-10     False 6.285433e-04 2.021870e-04
+  full 22 63    504 6.345493e-12     False 1.043607e-04 7.543481e-05
+  full 22 63    505 2.306166e-09     False 1.781204e-03 5.321047e-04
+  full 22 63    506 8.326565e-09     False 3.861033e-03 1.801184e-03
+ T2019 22  5    504 3.955124e-09     False 5.329629e-04 4.378458e-04
+ T2019 22  5    505 2.988642e-10     False 1.573415e-04 1.551928e-04
+ T2019 22  5    506 1.772301e-07     False 4.843893e-03 4.944036e-03
+ T2019 22 22    504 6.852536e-12     False 2.101652e-05 2.044456e-05
+ T2019 22 22    505 4.751943e-11     False 5.876481e-05 3.385122e-05
+ T2019 22 22    506 2.871398e-09     False 6.522092e-04 6.662707e-04
+ T2019 22 63    504 5.392605e-15     False 4.202052e-07 5.134492e-07
+ T2019 22 63    505 1.716977e-10     False 9.456577e-05 7.841391e-05
+ T2019 22 63    506 1.034779e-09     False 2.469367e-04 2.298441e-04

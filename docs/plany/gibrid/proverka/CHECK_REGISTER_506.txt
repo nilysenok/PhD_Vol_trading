@@ -1,0 +1,1 @@
+PASS50436+50536+50636=108 attempts,54 opening rows,+9/+9 pairs,+27/+27 values;cumulative21123,1847/1786,5561/5379
