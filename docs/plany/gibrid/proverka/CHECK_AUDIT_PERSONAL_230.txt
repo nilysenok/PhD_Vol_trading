@@ -1,0 +1,28 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal full 1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal full 5
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal full 22
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal T2019 1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal T2019 5
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal T2019 22
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal extended 1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal extended 5
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit_personal_230.py:35: PerformanceWarning: indexing past lexsort depth may impact performance.
+  own,total=describe(p);stored=papers.loc[(period,h)].sort_index()
+PASS personal extended 22
+PASS 1504086 weight/contribution comparisons, 9 summaries, 153 papers; max summary difference 1.1796119636642288e-16
