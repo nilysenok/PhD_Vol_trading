@@ -24,3 +24,45 @@ def test_future():
     b.loc[days[-1]:] = 0.
     p.loc[253,'rv'] = 9999.
     np.testing.assert_array_equal(x,levels(p,p,series(b,exposure),22,factor)[0])
+
+
+def test_sign_break():
+    from models_v2.gl3v.gibrid.krug510_512 import asymmetric
+    a = np.ones((24,17))
+    a[::2] *= -1
+    a[:,0] = 1.
+    np.testing.assert_allclose(asymmetric(a)[0],[0.,.5,1.])
+    a[:,1:9] *= -1
+    np.testing.assert_array_equal(asymmetric(a)[0],0.)
+    assert asymmetric(a[:23]) is None
+    x = asymmetric(np.random.default_rng(511).normal(size=(30,17)))
+    assert np.all(x>=0) and np.all(x[:,0]+x[:,2]<=1)
+
+
+def test_sign_cut():
+    from models_v2.gl3v.gibrid.krug510_512 import asymmetric,sign_memory
+    d = pd.date_range('2015-01-01',periods=255)
+    b = pd.DataFrame(np.random.default_rng(511).normal(size=(255*24,17)),
+        index=d.repeat(24)+pd.to_timedelta(np.tile(np.arange(24)*10,len(d)),unit='m'))
+    p = pd.DataFrame(dict(date=d,ticker=0,rv=np.arange(255)+1.))
+    def fit(b,a):
+        return levels(p.iloc[:253],a,series(b,asymmetric),22,sign_memory)
+    x,ok = fit(b,p)
+    assert ok.sum()==1 and ok[-1]
+    np.testing.assert_array_equal(fit(b[b.index<d[252]],p.iloc[:252])[0],x)
+    b.loc[d[252]:] *= -7
+    p.loc[252:,'rv'] *= 10
+    np.testing.assert_array_equal(fit(b,p)[0],x)
+
+
+def test_mechanism_ids(tmp_path):
+    import pytest
+    from models_v2.gl3v.gibrid.g006_guard import verify
+    rule = tmp_path/'K514_krug511.md'
+    rule.write_text('7. same')
+    with pytest.raises(ValueError):
+        verify(rule,511)
+    rule.write_text(''.join(f'{i}. mechanism: a, b, c.\n' for i in range(1,25)))
+    verify(rule,511)
+    with pytest.raises(ValueError):
+        verify(rule,512)

@@ -32,6 +32,25 @@ def exposure(y):
     return project(y,m)
 
 
+def asymmetric(y):
+    s = exposure(y)
+    if s is None:
+        return None
+    m = np.column_stack([np.delete(y,i,axis=1).mean(axis=1) for i in range(17)])
+    down = project(y,np.minimum(m,0.))
+    up = project(y,np.maximum(m,0.))
+    return np.column_stack([s,down,np.clip(up+down-s,0.,1.-s)])
+
+
+def sign_memory(y,s,w):
+    common,down,kink = np.moveaxis(s,2,0)
+    z = w*w/(w*w).sum()
+    def fast(a):
+        return (y*a*z+y*(1-a)*w).sum(axis=1)
+    return np.column_stack([fast(down),fast(kink),
+        (y*common*z+y*(1-common-kink)*w).sum(axis=1)+(y*kink).mean(axis=1)])
+
+
 def series(r,fn):
     if not r.index.is_unique or not r.index.is_monotonic_increasing or not r.columns.is_unique:
         raise ValueError('Даты и имена')
@@ -39,13 +58,13 @@ def series(r,fn):
     for d,frame in r.groupby(r.index.normalize()):
         s = fn(np.ascontiguousarray(frame.to_numpy()))
         if s is not None:
-            data[d] = s
+            data[d] = list(s)
     return pd.DataFrame.from_dict(data,orient='index',columns=r.columns)
 
 
 @lru_cache(None)
 def history(period,n):
-    return series(bars(period),{510:exposure}[n])
+    return series(bars(period),{510:exposure,511:asymmetric}[n])
 
 
 def factor(y,s,w):
@@ -72,14 +91,14 @@ def levels(p,a,d,h,fn):
             continue
         take = pos[keep,None]-1-np.arange(252)
         ok[ix] = True
-        out[ix] = fn(usable.to_numpy()[take],d.loc[usable.index,t].to_numpy()[take],kernel(h))
+        out[ix] = fn(usable.to_numpy()[take],np.stack(d.loc[usable.index,t].to_numpy())[take],kernel(h))
     return out,ok
 
 
 def calculate(base,period,h,n):
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
-    return predict(p,*levels(p,raw(ENDS[period]),history(period,n),h,{510:factor}[n]),n)
+    return predict(p,*levels(p,raw(ENDS[period]),history(period,n),h,{510:factor,511:sign_memory}[n]),n)
 
 
 def execute(n,check):

@@ -27,6 +27,9 @@ def guard(n,check,only=None):
         rule = ROOT/f'kartochki/K{only+3}_krug{only}.md'
         if not rule.read_bytes().strip() or git('show','HEAD:'+str(rule.relative_to(repo)))!=rule.read_bytes().strip():
             raise ValueError('Индивидуальная карточка')
+    if only is not None and only>=511:
+        from .g006_guard import verify
+        verify(rule,only)
     if n>=312 and not check:
         if only is None:
             raise ValueError('Нужен последовательный запуск')
