@@ -1,0 +1,26 @@
+validation base max 5.551115123125783e-17
+validation model max 2.220446049250313e-16
+validation delta max 2.220446049250313e-16
+validation control max 1.6653345369377348e-16
+PASS 162 validation
+diagnostics gamma max 3.3306690738754696e-16
+PASS 306 diagnostics
+PASS 34 spells
+T2019 1 5 external True quarters 8 12
+T2019 1 22 external True quarters 5 12
+T2019 1 63 external True quarters 10 12
+T2019 5 5 external True quarters 3 12
+T2019 5 22 external True quarters 9 12
+T2019 5 63 external False quarters 8 12
+T2019 22 5 external True quarters 2 12
+T2019 22 22 external True quarters 4 12
+T2019 22 63 external True quarters 6 12
+full 1 5 external True quarters 2 4
+full 1 22 external False quarters 2 4
+full 1 63 external True quarters 4 4
+full 5 5 external False quarters 1 4
+full 5 22 external True quarters 3 4
+full 5 63 external True quarters 3 4
+full 22 5 external False quarters 1 4
+full 22 22 external True quarters 2 4
+full 22 63 external True quarters 0 4
