@@ -1,0 +1,7 @@
+PASS 502 report 27 goal/fact/delta/status rows; 45 p/Holm cells; width<=60
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet502.py", line 47, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet502.py", line 43, in audit
+    for value,n in [(group('T2019','direction','down').dq,6),(group('T2019','month','2019-04').dq,5),(group('T2019','ticker','IRAO').dq,5),(group('T2019','state','0').dq,5),(-group('full','shock','many').dq,5),(group('full','shock','rest').dq,5),(-group('full','year','2022').dq,5),(group('full','year','2023').dq,5),((full.rmse-full.rmse0)*1e4,3),((full.mae-full.mae0)*1e4,3),(full.dm0-full.dm,3)]:assert token(value,n) in narrative,(value,n)
+AssertionError: (np.float64(0.009504639069251699), 5)

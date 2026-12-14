@@ -1,0 +1,10 @@
+502 forecasts PASS full 1
+502 forecasts PASS T2019 1
+502 forecasts PASS extended 1
+502 forecasts PASS full 5
+502 forecasts PASS T2019 5
+502 forecasts PASS extended 5
+502 forecasts PASS full 22
+502 forecasts PASS T2019 22
+502 forecasts PASS extended 22
+502 CHANNELS PASS

@@ -1,0 +1,9 @@
+{
+  "commit": "0a30a2ff8ba9494a60d0cc9f1d8141393998b745",
+  "path": "docs/plany/gibrid/kartochki/K505_krug502.md",
+  "sha256": "a9f04190ceb1bd483ebc15ea142403d412956122f1d1759a9cf311f0b25d313a",
+  "tests": "8 PASS before first real run",
+  "root_readiness": "502 individually approved; registries pending",
+  "source_features": "full 17 stock calendar before horizon validity filtering",
+  "final_readiness": "root separately confirmed502 registries and report; full audit complete"
+}

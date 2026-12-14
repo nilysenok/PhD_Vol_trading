@@ -1,0 +1,2 @@
+PASS 502 report 27 goal/fact/delta/status rows; 45 p/Holm cells; width<=60
+PASS 502 registered narrative: goals, channels, failure criterion, concentration, tails, DM and absolute errors; no new cuts
