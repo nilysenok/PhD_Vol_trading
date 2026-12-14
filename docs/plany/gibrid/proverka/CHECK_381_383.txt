@@ -1,0 +1,51 @@
+PASS 381 full 1
+PASS 381 T2019 1
+PASS 381 extended 1
+PASS 381 full 5
+PASS 381 T2019 5
+PASS 381 extended 5
+PASS 381 full 22
+PASS 381 T2019 22
+PASS 381 extended 22
+381 36 registered metrics; 18 opening rows: PASS
+381 12784731 comparisons; max 2.220446049250313e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+381 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+381 h1 RMSE compared with all3 original108 rows on identical keys PASS
+381 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+381 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+381 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 381 all3h mean(abs(x))/mean(abs(x*b)) before clipping
+PASS 382 full 1
+PASS 382 T2019 1
+PASS 382 extended 1
+PASS 382 full 5
+PASS 382 T2019 5
+PASS 382 extended 5
+PASS 382 full 22
+PASS 382 T2019 22
+PASS 382 extended 22
+382 36 registered metrics; 18 opening rows: PASS
+382 12784731 comparisons; max 8.881784197001252e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+382 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+382 h1 RMSE compared with all3 original108 rows on identical keys PASS
+382 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+382 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+382 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 382 all3h mean(abs(x))/mean(abs(x*b)) before clipping
+PASS 383 full 1
+PASS 383 T2019 1
+PASS 383 extended 1
+PASS 383 full 5
+PASS 383 T2019 5
+PASS 383 extended 5
+PASS 383 full 22
+PASS 383 T2019 22
+PASS 383 extended 22
+383 36 registered metrics; 18 opening rows: PASS
+383 12784731 comparisons; max 1.1102230246251565e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+383 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+383 h1 RMSE compared with all3 original108 rows on identical keys PASS
+383 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+383 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+383 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 383 all3h mean(abs(x))/mean(abs(x*b)) before clipping
