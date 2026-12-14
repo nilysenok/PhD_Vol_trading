@@ -133,7 +133,7 @@ def design(values,param):
 def subset(X,rule):
     return X[:,[*range(17),*(j+1 for j in PLANS[rule])]]
 
-def solve(q,context):
+def solve(q,context,first=None):
     values=q[FEATURES].to_numpy()
     par=np.array([standard(x) for x in values.T])
     T=design(values,par);center=T.mean(axis=0)
@@ -145,8 +145,8 @@ def solve(q,context):
     for name in PLANS:
         ix=subset(X,name)
         y=r
-        if EARLY_APPROVED and REPLAY:
-            rec0=known().loc[(*key,name)]
+        if first is not None or (EARLY_APPROVED and REPLAY):
+            rec0=(first if first is not None else known()).loc[(*key,name)]
             b=rec0[[f'b{j}' for j in range(ix.shape[1])]].to_numpy(dtype=float)
             pg=projected(ix,y,np.ones(len(y)),b)
             assert rec0.n==len(q)
@@ -185,7 +185,7 @@ SHADOW={}
 FAIL=[]
 COVER=[]
 
-def fit(p,cut):
+def fit(p,cut,first=None):
     base=earlier.legacy_fit(p,cut)
     eligible=p.tp.lt(cut)&p.B.gt(0)&p.rv.ge(0)&np.isfinite(p.rv)&p.h.gt(0)&~(p.ticker.eq('IRAO')&p.tp.eq(BAD))
     z=p[eligible&np.isfinite(p[FEATURES]).all(axis=1)]
@@ -197,7 +197,7 @@ def fit(p,cut):
             context=dict(cut=str(pd.Timestamp(cut).date()),h=h,ticker=t)
             key=(h,t);ids=grouped.get(key,[])
             counts[key]=len(ids)
-            if len(ids)>=22:active[key]=solve(z.iloc[ids],context)
+            if len(ids)>=22:active[key]=solve(z.iloc[ids],context,first)
             else:
                 for name in PLANS:COEF.append(dict(**context,model=name,n=len(ids)))
     return base,active,counts
@@ -270,9 +270,19 @@ BASE='H152_P22'
 
 
 @lru_cache(None)
+def certified_inputs(period):
+    assert FINAL_APPROVED and VERIFY
+    folder=ROOT/'proverka/fit_555'
+    source=pd.read_csv(folder/(period+'_sha.csv'))
+    data=pd.DataFrame(SOURCES)
+    pd.testing.assert_frame_equal(data[data.end.isin(source.end)].reset_index(drop=True),source,check_exact=True)
+    table=pd.read_csv(folder/(period+'.csv'),float_precision='round_trip')
+    return table.set_index(['cut','h','ticker','model'],verify_integrity=True).sort_index()
+
+@lru_cache(None)
 def registered_model(period,cutoff):
     assert FINAL_APPROVED and (ROOT/'krug_555/REZ.csv').is_file()
-    return fit(final_history(period)[1],cutoff)
+    return fit(final_history(period)[1],cutoff,certified_inputs(period) if VERIFY else None)
 
 
 def levels(raw,p,query,U,period):
@@ -366,7 +376,12 @@ def audit_final():
         for j in (1,2,3):rows.append(dict(h=h,channel=f'x{j}',mean_x=float(abs(p[f'x{j}']).mean()),mean_abs=float(abs(p[f'x{j}']*p[f'b{j}']).mean())))
     own=pd.DataFrame(rows).set_index(['h','channel']).sort_index();other=pd.read_csv(ROOT/'deep_555/CHANNELS.csv').set_index(['h','channel']).sort_index()
     pd.testing.assert_index_equal(own.index,other.index);np.testing.assert_allclose(own,other[['mean_x','mean_abs']],rtol=1e-12,atol=1e-14)
-    pd.DataFrame(NUMERICAL).to_csv(ROOT/'proverka/NUMERICS_555.csv',index=False)
+    raw=pd.DataFrame(NUMERICAL)
+    raw.to_csv(ROOT/'proverka/NUMERICS_RAW_555.csv',index=False)
+    ordered=raw.drop_duplicates()
+    assert len(ordered)==27 and not ordered.duplicated(['period','h','k']).any()
+    assert ordered.n.sum()==752043 and not FAIL
+    ordered.to_csv(ROOT/'proverka/NUMERICS_555.csv',index=False)
     pd.DataFrame(INPUTS).to_csv(ROOT/'proverka/INPUTS_555.csv',index=False)
     pd.DataFrame(CLOCK_SOURCES).to_csv(ROOT/'proverka/SOURCES_555.csv',index=False)
     pd.DataFrame(COMPONENT_SOURCES).to_csv(ROOT/'proverka/COMPONENT_SOURCES_555.csv',index=False)

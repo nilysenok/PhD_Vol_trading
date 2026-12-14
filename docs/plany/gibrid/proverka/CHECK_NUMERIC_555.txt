@@ -1,0 +1,6 @@
+INDEPENDENT
+max_dx           9.645063e-16
+max_dB           4.690692e-14
+max_dforecast    2.324529e-16
+dtype: float64
+PASS 54 raw calls, 27 distinct independent panel checks, 752043 positions, first pass identical

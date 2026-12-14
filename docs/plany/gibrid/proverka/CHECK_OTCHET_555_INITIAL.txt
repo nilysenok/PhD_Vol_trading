@@ -1,0 +1,7 @@
+Early PASS
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet555.py", line 41, in <module>
+    if period=='T2019':token(a.query('axis=="month" and key!="2019-12"').dq.sum(),6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet555.py", line 13, in token
+    assert f'{value:.{precision}f}'.replace('.',',') in text,(value,precision)
+AssertionError: (np.float64(0.0038815030418529), 6)
