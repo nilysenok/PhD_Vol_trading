@@ -22,3 +22,5 @@ G1–G4 PASS по коду и синтетике, G5 PENDING.
 Freeze SHA256
 - krugi/revision_hold_bound_author.py c111871bb965f0da8a98b7fdbf9d12544049cefb81de092528c20c420bab4fef
 - tests/diap/test_revision_hold_bound_author.py e26e5b08c38bf195e1001c2263a505a73c8c7c2801c2a146e7f2330eb507a3c2
+
+G5 закрыт root после freeze. См. revision_hold_bound_GATES.md.

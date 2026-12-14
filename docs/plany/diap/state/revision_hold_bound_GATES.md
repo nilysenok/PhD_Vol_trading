@@ -32,3 +32,16 @@ python3 -B docs/plany/diap/krugi/revision_hold_bound_{author,check}.py
 последовательно, только c3e3f547b. При двух завершённых публикациях
 сверка python3 -B docs/plany/diap/krugi/revision_hold_bound_compare.py.
 Не открывать других книг или областей.
+
+G3 выполнен по 20fb033a8. G4 PASS. Сверка публикаций через
+revision_hold_bound_compare.py. 4 START, 4 SUCCESS, Δ0 по всем
+группам, счётчикам и значениям, исходные значения в допуске.
+SHA256 result.json author/check
+```
+102e1ba5e03d3500c006d5b6baeb14e8a0b076c9801279d43ce3167ce730fcff
+977c93a724f2c72b7538b1651edb7d53f3f9af0300c1c52305b8f9debdc3e32e
+```
+G5 закрыт по krugi/revision_hold_bound_report.md. Пределы дней
+56.596872965361115 и 55.99961238601002 даже с запасом.
+Предел DD S5 −2.934848492696167. На этих покупках прекращаем
+HOLD до fit и торгового кода. Это структурное ограничение на R.
