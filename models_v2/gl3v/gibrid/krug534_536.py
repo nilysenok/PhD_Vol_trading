@@ -14,7 +14,7 @@ EXTRA = ('support.csv',)
 def preflight():
     spell.preflight()
     subprocess.run([sys.executable,'-m','pytest','-q',
-                    'tests/gl3v_gibrid/test_settled534.py'],check=True)
+                    'tests/gl3v_gibrid/test_settled534.py','tests/gl3v_gibrid/test_pairs535.py'],check=True)
 
 
 def settled(raw,g,queries):

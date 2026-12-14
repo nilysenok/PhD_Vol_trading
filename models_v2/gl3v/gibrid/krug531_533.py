@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==535:
+        from . import pairs535
+        return pairs535
     if n==534:
         from . import krug534_536
         return krug534_536
