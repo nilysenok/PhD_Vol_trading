@@ -48,8 +48,34 @@ stress gates. Всё аналитические bounds, ни support/fit/count �
 CHECK: complete→expert→counterexamples→clean reread; line count<=350.
 EXPECT: ясный future architecture verdict, root/fresh review/prereg
 перед code/count/fit/R, только2owned prose files.
-EVIDENCE: PASS four manual passes, design §10; финальный design282
+EVIDENCE: PASS first draft four manual passes, design §10; design282
 строки<=350. Проверены Own-T/availability/quota counterexamples,
 source-only novelty limits и prior/minimum distinction. Только два
 owned Markdown изменены; no code/count/fit/R/V или commits. Это
 готовность к fresh semantic review, НЕ card/prereg/code/execution GO.
+
+## Revision после fresh review — история сохраняется
+
+Original design282 SHA4e05e592cdf123a8602bf6d98ed1967dad1d13e8f3e4d3bc76d0d44a6ec9e50c;
+original GATES55 SHAd6f0daeb95d804e8d2b94951247e34a488d10621c84e07b31d1f93b55a94cf44.
+Fresh review183 SHAca29f4d66fbf8c43551c0a1e04889520d8216d92ad098d935bf0abc816fd3a67
+прочитан целиком: прежние author PASS не закрыли B1–B4, external NO_GO.
+Исправлены только два owned prose, без удаления истории/научного rescue.
+
+Four-pass revision CHECK: complete review→точные executable cases→
+loss/null/budget/epoch counterexamples→clean reread обновлённого текста.
+B1: exact tick² RETURN и squared ratio loss; unit paper aggregation,
+same mask, empty/COLD UNSUPPORTED, equality no improvement (§7).
+B2: train row j получает tuple(j+17)mod n, inference current(c,z=1),
+0/1/17/18 cases и per-ticker/whole-null no-power определены (§7).
+B3: PER ROLE/BOTH; central8/14, core22/26 с2 diagnostic callbacks,
+триггер survivor ДО teacher/cache reads; neighbours/secondparts46/50;
+112 bundle requests/role, no extra diagnostic fits. Остальные inherited
+admission stress loops требуют явного ledger FINAL card, не разрешены (§8).
+B4: date.toordinal Gregorian0001-01-01=1, Moscow date и exact17
+case-sensitive ASC mapping фиксированы до count (§2).
+C1/C2: H3 actual z=1/moment increment vsH1, selected canonical order,
+перекрывающиеся blocks не independent replications (§§2,5,7).
+Revision315lines<=350; own manual CHECK PASS. External re-review
+PENDING: не объявляем B1–B4 CLOSED или GO до отдельного reviewer.
+История/цели/guards/min1000/code/counts/labels/fit/R/V не менялись.

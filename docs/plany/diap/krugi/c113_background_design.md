@@ -36,8 +36,11 @@ H1/H2/H3 ниже проверяют разные переносимые сво�
 
 ## 2. Один PRE-DAY background clock, UNIQUE physical day
 
-Universe — прежние17 ticker ASC, индекс i=0…16. На Mon–Fri дату d
-до начала её торгов известны ordinal(d),i и постоянные clock sets:
+Universe — exact17 ticker FINAL110, case-sensitive ASC Unicode
+codepoint order, индекс i=0…16; эта mapping immutable в manifest.
+d — Moscow signal-date110. ordinal(d)=Python date.toordinal:
+proleptic Gregorian, 0001-01-01=1; не Unix epoch/номер торгового дня.
+На Mon–Fri дату d до её торгов известны ordinal(d),i и clock sets:
 S5 start slots11:00,11:10,…,17:40 (K=41);
 S6 start slots11:00,11:10,…,16:50 (K=36).
 k=(ordinal(d)+i)modK; scheduled signal start s=11:00+10k minutes,
@@ -60,6 +63,8 @@ BG ID=(BGv1,strategy,ticker,d,scheduled_s). Physical support key=(ticker,d)
 каждый вес1. Nrows=Nphysical; clones/несколькоclocks на день ERROR,
 не silentlydedup и не fractionally duplicated rows дляminimum.
 Нет native additions/oversampling и объединения S5+S6 ради1000.
+Selected order=(signal_time,ticker,BGID); canonical typed IDs,
+c — tuple4 strict integer bits, z — strict integer bit (bool не int).
 Сходные/перекрытые labels между датами/стратегиями зависимы;
 1000rawdays НЕ обещает effectiveN1000 или confidence/независимость.
 Pre-day schedule детерминирован, не равновероятный randomized sample.
@@ -154,8 +159,9 @@ H3/S5-3,S6-3: native/background domain interaction partial pooling.
 first breakout/zone transition несёт conditional effect сверх тех
 же cell snapshots; редкие совпадения native с PRESELECTED BGclock
 калибруют interaction с shared global prior. No new signal/tickerhead.
-КонтрпримерH1: одинаковые c/Y-global,но differentcurrent firstevent
-versus earlier-burned quota дают разные z-subgroup moments.
+При actual z=1 разность m_c1−m_c=(S_c1−n_c1*m_c)/(n_c1+100).
+При фиксированном m_c разные TRAIN c1 moments могут дать разное
+решение H3; current already-burned bar не actual native comparator.
 Если n_c1=0, H3=H1 по определению; это отсутствие идентификации,
 не доказательство event alpha. Не добавлять native labels/другойclock
 после обнаружения пустоты. Report inactive mechanism/duplicatecurve;
@@ -188,36 +194,53 @@ Clock rotation не обеспечивает exchangeability,униформно�
 BGsnapshots, frozen на native blocks2018–21/2019–21 соответственно.
 Если JanCOLD — diagnostic unsupported,не Julподмена/новыйfit.
 Те же snapshots уже входят в main schedule; дополнительныхfits0.
-На ВСЕХ defined executable NATIVE/B0 opportunities блока сравнить
-Y-squared loss m_c/m_c1 против same-snapshot m0, H2ratio loss против
-same-snapshot sumP0*ratio; не только выбранные actual trades.
+На ВСЕХ defined executable NATIVE/B0 opportunities блока, не только
+actual trades: unit eval weight1/paper, не macro17/active-day weighting.
+Единая маска closed finite wholeteacher/X4; undefined/unfilled/rightmark
+исключены с причиной, defined corrupt=>ERROR, не silent drop.
+L_Y(m)=sum_j(m(c_j)−Yticks_j)^2/n_eval: exact Fraction, ticks².
+H1 m=mc,H3 m=mc1,baseline=m0. No mixing raw Y and tick predictions.
+L_R(R)=sum_j(R(c_j)−rho_j)^2/n_eval, rho_j=W_j/A_j if A_j>0 else0;
+H2 R=Rc,baseline=sumP0*ratio; обе величины dimensionless Fractions.
 Каждый native label собственноеT/wholeB0/label_end; rightmark exclude,
 никакого переиспользования BGtarget при другомT или futurelabels вfit.
 Это диагностика переноса, не основной P loss/новый кандидат.
-Не называем перенос подтверждённым без улучшения нужногоnative loss
-на ОБОИХ blocks. Малый/нулевой native diagnostic N/uncertainty явно,
-не уверенное обобщение и не новый head сmin<1000.
+Empty ticker не добавляет нулевой loss; n_eval=0 либо JanCOLD =>
+UNSUPPORTED block, не pass/fail/equality. Strict smaller loss=>improved,
+equal=>no improvement. Нужны улучшения на ОБОИХ supported blocks:
+H1 vs m0; H2 RETURN vs m0 И ratio vs globalratio; H3 vs m0 И vsH1.
+Иначе transport/increment не confirmed; это descriptive attribution,
+НЕ новый primary gate. Blocks перекрываются, не независимые replicates
+или CI. Малый N/uncertainty явно; не новый head сmin<1000.
 
 Нелёрненные matched controls: B0 при том жеBGvaliditymask;
 constant backgroundm0 (H2такжеglobalratio). Mechanism-offH2/H3=H1,
 не отдельные reserve candidates. Fixed cyclic shift целогоinputtuple
-(c,z) поclosedtrain rows ВНУТРИ ticker/sortedphysicaldates сlag17
-(mod собственныйlength), targets/IDs/weights unchanged; refit только
+(c,z) поclosedtrain rows ВНУТРИ ticker/sortedphysicaldates:
+row j получает tuple row (j+17)mod n_i; targets/IDs/weights unchanged.
+При n_i=0 нет rows/modulo; n_i=1 или17mod n_i=0 => только этот
+ticker no-power, не весь null; n_i=18 => shift17. Refit только
 этогоnegativecontrol,same cutoffs. Это НЕ causal feature для торговли,
 а predeclared null; все rows доступны кfitcutoff,не future test rows.
-Если lag mod length=0, null вырожден; явно no-power, без смены lag.
+Inference всегда ORIGINAL current native(c,z=1), без permutation,
+future native labels или новых input rows. Joint/RETURN same mapping.
+Если все непустые ticker mappings identity, весь null no-power;
+иначе no-power раскрывается отдельно по каждому ticker, lag неизменен.
 Нельзя выбиратьlag/clock/λ по diagnostic loss. Старые20random controls
 дляfinancial gates остаются дополнительно,не заменяются этимshift.
 
 ## 8. Конечный бюджет, без claims actual N/runtime
 
+Все ceilings ниже PER ROLE; BOTH=2×, без shared labels/teacher/fit.
 Первая волна6science+2legacycontrols×4views=8callbacks/14books.
 Survivors only: до2B0matched+4constant books+6shifted science books;
-H2/H3mechanismoff=ужеH1. Верх20callbacks/26portfolio books,
-без neighbours/random/transfer/стрессов,учитываемых отдельно.
-Native transport labels: до2 counted diagnostics ВСЕГО, один на S5
-и один на S6, в role-owned caches; по2 lossblocks внутри каждого.
-Это не скрытый financial teacher/pre-run.
+H2/H3mechanismoff=ужеH1. Верх20 financial callbacks/26 books.
+Transport: ONLY если у стратегии есть central primary survivor,
+один diagnostic callback/strategy, оба blocks внутри: <=2/role,
+НЕ входят в20; core ledger <=22 callbacks/26 books PER ROLE,
+BOTH<=44/52. START ДО первого native teacher/label-cache read/loss.
+Нет survivor=>NOT_RUN/no attempt/no teacher; отдельное разрешение
+target reads всё равно обязательно. Это не hidden pre-run.
 Можно reuse qualified110 native wholepaper cache exact-ID/factSHA
 по своей роли, только после отдельногоразрешенияtarget reads;
 иначе отдельный заранееучтённый teacher. Не подменять им BGtrain.
@@ -232,6 +255,14 @@ same moments дляH1/H2/H3; no×3fits. NeighboursТОЛЬКОλ50/200,
 общийλ обоихshrink levels,толькоsurvivors:<=84unique genuine bundles.
 Shift controls centreλ100:<=28extra bundles =><=112total/role.
 Constant/transport snapshots reuse, дополнительныхfitsнет.
+Financial secondparts используют existing SAME annual bundles,
+не frozen diagnostic Jan model вместо inherited secondpart policy.
+<=12 secondpart callbacks/books (2×6); neighbours<=12 (2×6).
+Итого этот staged ledger<=46 callbacks/50 books PER ROLE (BOTH92/100),
+включая2 transport, но ДО random/transfer/robustness admission stage.
+Последний сохраняет inherited gates: отдельный prospective полный
+ledger/stress-loop budget в FINAL card ДО их запуска, не разрешён здесь;
+не притворяемся, что22/46 — upper всего последующего исследования.
 Это loose request bounds включаяCOLD,не measuredmodels/ETA.
 49RETURN buckets=1+16c+32cz;17joint buckets=1+16c,
 3RETURN count/sum и2joint updates/row, sparse support<=N.
@@ -279,4 +310,6 @@ Holdout02.03–10.11.2026 закрыт,вgl3-v/диссертацию ничег
    emptyz1,overlappinglabels/currentday/missingclock/undefinedfit.
 4. Clean reread:3differenthypotheses,49/17buckets/28-112requests,
    selecteddefinedERROR иoldgates unchanged; no support/alpha claims.
+Первый draft282 SHA4e05e592… сохранён в fresh review ca29f4d6…;
+исправлены B1–B4/C1/C2: loss/null/budget/epoch/attribution, без данных.
 Design только к freshreview,не finalcard/code/count/fit/R/V GO.
