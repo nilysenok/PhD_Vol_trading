@@ -13,7 +13,7 @@ COLUMNS = FEATURES[3:]+['observed','expected']
 
 
 def preflight():
-    paths = ['pool513','day528','flow530','mark533','clock532','settled534','chance537','depth538']
+    paths = ['pool513','day528','flow530','mark533','clock532','settled534','chance537','depth538','phase539']
     subprocess.run([sys.executable,'-m','pytest','-q',
         *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
 
