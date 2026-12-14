@@ -1,0 +1,4 @@
+period,source,columns,end_filter,n,first,last,sha256_normalized
+full,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,"date,close_RVI",2025-12-31,2917,2014-08-26,2025-12-30,1b86c6e009fe1d670258ef5c703c11e94892353a60a2544402e9543a0f2ee8ef
+T2019,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,"date,close_RVI",2019-12-31,1350,2014-08-26,2019-12-30,90cdd7f49b1228df95ba0140ce8665b95036879f13de83eaf7eef273f41a59c9
+extended,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,"date,close_RVI",2026-02-03,2944,2014-08-26,2026-02-03,98625b2d0a9b7ba6ed724294bdde71e084703348ac3e8e53c33d22b1454ebcad
