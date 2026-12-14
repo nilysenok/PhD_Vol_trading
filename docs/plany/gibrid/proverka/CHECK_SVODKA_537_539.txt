@@ -1,0 +1,7 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+PASS 537 observed<expected, h22 annual controls; 538 h1 controls and T2019 gain; 539 Brier/deltas/discrete bound/correlations/scenario
+PASS ledger22311,pairs1946/1885,numbers5858/5676; reserve160 and earlycontrols18 =>22489,pairs1946/1888,numbers5858/5679
+PASS no acceptance claim, sources08 inadmissible/status logs, registered comparison interpretation; no new forecasts or loss partitions
+PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all537–539numeric references bound to existing tables; no new forecasts
+
+exit_code=0
