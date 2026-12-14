@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "commit": "cb2c7dbf9",
+  "card_sha256": "63be549fc1ffb95304450cb15b28513981092b0b50a346069519614da781744f",
+  "independent_implementation_before_author_read": true,
+  "gate": "each individual REZ.csv required",
+  "tests": 8,
+  "initial_test_log": "CHECK_TEST_384_386_INITIAL.txt",
+  "numerical_layout_note": "Explicit C-contiguous matrices give exact future mutation invariance; no tolerance changed"
+}

@@ -1,0 +1,42 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+________________ test_future_values_and_future_calendar_removal ________________
+
+    def test_future_values_and_future_calendar_removal():
+     source,target=data();cut=source['A'].index[310];q=pd.DataFrame(dict(ticker=['A']*2,date=[cut-pd.Timedelta(days=1),cut]));x,d=a.pair_features(q,5,source,target)
+     for remove in (False,True):
+      ss={k:v.copy() for k,v in source.items()};tt={k:v.copy() for k,v in target.items()}
+      if remove:ss['A']=ss['A'].loc[ss['A'].index<cut];tt['A']=tt['A'].loc[tt['A'].index<cut]
+      else:ss['A'].loc[ss['A'].index>=cut]=100.;tt['A'].loc[tt['A'].index>=cut]=-100.
+>     y,e=a.pair_features(q,5,ss,tt);np.testing.assert_array_equal(x,y);np.testing.assert_array_equal(d,e)
+
+tests/gl3v_gibrid/test_krugi384_386_audit.py:54:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([[-0.41076123, -0.09372492, -0.11001042],
+       [ 0.10168666, -0.03680554,  0.04008226]]), array([[-0.41076123, -0.09372492, -0.11001042],
+       [ 0.10168666, -0.03680554,  0.04008226]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 1 / 6 (16.7%)
+E           Max absolute difference among violations: 1.38777878e-17
+E           Max relative difference among violations: 1.36475987e-16
+E            ACTUAL: array([[-0.410761, -0.093725, -0.11001 ],
+E                  [ 0.101687, -0.036806,  0.040082]])
+E            DESIRED: array([[-0.410761, -0.093725, -0.11001 ],
+E                  [ 0.101687, -0.036806,  0.040082]])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi384_386_audit.py::test_future_values_and_future_calendar_removal
+1 failed, 6 passed in 1.22s
