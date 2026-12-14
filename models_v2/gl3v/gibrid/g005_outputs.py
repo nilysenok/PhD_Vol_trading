@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from . import znach
-from .krug66_68 import DATA, ROOT, evaluate, read_inputs, HS
+from .krug66_68 import registry, DATA, ROOT, evaluate, read_inputs, HS
 from .svod_reestrov import POP_COLS, OTK_COLS, novye_otkrytiya
 
 
@@ -37,7 +37,7 @@ def tables(rows):
     return result
 
 
-def run(n,check,rules,calculate,note):
+def run(n,check,rules,calculate,note,selected=None):
     doc,data = ROOT/f'krug_{n}',DATA/f'krug_{n}'
     doc.mkdir(exist_ok=True)
     data.mkdir(exist_ok=True)
@@ -65,7 +65,7 @@ def run(n,check,rules,calculate,note):
                     p.to_parquet(dest,index=False)
                 evaluate(p,name,h,period,rows)
     result = tables(rows)
-    result.update(register(n,result['REZ'],note))
+    result.update(register(n,result["REZ"],note) if selected is None else registry(n,selected,result["REZ"]))
     for k,t in result.items():
         write_csv(doc/f'{k}.csv',t,check)
     print(result['REZ'].pivot(index=['period','pravilo'],columns='h',values='m17'))
