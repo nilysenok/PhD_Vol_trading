@@ -71,7 +71,7 @@ def split(p,year,n):
     return tr,val
 
 
-def selection(n, period, features=FEATURES, build=training):
+def selection(n, period, features=FEATURES, build=training, estimator=fit):
     year = 2016 if period=='full' else 2018
     totals = dict.fromkeys(features[n],0.)
     fitted, records, frames = {}, [], {}
@@ -82,7 +82,7 @@ def selection(n, period, features=FEATURES, build=training):
             raise ValueError('Неполный набор бумаг')
         frames[h] = p
         for spec, extra in features[n].items():
-            m = fit(tr,extra)
+            m = estimator(tr,extra)
             fitted[h,spec] = m
             ratio = va.y/signal(va,m)
             value = (ratio-1-np.log(ratio)).groupby(va.ticker).mean().mean()
@@ -91,7 +91,7 @@ def selection(n, period, features=FEATURES, build=training):
     if not np.isfinite(list(totals.values())).all():
         raise ValueError('Неопределённая валидационная оценка')
     winner = next(k for k in totals if totals[k] <= min(totals.values())+1e-10)
-    coefficients = {str(h):fit(frames[h],features[n][winner]) if period=='full'
+    coefficients = {str(h):estimator(frames[h],features[n][winner]) if period=='full'
                     else fitted[h,winner] for h in HS}
     return dict(validation_year=year,totals=totals,chosen=winner,validation=records,models=coefficients)
 

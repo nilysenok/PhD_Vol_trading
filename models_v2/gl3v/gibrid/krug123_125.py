@@ -10,7 +10,7 @@ import pandas as pd
 from .g005_outputs import run
 from .krug111_113 import indicators_until
 from .krug120_122 import history_until,source,ENDS,KEY,layers,multiplier,anchor
-from .select66 import selection, signal, ROOT
+from .select66 import selection, signal, ROOT, fit
 from .state66 import design,BASE
 
 SIZES = (1,5,22,63)
@@ -20,6 +20,8 @@ OLD = ROOT/'kartochki/K126_128_krugi123_125.md'
 
 
 def card(n):
+    if n>=129:
+        return ROOT/"kartochki/K132_134_krugi129_131.md"
     return OLD if n<=125 else ROOT/'kartochki/K129_131_krugi126_128.md'
 
 
@@ -37,8 +39,7 @@ def features(x,j):
 
 @lru_cache(None)
 def frame(end,n):
-    if n>=126:
-        n -= 3
+    n = 123+(n-123)%3
     raw = source(end)
     j = indicators_until(end,112) if n==125 else {
         t:pair[0] for t,pair in history_until(end,120 if n==123 else 122).items()}
@@ -53,10 +54,22 @@ def training(end,h,n):
     return x.loc[ok].copy()
 
 
+def bounded(p):
+    if p.duplicated(['tp','ticker']).any():
+        raise ValueError('Повторы целевых наблюдений')
+    ratios = (p.y/p.B).groupby(p.tp)
+    scale = ratios.transform('median').clip(lower=1).where(ratios.transform('count')>=12,1.)
+    return p.assign(y=np.minimum(p.y,8*p.B*scale))
+
+
+def robust_fit(p,extra):
+    return fit(bounded(p),extra)
+
+
 def choose(n,path,check):
     def build(end,h):
         return training(end,h,n)
-    sel = {p:selection(n,p,{n:OPTIONS},build) for p in ('full','T2019')}
+    sel = {p:selection(n,p,{n:OPTIONS},build,robust_fit if n>=129 else fit) for p in ('full','T2019')}
     sel['card_sha256'] = hashlib.sha256(card(n).read_bytes()).hexdigest()
     body = json.dumps(sel,indent=2,allow_nan=False)+'\n'
     if check:
@@ -86,7 +99,7 @@ def compute(n,sel,check):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('n',type=int,choices=range(123,129))
+    parser.add_argument('n',type=int,choices=range(123,132))
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--select',action='store_true')
     args = parser.parse_args()
