@@ -1,0 +1,12 @@
+PASS independent lxml sample 2015 100735
+PASS independent lxml sample 2016 101528
+PASS independent lxml sample 2017 103355
+PASS independent lxml sample 2018 106086
+PASS independent lxml sample 2019 65557
+PASS independent lxml sample 2020 67813
+PASS independent lxml sample 2021 70683
+PASS independent lxml sample 2022 75577
+PASS independent lxml sample 2023 81318
+PASS independent lxml sample 2024 86149
+PASS independent lxml sample 2025 90737
+PASS 2014 has no plan sample; all 11 available first annual samples, two exact fields, verified SHA

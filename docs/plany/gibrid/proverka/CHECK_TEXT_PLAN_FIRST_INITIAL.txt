@@ -1,0 +1,5 @@
+PASS independent lxml sample 2015 100735
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/text_plan_first_check.py", line 20, in <module>
+    value=next(iter(vals),'');assert value==row[col],(row['year'],row['id'],label,value,row[col])
+AssertionError: ('2016', '101528', 'Дата фиксации', '15 января 2016 г.', '15 января 2016 г .')
