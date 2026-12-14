@@ -1,0 +1,11 @@
+test_alternative_units_equal_phases_and_threshold (__main__.Checks) ... ok
+test_eta_no_shared_outcomes_zero_targets_and_pre_isolation (__main__.Checks) ... ok
+test_grid_physical_prefix_and_future (__main__.Checks) ... ok
+test_grid_previous_close_four_closes_and_spacing (__main__.Checks) ... ok
+test_no_grid_U_fallback_and_regret_identity (__main__.Checks) ... ok
+test_pair_identity_edges_and_zero_Q (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK

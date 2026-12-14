@@ -1,0 +1,2 @@
+K556SHA256 085e1439e45085738e120f3b2814af8240edaad8ff0438e2e87a51153eefec9b
+PASS card current committed version; initial stage restricted to2016/2018

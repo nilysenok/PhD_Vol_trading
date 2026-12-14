@@ -1,0 +1,30 @@
+test_alternative_units_equal_phases_and_threshold (__main__.Checks) ... ok
+test_eta_no_shared_outcomes_zero_targets_and_pre_isolation (__main__.Checks) ... ok
+test_grid_physical_prefix_and_future (__main__.Checks) ... ok
+test_grid_previous_close_four_closes_and_spacing (__main__.Checks) ... FAIL
+test_no_grid_U_fallback_and_regret_identity (__main__.Checks) ... ok
+test_pair_identity_edges_and_zero_Q (__main__.Checks) ... ok
+
+======================================================================
+FAIL: test_grid_previous_close_four_closes_and_spacing (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug553.py", line 38, in test_grid_previous_close_four_closes_and_spacing
+    np.testing.assert_allclose(grid.rv,benchmark.rv,rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 771, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+(shapes (2,), (1,) mismatch)
+ ACTUAL: array([0.      , 0.001729])
+ DESIRED: array([0.001729])
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+FAILED (failures=1)

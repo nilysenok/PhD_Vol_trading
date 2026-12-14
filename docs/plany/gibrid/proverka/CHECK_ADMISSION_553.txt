@@ -1,0 +1,20 @@
+branch  h  k  external  quarters  total  personal  changed_names  other_names    regret  admit
+  full  1  5     False         0      4 -0.000029             11           12  0.000166  False
+ T2019  1  5     False         0     12  0.000536             13           14  0.001182  False
+  full  1 22     False         0      4 -0.000090             13            7  0.000166  False
+ T2019  1 22     False         0     12 -0.000170             14           10  0.001182  False
+  full  1 63     False         0      4 -0.000362              2            1  0.000166  False
+ T2019  1 63     False         1     12 -0.004049              9            3  0.001182  False
+  full  5  5     False         1      4 -0.001393              8            9  0.001317  False
+ T2019  5  5     False         1     12 -0.000142             15           15  0.000176  False
+  full  5 22     False         0      4  0.000631             10            4  0.001317  False
+ T2019  5 22     False         0     12  0.000166             15            7  0.000176  False
+  full  5 63     False         0      4 -0.005156              4            1  0.001317  False
+ T2019  5 63     False         0     12 -0.004101              6            3  0.000176  False
+  full 22  5     False         0      4 -0.001750             10           12  0.000505  False
+ T2019 22  5     False         0     12 -0.000366             11           11 -0.002557  False
+  full 22 22     False         0      4  0.000892             11            5  0.000505  False
+ T2019 22 22     False         0     12 -0.001063             12            6 -0.002557  False
+  full 22 63     False         0      4  0.000000              0            0  0.000505  False
+ T2019 22 63     False         0     12 -0.002664              2            1 -0.002557  False
+PASS: no pair admits; 18 external rows and162 control comparisons retained

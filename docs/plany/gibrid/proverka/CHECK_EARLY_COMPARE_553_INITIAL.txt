@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare553.py", line 23, in <module>
+    d=audit('validation',['branch','block','h','k'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare553.py", line 10, in audit
+    assert a.index.is_unique and b.index.is_unique and set(a.columns)==set(b.columns)
+AssertionError

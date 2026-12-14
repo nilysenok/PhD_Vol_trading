@@ -1,0 +1,5 @@
+INPUTS 5 PASS
+SOURCES 85 PASS
+COMPONENT_SOURCES 85 PASS
+GRID_SOURCES 85 PASS
+PASS85 S02 SHA,85 A522 RV/O source SHA,85 newgrid sourceSHA exact;27unique panels/752043values;9 CHANNELS repeat logs identical

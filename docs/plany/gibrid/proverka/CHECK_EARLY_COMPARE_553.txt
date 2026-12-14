@@ -1,0 +1,19 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 4.163336342344337e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.220446049250313e-16
+validation unbounded max 2.220446049250313e-16
+PASS 162 validation
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 1.6653345369377348e-16
+PASS 30 decomposition
+phase regret max 0.0
+phase stable_regret max 1.0061396160665481e-16
+PASS 6 phase
+PASS162D/J/U controls retain independent549 within unchanged numerical tolerance
+2016h22 support n_pre 23 23 n_post 0 21 available 3910 grid 3229
+h22regret full/T2019 0.0005049787455759 -0.0025572592807748
