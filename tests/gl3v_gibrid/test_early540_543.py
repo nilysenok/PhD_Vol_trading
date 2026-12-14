@@ -13,7 +13,7 @@ def read(n,name='validation'):
     return pd.read_csv(ROOT/f'early_{n}/{name}.csv',float_precision='round_trip')
 
 
-@pytest.mark.parametrize('n',range(540,544))
+@pytest.mark.parametrize('n',range(540,546))
 def test_no_admission(n):
     v = read(n).set_index(KEYS).sort_index()
     assert v.index.is_unique and len(v)==162
@@ -22,7 +22,7 @@ def test_no_admission(n):
         b = v.loc[branch].reset_index()
         assert set(b.block)==set(expected+[str(year)])
         assert b.groupby('block').size().eq(9).all() and b.names.eq(17).all()
-    # A necessary condition for all four gates. A failure remains a failure
+    # A necessary condition for all gates. A failure remains a failure
     # after adding the annual, decomposition, coverage and probability tests.
     opponents = v[['control','diagonal']].copy()
     if n==540:
@@ -32,6 +32,15 @@ def test_no_admission(n):
         pd.testing.assert_frame_equal(opponents,prior.sort_index()[opponents.columns],
                                       check_exact=True)
         opponents['previous'] = prior.xs(5,level='k').model.reindex(v.index.droplevel('k')).to_numpy()
+    if n in (544,545):
+        prior = read(n-1).set_index(KEYS)
+        control = 'diagonal' if n==544 else 'v0'
+        pd.testing.assert_series_equal(v[control],prior.diagonal.sort_index(),
+                                       check_names=False,check_exact=True)
+        if n==545:
+            opponents['D'] = v.v0
+        k = 63 if n==544 else 22
+        opponents['previous'] = prior.xs(k,level='k').model.reindex(v.index.droplevel('k')).to_numpy()
     assert not opponents.isna().any(axis=None)
     inner = v.index.get_level_values('block').str.contains('Q')
     gap = v.model-opponents.min(axis=1)
@@ -58,3 +67,17 @@ def test_extra_counts():
     assert changes.xs(22,level='k').win.max()==5
     with (ROOT/'precision_543/calls.csv').open() as f:
         assert list(csv.reader(f))[1:]==[['10185','0','0']]
+
+
+def test_transfer_and_units():
+    placebo = read(544,'transfer')
+    assert len(placebo)==18 and not placebo.duplicated(['branch','h','k']).any()
+    assert placebo.better.between(0,4).all()
+    annual = read(544)
+    annual = annual[annual.block.str.len().eq(4)]
+    pairs = placebo.merge(annual,on=['branch','h','k','n'],validate='one_to_one')
+    assert len(pairs)==18 and pairs.eval('abs(own-model)').max()<1.e-13
+    diagnostic = read(545,'diagnostics')
+    assert len(diagnostic)==306 and diagnostic.alpha.between(0,1,inclusive='neither').all()
+    assert diagnostic.changed.le(diagnostic.available).all()
+    assert diagnostic.groupby(['branch','h','ticker']).alpha.nunique().max()==1

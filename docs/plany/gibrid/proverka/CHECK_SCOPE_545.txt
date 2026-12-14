@@ -1,0 +1,6 @@
+PASS K548 equals registered bf2f18acb 5bce3f0c186bfc515bb4196fa0744ae038be7ac5ad8f7e09ad255949b7a3ee2a
+PASS source85S02+5RV and85A522 open-close hashes
+27 rows 752043 positions; max x 7.979727989493313e-17 B 6.4254157550180935e-15 forecast 5.551115123125783e-17
+PASS no finite |Z|<=1e-14: near_zero_Z.csv
+PASS no finite |Z|<=1e-14: NEAR_ZERO_Z_545.csv
+PASS162C/D exact with round_trip too

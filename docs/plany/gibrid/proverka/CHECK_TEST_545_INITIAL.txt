@@ -1,0 +1,98 @@
+test_a522_first_and_covariance (__main__.Checks) ... ok
+test_market_profile_and_own_exclusion (__main__.Checks) ... ERROR
+test_model_units_zero_inner_and_maturity (__main__.Checks) ... ERROR
+test_prefix_and_query (__main__.Checks) ... ERROR
+test_spell_counts_and_zero (__main__.Checks) ... ok
+test_sums_and_broken (__main__.Checks) ... ok
+
+======================================================================
+ERROR: test_market_profile_and_own_exclusion (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2606, in pandas._libs.hashtable.Int64HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2630, in pandas._libs.hashtable.Int64HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 51, in test_market_profile_and_own_exclusion
+    raw,p=panel();raw.O=.25;raw.I=.75;initialize(raw,p)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 12, in initialize
+    for name,i in q.groupby('ticker').indices.items():m.SPELLS[id(raw)][name]=m.spells(q.iloc[i].Z)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug545.py", line 233, in spells
+    if k and np.isfinite(z[k-1]) and np.isfinite(value) and age[k-1]>0:
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1133, in __getitem__
+    return self._get_value(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1249, in _get_value
+    loc = self.index.get_loc(label)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 1
+
+======================================================================
+ERROR: test_model_units_zero_inner_and_maturity (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2606, in pandas._libs.hashtable.Int64HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2630, in pandas._libs.hashtable.Int64HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 69, in test_model_units_zero_inner_and_maturity
+    raw,p=panel();initialize(raw,p);cut=raw.date.unique()[60]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 12, in initialize
+    for name,i in q.groupby('ticker').indices.items():m.SPELLS[id(raw)][name]=m.spells(q.iloc[i].Z)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug545.py", line 233, in spells
+    if k and np.isfinite(z[k-1]) and np.isfinite(value) and age[k-1]>0:
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1133, in __getitem__
+    return self._get_value(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1249, in _get_value
+    loc = self.index.get_loc(label)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 1
+
+======================================================================
+ERROR: test_prefix_and_query (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2606, in pandas._libs.hashtable.Int64HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 2630, in pandas._libs.hashtable.Int64HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 60, in test_prefix_and_query
+    raw,p=panel();initialize(raw,p);cut=raw.date.unique()[50]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug545.py", line 12, in initialize
+    for name,i in q.groupby('ticker').indices.items():m.SPELLS[id(raw)][name]=m.spells(q.iloc[i].Z)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug545.py", line 233, in spells
+    if k and np.isfinite(z[k-1]) and np.isfinite(value) and age[k-1]>0:
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1133, in __getitem__
+    return self._get_value(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 1249, in _get_value
+    loc = self.index.get_loc(label)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.296s
+
+FAILED (errors=3)
