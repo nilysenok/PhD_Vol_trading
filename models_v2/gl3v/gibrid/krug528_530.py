@@ -11,7 +11,7 @@ from .krug522_524 import validation
 
 
 def preflight():
-    paths = ['pool513','day528']
+    paths = ['pool513','day528','projection529']
     subprocess.run([sys.executable,'-m','pytest','-q',
         *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
 
@@ -116,13 +116,20 @@ def early(n,engine,check):
     branches = ('full','T2019')
     results = [validation(b,engine) for b in branches]
     for name,pair in zip(['validation','diagnostics'],zip(*results)):
-        save(path/f'{name}.csv',pd.DataFrame(pair[0]+pair[1]).to_csv(index=False),check)
+        table = pd.DataFrame(pair[0]+pair[1])
+        if 'unbounded' in table:
+            u = table[['branch','block','h','k']].assign(loss=table.pop('unbounded'))
+            save(path/'unbounded.csv',u.to_csv(index=False),check)
+        save(path/f'{name}.csv',table.to_csv(index=False),check)
     rows = [r for b in branches for r in components(b,engine)]
     save(path/'decomposition.csv',pd.DataFrame(rows).to_csv(index=False),check)
 
 
 @lru_cache(None)
 def engine(n):
+    if n==529:
+        from . import projection529
+        return projection529
     if n!=528:
         raise ValueError(n)
     return sys.modules[__name__]
@@ -139,7 +146,7 @@ def calculate(base,period,h,n):
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
     e = engine(n)
     x = e.prepare(ENDS[period])[0]
-    q = p[KEY].merge(x[KEY+['B']],on=KEY,how='left',validate='one_to_one')
+    q = p[KEY].merge(x[KEY+getattr(e,'FEATURES',['B'])],on=KEY,how='left',validate='one_to_one')
     pd.testing.assert_frame_equal(q[KEY],p[KEY])
     v = pd.DataFrame(index=q.index,columns=list(K),dtype=float)
     for b,g in q.groupby(q.date.dt.to_period('Q')):
@@ -150,7 +157,7 @@ def calculate(base,period,h,n):
 
 
 def execute(n,check):
-    for name in ('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md'):
+    for name in ('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md',*getattr(engine(n),'EXTRA',())):
         path = ROOT/f'early_{n}'/name
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')

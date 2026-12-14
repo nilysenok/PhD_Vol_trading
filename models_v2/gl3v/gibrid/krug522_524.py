@@ -129,6 +129,8 @@ def validation(branch,engine=None):
                      base=base,model=val,delta=val-base,names=z.ticker.nunique(),control=control,v0=loss(v['v0'])))
                 if f'd{k}' in v:
                     scores[-1]['diagonal'] = loss(v[f'd{k}'])
+                if f'u{k}' in v:
+                    scores[-1]['unbounded'] = loss(v[f'u{k}'])
             if block==blocks[-1]:
                 details.extend(dict(branch=branch,**d) for d in rows)
     return scores,details
