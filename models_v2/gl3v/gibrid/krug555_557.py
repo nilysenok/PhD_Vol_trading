@@ -17,7 +17,8 @@ NAMES = ('U','J','P5','V5','P22','V22','P63','V63')
 def preflight():
     from .krug552_554 import preflight as previous
     previous()
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pair555.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pair555.py',
+                    'tests/gl3v_gibrid/test_response556.py'],check=True)
 
 
 def support(g):
