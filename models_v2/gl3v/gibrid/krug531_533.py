@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==552:
+        from . import krug552_554
+        return krug552_554
     if n==551:
         from . import timing551
         return timing551
