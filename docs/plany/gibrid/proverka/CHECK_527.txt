@@ -1,0 +1,17 @@
+PASS 527 full 1
+PASS 527 T2019 1
+PASS 527 extended 1
+PASS 527 full 5
+PASS 527 T2019 5
+PASS 527 extended 5
+PASS 527 full 22
+PASS 527 T2019 22
+PASS 527 extended 22
+527 36 registered metrics; 18 opening rows: PASS
+527 12784731 comparisons; max 4.121702978920894e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+527 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+527 h1 RMSE compared with all3 original108 rows on identical keys PASS
+527 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+527 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+527 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+527 CHANNELS PASS; separate method fallbacks verified

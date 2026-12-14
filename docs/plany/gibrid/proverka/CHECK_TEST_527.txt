@@ -1,0 +1,11 @@
+test_cut (__main__.Tests) ... ok
+test_derivative (__main__.Tests) ... ok
+test_equal (__main__.Tests) ... ok
+test_fallback (__main__.Tests) ... ok
+test_neighbors (__main__.Tests) ... ok
+test_newton (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.722s
+
+OK

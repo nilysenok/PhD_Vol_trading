@@ -1,0 +1,41 @@
+"""Contrasts of registered contributions on common partitions, K525–530 §23."""
+import sys
+import pandas as pd
+import numpy as np
+from .round_report import ROOT,save
+
+REF = {522:'H517_P22',523:'H522_P5',524:'H522_P5',
+       525:'H517_P22',526:'H522_P5',527:'H525_P22'}
+AXES = {'year','month','ticker','shock','state'}
+KEYS = ['period','h','axis','key']
+VALUES = ['dq','dmse','dmae']
+
+
+def groups(n):
+    table = pd.read_csv(ROOT/f'deep_{n}/GROUPS.csv',dtype={'key':str},float_precision='round_trip')
+    assert set(table.axis)==AXES|{'direction'}
+    return table.loc[table.axis.isin(AXES)]
+
+
+def contrast(n,ref):
+    a = groups(n)
+    b = groups(int(ref[1:].split('_')[0]))
+    b = b[b.rule.eq(ref)].set_index(KEYS)
+    rows = []
+    for rule,x in a.groupby('rule'):
+        x = x.set_index(KEYS)
+        pd.testing.assert_series_equal(x.n.sort_index(),b.n.sort_index())
+        z = (x[VALUES]-b[VALUES]).assign(rule=rule,ref=ref).reset_index()
+        for _,q in z.groupby(['period','h']):
+            total = q.groupby('axis')[VALUES].sum()
+            assert set(total.index)==AXES
+            np.testing.assert_allclose(total.to_numpy()-total.to_numpy()[0],0.,atol=1.e-13)
+        rows.append(z)
+    return pd.concat(rows)[['period','h','rule','axis','key','ref']+VALUES]
+
+
+if __name__=='__main__':
+    for n,ref in REF.items():
+        table = contrast(n,ref)
+        save(ROOT/f'deep_{n}/DELTA_GROUPS.csv',table.to_csv(index=False),'--check' in sys.argv)
+        print(n,ref,len(table))

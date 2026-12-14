@@ -1,0 +1,1 @@
+PASS K530 diagnostics, H525_P22, DEEP, D0 and DM arithmetic
