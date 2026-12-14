@@ -1,0 +1,10 @@
+test_control_and_queries (__main__.Checks) ... ok
+test_formula_and_retention (__main__.Checks) ... ok
+test_pairs_and_slots (__main__.Checks) ... ok
+test_query_causality_and_no_fallback (__main__.Checks) ... ok
+test_scaling_and_prefix (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.373s
+
+OK

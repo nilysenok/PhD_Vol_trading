@@ -1,0 +1,22 @@
+test_control_and_queries (__main__.Checks) ... ok
+test_formula_and_retention (__main__.Checks) ... ok
+test_pairs_and_slots (__main__.Checks) ... ok
+test_query_causality_and_no_fallback (__main__.Checks) ... ERROR
+test_scaling_and_prefix (__main__.Checks) ... ok
+
+======================================================================
+ERROR: test_query_causality_and_no_fallback (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug538.py", line 57, in test_query_causality_and_no_fallback
+    f=m.slot_features(*arrays(35));v=run(dates,f)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug538.py", line 56, in run
+    return m.attach(raw,query)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug538.py", line 92, in attach
+    table[idx[known]]=profiles[name][pos[known]]
+KeyError: 'ALRS'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.156s
+
+FAILED (errors=1)
