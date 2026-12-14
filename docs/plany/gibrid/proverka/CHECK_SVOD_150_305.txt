@@ -1,0 +1,5 @@
+PASS 468 formulas x 12 existing scores = 5616 values; 2808 deltas; strict flags and exact equality counts
+maximum score difference 0.0 maximum delta difference 0.0
+PASS 315 earlier summary rows exactly retained
+{"all_full_goals": 451, "any_test_goal": 0, "better": 685, "equal": 69, "improve_all": 0, "improve_full": 22, "improve_test": 12, "level0": 323, "level1": 468, "level2": 0, "level3": 0, "worse": 2054}
+PASS no new forecasts, losses, openings or choice
