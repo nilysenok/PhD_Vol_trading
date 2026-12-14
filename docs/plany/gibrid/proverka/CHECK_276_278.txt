@@ -1,0 +1,49 @@
+PASS independently reviewed DVCA index completeness and HTML hashes 2016–2025: 1482
+PASS 276 full 1
+PASS 276 T2019 1
+PASS 276 extended 1
+PASS 276 full 5
+PASS 276 T2019 5
+PASS 276 extended 5
+PASS 276 full 22
+PASS 276 T2019 22
+PASS 276 extended 22
+276 36 registered metrics; 18 opening rows: PASS
+276 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+276 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+276 h1 RMSE compared with all3 original108 rows on identical keys PASS
+276 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+276 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+276 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 277 full 1
+PASS 277 T2019 1
+PASS 277 extended 1
+PASS 277 full 5
+PASS 277 T2019 5
+PASS 277 extended 5
+PASS 277 full 22
+PASS 277 T2019 22
+PASS 277 extended 22
+277 36 registered metrics; 18 opening rows: PASS
+277 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+277 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+277 h1 RMSE compared with all3 original108 rows on identical keys PASS
+277 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+277 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+277 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 278 full 1
+PASS 278 T2019 1
+PASS 278 extended 1
+PASS 278 full 5
+PASS 278 T2019 5
+PASS 278 extended 5
+PASS 278 full 22
+PASS 278 T2019 22
+PASS 278 extended 22
+278 36 registered metrics; 18 opening rows: PASS
+278 12784731 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+278 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+278 h1 RMSE compared with all3 original108 rows on identical keys PASS
+278 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+278 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+278 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS

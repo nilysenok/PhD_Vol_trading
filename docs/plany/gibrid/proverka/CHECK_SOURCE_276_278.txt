@@ -1,0 +1,1 @@
+PASS ACTIVE 12135 rows, 97080 fields; date/plan/known datetime64[ns]; hashes and exact table verified
