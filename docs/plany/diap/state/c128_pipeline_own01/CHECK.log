@@ -1,0 +1,1578 @@
+.......................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEC128_BOTH_CASH_PASS
+.................................................
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_generated_both[False] _________________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-positions] _
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-crossings] _
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-evening] __
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-events] ___
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-decisions] _
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-orders] ___
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-ledger] ___
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+___ ERROR at setup of test_saved_corruptions_no_strategy_repeat[False-audit] ___
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_______ ERROR at setup of test_resealed_leaf_corruptions[False-warning] ________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+______ ERROR at setup of test_resealed_leaf_corruptions[False-day_group] _______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_________ ERROR at setup of test_resealed_leaf_corruptions[False-pair] _________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+________ ERROR at setup of test_resealed_leaf_corruptions[False-prior] _________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_______ ERROR at setup of test_resealed_leaf_corruptions[False-selected] _______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_________ ERROR at setup of test_resealed_leaf_corruptions[False-fee] __________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+________ ERROR at setup of test_resealed_leaf_corruptions[False-order] _________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_____ ERROR at setup of test_resealed_leaf_corruptions[False-source_level] _____
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_______ ERROR at setup of test_resealed_leaf_corruptions[False-position] _______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_____ ERROR at setup of test_saved_only_no_controller_or_assembler[False] ______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+____________ ERROR at setup of test_singleton_role_rejected[False] _____________
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+____ ERROR at setup of test_extra_columns_rejected[False-author-decisions] _____
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+______ ERROR at setup of test_extra_columns_rejected[False-author-ledger] ______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+______ ERROR at setup of test_extra_columns_rejected[False-author-orders] ______
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+____ ERROR at setup of test_extra_columns_rejected[False-author-positions] _____
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_extra_columns_rejected[False-author-source_native] ___
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_extra_columns_rejected[False-independent-decisions] __
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+___ ERROR at setup of test_extra_columns_rejected[False-independent-ledger] ____
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+___ ERROR at setup of test_extra_columns_rejected[False-independent-orders] ____
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+__ ERROR at setup of test_extra_columns_rejected[False-independent-positions] __
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+_ ERROR at setup of test_extra_columns_rejected[False-independent-source_native] _
+
+request = <SubRequest 'both_archive' for <Function test_generated_both[False]>>
+
+    @pytest.fixture(scope='module',params=(False,True))
+    def both_archive(request):
+        from tempfile import TemporaryDirectory
+        from c128_generated import markets,synthetic_provenance
+        from c128_reproduce import operations
+        from c128_stage import run_stage
+        from c128_compare import compare_saved
+        import c128_pipeline as AUTHOR
+        cash=request.param;full,standard,original,_=markets(cash=cash)
+        with TemporaryDirectory(prefix='c128_both_') as folder:
+            outputs={role:Path(folder)/role for role in ('author','independent')}
+            for role,module in (('author',AUTHOR),('independent',OWN)):
+                result=run_stage(outputs[role],module.callbacks(full,standard,original,operations()),synthetic_provenance(full),role=role,scorer=module.score_result)
+                for name in OWN.CENTRES:
+                    metrics=result[name]['primary'];assert len(metrics['years'])==7
+                    assert metrics['vhodov']==0 if cash else metrics['vhodov']>0
+>           compared=compare_saved(outputs['author'],outputs['independent'])
+
+tests/diap/test_c128_pipeline.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c128_compare.py:77: in compare_saved
+    audits = dict(author=verify_artifacts(author), independent=verify_artifacts(independent))
+docs/plany/diap/krugi/c128_saved.py:142: in verify_artifacts
+    return verify_selected(root)
+docs/plany/diap/krugi/c128_saved.py:83: in verify_selected
+    checked = verify(root)
+docs/plany/diap/krugi/c104_artifacts.py:197: in verify
+    count, monetary = verify_success(root, event, actual,
+docs/plany/diap/krugi/c104_artifacts.py:298: in verify_success
+    frame = verify_table(root, table)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent')
+record = {'columns': ['ticker', 'bar', 'kind', 'detail'], 'dtypes': ['object', 'object', 'object', 'object'], 'path': 'id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet', 'rows': 476, ...}
+
+    def verify_table(root, record):
+        path = within(root, record['path'])
+        if file_sha(path) != record['sha256']:
+            raise ValueError(f'Artifact digest mismatch: {path}')
+        frame = pd.read_parquet(path)
+        if len(frame) != record['rows'] or list(frame.columns) != record['columns']:
+            raise ValueError(f'Artifact schema/row mismatch: {path}')
+        if [str(x) for x in frame.dtypes] != record['dtypes']:
+>           raise ValueError(f'Artifact dtypes mismatch: {path}')
+E           ValueError: Artifact dtypes mismatch: /private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/c128_both_rwwixslj/independent/id_433132383a4c4f53532d5335_3df4461888884f89904662c143bc80ac/primary/audit.parquet
+
+docs/plany/diap/krugi/c104_artifacts.py:170: ValueError
+============================= slowest 12 durations =============================
+21.85s setup    tests/diap/test_c128_pipeline.py::test_generated_both[True]
+20.28s setup    tests/diap/test_c128_pipeline.py::test_generated_both[False]
+16.51s call     tests/diap/test_c128_pipeline.py::test_singleton_role_rejected[True]
+8.24s call     tests/diap/test_c128_pipeline.py::test_saved_only_no_controller_or_assembler[True]
+4.64s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S5-2]
+3.40s call     tests/diap/test_c128_pipeline.py::test_reference_exact_to_frozen118[S5]
+3.14s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S5-1]
+2.95s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S6-1]
+2.81s call     tests/diap/test_c128_pipeline.py::test_reference_exact_to_frozen118[S6]
+1.70s call     tests/diap/test_c128_pipeline.py::test_metadata_and_cache_guards[cache_changed]
+1.01s call     tests/diap/test_c128_pipeline.py::test_late_damage_keeps_available_fills[open-1100-C128:S6-1]
+0.99s call     tests/diap/test_c128_pipeline.py::test_late_damage_keeps_available_fills[high-1100-C128:S6-1]
+=========================== short test summary info ============================
+ERROR tests/diap/test_c128_pipeline.py::test_generated_both[False] - ValueErr...
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-positions]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-crossings]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-evening]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-events]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-decisions]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-orders]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-ledger]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_corruptions_no_strategy_repeat[False-audit]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-warning]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-day_group]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-pair]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-prior]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-selected]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-fee]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-order]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-source_level]
+ERROR tests/diap/test_c128_pipeline.py::test_resealed_leaf_corruptions[False-position]
+ERROR tests/diap/test_c128_pipeline.py::test_saved_only_no_controller_or_assembler[False]
+ERROR tests/diap/test_c128_pipeline.py::test_singleton_role_rejected[False]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-author-decisions]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-author-ledger]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-author-orders]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-author-positions]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-author-source_native]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-independent-decisions]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-independent-ledger]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-independent-orders]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-independent-positions]
+ERROR tests/diap/test_c128_pipeline.py::test_extra_columns_rejected[False-independent-source_native]
+120 passed, 30 errors in 98.95s (0:01:38)
