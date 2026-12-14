@@ -1,0 +1,1 @@
+{"status": "PASS", "input_rows": 6, "output_sha256": 12, "registry_rows": 9, "only_period": "val2018", "R2_common_full_test2019_entries": 0, "all_outputs_after_admission": true, "early_prefixes": 9, "archive_publication_proof": false}
