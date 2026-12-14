@@ -59,7 +59,8 @@ def daily(a,n):
     if not a.groupby(k).size().eq(50).all():
         raise ValueError('Неполная сессия')
     sums = pd.DataFrame(dict(b=b,c=c,d=d,v=g*g+r*r)).groupby(k).sum()
-    return sums[['b','c','d']].div(sums.v.where(sums.v>0,1.),axis=0)
+    result = sums[['b','c','d']].div(sums.v.where(sums.v>0,1.),axis=0)
+    return result.where(sums.v>0,0.,axis=0)
 
 
 @lru_cache(None)

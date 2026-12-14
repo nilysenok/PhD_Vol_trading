@@ -35,3 +35,8 @@ def test_self():
     a = pd.DataFrame([[2.]+[1.]*12])
     assert market(a).iloc[0,0]==1
     assert market(a.iloc[:,:12]).isna().all().all()
+
+
+def test_zero_own_nonzero_market():
+    a = complete(bars()).assign(m=.01)
+    np.testing.assert_array_equal(daily(a,407),np.zeros((1,3)))
