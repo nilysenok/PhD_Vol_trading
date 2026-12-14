@@ -1,0 +1,107 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2016&q=%D0%B2%D1%8B%D0%BA%D1%83%D0%BF",
+  "sha256": "75343ad6848cba814eeb5e1b5f0a12b0c990b6327cc2e9486bcd090e973e4fc0",
+  "links_to": 6,
+  "records": [
+    {
+      "dt": "2016-12-23T10:09:00",
+      "id": 103266,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "4d0f3d1cac3cd6bc07307161253ffaa0a91e74bc5f1e6fa5cdcbd312767cbea1",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-20T09:43:00",
+      "id": 103238,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "19cfebbe81aaaa41ee6b7099622dbda8eb7828b6401b9e2b35e911a7ac279505",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-19T10:02:00",
+      "id": 103231,
+      "symbols": [],
+      "isin": [
+        "RU0001211021"
+      ],
+      "title_sha": "42fbf7bca3177d2324370061caf3a549ab71230051eac2ee06d3609656ade798",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-19T09:54:00",
+      "id": 103226,
+      "symbols": [],
+      "isin": [
+        "RU000A0JVGH3"
+      ],
+      "title_sha": "0175ad8124a40e06834777923002afd6dacddfbc930fe6c5420cd2eb9b3fced7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-16T10:20:00",
+      "id": 103225,
+      "symbols": [],
+      "isin": [
+        "RU0001211021"
+      ],
+      "title_sha": "42fbf7bca3177d2324370061caf3a549ab71230051eac2ee06d3609656ade798",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-15T09:31:00",
+      "id": 103215,
+      "symbols": [],
+      "isin": [
+        "RU000A0JVGH3"
+      ],
+      "title_sha": "0175ad8124a40e06834777923002afd6dacddfbc930fe6c5420cd2eb9b3fced7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-12-09T09:46:00",
+      "id": 103189,
+      "symbols": [],
+      "isin": [
+        "RU0001211021"
+      ],
+      "title_sha": "42fbf7bca3177d2324370061caf3a549ab71230051eac2ee06d3609656ade798",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-11-30T10:05:00",
+      "id": 103144,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "27f8d5e793e6227dfcf2922b4b6bbf45ac230b7704fee1a570ffd7f5938080cd",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-11-30T09:57:00",
+      "id": 103140,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "0f13423291b7bd561ab6e4417d5b15adf4600de1876c24087ee9e625bfe993d6",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-11-17T10:02:00",
+      "id": 103076,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "0f13423291b7bd561ab6e4417d5b15adf4600de1876c24087ee9e625bfe993d6",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+[
+  {
+    "dt": "2019-06-26T09:05:09",
+    "id": 66498,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66498/",
+    "sha256": "29ca1db1d1585d13aecf44cb7b9efc2ee03bc67d01f037d026b7cc43369b4e5a",
+    "bytes": 61415,
+    "metadata": "metadata/2019/66498.json"
+  },
+  {
+    "dt": "2019-06-26T09:05:10",
+    "id": 66499,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66499/",
+    "sha256": "f7307e516540dcf8e4d7ee0c61b3691b15a24f34ac8f0ba71a46206c466ccfdd",
+    "bytes": 61429,
+    "metadata": "metadata/2019/66499.json"
+  },
+  {
+    "dt": "2019-08-13T18:20:01",
+    "id": 66796,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66796/",
+    "sha256": "a331333d37b3637fd67cb8d295a3d86c3cfec8416a7ce8b0ba9129ff0092825c",
+    "bytes": 61241,
+    "metadata": "metadata/2019/66796.json"
+  },
+  {
+    "dt": "2019-08-20T16:25:01",
+    "id": 66816,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66816/",
+    "sha256": "4bcbb02eab8342e3edbaf769a50130d57a966fb9f9fd7347bd7edca274230194",
+    "bytes": 61241,
+    "metadata": "metadata/2019/66816.json"
+  },
+  {
+    "dt": "2019-08-27T16:15:00",
+    "id": 66844,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66844/",
+    "sha256": "0c4d12c8a6291594e74cea03d3b1234d3a14952a804110a5e849a56d816f2480",
+    "bytes": 61241,
+    "metadata": "metadata/2019/66844.json"
+  },
+  {
+    "dt": "2019-08-28T11:25:05",
+    "id": 66852,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/66852/",
+    "sha256": "43c13324265353b8edad4102ae7f6089ac7fbc18293af5d34cb8489d45ea37dc",
+    "bytes": 61241,
+    "metadata": "metadata/2019/66852.json"
+  },
+  {
+    "dt": "2019-12-06T12:45:01",
+    "id": 67493,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/67493/",
+    "sha256": "f9b443d4e3d84aef158fb0792cabf6b222efaf4e1ef7b7aaa3a4d1db873d6421",
+    "bytes": 61241,
+    "metadata": "metadata/2019/67493.json"
+  },
+  {
+    "dt": "2019-12-06T16:45:00",
+    "id": 67495,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/67495/",
+    "sha256": "00f6bb426d58ecd2fe4d51d1e3f54abf9b08588bd5045e452b0457705096fbfc",
+    "bytes": 61227,
+    "metadata": "metadata/2019/67495.json"
+  },
+  {
+    "dt": "2019-12-26T12:45:00",
+    "id": 67592,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/67592/",
+    "sha256": "78640c8e5b356b3c2538df094254efffaeb3584db3fabd2fb5814ffad74062ea",
+    "bytes": 61227,
+    "metadata": "metadata/2019/67592.json"
+  },
+  {
+    "dt": "2019-12-27T14:50:00",
+    "id": 67598,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [
+      "RU0009024277"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/67598/",
+    "sha256": "fbdc874b0eac6d8adef91a27612368582d3a8719db551239a8730b4526f10c59",
+    "bytes": 61227,
+    "metadata": "metadata/2019/67598.json"
+  }
+]

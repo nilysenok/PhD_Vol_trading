@@ -1,0 +1,84 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2019&q=TEND",
+  "sha256": "82bf9e1a37a71b55d135b594902f0546806380017ad9a3b393559647075e6f49",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2019-12-16T18:00:00",
+      "id": 67536,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-12-16T16:24:59",
+      "id": 67535,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-12-09T14:29:58",
+      "id": 67507,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-11-06T12:10:15",
+      "id": 67243,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-11-01T11:45:07",
+      "id": 67222,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-08-05T17:55:03",
+      "id": 66760,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2019-07-30T15:15:03",
+      "id": 66730,
+      "symbols": [],
+      "isin": [
+        "RU000A0JWNX4"
+      ],
+      "title_sha": "527817628715dcfce393b0bb807a3a3a175335b44ad4c712928af3e40dfff0f2",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

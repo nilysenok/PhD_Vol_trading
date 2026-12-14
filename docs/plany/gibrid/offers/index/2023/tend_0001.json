@@ -1,0 +1,95 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2023&q=TEND",
+  "sha256": "e9d366770843a2bcc486754e55e2a44d471caaf5da6f325c15aa02257fd0ac5b",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2023-04-19T13:35:06",
+      "id": 82371,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "b13aae8724afe8f068ddf8522bbde4a3628604aae1eda9271f23995a18bc4fbd",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-04-07T17:35:03",
+      "id": 82269,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "b13aae8724afe8f068ddf8522bbde4a3628604aae1eda9271f23995a18bc4fbd",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-03-29T11:30:08",
+      "id": 82177,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "b13aae8724afe8f068ddf8522bbde4a3628604aae1eda9271f23995a18bc4fbd",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-01-24T17:55:04",
+      "id": 81468,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "8e63f43ff4ee0dfd3c477068d25be390dd462376cbbb32a0b9696e4498d3db67",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-01-24T16:40:04",
+      "id": 81467,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "8e63f43ff4ee0dfd3c477068d25be390dd462376cbbb32a0b9696e4498d3db67",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-01-24T14:45:04",
+      "id": 81466,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "8e63f43ff4ee0dfd3c477068d25be390dd462376cbbb32a0b9696e4498d3db67",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-01-12T17:40:06",
+      "id": 81376,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "8e63f43ff4ee0dfd3c477068d25be390dd462376cbbb32a0b9696e4498d3db67",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2023-01-10T16:55:05",
+      "id": 81345,
+      "symbols": [],
+      "isin": [
+        "RU000A0F5UN3"
+      ],
+      "title_sha": "8e63f43ff4ee0dfd3c477068d25be390dd462376cbbb32a0b9696e4498d3db67",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

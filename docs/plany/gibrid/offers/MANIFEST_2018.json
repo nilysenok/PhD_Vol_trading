@@ -1,0 +1,272 @@
+[
+  {
+    "dt": "2018-06-01T10:27:00",
+    "id": 120214,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-06-01T10:37:00",
+    "id": 120220,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-06-04T10:16:00",
+    "id": 120232,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-06-28T10:26:00",
+    "id": 120528,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-07-02T10:41:00",
+    "id": 120557,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-08-16T10:30:00",
+    "id": 120897,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-08-21T09:41:00",
+    "id": 120918,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-08-28T10:08:00",
+    "id": 120953,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-09-10T10:59:00",
+    "id": 121017,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-09-13T10:14:00",
+    "id": 121046,
+    "symbols": [
+      "AFLT"
+    ],
+    "isin": [],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-09-13T10:16:00",
+    "id": 121047,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-09-18T10:55:00",
+    "id": 121064,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-10-22T11:58:00",
+    "id": 121255,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-10-31T10:10:00",
+    "id": 121296,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2018-11-01T11:05:00",
+    "id": 121302,
+    "symbols": [
+      "LKOH"
+    ],
+    "isin": [],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  }
+]

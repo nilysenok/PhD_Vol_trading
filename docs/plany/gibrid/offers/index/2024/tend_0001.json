@@ -1,0 +1,61 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2024&q=TEND",
+  "sha256": "7a8412ced33c3c6445ef6697df887d71aa2cbe83bc5b0cf48a3813b7bfb2ce0d",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2024-04-02T13:24:00",
+      "id": 121740,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "d96d5c5a7aafac733ba4c9f583c592a91f0936154e6b4c8e00855baa544f19da",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2024-03-26T11:45:32",
+      "id": 86658,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6571e3ffd072e8f0002933475d3655d1db8b88241ee59391d950843b538b581f",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2024-02-01T12:30:33",
+      "id": 86002,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6571e3ffd072e8f0002933475d3655d1db8b88241ee59391d950843b538b581f",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2024-02-01T10:40:22",
+      "id": 85998,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6571e3ffd072e8f0002933475d3655d1db8b88241ee59391d950843b538b581f",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2024-01-30T00:05:07",
+      "id": 85961,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6571e3ffd072e8f0002933475d3655d1db8b88241ee59391d950843b538b581f",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2024-01-24T13:40:13",
+      "id": 85895,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6571e3ffd072e8f0002933475d3655d1db8b88241ee59391d950843b538b581f",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

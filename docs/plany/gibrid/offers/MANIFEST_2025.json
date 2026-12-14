@@ -1,0 +1,21 @@
+[
+  {
+    "dt": "2025-09-15T14:20:38",
+    "id": 95110,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU000A10CQ85"
+    ],
+    "title_sha": "6f3d2dfae7c40779cf0465329b3c8fd3a8292285644466b648169967c2394686",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  }
+]

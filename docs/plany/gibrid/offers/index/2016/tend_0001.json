@@ -1,0 +1,97 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2016&q=TEND",
+  "sha256": "e7358fd3d2403886bd07727a320bd9cb778ee1f34b4a738f8c5456a7d523e3bb",
+  "links_to": 2,
+  "records": [
+    {
+      "dt": "2016-11-30T09:57:00",
+      "id": 103140,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "0f13423291b7bd561ab6e4417d5b15adf4600de1876c24087ee9e625bfe993d6",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-11-17T10:02:00",
+      "id": 103076,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "0f13423291b7bd561ab6e4417d5b15adf4600de1876c24087ee9e625bfe993d6",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-10-28T10:08:00",
+      "id": 102981,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "6f6cc805b9e54e2d9383ee47a7ff89e3ac41ff7f63e2e125922f379d3784d920",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-10-17T10:32:00",
+      "id": 102874,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "899f51765e79c31f3349019a28b7dd8c33225be1a95f7112ae7fc34905eaf4d4",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-09-05T11:07:00",
+      "id": 102585,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "899f51765e79c31f3349019a28b7dd8c33225be1a95f7112ae7fc34905eaf4d4",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-09-02T09:56:00",
+      "id": 102580,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "899f51765e79c31f3349019a28b7dd8c33225be1a95f7112ae7fc34905eaf4d4",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-09-01T09:44:00",
+      "id": 102568,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "899f51765e79c31f3349019a28b7dd8c33225be1a95f7112ae7fc34905eaf4d4",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-08-10T09:53:00",
+      "id": 102474,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "95a43d7b0f30340e147312652a5118bb4615a47f789072dbfcf38c3107f60fa0",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-07-29T09:39:00",
+      "id": 102411,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "95a43d7b0f30340e147312652a5118bb4615a47f789072dbfcf38c3107f60fa0",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2016-07-28T10:43:00",
+      "id": 102408,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "95a43d7b0f30340e147312652a5118bb4615a47f789072dbfcf38c3107f60fa0",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

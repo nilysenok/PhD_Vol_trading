@@ -1,0 +1,111 @@
+{
+  "status": "PASS_INVENTORY_NOT_PIT_ADMISSION",
+  "years": [
+    {
+      "year": 2014,
+      "union": 28,
+      "selected": 0,
+      "html": 0
+    },
+    {
+      "year": 2015,
+      "union": 24,
+      "selected": 0,
+      "html": 0
+    },
+    {
+      "year": 2016,
+      "union": 58,
+      "selected": 1,
+      "html": 1
+    },
+    {
+      "year": 2017,
+      "union": 84,
+      "selected": 11,
+      "html": 11
+    },
+    {
+      "year": 2018,
+      "union": 33,
+      "selected": 15,
+      "html": 15
+    },
+    {
+      "year": 2019,
+      "union": 39,
+      "selected": 10,
+      "html": 10
+    },
+    {
+      "year": 2020,
+      "union": 70,
+      "selected": 19,
+      "html": 19
+    },
+    {
+      "year": 2021,
+      "union": 118,
+      "selected": 20,
+      "html": 20
+    },
+    {
+      "year": 2022,
+      "union": 152,
+      "selected": 0,
+      "html": 0
+    },
+    {
+      "year": 2023,
+      "union": 26,
+      "selected": 0,
+      "html": 0
+    },
+    {
+      "year": 2024,
+      "union": 24,
+      "selected": 0,
+      "html": 0
+    },
+    {
+      "year": 2025,
+      "union": 12,
+      "selected": 1,
+      "html": 1
+    }
+  ],
+  "pages": 127,
+  "query_records": 1104,
+  "unique_ids": 668,
+  "selected_html": 77,
+  "html_with_isin17_mention": 76,
+  "html_without_isin17_mention": 1,
+  "missing_body_publication_date": 0,
+  "title_update_hint": 0,
+  "title_cancel_or_withdrawal_hint": 0,
+  "isin17_mentions": {
+    "AFLT": 6,
+    "ALRS": 0,
+    "HYDR": 0,
+    "IRAO": 0,
+    "LKOH": 17,
+    "LSRG": 11,
+    "MGNT": 0,
+    "MOEX": 0,
+    "MTLR": 10,
+    "MTSS": 23,
+    "NVTK": 3,
+    "OGKB": 0,
+    "PHOR": 0,
+    "RTKM": 0,
+    "SBER": 0,
+    "TATN": 0,
+    "VTBR": 6
+  },
+  "http_success": 204,
+  "http_failed": 0,
+  "no_2026_requests": true,
+  "no_other_hosts": true,
+  "no_model_metrics": true,
+  "card_sha256": "e23c9aca76ac7d7b96ad34a426d3886349b96a683a53c8ec785bc1caacb3de0a"
+}

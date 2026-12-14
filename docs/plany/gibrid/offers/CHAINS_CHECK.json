@@ -1,0 +1,12 @@
+{
+  "status": "PRESERVED_CHAINS_NOT_LIFECYCLE_ADMISSION",
+  "groups": 15,
+  "repeated_groups": 13,
+  "messages": 77,
+  "missing_or_ambiguous_ref": [],
+  "primary_codes": {
+    "XMET": 1,
+    "BIDS": 75,
+    "BPUT": 1
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "ticker": "AFLT",
+    "isin": "RU0009062285"
+  },
+  {
+    "ticker": "ALRS",
+    "isin": "RU0007252813"
+  },
+  {
+    "ticker": "HYDR",
+    "isin": "RU000A0JPKH7"
+  },
+  {
+    "ticker": "IRAO",
+    "isin": "RU000A0JPNM1"
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277"
+  },
+  {
+    "ticker": "LSRG",
+    "isin": "RU000A0JPFP0"
+  },
+  {
+    "ticker": "MGNT",
+    "isin": "RU000A0JKQU8"
+  },
+  {
+    "ticker": "MOEX",
+    "isin": "RU000A0JR4A1"
+  },
+  {
+    "ticker": "MTLR",
+    "isin": "RU000A0DKXV5"
+  },
+  {
+    "ticker": "MTSS",
+    "isin": "RU0007775219"
+  },
+  {
+    "ticker": "NVTK",
+    "isin": "RU000A0DKVS5"
+  },
+  {
+    "ticker": "OGKB",
+    "isin": "RU000A0JNG55"
+  },
+  {
+    "ticker": "PHOR",
+    "isin": "RU000A0JRKT8"
+  },
+  {
+    "ticker": "RTKM",
+    "isin": "RU0008943394"
+  },
+  {
+    "ticker": "SBER",
+    "isin": "RU0009029540"
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591"
+  },
+  {
+    "ticker": "VTBR",
+    "isin": "RU000A0JP5V6"
+  }
+]

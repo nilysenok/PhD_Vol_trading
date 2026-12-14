@@ -1,0 +1,90 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2015&q=TEND",
+  "sha256": "71d2cec7a40bdc8582151ea013af4c79352c44650e52b785bcd4860f0541c899",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2015-12-29T10:58:00",
+      "id": 101435,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "857bf55f8ba1b35390074afcf1c3a776ea25ca6a80dc26e0f9b536c3b7b61e7e",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-12-28T12:16:00",
+      "id": 101428,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "02b97b544dc77695b3ac55d2a51c0ac7b1f4d31a98205c70bd2aec4607e91780",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-11-19T14:09:00",
+      "id": 101311,
+      "symbols": [],
+      "isin": [
+        "RU0006571916"
+      ],
+      "title_sha": "936a1d478630d3d44d09380f8cd16641494d101863d17253cf0b21354ef4448e",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-11-11T10:17:00",
+      "id": 101283,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "12c347d9ef47852a70e730e66b7a84ce3b98b296b65a25fac320269b5aed1500",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-11-09T09:45:00",
+      "id": 101279,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "d43dae1896b5dafdb6ff6129c2760cda7ba07187a3c25865e41f8c0010e96965",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-10-01T10:46:00",
+      "id": 101146,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "655522e566c1011bff9339bccae97ccb807e0349a5a25cbf5e297d6815d7a0a7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-07-17T17:46:00",
+      "id": 100930,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "43b36e27338263e95e42fabc8f0df3aa0d7f4c28698949bcc3c8b995a1f2550a",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-07-10T12:36:00",
+      "id": 100917,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "43b36e27338263e95e42fabc8f0df3aa0d7f4c28698949bcc3c8b995a1f2550a",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-03-16T17:42:00",
+      "id": 100637,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "49313581b74502a8294793da8e3f0a995a14273ce3d97c1c4c207aa6c4a2a5ef",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

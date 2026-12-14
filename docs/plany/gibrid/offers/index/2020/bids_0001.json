@@ -1,0 +1,111 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2020&q=BIDS",
+  "sha256": "29d807fe8fe48c7883d734979a8050775a116c4ec22929f0ccafc3c66e86f4bc",
+  "links_to": 5,
+  "records": [
+    {
+      "dt": "2020-12-10T15:35:01",
+      "id": 70459,
+      "symbols": [],
+      "isin": [
+        "RU000A0HML36"
+      ],
+      "title_sha": "7c2f47aeb9a804b95f2d9152d2263a064351e43800dfdbd711470d1b8563c8b8",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-12-09T17:30:03",
+      "id": 70454,
+      "symbols": [],
+      "isin": [
+        "RU000A0HML36"
+      ],
+      "title_sha": "7c2f47aeb9a804b95f2d9152d2263a064351e43800dfdbd711470d1b8563c8b8",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-12-04T12:05:07",
+      "id": 70417,
+      "symbols": [],
+      "isin": [
+        "RU000A0DJ9B4"
+      ],
+      "title_sha": "34e8b6553468646d344beba95ad7bc50346fc9124b2889d7ce02a75ca33c129d",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-12-01T14:50:00",
+      "id": 70383,
+      "symbols": [],
+      "isin": [
+        "RU000A0DJ9B4"
+      ],
+      "title_sha": "34e8b6553468646d344beba95ad7bc50346fc9124b2889d7ce02a75ca33c129d",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-11-25T14:15:03",
+      "id": 70329,
+      "symbols": [],
+      "isin": [
+        "RU000A0HML36"
+      ],
+      "title_sha": "7c2f47aeb9a804b95f2d9152d2263a064351e43800dfdbd711470d1b8563c8b8",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-11-16T17:40:00",
+      "id": 70247,
+      "symbols": [],
+      "isin": [
+        "RU000A0DJ9B4"
+      ],
+      "title_sha": "34e8b6553468646d344beba95ad7bc50346fc9124b2889d7ce02a75ca33c129d",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-10-29T16:30:02",
+      "id": 70107,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-10-28T11:35:11",
+      "id": 70082,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-10-26T13:05:06",
+      "id": 70060,
+      "symbols": [],
+      "isin": [
+        "RU000A0HML36"
+      ],
+      "title_sha": "7c2f47aeb9a804b95f2d9152d2263a064351e43800dfdbd711470d1b8563c8b8",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2020-10-22T16:05:01",
+      "id": 70045,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

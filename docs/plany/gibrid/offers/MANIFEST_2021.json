@@ -1,0 +1,422 @@
+[
+  {
+    "dt": "2021-02-17T16:09:59",
+    "id": 70929,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-04-08T09:45:03",
+    "id": 71372,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-04-23T17:50:00",
+    "id": 71514,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-04-30T16:29:59",
+    "id": 71647,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-06-16T12:14:58",
+    "id": 72278,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-07-05T19:04:59",
+    "id": 72484,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-07-30T17:24:58",
+    "id": 72761,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-07-30T17:54:58",
+    "id": 72762,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-07-30T19:29:57",
+    "id": 72763,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-08-04T17:34:58",
+    "id": 72805,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-08-19T17:34:44",
+    "id": 72987,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-08-19T18:34:43",
+    "id": 72988,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-08-20T10:04:38",
+    "id": 72998,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-08-20T11:24:38",
+    "id": 73000,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-09-24T17:35:01",
+    "id": 73394,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-09-27T13:39:59",
+    "id": 73408,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-09-28T20:09:58",
+    "id": 73429,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-10-01T19:04:59",
+    "id": 73479,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-11-19T18:19:59",
+    "id": 74061,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  },
+  {
+    "dt": "2021-12-14T18:59:57",
+    "id": 74437,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ]
+  }
+]

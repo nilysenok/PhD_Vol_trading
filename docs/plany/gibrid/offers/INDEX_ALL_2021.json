@@ -1,0 +1,1652 @@
+[
+  {
+    "dt": "2021-02-09T15:45:00",
+    "id": 70870,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-02-17T16:09:59",
+    "id": 70929,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-02-18T14:50:07",
+    "id": 70946,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-02-19T11:00:06",
+    "id": 70955,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "f285465f635ba872b40b7c70b1b643522cc1c73a6b80c80356238bd4ec60f65c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-03-11T13:39:59",
+    "id": 71114,
+    "symbols": [],
+    "isin": [
+      "RU000A0JPQ93"
+    ],
+    "title_sha": "ce0fcacb95fba4f4a5b0b177987cf12ac58ebb49891e0fdb3a7a6c0d3709194b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-03-12T13:05:00",
+    "id": 71128,
+    "symbols": [],
+    "isin": [
+      "RU000A0JPQ93"
+    ],
+    "title_sha": "ce0fcacb95fba4f4a5b0b177987cf12ac58ebb49891e0fdb3a7a6c0d3709194b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-01T11:05:03",
+    "id": 71309,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "1ae11b580998f58cd18712e65ace73c0f7633ea982b90ba2529adf114ed9817c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-06T11:50:00",
+    "id": 71351,
+    "symbols": [],
+    "isin": [
+      "RU000A0JQ9R5"
+    ],
+    "title_sha": "2f591a7569487e3ff3da019785cdfae2680bef403dd04acf417c1dbf450be347",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-07T19:44:58",
+    "id": 71366,
+    "symbols": [],
+    "isin": [
+      "RU0009100127"
+    ],
+    "title_sha": "75048ccd5a5c0689c63ba06fade82443c7f9e06402463951b291849a72a117c4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-08T09:45:03",
+    "id": 71372,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-13T12:44:59",
+    "id": 71403,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "4c8a51b77cbf2d4edacf86d08cce6be52b7b17d50d6779b2f6ddaef9efe0e698",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-14T13:39:58",
+    "id": 71413,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-19T15:34:58",
+    "id": 71453,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-23T11:45:01",
+    "id": 71502,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "1ae11b580998f58cd18712e65ace73c0f7633ea982b90ba2529adf114ed9817c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-23T15:30:00",
+    "id": 71509,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "4c8a51b77cbf2d4edacf86d08cce6be52b7b17d50d6779b2f6ddaef9efe0e698",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-23T17:50:00",
+    "id": 71514,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-27T15:35:00",
+    "id": 71551,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "4c8a51b77cbf2d4edacf86d08cce6be52b7b17d50d6779b2f6ddaef9efe0e698",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-28T10:40:03",
+    "id": 71572,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "4c8a51b77cbf2d4edacf86d08cce6be52b7b17d50d6779b2f6ddaef9efe0e698",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-28T16:19:58",
+    "id": 71583,
+    "symbols": [],
+    "isin": [
+      "RU0007288411"
+    ],
+    "title_sha": "1c460fd63298c88f5a6488b4744231b43b54e20cb00580791b297a00a7981857",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-29T06:55:03",
+    "id": 71596,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "1ae11b580998f58cd18712e65ace73c0f7633ea982b90ba2529adf114ed9817c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-30T07:20:03",
+    "id": 71626,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "1ae11b580998f58cd18712e65ace73c0f7633ea982b90ba2529adf114ed9817c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-30T15:39:59",
+    "id": 71639,
+    "symbols": [],
+    "isin": [
+      "RU000A0JPQ93"
+    ],
+    "title_sha": "ce0fcacb95fba4f4a5b0b177987cf12ac58ebb49891e0fdb3a7a6c0d3709194b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-04-30T16:29:59",
+    "id": 71647,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-03T10:00:03",
+    "id": 71659,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "1ae11b580998f58cd18712e65ace73c0f7633ea982b90ba2529adf114ed9817c",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-05-17T14:44:59",
+    "id": 71798,
+    "symbols": [],
+    "isin": [
+      "RU000A0JPQ93"
+    ],
+    "title_sha": "ce0fcacb95fba4f4a5b0b177987cf12ac58ebb49891e0fdb3a7a6c0d3709194b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-18T11:35:04",
+    "id": 71814,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0d1b51d1ca6f267154fdc7159e172ba6fd64e76fdbefa0d2d3fa3cdc592ec6fb",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-18T13:49:58",
+    "id": 71817,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "fba3d215cace6f66d4557f9e6591bb07d64fce549a28c8b739274e0f60d8f18b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-18T15:04:58",
+    "id": 71818,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0d1b51d1ca6f267154fdc7159e172ba6fd64e76fdbefa0d2d3fa3cdc592ec6fb",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-18T15:44:58",
+    "id": 71819,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "fba3d215cace6f66d4557f9e6591bb07d64fce549a28c8b739274e0f60d8f18b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-25T15:34:58",
+    "id": 71908,
+    "symbols": [],
+    "isin": [
+      "RU000A0JPQ93"
+    ],
+    "title_sha": "ce0fcacb95fba4f4a5b0b177987cf12ac58ebb49891e0fdb3a7a6c0d3709194b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-26T15:34:59",
+    "id": 71922,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0d1b51d1ca6f267154fdc7159e172ba6fd64e76fdbefa0d2d3fa3cdc592ec6fb",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-26T16:19:59",
+    "id": 71925,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "fba3d215cace6f66d4557f9e6591bb07d64fce549a28c8b739274e0f60d8f18b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-26T18:59:58",
+    "id": 71933,
+    "symbols": [],
+    "isin": [
+      "RU000A0JQ9R5"
+    ],
+    "title_sha": "2f591a7569487e3ff3da019785cdfae2680bef403dd04acf417c1dbf450be347",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-27T13:34:59",
+    "id": 71949,
+    "symbols": [],
+    "isin": [
+      "RU0009100127"
+    ],
+    "title_sha": "75048ccd5a5c0689c63ba06fade82443c7f9e06402463951b291849a72a117c4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-28T18:19:58",
+    "id": 71996,
+    "symbols": [],
+    "isin": [
+      "RU0009100127"
+    ],
+    "title_sha": "75048ccd5a5c0689c63ba06fade82443c7f9e06402463951b291849a72a117c4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-05-31T12:59:59",
+    "id": 72021,
+    "symbols": [],
+    "isin": [
+      "RU0009100127"
+    ],
+    "title_sha": "75048ccd5a5c0689c63ba06fade82443c7f9e06402463951b291849a72a117c4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-01T20:19:57",
+    "id": 72060,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-04T11:35:04",
+    "id": 72106,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0d1b51d1ca6f267154fdc7159e172ba6fd64e76fdbefa0d2d3fa3cdc592ec6fb",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-04T13:59:59",
+    "id": 72109,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "fba3d215cace6f66d4557f9e6591bb07d64fce549a28c8b739274e0f60d8f18b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-07T11:30:03",
+    "id": 72132,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0d1b51d1ca6f267154fdc7159e172ba6fd64e76fdbefa0d2d3fa3cdc592ec6fb",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-07T16:24:59",
+    "id": 72138,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "fba3d215cace6f66d4557f9e6591bb07d64fce549a28c8b739274e0f60d8f18b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-08T14:20:04",
+    "id": 72170,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-09T12:00:03",
+    "id": 72188,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-16T12:14:58",
+    "id": 72278,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-18T07:15:03",
+    "id": 72303,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-22T07:40:03",
+    "id": 72324,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-22T11:35:03",
+    "id": 72326,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-06-23T18:19:58",
+    "id": 72349,
+    "symbols": [],
+    "isin": [
+      "RU0007288411"
+    ],
+    "title_sha": "1c460fd63298c88f5a6488b4744231b43b54e20cb00580791b297a00a7981857",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-25T13:59:59",
+    "id": 72369,
+    "symbols": [],
+    "isin": [
+      "RU0007288411"
+    ],
+    "title_sha": "1c460fd63298c88f5a6488b4744231b43b54e20cb00580791b297a00a7981857",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-28T17:40:04",
+    "id": 72397,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-06-28T22:15:03",
+    "id": 72402,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "caf25ad6f4b5a955e7c8c5e870f0ed473d709f2a6cc45d54faed8fe2ff0958f0",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-07-02T14:54:59",
+    "id": 72457,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-07-05T19:04:59",
+    "id": 72484,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-07-14T16:55:08",
+    "id": 72586,
+    "symbols": [],
+    "isin": [
+      "RU000A0JUG31"
+    ],
+    "title_sha": "117e8ca809da0960456bf3d9ad069130d8f27db61efade44091208f74be2c1a9",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-07-30T17:24:58",
+    "id": 72761,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-07-30T17:54:58",
+    "id": 72762,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-07-30T19:29:57",
+    "id": 72763,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-04T17:34:58",
+    "id": 72805,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-06T15:00:04",
+    "id": 72820,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-19T17:34:44",
+    "id": 72987,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-19T18:34:43",
+    "id": 72988,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-20T10:04:38",
+    "id": 72998,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-20T11:24:38",
+    "id": 73000,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-08-27T12:05:03",
+    "id": 73065,
+    "symbols": [],
+    "isin": [
+      "RU000A0JUG31"
+    ],
+    "title_sha": "3d36c80058f8f3da1310ffb2633d3750f2c62f8ef92641f847c6c7d94bf173e9",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-06T16:14:58",
+    "id": 73175,
+    "symbols": [],
+    "isin": [
+      "RU000A0JUG31"
+    ],
+    "title_sha": "3d36c80058f8f3da1310ffb2633d3750f2c62f8ef92641f847c6c7d94bf173e9",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-09T14:15:09",
+    "id": 73219,
+    "symbols": [],
+    "isin": [
+      "RU0008960828"
+    ],
+    "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-14T14:00:01",
+    "id": 73268,
+    "symbols": [],
+    "isin": [
+      "RU0008960828"
+    ],
+    "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-14T14:00:01",
+    "id": 73269,
+    "symbols": [],
+    "isin": [
+      "RU0008960828"
+    ],
+    "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-21T16:15:02",
+    "id": 73344,
+    "symbols": [],
+    "isin": [
+      "RU000A0JUG31"
+    ],
+    "title_sha": "3d36c80058f8f3da1310ffb2633d3750f2c62f8ef92641f847c6c7d94bf173e9",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-24T17:35:01",
+    "id": 73394,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-27T13:39:59",
+    "id": 73408,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-28T20:09:58",
+    "id": 73429,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-29T13:55:00",
+    "id": 73441,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-29T21:54:57",
+    "id": 73442,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "eed32b1fa5d5b9340c8e9d87b1d97a6faa4023e0ee197cb1310297d0340066c8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-30T12:14:58",
+    "id": 73453,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "eed32b1fa5d5b9340c8e9d87b1d97a6faa4023e0ee197cb1310297d0340066c8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-09-30T15:54:59",
+    "id": 73456,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-01T19:04:59",
+    "id": 73479,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-08T10:50:09",
+    "id": 73545,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-08T11:50:08",
+    "id": 73546,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "eed32b1fa5d5b9340c8e9d87b1d97a6faa4023e0ee197cb1310297d0340066c8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-08T17:55:04",
+    "id": 73552,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-11T10:55:03",
+    "id": 73558,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-11T16:29:59",
+    "id": 73569,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "eed32b1fa5d5b9340c8e9d87b1d97a6faa4023e0ee197cb1310297d0340066c8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-12T11:25:05",
+    "id": 73576,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-19T10:50:03",
+    "id": 73644,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-19T11:40:02",
+    "id": 73645,
+    "symbols": [],
+    "isin": [
+      "RU0009100945"
+    ],
+    "title_sha": "c84e6cc9fe4fc84772baec24b72b5dc062d175cb2a396de558fee5888fb5e2d4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-19T12:19:59",
+    "id": 73646,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "47bfaf7eb21e0312afe2fceced0622749b7308b684a1fa018234b04b2be240f7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-19T15:49:59",
+    "id": 73649,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9a038de61efa6d16fdbfaddbf3d9faf57585a8801e6b124c83c8d77b1c8e5e3d",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-20T12:25:05",
+    "id": 73656,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "47bfaf7eb21e0312afe2fceced0622749b7308b684a1fa018234b04b2be240f7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-26T11:05:07",
+    "id": 73726,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "47bfaf7eb21e0312afe2fceced0622749b7308b684a1fa018234b04b2be240f7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-27T12:45:05",
+    "id": 73743,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "47bfaf7eb21e0312afe2fceced0622749b7308b684a1fa018234b04b2be240f7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-10-28T12:10:14",
+    "id": 73767,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "47bfaf7eb21e0312afe2fceced0622749b7308b684a1fa018234b04b2be240f7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-11-05T17:24:59",
+    "id": 73884,
+    "symbols": [],
+    "isin": [
+      "RU0006571916"
+    ],
+    "title_sha": "450c240b89ac802cb7bf54585167e564f4cf955193a07aee17b56fc54b354d2a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-11-16T14:15:01",
+    "id": 74012,
+    "symbols": [],
+    "isin": [
+      "RU0006571916"
+    ],
+    "title_sha": "450c240b89ac802cb7bf54585167e564f4cf955193a07aee17b56fc54b354d2a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-11-19T18:19:59",
+    "id": 74061,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-11-25T16:14:59",
+    "id": 74145,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "8e17c85a1e8aa854f5deb79f577cb359c18bebec4996fb621026883df880c19a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-11-25T16:14:59",
+    "id": 74146,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "8e17c85a1e8aa854f5deb79f577cb359c18bebec4996fb621026883df880c19a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-07T09:36:08",
+    "id": 74310,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-07T13:04:59",
+    "id": 74317,
+    "symbols": [],
+    "isin": [
+      "RU0008960828"
+    ],
+    "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-08T07:25:08",
+    "id": 74332,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-08T07:25:09",
+    "id": 74334,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-08T18:54:57",
+    "id": 74342,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "8e17c85a1e8aa854f5deb79f577cb359c18bebec4996fb621026883df880c19a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-09T07:25:05",
+    "id": 74346,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-10T10:55:05",
+    "id": 74365,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "8e17c85a1e8aa854f5deb79f577cb359c18bebec4996fb621026883df880c19a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-13T10:35:09",
+    "id": 74412,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-13T10:40:09",
+    "id": 74413,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "8e17c85a1e8aa854f5deb79f577cb359c18bebec4996fb621026883df880c19a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-14T07:30:06",
+    "id": 74425,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-14T18:59:57",
+    "id": 74437,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-17T07:30:06",
+    "id": 74470,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-20T07:30:06",
+    "id": 74500,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-20T13:00:02",
+    "id": 74505,
+    "symbols": [],
+    "isin": [
+      "RU0008960828"
+    ],
+    "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend",
+      "buyback"
+    ]
+  },
+  {
+    "dt": "2021-12-21T07:25:05",
+    "id": 74515,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-21T07:30:04",
+    "id": 74517,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-22T07:30:11",
+    "id": 74530,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c22e0075265c0ffdd1e63b4aac037fbabbcd5dbd45598765bee25fa9350bf6e8",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-29T17:41:44",
+    "id": 74621,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "c803868a1a7cf1cfb624aae3354d4c92dd7fe98c8df1b5961856ee0e7f461c83",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-12-29T18:08:37",
+    "id": 74629,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-21T16:51:00",
+    "id": 121532,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0ae8ab3a7f4cadd53595ae14df410055883e6158b9410bc4617934d8ae769c95",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-21T16:52:00",
+    "id": 121533,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "9eb4f4dd357351448d14ad6ad2dff910b043cc271abac0be521ac4f4089a9aaf",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  },
+  {
+    "dt": "2021-04-21T16:53:00",
+    "id": 121534,
+    "symbols": [],
+    "isin": [],
+    "title_sha": "0f32b9b92a10433b1f576cb5b415c0ae46c57bcaca4ce02b1f9edd8e834f2af7",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "tend"
+    ]
+  }
+]

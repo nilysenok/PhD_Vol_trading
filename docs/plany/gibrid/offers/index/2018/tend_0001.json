@@ -1,0 +1,25 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2018&q=TEND",
+  "sha256": "350154a820df2588c5658b802641ec0c0790b8fceed58a6a544c78b6cc62a08b",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2018-03-26T17:48:00",
+      "id": 119632,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "05e4926f5381ecac7ca472b7f8d6d910edf3594bcf3a659e0d21b9394b886fe2",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2018-03-12T10:22:00",
+      "id": 119533,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "f79cc31651d9522cd9c4553069cce5e71cb13d12370ab09065229f41aa260b67",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

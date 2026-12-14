@@ -1,0 +1,25 @@
+[
+  {
+    "dt": "2025-09-15T14:20:38",
+    "id": 95110,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU000A10CQ85"
+    ],
+    "title_sha": "6f3d2dfae7c40779cf0465329b3c8fd3a8292285644466b648169967c2394686",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ],
+    "url": "https://www.region-dk.ru/news/95110/",
+    "sha256": "0d79147f64e28f037b22b5ee3dd615ea67bee4ce0c854f0adf44e288792d26fa",
+    "bytes": 62977,
+    "metadata": "metadata/2025/95110.json"
+  }
+]

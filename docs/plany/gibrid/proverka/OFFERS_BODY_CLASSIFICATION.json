@@ -1,0 +1,1155 @@
+[
+  {
+    "id": 66498,
+    "eligible": true,
+    "body_date": "2019-06-26",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 66499,
+    "eligible": true,
+    "body_date": "2019-06-26",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 66796,
+    "eligible": true,
+    "body_date": "2019-08-13",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 66816,
+    "eligible": true,
+    "body_date": "2019-08-20",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 66844,
+    "eligible": true,
+    "body_date": "2019-08-27",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 66852,
+    "eligible": true,
+    "body_date": "2019-08-28",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "423156"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67493,
+    "eligible": true,
+    "body_date": "2019-12-06",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67495,
+    "eligible": true,
+    "body_date": "2019-12-06",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67592,
+    "eligible": true,
+    "body_date": "2019-12-26",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67598,
+    "eligible": true,
+    "body_date": "2019-12-27",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67889,
+    "eligible": true,
+    "body_date": "2020-01-29",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67936,
+    "eligible": true,
+    "body_date": "2020-02-07",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67943,
+    "eligible": true,
+    "body_date": "2020-02-10",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "458107"
+    ],
+    "title_sha": "2e56b8df04211fdb383466bb6c70bb1ad198e27d7883674a8fa2391f48fffa41"
+  },
+  {
+    "id": 67980,
+    "eligible": true,
+    "body_date": "2020-02-17",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 68292,
+    "eligible": true,
+    "body_date": "2020-04-15",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 68304,
+    "eligible": true,
+    "body_date": "2020-04-17",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 68305,
+    "eligible": true,
+    "body_date": "2020-04-17",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 68371,
+    "eligible": true,
+    "body_date": "2020-04-24",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 68381,
+    "eligible": true,
+    "body_date": "2020-04-27",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "475007"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 69046,
+    "eligible": true,
+    "body_date": "2020-07-03",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69048,
+    "eligible": true,
+    "body_date": "2020-07-03",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69395,
+    "eligible": true,
+    "body_date": "2020-08-25",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69575,
+    "eligible": true,
+    "body_date": "2020-09-15",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69651,
+    "eligible": true,
+    "body_date": "2020-09-23",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69660,
+    "eligible": true,
+    "body_date": "2020-09-24",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69662,
+    "eligible": true,
+    "body_date": "2020-09-24",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69663,
+    "eligible": true,
+    "body_date": "2020-09-24",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69804,
+    "eligible": true,
+    "body_date": "2020-09-28",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 69825,
+    "eligible": true,
+    "body_date": "2020-09-29",
+    "isin": [
+      "RU000A0DKXV5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "509120"
+    ],
+    "title_sha": "fe3eeccc476007f9d537ae8d7a0687ef6cbcba8a926dccd91d093de6b17f0ca3"
+  },
+  {
+    "id": 70929,
+    "eligible": true,
+    "body_date": "2021-02-17",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "569626"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 71372,
+    "eligible": true,
+    "body_date": "2021-04-08",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "569626"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 71514,
+    "eligible": true,
+    "body_date": "2021-04-23",
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "588341"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6"
+  },
+  {
+    "id": 71647,
+    "eligible": true,
+    "body_date": "2021-04-30",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "569626"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 72278,
+    "eligible": true,
+    "body_date": "2021-06-16",
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "588341"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6"
+  },
+  {
+    "id": 72484,
+    "eligible": true,
+    "body_date": "2021-07-05",
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "588341"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6"
+  },
+  {
+    "id": 72761,
+    "eligible": true,
+    "body_date": "2021-07-30",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72762,
+    "eligible": true,
+    "body_date": "2021-07-30",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72763,
+    "eligible": true,
+    "body_date": "2021-07-30",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72805,
+    "eligible": true,
+    "body_date": "2021-08-04",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72987,
+    "eligible": true,
+    "body_date": "2021-08-19",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72988,
+    "eligible": true,
+    "body_date": "2021-08-19",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 72998,
+    "eligible": true,
+    "body_date": "2021-08-20",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 73000,
+    "eligible": true,
+    "body_date": "2021-08-20",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 73394,
+    "eligible": true,
+    "body_date": "2021-09-24",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 73408,
+    "eligible": true,
+    "body_date": "2021-09-27",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 73429,
+    "eligible": true,
+    "body_date": "2021-09-28",
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "616464"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50"
+  },
+  {
+    "id": 73479,
+    "eligible": true,
+    "body_date": "2021-10-01",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "633738"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 74061,
+    "eligible": true,
+    "body_date": "2021-11-19",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "633738"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 74437,
+    "eligible": true,
+    "body_date": "2021-12-14",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "633738"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4"
+  },
+  {
+    "id": 95110,
+    "eligible": false,
+    "body_date": "2025-09-15",
+    "isin": [],
+    "code": [
+      "BPUT"
+    ],
+    "ref": [
+      "1081576"
+    ],
+    "title_sha": "6f3d2dfae7c40779cf0465329b3c8fd3a8292285644466b648169967c2394686"
+  },
+  {
+    "id": 101643,
+    "eligible": false,
+    "body_date": "2016-03-18",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "XMET"
+    ],
+    "ref": [
+      "216452"
+    ],
+    "title_sha": "b8846614d42771ccdd99a6f7fed9098eb60935487370b51cd3c7766c6354aac2"
+  },
+  {
+    "id": 104299,
+    "eligible": true,
+    "body_date": "2017-05-30",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "8cb987c7c7916035d26d8d77dcff3a4fbbb33259291dd7243c564fc4737282d2"
+  },
+  {
+    "id": 104676,
+    "eligible": true,
+    "body_date": "2017-07-03",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "8cb987c7c7916035d26d8d77dcff3a4fbbb33259291dd7243c564fc4737282d2"
+  },
+  {
+    "id": 105121,
+    "eligible": true,
+    "body_date": "2017-08-23",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "b5380eb8af45bd1f0b53c4e10334ce8d1fa81793f3f565536ccf7662172f112a"
+  },
+  {
+    "id": 105263,
+    "eligible": true,
+    "body_date": "2017-09-13",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932"
+  },
+  {
+    "id": 105274,
+    "eligible": true,
+    "body_date": "2017-09-14",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932"
+  },
+  {
+    "id": 105312,
+    "eligible": true,
+    "body_date": "2017-09-20",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "290299"
+    ],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932"
+  },
+  {
+    "id": 105779,
+    "eligible": true,
+    "body_date": "2017-11-13",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "316541"
+    ],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b"
+  },
+  {
+    "id": 105785,
+    "eligible": true,
+    "body_date": "2017-11-14",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "316541"
+    ],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b"
+  },
+  {
+    "id": 105807,
+    "eligible": true,
+    "body_date": "2017-11-20",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "316541"
+    ],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b"
+  },
+  {
+    "id": 106063,
+    "eligible": true,
+    "body_date": "2017-12-28",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "316541"
+    ],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b"
+  },
+  {
+    "id": 106071,
+    "eligible": true,
+    "body_date": "2017-12-29",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "316541"
+    ],
+    "title_sha": "b528b6f75ac492ee39a086e590f0aec5651be9b032936b6a6a000ec650b311d9"
+  },
+  {
+    "id": 120214,
+    "eligible": true,
+    "body_date": "2018-06-01",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351436"
+    ],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32"
+  },
+  {
+    "id": 120220,
+    "eligible": true,
+    "body_date": "2018-06-01",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 120232,
+    "eligible": true,
+    "body_date": "2018-06-04",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 120528,
+    "eligible": true,
+    "body_date": "2018-06-28",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 120557,
+    "eligible": true,
+    "body_date": "2018-07-02",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351436"
+    ],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32"
+  },
+  {
+    "id": 120897,
+    "eligible": true,
+    "body_date": "2018-08-16",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 120918,
+    "eligible": true,
+    "body_date": "2018-08-21",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351436"
+    ],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32"
+  },
+  {
+    "id": 120953,
+    "eligible": true,
+    "body_date": "2018-08-28",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "365953"
+    ],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2"
+  },
+  {
+    "id": 121017,
+    "eligible": true,
+    "body_date": "2018-09-10",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 121046,
+    "eligible": true,
+    "body_date": "2018-09-13",
+    "isin": [
+      "RU0009062285"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351437"
+    ],
+    "title_sha": "7e889f3995cb6fd95be38c07942fe4f61a31d0b749f1031137208ee327eb16cd"
+  },
+  {
+    "id": 121047,
+    "eligible": true,
+    "body_date": "2018-09-13",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351436"
+    ],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32"
+  },
+  {
+    "id": 121064,
+    "eligible": true,
+    "body_date": "2018-09-18",
+    "isin": [
+      "RU0007775219"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "351436"
+    ],
+    "title_sha": "853c9c3374905eda2794ec572c3a60db0bd4869ddadf4e36405c32819f9faf32"
+  },
+  {
+    "id": 121255,
+    "eligible": true,
+    "body_date": "2018-10-22",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "365953"
+    ],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2"
+  },
+  {
+    "id": 121296,
+    "eligible": true,
+    "body_date": "2018-10-31",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "365953"
+    ],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2"
+  },
+  {
+    "id": 121302,
+    "eligible": true,
+    "body_date": "2018-11-01",
+    "isin": [
+      "RU0009024277"
+    ],
+    "code": [
+      "BIDS"
+    ],
+    "ref": [
+      "365953"
+    ],
+    "title_sha": "d88d20e14bbe2ec80f720e4ca3b0a80f41b527503ff819e4b86d5c1d8507ecc2"
+  }
+]

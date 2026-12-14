@@ -1,0 +1,35 @@
+[
+  {
+    "id": 95110,
+    "flags": [
+      "no_exact_ordinary_isin_in_tables",
+      "other_primary_code"
+    ],
+    "body_date": "2025-09-15",
+    "isin": [],
+    "code": [
+      "BPUT"
+    ],
+    "ref": [
+      "1081576"
+    ],
+    "title_sha": "6f3d2dfae7c40779cf0465329b3c8fd3a8292285644466b648169967c2394686"
+  },
+  {
+    "id": 101643,
+    "flags": [
+      "other_primary_code"
+    ],
+    "body_date": "2016-03-18",
+    "isin": [
+      "RU000A0JP5V6"
+    ],
+    "code": [
+      "XMET"
+    ],
+    "ref": [
+      "216452"
+    ],
+    "title_sha": "b8846614d42771ccdd99a6f7fed9098eb60935487370b51cd3c7766c6354aac2"
+  }
+]

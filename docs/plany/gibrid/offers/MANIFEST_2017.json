@@ -1,0 +1,201 @@
+[
+  {
+    "dt": "2017-05-30T10:37:00",
+    "id": 104299,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "8cb987c7c7916035d26d8d77dcff3a4fbbb33259291dd7243c564fc4737282d2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-07-03T09:41:00",
+    "id": 104676,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "8cb987c7c7916035d26d8d77dcff3a4fbbb33259291dd7243c564fc4737282d2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-08-23T11:11:00",
+    "id": 105121,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "b5380eb8af45bd1f0b53c4e10334ce8d1fa81793f3f565536ccf7662172f112a",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-09-13T10:15:00",
+    "id": 105263,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-09-14T10:22:00",
+    "id": 105274,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-09-20T10:45:00",
+    "id": 105312,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [],
+    "title_sha": "6941ef40fe4ddf349d007a98c73b352c633b803f272d0febe6c982defddd3932",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-11-13T10:00:00",
+    "id": 105779,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-11-14T10:34:00",
+    "id": 105785,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "explicit_reference_example"
+    ]
+  },
+  {
+    "dt": "2017-11-20T13:54:00",
+    "id": 105807,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-12-28T10:28:00",
+    "id": 106063,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  },
+  {
+    "dt": "2017-12-29T10:28:00",
+    "id": 106071,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "b528b6f75ac492ee39a086e590f0aec5651be9b032936b6a6a000ec650b311d9",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  }
+]

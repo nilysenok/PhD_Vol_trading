@@ -1,0 +1,61 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2015&q=BIDS",
+  "sha256": "3f6a772c7497068e27edee53beb2dd87dfb1c1b4f2a7e4e00069323aa5735a5b",
+  "links_to": 1,
+  "records": [
+    {
+      "dt": "2015-12-21T10:16:00",
+      "id": 101396,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "0ecf14df8df741b833b4b95834b69d72e543c9964b7977d75bfb020579974a18",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-12-15T13:25:00",
+      "id": 101383,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "eaac019cfd75f1edd31800b60076f6455bbf56571a0a37ab9743c40baaa69f13",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-12-07T17:42:00",
+      "id": 101368,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "cec21ded1dc1f3da20ede452668e2fd5918d8e10629b09d7cb9ff789412c0c21",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-10-29T10:20:00",
+      "id": 101247,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "04846a3f5f51ef32bb55bd04d4f6aa0383845741f2d678007114a91929e99fb9",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-06-03T11:13:00",
+      "id": 100852,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "42cbf4eb0be979dfca956e6c091cc2a35d541f4bd70f02eecf49151a1a223f2c",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2015-04-06T11:45:00",
+      "id": 100686,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "d916e85963fc58871bc6837d9f6b94783d74621dfc6cfa0c78a7e13a11309155",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

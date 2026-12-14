@@ -1,0 +1,274 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-14T15:08:41.208724+00:00",
+  "query_statistics": [
+    {
+      "year": 2014,
+      "query": "tend",
+      "pages": 1,
+      "records": 0,
+      "pagination_complete": true
+    },
+    {
+      "year": 2014,
+      "query": "bids",
+      "pages": 1,
+      "records": 0,
+      "pagination_complete": true
+    },
+    {
+      "year": 2014,
+      "query": "buyback",
+      "pages": 3,
+      "records": 28,
+      "pagination_complete": true
+    },
+    {
+      "year": 2015,
+      "query": "tend",
+      "pages": 1,
+      "records": 9,
+      "pagination_complete": true
+    },
+    {
+      "year": 2015,
+      "query": "bids",
+      "pages": 1,
+      "records": 6,
+      "pagination_complete": true
+    },
+    {
+      "year": 2015,
+      "query": "buyback",
+      "pages": 3,
+      "records": 21,
+      "pagination_complete": true
+    },
+    {
+      "year": 2016,
+      "query": "tend",
+      "pages": 2,
+      "records": 19,
+      "pagination_complete": true
+    },
+    {
+      "year": 2016,
+      "query": "bids",
+      "pages": 2,
+      "records": 20,
+      "pagination_complete": true
+    },
+    {
+      "year": 2016,
+      "query": "buyback",
+      "pages": 6,
+      "records": 53,
+      "pagination_complete": true
+    },
+    {
+      "year": 2017,
+      "query": "tend",
+      "pages": 3,
+      "records": 29,
+      "pagination_complete": true
+    },
+    {
+      "year": 2017,
+      "query": "bids",
+      "pages": 6,
+      "records": 54,
+      "pagination_complete": true
+    },
+    {
+      "year": 2017,
+      "query": "buyback",
+      "pages": 9,
+      "records": 84,
+      "pagination_complete": true
+    },
+    {
+      "year": 2018,
+      "query": "tend",
+      "pages": 1,
+      "records": 2,
+      "pagination_complete": true
+    },
+    {
+      "year": 2018,
+      "query": "bids",
+      "pages": 3,
+      "records": 27,
+      "pagination_complete": true
+    },
+    {
+      "year": 2018,
+      "query": "buyback",
+      "pages": 4,
+      "records": 33,
+      "pagination_complete": true
+    },
+    {
+      "year": 2019,
+      "query": "tend",
+      "pages": 1,
+      "records": 7,
+      "pagination_complete": true
+    },
+    {
+      "year": 2019,
+      "query": "bids",
+      "pages": 3,
+      "records": 30,
+      "pagination_complete": true
+    },
+    {
+      "year": 2019,
+      "query": "buyback",
+      "pages": 4,
+      "records": 39,
+      "pagination_complete": true
+    },
+    {
+      "year": 2020,
+      "query": "tend",
+      "pages": 2,
+      "records": 14,
+      "pagination_complete": true
+    },
+    {
+      "year": 2020,
+      "query": "bids",
+      "pages": 5,
+      "records": 43,
+      "pagination_complete": true
+    },
+    {
+      "year": 2020,
+      "query": "buyback",
+      "pages": 7,
+      "records": 66,
+      "pagination_complete": true
+    },
+    {
+      "year": 2021,
+      "query": "tend",
+      "pages": 4,
+      "records": 33,
+      "pagination_complete": true
+    },
+    {
+      "year": 2021,
+      "query": "bids",
+      "pages": 9,
+      "records": 85,
+      "pagination_complete": true
+    },
+    {
+      "year": 2021,
+      "query": "buyback",
+      "pages": 9,
+      "records": 90,
+      "pagination_complete": true
+    },
+    {
+      "year": 2022,
+      "query": "tend",
+      "pages": 12,
+      "records": 117,
+      "pagination_complete": true
+    },
+    {
+      "year": 2022,
+      "query": "bids",
+      "pages": 4,
+      "records": 31,
+      "pagination_complete": true
+    },
+    {
+      "year": 2022,
+      "query": "buyback",
+      "pages": 5,
+      "records": 48,
+      "pagination_complete": true
+    },
+    {
+      "year": 2023,
+      "query": "tend",
+      "pages": 1,
+      "records": 8,
+      "pagination_complete": true
+    },
+    {
+      "year": 2023,
+      "query": "bids",
+      "pages": 2,
+      "records": 16,
+      "pagination_complete": true
+    },
+    {
+      "year": 2023,
+      "query": "buyback",
+      "pages": 3,
+      "records": 26,
+      "pagination_complete": true
+    },
+    {
+      "year": 2024,
+      "query": "tend",
+      "pages": 1,
+      "records": 6,
+      "pagination_complete": true
+    },
+    {
+      "year": 2024,
+      "query": "bids",
+      "pages": 2,
+      "records": 16,
+      "pagination_complete": true
+    },
+    {
+      "year": 2024,
+      "query": "buyback",
+      "pages": 3,
+      "records": 23,
+      "pagination_complete": true
+    },
+    {
+      "year": 2025,
+      "query": "tend",
+      "pages": 1,
+      "records": 0,
+      "pagination_complete": true
+    },
+    {
+      "year": 2025,
+      "query": "bids",
+      "pages": 1,
+      "records": 9,
+      "pagination_complete": true
+    },
+    {
+      "year": 2025,
+      "query": "buyback",
+      "pages": 2,
+      "records": 12,
+      "pagination_complete": true
+    }
+  ],
+  "union_count": 668,
+  "selected_count": 77,
+  "example": [
+    {
+      "year": 2017,
+      "dt": "2017-11-14T10:34:00",
+      "id": 105785,
+      "symbols": [
+        "VTBR"
+      ],
+      "isin": [],
+      "title_sha": "a042e6ba1ae420a0f7426c1b7943592aa927665e9422006158f2535c27c7b43b",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "url": "https://www.region-dk.ru/news/?y=2022&q=TEND",
+  "sha256": "8bbed1665555d679833b008e1fbdfc3098548b9433f157454c201116ac547a10",
+  "links_to": 12,
+  "records": [
+    {
+      "dt": "2022-06-07T18:30:04",
+      "id": 78580,
+      "symbols": [],
+      "isin": [
+        "RU000A0H1ES3"
+      ],
+      "title_sha": "0daeb2cfc087c262616037da080a075c9a363c37ac6eacb0504087ab9952ec37",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-25T08:40:14",
+      "id": 77769,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-25T08:40:14",
+      "id": 77770,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-25T08:40:14",
+      "id": 77771,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-25T08:40:14",
+      "id": 77772,
+      "symbols": [],
+      "isin": [],
+      "title_sha": "ba6b7e348973d60462e61529ced46abcc275c75fbaab2995efa2dbc19e1b92a7",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-06T12:30:02",
+      "id": 75948,
+      "symbols": [],
+      "isin": [
+        "RU0008960828"
+      ],
+      "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-04-06T12:29:08",
+      "id": 75946,
+      "symbols": [],
+      "isin": [
+        "RU0008960828"
+      ],
+      "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-03-25T10:55:12",
+      "id": 75755,
+      "symbols": [],
+      "isin": [
+        "RU0008960828"
+      ],
+      "title_sha": "47875186013c5fb24ed8634fb23fd1a0665c6f3bcca4acae4a2c5301c3b2d446",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-03-24T17:35:03",
+      "id": 75742,
+      "symbols": [],
+      "isin": [
+        "RU000A0H1ES3"
+      ],
+      "title_sha": "0daeb2cfc087c262616037da080a075c9a363c37ac6eacb0504087ab9952ec37",
+      "div": false,
+      "dvca": false
+    },
+    {
+      "dt": "2022-03-23T15:00:03",
+      "id": 75732,
+      "symbols": [],
+      "isin": [
+        "RU000A0H1ES3"
+      ],
+      "title_sha": "0daeb2cfc087c262616037da080a075c9a363c37ac6eacb0504087ab9952ec37",
+      "div": false,
+      "dvca": false
+    }
+  ]
+}

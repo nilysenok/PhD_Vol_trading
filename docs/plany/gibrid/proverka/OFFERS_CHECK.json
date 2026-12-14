@@ -1,0 +1,1073 @@
+{
+  "status": "PASS_INVENTORY_AND_MESSAGE_PARSE_NOT_FULL_VINTAGE_PROOF",
+  "index_pages": 127,
+  "query_rows": 1104,
+  "unique_ids": 668,
+  "detail_html": 77,
+  "http_records": 204,
+  "information_rows": 75,
+  "information_unique_ids": 75,
+  "codes": {
+    "BIDS": 75
+  },
+  "ambiguities": [
+    {
+      "id": 95110,
+      "flags": [
+        "no_exact_ordinary_isin_in_tables",
+        "other_primary_code"
+      ],
+      "body_date": "2025-09-15",
+      "isin": [],
+      "code": [
+        "BPUT"
+      ],
+      "ref": [
+        "1081576"
+      ],
+      "title_sha": "6f3d2dfae7c40779cf0465329b3c8fd3a8292285644466b648169967c2394686"
+    },
+    {
+      "id": 101643,
+      "flags": [
+        "other_primary_code"
+      ],
+      "body_date": "2016-03-18",
+      "isin": [
+        "RU000A0JP5V6"
+      ],
+      "code": [
+        "XMET"
+      ],
+      "ref": [
+        "216452"
+      ],
+      "title_sha": "b8846614d42771ccdd99a6f7fed9098eb60935487370b51cd3c7766c6354aac2"
+    }
+  ],
+  "provenance": [
+    {
+      "path": "index_html/2014/tend_0001.html",
+      "sha256": "71e66ecb4063de6a7f5d8c47cd6078abad36c85f946defd2d249a6d1275e827c",
+      "retrieved": "2026-12-14T15:05:10.103950+00:00"
+    },
+    {
+      "path": "index_html/2014/bids_0001.html",
+      "sha256": "f3f17f7dba4dfee5992b05e45317164b9684e390793c980c62fe5cf77cbf740d",
+      "retrieved": "2026-12-14T15:05:11.261475+00:00"
+    },
+    {
+      "path": "index_html/2014/buyback_0001.html",
+      "sha256": "9d7e016b1443f1c3d98ca02ae8270337c48988514e92e4e6a284952eebde66f8",
+      "retrieved": "2026-12-14T15:05:12.424578+00:00"
+    },
+    {
+      "path": "index_html/2014/buyback_0002.html",
+      "sha256": "0dbdcdf275e3f8977c73500d608aa4754501525301d1490f558bcf481fbb95e8",
+      "retrieved": "2026-12-14T15:06:18.253918+00:00"
+    },
+    {
+      "path": "index_html/2014/buyback_0003.html",
+      "sha256": "c07b446d8457330b1f5e9b728d736773eb57139307fea999a2f0b2fdac2224ce",
+      "retrieved": "2026-12-14T15:06:19.410831+00:00"
+    },
+    {
+      "path": "index_html/2015/tend_0001.html",
+      "sha256": "71d2cec7a40bdc8582151ea013af4c79352c44650e52b785bcd4860f0541c899",
+      "retrieved": "2026-12-14T15:05:13.866250+00:00"
+    },
+    {
+      "path": "index_html/2015/bids_0001.html",
+      "sha256": "3f6a772c7497068e27edee53beb2dd87dfb1c1b4f2a7e4e00069323aa5735a5b",
+      "retrieved": "2026-12-14T15:05:15.213254+00:00"
+    },
+    {
+      "path": "index_html/2015/buyback_0001.html",
+      "sha256": "aaad6532c40c1dbdca7f3cbbf0d343915d062dec46fc06558954d0d3426a6462",
+      "retrieved": "2026-12-14T15:05:16.532034+00:00"
+    },
+    {
+      "path": "index_html/2015/buyback_0002.html",
+      "sha256": "70600e9a8c2d2c98079c54d9fcaa98a6cde85be54eb5f6e690938cfe69c23a26",
+      "retrieved": "2026-12-14T15:06:20.721439+00:00"
+    },
+    {
+      "path": "index_html/2015/buyback_0003.html",
+      "sha256": "a9b3795a8b457448eb4027bb5529e1a425addf0eb5e2e0e8bd346fe932af7046",
+      "retrieved": "2026-12-14T15:06:22.021160+00:00"
+    },
+    {
+      "path": "index_html/2016/tend_0001.html",
+      "sha256": "e7358fd3d2403886bd07727a320bd9cb778ee1f34b4a738f8c5456a7d523e3bb",
+      "retrieved": "2026-12-14T15:05:18.040935+00:00"
+    },
+    {
+      "path": "index_html/2016/tend_0002.html",
+      "sha256": "81d8d329af446cbecbf4f0ffc2275563bd30ebcdcce3003651b6dd248b90575f",
+      "retrieved": "2026-12-14T15:06:23.622790+00:00"
+    },
+    {
+      "path": "index_html/2016/bids_0001.html",
+      "sha256": "ce3f7a066405c438ebe29203ccdd20cb0feb60552132ed9cd57fd03267ba0558",
+      "retrieved": "2026-12-14T15:05:19.542871+00:00"
+    },
+    {
+      "path": "index_html/2016/bids_0002.html",
+      "sha256": "8b58cbe8833853b1ffc905d5eb4300b86575bb1b94fb48b8894aabe501fc997a",
+      "retrieved": "2026-12-14T15:06:25.113834+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0001.html",
+      "sha256": "75343ad6848cba814eeb5e1b5f0a12b0c990b6327cc2e9486bcd090e973e4fc0",
+      "retrieved": "2026-12-14T15:05:20.985206+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0002.html",
+      "sha256": "34a44f7e2bda01a676dafc79312c5108a349ba62bdc6b360ca57c9c5be51370f",
+      "retrieved": "2026-12-14T15:06:26.577470+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0003.html",
+      "sha256": "d897ba2ae69746fe1ec7ece6ea20f3bbebaadbec2d1d68ca47afc316132e12ed",
+      "retrieved": "2026-12-14T15:06:28.051070+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0004.html",
+      "sha256": "ea33f9f1ad300d2e3bde3d24d44fa120e9e5eefc51f34bb17dee8a79269bd92c",
+      "retrieved": "2026-12-14T15:06:29.513645+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0005.html",
+      "sha256": "bae9384397af32b901695ada62a570a07faab1d5b12f06dabc1cdf3af317c930",
+      "retrieved": "2026-12-14T15:06:30.984873+00:00"
+    },
+    {
+      "path": "index_html/2016/buyback_0006.html",
+      "sha256": "2ddab4baf81c68c9237f722a7da6c0ce4e843950f4331988dc2af84afb6a288b",
+      "retrieved": "2026-12-14T15:06:32.433699+00:00"
+    },
+    {
+      "path": "raw/2016/101643.html",
+      "sha256": "8c280981d4f3d945e70dbe5a843b9453c967aafd5245485f1b3c6723130936c1",
+      "retrieved": "2026-12-14T15:09:31.843808+00:00"
+    },
+    {
+      "path": "index_html/2017/tend_0001.html",
+      "sha256": "458ee86157c79328626877c77321ad99297d1715710ac3337557716a11eb795b",
+      "retrieved": "2026-12-14T15:05:22.632937+00:00"
+    },
+    {
+      "path": "index_html/2017/tend_0002.html",
+      "sha256": "dda607427b77b4383fe0a3e0e6d3537529b75b098f162a6a73c6b643d1a5fe2c",
+      "retrieved": "2026-12-14T15:06:34.045024+00:00"
+    },
+    {
+      "path": "index_html/2017/tend_0003.html",
+      "sha256": "268a9353712a5f511739eb6d72e662fab63c80a71336324ec9bc70919ad35875",
+      "retrieved": "2026-12-14T15:06:35.643541+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0001.html",
+      "sha256": "d70633da5d77bad79342a8e7fb6cbd60f194216cbdb861e9a7c3a1bec0e0a248",
+      "retrieved": "2026-12-14T15:05:24.215313+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0002.html",
+      "sha256": "135e12ea82dd600190c2e8c7c2c78e7712849545ef2827baf4bc41258899bdf7",
+      "retrieved": "2026-12-14T15:06:37.176970+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0003.html",
+      "sha256": "ec9f16c78bc539c378f9bf745dd6d4098f32dde777e38c430230ac2d5d5c24ea",
+      "retrieved": "2026-12-14T15:06:38.719352+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0004.html",
+      "sha256": "3b093eb486bc7f9aeb679cc9ce5b657c73a648974aa584e6d509cf0263d471b7",
+      "retrieved": "2026-12-14T15:06:40.249937+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0005.html",
+      "sha256": "410d552bd8ee130daeca7e1f0315e248f8c0e76f2469638b4abcf96d296048c5",
+      "retrieved": "2026-12-14T15:06:41.802546+00:00"
+    },
+    {
+      "path": "index_html/2017/bids_0006.html",
+      "sha256": "21017912c573a87feed2e8e3de0976ceca7fe054846ea63b08670ed38d0b9e99",
+      "retrieved": "2026-12-14T15:06:43.360844+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0001.html",
+      "sha256": "5aa2af44b3187ae825ae5da45bf10defe6b6ef7159bc42aac16d3bca213c854b",
+      "retrieved": "2026-12-14T15:05:25.761646+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0002.html",
+      "sha256": "07fb0aab026d8fe3953e30f2276adae3301578a3cca89fa07d0fdf50a6e36535",
+      "retrieved": "2026-12-14T15:06:44.864375+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0003.html",
+      "sha256": "fe7224387feb860c1444e710668b1388106a127c0ca1855e7a1e7de7cc502463",
+      "retrieved": "2026-12-14T15:06:46.414559+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0004.html",
+      "sha256": "ca551f287b236b292e408b2700e42a202fd8ed5aaf07f88ca77ab138095c00ee",
+      "retrieved": "2026-12-14T15:06:47.989641+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0005.html",
+      "sha256": "e7d5127edaef4edcecffbd6d0702aee7544775e9ecac298d674a18d5b59cfa67",
+      "retrieved": "2026-12-14T15:06:49.502100+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0006.html",
+      "sha256": "d714b0dd3b8e939bb01118abc914aa3df629915bd390949cc8e39c5bcf6ef9e9",
+      "retrieved": "2026-12-14T15:06:51.040630+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0007.html",
+      "sha256": "5f6b50b97fcb1a31b3eb9d2efaa7bedf031f9f9ee2b10748c6c6f53e9a16669b",
+      "retrieved": "2026-12-14T15:06:52.571654+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0008.html",
+      "sha256": "203cc4aef5aa406fd9b0b2ea71f6235e1906af7a652ec1460784ec144a26884d",
+      "retrieved": "2026-12-14T15:06:54.218297+00:00"
+    },
+    {
+      "path": "index_html/2017/buyback_0009.html",
+      "sha256": "a7c6a0bdf37bc5e2630587973fe426ad51c20dafbdb5d2d72db274c9b4b36615",
+      "retrieved": "2026-12-14T15:06:56.223703+00:00"
+    },
+    {
+      "path": "raw/2017/104299.html",
+      "sha256": "8ecb05b8c26468144736fc32a8995ceecd4a541e54dadde88d6b2d28e5fae532",
+      "retrieved": "2026-12-14T15:09:32.657898+00:00"
+    },
+    {
+      "path": "raw/2017/104676.html",
+      "sha256": "c4fd7671dbaeb46a847f1a8d3fcec4dd095d3ef57c02752ae3d0bcf2dfe69c58",
+      "retrieved": "2026-12-14T15:09:33.443463+00:00"
+    },
+    {
+      "path": "raw/2017/105121.html",
+      "sha256": "d363ebbee5958101bc3d1694c776e269fe70a30e14c88ba621c587629905953e",
+      "retrieved": "2026-12-14T15:09:34.233781+00:00"
+    },
+    {
+      "path": "raw/2017/105263.html",
+      "sha256": "e09a424c4f512ce87f59fea23d8eea489f9bf4fa26b6f0562e7289253a074e7c",
+      "retrieved": "2026-12-14T15:09:35.231708+00:00"
+    },
+    {
+      "path": "raw/2017/105274.html",
+      "sha256": "56c21ce55191fedbbdb2e199e07674af54fb0a425ee7d422c097147f6dea45f2",
+      "retrieved": "2026-12-14T15:09:36.037671+00:00"
+    },
+    {
+      "path": "raw/2017/105312.html",
+      "sha256": "b1f5d90b3af933c4ec5642d63ecd9f07ee3fd7b86f83374b0cf9babd9b0c48d6",
+      "retrieved": "2026-12-14T15:09:36.868253+00:00"
+    },
+    {
+      "path": "raw/2017/105779.html",
+      "sha256": "bd8d3c610e39a36b9f82ca594e1586935356e5df9ef84c8b448032f62f60ca91",
+      "retrieved": "2026-12-14T15:09:37.801274+00:00"
+    },
+    {
+      "path": "raw/2017/105785.html",
+      "sha256": "66aac3a3f51ab4beb6c6d1f08d3216ef8f9fcb60c5bdc5ef1d04873800e1a545",
+      "retrieved": "2026-12-14T15:09:23.420282+00:00"
+    },
+    {
+      "path": "raw/2017/105807.html",
+      "sha256": "68b74a28e218f5ba3b8378ed7dfa5db51e4e397e3778871ae16cab0529dfcb14",
+      "retrieved": "2026-12-14T15:09:38.609320+00:00"
+    },
+    {
+      "path": "raw/2017/106063.html",
+      "sha256": "30c6763cd779970e0f964b85256279ccfb406d4362b9cbeab05f727130b0a418",
+      "retrieved": "2026-12-14T15:09:39.374116+00:00"
+    },
+    {
+      "path": "raw/2017/106071.html",
+      "sha256": "89bb333e82cd33226d2e66b989c53e794d17ba4c709b343431597fd15b020009",
+      "retrieved": "2026-12-14T15:09:40.168936+00:00"
+    },
+    {
+      "path": "index_html/2018/tend_0001.html",
+      "sha256": "350154a820df2588c5658b802641ec0c0790b8fceed58a6a544c78b6cc62a08b",
+      "retrieved": "2026-12-14T15:05:27.337428+00:00"
+    },
+    {
+      "path": "index_html/2018/bids_0001.html",
+      "sha256": "cc88e9c72637532b2f8220307dcea85e7fdd5ec8d334f5e76af86bec46e15b81",
+      "retrieved": "2026-12-14T15:05:28.832124+00:00"
+    },
+    {
+      "path": "index_html/2018/bids_0002.html",
+      "sha256": "e36df91cc0341fd53f0d5b98783dac1ece5bde22fcb8993180ed96cf88e265cc",
+      "retrieved": "2026-12-14T15:06:58.294896+00:00"
+    },
+    {
+      "path": "index_html/2018/bids_0003.html",
+      "sha256": "3c0bd2d64f80e39b0bbe0f33c493d598bc4ad16832a64336c31b9b2925a69610",
+      "retrieved": "2026-12-14T15:06:59.783587+00:00"
+    },
+    {
+      "path": "index_html/2018/buyback_0001.html",
+      "sha256": "95ca3a335f66e78ae3388032f8be2984bfe094e8085b76c8f46b246152bfecad",
+      "retrieved": "2026-12-14T15:05:30.313072+00:00"
+    },
+    {
+      "path": "index_html/2018/buyback_0002.html",
+      "sha256": "606d1d1b9459898fe6df5aff7039d22db99d3f664857c49152e0fc0f19548bb3",
+      "retrieved": "2026-12-14T15:07:01.279992+00:00"
+    },
+    {
+      "path": "index_html/2018/buyback_0003.html",
+      "sha256": "d7593f66a5339a37a4018b0ad6e4732c85e657478bf747e176c14683379dd042",
+      "retrieved": "2026-12-14T15:07:02.760015+00:00"
+    },
+    {
+      "path": "index_html/2018/buyback_0004.html",
+      "sha256": "7bfcc0858be008cc2f40812081c79e865acc1f50a2d03681606047dd55ae0a14",
+      "retrieved": "2026-12-14T15:07:04.241623+00:00"
+    },
+    {
+      "path": "raw/2018/120214.html",
+      "sha256": "f8c40c9873a88e001d141c5796d282225373ee5c69b97bc60b4491f92d22bd90",
+      "retrieved": "2026-12-14T15:09:40.966898+00:00"
+    },
+    {
+      "path": "raw/2018/120220.html",
+      "sha256": "71946a9308b2f676d447b0598105d2a19fe126f4cf79752811059f2d1f8a543e",
+      "retrieved": "2026-12-14T15:09:41.764602+00:00"
+    },
+    {
+      "path": "raw/2018/120232.html",
+      "sha256": "85d583924e1e523a5a063261ed4427d44036b86b106c0da0587d090fbc3a84de",
+      "retrieved": "2026-12-14T15:09:42.568425+00:00"
+    },
+    {
+      "path": "raw/2018/120528.html",
+      "sha256": "770fafdea15df95518ea74d35c608c5e00dc3991ceaf989e76d1f53d0797cb0f",
+      "retrieved": "2026-12-14T15:09:43.374220+00:00"
+    },
+    {
+      "path": "raw/2018/120557.html",
+      "sha256": "76fa32a05b1e87fd090346f6db3dd3a0de82a877ecd01cee227b5c4ed9d80875",
+      "retrieved": "2026-12-14T15:09:44.207612+00:00"
+    },
+    {
+      "path": "raw/2018/120897.html",
+      "sha256": "3dca98455c226f51f45d966fe2ad8df67218c7d8967b35408a2895da314c06c5",
+      "retrieved": "2026-12-14T15:09:44.997012+00:00"
+    },
+    {
+      "path": "raw/2018/120918.html",
+      "sha256": "1e5cfb386cb1b554fe637649dc4112b1d481c26d3015a6b51e8c08c1503ef07e",
+      "retrieved": "2026-12-14T15:09:45.869144+00:00"
+    },
+    {
+      "path": "raw/2018/120953.html",
+      "sha256": "f12a996a912dbe73626241da8ddf113560b89b70b0251805d2093c04527a19ef",
+      "retrieved": "2026-12-14T15:09:46.682980+00:00"
+    },
+    {
+      "path": "raw/2018/121017.html",
+      "sha256": "bf4f11e60aca22d5dac4563b74eb0dae071c86e62a59a72be85674e84161e843",
+      "retrieved": "2026-12-14T15:09:47.512905+00:00"
+    },
+    {
+      "path": "raw/2018/121046.html",
+      "sha256": "1cba34d50252cfee3cb8ec7eec00b23adb281554cecdb4e0279d6497c0de66b3",
+      "retrieved": "2026-12-14T15:09:48.323209+00:00"
+    },
+    {
+      "path": "raw/2018/121047.html",
+      "sha256": "3a9c15d2a32ed669c09030bcf2a15fef02fd198fc4fcecf6aa52caf34ce272ef",
+      "retrieved": "2026-12-14T15:09:49.121353+00:00"
+    },
+    {
+      "path": "raw/2018/121064.html",
+      "sha256": "efb8cbf13bf6d31acb9983c1cedc7b0b5810d79a2347c3d6881ed13ff15e3c01",
+      "retrieved": "2026-12-14T15:09:49.942540+00:00"
+    },
+    {
+      "path": "raw/2018/121255.html",
+      "sha256": "f687802363cc2e3b98c7bda78084df27a571ede7fc1d1afc3b5f16d552da22df",
+      "retrieved": "2026-12-14T15:09:50.747973+00:00"
+    },
+    {
+      "path": "raw/2018/121296.html",
+      "sha256": "ecf45d407647040c06b900ee8e78ed03e15354dc2006d3ec34fbea4386ca2b2a",
+      "retrieved": "2026-12-14T15:09:51.534722+00:00"
+    },
+    {
+      "path": "raw/2018/121302.html",
+      "sha256": "b20c246e7f798a9cc2c4c649135f18801a456a52e0c4c21e05d40a39f7d9b79b",
+      "retrieved": "2026-12-14T15:09:52.350069+00:00"
+    },
+    {
+      "path": "index_html/2019/tend_0001.html",
+      "sha256": "82bf9e1a37a71b55d135b594902f0546806380017ad9a3b393559647075e6f49",
+      "retrieved": "2026-12-14T15:05:31.676618+00:00"
+    },
+    {
+      "path": "index_html/2019/bids_0001.html",
+      "sha256": "1b3e37c56499bede5dc715ec428e9655f3066aea11a63338b62fd25d7e5fe1f1",
+      "retrieved": "2026-12-14T15:05:33.032392+00:00"
+    },
+    {
+      "path": "index_html/2019/bids_0002.html",
+      "sha256": "f30258c09217fe05fb4865d7dec8281ab8ecfb4b1e6678f9e9859f0ed38f73a3",
+      "retrieved": "2026-12-14T15:07:05.600413+00:00"
+    },
+    {
+      "path": "index_html/2019/bids_0003.html",
+      "sha256": "5b0857aa6a2e04450e8fef03bced8bf45c03f0cdf1f0520d9ba805afce785bcb",
+      "retrieved": "2026-12-14T15:07:07.007335+00:00"
+    },
+    {
+      "path": "index_html/2019/buyback_0001.html",
+      "sha256": "bf725451d3d61787cba53c372983d9f1971b172fef4f7458c7d55d80cc82b990",
+      "retrieved": "2026-12-14T15:05:34.349268+00:00"
+    },
+    {
+      "path": "index_html/2019/buyback_0002.html",
+      "sha256": "8e8b6b97be3aeabb9a95331d58e5aff67d0d77f6f50129bb56ab472fa92aaa2f",
+      "retrieved": "2026-12-14T15:07:08.342443+00:00"
+    },
+    {
+      "path": "index_html/2019/buyback_0003.html",
+      "sha256": "4114c18f7c4229781065f7c167383aaed065b7839318c1c419e2ee9dab2d34f0",
+      "retrieved": "2026-12-14T15:07:09.652832+00:00"
+    },
+    {
+      "path": "index_html/2019/buyback_0004.html",
+      "sha256": "00842876757790982d979b31407a417407a92cbf304729df26879fce657f9e08",
+      "retrieved": "2026-12-14T15:07:10.963148+00:00"
+    },
+    {
+      "path": "raw/2019/66498.html",
+      "sha256": "29ca1db1d1585d13aecf44cb7b9efc2ee03bc67d01f037d026b7cc43369b4e5a",
+      "retrieved": "2026-12-14T15:09:53.226379+00:00"
+    },
+    {
+      "path": "raw/2019/66499.html",
+      "sha256": "f7307e516540dcf8e4d7ee0c61b3691b15a24f34ac8f0ba71a46206c466ccfdd",
+      "retrieved": "2026-12-14T15:09:54.203230+00:00"
+    },
+    {
+      "path": "raw/2019/66796.html",
+      "sha256": "a331333d37b3637fd67cb8d295a3d86c3cfec8416a7ce8b0ba9129ff0092825c",
+      "retrieved": "2026-12-14T15:09:54.992174+00:00"
+    },
+    {
+      "path": "raw/2019/66816.html",
+      "sha256": "4bcbb02eab8342e3edbaf769a50130d57a966fb9f9fd7347bd7edca274230194",
+      "retrieved": "2026-12-14T15:09:55.782686+00:00"
+    },
+    {
+      "path": "raw/2019/66844.html",
+      "sha256": "0c4d12c8a6291594e74cea03d3b1234d3a14952a804110a5e849a56d816f2480",
+      "retrieved": "2026-12-14T15:09:56.604109+00:00"
+    },
+    {
+      "path": "raw/2019/66852.html",
+      "sha256": "43c13324265353b8edad4102ae7f6089ac7fbc18293af5d34cb8489d45ea37dc",
+      "retrieved": "2026-12-14T15:09:57.408144+00:00"
+    },
+    {
+      "path": "raw/2019/67493.html",
+      "sha256": "f9b443d4e3d84aef158fb0792cabf6b222efaf4e1ef7b7aaa3a4d1db873d6421",
+      "retrieved": "2026-12-14T15:09:58.223311+00:00"
+    },
+    {
+      "path": "raw/2019/67495.html",
+      "sha256": "00f6bb426d58ecd2fe4d51d1e3f54abf9b08588bd5045e452b0457705096fbfc",
+      "retrieved": "2026-12-14T15:09:59.013784+00:00"
+    },
+    {
+      "path": "raw/2019/67592.html",
+      "sha256": "78640c8e5b356b3c2538df094254efffaeb3584db3fabd2fb5814ffad74062ea",
+      "retrieved": "2026-12-14T15:10:00.040144+00:00"
+    },
+    {
+      "path": "raw/2019/67598.html",
+      "sha256": "fbdc874b0eac6d8adef91a27612368582d3a8719db551239a8730b4526f10c59",
+      "retrieved": "2026-12-14T15:10:00.828754+00:00"
+    },
+    {
+      "path": "index_html/2020/tend_0001.html",
+      "sha256": "08a89fc469b7858d1306f4e7e2bab9252141c0a70d6300ae2d8c77a0e7478596",
+      "retrieved": "2026-12-14T15:05:35.763642+00:00"
+    },
+    {
+      "path": "index_html/2020/tend_0002.html",
+      "sha256": "ea02c9993e981600b6d03fd40fe95db6c08f11dcb086004e3788ef38c4dd2918",
+      "retrieved": "2026-12-14T15:07:12.370812+00:00"
+    },
+    {
+      "path": "index_html/2020/bids_0001.html",
+      "sha256": "29d807fe8fe48c7883d734979a8050775a116c4ec22929f0ccafc3c66e86f4bc",
+      "retrieved": "2026-12-14T15:05:37.166473+00:00"
+    },
+    {
+      "path": "index_html/2020/bids_0002.html",
+      "sha256": "56afa12cd105dca9acaacb4101a5bad20aa4c5e9cfd529c1ab293459aeea2408",
+      "retrieved": "2026-12-14T15:07:13.767313+00:00"
+    },
+    {
+      "path": "index_html/2020/bids_0003.html",
+      "sha256": "a5ad133315ce4d947c1fdc87b32a392b01c7bcb15357298c3b5a86cbdfe661c4",
+      "retrieved": "2026-12-14T15:07:16.246333+00:00"
+    },
+    {
+      "path": "index_html/2020/bids_0004.html",
+      "sha256": "10c1ec6bebde2a47d2228bd8d0fab35992b5a4af8f43e71b0ab6bbe5625bbcd4",
+      "retrieved": "2026-12-14T15:07:17.717776+00:00"
+    },
+    {
+      "path": "index_html/2020/bids_0005.html",
+      "sha256": "b194f097a1be9c072ccaf93f5e7a7b82cbdf9d187aa2cacc2c1c3fdc6295ca15",
+      "retrieved": "2026-12-14T15:07:19.142295+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0001.html",
+      "sha256": "9b76edb5f4f6b45bfb26b742a135cebfa2ebcff1450fa4f3bfe2f2088183b460",
+      "retrieved": "2026-12-14T15:05:38.613436+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0002.html",
+      "sha256": "796ae877f360ea9b384367031c5fccadf5f357058063c47f6b6da99f0c2dc0fa",
+      "retrieved": "2026-12-14T15:07:20.665249+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0003.html",
+      "sha256": "ba227f60b81ba1287ec68eba1d8b8ebb68a8eb44efc587ab8c1a6d1e5c2d8280",
+      "retrieved": "2026-12-14T15:07:22.051868+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0004.html",
+      "sha256": "4578b27378bb044c49fc67091586acddf8a641293c9bc20c145b04a38119720e",
+      "retrieved": "2026-12-14T15:07:23.430033+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0005.html",
+      "sha256": "4e76a400e5bc79480571c03526d17db3266efe5bc1cd270356bd6d38d19a1feb",
+      "retrieved": "2026-12-14T15:07:24.829541+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0006.html",
+      "sha256": "cc05d9d410b90e1fca86d5c6dc88ed8dc522f21f12fb94fcc991e8213b5e2bfd",
+      "retrieved": "2026-12-14T15:07:26.213671+00:00"
+    },
+    {
+      "path": "index_html/2020/buyback_0007.html",
+      "sha256": "5e623ee031a358c43d72e3d5b9f428d14e6ca20419b24f1e8cde13deb8414914",
+      "retrieved": "2026-12-14T15:07:27.672912+00:00"
+    },
+    {
+      "path": "raw/2020/67889.html",
+      "sha256": "ddd795bf660e3075a2399c53fd51b8211865a7a514cbdfaf5e87d4b5b511ada3",
+      "retrieved": "2026-12-14T15:10:01.615923+00:00"
+    },
+    {
+      "path": "raw/2020/67936.html",
+      "sha256": "7957e73e12380884bd8965d76be164b8b8f379b0bd2f215b7ee6352a9894eba4",
+      "retrieved": "2026-12-14T15:10:02.407191+00:00"
+    },
+    {
+      "path": "raw/2020/67943.html",
+      "sha256": "013b3bacb67b856960e35cc1ec44e563b9a30c7b7df8ddcd5a358f88e1aada77",
+      "retrieved": "2026-12-14T15:10:03.256866+00:00"
+    },
+    {
+      "path": "raw/2020/67980.html",
+      "sha256": "4a1f50e8fab18e9e861543d9e410a21304267a46a3ebedfa36d1f3ce056721ef",
+      "retrieved": "2026-12-14T15:10:04.065218+00:00"
+    },
+    {
+      "path": "raw/2020/68292.html",
+      "sha256": "cddc55c23c66cb7f6131884148242b3a5a7feffc3dbb1fd0cde7c86633d96d36",
+      "retrieved": "2026-12-14T15:10:04.878318+00:00"
+    },
+    {
+      "path": "raw/2020/68304.html",
+      "sha256": "e274810bb0492830e87fbfe693e2281fb7c65f2bd3c884bcd8383a4830c0fffa",
+      "retrieved": "2026-12-14T15:10:05.681197+00:00"
+    },
+    {
+      "path": "raw/2020/68305.html",
+      "sha256": "70a50dda20f0064544f2775f6863b10ec832a8a9d764985ea439e277dee09003",
+      "retrieved": "2026-12-14T15:10:06.488273+00:00"
+    },
+    {
+      "path": "raw/2020/68371.html",
+      "sha256": "54f164645f4bc023481094668752bc5425eb176476dd598fd12ca00f8cc560f9",
+      "retrieved": "2026-12-14T15:10:07.291085+00:00"
+    },
+    {
+      "path": "raw/2020/68381.html",
+      "sha256": "65e9fe3a2fe6665fcfc3f63fe92e48bb11c9e9acfdef14830639a4bf59119d07",
+      "retrieved": "2026-12-14T15:10:08.082183+00:00"
+    },
+    {
+      "path": "raw/2020/69046.html",
+      "sha256": "f426a1568d7b15868701807cad08d0551529976e57c04e438006b3b22350040d",
+      "retrieved": "2026-12-14T15:10:08.888971+00:00"
+    },
+    {
+      "path": "raw/2020/69048.html",
+      "sha256": "177477c864ef03c575a4ab7fe044a0db3a97ca235c614407358a7712c69c8d01",
+      "retrieved": "2026-12-14T15:10:09.763718+00:00"
+    },
+    {
+      "path": "raw/2020/69395.html",
+      "sha256": "7e18485b57520f0cc4d81dd6d2f0ee22d6e784c61492ae1fb99a5d1964fe6d5c",
+      "retrieved": "2026-12-14T15:10:10.565658+00:00"
+    },
+    {
+      "path": "raw/2020/69575.html",
+      "sha256": "6e019eb5f2e5ff802da8e617864c560f5a49c2f54104fe194649c03a03d99d72",
+      "retrieved": "2026-12-14T15:10:11.435085+00:00"
+    },
+    {
+      "path": "raw/2020/69651.html",
+      "sha256": "0954d6cc2188b0bcaed873ac84d321578fb6da18a1b73a61c2415a94c3855847",
+      "retrieved": "2026-12-14T15:10:12.376100+00:00"
+    },
+    {
+      "path": "raw/2020/69660.html",
+      "sha256": "8051b5d229b38a0adec394f0c86c83ba8573bbb42589c3328df2e0691e9f35d3",
+      "retrieved": "2026-12-14T15:10:13.184167+00:00"
+    },
+    {
+      "path": "raw/2020/69662.html",
+      "sha256": "95573615072a852211eaa33c1eff3e5029569931d2899e04c73fd4650b41e1cb",
+      "retrieved": "2026-12-14T15:10:13.995452+00:00"
+    },
+    {
+      "path": "raw/2020/69663.html",
+      "sha256": "91b4e8d157015db446077bf1204975709b3d8663082b0bbac8c62845c25dc61d",
+      "retrieved": "2026-12-14T15:10:14.794731+00:00"
+    },
+    {
+      "path": "raw/2020/69804.html",
+      "sha256": "ebfc0fa26776cdf865bd1247b8961ca8eb37f839a03bb419cb0908d9a6fe04b6",
+      "retrieved": "2026-12-14T15:10:15.595693+00:00"
+    },
+    {
+      "path": "raw/2020/69825.html",
+      "sha256": "3f66b82c884296feb5a692657101f153e0a0705dd5be24472408a05579b6d6cb",
+      "retrieved": "2026-12-14T15:10:16.403226+00:00"
+    },
+    {
+      "path": "index_html/2021/tend_0001.html",
+      "sha256": "057b40509f66b95512107af76faafdd7bf2434f0c12256d10b566c3e6f46d51a",
+      "retrieved": "2026-12-14T15:05:40.208092+00:00"
+    },
+    {
+      "path": "index_html/2021/tend_0002.html",
+      "sha256": "8b661193b6e10f62d6e7ebeacac0af77770064a38c0a6281c07bfce71c23e4cc",
+      "retrieved": "2026-12-14T15:07:29.231948+00:00"
+    },
+    {
+      "path": "index_html/2021/tend_0003.html",
+      "sha256": "c7b75007196db093656c47d0bccbc15b0e02e5d690b99aed4e98f1bfea355b50",
+      "retrieved": "2026-12-14T15:07:31.268866+00:00"
+    },
+    {
+      "path": "index_html/2021/tend_0004.html",
+      "sha256": "bba1cfd522263101dbad7dfce4cf2017f71996b7d7a6ec0094665390620bcf89",
+      "retrieved": "2026-12-14T15:07:33.818421+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0001.html",
+      "sha256": "8d25eacb9f7a3be306cad5a02a4a415638186cd8d41ef28bacdb32a2bdc87284",
+      "retrieved": "2026-12-14T15:05:41.734462+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0002.html",
+      "sha256": "2c8dc619353edccc75b9d949ec5e13a56c67cd7f893c26d543352e247dc02627",
+      "retrieved": "2026-12-14T15:07:35.362649+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0003.html",
+      "sha256": "86795de708f7bac9ad6144e95c550fb1914876914dbbd99ecc2772c222e47340",
+      "retrieved": "2026-12-14T15:07:36.894125+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0004.html",
+      "sha256": "f05f038a66ea86b030f6cff53df00fd95d808e0e1e5a7c9fac3f3f17c2c11991",
+      "retrieved": "2026-12-14T15:07:38.433302+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0005.html",
+      "sha256": "e9050bc3057a962c5700d435fdac23857d11bf74a6df4c06410ef9999fa62fca",
+      "retrieved": "2026-12-14T15:07:39.950981+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0006.html",
+      "sha256": "1b975a585518ca2f1a4bba97f48f3629eee70d3879a0db0b59a7ebc71a208db2",
+      "retrieved": "2026-12-14T15:07:41.502985+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0007.html",
+      "sha256": "d24c0fb94a425f4884adf96d251c095a566e903f29a44732427326162180138c",
+      "retrieved": "2026-12-14T15:07:43.025849+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0008.html",
+      "sha256": "77e842b1a1353cb349fe565ca393153e5dd1a13b95e555d9ab08d23620d175a5",
+      "retrieved": "2026-12-14T15:07:44.587127+00:00"
+    },
+    {
+      "path": "index_html/2021/bids_0009.html",
+      "sha256": "fc4c3edaf3f640e4b33c281a25ade7a63bff22578751bd492565818d6d8bda0d",
+      "retrieved": "2026-12-14T15:07:46.213376+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0001.html",
+      "sha256": "9e6b2d25b740a3c8982b253da2ee3bb66cdcd4163445616cecb5948cc70a68a7",
+      "retrieved": "2026-12-14T15:05:43.275297+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0002.html",
+      "sha256": "f4f8969488f9f714656c0ed1e75e04a368f4a2b8087021d8ef927267ca1beb08",
+      "retrieved": "2026-12-14T15:07:47.732324+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0003.html",
+      "sha256": "4a62a320ddeea8f641d22e123c78059583eb783305091cb821d97084ec266cd6",
+      "retrieved": "2026-12-14T15:07:49.209458+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0004.html",
+      "sha256": "7f00742539e0de6c9e25d7fdc025426ce20677c405236c4852de53c5ce6e319c",
+      "retrieved": "2026-12-14T15:07:50.755600+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0005.html",
+      "sha256": "a22138e3aa6369f820e59873b82072d983ceef00628712badbd099289e9b3924",
+      "retrieved": "2026-12-14T15:07:52.247455+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0006.html",
+      "sha256": "37df277dd9b189cf45ee79646ec251949d7a65d2d8de1594e4cb0ebe90766ef0",
+      "retrieved": "2026-12-14T15:07:53.878314+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0007.html",
+      "sha256": "06b9a2d74c66f63022176acbca4666d8cceca9b6eb4f2ce4808e2cf500c6827a",
+      "retrieved": "2026-12-14T15:07:55.385197+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0008.html",
+      "sha256": "6d8d108f92c6fbf4b9a45c3f341a12a0982db3b251565b46e8fc51a7057412aa",
+      "retrieved": "2026-12-14T15:07:56.919253+00:00"
+    },
+    {
+      "path": "index_html/2021/buyback_0009.html",
+      "sha256": "aedfeb3a9e44dcbf17a00719d300e99bf336bbe82700ff2d9cbee0d3f5c26418",
+      "retrieved": "2026-12-14T15:07:58.411131+00:00"
+    },
+    {
+      "path": "raw/2021/70929.html",
+      "sha256": "e5de50b9a6d25032b26d4f5a980ff0b64f6e114af85067c1cc83d6aeb40e6323",
+      "retrieved": "2026-12-14T15:10:17.433110+00:00"
+    },
+    {
+      "path": "raw/2021/71372.html",
+      "sha256": "740a9a9e6f0992d734f685f760792c7fbfce0c1f8fc5a466e26d3c92966b69b3",
+      "retrieved": "2026-12-14T15:10:18.447650+00:00"
+    },
+    {
+      "path": "raw/2021/71514.html",
+      "sha256": "17ae87b4ac360a5d6de34b6207cb11a898f60601f75cbe72db165fd97a8fe936",
+      "retrieved": "2026-12-14T15:10:19.265594+00:00"
+    },
+    {
+      "path": "raw/2021/71647.html",
+      "sha256": "67345abe661911fa34f95b9300d6a0b2f27f6997570f47bf686af038028ca0a4",
+      "retrieved": "2026-12-14T15:10:20.064599+00:00"
+    },
+    {
+      "path": "raw/2021/72278.html",
+      "sha256": "1df3f20797d13b033a7f6313e5bdc8342cf5b7d15f2328ff066a3ae8ab0fdc64",
+      "retrieved": "2026-12-14T15:10:20.855704+00:00"
+    },
+    {
+      "path": "raw/2021/72484.html",
+      "sha256": "426712a59a6af809b0c61ef5ca4898b2fcd02d96ee05322aa03329ee36a4025a",
+      "retrieved": "2026-12-14T15:10:21.647938+00:00"
+    },
+    {
+      "path": "raw/2021/72761.html",
+      "sha256": "ec7540b1de41ee07fa6d42b33a138fec6f716f20021a9ebcd69bc0d60a328f7d",
+      "retrieved": "2026-12-14T15:10:22.440347+00:00"
+    },
+    {
+      "path": "raw/2021/72762.html",
+      "sha256": "181915488bb5580f8cf828d82a9f32995d48ae086602d412c37b5ea0f628f77c",
+      "retrieved": "2026-12-14T15:10:23.247926+00:00"
+    },
+    {
+      "path": "raw/2021/72763.html",
+      "sha256": "dab4ef3f50220e37e1a5de1669bb6e88c3cc2f5511e7d341aaebb5ef2da9000f",
+      "retrieved": "2026-12-14T15:10:24.037041+00:00"
+    },
+    {
+      "path": "raw/2021/72805.html",
+      "sha256": "24797db62a97d51dde6e18daa69e5e7476985aed26288c3ecd0e294ca5874b2d",
+      "retrieved": "2026-12-14T15:10:24.824899+00:00"
+    },
+    {
+      "path": "raw/2021/72987.html",
+      "sha256": "63a6695a4f1bd870abc05a1991ab45c9c960e019482d33b56304684e146aa5c3",
+      "retrieved": "2026-12-14T15:10:25.623253+00:00"
+    },
+    {
+      "path": "raw/2021/72988.html",
+      "sha256": "33ac5481776be7fe858930be6934bec477e1b6b86d9efe5d3b9c984594479b47",
+      "retrieved": "2026-12-14T15:10:26.406107+00:00"
+    },
+    {
+      "path": "raw/2021/72998.html",
+      "sha256": "8c3d69dac23f3085c234257c8a2ea7158a94238dc5969b286592b465bd2d9cdf",
+      "retrieved": "2026-12-14T15:10:27.242843+00:00"
+    },
+    {
+      "path": "raw/2021/73000.html",
+      "sha256": "6053789257830c9e92bf95efa539cc199fbd1956ac5935cf234b5762d018de88",
+      "retrieved": "2026-12-14T15:10:28.036306+00:00"
+    },
+    {
+      "path": "raw/2021/73394.html",
+      "sha256": "aa53466c87c652da29db90db29bb0a992381503064661dc52e6d3e8cfce70f71",
+      "retrieved": "2026-12-14T15:10:28.815585+00:00"
+    },
+    {
+      "path": "raw/2021/73408.html",
+      "sha256": "cc14b948d0250f6adf313a3bc8e2663e028fb7681552899f6f353b36ad97ba63",
+      "retrieved": "2026-12-14T15:10:29.603590+00:00"
+    },
+    {
+      "path": "raw/2021/73429.html",
+      "sha256": "66ea182d37363530880004bfea2469941b754d51fe197e4c817be50fc3cfd0e6",
+      "retrieved": "2026-12-14T15:10:30.407873+00:00"
+    },
+    {
+      "path": "raw/2021/73479.html",
+      "sha256": "938b75c39330a5ce382ceda5372a0a93edf771ce2d4d2b5baac02513382a3e00",
+      "retrieved": "2026-12-14T15:10:31.233764+00:00"
+    },
+    {
+      "path": "raw/2021/74061.html",
+      "sha256": "56d7aec638617f47751e888d3b1319f3b498ac0401378faf357dbc6731b0f6d4",
+      "retrieved": "2026-12-14T15:10:32.220974+00:00"
+    },
+    {
+      "path": "raw/2021/74437.html",
+      "sha256": "16dce543dba89a8df37bd4b87813837a612ad06107cacab2c2cf4e58553559fd",
+      "retrieved": "2026-12-14T15:10:33.021957+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0001.html",
+      "sha256": "8bbed1665555d679833b008e1fbdfc3098548b9433f157454c201116ac547a10",
+      "retrieved": "2026-12-14T15:05:45.016069+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0002.html",
+      "sha256": "e344b6af7ab7b1f413a263453c5cd2aa0f2b8300ad0d64cd78d7eda8e6f2f54b",
+      "retrieved": "2026-12-14T15:08:00.153682+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0003.html",
+      "sha256": "8d9360546c8b6f29d61d01bb3d4c291b9bf2e0d66ea192f01e7306fbcb16d443",
+      "retrieved": "2026-12-14T15:08:01.881986+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0004.html",
+      "sha256": "32be65f1184863e0293ef1ffe810eac831a32f93a0ac77c78293698d3a3147b0",
+      "retrieved": "2026-12-14T15:08:03.849517+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0005.html",
+      "sha256": "9151d3ad7356c3dfdb9a8c704c2a6dced8846dea173a17cedcb183f8debd5236",
+      "retrieved": "2026-12-14T15:08:05.605264+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0006.html",
+      "sha256": "56a78761a491da14b4934d2716c8a6e991c39012b973f4f79b949cffd7b22988",
+      "retrieved": "2026-12-14T15:08:07.362250+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0007.html",
+      "sha256": "7f69c8775699615866f70bfaa2f6d749bd15cc0eac208ce1378bee4b264b2010",
+      "retrieved": "2026-12-14T15:08:09.104380+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0008.html",
+      "sha256": "47594cdb1b773951cf46b335be906dde65596d931f9b3255e9f5c8d966b0c95b",
+      "retrieved": "2026-12-14T15:08:10.838074+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0009.html",
+      "sha256": "32b3813bb88f9f6914604dff7a608cb02c84d88685570b47dc940d64820b6716",
+      "retrieved": "2026-12-14T15:08:12.672503+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0010.html",
+      "sha256": "d78a4de4fb189c38196fd33649a09ccde5eb3bc83695ae813c200a2e2a05afbc",
+      "retrieved": "2026-12-14T15:08:14.449560+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0011.html",
+      "sha256": "9342f8b0705d4176b41cf5ff463731fbf834119b47d696366fff1348cf0c1482",
+      "retrieved": "2026-12-14T15:08:16.196081+00:00"
+    },
+    {
+      "path": "index_html/2022/tend_0012.html",
+      "sha256": "a467577f4f648d6309512143c8c9702a93d226e980858f371aa123974dbddb88",
+      "retrieved": "2026-12-14T15:08:17.917154+00:00"
+    },
+    {
+      "path": "index_html/2022/bids_0001.html",
+      "sha256": "16dbec545c4a216160f0ebd110b65e4e2c9467aad0b598074552f1c020991e5c",
+      "retrieved": "2026-12-14T15:05:46.713859+00:00"
+    },
+    {
+      "path": "index_html/2022/bids_0002.html",
+      "sha256": "941d1189bf080bf96c51f6c042b4a309b871d053833a2eae3432446b07638f4b",
+      "retrieved": "2026-12-14T15:08:19.804320+00:00"
+    },
+    {
+      "path": "index_html/2022/bids_0003.html",
+      "sha256": "907f8078b9e1835cacaf30aa43a6e51471df6c4a78ecf056593afa9b2cf316d9",
+      "retrieved": "2026-12-14T15:08:21.516237+00:00"
+    },
+    {
+      "path": "index_html/2022/bids_0004.html",
+      "sha256": "604a0ed4efe49951db8ee3dc28ad14af5f1fd8d203aac4251bdf72af2c85fa7d",
+      "retrieved": "2026-12-14T15:08:23.207705+00:00"
+    },
+    {
+      "path": "index_html/2022/buyback_0001.html",
+      "sha256": "e4018e530d1f63ed65f4380478bcac59f572cc0f3a479647711ce30872812c4c",
+      "retrieved": "2026-12-14T15:05:48.376245+00:00"
+    },
+    {
+      "path": "index_html/2022/buyback_0002.html",
+      "sha256": "741d45250e94d4e7fec6d7fa95a807f88b7f084cd66f5162353a4e721093b360",
+      "retrieved": "2026-12-14T15:08:24.897737+00:00"
+    },
+    {
+      "path": "index_html/2022/buyback_0003.html",
+      "sha256": "bd17f6a0fafa96a22198834591ae1f56da5a2c0cbbeacd4dd5ab205787e14cf4",
+      "retrieved": "2026-12-14T15:08:26.558638+00:00"
+    },
+    {
+      "path": "index_html/2022/buyback_0004.html",
+      "sha256": "544a2e7719e5b17c55a6587d9bec228e4862de84c4746a0497867d82e51b15e5",
+      "retrieved": "2026-12-14T15:08:28.207437+00:00"
+    },
+    {
+      "path": "index_html/2022/buyback_0005.html",
+      "sha256": "10f84ecc1bba14224f7e3d232c82a4ae818934fcc5e54db9efb52698c3ba7161",
+      "retrieved": "2026-12-14T15:08:29.860905+00:00"
+    },
+    {
+      "path": "index_html/2023/tend_0001.html",
+      "sha256": "e9d366770843a2bcc486754e55e2a44d471caaf5da6f325c15aa02257fd0ac5b",
+      "retrieved": "2026-12-14T15:05:50.016194+00:00"
+    },
+    {
+      "path": "index_html/2023/bids_0001.html",
+      "sha256": "af1a323980ac5dbe4a58d5ffa912925fb3f9c2aba5caf7efa104faca24ba3027",
+      "retrieved": "2026-12-14T15:05:51.645917+00:00"
+    },
+    {
+      "path": "index_html/2023/bids_0002.html",
+      "sha256": "e2416f991c450e2600be866d2ae3dd277b411cc2270fea909d84b3ea69f6090a",
+      "retrieved": "2026-12-14T15:08:31.426567+00:00"
+    },
+    {
+      "path": "index_html/2023/buyback_0001.html",
+      "sha256": "e3ac44c74754b7c82655faffd7522230efad1d6f5242642f32c49c81c71244e6",
+      "retrieved": "2026-12-14T15:05:53.220152+00:00"
+    },
+    {
+      "path": "index_html/2023/buyback_0002.html",
+      "sha256": "338b909563e46daa2a1702ba99235c56f1b12dedd526ea548df5e401d47d0629",
+      "retrieved": "2026-12-14T15:08:32.972598+00:00"
+    },
+    {
+      "path": "index_html/2023/buyback_0003.html",
+      "sha256": "97359d1b3621f44146b1c309633f852c5667050807b00a22a1b5fcd2b38a19dc",
+      "retrieved": "2026-12-14T15:08:34.517435+00:00"
+    },
+    {
+      "path": "index_html/2024/tend_0001.html",
+      "sha256": "7a8412ced33c3c6445ef6697df887d71aa2cbe83bc5b0cf48a3813b7bfb2ce0d",
+      "retrieved": "2026-12-14T15:05:54.864732+00:00"
+    },
+    {
+      "path": "index_html/2024/bids_0001.html",
+      "sha256": "9765e4217b7aa021a9d402e3b23f2fb6a1632bbe75dc354a9d14ce96c89ae6c1",
+      "retrieved": "2026-12-14T15:05:56.539176+00:00"
+    },
+    {
+      "path": "index_html/2024/bids_0002.html",
+      "sha256": "3835cf79b61cb0fa9291d988b381feb9e45207c3d270d5ab5cc0a7456ce8601e",
+      "retrieved": "2026-12-14T15:08:36.125506+00:00"
+    },
+    {
+      "path": "index_html/2024/buyback_0001.html",
+      "sha256": "8a2eff974a97142f8e845b37ce360f3e0baf3c61d5e560b22c36205787e115f2",
+      "retrieved": "2026-12-14T15:05:58.136282+00:00"
+    },
+    {
+      "path": "index_html/2024/buyback_0002.html",
+      "sha256": "906e16ca2cc083f2b981f80e368a73dd6b6f96d1ecf39ae738657495a1af4b5d",
+      "retrieved": "2026-12-14T15:08:37.685852+00:00"
+    },
+    {
+      "path": "index_html/2024/buyback_0003.html",
+      "sha256": "55b278a0337fa6221834b1d4dc9244feb3bb65247119cc1f5a2f73463b113914",
+      "retrieved": "2026-12-14T15:08:39.264388+00:00"
+    },
+    {
+      "path": "index_html/2025/tend_0001.html",
+      "sha256": "cf4cca1c69771a87581c82737f1fa55e2985db9cb82abd4483c47dc21b7eecc5",
+      "retrieved": "2026-12-14T15:05:59.977405+00:00"
+    },
+    {
+      "path": "index_html/2025/bids_0001.html",
+      "sha256": "77b91a43afc3463c912cdde2b892535e3e3ab82a10b7edb14cb508ef3717da77",
+      "retrieved": "2026-12-14T15:06:01.754041+00:00"
+    },
+    {
+      "path": "index_html/2025/buyback_0001.html",
+      "sha256": "d7bcad714a0272c6ccad6103f009d11ae3e132a2ba8cf19db419ad4c5d14ccb4",
+      "retrieved": "2026-12-14T15:06:03.481097+00:00"
+    },
+    {
+      "path": "index_html/2025/buyback_0002.html",
+      "sha256": "29bd40c4d9f9b80cebde3611601896cad4470c58893aed576d8d210e6310adcf",
+      "retrieved": "2026-12-14T15:08:41.196963+00:00"
+    },
+    {
+      "path": "raw/2025/95110.html",
+      "sha256": "0d79147f64e28f037b22b5ee3dd615ea67bee4ce0c854f0adf44e288792d26fa",
+      "retrieved": "2026-12-14T15:10:33.832375+00:00"
+    }
+  ],
+  "no_network": true,
+  "no_predictions": true,
+  "scope": "2014–2025, union TEND/BIDS/выкуп, fixed prefilter, current saved archive only"
+}

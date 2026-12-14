@@ -1,0 +1,502 @@
+[
+  {
+    "dt": "2021-02-17T16:09:59",
+    "id": 70929,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/70929/",
+    "sha256": "e5de50b9a6d25032b26d4f5a980ff0b64f6e114af85067c1cc83d6aeb40e6323",
+    "bytes": 61474,
+    "metadata": "metadata/2021/70929.json"
+  },
+  {
+    "dt": "2021-04-08T09:45:03",
+    "id": 71372,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/71372/",
+    "sha256": "740a9a9e6f0992d734f685f760792c7fbfce0c1f8fc5a466e26d3c92966b69b3",
+    "bytes": 61472,
+    "metadata": "metadata/2021/71372.json"
+  },
+  {
+    "dt": "2021-04-23T17:50:00",
+    "id": 71514,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/71514/",
+    "sha256": "17ae87b4ac360a5d6de34b6207cb11a898f60601f75cbe72db165fd97a8fe936",
+    "bytes": 61422,
+    "metadata": "metadata/2021/71514.json"
+  },
+  {
+    "dt": "2021-04-30T16:29:59",
+    "id": 71647,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/71647/",
+    "sha256": "67345abe661911fa34f95b9300d6a0b2f27f6997570f47bf686af038028ca0a4",
+    "bytes": 61472,
+    "metadata": "metadata/2021/71647.json"
+  },
+  {
+    "dt": "2021-06-16T12:14:58",
+    "id": 72278,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72278/",
+    "sha256": "1df3f20797d13b033a7f6313e5bdc8342cf5b7d15f2328ff066a3ae8ab0fdc64",
+    "bytes": 61418,
+    "metadata": "metadata/2021/72278.json"
+  },
+  {
+    "dt": "2021-07-05T19:04:59",
+    "id": 72484,
+    "symbols": [
+      "NVTK"
+    ],
+    "isin": [
+      "RU000A0DKVS5"
+    ],
+    "title_sha": "0af6082db4043bc25873fa6f3eb769bb7df2dac14ae66415fd07766fe6e3fff6",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72484/",
+    "sha256": "426712a59a6af809b0c61ef5ca4898b2fcd02d96ee05322aa03329ee36a4025a",
+    "bytes": 61418,
+    "metadata": "metadata/2021/72484.json"
+  },
+  {
+    "dt": "2021-07-30T17:24:58",
+    "id": 72761,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72761/",
+    "sha256": "ec7540b1de41ee07fa6d42b33a138fec6f716f20021a9ebcd69bc0d60a328f7d",
+    "bytes": 61307,
+    "metadata": "metadata/2021/72761.json"
+  },
+  {
+    "dt": "2021-07-30T17:54:58",
+    "id": 72762,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72762/",
+    "sha256": "181915488bb5580f8cf828d82a9f32995d48ae086602d412c37b5ea0f628f77c",
+    "bytes": 61319,
+    "metadata": "metadata/2021/72762.json"
+  },
+  {
+    "dt": "2021-07-30T19:29:57",
+    "id": 72763,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72763/",
+    "sha256": "dab4ef3f50220e37e1a5de1669bb6e88c3cc2f5511e7d341aaebb5ef2da9000f",
+    "bytes": 61305,
+    "metadata": "metadata/2021/72763.json"
+  },
+  {
+    "dt": "2021-08-04T17:34:58",
+    "id": 72805,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72805/",
+    "sha256": "24797db62a97d51dde6e18daa69e5e7476985aed26288c3ecd0e294ca5874b2d",
+    "bytes": 61311,
+    "metadata": "metadata/2021/72805.json"
+  },
+  {
+    "dt": "2021-08-19T17:34:44",
+    "id": 72987,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72987/",
+    "sha256": "63a6695a4f1bd870abc05a1991ab45c9c960e019482d33b56304684e146aa5c3",
+    "bytes": 61311,
+    "metadata": "metadata/2021/72987.json"
+  },
+  {
+    "dt": "2021-08-19T18:34:43",
+    "id": 72988,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72988/",
+    "sha256": "33ac5481776be7fe858930be6934bec477e1b6b86d9efe5d3b9c984594479b47",
+    "bytes": 61311,
+    "metadata": "metadata/2021/72988.json"
+  },
+  {
+    "dt": "2021-08-20T10:04:38",
+    "id": 72998,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/72998/",
+    "sha256": "8c3d69dac23f3085c234257c8a2ea7158a94238dc5969b286592b465bd2d9cdf",
+    "bytes": 61311,
+    "metadata": "metadata/2021/72998.json"
+  },
+  {
+    "dt": "2021-08-20T11:24:38",
+    "id": 73000,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/73000/",
+    "sha256": "6053789257830c9e92bf95efa539cc199fbd1956ac5935cf234b5762d018de88",
+    "bytes": 61311,
+    "metadata": "metadata/2021/73000.json"
+  },
+  {
+    "dt": "2021-09-24T17:35:01",
+    "id": 73394,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/73394/",
+    "sha256": "aa53466c87c652da29db90db29bb0a992381503064661dc52e6d3e8cfce70f71",
+    "bytes": 61518,
+    "metadata": "metadata/2021/73394.json"
+  },
+  {
+    "dt": "2021-09-27T13:39:59",
+    "id": 73408,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/73408/",
+    "sha256": "cc14b948d0250f6adf313a3bc8e2663e028fb7681552899f6f353b36ad97ba63",
+    "bytes": 61313,
+    "metadata": "metadata/2021/73408.json"
+  },
+  {
+    "dt": "2021-09-28T20:09:58",
+    "id": 73429,
+    "symbols": [
+      "LSRG"
+    ],
+    "isin": [
+      "RU000A0JPFP0"
+    ],
+    "title_sha": "c4a2af2457a5c20f3d9067577de2099c94311360d8fe075186cc0a6afdab6c50",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/73429/",
+    "sha256": "66ea182d37363530880004bfea2469941b754d51fe197e4c817be50fc3cfd0e6",
+    "bytes": 61525,
+    "metadata": "metadata/2021/73429.json"
+  },
+  {
+    "dt": "2021-10-01T19:04:59",
+    "id": 73479,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/73479/",
+    "sha256": "938b75c39330a5ce382ceda5372a0a93edf771ce2d4d2b5baac02513382a3e00",
+    "bytes": 61480,
+    "metadata": "metadata/2021/73479.json"
+  },
+  {
+    "dt": "2021-11-19T18:19:59",
+    "id": 74061,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/74061/",
+    "sha256": "56d7aec638617f47751e888d3b1319f3b498ac0401378faf357dbc6731b0f6d4",
+    "bytes": 61478,
+    "metadata": "metadata/2021/74061.json"
+  },
+  {
+    "dt": "2021-12-14T18:59:57",
+    "id": 74437,
+    "symbols": [
+      "MTSS"
+    ],
+    "isin": [
+      "RU0007775219"
+    ],
+    "title_sha": "7ee84064207b8a9d2389329ac2de466abe23e1fc6a6610929c8cdfcc926fe1a4",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids",
+      "buyback"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker",
+      "ordinary_isin17"
+    ],
+    "url": "https://www.region-dk.ru/news/74437/",
+    "sha256": "16dce543dba89a8df37bd4b87813837a612ad06107cacab2c2cf4e58553559fd",
+    "bytes": 61455,
+    "metadata": "metadata/2021/74437.json"
+  }
+]

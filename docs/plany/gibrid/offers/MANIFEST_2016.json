@@ -1,0 +1,19 @@
+[
+  {
+    "dt": "2016-03-18T11:09:00",
+    "id": 101643,
+    "symbols": [
+      "VTBR"
+    ],
+    "isin": [],
+    "title_sha": "b8846614d42771ccdd99a6f7fed9098eb60935487370b51cd3c7766c6354aac2",
+    "div": false,
+    "dvca": false,
+    "queries": [
+      "bids"
+    ],
+    "selection_reason": [
+      "issuer_name_or_ticker"
+    ]
+  }
+]
