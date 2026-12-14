@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==545:
+        from . import mix545
+        return mix545
     if n==544:
         from . import shrink544
         return shrink544
