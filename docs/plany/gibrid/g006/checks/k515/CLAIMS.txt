@@ -1,0 +1,17 @@
+full calibration pp 0.8045819941288699 sensitivity 0.7134474588742297
+T2019 calibration pp -0.48045838956278997 sensitivity 0.2780263122078414
+RMSE/MAE increments ×10000 1.799788313982002 1.117665243416
+DM mean and LRV increments in % 3.5018007793208072 17.14885627088305
+p2 HLN bootstrap [0.2173007429619147, 0.2217073045743699, 0.0977]
+T2019 direction 0 2 up down
+T2019 month 5 12 2019-03 2019-12
+T2019 shock 0 4 many single
+T2019 state 1 6 1 0
+T2019 ticker 5 17 PHOR MTLR
+T2019 year 0 1 2019 2019
+full direction 2 3 up same
+full month 64 108 2022-01 2022-04
+full shock 3 4 many rest
+full state 3 7 0 1
+full ticker 11 17 MTSS MOEX
+full year 6 9 2022 2020

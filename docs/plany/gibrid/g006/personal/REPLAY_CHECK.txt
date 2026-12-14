@@ -1,0 +1,13 @@
+P000 completed block A
+P000 completed block B
+P000 completed block C
+P000 completed block D
+PASS exact byte replay PROFILE 1768 1c5447d1ceb87b5bec7dcaf0eb56443b55e83c8dd73effa1c953a4deb5ed84aa
+PASS exact byte replay TASK_SUPPORT 204 ea37b20edcc1ee966379c9ca57a1823a9cd53db8337f66b3e34389d5b91eaf3f
+PASS exact byte replay COVERAGE 68 5eb899c807147c98554e8b604624189fb7f2d437d7650fe73a148a0e69148ce3
+PASS exact byte replay VALUES_RV 30512 ef2023c3e00ef16a38659ae6e6383697eaab31c7016a58dce02a013bc297efd0
+PASS exact byte replay VALUES_BARS 30512 75644c0eb43f9db9259fa0a1f38a2398d30cf59fda3aa08c9f5e5673932d2047
+PASS exact byte replay MARKET_VALUES 29648 9aa5251e3371b25f5afe4238b8ac5cb41bd0eab8f5390b675177d3538564fa5c
+PASS exact byte replay UNAVAILABLE 816 a12d471099d46522d321d9fc1141ed087d388013907935e50d0f3608d7002020
+PASS exact byte replay INPUT_AUDIT 136 06baa371d0cabfd241c83deb913852bfc3c28f41ce0efa9e00e42d2099d1a88a
+PASS read-only replay of eight existing files; no output replaced, no new estimates retained

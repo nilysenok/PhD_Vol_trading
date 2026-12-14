@@ -1,0 +1,24 @@
+{
+  "status": "PASS early descriptive inventory only",
+  "independent_checker": "sources; separate implementation without primary imports",
+  "independent_verdict": "docs/plany/gibrid/g006/checks/p000/VERDIKT.md",
+  "independent_verdict_sha256": "7a45b5403a7ee63f540a94bdf92cd62a387ffe34e29056687c5df0a0560c5c37",
+  "independent_result_sha256": "8a8e8afa6287955644455c72a65a913701e0746167525b5093022463798aa16b",
+  "primary_sha256": {
+    "PROFILE.csv": "1c5447d1ceb87b5bec7dcaf0eb56443b55e83c8dd73effa1c953a4deb5ed84aa",
+    "TASK_SUPPORT.csv": "ea37b20edcc1ee966379c9ca57a1823a9cd53db8337f66b3e34389d5b91eaf3f",
+    "COVERAGE.csv": "5eb899c807147c98554e8b604624189fb7f2d437d7650fe73a148a0e69148ce3",
+    "VALUES_RV.csv": "ef2023c3e00ef16a38659ae6e6383697eaab31c7016a58dce02a013bc297efd0",
+    "VALUES_BARS.csv": "75644c0eb43f9db9259fa0a1f38a2398d30cf59fda3aa08c9f5e5673932d2047",
+    "MARKET_VALUES.csv": "9aa5251e3371b25f5afe4238b8ac5cb41bd0eab8f5390b675177d3538564fa5c",
+    "UNAVAILABLE.csv": "a12d471099d46522d321d9fc1141ed087d388013907935e50d0f3608d7002020",
+    "INPUT_AUDIT.csv": "06baa371d0cabfd241c83deb913852bfc3c28f41ce0efa9e00e42d2099d1a88a"
+  },
+  "replay": "REPLAY_CHECK.txt: all8 files byte-identical; no overwrite; same implementation, not independent evidence",
+  "synthetics": "13 primary PASS before real data and final;15 independent before real data",
+  "maximum_independent_estimate_ci_difference": "9.77e-15",
+  "evaluation_year_openings": 0,
+  "new_forecasts": 0,
+  "source_upper_bound": "2018-12-31",
+  "scope": "S01/S02, blocks A/B/C/D; optional blocks unavailable; no forecast-source admission implied"
+}
