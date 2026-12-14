@@ -1,0 +1,17 @@
+test_adjacent (test_krug530.Checks) ... ok
+test_calendar (test_krug530.Checks) ... ok
+test_constant (test_krug530.Checks) ... ok
+test_cut (test_krug530.Checks) ... ok
+test_root (test_krug530.Checks) ... ok
+test_transport (test_krug530.Checks) ... ok
+test_common (test_krug528.Tests) ... ok
+test_cut (test_krug528.Tests) ... ok
+test_empty (test_krug528.Tests) ... ok
+test_penalty (test_krug528.Tests) ... ok
+test_shares (test_krug528.Tests) ... ok
+test_unbalanced (test_krug528.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.406s
+
+OK

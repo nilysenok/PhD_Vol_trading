@@ -1,0 +1,3 @@
+529 H528_P22 1668 rows 5004 cells max 0.0
+530 H528_P22 1668 rows 5004 cells max 0.0
+PASS 2 DELTA_GROUPS tables 3336 rows 10008 cells; 5 matched axes; same counts, unique keys, totals agree against SUMMARY

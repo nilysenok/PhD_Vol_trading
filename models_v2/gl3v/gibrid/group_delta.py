@@ -1,11 +1,11 @@
-"""Contrasts of registered contributions on common partitions, K525–530 §23."""
+"""Contrasts of registered contributions on common partitions, K525–533 §23."""
 import sys
 import pandas as pd
 import numpy as np
 from .round_report import ROOT,save
 
 REF = {522:'H517_P22',523:'H522_P5',524:'H522_P5',
-       525:'H517_P22',526:'H522_P5',527:'H525_P22'}
+       525:'H517_P22',526:'H522_P5',527:'H525_P22',529:'H528_P22',530:'H528_P22'}
 AXES = {'year','month','ticker','shock','state'}
 KEYS = ['period','h','axis','key']
 VALUES = ['dq','dmse','dmae']

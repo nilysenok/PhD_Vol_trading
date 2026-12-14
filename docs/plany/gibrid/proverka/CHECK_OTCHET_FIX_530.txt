@@ -1,0 +1,3 @@
+[np.float64(0.004106089123466827), np.float64(0.0040105167038432255), np.float64(0.004085641740596335)]
+PASS annual gaps and H528_P22 comparisons
+PASS groups, D0 and DM arithmetic. Global totals separate.
