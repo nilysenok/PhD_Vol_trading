@@ -1,0 +1,4 @@
+PASS162early validation rows; exact n/zeros/names, M17 B/A/V/delta rtol1e-12 atol1e-14
+max differences {'base': 1.1102230246251565e-16, 'control': 1.1102230246251565e-16, 'model': 1.1102230246251565e-16, 'delta': 1.0061396160665481e-16}
+PASS18annual diagnostics; gains split into positive less nonnegative cost
+Registered criterion20: 1 of9 passed

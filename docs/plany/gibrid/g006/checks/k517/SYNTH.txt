@@ -1,0 +1,38 @@
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_one_name _________________________________
+
+    def test_one_name():
+        raw,d=panel()
+        x=raw[raw.ticker=='AFLT']
+        p=v.pairs(x)
+        model=v.fit(p,d[-1])
+        co={}
+        for h in (0,1,5,22):
+            log=np.log(x.rv.to_numpy())
+            co[h]=np.corrcoef(log[21:-h-2],log[22+h:-1])[0,1]
+        for h in v.H:
+            beta,a=model['parameters']['AFLT',h]
+>           np.testing.assert_allclose(beta,[co[0]**(h+1),co[h],co[h]],atol=1.e-14)
+
+test_memory.py:82:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<function assert_allclose.<locals>.compare at 0x10a83dc10>, array([ 0.01439775, -0.05298466, -0.05298466,  0.        ]), array([ 0.01439775, -0.05298466, -0.05298466]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=1e-14', 'strict': False, ...}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=1e-14
+E
+E           (shapes (4,), (3,) mismatch)
+E            ACTUAL: array([ 0.014398, -0.052985, -0.052985,  0.      ])
+E            DESIRED: array([ 0.014398, -0.052985, -0.052985])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED test_memory.py::test_one_name - AssertionError:
+1 failed, 6 passed in 0.85s

@@ -1,0 +1,32 @@
+0,405125
+0,405663
+0,405523
+P5 T2019 h22 difference to H513_P5 -1.0220238189084796e-07
+0,585364
+0,501940
+0,830
+0,920
+6,37
+24,54
+0,218789
+0,223202
+0,0959
+2,654
+T2019 direction 0 2 up down
+T2019 month 3 12 2019-03 2019-12
+T2019 shock 1 4 many rest
+key
+few       0.004273
+many     -0.000458
+rest      0.006961
+single    0.003295
+Name: dq, dtype: float64
+T2019 state 2 6 4 0
+T2019 ticker 4 17 PHOR MTLR
+T2019 year 0 1 2019 2019
+full direction 2 3 up same
+full month 54 108 2022-01 2022-04
+full shock 3 4 many rest
+full state 3 7 0 1
+full ticker 16 17 MTSS MTLR
+full year 6 9 2022 2020
