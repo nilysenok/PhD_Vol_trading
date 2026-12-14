@@ -16,7 +16,7 @@ BREAK = pd.Timestamp('2015-01-20')
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pool513.py','tests/gl3v_gibrid/test_reliable514.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pool513.py','tests/gl3v_gibrid/test_reliable514.py','tests/gl3v_gibrid/test_tail515.py'],check=True)
 
 
 def design(a):
@@ -144,6 +144,9 @@ def forecast(p,q,n):
 
 
 def calculate(base,period,h,n):
+    if n==515:
+        from .tail515 import calculate as tail
+        return tail(base,period,h,n)
     if n==514:
         from .reliable514 import calculate as reliable
         return reliable(base,period,h,n)
