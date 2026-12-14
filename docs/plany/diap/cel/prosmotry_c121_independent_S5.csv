@@ -1,0 +1,7 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C121:CTRL-S5; START; fractional path and controls; offset0; attempt_id=4641167828624d29a44c84a3787228bb; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
+2,C121:B0-S5; START; fractional path and controls; offset0; attempt_id=e21dad5f085c48da82e2abc15c9e0b31; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
+3,C121:ROLL-S5; START; fractional path and controls; offset0; attempt_id=99b87623a0714623a6c625cbd1f1a78a; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
+4,C121:S5-1; START; fractional path and controls; offset0; attempt_id=61ec44a7d60740a299505960b3ae7c1e; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
+5,C121:S5-2; START; fractional path and controls; offset0; attempt_id=fb3c831ec6a24124a2aba720ff840eab; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
+6,C121:S5-3; START; fractional path and controls; offset0; attempt_id=68c2ec05216d4252a6bdc2a8a515055e; run_id=f751e46028e34a968ab00b93e347adfc; provenance_sha256=fa433b66f1d5fb3df17c18f61dfa2a96bd99fbf0f61bb56fe057c70a82e228fc,,,,,,
