@@ -1,0 +1,2 @@
+PASS 36 main evaluation attempts + 18 additional early controls = 54 attempts
+PASS 9 additional controls per validation year, no additional full/T2019 openings

@@ -1,0 +1,17 @@
+test_cold_constant_and_zero (test_krug543.Checks) ... ok
+test_date_and_episode_weights (test_krug543.Checks) ... ok
+test_derivatives (test_krug543.Checks) ... ok
+test_episode_window_and_future (test_krug543.Checks) ... ok
+test_previous_precision_contract (test_krug543.Checks) ... PASS precision synthetic ties, sub-ULP forecast change, exact summation
+ok
+test_scale_invariance (test_krug543.Checks) ... ok
+test_assignment (__main__.Shrink) ... ok
+test_episode_window_and_future (__main__.Shrink) ... ok
+test_profiles (__main__.Shrink) ... ok
+test_support (__main__.Shrink) ... ok
+test_zero (__main__.Shrink) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.682s
+
+OK
