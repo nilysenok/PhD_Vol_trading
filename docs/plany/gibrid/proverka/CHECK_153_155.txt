@@ -1,0 +1,45 @@
+PASS 153 full 1
+PASS 153 T2019 1
+PASS 153 extended 1
+PASS 153 full 5
+PASS 153 T2019 5
+PASS 153 extended 5
+PASS 153 full 22
+PASS 153 T2019 22
+PASS 153 extended 22
+153 36 registered metrics; 18 opening rows: PASS
+153 7520430 comparisons; max 3.774758283725532e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+153 h1 RMSE compared with all3 original108 rows on identical keys PASS
+153 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+153 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+153 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 154 full 1
+PASS 154 T2019 1
+PASS 154 extended 1
+PASS 154 full 5
+PASS 154 T2019 5
+PASS 154 extended 5
+PASS 154 full 22
+PASS 154 T2019 22
+PASS 154 extended 22
+154 36 registered metrics; 18 opening rows: PASS
+154 7520430 comparisons; max 6.661338147750939e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+154 h1 RMSE compared with all3 original108 rows on identical keys PASS
+154 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+154 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+154 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 155 full 1
+PASS 155 T2019 1
+PASS 155 extended 1
+PASS 155 full 5
+PASS 155 T2019 5
+PASS 155 extended 5
+PASS 155 full 22
+PASS 155 T2019 22
+PASS 155 extended 22
+155 36 registered metrics; 18 opening rows: PASS
+155 7520430 comparisons; max 6.217248937900877e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+155 h1 RMSE compared with all3 original108 rows on identical keys PASS
+155 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+155 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+155 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
