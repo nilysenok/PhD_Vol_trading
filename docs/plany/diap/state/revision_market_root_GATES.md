@@ -96,3 +96,30 @@ python3 -B docs/plany/diap/krugi/revision_market_check_run.py --allow-live --out
 До B2 обнаружена и независимо подтверждена ошибка о знаменателе
 Sharpe. Действует REVISION_COUNTER_B_SCALE.md. В revision_space.md
 уточнены пределы утверждения о корреляции, старые решения сохранены.
+G2. Версия 02. Промежуточный прогон 174 PASS за 52,36 с,
+после добавления полного переноса 50 регрессий на 02 повторно
+python3 -B -m pytest -q tests/diap/test_revision_market*.py tests/diap/test_revision_{stats_bridge,stats_bridge02,joint_market}.py --tb=short
+224 PASS за 64,66 с. Воспроизведён отказ версии 01 и совпадение
+всех таблиц на синтетике с прогревом. SHA до/после неизменны.
+```text
+407b84832d215204d540215163748e3dbd73ce3663208fb8f6a6fba108ca6607  docs/plany/diap/krugi/revision_market_author_io.py
+7f320cc2790dc481460f948e3bfc7db78b14e570655637af2438c12683fd4748  docs/plany/diap/krugi/revision_market_check02.py
+2c00ec05b7f1123807fc69a1cc0b31b0db9fbea501833dc7b1ea2ab2d535b6c1  docs/plany/diap/krugi/revision_market_check02_fixtures.py
+d66de842e8c9c5aae339e4e7b8d04e2e42f64119e351bbf8fe8dfde367776e08  docs/plany/diap/krugi/revision_market_check02_run.py
+879945e07a0ceb2678189acb8f51a94f4df20162c02980d367ebcf8dc08f8cd7  docs/plany/diap/krugi/revision_market_check02_signals.py
+21d022dd59e702bf006ccee391949cf1da9ce9fce48e57ca9b83957f647a0996  docs/plany/diap/krugi/revision_market_check_core.py
+a166e0f30c84538837a4d8d83545e795802aee5909100d9e23ce0fc0c20ab145  docs/plany/diap/krugi/revision_market_check_paths.py
+bd833c1538371b22eccfe7412c7b102efd534fdfb4d51426bff7f01eb4c93ae1  docs/plany/diap/krugi/revision_market_slices.py
+5306cd346d4dfa7fab51e21b91b142a289374596f17cbb4dd623991cd2a9152e  tests/diap/test_revision_market_check02.py
+d0f90b0c74792e45f341dcc7594b1a997f55ea2f32772828b844f8dc7de4f90d  tests/diap/test_revision_market_check02_legacy.py
+52e5e623a73e2d30cd0094653105d46d88e3dbc72c9d9b9462fb6d5002bc5eff  tests/diap/test_revision_market_warm.py
+27583b7f930b92fb4e066bb6524797e1f8d9fdc19b04f502dc4194c3d5eb2733  docs/plany/diap/krugi/revision_stats_bridge02.py
+a97209a2e5507ba453aa0a8517b02cfa4c40f82d0539da1f00e6e86971fd6c5c  tests/diap/test_revision_stats_bridge02.py
+```
+
+Проверены check_freeze c345cc82e3fd, 18 файлов, 68 PASS.
+Синтетические публикации independent 01 и 02 совпали точно.
+GO дирижёра после фиксации только по c5fe63ebe. Независимый
+проход 02 один раз. После двух SUCCESS write и при PASS
+свёртки, bridge02 и J/L/P. Авторский 01 без повторов. B закрыт.
+python3 -B docs/plany/diap/krugi/revision_market_check02_run.py --allow-live --out docs/plany/diap/state/revision_market_check_02 --source-proof docs/plany/diap/state/revision_market_check02_freeze.json
