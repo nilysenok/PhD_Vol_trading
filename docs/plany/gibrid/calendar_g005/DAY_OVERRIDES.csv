@@ -1,0 +1,67 @@
+fact_id,date,published_at_msk,session_type,session_open,source_id,verification,note
+F001,2025-03-08,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F002,2025-03-09,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F003,2025-03-22,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F004,2025-03-23,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F005,2025-04-19,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F006,2025-04-20,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F007,2025-05-24,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F008,2025-05-25,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F009,2025-06-21,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F010,2025-06-22,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F011,2025-08-02,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F012,2025-08-03,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F013,2025-09-20,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F014,2025-09-21,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F015,2025-10-25,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F016,2025-10-26,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F017,2025-11-02,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F018,2025-12-06,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F019,2025-12-07,2025-02-25T15:05:00+03:00,weekend,0,n77967,direct_primary_html,planned exception
+F020,2025-08-09,2025-07-28T16:39:00+03:00,weekend,0,n92346,direct_primary_html,testing only; no real DSVD
+F021,2025-08-10,2025-07-28T16:39:00+03:00,weekend,0,n92346,direct_primary_html,testing only; no real DSVD
+F022,2025-08-16,2025-07-28T16:39:00+03:00,weekend,1,n92346,direct_primary_html,normal DSVD explicitly confirmed in advance
+F023,2025-08-17,2025-07-28T16:39:00+03:00,weekend,1,n92346,direct_primary_html,normal DSVD explicitly confirmed in advance
+F024,2025-11-22,2025-11-17T16:55:00+03:00,weekend,0,n95363,direct_primary_html,maintenance; DSVD cancelled
+F025,2025-11-23,2025-11-17T16:55:00+03:00,weekend,0,n95363,direct_primary_html,maintenance; DSVD cancelled
+F026,2025-01-01,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F027,2025-01-02,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F028,2025-01-07,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F029,2025-02-23,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F030,2025-03-08,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F031,2025-05-01,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F032,2025-05-09,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F033,2025-06-12,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F034,2025-11-04,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F035,2025-12-31,2024-10-02T18:05:00+03:00,main,0,n73701,direct_primary_html,holiday; equity main session closed
+F036,2025-01-03,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F037,2025-01-06,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F038,2025-01-08,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F039,2025-05-02,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F040,2025-05-08,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F041,2025-06-13,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F042,2025-11-03,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F043,2025-11-01,2024-10-02T18:05:00+03:00,main,1,n73701,direct_primary_html,main trading explicitly scheduled; Nov1 is working Saturday
+F044,2025-11-01,2024-10-02T18:05:00+03:00,weekend,0,n73701,direct_primary_html,working Saturday main session; not DSVD
+F045,2026-01-03,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F046,2026-01-04,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F047,2026-01-10,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F048,2026-01-11,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F049,2026-02-14,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F050,2026-02-15,2025-11-25T11:15:00+03:00,weekend,0,n95564,direct_primary_html,planned exception; within February2026
+F051,2026-01-01,2025-12-30T10:34:00+03:00,main,0,n96571,direct_primary_html,public holiday no trading
+F052,2026-01-02,2025-12-30T10:34:00+03:00,main,0,n96571,direct_primary_html,public holiday no trading
+F053,2026-01-07,2025-12-30T10:34:00+03:00,main,0,n96571,direct_primary_html,public holiday no trading
+F054,2026-01-05,2025-12-30T10:34:00+03:00,main,1,n96571,direct_primary_html,main session despite official nonworking date
+F055,2026-01-06,2025-12-30T10:34:00+03:00,main,1,n96571,direct_primary_html,main session despite official nonworking date
+F056,2026-01-08,2025-12-30T10:34:00+03:00,main,1,n96571,direct_primary_html,main session despite official nonworking date
+F057,2026-01-09,2025-12-30T10:34:00+03:00,main,1,n96571,direct_primary_html,main session despite official nonworking date
+F058,2026-02-23,2025-12-30T10:34:00+03:00,main,0,n96571,direct_primary_html,DSVD only; no main session
+F059,2026-02-23,2025-12-30T10:34:00+03:00,weekend,1,n96571,direct_primary_html,holiday DSVD; part of next main day; not a settlement day
+F060,2018-04-28,2017-12-22T11:54:00+03:00,main,1,n18128,direct_primary_html,рабочая суббота (перенос с 30.04; Пост. 1250 от 14.10.2017)
+F061,2018-06-09,2017-12-22T11:54:00+03:00,main,1,n18128,direct_primary_html,рабочая суббота (перенос с 11.06; Пост. 1250)
+F062,2018-12-29,2017-12-22T11:54:00+03:00,main,1,n18128,direct_primary_html,рабочая суббота (перенос на 31.12; Пост. 1250)
+F063,2021-02-20,2021-02-09T14:56:00+03:00,main,1,n32519,legacy_catalog_primary,рабочая суббота (перенос на 22.02; Пост. 1648 от 10.10.2020)
+F064,2024-04-27,2023-09-20T12:14:00+03:00,main,1,n64121,direct_primary_html,рабочая суббота (Пост. 1314 от 10.08.2023)
+F065,2024-11-02,2023-09-20T12:14:00+03:00,main,1,n64121,direct_primary_html,рабочая суббота (Пост. 1314)
+F066,2024-12-28,2023-09-20T12:14:00+03:00,main,1,n64121,direct_primary_html,рабочая суббота (Пост. 1314)

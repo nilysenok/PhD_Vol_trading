@@ -1,0 +1,3 @@
+rule_id,effective_from,effective_to,published_at_msk,weekdays,session_type,session_open,source_id,note
+W2025,2025-03-01,2025-12-31,2025-02-25T15:05:00+03:00,5|6,weekend,1,n77967,Russian nonworking Saturdays/Sundays; membership filter separately; date overrides apply
+W2026,2026-01-01,2026-02-28,2025-11-25T11:15:00+03:00,5|6,weekend,1,n95564,published plan only; capped at February2026
