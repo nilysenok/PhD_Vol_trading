@@ -1,0 +1,83 @@
+[
+  {
+    "source_id": "n77931",
+    "status": "publication_confirmed",
+    "published": "2025-02-24 17:32:00",
+    "sha256_html": "3104df4c280cf83950daa5315531f5659fcf856434b42f5b2fdbd3f75c3c6557"
+  },
+  {
+    "source_id": "n77967",
+    "status": "publication_confirmed",
+    "published": "2025-02-25 15:05:00",
+    "sha256_html": "612ceb191bca7ced7ac8e09aca9b14e1b3722cd66e7d82dfab16d6cc32b54874"
+  },
+  {
+    "source_id": "n73701",
+    "status": "publication_confirmed",
+    "published": "2024-10-02 18:05:00",
+    "sha256_html": "f878af583fb026eb68ca021e52b86ab9b74fcaa5d9aaf71d69bbfc1e15bd9bdf"
+  },
+  {
+    "source_id": "n95564",
+    "status": "publication_confirmed",
+    "published": "2025-11-25 11:15:00",
+    "sha256_html": "08c5bb71e9a2fc38af6aee357b7b3590465f56f04060737ee9cb1f01db4fdaed"
+  },
+  {
+    "source_id": "n96571",
+    "status": "publication_confirmed",
+    "published": "2025-12-30 10:34:00",
+    "sha256_html": "9457dd4e09aae23f723d2bd06b67ea76e41604ce914e08a1565e66f83b83eff8"
+  },
+  {
+    "source_id": "n95363",
+    "status": "publication_confirmed",
+    "published": "2025-11-17 16:55:00",
+    "sha256_html": "f28bcc34b0719d701e4833283600d986bcb044f04160c8481855e460f2328ede"
+  },
+  {
+    "source_id": "n92346",
+    "status": "publication_confirmed",
+    "published": "2025-07-28 16:39:00",
+    "sha256_html": "4c46a292a43ec019ba73e4f459cce3df24c7d8ec07836f82177a0ecac5c73105"
+  },
+  {
+    "source_id": "n89301",
+    "status": "publication_confirmed",
+    "published": "2025-04-09 13:32:00",
+    "sha256_html": "400eaac8f9d3e95d256667bc420bec05264c9dcab024b505e854ba568da294bb"
+  },
+  {
+    "source_id": "n88953",
+    "status": "publication_confirmed",
+    "published": "2025-03-28 12:38:00",
+    "sha256_html": "6d25ec7bf214ed6fbffb205923ac56e37f5d5655351243ce087f2df75b94822c"
+  },
+  {
+    "source_id": "n18128",
+    "status": "publication_confirmed",
+    "published": "2017-12-22 11:54:00",
+    "sha256_html": "a12fba908e7fe9b4be07ff10832bb8a05689b19fb062cac163d57b836dd0e9be"
+  },
+  {
+    "source_id": "n64121",
+    "status": "publication_confirmed",
+    "published": "2023-09-20 12:14:00",
+    "sha256_html": "aa5faacf4d2ed0146f4f06e44c58079e774a32b3313e869380d1eb8eef431f71"
+  },
+  {
+    "source_id": "n32519",
+    "status": "publication_confirmed",
+    "published": "2021-02-09 14:56:00",
+    "sha256_html": "b3f3079ff3d09554163bfa62021738b54fe22de50232b024e853c9ed61cfc2fc"
+  },
+  {
+    "source_id": "archive_initial53",
+    "status": "separate_binary"
+  },
+  {
+    "source_id": "archive_xlsx",
+    "status": "binary_capture_verified",
+    "sha256": "1fdcdfc793f0fec2e1e2d461a1b0360500fa7cd67946a76c9eaf99483385d9e5"
+  }
+]

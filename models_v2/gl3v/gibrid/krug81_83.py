@@ -19,7 +19,7 @@ def project(date,h):
     closed = np.array([f'{y}-{m:02d}-{d:02d}' for y in years for m,d in FIXED],dtype='datetime64[D]')
     q = np.busday_offset(days,h,roll='backward',holidays=closed)
     prev = np.busday_offset(q,-1,holidays=closed)
-    return pd.DataFrame(dict(Q=q,L=(q-prev).astype(int),U=np.busday_count(prev,q)-1))
+    return pd.DataFrame(dict(Q=q.astype('datetime64[ms]'),L=(q-prev).astype(int),U=np.busday_count(prev,q)-1))
 
 
 def market(raw,dates):
