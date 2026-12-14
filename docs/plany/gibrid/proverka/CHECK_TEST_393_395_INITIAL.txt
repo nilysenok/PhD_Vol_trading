@@ -1,0 +1,5 @@
+Before any evaluation calculation, one exact synthetic comparison failed:
+past denominator459.68000000000006 versus459.6800000000001 after copying a DataFrame and changing only its current row.
+The past element values were equal; NumPy row reductions used different C/F memory layouts.
+The independent reader now explicitly uses contiguous arrays before the window reductions.
+No test tolerance or model rule was changed. The PIT comparison remains exact and all5 tests pass.
