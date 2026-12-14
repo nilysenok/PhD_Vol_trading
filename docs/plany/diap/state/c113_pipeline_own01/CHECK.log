@@ -1,0 +1,17 @@
+...C113_BOTH_POSITIVE_PASS
+...............C113_BOTH_CASH_PASS
+.....................
+============================= slowest 12 durations =============================
+116.60s setup    tests/diap/test_c113_pipeline.py::test_generated_both[False]
+48.68s setup    tests/diap/test_c113_pipeline.py::test_generated_both[True]
+31.28s call     tests/diap/test_c113_pipeline.py::test_saved_only_no_source_teacher_fit_or_execution[False]
+6.87s call     tests/diap/test_c113_pipeline.py::test_saved_only_no_source_teacher_fit_or_execution[True]
+0.67s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[extra_year]
+0.66s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[omitted_date]
+0.65s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[duplicate_calendar]
+0.64s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[missing_year]
+0.59s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[empty_calendar]
+0.55s call     tests/diap/test_c113_pipeline.py::test_saved_leaf_resealed_semantic_corruptions[False-snapshot_sum]
+0.39s call     tests/diap/test_c113_pipeline.py::test_saved_leaf_resealed_semantic_corruptions[False-snapshot_n]
+0.20s call     tests/diap/test_c113_pipeline.py::test_saved_metadata_id_link_corruption[False]
+39 passed in 209.77s (0:03:29)

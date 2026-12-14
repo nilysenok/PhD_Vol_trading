@@ -1,0 +1,17 @@
+...C113_BOTH_POSITIVE_PASS
+...............C113_BOTH_CASH_PASS
+.......................
+============================= slowest 12 durations =============================
+119.70s setup    tests/diap/test_c113_pipeline.py::test_generated_both[False]
+47.37s setup    tests/diap/test_c113_pipeline.py::test_generated_both[True]
+32.25s call     tests/diap/test_c113_pipeline.py::test_saved_only_no_source_teacher_fit_or_execution[False]
+7.20s call     tests/diap/test_c113_pipeline.py::test_saved_only_no_source_teacher_fit_or_execution[True]
+3.07s call     tests/diap/test_c113_pipeline.py::test_stage_late_teacher_error_persists_partial_attempt_binding[independent]
+2.39s call     tests/diap/test_c113_pipeline.py::test_stage_late_teacher_error_persists_partial_attempt_binding[author]
+0.69s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[extra_year]
+0.69s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[omitted_date]
+0.68s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[missing_year]
+0.67s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[duplicate_calendar]
+0.60s call     tests/diap/test_c113_pipeline.py::test_own_financial_year_calendar_contract[empty_calendar]
+0.33s call     tests/diap/test_c113_pipeline.py::test_saved_leaf_resealed_semantic_corruptions[False-snapshot_n]
+41 passed in 218.07s (0:03:38)
