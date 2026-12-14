@@ -41,6 +41,10 @@ def run(n,check,rules,calculate,note,selected=None):
     doc,data = ROOT/f'krug_{n}',DATA/f'krug_{n}'
     doc.mkdir(exist_ok=True)
     data.mkdir(exist_ok=True)
+    if n>=519:
+        from . import compact519
+        if not check and any(data.iterdir()):
+            raise FileExistsError(data)
     if not check and ((doc/'REZ.csv').exists() or any(data.glob('*.parquet'))):
         raise FileExistsError('Уже есть результаты, повторять с --check')
     rows = {k:[] for k in ('REZ','ZNACH','RMSE_MAE','PO_GODAM','PO_BUMAGAM','COVERAGE')}
@@ -59,8 +63,11 @@ def run(n,check,rules,calculate,note,selected=None):
                         changed=int(p[name].ne(p.baseline_reference).sum()),
                         source_hash=hashlib.sha256(path.read_bytes()).hexdigest()))
                 dest = data/f'{name}_{period}_h{h}.parquet'
-                if check:
-                    pd.testing.assert_frame_equal(pd.read_parquet(dest),p,check_exact=True)
+                if n>=519 and not check:
+                    compact519.write(dest,p)
+                elif check:
+                    saved = compact519.read(dest) if n>=519 else pd.read_parquet(dest)
+                    pd.testing.assert_frame_equal(saved,p,check_exact=True)
                 else:
                     p.to_parquet(dest,index=False,compression='zstd' if n>=438 else 'snappy')
                 evaluate(p,name,h,period,rows)

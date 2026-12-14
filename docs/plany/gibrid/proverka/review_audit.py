@@ -5,12 +5,26 @@ No new forecasts, weights or fitted models are produced.
 from pathlib import Path
 import argparse
 import json
+import importlib.util
+from functools import lru_cache
 import numpy as np
 import pandas as pd
 
 REPO=Path(__file__).resolve().parents[4]
 DOC=REPO/'docs/plany/gibrid'
 DATA=REPO/'data/regen/gl3v_gibrid'
+
+
+@lru_cache(None)
+def compact_reader():
+    spec=importlib.util.spec_from_file_location('review_compact519',Path(__file__).with_name('compact519.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+
+def read_forecast(path,source):
+    if source<519:return pd.read_parquet(path)
+    return compact_reader().read(path)
 
 
 def loss(z):
@@ -73,7 +87,7 @@ def audit(boundary):
     for path in sorted((DATA/f'krug_{source}').glob('H*_T2019_h*.parquet')):
         rule,suffix=path.stem.rsplit('_T2019_h',1);h=int(suffix)
         assert h in (1,5,22)
-        frame=pd.read_parquet(path).reset_index(drop=True)
+        frame=read_forecast(path,source).reset_index(drop=True)
         own,by_paper=calculations(frame,rule);key=(h,rule);stored=summary.loc[key]
         assert int(stored['round'])==boundary and int(stored.source)==source
         for column,value in own.items():

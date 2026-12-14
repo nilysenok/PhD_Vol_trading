@@ -13,6 +13,18 @@ RULES={n:('P5','P22','P63') for n in (153,154,155)}
 old.RULES.update(RULES)
 
 
+@lru_cache(None)
+def compact_reader():
+    spec=importlib.util.spec_from_file_location('independent_compact519',Path(__file__).with_name('compact519.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+
+def saved_frame(n,path):
+    if n<519:return pd.read_parquet(path)
+    return compact_reader().read(path)
+
+
 def errors(history,relative=False):
     ratio=history.rv.to_numpy(float)/(history.M.to_numpy(float)*history.L.to_numpy(float)+history.D.to_numpy(float))
     r=np.clip(ratio,.125,8.)
@@ -89,7 +101,7 @@ def audit(n,predict=None,rules=None,extra_columns=('U',)):
         for period in ('full','T2019','extended'):
             predicted=predict(period,h,n)
             for rule,p in predicted.items():
-                name=f'H{n}_{rule}';saved=pd.read_parquet(data/f'{name}_{period}_h{h}.parquet')
+                name=f'H{n}_{rule}';saved=saved_frame(n,data/f'{name}_{period}_h{h}.parquet')
                 pd.testing.assert_frame_equal(p[['ticker','date','tp','rv']],saved[['ticker','date','tp','rv']],check_exact=True)
                 for col in (name,'baseline','baseline_reference','M','D','L','state','w','C',*extra_columns):
                     np.testing.assert_allclose(p[col],saved[col],rtol=1e-12,atol=1e-14)

@@ -38,6 +38,8 @@ def guard(n,check,only=None):
             raise ValueError('Закрепить анализ предыдущего круга')
     if not check:
         for i in ([only] if only is not None else range(n,n+3)):
+            if i>=519 and any((DATA/f'krug_{i}').glob('*')):
+                raise FileExistsError(i)
             if (ROOT/f'krug_{i}/REZ.csv').exists() or any((DATA/f'krug_{i}').glob('*.parquet')):
                 raise FileExistsError(i)
 
@@ -49,6 +51,9 @@ def batch(n,check,only=None):
     if n>=366:
         # Любой ненулевой код прекращает запуск до чтения оценочных прогнозов.
         module.preflight()
+    if only is not None and only>=519:
+        subprocess.run([sys.executable,'-m','pytest','-q',
+                        'tests/gl3v_gibrid/test_compact519.py'],check=True)
     module.warmup()
     print('cache',round(monotonic()-start,2),flush=True)
 
