@@ -1,0 +1,9 @@
+test_calendar (__main__.Tests) ... ok
+test_guard (__main__.Tests) ... ok
+test_no_predecessor (__main__.Tests) ... ok
+test_prefix (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.021s
+
+OK

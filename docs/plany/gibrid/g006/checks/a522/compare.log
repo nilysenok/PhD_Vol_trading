@@ -1,0 +1,2 @@
+PASS 85 rows, 13 counters and max_abs; largest absolute delta 0.0
+PASS 85 independent bar and panel SHA checks, lengths and empty issue registers
