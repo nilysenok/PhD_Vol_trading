@@ -59,13 +59,25 @@ def signal(p,model):
     return p.B*np.exp(np.einsum('ij,j->i',matrix(p,model),model['beta']))
 
 
+def split(p,year,n):
+    tr = p.loc[p.tp.dt.year<year]
+    val = p.loc[p.tp.dt.year==year]
+    # Точное воспроизведение шести старых диагностических кругов.
+    if n in (66,67,68,123,124,125):
+        return tr,val
+    val = val.loc[val.date.dt.year==year]
+    if not tr.tp.max()<val.date.min() or not val.tp.gt(val.date).all():
+        raise ValueError('Пересечение обучения и валидации')
+    return tr,val
+
+
 def selection(n, period, features=FEATURES, build=training):
     year = 2016 if period=='full' else 2018
     totals = dict.fromkeys(features[n],0.)
     fitted, records, frames = {}, [], {}
     for h in HS:
         p = build(f'{year}-12-31',h)
-        tr, va = p[p.tp.dt.year<year], p[p.tp.dt.year==year]
+        tr, va = split(p,year,n)
         if tr.ticker.nunique()!=17 or va.ticker.nunique()!=17:
             raise ValueError('Неполный набор бумаг')
         frames[h] = p

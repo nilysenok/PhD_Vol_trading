@@ -16,7 +16,11 @@ from .state66 import design,BASE
 SIZES = (1,5,22,63)
 B = [f'{s}{k}' for s in 'jm' for k in SIZES]
 OPTIONS = dict(A=B[:3],B=B,C=B+['up','up2','slope'])
-CARD = ROOT/'kartochki/K126_128_krugi123_125.md'
+OLD = ROOT/'kartochki/K126_128_krugi123_125.md'
+
+
+def card(n):
+    return OLD if n<=125 else ROOT/'kartochki/K129_131_krugi126_128.md'
 
 
 def features(x,j):
@@ -33,6 +37,8 @@ def features(x,j):
 
 @lru_cache(None)
 def frame(end,n):
+    if n>=126:
+        n -= 3
     raw = source(end)
     j = indicators_until(end,112) if n==125 else {
         t:pair[0] for t,pair in history_until(end,120 if n==123 else 122).items()}
@@ -51,7 +57,7 @@ def choose(n,path,check):
     def build(end,h):
         return training(end,h,n)
     sel = {p:selection(n,p,{n:OPTIONS},build) for p in ('full','T2019')}
-    sel['card_sha256'] = hashlib.sha256(CARD.read_bytes()).hexdigest()
+    sel['card_sha256'] = hashlib.sha256(card(n).read_bytes()).hexdigest()
     body = json.dumps(sel,indent=2,allow_nan=False)+'\n'
     if check:
         if path.read_text()!=body:
@@ -64,7 +70,7 @@ def choose(n,path,check):
 
 
 def compute(n,sel,check):
-    if sel['card_sha256']!=hashlib.sha256(CARD.read_bytes()).hexdigest():
+    if sel['card_sha256']!=hashlib.sha256(card(n).read_bytes()).hexdigest():
         raise ValueError('Изменена карточка')
 
     def calculate(base,period,h,n):
@@ -80,7 +86,7 @@ def compute(n,sel,check):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('n',type=int,choices=(123,124,125))
+    parser.add_argument('n',type=int,choices=range(123,129))
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--select',action='store_true')
     args = parser.parse_args()
