@@ -35,3 +35,48 @@ def r54(f,case):
                     count+=1
         pos[t]=v
     return pos,dict(n=count,night=night,first=first)
+
+def comparable(b,a,e):
+    return (a>=0 and e>a and np.all(np.isfinite(b.v[a:e])&(b.v[a:e]>0))
+            and np.all(abs(np.diff(np.log(b.c[a:e])))<=np.log(2)))
+
+
+def r55(f,case):
+    if case=='C':
+        def selection(i):
+            penalty=np.zeros(17)
+            for j,t in enumerate(T):
+                b=f.m.bars['H1'][t]
+                k=f.last[i-1,j]
+                if not comparable(b,k-49,k+1):continue
+                q=slice(k-49,k+1)
+                h=k-np.argmax((b.v[q]*b.c[q])[::-1])
+                penalty[j]=b.c[h]<b.o[h] and b.c[k]<b.h[h]
+            z=np.lexsort((f.rank[i-1],penalty))[:3]
+            return z[f.passed[i-1,z]],False
+        return monthly(f,selection)
+    pos={}
+    n=0
+    for t,b in f.m.bars['H1'].items():
+        x=f.base[t]
+        v=x.copy()
+        h=f.labels[t].astype('datetime64[h]').astype(int)%24
+        starts,ends=edges(x)
+        for i,k in zip(starts,np.r_[ends,len(x)]):
+            if case=='A':
+                if not comparable(b,i-50,i+1):continue
+                sl=slice(i-50,i)
+                if b.v[sl][b.c[sl]>b.o[sl]].sum()<.5*b.v[sl].sum():
+                    v[i:k]=.5
+                    n+=1
+            else:
+                assert case=='B'
+                for l in np.flatnonzero(h[i+1:k]==18)+i+1:
+                    if not comparable(b,i,l+1):break
+                    sl=slice(i,l+1)
+                    if b.c[l]<b.o[l] and b.c[l]<np.average(b.c[sl],weights=b.v[sl]):
+                        v[l:k]=.5
+                        n+=1
+                        break
+        pos[t]=v
+    return pos,dict(n=n)
