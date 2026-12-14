@@ -1,0 +1,3 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.0009175305479796061 distance 0.08145137379238637 attempts 20745 openings (1820, 1759, 5462, 5280) no new forecasts or scores
+PASS registered prose:all full targets,9 T2019 signs,497channel response,correlation bounds,1488/2907,and both oracle values
