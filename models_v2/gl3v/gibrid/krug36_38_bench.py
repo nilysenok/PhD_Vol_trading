@@ -6,7 +6,7 @@ from . import chtenie,metr,puti,znach
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('round',type=int,choices=(*range(36,54),55,56,*range(60,90),*range(93,372)))
+    parser.add_argument('round',type=int,choices=(*range(36,54),55,56,*range(60,90),*range(93,375)))
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     root=puti.REPO/'data/regen/gl3v_gibrid'/f'krug_{args.round}'
