@@ -169,3 +169,18 @@ e9e9b9719f56174f40dab563762753eb03dbb00faee14486505d153bb385f61a  tests/diap/tes
 python3 -B docs/plany/diap/krugi/revision_counter_author.py --approved D212_COUNTER_B --source docs/plany/diap/state/revision_market_author_01 --pin 5cda4299e6583d09bb1c51780cdd3a6a439e75857eb831b332d62d1d82b85cb7 --comparison docs/plany/diap/state/revision_market_compare_01.json --compare_sha a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219 --out docs/plany/diap/state/revision_counter_author_01
 python3 -B docs/plany/diap/krugi/revision_counter_check_run.py --allow-live --source-proof docs/plany/diap/state/revision_counter_check_freeze.json --market-A docs/plany/diap/state/revision_market_check_02 --market-A-sha 3438d4e322e00685a6aff3f0b341345a2175c4b6c9832858334c90f197be4f7e --market-A-compare docs/plany/diap/state/revision_market_compare_01.json --market-A-compare-sha a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219 --out docs/plany/diap/state/revision_counter_check_01
 ```
+
+G3 PASS 65c2dc9d6. Два запуска с 53 START и 53 SUCCESS у каждого.
+Восемь доступных пар, у четырёх статус unavailable. Проверено
+по 9350 строк O и U, 36 S, 129 V, 12 W, 96 C. Дельта 0 кроме C
+(6,94e−18). revision_counter_compare_01.json SHA 8e4a5ee3e29b7507fc17b64bdf27d74543ce1e6d2376855b6cf99e0db7eddf39.
+Журнал двух свёрток B SHA 10ed417dee11ed0479a1f366a29ce7d3fd5bad8d8b26eb899ccd654165738c38.
+В собственной заметке check GATES повторялся первоначальный
+вывод о Sharpe. Исправлен по a0153d504, формулы не менялись.
+G4 CHECK единицы и подписи для таблиц B, проверка SHA и nested
+до форматирования. Только сохранённые значения, без исходников цен.
+
+G4 PASS. Публикация таблиц через revision_counter_tables.py,
+оба SHA сверены. Не смешивать описательную таблицу V пар B
+с запрещённым периодом валидации. Служебные каталоги этой
+диагностики не являются попытками новых стратегий.
