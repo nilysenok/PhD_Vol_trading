@@ -34,7 +34,7 @@ def prepare(end):
 
 
 def root(z,r,w,count):
-    if count<22 or not np.any(z) or not np.any(w*r):
+    if count<22 or not np.any(z):
         return 0.
     def score(a):
         return (w*z*(1-r*np.exp(-a*z))).sum()+22*a

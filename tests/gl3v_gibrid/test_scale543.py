@@ -80,3 +80,15 @@ def test_truncated_weights():
     after = past()
     assert before[0][1:]==after[0][1:]
     np.testing.assert_array_equal(before[1],after[1])
+
+
+def test_zero_weighted_response():
+    z = np.full(44,.25)
+    w = np.ones(44)
+    y = np.zeros(44)
+    assert np.isclose(m.root(z,y,w,44),-.5)
+    y[:22] = 3.
+    w[:22] = 0.
+    assert np.isclose(m.root(z,y,w,22),-.25)
+    assert np.isclose(m.root(-z,y,w,22),.25)
+    assert m.root(8*z,y,w,22)==-1.
