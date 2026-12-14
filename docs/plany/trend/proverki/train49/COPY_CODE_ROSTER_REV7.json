@@ -1,0 +1,64 @@
+{
+  "SOURCE_manifest_sha256": "a98bbee3ae35bcf7558e71d575e8ed050def7e435bdb1340eec6b946c9b8366f",
+  "SOURCE_peer_sha256": "fffc390f40f349411387f60c1781cfdac58e2ff652126256f778a1a3d1e8c5d5",
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "2d6920bf55e65802c0236be42f80d06078d47f1e68cf93566383f7a8a9786a60",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "fifth_failure_receipt_sha256": "488dde0ff2be6b56514e8fc8600915462bd2db7c8859fa44a0ad320bb29d2c72",
+  "financial394_node_global8f_T003unchanged": true,
+  "kind": "GENUINE49_TEST_CODE_ROLE_ROSTER_REV7_CURRENT_CSV_MEMORY",
+  "refresh129": {
+    "actual_sha256": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b",
+    "changed_docs": 2,
+    "new_docs": {
+      "docs/plany/trend/CEL_CELI17.md": {
+        "path": "docs/plany/trend/CEL_CELI17.md",
+        "sha256": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de"
+      },
+      "docs/plany/trend/CEL_ITOG3.md": {
+        "path": "docs/plany/trend/CEL_ITOG3.md",
+        "sha256": "815f3c55c03edfd9c572f42e027386efa3f259c790eac6842a695fbeff765ffc"
+      },
+      "docs/plany/trend/CEL_SVOD.md": {
+        "path": "docs/plany/trend/CEL_SVOD.md",
+        "sha256": "15effee2ac25b3eca3514265a47da87391d53fae6030cd429060e2dc7b282299"
+      }
+    },
+    "old_docs": {
+      "docs/plany/trend/CEL_CELI17.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_CELI17.md",
+        "sha256": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de"
+      },
+      "docs/plany/trend/CEL_ITOG3.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_ITOG3.md",
+        "sha256": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a"
+      },
+      "docs/plany/trend/CEL_SVOD.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_SVOD.md",
+        "sha256": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34"
+      }
+    },
+    "plan_sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5",
+    "unchanged_docs": 1
+  },
+  "scope": "success currentCSVtext\u2192exactbuffer only; no globalStringIO waiver, no financial/reader normalization change, no genuine authority"
+}

@@ -216,8 +216,6 @@ def decode_public_rate(path):
     index=pd.DatetimeIndex(d['date']);values=d['stavka_annual'].values
     if index.hasnans or not index.is_unique or not index.is_monotonic_increasing or not np.isfinite(values).all():raise ValueError('genuine49 PUBLIC RF schema')
     return pd.Series(values,index=index,name='key_rate')
-
-
 def decode_factual_rate(path):
     """Derived once with old kr_series arithmetic; decoder performs no fill."""
     import numpy as np
@@ -228,8 +226,6 @@ def decode_factual_rate(path):
     a=np.asarray(d['dates'],dtype=d['index_dtype']);v=np.asarray(d['values'],np.float64)
     if a.ndim!=1 or v.shape!=a.shape or not len(a) or np.isnat(a).any() or not np.isfinite(v).all() or not np.all(np.diff(a)==np.timedelta64(1,'D')) or a[-1]!=np.datetime64('2026-02-27'):raise ValueError('genuine49 factual RF clock/values')
     return pd.Series(v,index=pd.DatetimeIndex(a,name=d['index_name']),name=d['series_name'],dtype=d['series_dtype'])
-
-
 @contextlib.contextmanager
 def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     """Separate derived-only IO context; never invokes the synthetic api fixture."""
@@ -255,6 +251,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     old_env={n:os.environ.get(n) for n in ('NUMBA_CACHE_DIR','TMPDIR')};old_cache=numba.config.CACHE_DIR;old_temp=tempfile.tempdir
     os.environ['NUMBA_CACHE_DIR']=str(cache);os.environ['TMPDIR']=str(scratch);numba.config.CACHE_DIR=str(cache);tempfile.tempdir=str(scratch)
     created=set();directories={generation,cache,scratch};fds={};handles={};memory={};aliases=[]
+    string_type=io.StringIO;csv_text={};csv_buffers={}
     readonly_dirs={d for p in allowed|code|copied for d in p.parents if d.is_relative_to(root) or d.is_relative_to(candidate)}
     active={'yes':True};restores=[]
     rng=np.random.get_state();warning_filters=list(warnings.filters);objc=os.environ.get('OBJC_DISABLE_INITIALIZE_FORK_SAFETY')
@@ -293,6 +290,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
         if any(p.is_symlink() for p in (parts[:stop+1] if stop is not None else parts[:1])):raise PermissionError('generated/input symlink denied')
     def read(v):
         if not active['yes']:return
+        if id(v) in csv_buffers and v.getvalue()!=csv_buffers[id(v)][1]:raise PermissionError('derived CSV buffer changed after construction')
         base=v.file if isinstance(v,tempfile._TemporaryFileWrapper) else v
         if isinstance(v,int) or id(base) in handles or isinstance(base,io.IOBase) and isinstance(getattr(base,'name',None),int) and base.name in fds:
             p=pathof(v);reads.append({'path':str(p),'operation':'read','role':'observed-descriptor-object'});return
@@ -315,7 +313,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
         reads.append({'path':str(p),'operation':'read','role':role})
     def output(v):
         if not active['yes']:return None
-        if isinstance(v,(io.BytesIO,io.StringIO)):return None
+        if isinstance(v,(io.BytesIO,string_type)):return None
         p=pathof(v)
         if p is None:return None
         no_links(v)
@@ -326,7 +324,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
         if p.is_dir() and any(q.is_symlink() or q.is_file() and q not in created and q not in copied for q in p.rglob('*')):raise PermissionError('untracked child in C output directory')
         return p
     def registered(v):
-        if isinstance(v,(io.BytesIO,io.StringIO)):
+        if isinstance(v,(io.BytesIO,string_type)):
             memory[id(v)]=v;return
         p=pathof(v)
         if p is None:return
@@ -421,6 +419,19 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     for obj,names in ((np,('load',)),(pickle,('load',)),(json,('load',)),(pd,('read_parquet','read_csv')),(pq,('read_table','read_pandas','read_schema','read_metadata','ParquetFile','ParquetDataset')),(ds,('dataset',))):
         for n in names:
             if hasattr(obj,n):patch(obj,n,checked(getattr(obj,n)))
+    class DerivedStringIO(string_type):
+        def __init__(self,initial_value='',*a,**kw):
+            super().__init__(initial_value,*a,**kw)
+            if active['yes'] and csv_text.get(id(initial_value)) is initial_value:memory[id(self)]=self;csv_buffers[id(self)]=(self,initial_value)
+    patch(io,'StringIO',DerivedStringIO)
+    old_csv=pd.DataFrame.to_csv
+    def csv_write(frame,path_or_buf=None,*a,**kw):
+        output(path_or_buf);result=old_csv(frame,path_or_buf,*a,**kw)
+        if path_or_buf is None:
+            if active['yes'] and result:csv_text[id(result)]=result
+        else:registered(path_or_buf)
+        return result
+    patch(pd.DataFrame,'to_csv',csv_write)
     old_df=pd.DataFrame.to_parquet
     def df_write(frame,path=None,*a,**kw):
         output(path);result=old_df(frame,path,*a,**kw);registered(path);return result

@@ -1,0 +1,45 @@
+{
+  "kind": "ACTUAL_CLOSED_COPY129_SAVED_REFRESH4",
+  "commands": [
+    {
+      "name": "svod",
+      "actual_exit_code": 0,
+      "seconds": 0.056350999999999374
+    },
+    {
+      "name": "itog3",
+      "actual_exit_code": 0,
+      "seconds": 0.21962525
+    },
+    {
+      "name": "celi17_write",
+      "actual_exit_code": 0,
+      "seconds": 0.008032541000002169
+    },
+    {
+      "name": "celi17_check",
+      "actual_exit_code": 0,
+      "seconds": 0.0073862499999997056
+    }
+  ],
+  "actual_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "completed": true,
+  "ROOT_before_after_exact": true,
+  "actual_HEAD": "63bf585ac70bda71d551bc0eb5e5c6c6d72ce1d8",
+  "helper_sha256": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+  "binding_sha256": "a45388c2cc019a23825d96869a76921bcb829b076ca4ea6d9e4e680eb06efb9c",
+  "models_or_OPEN_calls": 0,
+  "actual_new_MAIN_opening": false,
+  "RAW_payload_readers": "denied by unchanged candidate_modules",
+  "COPY_openings": 129,
+  "copy_journal_bytes_changed": false,
+  "copy_journal_transfer": false,
+  "elapsed_seconds": 15.504335916999999,
+  "error": null,
+  "output_plan_sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5"
+}

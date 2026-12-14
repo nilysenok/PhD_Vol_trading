@@ -1,0 +1,40 @@
+{
+  "status": "PASS_SOURCE_ONLY_GENUINE49_REV7_SUCCESSFUL_CSV_MEMORY_CAPABILITY",
+  "SOURCE_sha256": "a98bbee3ae35bcf7558e71d575e8ed050def7e435bdb1340eec6b946c9b8366f",
+  "helper_sha256": "2d6920bf55e65802c0236be42f80d06078d47f1e68cf93566383f7a8a9786a60",
+  "own_actual_CHECK": {
+    "cases_passed": 135,
+    "seconds": 17.61,
+    "actual_exit": 0,
+    "start_chunk": "debb74",
+    "completion_chunk": "87ac54",
+    "identity_chunk": "182181",
+    "frozen_source_check_chunk": "4f00f2"
+  },
+  "review": {
+    "candidate_modules_only_AST_change": true,
+    "old121_assertions_and_node_preparer_financial394_global8f_T003_unchanged": true,
+    "successful_current_DataFrame_to_csv_output_text_identity_only": true,
+    "DerivedStringIO_requires_exact_output_object": true,
+    "equal_clone_modified_empty_Series_failedwriter_stale_preexisting_buffers_rejected": true,
+    "unknown_preopened_FD_and_RAWguards_preserved": true,
+    "original_writer_StringIO_config_IO_restored_normal_and_exception": true,
+    "all_frozen_source_and_external_pins_verified_after": true
+  },
+  "DOC_plan": {
+    "path": "/tmp/trend49_refresh4_actual_63bf/OUTPUT_DOCS_PLAN.json",
+    "sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5",
+    "changed_only": [
+      "CEL_SVOD.md",
+      "CEL_ITOG3.md"
+    ],
+    "third_identical": [
+      "CEL_CELI17.md"
+    ],
+    "all_actual_before_and_copy_after_SHA_exact": true,
+    "no_CEL_or_journal_transfer": true
+  },
+  "transport_scope_agreed_with_C": "Combine exact helper/newbinding/beforearchive/proofs and exactly2 changed DOCs; third DOC remains SHA protected unchanged. Final immutable transport plan pending separate metadata check; this receipt is not install/genuine/full authorization.",
+  "actual_ROOTwrites_RAW_models_genuine": false,
+  "remaining_actual_full_or_genuine_outcome": "NOT_ASSERTED"
+}

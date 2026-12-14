@@ -1,0 +1,33 @@
+{
+  "kind": "PROPOSED_ONLY3_REPORT_OUTPUTS_NOT_ROOT_WRITE_AUTHORITY",
+  "rows": [
+    {
+      "source": "/private/tmp/trend49_refresh4_actual_63bf/COPY/docs/plany/trend/CEL_SVOD.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md",
+      "before": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34",
+      "after": "15effee2ac25b3eca3514265a47da87391d53fae6030cd429060e2dc7b282299",
+      "kind": "generated output document only",
+      "old_genuine_binding_sha256": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34"
+    },
+    {
+      "source": "/private/tmp/trend49_refresh4_actual_63bf/COPY/docs/plany/trend/CEL_ITOG3.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md",
+      "before": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a",
+      "after": "815f3c55c03edfd9c572f42e027386efa3f259c790eac6842a695fbeff765ffc",
+      "kind": "generated output document only",
+      "old_genuine_binding_sha256": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a"
+    },
+    {
+      "source": "/private/tmp/trend49_refresh4_actual_63bf/COPY/docs/plany/trend/CEL_CELI17.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md",
+      "before": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de",
+      "after": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de",
+      "kind": "generated output document only",
+      "old_genuine_binding_sha256": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de"
+    }
+  ],
+  "needs_exact_genuine_binding_DOC3_pin_transport": true,
+  "current_binding_sha256": "a45388c2cc019a23825d96869a76921bcb829b076ca4ea6d9e4e680eb06efb9c",
+  "ROOT_writes": false,
+  "no_CEL_or_journal_transfer": true
+}

@@ -10,6 +10,28 @@
     "sha256": "363863f644ae14798963b39977c954d55ab9711d576b22850cda964adbffee9f"
   },
   "closed_references_genuine_only_not_TRAIN": true,
+  "csv_memory_proofs": {
+    "REFRESH_ACTUAL": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_ACTUAL.json",
+      "sha256": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b"
+    },
+    "REFRESH_PLAN": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_OUTPUTS_PLAN.json",
+      "sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5"
+    },
+    "SOURCE": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_REV7.json",
+      "sha256": "a98bbee3ae35bcf7558e71d575e8ed050def7e435bdb1340eec6b946c9b8366f"
+    },
+    "SOURCE_PEER": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PEER_REV7.json",
+      "sha256": "fffc390f40f349411387f60c1781cfdac58e2ff652126256f778a1a3d1e8c5d5"
+    },
+    "SOURCE_PURE": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PURE_REV7.json",
+      "sha256": "3773c543d785d6d59f210009ee31211d2e5ed1a3ac19aabb3980c78579ea128f"
+    }
+  },
   "factual_provenance": {
     "path": "docs/plany/trend/proverki/train49/genuine_inputs/factual_rf_provenance.json",
     "sha256": "031e25d26ba006ddd5abebba540d174130a3b1de3f255a5786b9d73c409f29d5"
@@ -22,7 +44,7 @@
     "docs/plany/trend/CEL_CELI17.md": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de",
     "docs/plany/trend/CEL_ITOG.md": "06ca51933c1b34e4c3e730ea1d0a1831ce16ae7ff70a5c1b6a96e09bce1a0f68",
     "docs/plany/trend/CEL_ITOG2.md": "0bba52fcdee7b1bd8ea3df00d01d8db0d7aba5bb73b0c64c3426e87396079bf5",
-    "docs/plany/trend/CEL_ITOG3.md": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a",
+    "docs/plany/trend/CEL_ITOG3.md": "815f3c55c03edfd9c572f42e027386efa3f259c790eac6842a695fbeff765ffc",
     "docs/plany/trend/CEL_KARTOCHKA.md": "f70258b0f5bb02db6e9777324c8953b0be8fbc8d4ec9c099faf5a6b55ebd36cf",
     "docs/plany/trend/CEL_KRUG1.md": "794abf461f29024e9ce9ebd182aa21245c3389a131315b8d64db72766e2b7c26",
     "docs/plany/trend/CEL_KRUG10.md": "0568422fadd4364acfb2cd98944e4a6e7b0e969f1f20026736a6eb9ddf24f739",
@@ -73,7 +95,7 @@
     "docs/plany/trend/CEL_KRUG7.md": "ffa85a406c8ca5819aadab6709e95ba6d56809d30c0c21981f0b7793150a5ba1",
     "docs/plany/trend/CEL_KRUG8.md": "4b67905a4a2d5e12fe6a0d19fb6153146b942cfff75341a1d4fe96ab4fffe1ce",
     "docs/plany/trend/CEL_KRUG9.md": "792eba2f23790aac8f9f1f279cc76086641dbe99c90127e155d2e15c4f2984af",
-    "docs/plany/trend/CEL_SVOD.md": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34",
+    "docs/plany/trend/CEL_SVOD.md": "15effee2ac25b3eca3514265a47da87391d53fae6030cd429060e2dc7b282299",
     "docs/plany/trend/a_itog/stavka_dissertacii.csv": "6b220f114359893b50bd6e595f5ba1df8976d448998f999595f55d665dac06c7",
     "docs/plany/trend/cel/S3-D-N20-MN-L-f0/daily.parquet": "2dad4700460e8865c49c5c388c77ac9c6d79233a51a2e539128295eb4084d94c",
     "docs/plany/trend/cel/S3-G-L/daily.parquet": "4343c609525880b97334dc48e27e31e94412203ffc3d23cb4b17abc6f11940e4",
@@ -4960,10 +4982,12 @@
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV4.json": "c6763a4bc83872fdbe3e70c549ea80ec05fae296e16f3836977f048937bb1efb",
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV5.json": "29ac6ae8fef0efa70b3308121e53e446b5e674c0f0eab1cb22300ac75d7d015e",
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV6.json": "bcece8342d61d1c3db9d353834e9cc8c89f35c747901680a41086fb04f8a0fe5",
+    "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV7.json": "d18f618111bf7ab8a6af29cb0c4c2203b1b05c00e8cc0a3006f2ff8ea7afbc70",
     "docs/plany/trend/proverki/train49/COPY_CONTEXT49_DATA.json": "5fd947210bc10fd342a21d272a5f78fa6cb75134fbec53112e5eeac2c21a3de6",
     "docs/plany/trend/proverki/train49/FROZEN_ARCHIVE_CONTENTS.json": "ae15516fe43e14d0a45945ada0bd631e16d64de618a3da91c0ca3692fd2ef1de",
     "docs/plany/trend/proverki/train49/FROZEN_RUNTIME49_PROOF.tar.gz": "2b87b8d7e5d7da0e02a807c9388cdd1ed39d16a457139bffb4abcfbf2d008d7d",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CODE_REV2.json": "f31099c81b2b5fdf05f718fea253a04c387e1cfdbd5bb52ba7f47857990df563",
+    "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CSV_MEMORY_REV7.json": "a45388c2cc019a23825d96869a76921bcb829b076ca4ea6d9e4e680eb06efb9c",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_GLOBAL_RATE_REV5.json": "d444446eaf9a6758fd18af70528a36cf9e6e8a8b862450e50a474b41303d586c",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_SUCCESSFUL_IO_REV4.json": "78cf192a8bbebfb23700e0295ed5e937ac4ab6cd446c2d56256593c25215c303",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_T003_REV6.json": "69c714ae160950808b652e42412ea61d9f65404a10d4da435ec37ed7e1c39729",
@@ -4982,6 +5006,14 @@
     "docs/plany/trend/proverki/train49/RUNTIME_SOURCES.json": "a80da7b6deaef100ae7e5bb879385fa201000fccbd85c2c1d08789d30f0fd2ba",
     "docs/plany/trend/proverki/train49/TERMINAL.json": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2",
     "docs/plany/trend/proverki/train49/UNIT_ACCEPTANCE.json": "8445585e22f7ad791d59d9611a89f99555c180b8ae40d76ec1e16756a2f6414d",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_ACTUAL.json": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_OUTPUTS_PLAN.json": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PEER_REV7.json": "fffc390f40f349411387f60c1781cfdac58e2ff652126256f778a1a3d1e8c5d5",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PURE_REV7.json": "3773c543d785d6d59f210009ee31211d2e5ed1a3ac19aabb3980c78579ea128f",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_REV7.json": "a98bbee3ae35bcf7558e71d575e8ed050def7e435bdb1340eec6b946c9b8366f",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_CELI17.md": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_ITOG3.md": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a",
+    "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_SVOD.md": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34",
     "docs/plany/trend/proverki/train49/genuine_inputs/DATA_ONLY_RECEIPT.json": "487651a4fdddfd1999d6856269689f7f9ffd2862f9b17e38bd48d5943f78bad5",
     "docs/plany/trend/proverki/train49/genuine_inputs/anchor_closed_through2025.parquet": "363863f644ae14798963b39977c954d55ab9711d576b22850cda964adbffee9f",
     "docs/plany/trend/proverki/train49/genuine_inputs/anchor_provenance.json": "c9b8cd2896c48e11347b4a94442fae7338b80a24d529b418c2c09871456ae7cc",
@@ -5020,7 +5052,7 @@
     "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
     "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
     "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
-    "tests/trend49/genuine49.py": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+    "tests/trend49/genuine49.py": "2d6920bf55e65802c0236be42f80d06078d47f1e68cf93566383f7a8a9786a60",
     "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
     "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
     "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
@@ -5125,6 +5157,10 @@
       "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_D_REV6.json",
       "sha256": "48ed51943241c57bfdebd3e198480eabcb7b316181b4cd1079431f9f19b5e273"
     },
+    "/private/tmp/trend49_genuine_source_peer/rev7/FINAL_REVIEW.json": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PEER_REV7.json",
+      "sha256": "fffc390f40f349411387f60c1781cfdac58e2ff652126256f778a1a3d1e8c5d5"
+    },
     "/private/tmp/trend49_genuine_source_rev5/SOURCE_MANIFEST.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_macro/SOURCE_REV5.json",
       "sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376"
@@ -5140,6 +5176,14 @@
     "/private/tmp/trend49_genuine_source_rev6/runs/04b063bee646476fb1d2497de82a8d93/ACTUAL_RECEIPT.json": {
       "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PURE_REV6.json",
       "sha256": "4944339acdbbf1b0e9e36db583fbf1be792198fb966be7bd54c26fe35c33db10"
+    },
+    "/private/tmp/trend49_genuine_source_rev7/SOURCE_MANIFEST.json": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_REV7.json",
+      "sha256": "a98bbee3ae35bcf7558e71d575e8ed050def7e435bdb1340eec6b946c9b8366f"
+    },
+    "/private/tmp/trend49_genuine_source_rev7/runs/e159aaa097f3484faf8ab271fd46aafc/ACTUAL_RECEIPT.json": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/SOURCE_PURE_REV7.json",
+      "sha256": "3773c543d785d6d59f210009ee31211d2e5ed1a3ac19aabb3980c78579ea128f"
     },
     "/private/tmp/trend49_global_rate_source_peer/actual_data/FINAL_REVIEW.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_macro/DATA_METADATA_PEER.json",
@@ -5164,6 +5208,14 @@
     "/private/tmp/trend49_independent_actual_prepare/ACTUAL_NUMERIC_RECEIPT.json": {
       "path": "docs/plany/trend/proverki/train49/independent/ACTUAL_NUMERIC_RECEIPT.json",
       "sha256": "32b16e635986563c43699cc7b51ba9eb77cfafd1d7e60d99519fe2c1b9587acc"
+    },
+    "/private/tmp/trend49_refresh4_actual_63bf/ACTUAL_REFRESH4.json": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_ACTUAL.json",
+      "sha256": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b"
+    },
+    "/private/tmp/trend49_refresh4_actual_63bf/OUTPUT_DOCS_PLAN.json": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_OUTPUTS_PLAN.json",
+      "sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5"
     },
     "/private/tmp/trend49_run/closed_source_hashes.json": {
       "path": "docs/plany/trend/proverki/train49/CLOSED_SOURCE_HASHES.json",
@@ -5613,6 +5665,43 @@
       "path": "docs/plany/trend/proverki/train49/UNIT_ACCEPTANCE.json",
       "sha256": "8445585e22f7ad791d59d9611a89f99555c180b8ae40d76ec1e16756a2f6414d"
     }
+  },
+  "report_refresh129": {
+    "actual": {
+      "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/REFRESH129_ACTUAL.json",
+      "sha256": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b"
+    },
+    "changed_docs": 2,
+    "new_docs": {
+      "docs/plany/trend/CEL_CELI17.md": {
+        "path": "docs/plany/trend/CEL_CELI17.md",
+        "sha256": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de"
+      },
+      "docs/plany/trend/CEL_ITOG3.md": {
+        "path": "docs/plany/trend/CEL_ITOG3.md",
+        "sha256": "815f3c55c03edfd9c572f42e027386efa3f259c790eac6842a695fbeff765ffc"
+      },
+      "docs/plany/trend/CEL_SVOD.md": {
+        "path": "docs/plany/trend/CEL_SVOD.md",
+        "sha256": "15effee2ac25b3eca3514265a47da87391d53fae6030cd429060e2dc7b282299"
+      }
+    },
+    "no_OPEN_no_models": true,
+    "old_docs": {
+      "docs/plany/trend/CEL_CELI17.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_CELI17.md",
+        "sha256": "c386a9bc533c633dabebcd34c6ef0ff42708b3428786c4ca2b1bdf2e3380f8de"
+      },
+      "docs/plany/trend/CEL_ITOG3.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_ITOG3.md",
+        "sha256": "79404959327ce0d8bfa2a779828e230b7e322c3365e4d66a1e8fd485ec4caa4a"
+      },
+      "docs/plany/trend/CEL_SVOD.md": {
+        "path": "docs/plany/trend/proverki/train49/csv_memory_rev7/before/CEL_SVOD.md",
+        "sha256": "ac2d4d52dd104ed7096acad2a55dd2b3a76f0359121c5a07133ecc9cf30ded34"
+      }
+    },
+    "unchanged_docs": 1
   },
   "source_after": {
     "scripts/trend/a_itog.py": "1c1aa5a256d032807a5a8d303df5c81a92192ef554c1102cec8a46840bc005bd",
@@ -6434,14 +6523,14 @@
     "sha256": "9693ba45182df242ef27aedd4c17370844e91455e009c39739ff9ed71b52147b"
   },
   "test_code_transport": {
-    "meaning": "exact authentic historical T003 registry closure only; financial394/node/DSR/render formulas unchanged; fifth genuine requires owner exception",
+    "meaning": "current CSV memory capability plus exact authenticated129 savedreport refresh; old scientific/financial/T003/rates intact",
     "original_binding": {
-      "path": "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_T003_REV6.json",
-      "sha256": "69c714ae160950808b652e42412ea61d9f65404a10d4da435ec37ed7e1c39729"
+      "path": "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CSV_MEMORY_REV7.json",
+      "sha256": "a45388c2cc019a23825d96869a76921bcb829b076ca4ea6d9e4e680eb06efb9c"
     },
     "roster": {
-      "path": "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV6.json",
-      "sha256": "bcece8342d61d1c3db9d353834e9cc8c89f35c747901680a41086fb04f8a0fe5"
+      "path": "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV7.json",
+      "sha256": "d18f618111bf7ab8a6af29cb0c4c2203b1b05c00e8cc0a3006f2ff8ea7afbc70"
     }
   },
   "train_rf": {
