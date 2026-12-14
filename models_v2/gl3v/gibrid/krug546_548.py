@@ -71,6 +71,9 @@ def joint(x,r,weight=1.,target=1.e-11):
             if pg<=1.e-9:
                 return b,pg
             raise ArithmeticError(('joint line search',pg))
+    pg = residual(b,derivatives(x,r,b,weight)[0])
+    if pg<=1.e-9:
+        return b,pg
     raise ArithmeticError(('joint convergence',pg))
 
 

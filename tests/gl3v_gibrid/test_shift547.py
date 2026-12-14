@@ -79,3 +79,15 @@ def test_physical_cut_and_missing():
     for q in (x,x[x.date<=cut]):
         for a,b in zip(old,at(q)):
             pd.testing.assert_frame_equal(a,b,check_exact=True)
+
+
+def test_projection_at_iteration_limit():
+    rng = np.random.default_rng(42)
+    x = np.tanh(rng.normal(size=(2300,5)))
+    y = rng.lognormal(size=2300)
+    w = rng.uniform(.25,1.25,2300)
+    with np.errstate(all='raise'):
+        assert np.isfinite(np.dot(w,w))
+        b,pg = m.order.joint(x,y,w,1.e-18)
+        assert pg<=1.e-9
+        assert pg==m.order.residual(b,m.order.derivatives(x,y,b,w)[0])

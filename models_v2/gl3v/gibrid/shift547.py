@@ -102,7 +102,7 @@ def fit(data,cut,control=False):
         else:
             d = mix.baseline(g,h,p,width)[1]
             beta,pg = order.joint(x,g.y.to_numpy()[ok]/d[ok],wt,3.e-13)
-        info = n*n/(wt@wt) if n else 0.
+        info = n*n/np.dot(wt,wt) if n else 0.
         prev = old.get(key)
         gamma,gain,mask,center = past(g,h,prev,cut) if n>=22 else (0.,0.,0,0.)
         prior = (prev[2][1],prev[2][-1][1][0]) if mask else None
