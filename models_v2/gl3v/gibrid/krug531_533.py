@@ -12,7 +12,7 @@ FEATURES = ['B','speed','transport']+SIGNALS
 
 
 def preflight():
-    paths = ['pool513','day528','flow530','duration531']
+    paths = ['pool513','day528','flow530','duration531','clock532']
     subprocess.run([sys.executable,'-m','pytest','-q',
         *[f'tests/gl3v_gibrid/test_{p}.py' for p in paths]],check=True)
 
@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==532:
+        from . import clock532
+        return clock532
     if n!=531:
         raise ValueError(n)
     return sys.modules[__name__]
