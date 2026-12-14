@@ -50,3 +50,25 @@ G5 EVIDENCE PASS. В карточке §1–4 ровно одна панель A
 расхождения целых и знаков раскрываются. Независимая сверка
 на одной ветви точная по дискретным итогам. Числовой результат
 на этом этапе отсутствует.
+
+## Реализация автора
+
+G6 CHECK python3 -m pytest -q tests/diap/test_revision_stats_author.py
+EXPECT синтетическая панель, ошибки, точная арифметика, маски,
+изъятия, замки и journal. EVIDENCE pending.
+G7 CHECK ручной разбор API, границ и SHA перед передачей.
+EXPECT чтение только утверждённых путей и совпадение контракта.
+EVIDENCE pending.
+
+G6 EVIDENCE PASS. 20 passed in 0.29s. Полная искусственная
+сетка со всеми ID, A/B различаются у 114 округлений. Пять
+вариантов прерывания дали START и ERROR, без результата.
+G7 EVIDENCE PASS. §4 сохранён по всем полям. Целые произвольной
+длины, сравнение произведений U1²·D2 и U2²·D1 только после
+сравнения знаков, сырые B4 по math.fsum. kanon-check вернул 0.
+SHA256 от корня
+9fd193c65a6290c321230ddf48a4261392d73f340ecf61dca27febcf8ced5ef9  docs/plany/diap/krugi/revision_stats_author.py
+ec9d6fc22df519ab4dd2415bbf62178fa928aa1893ed7a14dbf3d261987d96c3  tests/diap/test_revision_stats_author.py
+До отдельного решения не запускать на публикациях. Команда
+для дирижёра после фиксации обеих реализаций и разрешения
+python3 docs/plany/diap/krugi/revision_stats_author.py
