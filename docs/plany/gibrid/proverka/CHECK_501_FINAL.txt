@@ -1,0 +1,2 @@
+PASS 18 bounds/306 paper aggregates/18 attempts+openings; no rowwise bounds or oracle forecasts saved
+PASS all306 per-paper n and all primary registry keys/labels/18 cumulative transitions; final pairs3/3,numbers9/9

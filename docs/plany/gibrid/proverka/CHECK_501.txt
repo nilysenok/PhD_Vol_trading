@@ -1,0 +1,7 @@
+PASS all1053 primary-key sets and positive procedure arrays full 1
+PASS all1053 primary-key sets and positive procedure arrays full 5
+PASS all1053 primary-key sets and positive procedure arrays full 22
+PASS all1053 primary-key sets and positive procedure arrays T2019 1
+PASS all1053 primary-key sets and positive procedure arrays T2019 5
+PASS all1053 primary-key sets and positive procedure arrays T2019 22
+PASS 18 bounds/306 paper aggregates/18 attempts+openings; no rowwise bounds or oracle forecasts saved

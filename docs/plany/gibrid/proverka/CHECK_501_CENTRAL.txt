@@ -1,0 +1,1 @@
+PASS central registries:only501 rows selected,18attempts/18openings,allkeys/card/type/M17 identical

@@ -1,0 +1,7 @@
+PASS 18 bounds/306 paper aggregates/18 attempts+openings; no rowwise bounds or oracle forecasts saved
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet501.py", line 25, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet501.py", line 20, in audit
+    saving=reference-score.loc[('T2019',22,name),'m17'];assert f'{saving:.6f}'.replace('.',',') in deep
+AssertionError

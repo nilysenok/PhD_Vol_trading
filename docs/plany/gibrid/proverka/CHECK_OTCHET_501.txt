@@ -1,0 +1,2 @@
+PASS 18 bounds/306 paper aggregates/local and central18attempts+openings; no rowwise bounds or oracle forecasts saved
+PASS 501 report:all6rows/18scores/targets,18+306counts,no assigned level,baseline gap/3savings/37percent/3paper examples; no new model evaluations
