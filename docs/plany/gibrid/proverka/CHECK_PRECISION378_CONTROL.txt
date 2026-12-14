@@ -1,0 +1,33 @@
+PASS 17 normalized source hashes and cutoff full
+PASS corrected coefficient controls and all legacy forecasts 378 full 1
+PASS corrected coefficient controls and all legacy forecasts 378 full 5
+PASS corrected coefficient controls and all legacy forecasts 378 full 22
+PASS 17 normalized source hashes and cutoff T2019
+PASS corrected coefficient controls and all legacy forecasts 378 T2019 1
+PASS corrected coefficient controls and all legacy forecasts 378 T2019 5
+PASS corrected coefficient controls and all legacy forecasts 378 T2019 22
+PASS 17 normalized source hashes and cutoff extended
+PASS corrected coefficient controls and all legacy forecasts 378 extended 1
+PASS corrected coefficient controls and all legacy forecasts 378 extended 5
+PASS corrected coefficient controls and all legacy forecasts 378 extended 22
+PASS corrected coefficient controls and all legacy forecasts 379 full 1
+PASS corrected coefficient controls and all legacy forecasts 379 full 5
+PASS corrected coefficient controls and all legacy forecasts 379 full 22
+PASS corrected coefficient controls and all legacy forecasts 379 T2019 1
+PASS corrected coefficient controls and all legacy forecasts 379 T2019 5
+PASS corrected coefficient controls and all legacy forecasts 379 T2019 22
+PASS corrected coefficient controls and all legacy forecasts 379 extended 1
+PASS corrected coefficient controls and all legacy forecasts 379 extended 5
+PASS corrected coefficient controls and all legacy forecasts 379 extended 22
+PASS corrected coefficient controls and all legacy forecasts 380 full 1
+PASS corrected coefficient controls and all legacy forecasts 380 full 5
+PASS corrected coefficient controls and all legacy forecasts 380 full 22
+PASS corrected coefficient controls and all legacy forecasts 380 T2019 1
+PASS corrected coefficient controls and all legacy forecasts 380 T2019 5
+PASS corrected coefficient controls and all legacy forecasts 380 T2019 22
+PASS corrected coefficient controls and all legacy forecasts 380 extended 1
+PASS corrected coefficient controls and all legacy forecasts 380 extended 5
+PASS corrected coefficient controls and all legacy forecasts 380 extended 22
+PASS 12 selected controls, maximum coefficient/control difference 3.0531133177191805e-16
+PASS 2256129 all forecasts unchanged within original tolerance; max 1.734723475976807e-18
+No QLIKE, other new scores, model selection or fitted components.

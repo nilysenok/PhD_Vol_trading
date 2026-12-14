@@ -1,0 +1,28 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 378 full 1
+PASS 17 normalized source hashes and cutoff T2019
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi378_380.py", line 81, in <module>
+    for n in args.n:audit(n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi378_380.py", line 73, in audit
+    require_gate(n);metrics.audit(n,predict=forecasts,rules=RULES[n],extra_columns=(BASE,'x1','x2','x3','b1','b2','b3','B','z','u','vg','vl','vc'))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 90, in audit
+    predicted=predict(period,h,n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi378_380.py", line 58, in forecasts
+    for col in ('x1','x2','x3','b1','b2','b3','B','z','u','vg','vl','vc',name):np.testing.assert_allclose(p[col],saved[col],rtol=1e-12,atol=1e-14,err_msg=col)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+b1
+Mismatched elements: 1 / 4284 (0.0233%)
+Max absolute difference among violations: 2.91884572e-13
+Max relative difference among violations: 1.80896299e-11
+ ACTUAL: array([ 0.      ,  0.      , -0.004976, ...,  0.353573,  0.194113,
+        0.001991])
+ DESIRED: array([ 0.      ,  0.      , -0.004976, ...,  0.353573,  0.194113,
+        0.001991])

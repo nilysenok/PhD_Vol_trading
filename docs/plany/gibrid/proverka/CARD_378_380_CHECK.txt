@@ -1,0 +1,3 @@
+PASS card bytes equal cf7ac5838
+SHA256 f030f9d24c1d10265d883a2ff6bf10f09214b3eb4862aebb7bcf207f34dca860
+Independent new reliability implementation written without reading executor.
