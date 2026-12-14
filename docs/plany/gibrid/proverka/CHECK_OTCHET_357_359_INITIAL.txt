@@ -1,0 +1,4 @@
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet357_359.py", line 38
+    def audit();deep_text():
+               ^
+SyntaxError: invalid syntax

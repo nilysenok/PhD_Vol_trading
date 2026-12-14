@@ -1,0 +1,5 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.003384227752035384 distance 0.08145137379238637 attempts 15633 openings (1406, 1345, 4184, 4002) no new forecasts or scores
+PASS DEEP prose quantitative claims 357
+PASS DEEP prose quantitative claims 358
+PASS DEEP prose quantitative claims 359
