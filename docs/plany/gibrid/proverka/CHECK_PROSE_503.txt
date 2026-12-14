@@ -1,0 +1,1 @@
+PASS ANALIZ503 registered summaries/groups and all3 mechanism criteria; report501–503 bounds/flags/losses/oracles/correlations/scenarios;tables<=60;no additional cuts or forecasts

@@ -1,0 +1,2 @@
+{"round": 503, "status": "PASS", "summaries": 18, "groups": 1701, "scalar_comparisons": 13932, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+PASS JOINT503 18 rows 342 cells max 6.772360450213455e-15 all widths3/3/6 and15 pair correlations
