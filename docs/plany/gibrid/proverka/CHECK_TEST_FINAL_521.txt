@@ -1,0 +1,13 @@
+test_cold_start (__main__.Synthetic) ... ok
+test_extreme (__main__.Synthetic) ... ok
+test_maximum_and_maturity (__main__.Synthetic) ... ok
+test_minimax (__main__.Synthetic) ... ok
+test_project (__main__.Synthetic) ... ok
+test_sign_threshold_and_discrete_quantile (__main__.Synthetic) ... ok
+test_single_horizon_and_calendar (__main__.Synthetic) ... ok
+test_truncate_and_replace (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.574s
+
+OK

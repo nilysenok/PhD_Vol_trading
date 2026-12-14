@@ -1,0 +1,2 @@
+PASS JOINT, H517 and validation coverage 164 12478
+PASS groups, D0 and DM arithmetic. Global totals separate.
