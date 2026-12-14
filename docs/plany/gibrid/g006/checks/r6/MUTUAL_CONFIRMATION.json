@@ -1,0 +1,1 @@
+{"status":"PASS","queries":69,"exact_fields":"all discrete fields","binary64_forecast_max":0,"coefficient_absolute_max":["1.73e-78","2.76e-76"],"counterparty":"reserve","basis":"independent Decimal110 Newton vs Decimal96 iterative proportional fitting, 204 cells"}

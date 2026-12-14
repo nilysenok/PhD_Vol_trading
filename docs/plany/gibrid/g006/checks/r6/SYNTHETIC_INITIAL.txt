@@ -1,0 +1,14 @@
+......F...                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_scale_and_permutations __________________________
+
+    def test_scale_and_permutations():
+     q,h,names=fixture();p=a.predict(q,h,names);q1=q.copy();h1=h.copy();q1[['F','G']]*=16.;h1[a.r5.NAMES+['rv']]*=16.;got=a.predict(q1,h1,names)
+>    for c in a.RULES+['raw_'+v for v in a.RULES]+['lower','upper']:assert all(abs(x*16-y)<Decimal('1e-80') for x,y in zip(p[c],got[c]))
+E    assert False
+E     +  where False = all(<generator object test_scale_and_permutations.<locals>.<genexpr> at 0x10d005580>)
+
+docs/plany/gibrid/g006/checks/r6/test_independent.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/g006/checks/r6/test_independent.py::test_scale_and_permutations
+1 failed, 9 passed in 0.99s

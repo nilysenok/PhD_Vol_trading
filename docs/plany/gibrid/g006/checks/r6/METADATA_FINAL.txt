@@ -1,0 +1,1 @@
+PASS: 3 target-free frozen QUERY prefixes, exact mature HISTORY and separate FACTS; 3 independent cache keys; manifest 34 hashes; registry 6 new+2 repeats+8 diagnostic val2018 only; 6 inputs
