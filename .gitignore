@@ -54,3 +54,6 @@ data/server_wf/
 
 # Перенос на сервер (Ж-133): собирается scripts/server/sobrat_perenos.sh, в git не идёт
 /perenos/
+
+# Local duplicate of the committed initial407 audit archive
+/data/regen/gl3v_gibrid/initial407/before_repeat/
