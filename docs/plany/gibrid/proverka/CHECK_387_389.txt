@@ -1,0 +1,51 @@
+PASS 387 full 1
+PASS 387 T2019 1
+PASS 387 extended 1
+PASS 387 full 5
+PASS 387 T2019 5
+PASS 387 extended 5
+PASS 387 full 22
+PASS 387 T2019 22
+PASS 387 extended 22
+387 36 registered metrics; 18 opening rows: PASS
+387 19553118 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+387 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+387 h1 RMSE compared with all3 original108 rows on identical keys PASS
+387 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+387 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+387 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 387 all3h mean|x|/mean|x*b|,fixed b=1,direct log-ratio B
+PASS 388 full 1
+PASS 388 T2019 1
+PASS 388 extended 1
+PASS 388 full 5
+PASS 388 T2019 5
+PASS 388 extended 5
+PASS 388 full 22
+PASS 388 T2019 22
+PASS 388 extended 22
+388 36 registered metrics; 18 opening rows: PASS
+388 19553118 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+388 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+388 h1 RMSE compared with all3 original108 rows on identical keys PASS
+388 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+388 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+388 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 388 all3h mean|x|/mean|x*b|,fixed b=1,direct log-ratio B
+PASS 389 full 1
+PASS 389 T2019 1
+PASS 389 extended 1
+PASS 389 full 5
+PASS 389 T2019 5
+PASS 389 extended 5
+PASS 389 full 22
+PASS 389 T2019 22
+PASS 389 extended 22
+389 36 registered metrics; 18 opening rows: PASS
+389 19553118 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+389 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+389 h1 RMSE compared with all3 original108 rows on identical keys PASS
+389 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+389 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+389 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 389 all3h mean|x|/mean|x*b|,fixed b=1,direct log-ratio B

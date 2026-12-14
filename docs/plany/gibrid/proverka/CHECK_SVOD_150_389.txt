@@ -1,0 +1,10 @@
+PASS 720 formulas x 12 existing scores = 8640 values; 4320 deltas; strict flags and exact equality counts
+maximum score difference 0.0 maximum delta difference 0.0
+PASS 630 earlier summary rows exactly retained
+{"all_full_goals": 698, "any_test_goal": 0, "better": 962, "equal": 243, "improve_all": 3, "improve_full": 31, "improve_test": 18, "level0": 516, "level1": 720, "level2": 0, "level3": 0, "worse": 3115}
+PASS text CSV six-M17 tuples: unique 713 total 720 duplicate rows 7 max multiplicity 8 source lexical differences 0
+multiplicity histogram {"1": 712, "8": 1}
+ALL_SIX_IMPROVED (370, 'H370_P22') {"beats_best": 6, "delta_T2019_h1": -7.355555219096255e-05, "delta_T2019_h22": -1.2044255530141434e-06, "delta_T2019_h5": -3.472468279375196e-05, "delta_full_h1": -8.366640499113398e-05, "delta_full_h22": -4.166179556563954e-06, "delta_full_h5": -6.930219951550853e-05, "level0": true, "level1": true, "level2": false, "level3": false, "targets": 3}
+ALL_SIX_IMPROVED (370, 'H370_P5') {"beats_best": 6, "delta_T2019_h1": -9.074244466461545e-05, "delta_T2019_h22": -1.664441512727599e-06, "delta_T2019_h5": -5.07791941859459e-05, "delta_full_h1": -0.00010047160655007881, "delta_full_h22": -7.182277197870235e-06, "delta_full_h5": -7.789322036988455e-05, "level0": true, "level1": true, "level2": false, "level3": false, "targets": 3}
+ALL_SIX_IMPROVED (370, 'H370_P63') {"beats_best": 6, "delta_T2019_h1": -7.003510370531818e-05, "delta_T2019_h22": -1.1156856518645952e-06, "delta_T2019_h5": -3.149876317348754e-05, "delta_full_h1": -7.96688499600795e-05, "delta_full_h22": -3.5658037591534963e-06, "delta_full_h5": -6.72862243122907e-05, "level0": true, "level1": true, "level2": false, "level3": false, "targets": 3}
+PASS no new forecasts, losses, openings or choice
