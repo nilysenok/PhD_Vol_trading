@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==557:
+        from . import rebalance557
+        return rebalance557
     if n==556:
         from . import response556
         return response556
@@ -248,6 +251,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==557:
+        note = 'гражданский календарь и дрейф весов'
     if n==556:
         note = 'устойчивость порядка и перенос отклика'
     if n==555:

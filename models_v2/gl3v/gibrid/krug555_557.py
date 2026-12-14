@@ -18,7 +18,8 @@ def preflight():
     from .krug552_554 import preflight as previous
     previous()
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_pair555.py',
-                    'tests/gl3v_gibrid/test_response556.py'],check=True)
+                    'tests/gl3v_gibrid/test_response556.py',
+                    'tests/gl3v_gibrid/test_rebalance557.py'],check=True)
 
 
 def support(g):
