@@ -72,3 +72,18 @@ def test_sber_and_vtbr_changes():
     e = pd.read_csv(ROOT/'READ_2021.csv',dtype={'ref':str})
     a = active(e[e.ref=='588372'],pd.to_datetime(['2021-05-05','2021-05-06']))
     assert a.date.tolist()==[pd.Timestamp('2021-05-05')]
+
+
+def test_late_quorum():
+    import pandas as pd
+    from models_v2.gl3v.gibrid.meetings_read import ROOT
+    from models_v2.gl3v.gibrid.meetings_state import active
+    e = pd.read_csv(ROOT/'READ_2022.csv',dtype={'ref':str})
+    for ref in ('687306','696173','753962','701569','747770'):
+        u = e[e.ref==ref]
+        event = u[u.status=='cancel'].iloc[0]
+        day = pd.Timestamp(event.plan)
+        actual = active(u,[day])
+        prior = active(u[pd.to_datetime(u.known)<=day],[day])
+        pd.testing.assert_frame_equal(actual,prior)
+        assert len(actual)==int(day<pd.Timestamp(event.known))
