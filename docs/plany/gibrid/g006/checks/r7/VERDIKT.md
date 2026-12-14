@@ -119,7 +119,7 @@ N→A не проходит требуемую широту и одноврем�
 QUERY/HISTORY/FACTS воспроизведены точно. Финальный допуск
 предшествует историческому запуску; факты записаны после
 заморозки. Реестр: 64 назначения, четыре повтора R6 и
-20 остальных оценок. Ноль открытий full/T2019 и holdout.
+20 остальных оценок. Ноль открытий оценочных full, теста 2019 и holdout.
 Другие источники и панели 1053 не открывались.
 
 Рецензия R7_FINDINGS.md подтвердила 20 строк таблиц,
@@ -129,6 +129,6 @@ QUERY/HISTORY/FACTS воспроизведены точно. Финальный 
 не менялись. Коммитов и правок вне checks/r7 нет.
 
 Протоколы: MODEL_CHECK.txt, STATISTICS_COMPARE_FINAL.txt,
-METADATA_INITIAL.txt, R6_REPEAT_FINAL.txt, FINDINGS_INITIAL.txt,
+METADATA_FINAL.txt, R6_REPEAT_FINAL.txt, FINDINGS_FINAL.txt,
 SYNTHETIC_FINAL_ALL.txt и ADMISSION_CHECK.txt.
 Команды повторения — README.md.

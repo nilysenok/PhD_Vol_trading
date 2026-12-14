@@ -60,6 +60,8 @@ statistics.py заново считает веса и дневное средн�
 
 /usr/bin/python3 -B docs/plany/gibrid/g006/checks/r7/statistics.py
 
+/usr/bin/python3 -B docs/plany/gibrid/g006/checks/r7/repeats.py
+
 /usr/bin/python3 -B docs/plany/gibrid/g006/checks/r7/compare_model.py
 
 /usr/bin/python3 -B docs/plany/gibrid/g006/checks/r7/compare_statistics.py

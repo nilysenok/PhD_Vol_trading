@@ -1,0 +1,1 @@
+PASS findings:20 table rows,8 winning names on both anchors, zero raw within I_N, projection signs, ESS/concentration and support claims; no new outcomes or rules
