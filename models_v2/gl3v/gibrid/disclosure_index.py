@@ -52,16 +52,16 @@ def parse(body,year,phrase):
     return records,max(pages or [1])
 
 
-def inventory(year,key):
+def inventory(year,key,root=ROOT,queries=KEYS):
     if year not in range(2014,2026):
         raise ValueError(year)
-    folder = ROOT/'index'/str(year)
+    folder = root/'index'/str(year)
     folder.mkdir(exist_ok=True,parents=True)
     stop = i = 1
     seen = set()
     end = None
     while i<=stop:
-        params = dict(y=year,q=KEYS[key])
+        params = dict(y=year,q=queries[key])
         if i>1:
             params = dict(PAGEN_1=i,**params)
         url = BASE+'?'+urlencode(params)
@@ -72,7 +72,7 @@ def inventory(year,key):
                 raise ValueError('Запрос изменился')
         else:
             body = fetch(url)
-            records,count = parse(body,year,KEYS[key])
+            records,count = parse(body,year,queries[key])
             obj = dict(url=url,sha256=hashlib.sha256(body).hexdigest(),
                        links_to=count,records=records)
             with path.open('x') as out:

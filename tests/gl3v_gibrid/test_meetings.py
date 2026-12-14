@@ -1,0 +1,31 @@
+import hashlib
+import pytest
+from models_v2.gl3v.gibrid.meetings_read import extract
+from models_v2.gl3v.gibrid.meetings_index import records
+
+
+def msg(code='MEET',when='план.',status=''):
+    body = f"""<html><head><meta charset="utf-8"></head>
+    <div class="post-date">31 декабря 2019</div>
+    <div class="detail-news">{status}<table>
+    <tr><td>Код типа корпоративного действия</td><td>{code}</td></tr>
+    <tr><td>Референс корпоративного действия</td><td>13</td></tr>
+    <tr><td>Дата КД ({when})</td><td>12 января 2020 г.</td></tr>
+    <tr><td>Связанные действия</td><td>MEET</td></tr>
+    <tr><td>x</td><td>x</td><td>x</td><td>x</td><td>акции обыкновенные</td>
+    <td>TECS/04</td><td>RU000A0JPNM1</td></tr>
+    </table></div></html>""".encode()
+    return extract(body,dict(sha256=hashlib.sha256(body).hexdigest(),dt='2019-12-31T12:00:00',id=1))
+
+
+def test_distinguish():
+    assert msg()['known']=='2020-01-01'
+    assert msg()['plan']=='2020-01-12'
+    assert msg('XMET','факт.')['status']=='fact'
+    assert msg('DVCA')['status']=='other'
+    assert msg(status='CS391 отмена')['status']=='cancel'
+
+
+def test_year_guard():
+    with pytest.raises(ValueError):
+        records(2026)

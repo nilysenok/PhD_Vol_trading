@@ -1,0 +1,55 @@
+PASS frozen validation.train inputs full 1 six old metrics, max repeat delta 5.551115123125783e-17
+PASS frozen validation.train inputs full 5 six old metrics, max repeat delta 1.1102230246251565e-16
+PASS frozen validation.train inputs full 22 six old metrics, max repeat delta 1.1102230246251565e-15
+PASS frozen validation.train inputs T2019 1 six old metrics, max repeat delta 5.551115123125783e-17
+PASS frozen validation.train inputs T2019 5 six old metrics, max repeat delta 3.3306690738754696e-16
+PASS frozen validation.train inputs T2019 22 six old metrics, max repeat delta 7.771561172376096e-16
+PASS all306 preregistered early priors; no refit and no new validation evaluation
+PASS 195 full 1
+PASS 195 T2019 1
+PASS 195 extended 1
+PASS 195 full 5
+PASS 195 T2019 5
+PASS 195 extended 5
+PASS 195 full 22
+PASS 195 T2019 22
+PASS 195 extended 22
+195 36 registered metrics; 18 opening rows: PASS
+195 9024516 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+195 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+195 h1 RMSE compared with all3 original108 rows on identical keys PASS
+195 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+195 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+195 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 196 full 1
+PASS 196 T2019 1
+PASS 196 extended 1
+PASS 196 full 5
+PASS 196 T2019 5
+PASS 196 extended 5
+PASS 196 full 22
+PASS 196 T2019 22
+PASS 196 extended 22
+196 36 registered metrics; 18 opening rows: PASS
+196 9024516 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+196 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+196 h1 RMSE compared with all3 original108 rows on identical keys PASS
+196 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+196 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+196 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 197 full 1
+PASS 197 T2019 1
+PASS 197 extended 1
+PASS 197 full 5
+PASS 197 T2019 5
+PASS 197 extended 5
+PASS 197 full 22
+PASS 197 T2019 22
+PASS 197 extended 22
+197 36 registered metrics; 18 opening rows: PASS
+197 9024516 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+197 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+197 h1 RMSE compared with all3 original108 rows on identical keys PASS
+197 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+197 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+197 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
