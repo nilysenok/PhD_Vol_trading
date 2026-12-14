@@ -1,0 +1,6 @@
+K554 4a3b1046843608be0bc708d0d30db2b3fe8895007f259ef7df430a1e2a2894f9
+PASS card matches current committed version
+PASS85S02+5RV+85A522source hashes
+27 rows 752043 positions; max x 1.1102230246251563e-16 B 2.50494069931051e-15 forecast 1.249000902703301e-16
+COEF SHA256 b7c2443b3c0d204374499e170d31d1143cd38297dc01557f24d12c5a374a859a
+PASS separately persisted85paired-flow input hashes exactly match validatedS02prefixes

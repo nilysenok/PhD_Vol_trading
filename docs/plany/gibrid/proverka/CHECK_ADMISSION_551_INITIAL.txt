@@ -1,0 +1,19 @@
+full 1 5 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 1 5 external False quarters 1 12 timing True action_names 17 P63-extra True admit False
+full 1 22 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 1 22 external False quarters 0 12 timing True action_names 17 P63-extra True admit False
+full 1 63 external False quarters 0 4 timing False action_names 16 P63-extra False admit False
+T2019 1 63 external False quarters 1 12 timing True action_names 16 P63-extra False admit False
+full 5 5 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 5 5 external False quarters 2 12 timing True action_names 17 P63-extra True admit False
+full 5 22 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 5 22 external False quarters 1 12 timing True action_names 17 P63-extra True admit False
+full 5 63 external False quarters 0 4 timing True action_names 17 P63-extra False admit False
+T2019 5 63 external False quarters 1 12 timing True action_names 17 P63-extra False admit False
+full 22 5 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 22 5 external False quarters 0 12 timing False action_names 17 P63-extra True admit False
+full 22 22 external False quarters 0 4 timing True action_names 17 P63-extra True admit False
+T2019 22 22 external False quarters 0 12 timing False action_names 17 P63-extra True admit False
+full 22 63 external False quarters 0 4 timing True action_names 16 P63-extra False admit False
+T2019 22 63 external False quarters 0 12 timing False action_names 17 P63-extra False admit False
+PASS no h/k admits;18timing keys/counters exact;A mask retained,S subset;no extra full/T2019 opening

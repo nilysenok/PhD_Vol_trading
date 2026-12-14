@@ -1,0 +1,13 @@
+test_A_mask_split_and_future (__main__.Checks) ... ok
+test_action_and_unclipped_regression (__main__.Checks) ... ok
+test_fallback_profile_and_empty_group (__main__.Checks) ... ok
+test_fast_leave_one_against_explicit (__main__.Checks) ... ok
+test_lag_and_no_fallback (__main__.Checks) ... ok
+test_pairs_central_and_units (__main__.Checks) ... ok
+test_timing_constant_and_permutations (__main__.Checks) ... ok
+test_zero_and_incomplete_day (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.032s
+
+OK

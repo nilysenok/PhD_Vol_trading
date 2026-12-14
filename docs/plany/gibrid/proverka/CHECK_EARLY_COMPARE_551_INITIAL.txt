@@ -1,0 +1,17 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.7755575615628914e-16
+validation delta max 2.220446049250313e-16
+validation control max 2.220446049250313e-16
+validation v0 max 1.6653345369377348e-16
+validation diagonal max 1.6653345369377348e-16
+PASS 162 validation
+PASS 306 diagnostics
+decomposition market max 1.6653345369377348e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 1.1102230246251565e-16
+PASS 30 decomposition
+timing own max 9.996344030316351e-17
+timing placebo max 1.0061396160665481e-16
+timing advantage max 0.0
+PASS 18 timing
+PASS162D controls retain independent549D within unchanged numerical tolerance
