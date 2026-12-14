@@ -11,7 +11,7 @@ def number(x):
     return f'{x:.6f}'.replace('.',',')
 
 
-@pytest.mark.parametrize('first',[522,525,528,531,534,537,540,543,546,549])
+@pytest.mark.parametrize('first',[522,525,528,531,534,537,540,543,546,549,552])
 def test_summary(first):
     intro = (ROOT/f'SVODKA_{first}_{first+2}.md').read_text()
     report = (ROOT/f'OTCHET_krugi_{first}_{first+2}.md').read_text()

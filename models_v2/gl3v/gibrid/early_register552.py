@@ -1,0 +1,52 @@
+"""Дополнительные контроли на разработке, отдельно от открытий."""
+import argparse
+import csv
+import hashlib
+import io
+import math
+from pathlib import Path
+from itertools import product
+
+ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
+
+
+def register():
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    writer.writerow('round branch block h k field value attempts openings source sha256'.split())
+    for i, field in [(i, 'loss') for i in range(552, 555)] + [(552, 'q_norm')]:
+        src = ROOT / f'early_{i}' / ('ray.csv' if field == 'q_norm' else 'unbounded.csv')
+        raw = src.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        expected = set()
+        for branch, y in [('full', 2016), ('T2019', 2018)]:
+            blocks = [str(y)]
+            if field == 'loss':
+                blocks += [f'{a}Q{q}' for a in range(2015, y) for q in range(1, 5)]
+            expected.update(product([branch], blocks, [1, 5, 22],
+                                    [63] if field == 'q_norm' else [5, 22, 63]))
+        for row in csv.DictReader(io.StringIO(raw.decode())):
+            branch = row['branch']
+            key = (branch, row.get('block', '2016' if branch == 'full' else '2018'),
+                   int(row['h']), int(row.get('k', 63)))
+            if key not in expected or not math.isfinite(float(row[field])):
+                raise ValueError((src, key))
+            expected.remove(key)
+            writer.writerow([i, *key, field, row[field], 1, 0, src.relative_to(ROOT), digest])
+        if expected:
+            raise ValueError((src, expected))
+    return out.getvalue()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    target = ROOT / 'g006/knowledge/EARLY_552_554.csv'
+    content = register()
+    if parser.parse_args().check:
+        if target.read_bytes() != content.encode():
+            raise ValueError(target)
+    else:
+        with target.open('x') as out:
+            out.write(content)
+    print(len(content.splitlines()) - 1, 'ранних контролей')
