@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet510.py", line 32, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet510.py", line 29, in audit
+    token(100*(p.within_tp/p.qlike).mean(),2,prose);token((p.qlike-p.between_ticker).min(),6,prose);token((p.qlike-p.single).min(),6,prose)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet510.py", line 8, in token
+    def token(value,precision,target=text):assert f'{value:.{precision}f}'.replace('.',',').replace('-','−') in target,(value,precision)
+AssertionError: (np.float64(0.2244686120936724), 6)
