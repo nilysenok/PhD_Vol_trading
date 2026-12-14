@@ -1,0 +1,1 @@
+{"status": "PASS_METADATA_ONLY", "archives": 27, "forecast_observations_read": 0, "new_fits": 0, "new_scores": 0, "exact_K11_K14_2015": "not admitted by checked inventories", "exact_K11_K14_2016": "not admitted by checked inventories", "T2019_val2018": "offline causality previously admitted; hashes unchanged"}
