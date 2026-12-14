@@ -1,0 +1,17 @@
+................................C119_BOTH_POSITIVE_PASS
+.......................C119_BOTH_CASH_PASS
+..............................................................
+============================= slowest 12 durations =============================
+14.87s setup    tests/diap/test_c119_pipeline.py::test_generated_both[False]
+14.07s setup    tests/diap/test_c119_pipeline.py::test_generated_both[True]
+6.70s call     tests/diap/test_c119_pipeline.py::test_saved_only_no_source_or_execution_or_book[True]
+6.01s call     tests/diap/test_c119_pipeline.py::test_saved_only_no_source_or_execution_or_book[False]
+2.14s call     tests/diap/test_c119_pipeline.py::test_future_edits_and_permutation_preserve_past[c119_independent_pipeline]
+2.10s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[3-S5]
+1.96s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[2-S6]
+1.92s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[1-S5]
+1.69s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[3-S6]
+1.67s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[1-S6]
+1.44s call     tests/diap/test_c119_pipeline.py::test_all_six_native_sources_delayed_own_books[2-S5]
+1.42s call     tests/diap/test_c119_pipeline.py::test_priority_reason_and_witness_schema[cold-c119_independent_pipeline]
+117 passed in 83.43s (0:01:23)
