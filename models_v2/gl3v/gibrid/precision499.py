@@ -2,7 +2,7 @@
 import sys
 import numpy as np
 import pandas as pd
-from . import krug498_500 as model
+from . import initial499_solver as model
 from .g005_outputs import ROOT,DATA
 
 original = model.change
@@ -40,7 +40,7 @@ def replay(n,period,h):
         p = model.source(period,h)
         out = model.coefficients(p,model.design(p)[0],n)
         for k,b in out.items():
-            dest = DATA/f'krug_{n}/H{n}_P{k}_{period}_h{h}.parquet'
+            dest = DATA/f'initial{n}/krug_{n}/H{n}_P{k}_{period}_h{h}.parquet'
             np.testing.assert_array_equal(pd.read_parquet(dest,columns=['b1','b2','b3']).values,b)
     finally:
         model.change = original

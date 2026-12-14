@@ -51,6 +51,15 @@ def change(w,z,l,b,a,step,k):
     return product(w,z*r+(1-z)*l)+product(k*step,b-a+.5*step)
 
 
+def displacement(t,delta):
+    lo,hi = -LIMIT-t,LIMIT-t
+    offset = np.clip(delta,lo,hi)-np.clip(0.,lo,hi)
+    # Crossing both bounds can lose a bit when subtracting translated limits.
+    outside = abs(t)>LIMIT
+    offset[outside] = (t[outside]+delta[outside]).clip(-LIMIT,LIMIT)-np.copysign(LIMIT,t[outside])
+    return offset
+
+
 def learn(x,y,u,cash,w,a,k,steps):
     b = a.copy()
     if not len(y):
@@ -62,7 +71,7 @@ def learn(x,y,u,cash,w,a,k,steps):
             break
         for j in range(17):
             step = d/(2**j)
-            diff = product(x,b+step).clip(-LIMIT,LIMIT)-arg
+            diff = displacement(product(x,b),product(x,step))
             l = np.log1p(share*np.expm1(diff))
             if change(w,z,l,b,a,step,k)<=product(.25*g,step):
                 b = b+step

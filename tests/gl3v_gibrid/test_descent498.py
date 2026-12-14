@@ -42,3 +42,10 @@ def test_matmul_guard(monkeypatch):
     monkeypatch.setattr(np,'einsum',lambda *args,**kwargs:np.array(2.))
     with pytest.raises(FloatingPointError):
         product(np.ones(1),np.ones(1))
+
+
+def test_displacement():
+    from models_v2.gl3v.gibrid.krug498_500 import displacement
+    t = np.array([.5,2.,-2.,0.,-2.])
+    d = np.array([1.e-18,.5,2.,1.,4.])
+    np.testing.assert_array_equal(displacement(t,d),[1.e-18,0.,LIMIT,LIMIT,2*LIMIT])

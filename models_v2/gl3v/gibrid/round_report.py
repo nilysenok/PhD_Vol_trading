@@ -41,6 +41,8 @@ def report(n,check):
 Сверка серии — python3 -m models_v2.gl3v.gibrid.round_batch {n} --check
 Независимый вердикт ведётся в proverka отдельно.
 """
+        if i in (499,500):
+            msg += f'Повтор по K502R_503R.md. Первичный расчёт в initial{i}.\n'
         if i==439:
             msg += 'Повтор по K442R_krug439.md. Первичный расчёт в initial439.\n'
         if i==453:
@@ -75,6 +77,14 @@ def report(n,check):
             raise ValueError('Не подтверждён первичный журнал 453')
         all_lists = tuple((name,folder,'K456R' if name=='k453' else card)
                           for name,folder,card in all_lists)
+    if last>=500:
+        for i in (499,500):
+            key = f'k{i}'
+            initial = svod(listy=((key,f'initial{i}/krug_{i}',f'K{i+3}'),),zapis=False)
+            if initial[key]!='уже есть':
+                raise ValueError(f'Не подтверждён первичный журнал {i}')
+            all_lists = tuple((name,folder,f'K{i+3}R' if name==key else card)
+                              for name,folder,card in all_lists)
     state = svod(listy=all_lists,zapis=not check)
     if any(state[f'k{i}']=='нет файлов' for i in range(n,last+1)) or 'РАСХОДИТСЯ' in state.values() or (check and 'добавлен' in state.values()):
         raise ValueError('Нарушена история')

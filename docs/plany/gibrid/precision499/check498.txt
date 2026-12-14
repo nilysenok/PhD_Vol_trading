@@ -1,0 +1,74 @@
+......                                                                   [100%]
+6 passed in 0.83s
+cache 1.07
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: divide by zero encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: overflow encountered in matmul
+  value = left @ right
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug498_500.py:22: RuntimeWarning: invalid value encountered in matmul
+  value = left @ right
+54 сравнений
+498 54 pairwise DM and independent 3x3 Holm: PASS
+h                            1         5         22
+period       pravilo
+T2019        H498_P22  0.224559  0.329609  0.463904
+             H498_P5   0.224405  0.329264  0.479339
+             H498_P63  0.224655  0.330657  0.458446
+extended     H498_P22  0.291061  0.473922  0.649536
+             H498_P5   0.291514  0.477415  0.655699
+             H498_P63  0.290884  0.472909  0.647279
+full         H498_P22  0.291683  0.476033  0.650302
+             H498_P5   0.292166  0.479570  0.656479
+             H498_P63  0.291479  0.475009  0.648046
+full_bez2022 H498_P22  0.273867  0.390571  0.526950
+             H498_P5   0.274160  0.392338  0.530256
+             H498_P63  0.273675  0.390181  0.525318
+498 8.92
