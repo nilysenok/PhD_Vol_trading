@@ -1,0 +1,242 @@
+{"contract": "8fef7e6783212c2673572c438ebb8d13e42699971e179d46152c26fd7bc028cc", "regime": "5d8f00d4d9a176720578bc2fa4bd4d584fa54d400128e03c3faf7087472ac3ea", "script": "d3be32efa91d372e0a92e45bced699461096a6a6f324f96225ae619498e100b4", "status": "START"}
+{"key": "C100:S5-1", "status": "READ"}
+{"key": "C100:S5-1", "sha": "b1b57e1794c912c7e330fe6579f748938dfb03345bbb728d506d74c1bb876e6c", "status": "OK"}
+{"key": "C100:S5-2", "status": "READ"}
+{"key": "C100:S5-2", "sha": "fc439bf1d62908a9bc7e61b0c33488fa38060d70f5bf25e04b8271346474fcc9", "status": "OK"}
+{"key": "C100:S5-3", "status": "READ"}
+{"key": "C100:S5-3", "sha": "5e81a532ce20711c0a1db8d12e54f082501e8acecd93931107ea8313af916b70", "status": "OK"}
+{"key": "C100:S6-1", "status": "READ"}
+{"key": "C100:S6-1", "sha": "9c1cbd839fbcecb631713f2d0a4eb5aa8ec42f79754aeca604b766bdacebf8cb", "status": "OK"}
+{"key": "C100:S6-2", "status": "READ"}
+{"key": "C100:S6-2", "sha": "91c5dbc772b9f604f4fdfe40f5d78933e70f10bf072f661bfc625fc3a71b778b", "status": "OK"}
+{"key": "C100:S6-3", "status": "READ"}
+{"key": "C100:S6-3", "sha": "b4fb1481cdb78985e61348a156d1d317592433fe56a64407a293f3d239d13660", "status": "OK"}
+{"key": "C101:S5-1", "status": "READ"}
+{"key": "C101:S5-1", "sha": "fe81bb096afa2b416f0fd658b29d10582880558b4bbb1379586c55e66779f825", "status": "OK"}
+{"key": "C101:S5-2", "status": "READ"}
+{"key": "C101:S5-2", "sha": "bb37c380c5572264db9a18e4c0e84228fb338f18a0a4aac4a5495f2e6f514f75", "status": "OK"}
+{"key": "C101:S5-3", "status": "READ"}
+{"key": "C101:S5-3", "sha": "3bcdfd1ce587a0df665cb7e916beece683d5c444b4a244e22f47143da5650a03", "status": "OK"}
+{"key": "C101:S6-1", "status": "READ"}
+{"key": "C101:S6-1", "sha": "657ddbb0a3da7a1158468a6420dd58fc83845878bb2828e361490d525608316d", "status": "OK"}
+{"key": "C101:S6-2", "status": "READ"}
+{"key": "C101:S6-2", "sha": "db0138a329a5ae25191fd771707cd2e3a15ab2cdaab256fda9cbc7d509368b66", "status": "OK"}
+{"key": "C101:S6-3", "status": "READ"}
+{"key": "C101:S6-3", "sha": "04c249b2e8e3e13716287a118a775638ac594fc56cae1af7c8052c74264c4d42", "status": "OK"}
+{"key": "C102:S5-1", "status": "READ"}
+{"key": "C102:S5-1", "reason": "('ALRS daily', np.float64(0.043331313620940386))", "status": "ERROR"}
+{"key": "C102:S5-2", "status": "READ"}
+{"key": "C102:S5-2", "reason": "('MGNT daily', np.float64(0.025461123110151185))", "status": "ERROR"}
+{"key": "C102:S5-3", "status": "READ"}
+{"key": "C102:S5-3", "reason": "('ALRS daily', np.float64(0.080928125))", "status": "ERROR"}
+{"key": "C102:S6-1", "status": "READ"}
+{"key": "C102:S6-1", "reason": "('MGNT daily', np.float64(0.0017034036120137628))", "status": "ERROR"}
+{"key": "C102:S6-2", "status": "READ"}
+{"key": "C102:S6-2", "reason": "('ALRS daily', np.float64(0.04563934426229507))", "status": "ERROR"}
+{"key": "C102:S6-3", "status": "READ"}
+{"key": "C102:S6-3", "reason": "('TATN daily', np.float64(0.02686083650190114))", "status": "ERROR"}
+{"key": "C103:S5-1", "status": "READ"}
+{"key": "C103:S5-1", "reason": "'name'", "status": "ERROR"}
+{"key": "C103:S5-2", "status": "READ"}
+{"key": "C103:S5-2", "reason": "'name'", "status": "ERROR"}
+{"key": "C103:S5-3", "status": "READ"}
+{"key": "C103:S5-3", "reason": "'name'", "status": "ERROR"}
+{"key": "C103:S6-1", "status": "READ"}
+{"key": "C103:S6-1", "reason": "'name'", "status": "ERROR"}
+{"key": "C103:S6-2", "status": "READ"}
+{"key": "C103:S6-2", "reason": "'name'", "status": "ERROR"}
+{"key": "C103:S6-3", "status": "READ"}
+{"key": "C103:S6-3", "reason": "'name'", "status": "ERROR"}
+{"key": "C104:S5-1", "status": "READ"}
+{"key": "C104:S5-1", "sha": "e960b50cfc229ed94b409962b0cc3470347b92be8e758bb333159f679963c922", "status": "OK"}
+{"key": "C104:S5-2", "status": "READ"}
+{"key": "C104:S5-2", "sha": "62f5185a860b9d74bf5e62bb95276c4d9beae5345d8cb5f246bc7cffbba74ff3", "status": "OK"}
+{"key": "C104:S5-3", "status": "READ"}
+{"key": "C104:S5-3", "sha": "d4fccbbde85902e922ef4564dbb443d2924bb423dc5fbc57c4c2a4aba48e27b0", "status": "OK"}
+{"key": "C104:S6-1", "status": "READ"}
+{"key": "C104:S6-1", "sha": "48ec64f29798075625bff0da41ec5e38b9d7153f4599ffe7e876e903e8d32ada", "status": "OK"}
+{"key": "C104:S6-2", "status": "READ"}
+{"key": "C104:S6-2", "sha": "1c406da043fc61d8d3d5d9f5a2194e29a5444d7d40cb3d3eb9afddc8c6f45c1d", "status": "OK"}
+{"key": "C104:S6-3", "status": "READ"}
+{"key": "C104:S6-3", "sha": "6259193a567437cd9461abff9f4bc8f57da5a208b96cc43228619e2892959fa7", "status": "OK"}
+{"key": "C105:S5-1", "status": "READ"}
+{"key": "C105:S5-1", "sha": "5fbc5f94c1729660c59ecb28cdc0dba71163030cee10ee3ede52b1a1874daa46", "status": "OK"}
+{"key": "C105:S5-2", "status": "READ"}
+{"key": "C105:S5-2", "sha": "ad1345ef7da9f58e992df2c9afe2bd44067acb4ea6123fecd0027413176c8b6c", "status": "OK"}
+{"key": "C105:S5-3", "status": "READ"}
+{"key": "C105:S5-3", "sha": "908ae712ee05ceafd26b376f84c47085cb33a7c62cdb8e6a1262cbbcef5c6d07", "status": "OK"}
+{"key": "C105:S6-1", "status": "READ"}
+{"key": "C105:S6-1", "sha": "6efd3084e192fd8d6b29c248a8560a1e5c2fbb259ded7d9aaa09400b7aeb2548", "status": "OK"}
+{"key": "C105:S6-2", "status": "READ"}
+{"key": "C105:S6-2", "sha": "d22b99d49b06bd8916c160e102b46c2820438c6160c406b98ebd700f8181ef2b", "status": "OK"}
+{"key": "C105:S6-3", "status": "READ"}
+{"key": "C105:S6-3", "sha": "dbb4417f130f6936c9fbb42e37d59e39fcb352d252d1075047b9dbfebf378de7", "status": "OK"}
+{"key": "C106:S5-1", "status": "READ"}
+{"key": "C106:S5-1", "sha": "ce899b1fdbb13a43f4d4fb87fc402188ba57a97f350a9a3ae080e117d0be39aa", "status": "OK"}
+{"key": "C106:S5-2", "status": "READ"}
+{"key": "C106:S5-2", "sha": "2250f98974b8bb4a42c9c858951e9f7a9fa4a1f85c84a508af2efa51b3e6921d", "status": "OK"}
+{"key": "C106:S5-3", "status": "READ"}
+{"key": "C106:S5-3", "sha": "390e3fb35fcdc063393c06c0ca9025a4f8ad3845f73d63ccc577456377abdd18", "status": "OK"}
+{"key": "C106:S6-1", "status": "READ"}
+{"key": "C106:S6-1", "sha": "1c080555003f90a1dcf3011f633ee3acbfe8b517409fa61469e4d160af60ab48", "status": "OK"}
+{"key": "C106:S6-2", "status": "READ"}
+{"key": "C106:S6-2", "sha": "60e249bd880eda6ee60abf7b97df4425c4ee9a49986d7d41c4fa06f7a32ef841", "status": "OK"}
+{"key": "C106:S6-3", "status": "READ"}
+{"key": "C106:S6-3", "sha": "cc292f4c6b80d0deb37166a410f399449bfa9f9fed92776d99f12e44a7517aba", "status": "OK"}
+{"key": "C107:S5-1", "status": "READ"}
+{"key": "C107:S5-1", "sha": "6847cf0f2fb5601e6ab43986796f7523974dfac4d4c6d892d04b8253f090e8fd", "status": "OK"}
+{"key": "C107:S5-2", "status": "READ"}
+{"key": "C107:S5-2", "sha": "2a1d0997b53fae0a5b75577861c8b9c9557c3ae719f08b1c32b85543f7846cfe", "status": "OK"}
+{"key": "C107:S5-3", "status": "READ"}
+{"key": "C107:S5-3", "sha": "558894944dd323ddb0d6d261b39dc73cb8d5aa38ae14b5cfd27c8f79bed43ec3", "status": "OK"}
+{"key": "C107:S6-1", "status": "READ"}
+{"key": "C107:S6-1", "sha": "1f1ce8954bab9719152840e8e6b3e81d1b19c19a2a946b967034dc11f049eb60", "status": "OK"}
+{"key": "C107:S6-2", "status": "READ"}
+{"key": "C107:S6-2", "sha": "b8f323e0486284d850b1aebbde5dab816b3fc728ededaea1729d30aff4db1bed", "status": "OK"}
+{"key": "C107:S6-3", "status": "READ"}
+{"key": "C107:S6-3", "sha": "a31171b97dde63a7333c80d23886e35d8aa3fac78b1295c951ebad03d8706944", "status": "OK"}
+{"key": "C109:S5-1", "status": "READ"}
+{"key": "C109:S5-1", "sha": "4cf7b8a706ba3ce9acfb78a4ed9878423a767ff114d5c1bbad69c86542efa5c0", "status": "OK"}
+{"key": "C109:S5-2", "status": "READ"}
+{"key": "C109:S5-2", "sha": "4c00cc3adc354904f2ede32e03f6d32389acc167041b78a3e42314d0b1e3ecf0", "status": "OK"}
+{"key": "C109:S5-3", "status": "READ"}
+{"key": "C109:S5-3", "sha": "00f0e3c8c453c66b73322edd8967115dae1d8994c0b463cf8175a1791aba555b", "status": "OK"}
+{"key": "C109:S6-1", "status": "READ"}
+{"key": "C109:S6-1", "sha": "9fbe882b8a128ce1d70d280fc3f21e32722319abee42e8fe5b520ee8af7259d4", "status": "OK"}
+{"key": "C109:S6-2", "status": "READ"}
+{"key": "C109:S6-2", "sha": "7e54c6739c8d3e3ccf2d1a0d2c03334bc498bd0294026e8da2acdd79b73ba83e", "status": "OK"}
+{"key": "C109:S6-3", "status": "READ"}
+{"key": "C109:S6-3", "sha": "cc142133723806ee7cc39dfafad281909d995278bb0b049f68d3c3b2013b22c0", "status": "OK"}
+{"key": "C110:S5-1", "status": "READ"}
+{"key": "C110:S5-1", "sha": "9dd09c7b649d8a9d49b0492304108c8e9114d0be50c79fcd80be3986481f3019", "status": "OK"}
+{"key": "C110:S5-2", "status": "READ"}
+{"key": "C110:S5-2", "sha": "9dd09c7b649d8a9d49b0492304108c8e9114d0be50c79fcd80be3986481f3019", "status": "OK"}
+{"key": "C110:S5-3", "status": "READ"}
+{"key": "C110:S5-3", "sha": "5ba98a998bdb312102a861a868e72fe42b41e1671be328d3265e48d9221d12f1", "status": "OK"}
+{"key": "C110:S6-1", "status": "READ"}
+{"key": "C110:S6-1", "sha": "1c63bb11889ebf04c2f72461b6f7bdec51fb0200ec798014ffd1bf79b5515d39", "status": "OK"}
+{"key": "C110:S6-2", "status": "READ"}
+{"key": "C110:S6-2", "sha": "1c63bb11889ebf04c2f72461b6f7bdec51fb0200ec798014ffd1bf79b5515d39", "status": "OK"}
+{"key": "C110:S6-3", "status": "READ"}
+{"key": "C110:S6-3", "sha": "a1b4e5bd8c98833a345291baa2d0a2fcb6ecc74cb1105ac68de05de740b1ad11", "status": "OK"}
+{"key": "C112:S5-1", "status": "READ"}
+{"key": "C112:S5-1", "sha": "d308ef9aab971d6f0f08c433b405b8780ee19b4a43629b6edb566df3cba56d1d", "status": "OK"}
+{"key": "C112:S5-2", "status": "READ"}
+{"key": "C112:S5-2", "sha": "1d353deb4626ce5c89cf5995feb82e389b02d0dad391dfbc3a019b922825f265", "status": "OK"}
+{"key": "C112:S5-3", "status": "READ"}
+{"key": "C112:S5-3", "sha": "504fd13b4d668c1acc69eb257b2570137516bc81808359edfb6f0a4d484fc3db", "status": "OK"}
+{"key": "C112:S6-1", "status": "READ"}
+{"key": "C112:S6-1", "sha": "41c809bbe0df2bad042f7ba2a75912f75ad75143ab35eecd60e566ea90262ae4", "status": "OK"}
+{"key": "C112:S6-2", "status": "READ"}
+{"key": "C112:S6-2", "sha": "72ec6b8faf189f9d392a04feb65c3f9a3c08644c2bc225f79624c47e05f1595e", "status": "OK"}
+{"key": "C112:S6-3", "status": "READ"}
+{"key": "C112:S6-3", "sha": "a4cc0ca66a6102d37a08656f60edbabe49c25d6d3aa3670240bb07889e897bd1", "status": "OK"}
+{"key": "C113:S5-1", "status": "READ"}
+{"key": "C113:S5-1", "sha": "3455568f0f67bdc92428c8ec8bebfd33a47844c139fb2575639a001115c01ff2", "status": "OK"}
+{"key": "C113:S5-2", "status": "READ"}
+{"key": "C113:S5-2", "sha": "a7db92de82557418386cfa6c664d1945a91a18afd67626f901badbcaa2496a42", "status": "OK"}
+{"key": "C113:S5-3", "status": "READ"}
+{"key": "C113:S5-3", "sha": "3455568f0f67bdc92428c8ec8bebfd33a47844c139fb2575639a001115c01ff2", "status": "OK"}
+{"key": "C113:S6-1", "status": "READ"}
+{"key": "C113:S6-1", "sha": "5df6a2220c711d0d32a5b7692af5efd96ff712439eb7fbb893caba36caaa876c", "status": "OK"}
+{"key": "C113:S6-2", "status": "READ"}
+{"key": "C113:S6-2", "sha": "de18e3e75b5928775b9bea28ba1c50d514503535525722a6412065cd14534795", "status": "OK"}
+{"key": "C113:S6-3", "status": "READ"}
+{"key": "C113:S6-3", "sha": "11e19496d2080e777c94b5fa527f3c53fed7801643ed7a339173b69bd35ccf5f", "status": "OK"}
+{"key": "C114:S5-1", "status": "READ"}
+{"key": "C114:S5-1", "sha": "b7d4daabe3d42ab34a94af558e831b9411184a0201a7152ca26afd8cf9782264", "status": "OK"}
+{"key": "C114:S5-2", "status": "READ"}
+{"key": "C114:S5-2", "sha": "fcc0a476dd4418ca3357ffe0a787e38d2506d692b6d5e1047fa6aa05c0974b72", "status": "OK"}
+{"key": "C114:S5-3", "status": "READ"}
+{"key": "C114:S5-3", "sha": "27ad7b1be363618473a97c20cd68ed9d7e53b16d935fd60030433d44aa5deac7", "status": "OK"}
+{"key": "C114:S6-1", "status": "READ"}
+{"key": "C114:S6-1", "sha": "0737e43df291e460a10b0f46fe3572f39156f3a4b6c5b748a7b8c13fbec222bb", "status": "OK"}
+{"key": "C114:S6-2", "status": "READ"}
+{"key": "C114:S6-2", "sha": "806b267dff72408b7b833d22f958cf6df8651a6426eeeffb060ab467ed5839c0", "status": "OK"}
+{"key": "C114:S6-3", "status": "READ"}
+{"key": "C114:S6-3", "sha": "45eaa8e57da99d7a0e2c0bb3d12843e3e0250740139ada159ecc56317194e131", "status": "OK"}
+{"key": "C115:S5-1", "status": "READ"}
+{"key": "C115:S5-1", "sha": "dbdb7b831480026c94ad92f2cee9b23a6bb504ba4d86d10a9b577d7346c58713", "status": "OK"}
+{"key": "C115:S5-2", "status": "READ"}
+{"key": "C115:S5-2", "sha": "b0655438bda85ed373817b979f21520cdd2fe8ec17ec94e185f6ddbee4b63472", "status": "OK"}
+{"key": "C115:S5-3", "status": "READ"}
+{"key": "C115:S5-3", "sha": "c1247543741bc75eaa9fb8621926988a1edf666b2967b22b534bc8caf8d60963", "status": "OK"}
+{"key": "C115:S6-1", "status": "READ"}
+{"key": "C115:S6-1", "sha": "6027226380073d0ae2fb3179639438a1de20d24b1656744971f36d6945f58c56", "status": "OK"}
+{"key": "C115:S6-2", "status": "READ"}
+{"key": "C115:S6-2", "sha": "11e855bfd5b069e992b9c420860f43dccd03fb33689b2efacd1968d8ac256a7d", "status": "OK"}
+{"key": "C115:S6-3", "status": "READ"}
+{"key": "C115:S6-3", "sha": "b1348cd75d2025b50d9b9ff02e0354225a67406baa60169fae0ba55c3b7b33b9", "status": "OK"}
+{"key": "C116:S5-1", "status": "READ"}
+{"key": "C116:S5-1", "sha": "c4b5aaf872322e5dcc43d377c481572600c3eb7a5941db46e538773eae430cda", "status": "OK"}
+{"key": "C116:S5-2", "status": "READ"}
+{"key": "C116:S5-2", "sha": "d03c23863513a1a9b36daa43e790c9acd02ed1016e3b8b92cf2a7b9d788303f2", "status": "OK"}
+{"key": "C116:S5-3", "status": "READ"}
+{"key": "C116:S5-3", "sha": "a1c52bb0c410afe0351c8401c1dd9b8a2f44fbe9a91a19ba8b6e95e7bd0ac7a0", "status": "OK"}
+{"key": "C116:S6-1", "status": "READ"}
+{"key": "C116:S6-1", "sha": "5ee10b3eb5c59ec2289cf1afc5204e229d74af7a126c48ff613639d8871d8b8b", "status": "OK"}
+{"key": "C116:S6-2", "status": "READ"}
+{"key": "C116:S6-2", "sha": "1518e6d9df5bf80eace994074a700cd6d05db941ca8853abf7d5e4c649e94daf", "status": "OK"}
+{"key": "C116:S6-3", "status": "READ"}
+{"key": "C116:S6-3", "sha": "cb0f83289bfaa2e2053a6494659dc67df821d02e7f62001499d2b76390f3fe2a", "status": "OK"}
+{"key": "C117:S5-1", "status": "READ"}
+{"key": "C117:S5-1", "sha": "f0b9f07361f32e2d06823699e613ac2719ca998a5d79be4d751e0754842a0341", "status": "OK"}
+{"key": "C117:S5-2", "status": "READ"}
+{"key": "C117:S5-2", "sha": "7facc580ae703724e9c6ec95e6b2e53c035cdcbabca0770078151638415bedc2", "status": "OK"}
+{"key": "C117:S5-3", "status": "READ"}
+{"key": "C117:S5-3", "sha": "43e935bbc3ee86d0c965d87aace5b6360fd324c2bfe473a10b036675d0cf39e5", "status": "OK"}
+{"key": "C117:S6-1", "status": "READ"}
+{"key": "C117:S6-1", "sha": "2f59f4e7187d4be7acdae7a73236fe7e651e49340f8ad014fe0eac55a4785c88", "status": "OK"}
+{"key": "C117:S6-2", "status": "READ"}
+{"key": "C117:S6-2", "sha": "dbfb1f11025c916bc28af32522d45868eceb8ffddda9bf60de3e145def5751f5", "status": "OK"}
+{"key": "C117:S6-3", "status": "READ"}
+{"key": "C117:S6-3", "sha": "ecec78709cad45ac15665ee1276c1c06200a5245a9ce2ae72734c326b51f0317", "status": "OK"}
+{"key": "C118:S5-1", "status": "READ"}
+{"key": "C118:S5-1", "sha": "4a942a5a8604d22493e3429b94d06cb07bf251a20e2c39edeb0fe7d8f8b01765", "status": "OK"}
+{"key": "C118:S5-2", "status": "READ"}
+{"key": "C118:S5-2", "sha": "c57cd789e61518939bd16968a8dce119a9ae4ddbe22d0fb4ce4410c73f738e2e", "status": "OK"}
+{"key": "C118:S5-3", "status": "READ"}
+{"key": "C118:S5-3", "sha": "78e972aac9dbfa7affca3427e5a3604d471b2e2f1e4131a12b0730869dcf0708", "status": "OK"}
+{"key": "C118:S6-1", "status": "READ"}
+{"key": "C118:S6-1", "sha": "b0aa176570826ad8a64d693fac51c03f0f35b3de09102e86ebc3f1a06a508a8d", "status": "OK"}
+{"key": "C118:S6-2", "status": "READ"}
+{"key": "C118:S6-2", "sha": "fb32fd6c9d95854f934aada2544d7a77219682fbdd2f543f575afb20cc5008b0", "status": "OK"}
+{"key": "C118:S6-3", "status": "READ"}
+{"key": "C118:S6-3", "sha": "fda4f2a5a9c92b069665faf1a1a46abe9fee7f7a7918799442a2470bfd8116a3", "status": "OK"}
+{"key": "C119:S5-1", "status": "READ"}
+{"key": "C119:S5-1", "sha": "230e43374428cefe757043733f2aab7c2252149f592ac8a13d412093ebfe5697", "status": "OK"}
+{"key": "C119:S5-2", "status": "READ"}
+{"key": "C119:S5-2", "sha": "13dafb6b444c6d17f235efbc155f4e7c5889e52af1690861f965904d7bff209e", "status": "OK"}
+{"key": "C119:S5-3", "status": "READ"}
+{"key": "C119:S5-3", "sha": "d46ff44ac47863eb98da675d850a1560faedb7bfa0cb82a8bb3d7cb95d32a0c9", "status": "OK"}
+{"key": "C119:S6-1", "status": "READ"}
+{"key": "C119:S6-1", "sha": "a4dc24e506499b3f9c39a6a3efedf7eb807c9a50f822f54471f93614d105a4ec", "status": "OK"}
+{"key": "C119:S6-2", "status": "READ"}
+{"key": "C119:S6-2", "sha": "e4f25168189f7afae3f591a12a1e87f06b0201f38de58005c432f22c6463bbc8", "status": "OK"}
+{"key": "C119:S6-3", "status": "READ"}
+{"key": "C119:S6-3", "sha": "20bbde21b9112eb692ddac555b6032aad4ba9a0ff75c1c0e7d30227390975094", "status": "OK"}
+{"key": "C120:S5-1", "status": "READ"}
+{"key": "C120:S5-1", "sha": "08499b2872a81fad01dfcbbbfd0ebc2112a739255ce1d91c01f423b3b18628e6", "status": "OK"}
+{"key": "C120:S5-2", "status": "READ"}
+{"key": "C120:S5-2", "sha": "bf7adc13f17d0c6d9e91cbf5d4b7e56f4d9c6edc0236a19700ad8d0f26c4c2b2", "status": "OK"}
+{"key": "C120:S5-3", "status": "READ"}
+{"key": "C120:S5-3", "sha": "5ecb220e2bd1c4d7aeee65f145b10e1f2054645f9a1a1d7ca7ba4acf98b7d732", "status": "OK"}
+{"key": "C120:S6-1", "status": "READ"}
+{"key": "C120:S6-1", "sha": "ed48c6a320eef78ff7ddb85328fbcb50d1c2679fca14c1f681e0f6796e437be7", "status": "OK"}
+{"key": "C120:S6-2", "status": "READ"}
+{"key": "C120:S6-2", "sha": "0c11ebf2317faaa63173c7429cf1f7ad80a2d16b406cc7035cd8b30df38d87a5", "status": "OK"}
+{"key": "C120:S6-3", "status": "READ"}
+{"key": "C120:S6-3", "sha": "61087516b4d203879af5b4b5898480e979bba6dab6459b61f4bcad23a969e037", "status": "OK"}
+{"key": "C121:S5-1", "status": "READ"}
+{"key": "C121:S5-1", "sha": "f22179e7cf640ea60b3275c25bb5533733956da7fe78f9943fffbcbca2a10f6c", "status": "OK"}
+{"key": "C121:S5-2", "status": "READ"}
+{"key": "C121:S5-2", "sha": "b78e491847e4f47931003bcd61520f930c9a11cd41bf90c1e3a0acbdcf0ea776", "status": "OK"}
+{"key": "C121:S5-3", "status": "READ"}
+{"key": "C121:S5-3", "sha": "9e53830a44c8bcdf572e0e91d466694ac49245bb24e1a9444b2f96942e1256d5", "status": "OK"}
+{"key": "C121:S6-1", "status": "READ"}
+{"key": "C121:S6-1", "sha": "0e71d5f7f0a6b41be46f098a56f67f31d93f4b5504e440b44652f8843a8f3417", "status": "OK"}
+{"key": "C121:S6-2", "status": "READ"}
+{"key": "C121:S6-2", "sha": "932e6d7bdcfc10f28d8578a5f6f3b265131ce292c00878d320c7638b824fb325", "status": "OK"}
+{"key": "C121:S6-3", "status": "READ"}
+{"key": "C121:S6-3", "sha": "51a0fcc2d96371f105e2d56fdf4eb491f1dbe53e7d0ddaf9712c536c583b3f31", "status": "OK"}
+{"status": "END"}
