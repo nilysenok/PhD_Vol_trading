@@ -1,0 +1,97 @@
+test_clock (test_krug524.Tests) ... ok
+test_constant (test_krug524.Tests) ... ok
+test_control (test_krug524.Tests) ... ERROR
+test_cut (test_krug524.Tests) ... ERROR
+test_frozen (test_krug524.Tests) ... ERROR
+test_missing (test_krug524.Tests) ... ERROR
+test_calendar (test_krug522.Tests) ... ok
+test_cold (test_krug522.Tests) ... ok
+test_cut (test_krug522.Tests) ... ok
+test_equal (test_krug522.Tests) ... ok
+test_signals (test_krug522.Tests) ... ok
+test_zero_and_scale (test_krug522.Tests) ... ok
+
+======================================================================
+ERROR: test_control (test_krug524.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 72, in test_control
+    np.testing.assert_allclose(c,forward(x,g,cut)[1],rtol=1e-14)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 12, in forward
+    z=x.join(m.flags(g),on='date')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 10784, in join
+    return merge(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['L'], dtype='object')
+
+======================================================================
+ERROR: test_cut (test_krug524.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 60, in test_cut
+    a=forward(x,g,cut)[0]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 12, in forward
+    z=x.join(m.flags(g),on='date')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 10784, in join
+    return merge(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['L'], dtype='object')
+
+======================================================================
+ERROR: test_frozen (test_krug524.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 52, in test_frozen
+    a,c,_,d,ok=forward(x,g,x.date.iloc[94])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 12, in forward
+    z=x.join(m.flags(g),on='date')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 10784, in join
+    return merge(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['L'], dtype='object')
+
+======================================================================
+ERROR: test_missing (test_krug524.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 43, in test_missing
+    a,c,_,d,ok=forward(x,g,x.date.iloc[90])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug524.py", line 12, in forward
+    z=x.join(m.flags(g),on='date')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 10784, in join
+    return merge(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['L'], dtype='object')
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.305s
+
+FAILED (errors=4)
