@@ -1,0 +1,620 @@
+{
+  "kind": "ACTUAL_FULL49_PROCESS_PROOF_EXPORT",
+  "facts": {
+    "actual_cases": 2778,
+    "actual_passed": 2774,
+    "actual_skipped": 4,
+    "actual_codes": [
+      0,
+      0,
+      0
+    ],
+    "unique_caseids": true
+  },
+  "manifest_sha256": "2a07cbf6ee0a369178f433d42cd1591ec2240953a68ae925bb62930b3baea574",
+  "source_sha256": "997129e55efdde9cc99c24417209818b5c22b3f67e61731f4faebe986d3a2485",
+  "source_HEAD": "d62842339438d50ebb31da6d0493b4577254fa29",
+  "mapping": {
+    "run/MANIFEST.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/MANIFEST.json",
+      "member": "run/MANIFEST.json",
+      "sha256": "2a07cbf6ee0a369178f433d42cd1591ec2240953a68ae925bb62930b3baea574",
+      "bytes": 6472789
+    },
+    "run/TERMINAL.json": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/TERMINAL.json",
+      "member": "run/TERMINAL.json",
+      "sha256": "960902c67c46eca6e86d9e47bbee67f5e40d39ef403011a92ea2abaebef11187",
+      "bytes": 8455
+    },
+    "run/PROCESS_TERMINALS.json": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/PROCESS_TERMINALS.json",
+      "member": "run/PROCESS_TERMINALS.json",
+      "sha256": "cc3919b9eac49f2d6e47edf546bdbcd9d9b48b809da16abf8a7fc458a40bdae2",
+      "bytes": 6523
+    },
+    "run/serial_pereschet/junit.xml": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/serial_pereschet/junit.xml",
+      "member": "run/serial_pereschet/junit.xml",
+      "sha256": "acd54bbe04676a99c89cc24511c5e9bdb354551efef657fd423ebce30b644f45",
+      "bytes": 3396
+    },
+    "run/shard1/junit.xml": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/shard1/junit.xml",
+      "member": "run/shard1/junit.xml",
+      "sha256": "976f0a023e9ce69d72f6fa284c7ad61d8f049db755b94263f3ad634cfb58bf43",
+      "bytes": 198061
+    },
+    "run/shard2/junit.xml": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/shard2/junit.xml",
+      "member": "run/shard2/junit.xml",
+      "sha256": "bd50d5659ca1594c90aedf067b367c003b4e37ecc7ece6426a9d67a7ad9c2b0c",
+      "bytes": 206808
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/SOURCE_MANIFEST.json",
+      "member": "source/SOURCE_MANIFEST.json",
+      "sha256": "997129e55efdde9cc99c24417209818b5c22b3f67e61731f4faebe986d3a2485",
+      "bytes": 9322
+    },
+    "source/API_REV1.md": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/API_REV1.md",
+      "member": "source/API_REV1.md",
+      "sha256": "e9b7a02ce8e572fbd4797ae494bff1e377794c7c7c7247f1fa6f890f41976bc3",
+      "bytes": 3059
+    },
+    "source/AUTHORIZED_FIXTURE_METADATA_DELTAS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/AUTHORIZED_FIXTURE_METADATA_DELTAS.json",
+      "member": "source/AUTHORIZED_FIXTURE_METADATA_DELTAS.json",
+      "sha256": "57f33c1f8ccf487d67bd525fd074e59c063bd55d035c001f5587ed0ed3c0f9cd",
+      "bytes": 2165
+    },
+    "source/COMMANDS.md": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/COMMANDS.md",
+      "member": "source/COMMANDS.md",
+      "sha256": "60acf5b79eb07e7e15fa1ae05fbd0f7257d0f6aba5460b06c462fbfdb22eec3b",
+      "bytes": 2023
+    },
+    "source/COMPATIBILITY_DELTAS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/COMPATIBILITY_DELTAS.json",
+      "member": "source/COMPATIBILITY_DELTAS.json",
+      "sha256": "c9dc05d7bfd513ca92008fe72400d604bf8a125bd22ad51df0b079164e42aec8",
+      "bytes": 16414
+    },
+    "source/FULL49_WIRE.md": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/FULL49_WIRE.md",
+      "member": "source/FULL49_WIRE.md",
+      "sha256": "b46ff2d996113a5f89b1c5562af3d602dccc2546f0991d159f22e0b84bf5cbf5",
+      "bytes": 3175
+    },
+    "source/GATES.md": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/GATES.md",
+      "member": "source/GATES.md",
+      "sha256": "52d71673da8575172a4f6e15774cf130474f515aaa75cad67380bf4a0e66fa21",
+      "bytes": 534
+    },
+    "source/INVENTORY_APPROVAL_UNSIGNED_DRAFT.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/INVENTORY_APPROVAL_UNSIGNED_DRAFT.json",
+      "member": "source/INVENTORY_APPROVAL_UNSIGNED_DRAFT.json",
+      "sha256": "126d1277355aafc93a7b2e398f16d3871148e39568a9e1bfa9cde4b18082ae1f",
+      "bytes": 919
+    },
+    "source/LINEAGE.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/LINEAGE.json",
+      "member": "source/LINEAGE.json",
+      "sha256": "a36717fcc5ddaaacfd0529fd8c293c413ca8b2a0b6ab3d5ab3ce22e99b2256d0",
+      "bytes": 3884
+    },
+    "source/OLD102_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD102_ASSERTION_IDENTITY.json",
+      "member": "source/OLD102_ASSERTION_IDENTITY.json",
+      "sha256": "c493504e372ce56d4a233995d4683ed49cc5a123d7a7fbe621831803cf1cf6a9",
+      "bytes": 2624
+    },
+    "source/OLD110_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD110_ASSERTION_IDENTITY.json",
+      "member": "source/OLD110_ASSERTION_IDENTITY.json",
+      "sha256": "25f9c84df4bb1cffd1ee45aaa191ee07d3e4f5d33c0031c4d55fd0b3d9aa35e3",
+      "bytes": 2862
+    },
+    "source/OLD71_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD71_ASSERTION_IDENTITY.json",
+      "member": "source/OLD71_ASSERTION_IDENTITY.json",
+      "sha256": "7031f1b8490fe9cae7bc1ee7a525f1da3e6e56553e0851bd10af08610c71c112",
+      "bytes": 3042
+    },
+    "source/OLD79_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD79_ASSERTION_IDENTITY.json",
+      "member": "source/OLD79_ASSERTION_IDENTITY.json",
+      "sha256": "0b58d2efcec26ab50716e17a6152fec16f63891a5252b0ca1cecda0e1c18d053",
+      "bytes": 3209
+    },
+    "source/OLD84_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD84_ASSERTION_IDENTITY.json",
+      "member": "source/OLD84_ASSERTION_IDENTITY.json",
+      "sha256": "db45213f4f89af38090e882d6338962e594605d809257c4244a60bd0b81d5c95",
+      "bytes": 2087
+    },
+    "source/OLD90_ASSERTION_IDENTITY.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OLD90_ASSERTION_IDENTITY.json",
+      "member": "source/OLD90_ASSERTION_IDENTITY.json",
+      "sha256": "abf5fcabe39547765683d933e63bb3bd9a38f37d33c7d843b3120f64cb492a61",
+      "bytes": 2453
+    },
+    "source/OWNED_SCOPE_UPDATE.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/OWNED_SCOPE_UPDATE.json",
+      "member": "source/OWNED_SCOPE_UPDATE.json",
+      "sha256": "b308801109e02d64218382e4e3b2091e9af982590bc7e7324b38a43d5f41681a",
+      "bytes": 11596
+    },
+    "source/PLAN.md": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/PLAN.md",
+      "member": "source/PLAN.md",
+      "sha256": "c04c018efef6c2957b9c1cfa92fb3b10a487a1ef8f81a1883f034ba0c1ab845d",
+      "bytes": 1919
+    },
+    "source/SUCCESS48_NODEIDS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/SUCCESS48_NODEIDS.json",
+      "member": "source/SUCCESS48_NODEIDS.json",
+      "sha256": "d75654465b6c6f69464d2d9a01a69c875088cec171dbc0992db2e1dbe367654e",
+      "bytes": 298641
+    },
+    "source/TRACKED_NONINPUT_DATA_STATS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/TRACKED_NONINPUT_DATA_STATS.json",
+      "member": "source/TRACKED_NONINPUT_DATA_STATS.json",
+      "sha256": "44d0a8c4887ce0a9b95c3b0be6469da576899e74659451091b909a696246a6cb",
+      "bytes": 2679092
+    },
+    "source/TRAIN_AUTHORITY_REFS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/TRAIN_AUTHORITY_REFS.json",
+      "member": "source/TRAIN_AUTHORITY_REFS.json",
+      "sha256": "a00d683d59e74c0ecc1f581e53d5ac15bade1b185f98e0d585adc457a333e093",
+      "bytes": 499
+    },
+    "source/check_source.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/check_source.py",
+      "member": "source/check_source.py.txt",
+      "sha256": "58cfbd64f0d96f8922b09a8510ac373cb82f5b12a066ac717b01e32861e6617a",
+      "bytes": 2429
+    },
+    "source/conftest.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/conftest.py",
+      "member": "source/conftest.py.txt",
+      "sha256": "cb6ce9641016e873ec1cdbfcecc8b8d444ead310e90552ddf44ae0a8fb169a03",
+      "bytes": 373
+    },
+    "source/fake_check.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/fake_check.py",
+      "member": "source/fake_check.py.txt",
+      "sha256": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+      "bytes": 3317
+    },
+    "source/full_retry.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/full_retry.py",
+      "member": "source/full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "bytes": 8070
+    },
+    "source/prepare_full.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/prepare_full.py",
+      "member": "source/prepare_full.py.txt",
+      "sha256": "74b37756a56e744062f4ce0b8b76449654e93951564e87c0b2ba9dd5777ec212",
+      "bytes": 41135
+    },
+    "source/test_csv_memory_transport_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_csv_memory_transport_fake.py",
+      "member": "source/test_csv_memory_transport_fake.py.txt",
+      "sha256": "a5737d6c4f5423ac91b0e93b7a9d2c12ad9837396962829ef0fb38129eb9545c",
+      "bytes": 2340
+    },
+    "source/test_fixture_delta_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_fixture_delta_fake.py",
+      "member": "source/test_fixture_delta_fake.py.txt",
+      "sha256": "d35b60a57af038e6fa329506a0613fb1bcab5802a53dc0bbac6ec7540b45e934",
+      "bytes": 3542
+    },
+    "source/test_full49_recipe_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_full49_recipe_fake.py",
+      "member": "source/test_full49_recipe_fake.py.txt",
+      "sha256": "781dac9a89e0b4cab8ef34148bcc486ffe6cad7a4fbcb53d7b0319f25d404117",
+      "bytes": 3074
+    },
+    "source/test_global_rate_transport_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_global_rate_transport_fake.py",
+      "member": "source/test_global_rate_transport_fake.py.txt",
+      "sha256": "0ded9e93c8f28e9870e804e30d8a2b72a173a4e050fd6a6685800c034668a03f",
+      "bytes": 1419
+    },
+    "source/test_known_link_samecase.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_known_link_samecase.py",
+      "member": "source/test_known_link_samecase.py.txt",
+      "sha256": "d9a1d41aff1571b17af27f99eef038808fb3beeeab0deb155088aa366f3454fd",
+      "bytes": 1177
+    },
+    "source/test_legacy_doc49_transport_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_legacy_doc49_transport_fake.py",
+      "member": "source/test_legacy_doc49_transport_fake.py.txt",
+      "sha256": "b6354ddb5f0d9b0b3bc3bff50751d02e9dbbdb0462389c4e0a11fd5cb3054ce3",
+      "bytes": 1691
+    },
+    "source/test_old_raw_transition.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_old_raw_transition.py",
+      "member": "source/test_old_raw_transition.py.txt",
+      "sha256": "e31fa5984f10a44afcaac1cce51ff496f3856c49427baf18fc0518c601669047",
+      "bytes": 1620
+    },
+    "source/test_postintegration_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_postintegration_fake.py",
+      "member": "source/test_postintegration_fake.py.txt",
+      "sha256": "886a3b59ab4a8678e4993da231009281266845308c7c654c35d06adbc8cbaf29",
+      "bytes": 17532
+    },
+    "source/test_prepare_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_prepare_fake.py",
+      "member": "source/test_prepare_fake.py.txt",
+      "sha256": "b934bff2ab601d3c8a32001152a807090f7aac5f48fff51411531cbfec4ccc78",
+      "bytes": 3210
+    },
+    "source/test_scope_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_scope_fake.py",
+      "member": "source/test_scope_fake.py.txt",
+      "sha256": "6bcdf72c70fb4a3504969d44bb45977b1594ae8775b4a34bf9177c6900e3f5dd",
+      "bytes": 2967
+    },
+    "source/test_successful_io_transport_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_successful_io_transport_fake.py",
+      "member": "source/test_successful_io_transport_fake.py.txt",
+      "sha256": "2d20fe11585b403e846fdb78daee362095cca86e337acc303d00aa3aaf116539",
+      "bytes": 2070
+    },
+    "source/test_t003_transport_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_t003_transport_fake.py",
+      "member": "source/test_t003_transport_fake.py.txt",
+      "sha256": "1040ca1a2477b302e03ffa60954d9f4ad372b53367b0905805e94411ab8e4fbb",
+      "bytes": 2987
+    },
+    "source/test_transport_revision_fake.py.txt": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/test_transport_revision_fake.py",
+      "member": "source/test_transport_revision_fake.py.txt",
+      "sha256": "854b537d38fb8c054deeaad47e4ba174b66b0089e8fe29bcd30bbf967edc5126",
+      "bytes": 2119
+    },
+    "run/prelaunch.json": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/prelaunch.json",
+      "member": "run/MANIFEST.json",
+      "sha256": "2a07cbf6ee0a369178f433d42cd1591ec2240953a68ae925bb62930b3baea574",
+      "bytes": 6472789
+    },
+    "run/JOINED_HONEST.log": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/JOINED_HONEST.log",
+      "member": "run/JOINED_HONEST.log",
+      "sha256": "b97052e4c2dafc817200e5f12aef215149398a2f18764c217532144a5df9256d",
+      "bytes": 310138
+    },
+    "run/serial_pereschet/pytest.log": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/serial_pereschet/pytest.log",
+      "member": "run/serial_pereschet/pytest.log",
+      "sha256": "1364330549847175fd88b562b194769452dc628d728705f69e62dcf8a63dbbdf",
+      "bytes": 2580
+    },
+    "run/shard1/pytest.log": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/shard1/pytest.log",
+      "member": "run/shard1/pytest.log",
+      "sha256": "a6e58fd2ab3850cbce0d514ef22d99bc221b105556d0899398acf53dc99e981a",
+      "bytes": 143798
+    },
+    "run/shard2/pytest.log": {
+      "original_path": "/private/tmp/trend49_full_actual_d628/shard2/pytest.log",
+      "member": "run/shard2/pytest.log",
+      "sha256": "0ab5dbc7f43854350cd35bc95243d26bfa4b549fd98e2095d16519c0796ca358",
+      "bytes": 163600
+    },
+    "harness/0_MANIFEST.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/MANIFEST.json",
+      "member": "harness/0_MANIFEST.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+      "bytes": 1655082
+    },
+    "harness/1_TERMINAL.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/TERMINAL.json",
+      "member": "harness/1_TERMINAL.json",
+      "sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209",
+      "bytes": 7934
+    },
+    "harness/2_MANIFEST.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full48/success_3cb72/MANIFEST.json",
+      "member": "harness/2_MANIFEST.json",
+      "sha256": "75bba54ebc4bb02f6a104e25849e85a74b475d740538b9bcdc972e159a956f6e",
+      "bytes": 6418192
+    },
+    "harness/3_TERMINAL.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full48/success_3cb72/TERMINAL.json",
+      "member": "harness/3_TERMINAL.json",
+      "sha256": "2a0beb72f4bad324c59ae5abd8bba589f9525c5406a3f1603730752ed006067a",
+      "bytes": 8387
+    },
+    "harness/4_INVENTORY.json": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/INVENTORY.json",
+      "member": "harness/4_INVENTORY.json",
+      "sha256": "6f4732718e944790ee811acda65f1eb773135f53f554939af808b751dcce25d5",
+      "bytes": 38969
+    },
+    "harness/5_SOURCE_MANIFEST.json": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/SOURCE_MANIFEST.json",
+      "member": "source/SOURCE_MANIFEST.json",
+      "sha256": "997129e55efdde9cc99c24417209818b5c22b3f67e61731f4faebe986d3a2485",
+      "bytes": 9322
+    },
+    "harness/6_ACTUAL_RECEIPT.json": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/checks/9bcba6c5c72045cb974feb32ebaf5770/ACTUAL_RECEIPT.json",
+      "member": "harness/6_ACTUAL_RECEIPT.json",
+      "sha256": "ab6f6e4d00aa15be1d34e915c2c9f3a853cfdb4fd9c7f2e340c6c108d017eb83",
+      "bytes": 1914
+    },
+    "harness/7_collect.log": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/collection/collect.log",
+      "member": "harness/7_collect.log",
+      "sha256": "231b95c5d2d8f1e550dd7ac7a1d08ec878d9b25c806c7171a7e31709c4e56e88",
+      "bytes": 295497
+    },
+    "harness/8_nodeids.json": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/collection/nodeids.json",
+      "member": "harness/8_nodeids.json",
+      "sha256": "1cad75b6207b0c96e88fe7b2ba197efe61dda6fcd897fae8ab93d9e5e287018a",
+      "bytes": 309510
+    },
+    "harness/9_full_retry.py.txt": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/full_retry.py",
+      "member": "source/full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "bytes": 8070
+    },
+    "harness/10_prepare_full.py.txt": {
+      "original_path": "/private/tmp/trend49_full_prepare_rev8/prepare_full.py",
+      "member": "source/prepare_full.py.txt",
+      "sha256": "74b37756a56e744062f4ce0b8b76449654e93951564e87c0b2ba9dd5777ec212",
+      "bytes": 41135
+    },
+    "harness/11_junit.xml": {
+      "original_path": "/tmp/trend48_full_actual_3cb72/serial_pereschet/junit.xml",
+      "member": "harness/11_junit.xml",
+      "sha256": "159b672bdeec6fb9d5fa065661f9fbbee953c57da0a045fd799590c82cbce752",
+      "bytes": 3396
+    },
+    "harness/12_junit.xml": {
+      "original_path": "/tmp/trend48_full_actual_3cb72/shard1/junit.xml",
+      "member": "harness/12_junit.xml",
+      "sha256": "863c0f493aaa0927efa44a39feeef6891d146e601b2a385c9e181b56264bde60",
+      "bytes": 201723
+    },
+    "harness/13_junit.xml": {
+      "original_path": "/tmp/trend48_full_actual_3cb72/shard2/junit.xml",
+      "member": "harness/13_junit.xml",
+      "sha256": "c5cfca8051e7513cdb40cdcdfb776ea5560b3702cc45d68e6a9b765992da7947",
+      "bytes": 188179
+    },
+    "harness/14_FINAL_REVIEW.json": {
+      "original_path": "/tmp/trend49_full_builder_source_peer_rev8/FINAL_REVIEW.json",
+      "member": "harness/14_FINAL_REVIEW.json",
+      "sha256": "c3e65332065dd419e9320c3ac839176e9656e9bc39fdb2a3ea582a26411c12d6",
+      "bytes": 2047
+    },
+    "harness/15_PARENT_CANONICAL116_ATTESTATION.json": {
+      "original_path": "/tmp/trend49_full_execution_prepare_63bf/PARENT_CANONICAL116_ATTESTATION.json",
+      "member": "harness/15_PARENT_CANONICAL116_ATTESTATION.json",
+      "sha256": "e2737f144b7537a8d73601fdf59664f982c7ae65ca3bc638a2a34e7245f23aa5",
+      "bytes": 591
+    },
+    "harness/16_NEXT_FULL_MEASURED_WEIGHT_PROPOSAL.json": {
+      "original_path": "/tmp/trend49_full_execution_prepare_bc38/NEXT_FULL_MEASURED_WEIGHT_PROPOSAL.json",
+      "member": "harness/16_NEXT_FULL_MEASURED_WEIGHT_PROPOSAL.json",
+      "sha256": "e8a9e3e6a48d4f4cdda92e26901483743cb59a5b236ccb61c254a7ef3ff37821",
+      "bytes": 12983
+    },
+    "harness/17_ACTUAL_COLLECTION.json": {
+      "original_path": "/tmp/trend49_full_execution_prepare_d628/ACTUAL_COLLECTION.json",
+      "member": "harness/17_ACTUAL_COLLECTION.json",
+      "sha256": "dfcb2a0ffd37dd58053d6c1aa189ab7cf0acac1c7ae65e12527d117aed24efe1",
+      "bytes": 494
+    },
+    "harness/18_FINAL_FREEZE_APPROVAL_ACTUAL.json": {
+      "original_path": "/tmp/trend49_full_execution_prepare_d628/FINAL_FREEZE_APPROVAL_ACTUAL.json",
+      "member": "harness/18_FINAL_FREEZE_APPROVAL_ACTUAL.json",
+      "sha256": "74405cfbe7a0ac9b1d11d3d8a7e6585c33c3c05471e4b4e64ecee0734774c2db",
+      "bytes": 20916
+    },
+    "harness/19_OWNED_SCOPE_ACTUAL.json": {
+      "original_path": "/tmp/trend49_full_execution_prepare_d628/OWNED_SCOPE_ACTUAL.json",
+      "member": "harness/19_OWNED_SCOPE_ACTUAL.json",
+      "sha256": "f986fb78fe137d6565f3e94a97f934ac6d0895bc921c707211dfb4d534ea7c4a",
+      "bytes": 35111
+    },
+    "harness/20_AUTHORIZED_FIXTURE_METADATA_DELTAS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/AUTHORIZED_FIXTURE_METADATA_DELTAS.json",
+      "member": "source/AUTHORIZED_FIXTURE_METADATA_DELTAS.json",
+      "sha256": "57f33c1f8ccf487d67bd525fd074e59c063bd55d035c001f5587ed0ed3c0f9cd",
+      "bytes": 2165
+    },
+    "harness/21_COMPATIBILITY_DELTAS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/COMPATIBILITY_DELTAS.json",
+      "member": "source/COMPATIBILITY_DELTAS.json",
+      "sha256": "c9dc05d7bfd513ca92008fe72400d604bf8a125bd22ad51df0b079164e42aec8",
+      "bytes": 16414
+    },
+    "harness/22_TRACKED_NONINPUT_DATA_STATS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/TRACKED_NONINPUT_DATA_STATS.json",
+      "member": "source/TRACKED_NONINPUT_DATA_STATS.json",
+      "sha256": "44d0a8c4887ce0a9b95c3b0be6469da576899e74659451091b909a696246a6cb",
+      "bytes": 2679092
+    },
+    "harness/23_TRAIN_AUTHORITY_REFS.json": {
+      "original_path": "/tmp/trend49_full_prepare_rev8/TRAIN_AUTHORITY_REFS.json",
+      "member": "source/TRAIN_AUTHORITY_REFS.json",
+      "sha256": "a00d683d59e74c0ecc1f581e53d5ac15bade1b185f98e0d585adc457a333e093",
+      "bytes": 499
+    },
+    "harness/24_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_binding_prepare/INSTALL_PLAN.json",
+      "member": "harness/24_INSTALL_PLAN.json",
+      "sha256": "7807d86ea02943655d8993f6eb800966dbfcb3f9f21d5487ec46e896bc6e1e28",
+      "bytes": 2364
+    },
+    "harness/25_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_csv_transport/INSTALL_PLAN.json",
+      "member": "harness/25_INSTALL_PLAN.json",
+      "sha256": "5ae43f90feb905421702612aa86fb706d4c9db6f365331a6d04802ffd1ec33d4",
+      "bytes": 5423
+    },
+    "harness/26_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_macro_transport/INSTALL_PLAN.json",
+      "member": "harness/26_INSTALL_PLAN.json",
+      "sha256": "78f70e30113e36411a715d323ea91ca275eb6fc1f19866bf006ee2a437ff136e",
+      "bytes": 5082
+    },
+    "harness/27_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_source_rev1/INSTALL_PLAN.json",
+      "member": "harness/27_INSTALL_PLAN.json",
+      "sha256": "b767601b19eddbaab03d7d56fcbb4b00764769856f1adf0ed7ee0d0b4b54f8ed",
+      "bytes": 702
+    },
+    "harness/28_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_source_rev2/transport/INSTALL_PLAN.json",
+      "member": "harness/28_INSTALL_PLAN.json",
+      "sha256": "3517d3a91850c4ea35e0e906ccd8c068678c019d9e39a42dde9f5eca641701d5",
+      "bytes": 1880
+    },
+    "harness/29_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_source_rev4/transport/INSTALL_PLAN.json",
+      "member": "harness/29_INSTALL_PLAN.json",
+      "sha256": "a36d9e956941ec86e7fe6c0c721e8d63311b9954dd68a63d53d8dde05e013eb3",
+      "bytes": 1903
+    },
+    "harness/30_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_genuine_t003_transport/INSTALL_PLAN.json",
+      "member": "harness/30_INSTALL_PLAN.json",
+      "sha256": "a146ad690fd63ee66b1694f09539e88616e789200691ca500422c3f05e43378e",
+      "bytes": 3829
+    },
+    "harness/31_ACTUAL_GENUINE_PROCESS.json": {
+      "original_path": "/tmp/trend49_historical_genuine6_before_copy_fix/ACTUAL_GENUINE_PROCESS.json",
+      "member": "harness/31_ACTUAL_GENUINE_PROCESS.json",
+      "sha256": "d7aaf2f0de3a8f963214b8d6ca8cad670e231cd30b9a722dacde5e6d404e79b0",
+      "bytes": 1981840
+    },
+    "harness/32_HISTORICAL_MANIFEST.json": {
+      "original_path": "/tmp/trend49_historical_genuine6_before_copy_fix/HISTORICAL_MANIFEST.json",
+      "member": "harness/32_HISTORICAL_MANIFEST.json",
+      "sha256": "b056f165e5ec375aaf4b194fa0f576209dda6a13215ecc0188a0af7cc118caef",
+      "bytes": 858
+    },
+    "harness/33_junit.xml": {
+      "original_path": "/tmp/trend49_historical_genuine6_before_copy_fix/junit.xml",
+      "member": "harness/33_junit.xml",
+      "sha256": "dd3c2abaaa111495c1ca45bc8dc309224b243bcda2aeb3091ab1c934a86fd7c7",
+      "bytes": 398
+    },
+    "harness/34_pytest.log": {
+      "original_path": "/tmp/trend49_historical_genuine6_before_copy_fix/pytest.log",
+      "member": "harness/34_pytest.log",
+      "sha256": "4d1f071b0863e87ac6d5b6a6492a2114c4d602cad0256e97495fb96c300431f2",
+      "bytes": 242
+    },
+    "harness/35_result.json": {
+      "original_path": "/tmp/trend49_independent_SOURCE_rev1/result.json",
+      "member": "harness/35_result.json",
+      "sha256": "f7c35ceb1358e418dfc1767554d6d482ad426a277a5bba6b27d26638dbde6bbd",
+      "bytes": 8777108
+    },
+    "harness/36_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_legacy48_bridge_source/INSTALL_PLAN.json",
+      "member": "harness/36_INSTALL_PLAN.json",
+      "sha256": "f56ac0b7cc0f4259d365d17df25ffb9c682263793033215c4af995df66f9a287",
+      "bytes": 2523
+    },
+    "harness/37_FINAL_REVIEW.json": {
+      "original_path": "/tmp/trend49_legacy_doc49_fix_peer/FINAL_REVIEW.json",
+      "member": "harness/37_FINAL_REVIEW.json",
+      "sha256": "9944b6cc22c31be553f4082fd38fe8afd3b2d7770e35f0d440b73445c8b97f5f",
+      "bytes": 1746
+    },
+    "harness/38_INSTALL_PLAN.json": {
+      "original_path": "/tmp/trend49_legacy_doc49_transport/INSTALL_PLAN.json",
+      "member": "harness/38_INSTALL_PLAN.json",
+      "sha256": "765bf2c99c1d86270d64eec8167bd36c4ab5efe41cffa6ca7b21df1bbad5bfef",
+      "bytes": 3831
+    },
+    "harness/39_REP12_ACTUAL.json": {
+      "original_path": "/tmp/trend49_legacy_doc49_transport/REP12_ACTUAL.json",
+      "member": "harness/39_REP12_ACTUAL.json",
+      "sha256": "0e645277417f1be6348af3b587cc122387f22686fab5f1ebaf9a022548f46c7c",
+      "bytes": 461
+    },
+    "harness/40_REP17_ACTUAL.json": {
+      "original_path": "/tmp/trend49_legacy_doc49_transport/REP17_ACTUAL.json",
+      "member": "harness/40_REP17_ACTUAL.json",
+      "sha256": "5bf02a3a9b01b9e90acea9a4d1b3b6e158c8922d001752534695b1b03b570729",
+      "bytes": 667
+    },
+    "harness/41_ACTUAL_REFRESH4.json": {
+      "original_path": "/tmp/trend49_refresh4_actual_63bf/ACTUAL_REFRESH4.json",
+      "member": "harness/41_ACTUAL_REFRESH4.json",
+      "sha256": "3a1a878b327a0e64d6c2e228449cfa20e9fbd0304a32565f167fad2f07d3e39b",
+      "bytes": 1216
+    },
+    "harness/42_OUTPUT_DOCS_PLAN.json": {
+      "original_path": "/tmp/trend49_refresh4_actual_63bf/OUTPUT_DOCS_PLAN.json",
+      "member": "harness/42_OUTPUT_DOCS_PLAN.json",
+      "sha256": "e4d5a4ea0e77f47d513ef3dce307cf3174035e0befa18fcab6829a96165accf5",
+      "bytes": 1893
+    },
+    "harness/43_ACTUAL_REFRESH4.json": {
+      "original_path": "/tmp/trend49_refresh4_parent_63bf/ACTUAL_REFRESH4.json",
+      "member": "harness/43_ACTUAL_REFRESH4.json",
+      "sha256": "c437622cec8c6774967762a9670580549df151e279bb6b9b41a77e3a34880cc4",
+      "bytes": 1214
+    },
+    "harness/44_terminal_state.json": {
+      "original_path": "/tmp/trend49_run/terminal_state.json",
+      "member": "harness/44_terminal_state.json",
+      "sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2",
+      "bytes": 956
+    },
+    "harness/45_PLAN.json": {
+      "original_path": "/tmp/trend49_train_integration_prepare_rev4/PLAN.json",
+      "member": "harness/45_PLAN.json",
+      "sha256": "fdce2c31266bdc742d09451560f7f006ead2ba20ecd08a87cf2104fa149e712d",
+      "bytes": 31975
+    },
+    "harness/46_MANIFEST.json": {
+      "original_path": "/tmp/trend49_train_runtime_source/MANIFEST.json",
+      "member": "harness/46_MANIFEST.json",
+      "sha256": "45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61",
+      "bytes": 1214875
+    },
+    "parent/ACTUAL_PARENT_RECEIPT.json": {
+      "original_path": "/private/tmp/trend49_full_execution_prepare_d628/ACTUAL_FULL_PROCESS_COMPLETED.json",
+      "member": "parent/ACTUAL_PARENT_RECEIPT.json",
+      "sha256": "7d25102e7058492dd85b9d33c889d4199d344d6da62349586640b51198e2de79",
+      "bytes": 1205
+    },
+    "audit/ACTUAL_POSTFULL_AUDIT.json": {
+      "original_path": "/private/tmp/trend49_full_actual_independent_audit_rev1/AUDIT.json",
+      "member": "audit/ACTUAL_POSTFULL_AUDIT.json",
+      "sha256": "213c1501ff3d8dfc74788d804162d47bbb5f431c6c2959411e10d29e08656137",
+      "bytes": 3774
+    }
+  },
+  "parent_receipt": {
+    "path": "/private/tmp/trend49_full_execution_prepare_d628/ACTUAL_FULL_PROCESS_COMPLETED.json",
+    "sha256": "7d25102e7058492dd85b9d33c889d4199d344d6da62349586640b51198e2de79"
+  },
+  "independent_audit": {
+    "path": "/private/tmp/trend49_full_actual_independent_audit_rev1/AUDIT.json",
+    "sha256": "213c1501ff3d8dfc74788d804162d47bbb5f431c6c2959411e10d29e08656137"
+  },
+  "audit_interpretation": "Opaque supplied actual reference; exporter does not invent an unknown audit schema or verdict.",
+  "prior_failed_genuine_preserved_separately": true,
+  "ROOT_writes": false,
+  "market_or_native_payloads_copied": false,
+  "public_or_MAIN_run": false
+}

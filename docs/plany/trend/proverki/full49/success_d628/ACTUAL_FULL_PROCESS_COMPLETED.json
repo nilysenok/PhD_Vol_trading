@@ -1,0 +1,32 @@
+{
+  "status": "DELEGATED_ACTUAL_FULL49_PROCESS_COMPLETED_ZERO",
+  "actual_executor": "/root/architect_continuation under /root explicit delegated GO",
+  "actual_parent_session": 77868,
+  "actual_exit_code": 0,
+  "actual_tool_chunk": "678d00",
+  "actual_returncodes": [
+    0,
+    0,
+    0
+  ],
+  "HEAD": "d62842339438d50ebb31da6d0493b4577254fa29",
+  "ROOT_clean_after": true,
+  "terminal_path": "/tmp/trend49_full_actual_d628/TERMINAL.json",
+  "terminal_sha256": "960902c67c46eca6e86d9e47bbee67f5e40d39ef403011a92ea2abaebef11187",
+  "manifest_path": "/tmp/trend49_full_prepare_rev8/MANIFEST.json",
+  "manifest_sha256": "2a07cbf6ee0a369178f433d42cd1591ec2240953a68ae925bb62930b3baea574",
+  "source_manifest_sha256": "997129e55efdde9cc99c24417209818b5c22b3f67e61731f4faebe986d3a2485",
+  "passed": 2774,
+  "skipped": 4,
+  "total_unique_tests": 2778,
+  "files": 125,
+  "wall_seconds": 4154.684229850769,
+  "full_guard_after_source_data_tests_exact": true,
+  "known_link_before": true,
+  "known_link_after": true,
+  "known_link_target_followed": false,
+  "public49_opened": false,
+  "genuine49_ordinary_node_actual_passed": true,
+  "independent_after_audit": "PENDING",
+  "TMP_free_bytes_after": 74830114816
+}
