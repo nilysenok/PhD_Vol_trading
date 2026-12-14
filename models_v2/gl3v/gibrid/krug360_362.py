@@ -105,6 +105,14 @@ def freeze(check):
     save(PATH,json.dumps(data,indent=2,allow_nan=False)+'\n',check)
 
 
+def log_steps(t):
+    x = np.log(t[:,1:]/t[:,:-1])
+    # При точном равенстве итогов исключаем ложный ненулевой сигнал округления.
+    same = t[:,3]==t[:,0]
+    x[same,2] = -(x[same,0]+x[same,1])
+    return x
+
+
 def calculate(base,period,h,n):
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
@@ -112,7 +120,7 @@ def calculate(base,period,h,n):
     key = 'T2019' if period=='T2019' else 'full'
     item = json.loads(PATH.read_text())[key][str(h)][str(n)]
     t = paths(q,item['table'])
-    x = np.log(t[:,1:]/t[:,:-1]) if item['active'] else np.zeros((len(p),3))
+    x = log_steps(t) if item['active'] else np.zeros((len(p),3))
     u = x.sum(axis=1).clip(-np.log(2),np.log(2))
     result = {}
     for name,a in trust(q,u).items():
