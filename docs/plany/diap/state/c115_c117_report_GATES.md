@@ -23,3 +23,8 @@ f4896dafa63d8d7a954f9adb5d54236259c8aa2463452e8e465c0d8b27b95bd5  krugi/c116_rep
 
 G4 PASS. Д-188 и PEREDACHA, 52 попытки, исходные V не открывались,
 ширина и ссылки проверены. Учёт 9309/10927.
+
+Дополнение R39 Д-192, исходные SHA до дополнения выше.
+edcf437d3e6b23c7d85e7242b9dda3dc7ad25592b094c02614d789051e779dde  krugi/c117_report.md
+f0b0ff897a8c5ade865a876b40cc27491a1cd6f4d8a8e29ef93cb0a6cacec491  cel/otchet_C115_C117.md
+9796df9d6ed071615f00f19d51be51019da96bab355bca570a999f5b5b7fdfae  state/reference39_c117.json
