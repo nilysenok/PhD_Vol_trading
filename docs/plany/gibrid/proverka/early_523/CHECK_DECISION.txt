@@ -1,0 +1,29 @@
+PASS C=H522_P5 before mixture in all blocks
+5 1 T2019 inner 2 / 12 outer False
+5 1 full inner 0 / 4 outer False
+K526.20 5 1 False
+5 5 T2019 inner 5 / 12 outer False
+5 5 full inner 1 / 4 outer True
+K526.20 5 5 False
+5 22 T2019 inner 6 / 12 outer True
+5 22 full inner 1 / 4 outer True
+K526.20 5 22 False
+22 1 T2019 inner 2 / 12 outer False
+22 1 full inner 1 / 4 outer False
+K526.20 22 1 False
+22 5 T2019 inner 3 / 12 outer False
+22 5 full inner 0 / 4 outer False
+K526.20 22 5 False
+22 22 T2019 inner 4 / 12 outer False
+22 22 full inner 0 / 4 outer True
+K526.20 22 22 False
+63 1 T2019 inner 3 / 12 outer False
+63 1 full inner 0 / 4 outer False
+K526.20 63 1 False
+63 5 T2019 inner 4 / 12 outer False
+63 5 full inner 1 / 4 outer True
+K526.20 63 5 False
+63 22 T2019 inner 5 / 12 outer False
+63 22 full inner 2 / 4 outer True
+K526.20 63 22 False
+PASS K526.17, counts and zeros
