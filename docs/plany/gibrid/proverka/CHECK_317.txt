@@ -1,0 +1,17 @@
+PASS 317 full 1
+PASS 317 T2019 1
+PASS 317 extended 1
+PASS 317 full 5
+PASS 317 T2019 5
+PASS 317 extended 5
+PASS 317 full 22
+PASS 317 T2019 22
+PASS 317 extended 22
+317 36 registered metrics; 18 opening rows: PASS
+317 15040860 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+317 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+317 h1 RMSE compared with all3 original108 rows on identical keys PASS
+317 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+317 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+317 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 317 normal,prob,sizeJ mean_abs and symmetric sum
