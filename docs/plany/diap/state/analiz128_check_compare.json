@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "DD": 816,
+    "books": 576,
+    "counts": 698,
+    "daily": 60,
+    "effects": 2521,
+    "exposed": 12,
+    "features": 1320,
+    "gate": 61,
+    "pairs": 330,
+    "published": 96,
+    "sync": 24,
+    "top5": 12
+  },
+  "inputs": {
+    "analiz128_author_01/analysis.json": "32967d1e4c003236b2907c123a3bee745d9a2004eb42679d0c7109762f1272bb",
+    "analiz128_check.json": "98f860f7fe7e78d7f2b287968bdb002aca71200b0d0cc9e4b421f614910189ef",
+    "analiz128_check_details.json": "d4a150d0df2e285159f376409a045dcb2ac83e69deac677973383c839d24532d"
+  },
+  "max_delta": {
+    "DD": 2.7755575615628914e-17,
+    "books": 8.881784197001252e-16,
+    "daily": 1.3877787807814457e-17,
+    "effects": 7.549516567451064e-15,
+    "features": 3.9968028886505635e-15,
+    "pairs": 4.440892098500626e-16,
+    "published": 2.6645352591003757e-15,
+    "sync": 4.440892098500626e-16,
+    "top5": 8.881784197001252e-16
+  },
+  "status": "PASS",
+  "total": 6526,
+  "zero_slices": 57
+}

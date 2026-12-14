@@ -14,3 +14,12 @@ G2 PASS python3 -m pytest -q tests/diap/test_analiz128.py 7 PASS.
 у S5-1 против LOSS 17, SAME 17. У S5-2 против REVERSE 54,
 NEUTRAL 52. У S6-1 BOTH 34, NARROW 1. Это сгенерированные
 наблюдения, к фактическому охвату R отношения не имеют.
+
+G3 PASS один проход по сохранённому на каждой стороне.
+python3 docs/plany/diap/krugi/analiz128_author.py --out docs/plany/diap/state/analiz128_author_01
+SHA256 32967d1e4c003236b2907c123a3bee745d9a2004eb42679d0c7109762f1272bb.
+G4 PASS python3 docs/plany/diap/krugi/analiz128_verify.py
+12 книг, 11 пар, 3635 числовых проверок. Вторая сверка 6526 полей
+с поимёнными списками, 57 пустых категорий представлены нулями.
+Обе максимум 7,55×10⁻¹⁵. Автономные решения 0/3.
+Отчёт krugi/c128_report.md, таблицы и карта обновлены.
