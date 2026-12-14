@@ -1,0 +1,41 @@
+validation base max 1.1102230246251565e-16
+validation model max 4.440892098500626e-16
+validation delta max 2.992397996059992e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 1.1102230246251565e-16
+PASS 162 validation
+PASS 306 diagnostics
+decomposition market max 1.1102230246251565e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+transitions q max 0.0
+transitions p max 1.1102230246251565e-16
+transitions direct max 0.0
+transitions brier0 max 0.0
+transitions brier max 1.1102230246251565e-16
+transitions brier_dir max 0.0
+transitions loss_dir max 1.1102230246251565e-16
+transitions cost max 8.192502665843593e-18
+PASS 18 transitions
+PASS 18 independent direct controls
+T2019 1 5 external False quarters 4 12
+T2019 1 22 external False quarters 3 12
+T2019 1 63 external False quarters 4 12
+T2019 5 5 external False quarters 3 12
+T2019 5 22 external False quarters 2 12
+T2019 5 63 external True quarters 4 12
+T2019 22 5 external True quarters 2 12
+T2019 22 22 external True quarters 2 12
+T2019 22 63 external True quarters 2 12
+full 1 5 external True quarters 1 4
+full 1 22 external True quarters 1 4
+full 1 63 external False quarters 2 4
+full 5 5 external True quarters 1 4
+full 5 22 external True quarters 0 4
+full 5 63 external False quarters 0 4
+full 22 5 external False quarters 0 4
+full 22 22 external False quarters 0 4
+full 22 63 external False quarters 1 4
+p20 accepted set()

@@ -1,0 +1,15 @@
+test_control_and_queries (test_krug538.Checks) ... ok
+test_formula_and_retention (test_krug538.Checks) ... ok
+test_pairs_and_slots (test_krug538.Checks) ... ok
+test_query_causality_and_no_fallback (test_krug538.Checks) ... ok
+test_scaling_and_prefix (test_krug538.Checks) ... ok
+test_chain (__main__.Markov) ... ok
+test_codes (__main__.Markov) ... ok
+test_lag (__main__.Markov) ... ok
+test_prefix (__main__.Markov) ... ok
+test_scale (__main__.Markov) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.781s
+
+OK

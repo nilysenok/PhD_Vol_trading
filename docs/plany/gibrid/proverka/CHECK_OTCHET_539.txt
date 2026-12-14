@@ -1,0 +1,9 @@
+PASS inner comparisons and H530_P22
+PASS DEEP/D0
+pravilo
+H539_P5     0.391451
+H539_P22    0.391451
+H539_P63    0.391451
+dtype: float64
+JOINT P5 loss reduction, lower bound: 0.0288122987940304 0.36263907499835596
+PASS JOINT and direction
