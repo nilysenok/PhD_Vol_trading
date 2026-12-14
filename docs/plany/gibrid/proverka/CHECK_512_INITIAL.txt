@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug512.py", line 148, in <module>
+    q=argparse.ArgumentParser();q.add_argument('--approved',action='store_true');args=q.parse_args();APPROVED=args.approved;audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug512.py", line 143, in audit
+    gate();metrics.audit(512,predict=forecasts,rules=RULES,extra_columns=(BASE,'x1','x2','x3','b1','b2','b3','B'));core.binding.RULES[512]=RULES;core.binding.retained_baseline(512);metrics.old.rmse_comparison(512)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug512.py", line 22, in gate
+    assert APPROVED and (ROOT/'krug_512/REZ.csv').is_file()
+AssertionError

@@ -1,0 +1,14 @@
+test_anti_causal (__main__.Synthetic) ... ok
+test_exact_split (__main__.Synthetic) ... ok
+test_history (__main__.Synthetic) ... ok
+test_lag_and_gap (__main__.Synthetic) ... ok
+test_nesting (__main__.Synthetic) ... ok
+test_no_overnight (__main__.Synthetic) ... ok
+test_off_grid_and_duplicates (__main__.Synthetic) ... ok
+test_weak_residual (__main__.Synthetic) ... ok
+test_zero_market (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.028s
+
+OK

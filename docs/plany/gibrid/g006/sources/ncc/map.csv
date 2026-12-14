@@ -1,0 +1,9 @@
+ncc_id,ncc_display,moex_url,moex_display,moex_evidence,equity_match,market_floor_pct,period,version_known,eligible
+1051,2014-08-20,,,unverified,SIBN NLMK,,2014-08-20/2014-08-27,no,no
+2101,2015-10-05,https://www.moex.com/n10999,2015-10-05T16:18,web,NLMK,,2015-10-08/2015-10-13,no,no
+2481,2016-11-09,https://www.moex.com/n14276,2016-11-09T17:27,indexed,PHST,60>100 70>100 80>100,2016-11-15/?,no,no
+2800,2017-12-15,https://www.moex.com/n18052?nt=114,2017-12-15T22:13,indexed,TATN,16>20 23>27 36>40,2017-12-20/2017-12-22,no,no
+2800,2017-12-15,https://www.moex.com/n18052?nt=114,2017-12-15T22:13,indexed,TATNP,35>39 49>53 78>82,2017-12-20/2017-12-22,no,no
+3078,2018-07-09,https://www.moex.com/n20176?nt=122,2018-07-06T17:07,indexed,GMKN,17>21 21>25 28>32,2018-07-13/2018-07-17,no,no
+3078,2018-07-09,https://www.moex.com/n20176?nt=122,2018-07-06T17:07,indexed,FEES,21>27 30>36 47>53,2018-07-16/2018-07-18,no,no
+6707,2019-06-04,https://www.moex.com/n23832?nt=122,2019-06-03T17:33,web,MAGN,17>20 23>26 34>37,2019-06-07/2019-06-11,no,no
