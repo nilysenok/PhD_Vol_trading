@@ -1,0 +1,12 @@
+test_archive_presence_is_current_information (__main__.Tests) ... ok
+test_calendar_and_exclusion (__main__.Tests) ... ok
+test_causality_and_maturity (__main__.Tests) ... ok
+test_lead_equation (__main__.Tests) ... ok
+test_profile_sign_and_gaps (__main__.Tests) ... ok
+test_ridge (__main__.Tests) ... ok
+test_zero_and_alignment (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.823s
+
+OK

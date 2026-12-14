@@ -1,0 +1,31 @@
+test_calendar_and_exclusion (__main__.Tests) ... ok
+test_causality_and_maturity (__main__.Tests) ... ERROR
+test_lead_equation (__main__.Tests) ... ok
+test_profile_sign_and_gaps (__main__.Tests) ... ok
+test_ridge (__main__.Tests) ... ok
+test_zero_and_alignment (__main__.Tests) ... ok
+
+======================================================================
+ERROR: test_causality_and_maturity (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug532.py", line 123, in test_causality_and_maturity
+    v=run(raw,pp)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug532.py", line 112, in run
+    p=m.attach(x,m.control.pairs(x))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug532.py", line 122, in attach
+    result=prior.prior.attach(raw,query)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug530.py", line 84, in attach
+    m[ix]=p[FLOW].to_numpy()[stop[take]-1]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 4119, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 6264, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['P5', 'P63'] not in index"
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.211s
+
+FAILED (errors=1)

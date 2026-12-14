@@ -1,0 +1,2 @@
+PASS all 8 support cells and complete gates 0/149; preliminary causal forecast discrepancy kept without calculating new evaluation metrics
+Source columns: only filtered S01 ticker,date,rv and S02 timestamp,open,high,low,close,volume. Max allowed source date 2026-02-03.
