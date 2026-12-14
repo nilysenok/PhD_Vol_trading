@@ -12,7 +12,7 @@ from .krug150_152 import sums
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_split502.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_split502.py','tests/gl3v_gibrid/test_transfer503.py'],check=True)
 
 
 def breadth(p,period):
@@ -75,6 +75,9 @@ def calculate(base,period,h,n):
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
     if n==502:
         return split(p,target(p),*breadth(p,period))
+    if n==503:
+        from .transfer503 import triggers,predict
+        return predict(p,triggers(p,raw(ENDS[period])))
     raise ValueError(n)
 
 

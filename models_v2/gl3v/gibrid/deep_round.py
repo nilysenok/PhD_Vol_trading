@@ -61,9 +61,9 @@ def complement(p,loss0,changes):
     gain = (-changes).clip(lower=0)
     count = gain.gt(0).sum(axis=1)
     corr = changes.groupby(p.date).sum().corr()
-    return dict(any_win=count.gt(0).sum(),all_win=count.eq(3).sum(),
+    return dict(any_win=count.gt(0).sum(),all_win=count.eq(changes.shape[1]).sum(),
                 ceiling=loss0[count.gt(0)].sum(),oracle=gain.max(axis=1).sum(),
-                **{f'c{i+1}{j+1}':corr.iloc[i,j] for i,j in combinations(range(3),2)})
+                **{f'c{i+1}{j+1}':corr.iloc[i,j] for i,j in combinations(range(changes.shape[1]),2)})
 
 
 def analysis(n):
@@ -85,10 +85,15 @@ def analysis(n):
                         extra.update(zip(['mean'+s,'lrv'+s,'dm'+s],dm(r,rule,h)))
                 rows.append(dict(**meta,**v.sum().to_dict(),rmse0=np.sqrt((e0**2).mean()),
                                  rmse=np.sqrt((e**2).mean()),mae0=e0.mean(),mae=e.mean(),**extra))
-                if n%3==2:
+                if n%3==2 and n!=503:
                     diffs = [contributions(p,forecast(i,k,period,h,p))[0].dq for i in (n-2,n-1)]
                     joint.append(dict(k=k,period=period,h=h,
                              **complement(p,loss0,pd.concat(diffs+[v.dq],axis=1))))
+            if n==503:
+                pieces = [pd.concat([contributions(p,forecast(i,k,period,h,p))[0].dq
+                                     for k in K],axis=1) for i in [502,503]]
+                for label,changes in zip([502,503,0],pieces+[pd.concat(pieces,axis=1)]):
+                    joint.append(dict(k=label,period=period,h=h,**complement(p,loss0,changes)))
     return pd.DataFrame(rows),pd.concat(groups,ignore_index=True),pd.DataFrame(joint)
 
 
