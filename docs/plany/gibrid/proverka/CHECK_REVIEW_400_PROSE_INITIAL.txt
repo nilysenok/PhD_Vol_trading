@@ -1,0 +1,9 @@
+PASS prose shares and ideal paper multiplier residual 1
+PASS prose shares and ideal paper multiplier residual 5
+PASS prose shares and ideal paper multiplier residual 22
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review400_prose.py", line 22, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/review400_prose.py", line 20, in audit
+    assert g[['x1','x2','x3']].sum(axis=1).iloc[0]==8
+AssertionError

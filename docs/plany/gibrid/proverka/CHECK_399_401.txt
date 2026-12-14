@@ -1,0 +1,54 @@
+PASS 399 full 1
+PASS 399 T2019 1
+PASS 399 extended 1
+PASS 399 full 5
+PASS 399 T2019 5
+PASS 399 extended 5
+PASS 399 full 22
+PASS 399 T2019 22
+PASS 399 extended 22
+399 36 registered metrics; 18 opening rows: PASS
+399 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+399 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+399 h1 RMSE compared with all3 original108 rows on identical keys PASS
+399 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+399 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+399 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 399
+PASS independent coverage, explicit zeros 399
+PASS 400 full 1
+PASS 400 T2019 1
+PASS 400 extended 1
+PASS 400 full 5
+PASS 400 T2019 5
+PASS 400 extended 5
+PASS 400 full 22
+PASS 400 T2019 22
+PASS 400 extended 22
+400 36 registered metrics; 18 opening rows: PASS
+400 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+400 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+400 h1 RMSE compared with all3 original108 rows on identical keys PASS
+400 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+400 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+400 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 400
+PASS independent coverage, explicit zeros 400
+PASS 401 full 1
+PASS 401 T2019 1
+PASS 401 extended 1
+PASS 401 full 5
+PASS 401 T2019 5
+PASS 401 extended 5
+PASS 401 full 22
+PASS 401 T2019 22
+PASS 401 extended 22
+401 36 registered metrics; 18 opening rows: PASS
+401 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+401 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+401 h1 RMSE compared with all3 original108 rows on identical keys PASS
+401 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+401 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+401 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 401
+PASS independent coverage, explicit zeros 401

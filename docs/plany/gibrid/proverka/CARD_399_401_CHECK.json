@@ -1,0 +1,9 @@
+{
+  "card_commit": "c3aa0edba70bbddb73c2553236e4b83cf2e37c95",
+  "files": {
+    "docs/plany/gibrid/kartochki/K402_404_krugi399_401.md": "6a49034670731f31f9a2a39e82e377419db9f4db92753a0d6a212abb6e9e5ba8",
+    "docs/plany/gibrid/proverka/TEXT_PLAN_AUDIT.csv": "b19cd586670761a029275040a76090f6ecd6b3120d563f9668e0b97e211dbfac",
+    "docs/plany/gibrid/proverka/TEXT_PLAN_AUDIT_MANIFEST.csv": "e42def50fedd183d36f4d5590893599ccb57dfc97183ebdc9107723aa9d5ee11"
+  },
+  "gate": "Root and kodir admitted before evaluation; each REZ and CHANNELS exists; test5PASS before evaluation"
+}

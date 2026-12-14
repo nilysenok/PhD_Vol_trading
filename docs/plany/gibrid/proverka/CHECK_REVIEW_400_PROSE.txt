@@ -1,0 +1,4 @@
+PASS prose shares and ideal paper multiplier residual 1
+PASS prose shares and ideal paper multiplier residual 5
+PASS prose shares and ideal paper multiplier residual 22
+PASS archive counts and recorded channel incidence; no new forecasts, literature not rechecked

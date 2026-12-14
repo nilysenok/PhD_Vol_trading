@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi399_401.py", line 117, in <module>
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('n',nargs='*',type=int,choices=RULES);p.add_argument('--approved',action='store_true');p.add_argument('--no-benchmarks',action='store_true');a=p.parse_args();APPROVED=a.approved;assert APPROVED
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 1818, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 1851, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 2063, in _parse_known_args
+    stop_index = consume_positionals(start_index)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 2019, in consume_positionals
+    take_action(action, args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 1912, in take_action
+    argument_values = self._get_values(action, argument_strings)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 2438, in _get_values
+    self._check_value(action, value)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/argparse.py", line 2496, in _check_value
+    if action.choices is not None and value not in action.choices:
+TypeError: unhashable type: 'list'
