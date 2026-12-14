@@ -16,7 +16,7 @@ TOL = 1.e-12
 
 def preflight():
     order.preflight()
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_arrival549.py','tests/gl3v_gibrid/test_assign550.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_arrival549.py','tests/gl3v_gibrid/test_assign550.py','tests/gl3v_gibrid/test_timing551.py'],check=True)
 
 
 def incoming(d,o,m):

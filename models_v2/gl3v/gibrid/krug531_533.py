@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==551:
+        from . import timing551
+        return timing551
     if n==550:
         from . import assign550
         return assign550
