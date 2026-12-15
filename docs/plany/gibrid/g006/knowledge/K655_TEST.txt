@@ -1,0 +1,96 @@
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_exposure _________________________________
+
+    def test_exposure():
+        names,panel,d,rv = build()
+        days = d[160:260]
+>       x,u,net,meta = proj.extract(d,rv,names,days,days[0],22)
+
+tests/gl3v_gibrid/test_queue652.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue652.py:40: in extract
+    np.testing.assert_array_equal(features[:n],first)
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([[[ 0.19221063, -0.16805016, -0.04623742, ...,  1.        ,
+          1.        ,  1.  ...  1.        ],
+        [-0.36649723,  0.22075382, -0.04623742, ...,  1.        ,
+          1.        ,  1.        ]]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 213 / 1054 (20.2%)
+E           Max absolute difference among violations: 6.9388939e-18
+E           Max relative difference among violations: 3.38749042e-14
+E            ACTUAL: array([[[ 0.192211, -0.16805 , -0.046237, ...,  1.      ,  1.      ,
+E                     1.      ],
+E                   [-0.285783, -0.041959, -0.046237, ...,  1.      ,  1.      ,...
+E            DESIRED: array([[[ 0.192211, -0.16805 , -0.046237, ...,  1.      ,  1.      ,
+E                     1.      ],
+E                   [-0.285783, -0.041959, -0.046237, ...,  1.      ,  1.      ,...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+_________________________________ test_branch __________________________________
+
+    def test_branch():
+        names,panel,axis,raw = build()
+        symbols = {}
+        rng = np.random.default_rng(621)
+        for block in run.blocks(2016):
+            cut,end = np.datetime64(block.start_time,'D'),np.datetime64(block.end_time,'D')
+            dates = axis[(axis>=cut)&(axis<=end)]
+            for h in run.f.H:
+                xp = np.exp(rng.normal(0.,.1,(len(dates),17)))
+                b = rng.normal(0.,.2,xp.shape)
+                symbols['full',h,str(block)] = dict(B=xp*.94,XP=xp,T=xp*np.exp(b),
+                    P=xp*np.exp(.5*b),OR=xp*np.exp(.4*b))
+        out,buf = defaultdict(list),io.BytesIO()
+>       run.branch('full',2016,panel,axis,raw,symbols,out,buf,io.BytesIO())
+
+tests/gl3v_gibrid/test_queue652.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen652.py:89: in branch
+    features,aligned,net,meta = g.extract(axis,raw,names,days,cut,h)
+models_v2/gl3v/gibrid/queue652.py:40: in extract
+    np.testing.assert_array_equal(features[:n],first)
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([[[-0.09129257, -0.27216499,  0.06428291, ...,  1.        ,
+          1.        ,  1.  ...  1.        ],
+        [-0.12223203,  0.42784538,  0.06428291, ...,  1.        ,
+          1.        ,  1.        ]]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 257 / 1054 (24.4%)
+E           Max absolute difference among violations: 3.46944695e-18
+E           Max relative difference among violations: 5.5771128e-15
+E            ACTUAL: array([[[-0.091293, -0.272165,  0.064283, ...,  1.      ,  1.      ,
+E                     1.      ],
+E                   [-0.317003,  0.103789,  0.064283, ...,  1.      ,  1.      ,...
+E            DESIRED: array([[[-0.091293, -0.272165,  0.064283, ...,  1.      ,  1.      ,
+E                     1.      ],
+E                   [-0.317003,  0.103789,  0.064283, ...,  1.      ,  1.      ,...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue652.py::test_exposure - AssertionError: 
+FAILED tests/gl3v_gibrid/test_queue652.py::test_branch - AssertionError: 
+2 failed, 5 passed in 0.80s
