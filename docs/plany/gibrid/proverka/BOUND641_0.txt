@@ -1,0 +1,38 @@
+kktmax 1.942890293094024e-15 bound 0 identified 864 clip 16
+gain and sorting 1.3561602981749737e-17 3.7947076036992655e-19
+gain and sorting 2.574980159653073e-19 7.589415207398531e-19
+prior dates PASS
+prior coverage PASS
+prior features PASS
+prior support PASS
+own opened PASS
+own features PASS
+own support PASS
+own bars PASS
+own input PASS
+calendar and mass PASS 25670 0.0
+max_sum 1.8214596497756474e-16
+members 4530 small 354
+date split PASS 2.168404344971009e-19
+date split PASS 3.2526065174565133e-19
+all weights, contraction PASS 1.1917550279960665e-15
+      clipped  reduced
+rule                  
+AC          0        0
+AE          0        0
+AG          0        0
+AL          0        0
+AR          0        0
+AU          0        0
+DC          0        0
+DE          0        0
+DG          0        0
+DL          0        0
+DR          0        0
+DU          0        0
+HC          0        0
+HE          0        0
+HG         16        4
+HL          0        0
+HR          0        0
+HU          0        0

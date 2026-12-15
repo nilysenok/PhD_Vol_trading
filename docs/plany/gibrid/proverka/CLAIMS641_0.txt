@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims641.py", line 1, in <module>
+    check(delta,[[4.09,14.25,-36.14],[37.06,23.35,-2.37],[14.97,-135.33,1.30],[4.29,-10.75,-9.73],[-2.08,-37.75,-0.00],[-16.35,-894.03,.07]])
+NameError: name 'check' is not defined

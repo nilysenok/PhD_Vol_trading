@@ -1,0 +1,39 @@
+test_complete (__main__.Guards) ... ok
+test_coverage (__main__.Guards) ... ok
+test_future (__main__.Guards) ... ok
+test_transfer (__main__.Guards) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_blind (test640.Slots) ... ok
+test_branch (test640.Slots) ... ok
+test_cold (test640.Slots) ... ok
+test_dates (test640.Slots) ... ok
+test_formula (test640.Slots) ... ok
+test_future (test640.Slots) ... ok
+test_invariance (test640.Slots) ... ok
+test_kkt (test640.Slots) ... ok
+test_lim (test640.Slots) ... ok
+test_mask (test640.Slots) ... ok
+test_membership (test640.Slots) ... ok
+test_rank (test640.Slots) ... ok
+test_reverse (test640.Slots) ... ok
+test_zero (test640.Slots) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.319s
+
+OK
