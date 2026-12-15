@@ -1,0 +1,57 @@
+counts rows 13770 fields 13770 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 160
+groups dq 3680 max 6.938893903907228e-17 fail 0
+groups rows 3680 fields 7360 cumulative errors 0
+gains gain 810 max 2.5675474455409165e-17 fail 0
+gains linear 810 max 5.583810594889799e-17 fail 0
+gains logpart 810 max 3.0162843251725635e-17 fail 0
+gains pos 810 max 1.485356976305141e-17 fail 0
+gains neg 810 max 3.4243847991596854e-17 fail 0
+gains best_s 810 max 9.717161970901333e-18 fail 0
+gains best_v 810 max 9.730714498057402e-18 fail 0
+gains cost 810 max 1.0408340855860843e-17 fail 0
+gains rows 810 fields 8100 cumulative errors 0
+ledger loss 1080 max 4.996003610813204e-16 fail 0
+ledger rmse 1080 max 7.589415207398531e-19 fail 0
+ledger mae 1080 max 8.673617379884035e-19 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
+dates rows 4530 fields 13590 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params norm 810 max 2.6645352591003757e-15 fail 0
+params energy 810 max 2.531308496145357e-14 fail 0
+params step 810 max 3.0531133177191805e-16 fail 0
+params t0 810 max 2.914335439641036e-16 fail 0
+params t1 810 max 4.5102810375396984e-17 fail 0
+params delta 810 max 3.885780586188048e-15 fail 0
+params rows 810 fields 6480 cumulative errors 0
+B XP T P OR equal
+V {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'VC': 48, 'VG': 41, 'VM': 48, 'VS': 39} 39
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JG': 48, 'JM': 48, 'JS': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DC': 48, 'DG': 32, 'DM': 48, 'DS': 32} 32
+V {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'VC': 48, 'VG': 41, 'VM': 48, 'VS': 39} 39
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JG': 48, 'JM': 48, 'JS': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DC': 48, 'DG': 32, 'DM': 48, 'DS': 32} 32
+270 prior SHA PASS
+270 prior SHA PASS
+certificates v0 486 max 1.7763568394002505e-15 fail 0
+certificates v1 486 max 6.38378239159465e-16 fail 0
+certificates v2 486 max 2.220446049250313e-15 fail 0
+certificates v3 486 max 1.2212453270876722e-15 fail 0
+certificates v4 486 max 2.6645352591003757e-15 fail 0
+certificates v5 486 max 6.661338147750939e-16 fail 0
+certificates v6 486 max 1.7763568394002505e-15 fail 0
+certificates v7 486 max 4.579669976578771e-16 fail 0
+certificates v8 486 max 1.4210854715202004e-14 fail 0
+certificates v9 486 max 0.0 fail 0
+certificates v10 486 max 0.0 fail 0
+certificates v11 486 max 1.1934897514720433e-15 fail 0
+certificates v12 486 max 1.7763568394002505e-15 fail 0
+certificates v13 486 max 5.551115123125783e-16 fail 0
+certificates v14 486 max 5.551115123125783e-16 fail 0
+certificates v15 486 max 1.1102230246251565e-15 fail 0
+certificates v16 486 max 1.4210854715202004e-14 fail 0
+certificates rows 486 fields 8748 cumulative errors 0
+exact zero count 81 81
+cold records 90
+PASS
