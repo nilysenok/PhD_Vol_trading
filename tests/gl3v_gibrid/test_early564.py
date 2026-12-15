@@ -82,3 +82,11 @@ def test_decision567():
     np.testing.assert_array_equal(read(566,'unbounded').loss,read(567,'unbounded').loss)
     z = read(567,'diagnostics').query('branch=="T2019" and k==22')
     assert len(z)==51 and z.beta.eq(0.).all()
+
+
+def test_decision569():
+    result = admission(569)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    assert not result.passed.any()
+    z = read(569,'diagnostics').query('h==22 and k==22')
+    assert z.beta.gt(0.).groupby(z.branch).sum().tolist()==[6,6]
