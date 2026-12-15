@@ -1,0 +1,27 @@
+SYNTH689.txt: OK
+PRE689_0.txt: OK
+coeff689.csv: OK
+coverage689.csv: OK
+dist689.csv: OK
+fit689.csv: OK
+source689.csv: OK
+core689.py: OK
+run689.py: OK
+score689.py: OK
+test689.py: OK
+TEST689_0.txt: OK
+THEORY689.md: OK
+../kartochki/K692_krug689.md: OK
+fit complete 378 0 0 0
+fit residual 378 4.9178784823577195e-15 0 0
+coeff b0 19278 1.27675647831893e-15 0 0
+coeff bx 19278 1.4016565685892601e-15 0 0
+coeff bz 19278 9.43689570931383e-16 0 0
+coeff bu 19278 8.187894806610529e-16 0 0
+coeff t0 19278 9.992007221626409e-16 0 0
+coeff tx 19278 1.2628786905111156e-15 0 0
+coeff tz 19278 8.187894806610529e-16 0 0
+coeff tu 19278 6.033585089881832e-16 0 0
+PASS
+distance 384 1.1657341758564144e-15 min db 0.003578856552606015
+PASS distance
