@@ -1,0 +1,11 @@
+test_gap (__main__.Tests) ... ok
+test_history (__main__.Tests) ... ok
+test_level (__main__.Tests) ... ok
+test_limits (__main__.Tests) ... ok
+test_permutation (__main__.Tests) ... ok
+test_reverse (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.132s
+
+OK

@@ -1,0 +1,5 @@
+K676 cross-round 324 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/freeze674.csv 432 PASS
+K676 cross-round 324 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_674/ledger.csv 432 PASS
+1572786

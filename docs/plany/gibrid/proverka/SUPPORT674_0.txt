@@ -1,0 +1,31 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run674.py", line 104, in <module>
+    if __name__=="__main__":precheck(True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run674.py", line 59, in precheck
+    np.testing.assert_array_equal(X[:n],Y);np.testing.assert_array_equal(val[:n],part)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 4 / 323 (1.24%)
+Max absolute difference among violations: 1.38777878e-17
+Max relative difference among violations: 2.27269498e-15
+ ACTUAL: array([[[ 0.      ,  0.      ,  0.      ,  0.      ,  0.      ,
+          0.      ,  0.      ,  0.      ,  0.      ,  0.      ,
+          0.      ,  0.      ,  0.      ,  0.      ,  0.      ,...
+ DESIRED: array([[[ 0.      ,  0.      ,  0.      ,  0.      ,  0.      ,
+          0.      ,  0.      ,  0.      ,  0.      ,  0.      ,
+          0.      ,  0.      ,  0.      ,  0.      ,  0.      ,...

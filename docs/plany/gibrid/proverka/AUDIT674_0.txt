@@ -1,0 +1,68 @@
+SUPPORT674_0.txt: OK
+SUPPORT674_1.txt: OK
+TEST674_0.txt: OK
+TEST674_1.txt: OK
+core674.py: OK
+core674.py.first: OK
+coverage674.csv: OK
+input674.csv: OK
+keys674.csv: OK
+maps674.csv: OK
+personal674.csv: OK
+prices674.csv: OK
+run674.py: OK
+run674.py.first: OK
+support674.csv: OK
+test674.py: OK
+../kartochki/K677_krug674.md: OK
+law n00 306 0.0 0
+law n01 306 0.0 0
+law n10 306 0.0 0
+law n11 306 0.0 0
+law ready 306 0.0 0
+law minH 306 0.0 0
+law maxH 306 0.0 0
+law singleH 306 0.0 0
+law singleD 306 0.0 0
+law error 306 0.0 0
+law peakT 306 0.0 0
+support training 144 0.0 0
+support ready 144 0.0 0
+support transitions 144 0.0 0
+support available 144 0.0 0
+support minimum 144 0.0 0
+support eligible 144 0.0 0
+support personal 144 0.0 0
+support row_min 144 0.0 0
+support peakR 144 0.0 0
+support peakU 144 0.0 0
+support peakC 144 0.0 0
+support daysR 144 0.0 0
+support minR 144 0.0 0
+support daysL 144 0.0 0
+support minL 144 0.0 0
+support distanceL 144 1.1102230246251565e-15 0
+support differentL 144 0.0 0
+support cosineL 144 2.220446049250313e-16 0
+support daysE 144 0.0 0
+support minE 144 0.0 0
+support distanceE 144 0.0 0
+support differentE 144 0.0 0
+support cosineE 144 8.326672684688674e-17 0
+support daysG 144 0.0 0
+support minG 144 0.0 0
+support distanceG 144 0.0 0
+support differentG 144 0.0 0
+support cosineG 144 1.1102230246251565e-16 0
+support daysU 144 0.0 0
+support minU 144 0.0 0
+support distanceU 144 0.0 0
+support differentU 144 0.0 0
+support cosineU 144 2.220446049250313e-16 0
+support daysC 144 0.0 0
+support minC 144 0.0 0
+support distanceC 144 0.0 0
+support differentC 144 0.0 0
+support cosineC 144 3.3306690738754696e-16 0
+support active 144 0.0 0
+PASS
