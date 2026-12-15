@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==584:
+        from . import delayed584
+        return delayed584
     if n==583:
         from . import origin583
         return origin583
@@ -329,6 +332,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==584:
+        note = 'масштаб и время выигрыша быстрой памяти на зрелых целях'
     if n==583:
         note = 'природа сдвига между двумя непересекающимися частями истории'
     if n==582:
