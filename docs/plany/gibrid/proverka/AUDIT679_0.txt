@@ -1,0 +1,66 @@
+bars679.csv: OK
+coverage679.csv: OK
+graph679.csv: OK
+input679.csv: OK
+personal679.csv: OK
+support679.csv: OK
+core679.py: OK
+run679.py: OK
+test679.py: OK
+TEST679_0.txt: OK
+SUPPORT679_0.txt: OK
+graph days 25670 0.0 0
+graph train 25670 0.0 0
+graph current 25670 0.0 0
+graph beta 25670 0.0 0
+graph beta1 25670 1.1102230246251565e-16 0
+graph beta2 25670 1.1102230246251565e-16 0
+graph zS 25670 0.0 0
+graph xzS 25670 0.0 0
+graph delS 25670 0.0 0
+graph zV 25670 0.0 0
+graph xzV 25670 0.0 0
+graph delV 25670 0.0 0
+graph zA 25670 0.0 0
+graph xzA 25670 0.0 0
+graph delA 25670 0.0 0
+graph ready 25670 0.0 0
+support training 144 0.0 0
+support ready 144 0.0 0
+support transitions 144 0.0 0
+support available 144 0.0 0
+support minimum 144 0.0 0
+support eligible 144 0.0 0
+support personal 144 0.0 0
+support peakR 144 0.0 0
+support peakU 144 0.0 0
+support peakC 144 0.0 0
+support daysR 144 0.0 0
+support minR 144 0.0 0
+support daysL 144 0.0 0
+support minL 144 0.0 0
+support distanceL 144 0.0 0
+support differentL 144 0.0 0
+support cosineL 144 5.551115123125783e-17 0
+support daysE 144 0.0 0
+support minE 144 0.0 0
+support distanceE 144 0.0 0
+support differentE 144 0.0 0
+support cosineE 144 3.3306690738754696e-16 0
+support daysG 144 0.0 0
+support minG 144 0.0 0
+support distanceG 144 0.0 0
+support differentG 144 0.0 0
+support cosineG 144 4.440892098500626e-16 0
+support daysU 144 0.0 0
+support minU 144 0.0 0
+support distanceU 144 0.0 0
+support differentU 144 0.0 0
+support cosineU 144 3.3306690738754696e-16 0
+support daysC 144 0.0 0
+support minC 144 0.0 0
+support distanceC 144 0.0 0
+support differentC 144 0.0 0
+support cosineC 144 5.551115123125783e-17 0
+support active 144 0.0 0
+PASS
