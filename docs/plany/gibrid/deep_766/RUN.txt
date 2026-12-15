@@ -1,0 +1,26 @@
+.....                                                                    [100%]
+5 passed in 0.79s
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen766.py", line 119, in <module>
+    run('--check' in sys.argv)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen766.py", line 99, in run
+    branch(tag,yr,frame,matrix,ref,out)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen766.py", line 52, in branch
+    obs=r.geometry(z.reshape(-1,32),signal,strong)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue766.py", line 35, in geometry
+    rank,without,rms=exact(w)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue763.py", line 142, in exact
+    inv=mp.inverse(g)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/mpmath/matrices/linalg.py", line 302, in inverse
+    A, p = ctx.LU_decomp(A)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/mpmath/matrices/linalg.py", line 140, in LU_decomp
+    ctx.swap_row(A, j, p[j])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/mpmath/matrices/matrices.py", line 880, in swap_row
+    A[i,k], A[j,k] = A[j,k], A[i,k]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/mpmath/matrices/matrices.py", line 490, in __getitem__
+    if key[0] >= self.__rows or key[1] >= self.__cols:
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'
