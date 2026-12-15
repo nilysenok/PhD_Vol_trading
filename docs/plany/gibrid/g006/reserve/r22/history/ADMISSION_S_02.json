@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ADAPTER_BEFORE_SOURCE_READ",
+  "code_lock_sha256": "8894c07dab9c56e5b0c57d0bdcb646d9fb337adde934f0106e75267ffa90a62f",
+  "unit_log_sha256": "929d31bf9bed938e098bbebb52887a4f74385b099b9a8e287a256cd33632efdd",
+  "warm_report_sha256": "c6621a344cc3a9ffadedae7a725ec95a51c9e41a014827599af273bba763be82",
+  "old_fast_comparison_sha256": "3bf70c6eab500167ae52cd76b1003c87aedd6c707dababd14f2adc084e77433b",
+  "own_P_and_source_lock_match": true,
+  "historical_source_opened": false,
+  "E_opened": 0,
+  "fit_cache": "only frozen prefix nodes at each precision; exact same RN64 confirmed short and warm fixtures",
+  "pre_source_stop": "PREPARE_STOP_01.md"
+}

@@ -1,0 +1,3 @@
+{"case": "base", "status": "PASS_EXACT_ALL_ISSUANCE_FIELDS", "rows": 1581, "seconds": 12.615054, "source_calls": 458, "historical_S_opened": 0, "E_opened": 0, "seal_sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"}
+{"case": "cut", "status": "PASS_EXACT_ALL_ISSUANCE_FIELDS", "rows": 1581, "seconds": 12.709645250000001, "source_calls": 458, "historical_S_opened": 0, "E_opened": 0, "seal_sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"}
+{"case": "changed", "status": "PASS_EXACT_ALL_ISSUANCE_FIELDS", "rows": 1581, "seconds": 12.692913415999996, "source_calls": 458, "historical_S_opened": 0, "E_opened": 0, "seal_sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"}

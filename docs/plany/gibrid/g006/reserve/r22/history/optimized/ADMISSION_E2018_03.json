@@ -1,0 +1,10 @@
+{
+  "status": "PASS_REGISTERED_CACHE_BEFORE_E2018",
+  "code_lock_sha256": "c50bf7345e45d5d1fb4194c5a745c1c9e7e82de510f2dd75351d2f75e3c70555",
+  "unit_log_sha256": "2d43ecde2a94a735cd3c134fa21653275f231b67e7dbab5ffebe27f9f3480fc5",
+  "warm_sha256": "12cb75a63a7f44f9108948672abb55a176deeedee6dc772aeafe0c40bc069212",
+  "old_new_stream_comparison_sha256": "0a8eaf51447ca6ebebf85fffbf8ebc8a83c0dc8cc84fda11167163cb8178af02",
+  "historical_E2018_source_opened": false,
+  "old_E2016_unchanged": true,
+  "E_opened": 0
+}

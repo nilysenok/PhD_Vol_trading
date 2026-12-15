@@ -1,0 +1,12 @@
+test_duplicate_and_dtype (test_adapter.Tests) ... ok
+test_flow_fixture_has_no_real_source_access (test_adapter.Tests) ... ok
+test_future_cut_and_replacement (test_adapter.Tests) ... ok
+test_one_bit_and_order (test_adapter.Tests) ... ok
+test_outside_bound_denied_before_data (test_adapter.Tests) ... ok
+test_prefix_replay_print_reproducibility (test_adapter.Tests) ... ok
+test_strict_filter_bounds (test_adapter.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.733s
+
+OK

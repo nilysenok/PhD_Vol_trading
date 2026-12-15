@@ -1,0 +1,1713 @@
+{
+  "stage": "own_frozen",
+  "branch": "E2018",
+  "code_version": "c50bf7345e45d5d1fb4194c5a745c1c9e7e82de510f2dd75351d2f75e3c70555",
+  "E_opened": 0,
+  "source_path_overridden": false,
+  "python": "3.9.6",
+  "pandas": "2.3.3",
+  "pyarrow": "21.0.0",
+  "status": "PASS_OWN_S_FROZEN",
+  "seal": {
+    "synthetic_only": false,
+    "historical_stage": "R22_S",
+    "streams": [
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2015Q1",
+        "rows": 90,
+        "logical_sha256": "bf7ad1d00d873858563ee271fd593b1d3cf1ecd2314a360c2c702a9f85ff0d8d",
+        "sha256": "d6df7436335136f907b9441c038ad0add5f7a20fa9beb39b087f95bca34a1513",
+        "bytes": 374
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2015Q2",
+        "rows": 91,
+        "logical_sha256": "34ccd499fa32aa3957df3d5a04db5f716e04807378c0c6d00236d18a7f0f6bf3",
+        "sha256": "a16d35032f6ef9548b11c27864c4b6e543024e9c5b99fba38e700b5ad1cc04cf",
+        "bytes": 13297
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2015Q3",
+        "rows": 92,
+        "logical_sha256": "ce3d85df73c713d850fe77612b7d19db724f0c78ec65a035d21d7f3864450e4c",
+        "sha256": "1dbaee94690d2d5668589673bee67e62c97db5c8c9ed0c03f543b737fba9fa3a",
+        "bytes": 14233
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2015Q4",
+        "rows": 92,
+        "logical_sha256": "165926602d916d90a701a6615fd75fb912b9fee76ff5d2b4e6a70458e1d02288",
+        "sha256": "6570639a2fca3bdd38cd65dc2823d0cd1e8ab72bfd1c6478855e0121e82378ae",
+        "bytes": 14048
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2016Q1",
+        "rows": 91,
+        "logical_sha256": "a3ab8fc6837f2a9b6a6f48ed43737672b772f33c913d654ba7890be413c53ad5",
+        "sha256": "660919f8aba1901f9ee2646f00ac2963acc17a1bb5088af54e81d736e72a9254",
+        "bytes": 13259
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2016Q2",
+        "rows": 91,
+        "logical_sha256": "9cb91655aa72cb3038db041b839399560797d994d8d85b77f90ec23d995d0f3c",
+        "sha256": "bcf0c7853b42e2e10048aefa6821f4a12f2c2b7c8751ffc66eb949bc8eceb0a8",
+        "bytes": 13313
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2016Q3",
+        "rows": 92,
+        "logical_sha256": "723a2faa01f903e8cf46e595bdecaca34a54673cafeed4f9f6e1214b9b5da6eb",
+        "sha256": "e4a31980391ea3a219997e103b6a0b000b731a0e94d521b666b8a045170a195f",
+        "bytes": 14199
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2016Q4",
+        "rows": 92,
+        "logical_sha256": "4cfddb0c2ae762bd93d60392ccab2d392464d136e8f2c9e770eeff7e6a6638f8",
+        "sha256": "d655870679f711c8a3d133d27ef2f11be4efce7312f98ee9f3906506a684adf3",
+        "bytes": 14043
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2017Q1",
+        "rows": 90,
+        "logical_sha256": "4e2ce8b8ca930ae48124303a5dcb2c290aec698cbff05e5fdaceb77d76b30c9e",
+        "sha256": "c80a10f361d14e24b7b73fad1d01ad52ccfc62af39b6b45195823d938e3ff2bc",
+        "bytes": 13437
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2017Q2",
+        "rows": 91,
+        "logical_sha256": "62132e6f27c832c6e895900324ada517344455ef4c98d8ec4f317ad15478c996",
+        "sha256": "98ae7c6460da3c0449dcefc91b9b3c34bb11ad3a4503813843a3db5e10dd355b",
+        "bytes": 13295
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2017Q3",
+        "rows": 92,
+        "logical_sha256": "faa6ec2b6c1cba0d72abaabaf10a6571719f3ba134b77c0843da7bf8cd978efe",
+        "sha256": "b251977fef4980e4921afc71f431447867a2ecafeb1817a42d1653f26a6eefb0",
+        "bytes": 14224
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2017Q4",
+        "rows": 92,
+        "logical_sha256": "23e09f460d80843e58571b2101efeabf9b38a7e244f175d3d5815260d5362685",
+        "sha256": "a3d62a25acdd6eeedfb652645779c705601a03526a63083415a3e48a6dfeda36",
+        "bytes": 13999
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2018",
+        "block": "2018",
+        "rows": 365,
+        "logical_sha256": "11aa80815bf1865faffb7b851394839cef97ebaf04b152b29d4091af4a792803",
+        "sha256": "f0cf91d40637a18f0a6a36e8df8fc6118afe4b0f7baa9f59104a9e1c92abf734",
+        "bytes": 53512
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2015Q1",
+        "rows": 1530,
+        "logical_sha256": "cbff4813a05e63b33f3a4e50fb9e06feeb69e804de1108ce2a2e5b8547851388",
+        "sha256": "15981ee8144bea728b0cea254e69bba4f0ed66341f8e85a1307525db9ebb66d2",
+        "bytes": 37312
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2015Q2",
+        "rows": 1547,
+        "logical_sha256": "432af1208e356cffb6454bd987a6a4bea291f1b7113cb4143a49dcf3232d1691",
+        "sha256": "699ac008007d6beb5b704cecad18b66732860042dc9587ea05ab9264f9746ea3",
+        "bytes": 178291
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2015Q3",
+        "rows": 1564,
+        "logical_sha256": "e6a1e987bdf615eae62e4b40d17e0f0e3488d6865288e68b9aaecb19dc0280e4",
+        "sha256": "bca8424e60a4d0b5841a75465aacf3272fff1bb49f89c80530cbee01d89b9432",
+        "bytes": 191456
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2015Q4",
+        "rows": 1564,
+        "logical_sha256": "0d4598a14b690071cc16d12b91cd82b87274493e0ea5ac516d699f7514ee62f5",
+        "sha256": "062c763cb21636e02f0d1fc11362972a6b8d792bcc6ec4e851c1db664f4ee281",
+        "bytes": 188535
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2016Q1",
+        "rows": 1547,
+        "logical_sha256": "97865bf1db54a286c6f7ee958b681e8b6435e8953eacd508e89eb2ac3ab8cf79",
+        "sha256": "42d2b07eaac150505dcea5cd38f5b6c2972ef405bbf8b99496eee992d7781390",
+        "bytes": 177569
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2016Q2",
+        "rows": 1547,
+        "logical_sha256": "acf0f8d361cd6d3ad5e702d74949eb81cb0009297301769f8752ffd1da0fa9a6",
+        "sha256": "0a76e9bb2e27cd109fa9f8de9ae8730737f47fdcc3ce0afd0ffafc3bf2da19ba",
+        "bytes": 177798
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2016Q3",
+        "rows": 1564,
+        "logical_sha256": "09b55fe48f04c9e74d117d757e48f61550c8d5993fc9831557153abe65448f48",
+        "sha256": "a1e103c74edef9a9abcafc3ff368de645faac6466b9c2620955430bc825e657a",
+        "bytes": 191455
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2016Q4",
+        "rows": 1564,
+        "logical_sha256": "f45a433de8743e432d87ed031709466e64cf0ba24a3474f93b84fbf425e3d77e",
+        "sha256": "2f020706a48872355e35abc783d4ee3403e897b381ed7c7f9b3fd963f24c4117",
+        "bytes": 189000
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2017Q1",
+        "rows": 1530,
+        "logical_sha256": "1e4caebbda8573b26c4100530c9fd034e79e1709c3233543cde937eec1c21e6c",
+        "sha256": "16cbd08f87ce5c44832f28b096a0d939b7e00d1c4cde3183a4e30598397fec3a",
+        "bytes": 180535
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2017Q2",
+        "rows": 1547,
+        "logical_sha256": "bc5d51a7167184a0eaaa3c62b2ecec6b59c9cc629a40d5b7c3c879d15c06e601",
+        "sha256": "293b033a0527a54cbd0530195e27455e423fab2c5dfc6c226b2d692fdf6bf5ce",
+        "bytes": 177320
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2017Q3",
+        "rows": 1564,
+        "logical_sha256": "a30227eb8be0de88d8116b0c51656ee43986b56990f75d3f2b42129e53067e99",
+        "sha256": "16e607a5df3e5d4d553fb97a4f1cbc9360e90d2dfcc3c968821544ed0227aa0d",
+        "bytes": 191933
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2017Q4",
+        "rows": 1564,
+        "logical_sha256": "ebcb7623cee67c5dd4b0b4ed3d888d41ad1d28dcbaffd8d90fc7e466fe2eddca",
+        "sha256": "494186a97c6c71a930291a554f1cf406efccbb41e22e3a7afc8f2a65bf6e7c37",
+        "bytes": 188972
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2018",
+        "block": "2018",
+        "rows": 6205,
+        "logical_sha256": "a062fb7821f5f2bfc6558e22727c1a06f63aa8fb12ce1c01dcef5216c1c7b0ed",
+        "sha256": "4a39c9060f0c5c3d9c882afd0032ea0269cee1280a5371cfded6eb261ba6b225",
+        "bytes": 742992
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2015Q1",
+        "rows": 1530,
+        "logical_sha256": "4072531bdaf84800b7acf064471b5776e9c4b48c536719dc3c61d3e44c1e592c",
+        "sha256": "18105c5b630319cb426a193a29e28a4d8508abad716c2faba667fe234a77a31e",
+        "bytes": 14112
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2015Q2",
+        "rows": 1547,
+        "logical_sha256": "072466a516c7bbb0e624c7231844eab65f48ec961f39df74825835eac4f40f09",
+        "sha256": "7712d98ef7e1fc9bc63ccde90f834d3e3d3ebb60850016216b645efc5465c8a8",
+        "bytes": 14711
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2015Q3",
+        "rows": 1564,
+        "logical_sha256": "15e2a4f9869c4edb817686962aae1baae726da643ab9583b4cb954f3c065e044",
+        "sha256": "9f9b449649abc4b054109c276ddfbcd57a73b32bdc51c737113f9ec531fe9578",
+        "bytes": 15834
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2015Q4",
+        "rows": 1564,
+        "logical_sha256": "bd468d4a353d47369bb2e4878adb68e7e5ae8fba7d43ba37bf728d1d47e84438",
+        "sha256": "90f72cb15171f8cd7561e4efe5909f7057ce3d87f2fc689fe669da0f9fe05566",
+        "bytes": 15398
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2016Q1",
+        "rows": 1547,
+        "logical_sha256": "fe4af1fe7098c0476be055eb815817ec5a68607f4ad98d612a430f7314b20790",
+        "sha256": "f80e5b80a2e7bb5b07fdbaa1361d226f945c9f10eea074472f42fd1c78db5f3d",
+        "bytes": 14595
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2016Q2",
+        "rows": 1547,
+        "logical_sha256": "fcf5fce8c7d16f51d3d070c4e49f5d44b92531ee25044a779bce3315142040de",
+        "sha256": "b00ba522ab2bfbfcda44e9546bca18dad48abbe59a086e86354dc146b6ed9144",
+        "bytes": 14694
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2016Q3",
+        "rows": 1564,
+        "logical_sha256": "d405c7e91d29b1cb0eb2004105b9e1fcfdb87bb71ad4945a72851ae2f68d8e88",
+        "sha256": "4347702913c3c7eef4fda394cb902e85beb7ba8bdc5f45decb353ffc1f6abec7",
+        "bytes": 15858
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2016Q4",
+        "rows": 1564,
+        "logical_sha256": "4a8d3a0fea44516811edc83b3aad291452fd810f829bf2f743c7bd03473a530d",
+        "sha256": "451e03185df29791342ffde135b01d38683c03ea47afb48dc29ee4387773f259",
+        "bytes": 15466
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2017Q1",
+        "rows": 1530,
+        "logical_sha256": "722ae391ce0887f004c1a063979797f2322e65a4e96013062ec0b53413859aa6",
+        "sha256": "5a74a3e8206103dd7c4ab0eb4e478268ada806c1070d8d18695e9eca70c86120",
+        "bytes": 14842
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2017Q2",
+        "rows": 1547,
+        "logical_sha256": "642cff3cd5419392a3d8c216ecfcd83e612deb4ec13b117a400f279d58149fca",
+        "sha256": "13adafb469dda62e5ca743171fe8ddb2979f512e9f7b39d0eec82f49d9d71a46",
+        "bytes": 14753
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2017Q3",
+        "rows": 1564,
+        "logical_sha256": "662621dc65951f85512c98a1a88afcd4d8c783e279aefd85002d52f4f6356c35",
+        "sha256": "145721d203c01a49b2213e0613b2442d796ffc4401b906232ed719df23224c6f",
+        "bytes": 15665
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2017Q4",
+        "rows": 1564,
+        "logical_sha256": "b4527ae05dc8ccff17ebe4fc19b40932b9b32108b937d15c17e25c255da8098a",
+        "sha256": "a326083702c3b2a329e957c3ec7b4b4b0f630460690aabf6b3ff5191431567a3",
+        "bytes": 15422
+      },
+      {
+        "kind": "labels",
+        "branch": "E2018",
+        "block": "2018",
+        "rows": 6205,
+        "logical_sha256": "0aa84d15490f74518d5fffaf9c125e0e432871ea984f626baae6dad816c0df78",
+        "sha256": "f7f747a4ed26322de702789311d40f9fa59cc54690f8e2b77c8ba7ebae30a1c5",
+        "bytes": 71997
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2015Q1",
+        "rows": 17,
+        "logical_sha256": "c8d09f5243499bf5d44888997ad973f9887d090e0c81f70015ba76a34d6c99f6",
+        "sha256": "a3eeb18bf4d4c9d7fb03a4ed724b7fdd03706f520c85492bb7383a6eb321e4db",
+        "bytes": 294
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2015Q2",
+        "rows": 17,
+        "logical_sha256": "184796a6b23ac39874dab9a6387034726f105991a15ab7188109248b35d6c42d",
+        "sha256": "0ef57875c916f076369321df32c25c7165df9c10c6b848a5601548099531c0b3",
+        "bytes": 6873
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2015Q3",
+        "rows": 17,
+        "logical_sha256": "658ef5fa3b27c9db56581eab2e5fa07b475ce22761511f9623170b8eae91b254",
+        "sha256": "e42c2e814f2de84bbd14aecce3b846b1e6622b9548952ea4dc8708af8091da03",
+        "bytes": 7035
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2015Q4",
+        "rows": 17,
+        "logical_sha256": "f6a64bafb5cd120184a319bb1ce8ac0017a98e52e6d4c3b2f1c8dfe5080966a3",
+        "sha256": "20bfa3498cbb4020a8c636681ac6c6d1528c40bfc978836c645882c5d53639f2",
+        "bytes": 7022
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2016Q1",
+        "rows": 17,
+        "logical_sha256": "83b0012957fffac4a9b9edf3512bfb17c4e095bcbcce3459f9374b8079a6dd36",
+        "sha256": "336fe198ef8c771d23c9cfe34fec2d05b7f66901ec12192fd833f4db62ebdc06",
+        "bytes": 7027
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2016Q2",
+        "rows": 17,
+        "logical_sha256": "d6a3bec2068e791f234e81a4d4db4b7934fc1cea72fc885a341625ff8235dcf0",
+        "sha256": "711f22cfb5ab62a8f83407fca17e91a931455ab22b15de5f7aaf9272c5b85e14",
+        "bytes": 7023
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2016Q3",
+        "rows": 17,
+        "logical_sha256": "e812660bcf12a1bfe06478fd2370374c2c0c763c4816174cc09676e965b69681",
+        "sha256": "c8e83172944a517934c1afdc9aaf206d0986c348574769af311d77e7986f073d",
+        "bytes": 7016
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2016Q4",
+        "rows": 17,
+        "logical_sha256": "539de1e6f8c61d62d309a987c51a6a0390e3a7d8787709ee49a8035e6be6fe94",
+        "sha256": "42da372e460bc38b52d75ff2f2d417ae8caafc15c9bb33470ce762956229f75f",
+        "bytes": 7035
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2017Q1",
+        "rows": 17,
+        "logical_sha256": "157e7bd7284b9b33578fd16f14180a0da3b5e992eb034f7ddccc5b5d99ecc956",
+        "sha256": "e4d40e68f43c537ce231d5e51afd3c29ce2e49a552753dc07bb55ac3ee59defa",
+        "bytes": 6993
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2017Q2",
+        "rows": 17,
+        "logical_sha256": "caec1cf2ca3b886aeaca434c3bb0afe76ef134927c355d360dd192774f0af49b",
+        "sha256": "cfdcf0f33e99876baf777dde5b57a3d76838093c08a28db0a1d8ce9b067af473",
+        "bytes": 7018
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2017Q3",
+        "rows": 17,
+        "logical_sha256": "7935badffeaa8ca2899653ed0aaf1ec6b371e526209099077e31495f206a1112",
+        "sha256": "1bf9359b98f96c396ee1cdc44db29fd2266f1d31dab13a388dc2fbfc0d06bf6e",
+        "bytes": 7025
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2017Q4",
+        "rows": 17,
+        "logical_sha256": "06474fe06b78216fa03cd415429baa37cae0f96084445f3be679b20f84d93b7d",
+        "sha256": "bf9cb46ea5d9e51de886c8a94c85e4b48aae3a24b6b6838b0a468cb1bb3a1c73",
+        "bytes": 7031
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2018",
+        "block": "2018",
+        "rows": 17,
+        "logical_sha256": "03d1a18cb7629578e4d6c484b69c6f966eba86ff196cc1938ce6136fa07098ee",
+        "sha256": "30850b3682958f357081f70a34a45ec1b283faffdad5b58f75018767d6b0caf1",
+        "bytes": 7034
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2015Q2",
+        "rows": 1001,
+        "logical_sha256": "e247e187f0b058eb23ca1a1a97e59eb982db93ab65d46e599ce70a65424b9225",
+        "sha256": "8ff34df62514d4501b0ef241331c4b96aa8e3f3d3bfce4c6c287deeb43608648",
+        "bytes": 54071
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2015Q3",
+        "rows": 1012,
+        "logical_sha256": "09feafff7420980641445a528b6842bbba9a155cb3186c1fcabbb09e062e2d4d",
+        "sha256": "a0a9e3bd240e905b888ab1b2f957c03cb72825c611d7d10596d3d5418e3ccd4c",
+        "bytes": 58494
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2015Q4",
+        "rows": 1012,
+        "logical_sha256": "4a91879866cb48db60714050f3a8a9f7b29b9dcb98fcabceaa761824f7340dcc",
+        "sha256": "d88415648683b9f3809a0b3baff1e6225111cb2c46e2cf94faa6bee842bed555",
+        "bytes": 57624
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2016Q1",
+        "rows": 1001,
+        "logical_sha256": "7d50d6e1ed7ca50b97e748464dfac7c53d7a4d2e6816d4940ffd82000be14675",
+        "sha256": "76f30eba32b78855f0374de1a60c5688f079b1a4ff794de51181fde1a2cc47f7",
+        "bytes": 54074
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2016Q2",
+        "rows": 1001,
+        "logical_sha256": "b74db637d4979a66a5cc70c2be1dadd8b6138df4d029d816f9d0adcd44d38229",
+        "sha256": "eaa1e78ddd4ac59cdd5a39eda9e8a8bdfef52acae9c1c5965c0df57806604165",
+        "bytes": 54063
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2016Q3",
+        "rows": 1012,
+        "logical_sha256": "4c9fa244fb735959b7d8efe69d8bef862c0ebe40c5e9755c811ceb84dd81ad65",
+        "sha256": "1023c83e447771f51742323d94e10f22766234610b83abf43b22ab37d7ccd7a9",
+        "bytes": 58500
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2016Q4",
+        "rows": 1012,
+        "logical_sha256": "bccd49da6c530abec966e49684afc509f78b9e1841dc36ff8020a976dab2dcf7",
+        "sha256": "c02dff3ce5fc07c04889f08ec3bf271606c6502f436446e429236ed2799b4e66",
+        "bytes": 57559
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2017Q1",
+        "rows": 990,
+        "logical_sha256": "82e1f6783c0bb35df2f68031566b69783e96cf2d667d87a0e5552602d92d9be6",
+        "sha256": "70890b2e4b8fbfbab3041427e999a68637634691e2f793889588dbd79436437e",
+        "bytes": 54873
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2017Q2",
+        "rows": 1001,
+        "logical_sha256": "330b6ffae35210762c0959cc00f812899ea5821a1c34de60475e2a46d54a1d22",
+        "sha256": "9028879c766c6c19b13cd2a28d876032995320b493c352002bdd4278bef54a52",
+        "bytes": 54052
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2017Q3",
+        "rows": 1012,
+        "logical_sha256": "6fc581ba35c61b555e29dcc6b5c0c2f20dd1ef0be36f238bcdcc4197859ed57f",
+        "sha256": "0d185a72135b62ce817bae4603fd9654ff1735803ad7bfa6aa3c8af4e4adfd8e",
+        "bytes": 58548
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2017Q4",
+        "rows": 1012,
+        "logical_sha256": "1d6c6623432c9aaaa383defd0a4321119da717a720bccc08c091254282622f51",
+        "sha256": "ecb0f6547f9b99d1cbb94d8282e97c067dd064e98ceee51c13a7927f3b6c95cc",
+        "bytes": 57668
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2018",
+        "block": "2018",
+        "rows": 4015,
+        "logical_sha256": "50b4c84567673298deaaa929ba0077dafaa9896b8277a6215622bf30107b7fab",
+        "sha256": "839dc1811c899538c1e745c482c45705fdff564fd73df03cffdfd17c164807ea",
+        "bytes": 240629
+      }
+    ],
+    "counters": {
+      "source_calls": 1826,
+      "issued": 24837,
+      "target_label_receipts": 17918,
+      "source_rows_read": 19557,
+      "target_Y_unique": 12264,
+      "e_updates": 12264,
+      "signal_error_references": 526732,
+      "coarse_label_references": 79322,
+      "market_label_references": 237966,
+      "first_target_label_receipt": "2015-02-06"
+    },
+    "blocks": [
+      {
+        "branch": "E2018",
+        "block": "2015Q1",
+        "cut": "2015-01-01",
+        "stop": "2015-04-01",
+        "counters_at_fit": {
+          "source_calls": 365,
+          "issued": 0,
+          "target_label_receipts": 0,
+          "source_rows_read": 2431,
+          "target_Y_unique": 0,
+          "e_updates": 0,
+          "signal_error_references": 0,
+          "coarse_label_references": 0,
+          "market_label_references": 0,
+          "first_target_label_receipt": null
+        },
+        "source_cut": "2015-03-31",
+        "counters_at_end": {
+          "source_calls": 455,
+          "issued": 1530,
+          "target_label_receipts": 969,
+          "source_rows_read": 3424,
+          "target_Y_unique": 619,
+          "e_updates": 619,
+          "signal_error_references": 13978,
+          "coarse_label_references": 0,
+          "market_label_references": 0,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2015Q1",
+            "rows": 90,
+            "logical_sha256": "bf7ad1d00d873858563ee271fd593b1d3cf1ecd2314a360c2c702a9f85ff0d8d",
+            "sha256": "d6df7436335136f907b9441c038ad0add5f7a20fa9beb39b087f95bca34a1513",
+            "bytes": 374
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2015Q1",
+            "rows": 1530,
+            "logical_sha256": "cbff4813a05e63b33f3a4e50fb9e06feeb69e804de1108ce2a2e5b8547851388",
+            "sha256": "15981ee8144bea728b0cea254e69bba4f0ed66341f8e85a1307525db9ebb66d2",
+            "bytes": 37312
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2015Q1",
+            "rows": 1530,
+            "logical_sha256": "4072531bdaf84800b7acf064471b5776e9c4b48c536719dc3c61d3e44c1e592c",
+            "sha256": "18105c5b630319cb426a193a29e28a4d8508abad716c2faba667fe234a77a31e",
+            "bytes": 14112
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2015Q1",
+            "rows": 17,
+            "logical_sha256": "c8d09f5243499bf5d44888997ad973f9887d090e0c81f70015ba76a34d6c99f6",
+            "sha256": "a3eeb18bf4d4c9d7fb03a4ed724b7fdd03706f520c85492bb7383a6eb321e4db",
+            "bytes": 294
+          }
+        ],
+        "keys": 1530
+      },
+      {
+        "branch": "E2018",
+        "block": "2015Q2",
+        "cut": "2015-04-01",
+        "stop": "2015-07-01",
+        "counters_at_fit": {
+          "source_calls": 455,
+          "issued": 1530,
+          "target_label_receipts": 969,
+          "source_rows_read": 3424,
+          "target_Y_unique": 619,
+          "e_updates": 619,
+          "signal_error_references": 13978,
+          "coarse_label_references": 0,
+          "market_label_references": 0,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2015-06-30",
+        "counters_at_end": {
+          "source_calls": 546,
+          "issued": 3077,
+          "target_label_receipts": 1955,
+          "source_rows_read": 4461,
+          "target_Y_unique": 1282,
+          "e_updates": 1282,
+          "signal_error_references": 48012,
+          "coarse_label_references": 969,
+          "market_label_references": 2907,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2015Q2",
+            "rows": 91,
+            "logical_sha256": "34ccd499fa32aa3957df3d5a04db5f716e04807378c0c6d00236d18a7f0f6bf3",
+            "sha256": "a16d35032f6ef9548b11c27864c4b6e543024e9c5b99fba38e700b5ad1cc04cf",
+            "bytes": 13297
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2015Q2",
+            "rows": 1547,
+            "logical_sha256": "432af1208e356cffb6454bd987a6a4bea291f1b7113cb4143a49dcf3232d1691",
+            "sha256": "699ac008007d6beb5b704cecad18b66732860042dc9587ea05ab9264f9746ea3",
+            "bytes": 178291
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2015Q2",
+            "rows": 1547,
+            "logical_sha256": "072466a516c7bbb0e624c7231844eab65f48ec961f39df74825835eac4f40f09",
+            "sha256": "7712d98ef7e1fc9bc63ccde90f834d3e3d3ebb60850016216b645efc5465c8a8",
+            "bytes": 14711
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2015Q2",
+            "rows": 17,
+            "logical_sha256": "184796a6b23ac39874dab9a6387034726f105991a15ab7188109248b35d6c42d",
+            "sha256": "0ef57875c916f076369321df32c25c7165df9c10c6b848a5601548099531c0b3",
+            "bytes": 6873
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2015Q2",
+            "rows": 1001,
+            "logical_sha256": "e247e187f0b058eb23ca1a1a97e59eb982db93ab65d46e599ce70a65424b9225",
+            "sha256": "8ff34df62514d4501b0ef241331c4b96aa8e3f3d3bfce4c6c287deeb43608648",
+            "bytes": 54071
+          }
+        ],
+        "keys": 1547
+      },
+      {
+        "branch": "E2018",
+        "block": "2015Q3",
+        "cut": "2015-07-01",
+        "stop": "2015-10-01",
+        "counters_at_fit": {
+          "source_calls": 546,
+          "issued": 3077,
+          "target_label_receipts": 1955,
+          "source_rows_read": 4461,
+          "target_Y_unique": 1282,
+          "e_updates": 1282,
+          "signal_error_references": 48012,
+          "coarse_label_references": 969,
+          "market_label_references": 2907,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2015-09-30",
+        "counters_at_end": {
+          "source_calls": 638,
+          "issued": 4641,
+          "target_label_receipts": 3009,
+          "source_rows_read": 5583,
+          "target_Y_unique": 2030,
+          "e_updates": 2030,
+          "signal_error_references": 82420,
+          "coarse_label_references": 2924,
+          "market_label_references": 8772,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2015Q3",
+            "rows": 92,
+            "logical_sha256": "ce3d85df73c713d850fe77612b7d19db724f0c78ec65a035d21d7f3864450e4c",
+            "sha256": "1dbaee94690d2d5668589673bee67e62c97db5c8c9ed0c03f543b737fba9fa3a",
+            "bytes": 14233
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2015Q3",
+            "rows": 1564,
+            "logical_sha256": "e6a1e987bdf615eae62e4b40d17e0f0e3488d6865288e68b9aaecb19dc0280e4",
+            "sha256": "bca8424e60a4d0b5841a75465aacf3272fff1bb49f89c80530cbee01d89b9432",
+            "bytes": 191456
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2015Q3",
+            "rows": 1564,
+            "logical_sha256": "15e2a4f9869c4edb817686962aae1baae726da643ab9583b4cb954f3c065e044",
+            "sha256": "9f9b449649abc4b054109c276ddfbcd57a73b32bdc51c737113f9ec531fe9578",
+            "bytes": 15834
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2015Q3",
+            "rows": 17,
+            "logical_sha256": "658ef5fa3b27c9db56581eab2e5fa07b475ce22761511f9623170b8eae91b254",
+            "sha256": "e42c2e814f2de84bbd14aecce3b846b1e6622b9548952ea4dc8708af8091da03",
+            "bytes": 7035
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2015Q3",
+            "rows": 1012,
+            "logical_sha256": "09feafff7420980641445a528b6842bbba9a155cb3186c1fcabbb09e062e2d4d",
+            "sha256": "a0a9e3bd240e905b888ab1b2f957c03cb72825c611d7d10596d3d5418e3ccd4c",
+            "bytes": 58494
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2015Q4",
+        "cut": "2015-10-01",
+        "stop": "2016-01-01",
+        "counters_at_fit": {
+          "source_calls": 638,
+          "issued": 4641,
+          "target_label_receipts": 3009,
+          "source_rows_read": 5583,
+          "target_Y_unique": 2030,
+          "e_updates": 2030,
+          "signal_error_references": 82420,
+          "coarse_label_references": 2924,
+          "market_label_references": 8772,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2015-12-31",
+        "counters_at_end": {
+          "source_calls": 730,
+          "issued": 6205,
+          "target_label_receipts": 4046,
+          "source_rows_read": 6671,
+          "target_Y_unique": 2744,
+          "e_updates": 2744,
+          "signal_error_references": 116828,
+          "coarse_label_references": 5933,
+          "market_label_references": 17799,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2015Q4",
+            "rows": 92,
+            "logical_sha256": "165926602d916d90a701a6615fd75fb912b9fee76ff5d2b4e6a70458e1d02288",
+            "sha256": "6570639a2fca3bdd38cd65dc2823d0cd1e8ab72bfd1c6478855e0121e82378ae",
+            "bytes": 14048
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2015Q4",
+            "rows": 1564,
+            "logical_sha256": "0d4598a14b690071cc16d12b91cd82b87274493e0ea5ac516d699f7514ee62f5",
+            "sha256": "062c763cb21636e02f0d1fc11362972a6b8d792bcc6ec4e851c1db664f4ee281",
+            "bytes": 188535
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2015Q4",
+            "rows": 1564,
+            "logical_sha256": "bd468d4a353d47369bb2e4878adb68e7e5ae8fba7d43ba37bf728d1d47e84438",
+            "sha256": "90f72cb15171f8cd7561e4efe5909f7057ce3d87f2fc689fe669da0f9fe05566",
+            "bytes": 15398
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2015Q4",
+            "rows": 17,
+            "logical_sha256": "f6a64bafb5cd120184a319bb1ce8ac0017a98e52e6d4c3b2f1c8dfe5080966a3",
+            "sha256": "20bfa3498cbb4020a8c636681ac6c6d1528c40bfc978836c645882c5d53639f2",
+            "bytes": 7022
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2015Q4",
+            "rows": 1012,
+            "logical_sha256": "4a91879866cb48db60714050f3a8a9f7b29b9dcb98fcabceaa761824f7340dcc",
+            "sha256": "d88415648683b9f3809a0b3baff1e6225111cb2c46e2cf94faa6bee842bed555",
+            "bytes": 57624
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2016Q1",
+        "cut": "2016-01-01",
+        "stop": "2016-04-01",
+        "counters_at_fit": {
+          "source_calls": 730,
+          "issued": 6205,
+          "target_label_receipts": 4046,
+          "source_rows_read": 6671,
+          "target_Y_unique": 2744,
+          "e_updates": 2744,
+          "signal_error_references": 116828,
+          "coarse_label_references": 5933,
+          "market_label_references": 17799,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2016-03-31",
+        "counters_at_end": {
+          "source_calls": 821,
+          "issued": 7752,
+          "target_label_receipts": 5066,
+          "source_rows_read": 7708,
+          "target_Y_unique": 3407,
+          "e_updates": 3407,
+          "signal_error_references": 150862,
+          "coarse_label_references": 9979,
+          "market_label_references": 29937,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2016Q1",
+            "rows": 91,
+            "logical_sha256": "a3ab8fc6837f2a9b6a6f48ed43737672b772f33c913d654ba7890be413c53ad5",
+            "sha256": "660919f8aba1901f9ee2646f00ac2963acc17a1bb5088af54e81d736e72a9254",
+            "bytes": 13259
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2016Q1",
+            "rows": 1547,
+            "logical_sha256": "97865bf1db54a286c6f7ee958b681e8b6435e8953eacd508e89eb2ac3ab8cf79",
+            "sha256": "42d2b07eaac150505dcea5cd38f5b6c2972ef405bbf8b99496eee992d7781390",
+            "bytes": 177569
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2016Q1",
+            "rows": 1547,
+            "logical_sha256": "fe4af1fe7098c0476be055eb815817ec5a68607f4ad98d612a430f7314b20790",
+            "sha256": "f80e5b80a2e7bb5b07fdbaa1361d226f945c9f10eea074472f42fd1c78db5f3d",
+            "bytes": 14595
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2016Q1",
+            "rows": 17,
+            "logical_sha256": "83b0012957fffac4a9b9edf3512bfb17c4e095bcbcce3459f9374b8079a6dd36",
+            "sha256": "336fe198ef8c771d23c9cfe34fec2d05b7f66901ec12192fd833f4db62ebdc06",
+            "bytes": 7027
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2016Q1",
+            "rows": 1001,
+            "logical_sha256": "7d50d6e1ed7ca50b97e748464dfac7c53d7a4d2e6816d4940ffd82000be14675",
+            "sha256": "76f30eba32b78855f0374de1a60c5688f079b1a4ff794de51181fde1a2cc47f7",
+            "bytes": 54074
+          }
+        ],
+        "keys": 1547
+      },
+      {
+        "branch": "E2018",
+        "block": "2016Q2",
+        "cut": "2016-04-01",
+        "stop": "2016-07-01",
+        "counters_at_fit": {
+          "source_calls": 821,
+          "issued": 7752,
+          "target_label_receipts": 5066,
+          "source_rows_read": 7708,
+          "target_Y_unique": 3407,
+          "e_updates": 3407,
+          "signal_error_references": 150862,
+          "coarse_label_references": 9979,
+          "market_label_references": 29937,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2016-06-30",
+        "counters_at_end": {
+          "source_calls": 912,
+          "issued": 9299,
+          "target_label_receipts": 6086,
+          "source_rows_read": 8745,
+          "target_Y_unique": 4070,
+          "e_updates": 4070,
+          "signal_error_references": 184896,
+          "coarse_label_references": 15045,
+          "market_label_references": 45135,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2016Q2",
+            "rows": 91,
+            "logical_sha256": "9cb91655aa72cb3038db041b839399560797d994d8d85b77f90ec23d995d0f3c",
+            "sha256": "bcf0c7853b42e2e10048aefa6821f4a12f2c2b7c8751ffc66eb949bc8eceb0a8",
+            "bytes": 13313
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2016Q2",
+            "rows": 1547,
+            "logical_sha256": "acf0f8d361cd6d3ad5e702d74949eb81cb0009297301769f8752ffd1da0fa9a6",
+            "sha256": "0a76e9bb2e27cd109fa9f8de9ae8730737f47fdcc3ce0afd0ffafc3bf2da19ba",
+            "bytes": 177798
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2016Q2",
+            "rows": 1547,
+            "logical_sha256": "fcf5fce8c7d16f51d3d070c4e49f5d44b92531ee25044a779bce3315142040de",
+            "sha256": "b00ba522ab2bfbfcda44e9546bca18dad48abbe59a086e86354dc146b6ed9144",
+            "bytes": 14694
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2016Q2",
+            "rows": 17,
+            "logical_sha256": "d6a3bec2068e791f234e81a4d4db4b7934fc1cea72fc885a341625ff8235dcf0",
+            "sha256": "711f22cfb5ab62a8f83407fca17e91a931455ab22b15de5f7aaf9272c5b85e14",
+            "bytes": 7023
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2016Q2",
+            "rows": 1001,
+            "logical_sha256": "b74db637d4979a66a5cc70c2be1dadd8b6138df4d029d816f9d0adcd44d38229",
+            "sha256": "eaa1e78ddd4ac59cdd5a39eda9e8a8bdfef52acae9c1c5965c0df57806604165",
+            "bytes": 54063
+          }
+        ],
+        "keys": 1547
+      },
+      {
+        "branch": "E2018",
+        "block": "2016Q3",
+        "cut": "2016-07-01",
+        "stop": "2016-10-01",
+        "counters_at_fit": {
+          "source_calls": 912,
+          "issued": 9299,
+          "target_label_receipts": 6086,
+          "source_rows_read": 8745,
+          "target_Y_unique": 4070,
+          "e_updates": 4070,
+          "signal_error_references": 184896,
+          "coarse_label_references": 15045,
+          "market_label_references": 45135,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2016-09-30",
+        "counters_at_end": {
+          "source_calls": 1004,
+          "issued": 10863,
+          "target_label_receipts": 7140,
+          "source_rows_read": 9867,
+          "target_Y_unique": 4818,
+          "e_updates": 4818,
+          "signal_error_references": 219304,
+          "coarse_label_references": 21131,
+          "market_label_references": 63393,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2016Q3",
+            "rows": 92,
+            "logical_sha256": "723a2faa01f903e8cf46e595bdecaca34a54673cafeed4f9f6e1214b9b5da6eb",
+            "sha256": "e4a31980391ea3a219997e103b6a0b000b731a0e94d521b666b8a045170a195f",
+            "bytes": 14199
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2016Q3",
+            "rows": 1564,
+            "logical_sha256": "09b55fe48f04c9e74d117d757e48f61550c8d5993fc9831557153abe65448f48",
+            "sha256": "a1e103c74edef9a9abcafc3ff368de645faac6466b9c2620955430bc825e657a",
+            "bytes": 191455
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2016Q3",
+            "rows": 1564,
+            "logical_sha256": "d405c7e91d29b1cb0eb2004105b9e1fcfdb87bb71ad4945a72851ae2f68d8e88",
+            "sha256": "4347702913c3c7eef4fda394cb902e85beb7ba8bdc5f45decb353ffc1f6abec7",
+            "bytes": 15858
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2016Q3",
+            "rows": 17,
+            "logical_sha256": "e812660bcf12a1bfe06478fd2370374c2c0c763c4816174cc09676e965b69681",
+            "sha256": "c8e83172944a517934c1afdc9aaf206d0986c348574769af311d77e7986f073d",
+            "bytes": 7016
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2016Q3",
+            "rows": 1012,
+            "logical_sha256": "4c9fa244fb735959b7d8efe69d8bef862c0ebe40c5e9755c811ceb84dd81ad65",
+            "sha256": "1023c83e447771f51742323d94e10f22766234610b83abf43b22ab37d7ccd7a9",
+            "bytes": 58500
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2016Q4",
+        "cut": "2016-10-01",
+        "stop": "2017-01-01",
+        "counters_at_fit": {
+          "source_calls": 1004,
+          "issued": 10863,
+          "target_label_receipts": 7140,
+          "source_rows_read": 9867,
+          "target_Y_unique": 4818,
+          "e_updates": 4818,
+          "signal_error_references": 219304,
+          "coarse_label_references": 21131,
+          "market_label_references": 63393,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2016-12-31",
+        "counters_at_end": {
+          "source_calls": 1096,
+          "issued": 12427,
+          "target_label_receipts": 8177,
+          "source_rows_read": 10955,
+          "target_Y_unique": 5532,
+          "e_updates": 5532,
+          "signal_error_references": 253712,
+          "coarse_label_references": 28271,
+          "market_label_references": 84813,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2016Q4",
+            "rows": 92,
+            "logical_sha256": "4cfddb0c2ae762bd93d60392ccab2d392464d136e8f2c9e770eeff7e6a6638f8",
+            "sha256": "d655870679f711c8a3d133d27ef2f11be4efce7312f98ee9f3906506a684adf3",
+            "bytes": 14043
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2016Q4",
+            "rows": 1564,
+            "logical_sha256": "f45a433de8743e432d87ed031709466e64cf0ba24a3474f93b84fbf425e3d77e",
+            "sha256": "2f020706a48872355e35abc783d4ee3403e897b381ed7c7f9b3fd963f24c4117",
+            "bytes": 189000
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2016Q4",
+            "rows": 1564,
+            "logical_sha256": "4a8d3a0fea44516811edc83b3aad291452fd810f829bf2f743c7bd03473a530d",
+            "sha256": "451e03185df29791342ffde135b01d38683c03ea47afb48dc29ee4387773f259",
+            "bytes": 15466
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2016Q4",
+            "rows": 17,
+            "logical_sha256": "539de1e6f8c61d62d309a987c51a6a0390e3a7d8787709ee49a8035e6be6fe94",
+            "sha256": "42da372e460bc38b52d75ff2f2d417ae8caafc15c9bb33470ce762956229f75f",
+            "bytes": 7035
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2016Q4",
+            "rows": 1012,
+            "logical_sha256": "bccd49da6c530abec966e49684afc509f78b9e1841dc36ff8020a976dab2dcf7",
+            "sha256": "c02dff3ce5fc07c04889f08ec3bf271606c6502f436446e429236ed2799b4e66",
+            "bytes": 57559
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2017Q1",
+        "cut": "2017-01-01",
+        "stop": "2017-04-01",
+        "counters_at_fit": {
+          "source_calls": 1096,
+          "issued": 12427,
+          "target_label_receipts": 8177,
+          "source_rows_read": 10955,
+          "target_Y_unique": 5532,
+          "e_updates": 5532,
+          "signal_error_references": 253712,
+          "coarse_label_references": 28271,
+          "market_label_references": 84813,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2017-03-31",
+        "counters_at_end": {
+          "source_calls": 1186,
+          "issued": 13957,
+          "target_label_receipts": 9180,
+          "source_rows_read": 12009,
+          "target_Y_unique": 6212,
+          "e_updates": 6212,
+          "signal_error_references": 287372,
+          "coarse_label_references": 36448,
+          "market_label_references": 109344,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2017Q1",
+            "rows": 90,
+            "logical_sha256": "4e2ce8b8ca930ae48124303a5dcb2c290aec698cbff05e5fdaceb77d76b30c9e",
+            "sha256": "c80a10f361d14e24b7b73fad1d01ad52ccfc62af39b6b45195823d938e3ff2bc",
+            "bytes": 13437
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2017Q1",
+            "rows": 1530,
+            "logical_sha256": "1e4caebbda8573b26c4100530c9fd034e79e1709c3233543cde937eec1c21e6c",
+            "sha256": "16cbd08f87ce5c44832f28b096a0d939b7e00d1c4cde3183a4e30598397fec3a",
+            "bytes": 180535
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2017Q1",
+            "rows": 1530,
+            "logical_sha256": "722ae391ce0887f004c1a063979797f2322e65a4e96013062ec0b53413859aa6",
+            "sha256": "5a74a3e8206103dd7c4ab0eb4e478268ada806c1070d8d18695e9eca70c86120",
+            "bytes": 14842
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2017Q1",
+            "rows": 17,
+            "logical_sha256": "157e7bd7284b9b33578fd16f14180a0da3b5e992eb034f7ddccc5b5d99ecc956",
+            "sha256": "e4d40e68f43c537ce231d5e51afd3c29ce2e49a552753dc07bb55ac3ee59defa",
+            "bytes": 6993
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2017Q1",
+            "rows": 990,
+            "logical_sha256": "82e1f6783c0bb35df2f68031566b69783e96cf2d667d87a0e5552602d92d9be6",
+            "sha256": "70890b2e4b8fbfbab3041427e999a68637634691e2f793889588dbd79436437e",
+            "bytes": 54873
+          }
+        ],
+        "keys": 1530
+      },
+      {
+        "branch": "E2018",
+        "block": "2017Q2",
+        "cut": "2017-04-01",
+        "stop": "2017-07-01",
+        "counters_at_fit": {
+          "source_calls": 1186,
+          "issued": 13957,
+          "target_label_receipts": 9180,
+          "source_rows_read": 12009,
+          "target_Y_unique": 6212,
+          "e_updates": 6212,
+          "signal_error_references": 287372,
+          "coarse_label_references": 36448,
+          "market_label_references": 109344,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2017-06-30",
+        "counters_at_end": {
+          "source_calls": 1277,
+          "issued": 15504,
+          "target_label_receipts": 10200,
+          "source_rows_read": 13046,
+          "target_Y_unique": 6875,
+          "e_updates": 6875,
+          "signal_error_references": 321406,
+          "coarse_label_references": 45628,
+          "market_label_references": 136884,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2017Q2",
+            "rows": 91,
+            "logical_sha256": "62132e6f27c832c6e895900324ada517344455ef4c98d8ec4f317ad15478c996",
+            "sha256": "98ae7c6460da3c0449dcefc91b9b3c34bb11ad3a4503813843a3db5e10dd355b",
+            "bytes": 13295
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2017Q2",
+            "rows": 1547,
+            "logical_sha256": "bc5d51a7167184a0eaaa3c62b2ecec6b59c9cc629a40d5b7c3c879d15c06e601",
+            "sha256": "293b033a0527a54cbd0530195e27455e423fab2c5dfc6c226b2d692fdf6bf5ce",
+            "bytes": 177320
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2017Q2",
+            "rows": 1547,
+            "logical_sha256": "642cff3cd5419392a3d8c216ecfcd83e612deb4ec13b117a400f279d58149fca",
+            "sha256": "13adafb469dda62e5ca743171fe8ddb2979f512e9f7b39d0eec82f49d9d71a46",
+            "bytes": 14753
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2017Q2",
+            "rows": 17,
+            "logical_sha256": "caec1cf2ca3b886aeaca434c3bb0afe76ef134927c355d360dd192774f0af49b",
+            "sha256": "cfdcf0f33e99876baf777dde5b57a3d76838093c08a28db0a1d8ce9b067af473",
+            "bytes": 7018
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2017Q2",
+            "rows": 1001,
+            "logical_sha256": "330b6ffae35210762c0959cc00f812899ea5821a1c34de60475e2a46d54a1d22",
+            "sha256": "9028879c766c6c19b13cd2a28d876032995320b493c352002bdd4278bef54a52",
+            "bytes": 54052
+          }
+        ],
+        "keys": 1547
+      },
+      {
+        "branch": "E2018",
+        "block": "2017Q3",
+        "cut": "2017-07-01",
+        "stop": "2017-10-01",
+        "counters_at_fit": {
+          "source_calls": 1277,
+          "issued": 15504,
+          "target_label_receipts": 10200,
+          "source_rows_read": 13046,
+          "target_Y_unique": 6875,
+          "e_updates": 6875,
+          "signal_error_references": 321406,
+          "coarse_label_references": 45628,
+          "market_label_references": 136884,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2017-09-30",
+        "counters_at_end": {
+          "source_calls": 1369,
+          "issued": 17068,
+          "target_label_receipts": 11237,
+          "source_rows_read": 14151,
+          "target_Y_unique": 7606,
+          "e_updates": 7606,
+          "signal_error_references": 355814,
+          "coarse_label_references": 55828,
+          "market_label_references": 167484,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2017Q3",
+            "rows": 92,
+            "logical_sha256": "faa6ec2b6c1cba0d72abaabaf10a6571719f3ba134b77c0843da7bf8cd978efe",
+            "sha256": "b251977fef4980e4921afc71f431447867a2ecafeb1817a42d1653f26a6eefb0",
+            "bytes": 14224
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2017Q3",
+            "rows": 1564,
+            "logical_sha256": "a30227eb8be0de88d8116b0c51656ee43986b56990f75d3f2b42129e53067e99",
+            "sha256": "16e607a5df3e5d4d553fb97a4f1cbc9360e90d2dfcc3c968821544ed0227aa0d",
+            "bytes": 191933
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2017Q3",
+            "rows": 1564,
+            "logical_sha256": "662621dc65951f85512c98a1a88afcd4d8c783e279aefd85002d52f4f6356c35",
+            "sha256": "145721d203c01a49b2213e0613b2442d796ffc4401b906232ed719df23224c6f",
+            "bytes": 15665
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2017Q3",
+            "rows": 17,
+            "logical_sha256": "7935badffeaa8ca2899653ed0aaf1ec6b371e526209099077e31495f206a1112",
+            "sha256": "1bf9359b98f96c396ee1cdc44db29fd2266f1d31dab13a388dc2fbfc0d06bf6e",
+            "bytes": 7025
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2017Q3",
+            "rows": 1012,
+            "logical_sha256": "6fc581ba35c61b555e29dcc6b5c0c2f20dd1ef0be36f238bcdcc4197859ed57f",
+            "sha256": "0d185a72135b62ce817bae4603fd9654ff1735803ad7bfa6aa3c8af4e4adfd8e",
+            "bytes": 58548
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2017Q4",
+        "cut": "2017-10-01",
+        "stop": "2018-01-01",
+        "counters_at_fit": {
+          "source_calls": 1369,
+          "issued": 17068,
+          "target_label_receipts": 11237,
+          "source_rows_read": 14151,
+          "target_Y_unique": 7606,
+          "e_updates": 7606,
+          "signal_error_references": 355814,
+          "coarse_label_references": 55828,
+          "market_label_references": 167484,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2017-12-31",
+        "counters_at_end": {
+          "source_calls": 1461,
+          "issued": 18632,
+          "target_label_receipts": 12257,
+          "source_rows_read": 15239,
+          "target_Y_unique": 8320,
+          "e_updates": 8320,
+          "signal_error_references": 390222,
+          "coarse_label_references": 67065,
+          "market_label_references": 201195,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2017Q4",
+            "rows": 92,
+            "logical_sha256": "23e09f460d80843e58571b2101efeabf9b38a7e244f175d3d5815260d5362685",
+            "sha256": "a3d62a25acdd6eeedfb652645779c705601a03526a63083415a3e48a6dfeda36",
+            "bytes": 13999
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2017Q4",
+            "rows": 1564,
+            "logical_sha256": "ebcb7623cee67c5dd4b0b4ed3d888d41ad1d28dcbaffd8d90fc7e466fe2eddca",
+            "sha256": "494186a97c6c71a930291a554f1cf406efccbb41e22e3a7afc8f2a65bf6e7c37",
+            "bytes": 188972
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2017Q4",
+            "rows": 1564,
+            "logical_sha256": "b4527ae05dc8ccff17ebe4fc19b40932b9b32108b937d15c17e25c255da8098a",
+            "sha256": "a326083702c3b2a329e957c3ec7b4b4b0f630460690aabf6b3ff5191431567a3",
+            "bytes": 15422
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2017Q4",
+            "rows": 17,
+            "logical_sha256": "06474fe06b78216fa03cd415429baa37cae0f96084445f3be679b20f84d93b7d",
+            "sha256": "bf9cb46ea5d9e51de886c8a94c85e4b48aae3a24b6b6838b0a468cb1bb3a1c73",
+            "bytes": 7031
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2017Q4",
+            "rows": 1012,
+            "logical_sha256": "1d6c6623432c9aaaa383defd0a4321119da717a720bccc08c091254282622f51",
+            "sha256": "ecb0f6547f9b99d1cbb94d8282e97c067dd064e98ceee51c13a7927f3b6c95cc",
+            "bytes": 57668
+          }
+        ],
+        "keys": 1564
+      },
+      {
+        "branch": "E2018",
+        "block": "2018",
+        "cut": "2018-01-01",
+        "stop": "2019-01-01",
+        "counters_at_fit": {
+          "source_calls": 1461,
+          "issued": 18632,
+          "target_label_receipts": 12257,
+          "source_rows_read": 15239,
+          "target_Y_unique": 8320,
+          "e_updates": 8320,
+          "signal_error_references": 390222,
+          "coarse_label_references": 67065,
+          "market_label_references": 201195,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "source_cut": "2018-12-31",
+        "counters_at_end": {
+          "source_calls": 1826,
+          "issued": 24837,
+          "target_label_receipts": 17918,
+          "source_rows_read": 19557,
+          "target_Y_unique": 12264,
+          "e_updates": 12264,
+          "signal_error_references": 526732,
+          "coarse_label_references": 79322,
+          "market_label_references": 237966,
+          "first_target_label_receipt": "2015-02-06"
+        },
+        "partial_fixture": false,
+        "streams": [
+          {
+            "kind": "geometry",
+            "branch": "E2018",
+            "block": "2018",
+            "rows": 365,
+            "logical_sha256": "11aa80815bf1865faffb7b851394839cef97ebaf04b152b29d4091af4a792803",
+            "sha256": "f0cf91d40637a18f0a6a36e8df8fc6118afe4b0f7baa9f59104a9e1c92abf734",
+            "bytes": 53512
+          },
+          {
+            "kind": "issuance",
+            "branch": "E2018",
+            "block": "2018",
+            "rows": 6205,
+            "logical_sha256": "a062fb7821f5f2bfc6558e22727c1a06f63aa8fb12ce1c01dcef5216c1c7b0ed",
+            "sha256": "4a39c9060f0c5c3d9c882afd0032ea0269cee1280a5371cfded6eb261ba6b225",
+            "bytes": 742992
+          },
+          {
+            "kind": "labels",
+            "branch": "E2018",
+            "block": "2018",
+            "rows": 6205,
+            "logical_sha256": "0aa84d15490f74518d5fffaf9c125e0e432871ea984f626baae6dad816c0df78",
+            "sha256": "f7f747a4ed26322de702789311d40f9fa59cc54690f8e2b77c8ba7ebae30a1c5",
+            "bytes": 71997
+          },
+          {
+            "kind": "parameters",
+            "branch": "E2018",
+            "block": "2018",
+            "rows": 17,
+            "logical_sha256": "03d1a18cb7629578e4d6c484b69c6f966eba86ff196cc1938ce6136fa07098ee",
+            "sha256": "30850b3682958f357081f70a34a45ec1b283faffdad5b58f75018767d6b0caf1",
+            "bytes": 7034
+          },
+          {
+            "kind": "residuals",
+            "branch": "E2018",
+            "block": "2018",
+            "rows": 4015,
+            "logical_sha256": "50b4c84567673298deaaa929ba0077dafaa9896b8277a6215622bf30107b7fab",
+            "sha256": "839dc1811c899538c1e745c482c45705fdff564fd73df03cffdfd17c164807ea",
+            "bytes": 240629
+          }
+        ],
+        "keys": 6205
+      }
+    ],
+    "code_version": "c50bf7345e45d5d1fb4194c5a745c1c9e7e82de510f2dd75351d2f75e3c70555",
+    "S_historical_opened": 1,
+    "E_opened": 0
+  },
+  "wall_seconds": 1816.756612708,
+  "cpu_seconds": 1813.542286,
+  "files": {
+    "geometry_E2018_2015Q1.jsonl.gz": "d6df7436335136f907b9441c038ad0add5f7a20fa9beb39b087f95bca34a1513",
+    "geometry_E2018_2015Q2.jsonl.gz": "a16d35032f6ef9548b11c27864c4b6e543024e9c5b99fba38e700b5ad1cc04cf",
+    "geometry_E2018_2015Q3.jsonl.gz": "1dbaee94690d2d5668589673bee67e62c97db5c8c9ed0c03f543b737fba9fa3a",
+    "geometry_E2018_2015Q4.jsonl.gz": "6570639a2fca3bdd38cd65dc2823d0cd1e8ab72bfd1c6478855e0121e82378ae",
+    "geometry_E2018_2016Q1.jsonl.gz": "660919f8aba1901f9ee2646f00ac2963acc17a1bb5088af54e81d736e72a9254",
+    "geometry_E2018_2016Q2.jsonl.gz": "bcf0c7853b42e2e10048aefa6821f4a12f2c2b7c8751ffc66eb949bc8eceb0a8",
+    "geometry_E2018_2016Q3.jsonl.gz": "e4a31980391ea3a219997e103b6a0b000b731a0e94d521b666b8a045170a195f",
+    "geometry_E2018_2016Q4.jsonl.gz": "d655870679f711c8a3d133d27ef2f11be4efce7312f98ee9f3906506a684adf3",
+    "geometry_E2018_2017Q1.jsonl.gz": "c80a10f361d14e24b7b73fad1d01ad52ccfc62af39b6b45195823d938e3ff2bc",
+    "geometry_E2018_2017Q2.jsonl.gz": "98ae7c6460da3c0449dcefc91b9b3c34bb11ad3a4503813843a3db5e10dd355b",
+    "geometry_E2018_2017Q3.jsonl.gz": "b251977fef4980e4921afc71f431447867a2ecafeb1817a42d1653f26a6eefb0",
+    "geometry_E2018_2017Q4.jsonl.gz": "a3d62a25acdd6eeedfb652645779c705601a03526a63083415a3e48a6dfeda36",
+    "geometry_E2018_2018.jsonl.gz": "f0cf91d40637a18f0a6a36e8df8fc6118afe4b0f7baa9f59104a9e1c92abf734",
+    "issuance_E2018_2015Q1.jsonl.gz": "15981ee8144bea728b0cea254e69bba4f0ed66341f8e85a1307525db9ebb66d2",
+    "issuance_E2018_2015Q2.jsonl.gz": "699ac008007d6beb5b704cecad18b66732860042dc9587ea05ab9264f9746ea3",
+    "issuance_E2018_2015Q3.jsonl.gz": "bca8424e60a4d0b5841a75465aacf3272fff1bb49f89c80530cbee01d89b9432",
+    "issuance_E2018_2015Q4.jsonl.gz": "062c763cb21636e02f0d1fc11362972a6b8d792bcc6ec4e851c1db664f4ee281",
+    "issuance_E2018_2016Q1.jsonl.gz": "42d2b07eaac150505dcea5cd38f5b6c2972ef405bbf8b99496eee992d7781390",
+    "issuance_E2018_2016Q2.jsonl.gz": "0a76e9bb2e27cd109fa9f8de9ae8730737f47fdcc3ce0afd0ffafc3bf2da19ba",
+    "issuance_E2018_2016Q3.jsonl.gz": "a1e103c74edef9a9abcafc3ff368de645faac6466b9c2620955430bc825e657a",
+    "issuance_E2018_2016Q4.jsonl.gz": "2f020706a48872355e35abc783d4ee3403e897b381ed7c7f9b3fd963f24c4117",
+    "issuance_E2018_2017Q1.jsonl.gz": "16cbd08f87ce5c44832f28b096a0d939b7e00d1c4cde3183a4e30598397fec3a",
+    "issuance_E2018_2017Q2.jsonl.gz": "293b033a0527a54cbd0530195e27455e423fab2c5dfc6c226b2d692fdf6bf5ce",
+    "issuance_E2018_2017Q3.jsonl.gz": "16e607a5df3e5d4d553fb97a4f1cbc9360e90d2dfcc3c968821544ed0227aa0d",
+    "issuance_E2018_2017Q4.jsonl.gz": "494186a97c6c71a930291a554f1cf406efccbb41e22e3a7afc8f2a65bf6e7c37",
+    "issuance_E2018_2018.jsonl.gz": "4a39c9060f0c5c3d9c882afd0032ea0269cee1280a5371cfded6eb261ba6b225",
+    "labels_E2018_2015Q1.jsonl.gz": "18105c5b630319cb426a193a29e28a4d8508abad716c2faba667fe234a77a31e",
+    "labels_E2018_2015Q2.jsonl.gz": "7712d98ef7e1fc9bc63ccde90f834d3e3d3ebb60850016216b645efc5465c8a8",
+    "labels_E2018_2015Q3.jsonl.gz": "9f9b449649abc4b054109c276ddfbcd57a73b32bdc51c737113f9ec531fe9578",
+    "labels_E2018_2015Q4.jsonl.gz": "90f72cb15171f8cd7561e4efe5909f7057ce3d87f2fc689fe669da0f9fe05566",
+    "labels_E2018_2016Q1.jsonl.gz": "f80e5b80a2e7bb5b07fdbaa1361d226f945c9f10eea074472f42fd1c78db5f3d",
+    "labels_E2018_2016Q2.jsonl.gz": "b00ba522ab2bfbfcda44e9546bca18dad48abbe59a086e86354dc146b6ed9144",
+    "labels_E2018_2016Q3.jsonl.gz": "4347702913c3c7eef4fda394cb902e85beb7ba8bdc5f45decb353ffc1f6abec7",
+    "labels_E2018_2016Q4.jsonl.gz": "451e03185df29791342ffde135b01d38683c03ea47afb48dc29ee4387773f259",
+    "labels_E2018_2017Q1.jsonl.gz": "5a74a3e8206103dd7c4ab0eb4e478268ada806c1070d8d18695e9eca70c86120",
+    "labels_E2018_2017Q2.jsonl.gz": "13adafb469dda62e5ca743171fe8ddb2979f512e9f7b39d0eec82f49d9d71a46",
+    "labels_E2018_2017Q3.jsonl.gz": "145721d203c01a49b2213e0613b2442d796ffc4401b906232ed719df23224c6f",
+    "labels_E2018_2017Q4.jsonl.gz": "a326083702c3b2a329e957c3ec7b4b4b0f630460690aabf6b3ff5191431567a3",
+    "labels_E2018_2018.jsonl.gz": "f7f747a4ed26322de702789311d40f9fa59cc54690f8e2b77c8ba7ebae30a1c5",
+    "parameters_E2018_2015Q1.jsonl.gz": "a3eeb18bf4d4c9d7fb03a4ed724b7fdd03706f520c85492bb7383a6eb321e4db",
+    "parameters_E2018_2015Q2.jsonl.gz": "0ef57875c916f076369321df32c25c7165df9c10c6b848a5601548099531c0b3",
+    "parameters_E2018_2015Q3.jsonl.gz": "e42c2e814f2de84bbd14aecce3b846b1e6622b9548952ea4dc8708af8091da03",
+    "parameters_E2018_2015Q4.jsonl.gz": "20bfa3498cbb4020a8c636681ac6c6d1528c40bfc978836c645882c5d53639f2",
+    "parameters_E2018_2016Q1.jsonl.gz": "336fe198ef8c771d23c9cfe34fec2d05b7f66901ec12192fd833f4db62ebdc06",
+    "parameters_E2018_2016Q2.jsonl.gz": "711f22cfb5ab62a8f83407fca17e91a931455ab22b15de5f7aaf9272c5b85e14",
+    "parameters_E2018_2016Q3.jsonl.gz": "c8e83172944a517934c1afdc9aaf206d0986c348574769af311d77e7986f073d",
+    "parameters_E2018_2016Q4.jsonl.gz": "42da372e460bc38b52d75ff2f2d417ae8caafc15c9bb33470ce762956229f75f",
+    "parameters_E2018_2017Q1.jsonl.gz": "e4d40e68f43c537ce231d5e51afd3c29ce2e49a552753dc07bb55ac3ee59defa",
+    "parameters_E2018_2017Q2.jsonl.gz": "cfdcf0f33e99876baf777dde5b57a3d76838093c08a28db0a1d8ce9b067af473",
+    "parameters_E2018_2017Q3.jsonl.gz": "1bf9359b98f96c396ee1cdc44db29fd2266f1d31dab13a388dc2fbfc0d06bf6e",
+    "parameters_E2018_2017Q4.jsonl.gz": "bf9cb46ea5d9e51de886c8a94c85e4b48aae3a24b6b6838b0a468cb1bb3a1c73",
+    "parameters_E2018_2018.jsonl.gz": "30850b3682958f357081f70a34a45ec1b283faffdad5b58f75018767d6b0caf1",
+    "residuals_E2018_2015Q2.jsonl.gz": "8ff34df62514d4501b0ef241331c4b96aa8e3f3d3bfce4c6c287deeb43608648",
+    "residuals_E2018_2015Q3.jsonl.gz": "a0a9e3bd240e905b888ab1b2f957c03cb72825c611d7d10596d3d5418e3ccd4c",
+    "residuals_E2018_2015Q4.jsonl.gz": "d88415648683b9f3809a0b3baff1e6225111cb2c46e2cf94faa6bee842bed555",
+    "residuals_E2018_2016Q1.jsonl.gz": "76f30eba32b78855f0374de1a60c5688f079b1a4ff794de51181fde1a2cc47f7",
+    "residuals_E2018_2016Q2.jsonl.gz": "eaa1e78ddd4ac59cdd5a39eda9e8a8bdfef52acae9c1c5965c0df57806604165",
+    "residuals_E2018_2016Q3.jsonl.gz": "1023c83e447771f51742323d94e10f22766234610b83abf43b22ab37d7ccd7a9",
+    "residuals_E2018_2016Q4.jsonl.gz": "c02dff3ce5fc07c04889f08ec3bf271606c6502f436446e429236ed2799b4e66",
+    "residuals_E2018_2017Q1.jsonl.gz": "70890b2e4b8fbfbab3041427e999a68637634691e2f793889588dbd79436437e",
+    "residuals_E2018_2017Q2.jsonl.gz": "9028879c766c6c19b13cd2a28d876032995320b493c352002bdd4278bef54a52",
+    "residuals_E2018_2017Q3.jsonl.gz": "0d185a72135b62ce817bae4603fd9654ff1735803ad7bfa6aa3c8af4e4adfd8e",
+    "residuals_E2018_2017Q4.jsonl.gz": "ecb0f6547f9b99d1cbb94d8282e97c067dd064e98ceee51c13a7927f3b6c95cc",
+    "residuals_E2018_2018.jsonl.gz": "839dc1811c899538c1e745c482c45705fdff564fd73df03cffdfd17c164807ea",
+    "block_seal.json": "6cc5a0efdd7da220b7105625f3c97a2851f590fcf38fb7eae8ad3c735fcf4bc6",
+    "SOURCE_ADMISSION.json": "6a258370850e42f27682041f973088c230895e6df784dab30bc0f46c84622faf",
+    "FIRST_SOURCE_OPEN.json": "5ec9d4ef90a178f9270b5b8025ce47bafe7574f78b274aa11fbe0d6452a7fc94"
+  },
+  "process_peak_bytes": 2925608960
+}

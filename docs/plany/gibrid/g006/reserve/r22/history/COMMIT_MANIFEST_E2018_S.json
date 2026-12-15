@@ -1,0 +1,793 @@
+{
+  "scope": "own E2018 S plus immutable source code/admission/completed synthetic evidence; E2016 running outputs excluded",
+  "E_opened": 0,
+  "files": {
+    "docs/plany/gibrid/g006/reserve/r22/ADDENDUM_OLD_COMPLETED.md": {
+      "bytes": 2267,
+      "sha256": "88e648ca11d0657a0d03594b38b2fe57a1062a1ac6510775f1cb4bf0e9ee0d21"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_SYNTHETIC_01.txt": {
+      "bytes": 523,
+      "sha256": "16e8e8998328a9cbb73249eecd8d5810cdbf0d75031a052c8c431724eaa900ad"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_SYNTHETIC_02.txt": {
+      "bytes": 523,
+      "sha256": "9f06b9797a250e0f98b19ca7fe8b24dcf7764bd82f3e463041ed29dd02ebccf7"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_SYNTHETIC_03.txt": {
+      "bytes": 587,
+      "sha256": "929d31bf9bed938e098bbebb52887a4f74385b099b9a8e287a256cd33632efdd"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_WARM_01.json": {
+      "bytes": 1005,
+      "sha256": "559a2a056a4f18410ad5d12baf131a0412c1c5dd0804252bcd260b319952b7d3"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_WARM_01.txt": {
+      "bytes": 746,
+      "sha256": "16ccebc2739be19379be182b000d4e04001bcd5c9e93b4c3cf1527c2205ef4e2"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_WARM_02.json": {
+      "bytes": 1002,
+      "sha256": "c6621a344cc3a9ffadedae7a725ec95a51c9e41a014827599af273bba763be82"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADAPTER_WARM_02.txt": {
+      "bytes": 743,
+      "sha256": "e7a326d79cf618bbcc6bea069812ada553e963ddb6aa14cbe95472ddc080b2cc"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/ADMISSION_S_02.json": {
+      "bytes": 668,
+      "sha256": "c30e48d889339726dc781b31b4aec12665bcda77d006446283a7d4d6302016a6"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/COMMIT_LIST_E2018_S.txt": {
+      "bytes": 17935,
+      "sha256": "b7030f7ae8da605bf6fa0d2ed1a77d542b02883a8d3a930006a42310a2fc827b"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/HISTORY_CODE_02.json": {
+      "bytes": 1749,
+      "sha256": "8894c07dab9c56e5b0c57d0bdcb646d9fb337adde934f0106e75267ffa90a62f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/HISTORY_E2016_01.txt": {
+      "bytes": 1300,
+      "sha256": "a30307d91afc5cd49703a1ef59c33434d6f38bcf342ad13a5d8a1a962cf757c0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/PREPARE_STOP_01.md": {
+      "bytes": 1526,
+      "sha256": "fc84da9bf164fa1681f3873be07d47e9aea388826f40d3b7fdd32cd158455ded"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/PROFILE_ENTROPY_01.json": {
+      "bytes": 856,
+      "sha256": "329ab22311f051710d0f9adcd82da207e6b5cc9e32d0ae75477846c633f80d5a"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/PROFILE_ENTROPY_01.txt": {
+      "bytes": 857,
+      "sha256": "26b2935e75704063964f819dda75a18fb53d2b4aae390d2b6ae5573685896110"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/RUNS.md": {
+      "bytes": 3060,
+      "sha256": "0d9b48d3ac5bb7f8f7ac0293d99357c7bbb040b99ef9c686a895be5b75b5c452"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter.py": {
+      "bytes": 6150,
+      "sha256": "4e1e813d242bd7bb8c4bee9660a764539b5bce757d3d75f95fbdcc016bed7caf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "fea6894f7e234fa2d5d67617bf63e71d9ca4f4872db6533a36be314fed5dafbe"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_base_02/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "fea6894f7e234fa2d5d67617bf63e71d9ca4f4872db6533a36be314fed5dafbe"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_changed_02/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "6927f2249f20fb78b07aad05a0aea7f50d30c15cf2796685af5ee9a093e9deb5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "fea6894f7e234fa2d5d67617bf63e71d9ca4f4872db6533a36be314fed5dafbe"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/adapter_warm_cut_02/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/check_own_s.py": {
+      "bytes": 5869,
+      "sha256": "74945e42e63c7abd4341459e696b6779e387cff4ed1b1507af509a944805edec"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/fit_cache.py": {
+      "bytes": 1405,
+      "sha256": "36482c7b8353d06a48ed70373cf3c85eb94b1e4acc2ffd39c4a7c57987d39b1f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/history_flow.py": {
+      "bytes": 10645,
+      "sha256": "c2c8774e642295ac2c0522276f60ce87883f13d87d0d21edc672c1622bdbaab9"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/history_sink.py": {
+      "bytes": 3781,
+      "sha256": "bac20c383f55f7e5ebdf6cc45bf90a8e86792bc5b212cddb6cb29816fdcd80be"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/ADMISSION_E2018_03.json": {
+      "bytes": 513,
+      "sha256": "57b94f4466a9c0f91e997b6e0b49e568046fcdffa953edb73fd3c53556833eca"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/CACHE_UNIT_02.txt": {
+      "bytes": 375,
+      "sha256": "2d43ecde2a94a735cd3c134fa21653275f231b67e7dbab5ffebe27f9f3480fc5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/CACHE_WARM_01.json": {
+      "bytes": 1008,
+      "sha256": "12cb75a63a7f44f9108948672abb55a176deeedee6dc772aeafe0c40bc069212"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/CACHE_WARM_01.txt": {
+      "bytes": 749,
+      "sha256": "52708b447558b5d83957f188920c60fa040c0915a796a676a0d104499874ffd5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/HISTORY_E2018_03.txt": {
+      "bytes": 6389,
+      "sha256": "d69232d095a59f56208e958cdd486bb12ef450fae6ea2f8066a9368c9c8d9d17"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/HISTORY_E2018_CODE_03.json": {
+      "bytes": 1717,
+      "sha256": "c50bf7345e45d5d1fb4194c5a745c1c9e7e82de510f2dd75351d2f75e3c70555"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/OTCHET_S_E2018.md": {
+      "bytes": 6579,
+      "sha256": "da9bbeae48cdf82808bdc7c5191ca4736646981228d255d802b6f7f2c44209ce"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/VERDIKT_OWN_E2018_S.md": {
+      "bytes": 4120,
+      "sha256": "d768dd6d5f8017b9292fa4d929b3d8ed8df58b3fcc57ca315361d66490ddb64f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "2ebe9b2a636abe87aaff7d96873d6eff0d4265ed7596f0ca94e59f93c53bd15e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_base_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "2ebe9b2a636abe87aaff7d96873d6eff0d4265ed7596f0ca94e59f93c53bd15e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_changed_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/block_seal.json": {
+      "bytes": 6099,
+      "sha256": "2ebe9b2a636abe87aaff7d96873d6eff0d4265ed7596f0ca94e59f93c53bd15e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/geometry_E2016_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/geometry_E2016_2015Q2.jsonl.gz": {
+      "bytes": 796,
+      "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/issuance_E2016_2015Q1.jsonl.gz": {
+      "bytes": 22316,
+      "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/issuance_E2016_2015Q2.jsonl.gz": {
+      "bytes": 6910,
+      "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/labels_E2016_2015Q1.jsonl.gz": {
+      "bytes": 8486,
+      "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/labels_E2016_2015Q2.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "8f16782260c9c59eac5f6c73d8436d0de96471e506fc6e79dce1c62b24b88ccf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/parameters_E2016_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "34cc2ed992df27421b3ce6865fa7d2915f33a6175eb986a19aa5285e0e2dbd50"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/parameters_E2016_2015Q2.jsonl.gz": {
+      "bytes": 5487,
+      "sha256": "11f0ec9f797b905ff538c445240022d56e28f2dd23819634c9c7e97986f876aa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/cache_warm_cut_01/residuals_E2016_2015Q2.jsonl.gz": {
+      "bytes": 2528,
+      "sha256": "79c276737793e3fc0f643cfb9c8293141eada5e7af9ddd1c62dbe3ab91869ee4"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/FIRST_SOURCE_OPEN.json": {
+      "bytes": 315,
+      "sha256": "5ec9d4ef90a178f9270b5b8025ce47bafe7574f78b274aa11fbe0d6452a7fc94"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/OWN_FINAL_FREEZE.json": {
+      "bytes": 7829,
+      "sha256": "a8cf30eb7609236756ac6ee02320c8c5f26f79b2cbb405cbc4e11aec0b76015b"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/OWN_FORMAT_CHECK.json": {
+      "bytes": 266,
+      "sha256": "472d3d58558a044d22dfd5661392dd5c361d816872d06ffacb5133729bc79716"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/RUN_PROTOCOL.json": {
+      "bytes": 66057,
+      "sha256": "c0ef8d36ca083e2002c92d605607f6702991ffa45517a40d50254af68f9ac8f7"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/SOURCE_ADMISSION.json": {
+      "bytes": 333,
+      "sha256": "6a258370850e42f27682041f973088c230895e6df784dab30bc0f46c84622faf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/block_seal.json": {
+      "bytes": 40418,
+      "sha256": "6cc5a0efdd7da220b7105625f3c97a2851f590fcf38fb7eae8ad3c735fcf4bc6"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2015Q1.jsonl.gz": {
+      "bytes": 374,
+      "sha256": "d6df7436335136f907b9441c038ad0add5f7a20fa9beb39b087f95bca34a1513"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2015Q2.jsonl.gz": {
+      "bytes": 13297,
+      "sha256": "a16d35032f6ef9548b11c27864c4b6e543024e9c5b99fba38e700b5ad1cc04cf"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2015Q3.jsonl.gz": {
+      "bytes": 14233,
+      "sha256": "1dbaee94690d2d5668589673bee67e62c97db5c8c9ed0c03f543b737fba9fa3a"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2015Q4.jsonl.gz": {
+      "bytes": 14048,
+      "sha256": "6570639a2fca3bdd38cd65dc2823d0cd1e8ab72bfd1c6478855e0121e82378ae"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2016Q1.jsonl.gz": {
+      "bytes": 13259,
+      "sha256": "660919f8aba1901f9ee2646f00ac2963acc17a1bb5088af54e81d736e72a9254"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2016Q2.jsonl.gz": {
+      "bytes": 13313,
+      "sha256": "bcf0c7853b42e2e10048aefa6821f4a12f2c2b7c8751ffc66eb949bc8eceb0a8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2016Q3.jsonl.gz": {
+      "bytes": 14199,
+      "sha256": "e4a31980391ea3a219997e103b6a0b000b731a0e94d521b666b8a045170a195f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2016Q4.jsonl.gz": {
+      "bytes": 14043,
+      "sha256": "d655870679f711c8a3d133d27ef2f11be4efce7312f98ee9f3906506a684adf3"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2017Q1.jsonl.gz": {
+      "bytes": 13437,
+      "sha256": "c80a10f361d14e24b7b73fad1d01ad52ccfc62af39b6b45195823d938e3ff2bc"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2017Q2.jsonl.gz": {
+      "bytes": 13295,
+      "sha256": "98ae7c6460da3c0449dcefc91b9b3c34bb11ad3a4503813843a3db5e10dd355b"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2017Q3.jsonl.gz": {
+      "bytes": 14224,
+      "sha256": "b251977fef4980e4921afc71f431447867a2ecafeb1817a42d1653f26a6eefb0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2017Q4.jsonl.gz": {
+      "bytes": 13999,
+      "sha256": "a3d62a25acdd6eeedfb652645779c705601a03526a63083415a3e48a6dfeda36"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/geometry_E2018_2018.jsonl.gz": {
+      "bytes": 53512,
+      "sha256": "f0cf91d40637a18f0a6a36e8df8fc6118afe4b0f7baa9f59104a9e1c92abf734"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2015Q1.jsonl.gz": {
+      "bytes": 37312,
+      "sha256": "15981ee8144bea728b0cea254e69bba4f0ed66341f8e85a1307525db9ebb66d2"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2015Q2.jsonl.gz": {
+      "bytes": 178291,
+      "sha256": "699ac008007d6beb5b704cecad18b66732860042dc9587ea05ab9264f9746ea3"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2015Q3.jsonl.gz": {
+      "bytes": 191456,
+      "sha256": "bca8424e60a4d0b5841a75465aacf3272fff1bb49f89c80530cbee01d89b9432"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2015Q4.jsonl.gz": {
+      "bytes": 188535,
+      "sha256": "062c763cb21636e02f0d1fc11362972a6b8d792bcc6ec4e851c1db664f4ee281"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2016Q1.jsonl.gz": {
+      "bytes": 177569,
+      "sha256": "42d2b07eaac150505dcea5cd38f5b6c2972ef405bbf8b99496eee992d7781390"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2016Q2.jsonl.gz": {
+      "bytes": 177798,
+      "sha256": "0a76e9bb2e27cd109fa9f8de9ae8730737f47fdcc3ce0afd0ffafc3bf2da19ba"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2016Q3.jsonl.gz": {
+      "bytes": 191455,
+      "sha256": "a1e103c74edef9a9abcafc3ff368de645faac6466b9c2620955430bc825e657a"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2016Q4.jsonl.gz": {
+      "bytes": 189000,
+      "sha256": "2f020706a48872355e35abc783d4ee3403e897b381ed7c7f9b3fd963f24c4117"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2017Q1.jsonl.gz": {
+      "bytes": 180535,
+      "sha256": "16cbd08f87ce5c44832f28b096a0d939b7e00d1c4cde3183a4e30598397fec3a"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2017Q2.jsonl.gz": {
+      "bytes": 177320,
+      "sha256": "293b033a0527a54cbd0530195e27455e423fab2c5dfc6c226b2d692fdf6bf5ce"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2017Q3.jsonl.gz": {
+      "bytes": 191933,
+      "sha256": "16e607a5df3e5d4d553fb97a4f1cbc9360e90d2dfcc3c968821544ed0227aa0d"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2017Q4.jsonl.gz": {
+      "bytes": 188972,
+      "sha256": "494186a97c6c71a930291a554f1cf406efccbb41e22e3a7afc8f2a65bf6e7c37"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/issuance_E2018_2018.jsonl.gz": {
+      "bytes": 742992,
+      "sha256": "4a39c9060f0c5c3d9c882afd0032ea0269cee1280a5371cfded6eb261ba6b225"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2015Q1.jsonl.gz": {
+      "bytes": 14112,
+      "sha256": "18105c5b630319cb426a193a29e28a4d8508abad716c2faba667fe234a77a31e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2015Q2.jsonl.gz": {
+      "bytes": 14711,
+      "sha256": "7712d98ef7e1fc9bc63ccde90f834d3e3d3ebb60850016216b645efc5465c8a8"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2015Q3.jsonl.gz": {
+      "bytes": 15834,
+      "sha256": "9f9b449649abc4b054109c276ddfbcd57a73b32bdc51c737113f9ec531fe9578"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2015Q4.jsonl.gz": {
+      "bytes": 15398,
+      "sha256": "90f72cb15171f8cd7561e4efe5909f7057ce3d87f2fc689fe669da0f9fe05566"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2016Q1.jsonl.gz": {
+      "bytes": 14595,
+      "sha256": "f80e5b80a2e7bb5b07fdbaa1361d226f945c9f10eea074472f42fd1c78db5f3d"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2016Q2.jsonl.gz": {
+      "bytes": 14694,
+      "sha256": "b00ba522ab2bfbfcda44e9546bca18dad48abbe59a086e86354dc146b6ed9144"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2016Q3.jsonl.gz": {
+      "bytes": 15858,
+      "sha256": "4347702913c3c7eef4fda394cb902e85beb7ba8bdc5f45decb353ffc1f6abec7"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2016Q4.jsonl.gz": {
+      "bytes": 15466,
+      "sha256": "451e03185df29791342ffde135b01d38683c03ea47afb48dc29ee4387773f259"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2017Q1.jsonl.gz": {
+      "bytes": 14842,
+      "sha256": "5a74a3e8206103dd7c4ab0eb4e478268ada806c1070d8d18695e9eca70c86120"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2017Q2.jsonl.gz": {
+      "bytes": 14753,
+      "sha256": "13adafb469dda62e5ca743171fe8ddb2979f512e9f7b39d0eec82f49d9d71a46"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2017Q3.jsonl.gz": {
+      "bytes": 15665,
+      "sha256": "145721d203c01a49b2213e0613b2442d796ffc4401b906232ed719df23224c6f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2017Q4.jsonl.gz": {
+      "bytes": 15422,
+      "sha256": "a326083702c3b2a329e957c3ec7b4b4b0f630460690aabf6b3ff5191431567a3"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/labels_E2018_2018.jsonl.gz": {
+      "bytes": 71997,
+      "sha256": "f7f747a4ed26322de702789311d40f9fa59cc54690f8e2b77c8ba7ebae30a1c5"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2015Q1.jsonl.gz": {
+      "bytes": 294,
+      "sha256": "a3eeb18bf4d4c9d7fb03a4ed724b7fdd03706f520c85492bb7383a6eb321e4db"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2015Q2.jsonl.gz": {
+      "bytes": 6873,
+      "sha256": "0ef57875c916f076369321df32c25c7165df9c10c6b848a5601548099531c0b3"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2015Q3.jsonl.gz": {
+      "bytes": 7035,
+      "sha256": "e42c2e814f2de84bbd14aecce3b846b1e6622b9548952ea4dc8708af8091da03"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2015Q4.jsonl.gz": {
+      "bytes": 7022,
+      "sha256": "20bfa3498cbb4020a8c636681ac6c6d1528c40bfc978836c645882c5d53639f2"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2016Q1.jsonl.gz": {
+      "bytes": 7027,
+      "sha256": "336fe198ef8c771d23c9cfe34fec2d05b7f66901ec12192fd833f4db62ebdc06"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2016Q2.jsonl.gz": {
+      "bytes": 7023,
+      "sha256": "711f22cfb5ab62a8f83407fca17e91a931455ab22b15de5f7aaf9272c5b85e14"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2016Q3.jsonl.gz": {
+      "bytes": 7016,
+      "sha256": "c8e83172944a517934c1afdc9aaf206d0986c348574769af311d77e7986f073d"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2016Q4.jsonl.gz": {
+      "bytes": 7035,
+      "sha256": "42da372e460bc38b52d75ff2f2d417ae8caafc15c9bb33470ce762956229f75f"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2017Q1.jsonl.gz": {
+      "bytes": 6993,
+      "sha256": "e4d40e68f43c537ce231d5e51afd3c29ce2e49a552753dc07bb55ac3ee59defa"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2017Q2.jsonl.gz": {
+      "bytes": 7018,
+      "sha256": "cfdcf0f33e99876baf777dde5b57a3d76838093c08a28db0a1d8ce9b067af473"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2017Q3.jsonl.gz": {
+      "bytes": 7025,
+      "sha256": "1bf9359b98f96c396ee1cdc44db29fd2266f1d31dab13a388dc2fbfc0d06bf6e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2017Q4.jsonl.gz": {
+      "bytes": 7031,
+      "sha256": "bf9cb46ea5d9e51de886c8a94c85e4b48aae3a24b6b6838b0a468cb1bb3a1c73"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/parameters_E2018_2018.jsonl.gz": {
+      "bytes": 7034,
+      "sha256": "30850b3682958f357081f70a34a45ec1b283faffdad5b58f75018767d6b0caf1"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2015Q2.jsonl.gz": {
+      "bytes": 54071,
+      "sha256": "8ff34df62514d4501b0ef241331c4b96aa8e3f3d3bfce4c6c287deeb43608648"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2015Q3.jsonl.gz": {
+      "bytes": 58494,
+      "sha256": "a0a9e3bd240e905b888ab1b2f957c03cb72825c611d7d10596d3d5418e3ccd4c"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2015Q4.jsonl.gz": {
+      "bytes": 57624,
+      "sha256": "d88415648683b9f3809a0b3baff1e6225111cb2c46e2cf94faa6bee842bed555"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2016Q1.jsonl.gz": {
+      "bytes": 54074,
+      "sha256": "76f30eba32b78855f0374de1a60c5688f079b1a4ff794de51181fde1a2cc47f7"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2016Q2.jsonl.gz": {
+      "bytes": 54063,
+      "sha256": "eaa1e78ddd4ac59cdd5a39eda9e8a8bdfef52acae9c1c5965c0df57806604165"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2016Q3.jsonl.gz": {
+      "bytes": 58500,
+      "sha256": "1023c83e447771f51742323d94e10f22766234610b83abf43b22ab37d7ccd7a9"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2016Q4.jsonl.gz": {
+      "bytes": 57559,
+      "sha256": "c02dff3ce5fc07c04889f08ec3bf271606c6502f436446e429236ed2799b4e66"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2017Q1.jsonl.gz": {
+      "bytes": 54873,
+      "sha256": "70890b2e4b8fbfbab3041427e999a68637634691e2f793889588dbd79436437e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2017Q2.jsonl.gz": {
+      "bytes": 54052,
+      "sha256": "9028879c766c6c19b13cd2a28d876032995320b493c352002bdd4278bef54a52"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2017Q3.jsonl.gz": {
+      "bytes": 58548,
+      "sha256": "0d185a72135b62ce817bae4603fd9654ff1735803ad7bfa6aa3c8af4e4adfd8e"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2017Q4.jsonl.gz": {
+      "bytes": 57668,
+      "sha256": "ecb0f6547f9b99d1cbb94d8282e97c067dd064e98ceee51c13a7927f3b6c95cc"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/own_S_E2018_03/residuals_E2018_2018.jsonl.gz": {
+      "bytes": 240629,
+      "sha256": "839dc1811c899538c1e745c482c45705fdff564fd73df03cffdfd17c164807ea"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/warm_opt.py": {
+      "bytes": 2980,
+      "sha256": "a41d0684760f5bae49fa5415b87e1366ff55e47025ecbcdb2c172e4c587922a0"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/optimized/worker_e2018.py": {
+      "bytes": 5791,
+      "sha256": "5e01e36f9d233b2d51c5634a5752409c094ff19b522bba39366fa33908c0aa05"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/profile_synthetic.py": {
+      "bytes": 3215,
+      "sha256": "61315c5bb6f6e717cb5008a00adcaa8673855e613f767d88e907b70510801b31"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/test_adapter.py": {
+      "bytes": 4312,
+      "sha256": "9ffe1b49e73c2a68640dff212d5678800ab10218d3d7b10c2163ef464919b020"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/warm_fixture.py": {
+      "bytes": 2918,
+      "sha256": "cb56935d65abed959abdfec1cff9ab20d4c1ea4c7490bce05202fc959d7c5349"
+    },
+    "docs/plany/gibrid/g006/reserve/r22/history/worker.py": {
+      "bytes": 4925,
+      "sha256": "e1e89b11d98291bf1f7f52b1b85920b1e24f831bf425b251337a7b2fdd579095"
+    }
+  },
+  "file_count_including_manifest": 196,
+  "excluded": [
+    "docs/plany/gibrid/g006/reserve/r22/history/HISTORY_E2016_02.txt",
+    "docs/plany/gibrid/g006/reserve/r22/history/own_S_E2016_02/"
+  ],
+  "manifest_self_sha": "not recursive; give SHA to root separately",
+  "already_tracked_dependencies": "frozen core/cache source checked by HISTORY_E2018_CODE_03.json; unchanged files need no new staging"
+}

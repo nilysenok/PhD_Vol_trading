@@ -1,0 +1,40 @@
+{
+  "artificial_only": true,
+  "case": "entropy",
+  "E_opened": 0,
+  "history_opened": false,
+  "status": "PASS",
+  "issued": 1581,
+  "total_cpu_seconds": 59.089508,
+  "selected_functions": {
+    "fit_coarse": {
+      "calls": 34,
+      "cpu_seconds": 1.1620519999999985
+    },
+    "slope": {
+      "calls": 102,
+      "cpu_seconds": 0.27831599999999757
+    },
+    "coarse_mu": {
+      "calls": 1581,
+      "cpu_seconds": 0.3819170000000023
+    },
+    "market_scores": {
+      "calls": 93,
+      "cpu_seconds": 0.011333000000010585
+    },
+    "choices": {
+      "calls": 93,
+      "cpu_seconds": 49.044148
+    },
+    "certify_equations": {
+      "calls": 17,
+      "cpu_seconds": 0.4612759999999998
+    },
+    "certify": {
+      "calls": 33,
+      "cpu_seconds": 25.214127999999995
+    }
+  },
+  "timing_note": "inclusive categories overlap; not additive"
+}

@@ -1,0 +1,30 @@
+{
+  "phase": "R22_S_ONLY",
+  "files": {
+    "adapter.py": "4e1e813d242bd7bb8c4bee9660a764539b5bce757d3d75f95fbdcc016bed7caf",
+    "history_flow.py": "c2c8774e642295ac2c0522276f60ce87883f13d87d0d21edc672c1622bdbaab9",
+    "history_sink.py": "bac20c383f55f7e5ebdf6cc45bf90a8e86792bc5b212cddb6cb29816fdcd80be",
+    "fit_cache.py": "36482c7b8353d06a48ed70373cf3c85eb94b1e4acc2ffd39c4a7c57987d39b1f",
+    "worker.py": "e1e89b11d98291bf1f7f52b1b85920b1e24f831bf425b251337a7b2fdd579095",
+    "test_adapter.py": "9ffe1b49e73c2a68640dff212d5678800ab10218d3d7b10c2163ef464919b020",
+    "warm_fixture.py": "cb56935d65abed959abdfec1cff9ab20d4c1ea4c7490bce05202fc959d7c5349"
+  },
+  "fast": {
+    "real.py": "4b932ab94e668b4263ba32e82028a07940a551a4be645dc8e7a3cf0b21336ca8",
+    "model.py": "b0e702ba1fe2704e8bf576f1b29edee1fe5f765a619d391412756de90933963a",
+    "_fraction_policy.py": "60a47a4b0045f2b4ea8caa0b3703c60bbeddb472b0455c92556de61063d37fa5"
+  },
+  "common": {
+    "projection.py": "52040f1b45f56912d2e6bba1869c8901c7630032e06bd102cbfcc495c420cf17",
+    "protocol.py": "181b5cb208457c3f28cdd0a7c61aeff2be11b8d9f292df9d4f6631b7093f9f99",
+    "s_choices.py": "1e7dbd0f4cac891101521b16434686fac023d0399512f395b7e9274c2627c4a7",
+    "s_digest.py": "4747313798d2ca1e4c4a1637ffe04c5a49681a96d950f045460e53ae5ac5a961"
+  },
+  "R22_S_sha256": "33f35c2fc3d73f3f929613d3f0181cd7f482605ee95de68b7ad46d5f24b2ed3e",
+  "source_lock_sha256": "518fbae549c73df4a6f3bc8a6ac9b4274f1dfb330406542a639415938f9d14db",
+  "adapter_tests": 8,
+  "warm_cases": 3,
+  "future_substitution_and_physical_cut": "all1581 issuance fields exactly match own sealed procedural fixture",
+  "evaluation_opened": 0,
+  "revision": "02 technical absolute base-path correction; no model change"
+}
