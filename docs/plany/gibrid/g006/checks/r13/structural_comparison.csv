@@ -1,0 +1,4 @@
+file,rows,comparisons,max_abs
+maturity.csv,130128,260256,0.0
+calibration.csv,109900,659400,0.0
+support.csv,306,5814,0.0

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 44, in <module>
+    a,b=load(OWN/file),load(OTHER/file);check(file,a,b,base,fields,exact)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 16, in check
+    assert aa.index.equals(bb.index()),(what,'keys',len(aa),len(bb),aa.index.difference(bb.index).tolist()[:2],bb.index.difference(aa.index).tolist()[:2])
+TypeError: 'MultiIndex' object is not callable

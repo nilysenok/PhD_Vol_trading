@@ -1,0 +1,112 @@
+### test0.log
+test_cold_and_cut (__main__.Test) ... ok
+test_constant_market_no_repeat (__main__.Test) ... ok
+test_constant_target_and_permutation (__main__.Test) ... ok
+test_donors (__main__.Test) ... ok
+test_exact_choice (__main__.Test) ... ok
+test_fixed_prices_permutation (__main__.Test) ... ok
+test_oldquarter (__main__.Test) ... ok
+test_query_without_presence_and_future (__main__.Test) ... ok
+test_stability_and_mask (__main__.Test) ... ok
+test_windows (__main__.Test) ... ok
+test_zero_and_bad (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.590s
+
+OK
+
+
+### test_edges0.log
+test_cut_physical_suffix (__main__.Extra) ... ok
+test_score_weights_shared_date (__main__.Extra) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.987s
+
+OK
+
+
+### run0.log
+POLICY E2016 2015Q1
+POLICY E2016 2015Q2
+POLICY E2016 2015Q3
+POLICY E2016 2015Q4
+POLICY E2016 2016
+POLICY E2018 2015Q1
+POLICY E2018 2015Q2
+POLICY E2018 2015Q3
+POLICY E2018 2015Q4
+POLICY E2018 2016Q1
+POLICY E2018 2016Q2
+POLICY E2018 2016Q3
+POLICY E2018 2016Q4
+POLICY E2018 2017Q1
+POLICY E2018 2017Q2
+POLICY E2018 2017Q3
+POLICY E2018 2017Q4
+POLICY E2018 2018
+ACTION_FREEZE_COMPLETE
+SCORE E2016 2015Q1
+SCORE E2016 2015Q2
+SCORE E2016 2015Q3
+SCORE E2016 2015Q4
+SCORE E2016 2016
+SCORE E2018 2015Q1
+SCORE E2018 2015Q2
+SCORE E2018 2015Q3
+SCORE E2018 2015Q4
+SCORE E2018 2016Q1
+SCORE E2018 2016Q2
+SCORE E2018 2016Q3
+SCORE E2018 2016Q4
+SCORE E2018 2017Q1
+SCORE E2018 2017Q2
+SCORE E2018 2017Q3
+SCORE E2018 2017Q4
+SCORE E2018 2018
+OWN_LEDGER_AND_DECISION_FROZEN 544
+
+
+### compare5.log
+forecasts.csv 25650 256500 0.0
+codes.csv 25650 487350 0.0
+labels.csv 25650 76950 0.0
+history 30512 274608 0.0
+params 52700 210800 0.0
+ledger 544 7072 1.1102230246251565e-16
+date_contributions 7798 7798 0.0
+PASS 1321078
+
+
+### criteria1.log
+PASS 493 decisions 3276 strict signs max 0.0
+
+
+### structural0.log
+STRUCTURE E2016 2015Q1
+STRUCTURE E2016 2015Q2
+STRUCTURE E2016 2015Q3
+STRUCTURE E2016 2015Q4
+STRUCTURE E2016 2016
+STRUCTURE E2018 2015Q1
+STRUCTURE E2018 2015Q2
+STRUCTURE E2018 2015Q3
+STRUCTURE E2018 2015Q4
+STRUCTURE E2018 2016Q1
+STRUCTURE E2018 2016Q2
+STRUCTURE E2018 2016Q3
+STRUCTURE E2018 2016Q4
+STRUCTURE E2018 2017Q1
+STRUCTURE E2018 2017Q2
+STRUCTURE E2018 2017Q3
+STRUCTURE E2018 2017Q4
+STRUCTURE E2018 2018
+PASS maturity.csv 130128 260256 0.0
+PASS calibration.csv 109900 659400 0.0
+PASS support.csv 306 5814 0.0
+STRUCTURAL_PASS 925470
+
+
+### final0.log
+PASS 5076 integrity/repeated/text checks

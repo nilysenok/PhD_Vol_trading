@@ -1,0 +1,16 @@
+test_cold_and_cut (__main__.Test) ... ok
+test_constant_market_no_repeat (__main__.Test) ... ok
+test_constant_target_and_permutation (__main__.Test) ... ok
+test_donors (__main__.Test) ... ok
+test_exact_choice (__main__.Test) ... ok
+test_fixed_prices_permutation (__main__.Test) ... ok
+test_oldquarter (__main__.Test) ... ok
+test_query_without_presence_and_future (__main__.Test) ... ok
+test_stability_and_mask (__main__.Test) ... ok
+test_windows (__main__.Test) ... ok
+test_zero_and_bad (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.604s
+
+OK

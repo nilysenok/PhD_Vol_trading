@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/criteria_compare.py", line 17, in <module>
+    r=ct.loc[rule];available=r.changed>0
+TypeError: '>' not supported between instances of 'str' and 'int'

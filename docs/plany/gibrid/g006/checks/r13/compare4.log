@@ -1,0 +1,10 @@
+forecasts.csv 25650 256500 0.0
+codes.csv 25650 487350 0.0
+labels.csv 25650 76950 0.0
+history 30512 274608 0.0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 53, in <module>
+    a,b=load(OWN/'params.csv'),load(OTHER/'params.csv');check('params',a,b,['branch','block','h','ticker','excluded','rule','x','z'],['n','S','mu_exact','mu'],False)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 16, in check
+    assert aa.index.equals(bb.index),(what,'keys',len(aa),len(bb),aa.index.difference(bb.index).tolist()[:2],bb.index.difference(aa.index).tolist()[:2])
+AssertionError: ('params', 'keys', 30898, 52700, [('E2016', '2015Q1', 22, 'AFLT', 'all', 'M', '-1', '-1'), ('E2016', '2015Q1', 22, 'AFLT', 'all', 'M', '-1', '0')], [('E2016', '2015Q1', 22, 'AFLT', '2014Q4', 'A', '-1', ''), ('E2016', '2015Q1', 22, 'AFLT', '2014Q4', 'A', '0', '')])

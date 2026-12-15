@@ -1,0 +1,8 @@
+forecasts.csv 25650 256500 0.0
+codes.csv 25650 487350 0.0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 51, in <module>
+    check(file,a,b,base,fields,exact)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/compare.py", line 30, in check
+    assert not bad.any(),(what,f,'max',diff.max(),'first',aa.index[bad][0],x[bad].iloc[0],y[bad].iloc[0])
+AssertionError: ('labels.csv', 'rv', 'max', np.float64(9.999054535747565e-17), 'first', ('E2016', '2015Q1', np.int64(22), 'MTSS', '2015-01-22'), '0.00064581098428889998', '0.0006458109842889')

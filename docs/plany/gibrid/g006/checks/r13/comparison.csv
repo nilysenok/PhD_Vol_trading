@@ -1,0 +1,8 @@
+table,rows,fields,compared,max_abs
+forecasts.csv,25650,10,256500,0.0
+codes.csv,25650,19,487350,0.0
+labels.csv,25650,3,76950,0.0
+history,30512,9,274608,0.0
+params,52700,4,210800,0.0
+ledger,544,13,7072,1.1102230246251565e-16
+date_contributions,7798,1,7798,0.0
