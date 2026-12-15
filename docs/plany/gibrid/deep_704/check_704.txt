@@ -1,0 +1,12 @@
+............                                                             [100%]
+12 passed in 7.22s
+support b5bfdcafce73000389604888e4af4ae2aae336c71fc1b4f77f9a3020bfc9ce34
+gate 602ae76d7f0d1ab5ec3d00f52be63f9f773244a7dc171a80ff3d48ef4a811852
+branch  h  n  wins  outer  passed
+ T2019  1 12    10      1       1
+ T2019  5 12    11      1       1
+ T2019 22 12    11      1       1
+  full  1  4     2      1       0
+  full  5  4     3      1       1
+  full 22  4     3      1       1
+STOP
