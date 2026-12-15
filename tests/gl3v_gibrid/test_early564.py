@@ -23,7 +23,7 @@ def admission(n):
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n==570:
+    if n in (570,571):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -114,3 +114,22 @@ def test_decision570():
     for _,g in active.query('k==63 and model!="V"').groupby(['cut','h','model']):
         assert g.prior.nunique()==1
         assert g.prior.abs().le(17/18).all() and g.b14.abs().le(1.).all()
+
+
+def test_decision571():
+    result = admission(571)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':1}
+    assert not result.passed.any()
+    z = read(571,'COEF')
+    assert len(z)==13*459
+    assert not z.duplicated(['cut','h','ticker','k','model']).any()
+    assert z.active.eq((z.eligible>=22)&z.c.gt(0.)).all()
+    active = z.loc[z.active]
+    width = active.filter(regex=r'^b\d+$').notna().sum(axis=1)
+    expected = active.k.map({5:13,22:17,63:16}).where(active.model.ne('V'),0)
+    pd.testing.assert_series_equal(width,expected,check_names=False)
+    assert active.prior.eq(0.).all() and active.residual.abs().le(1.e-10).all()
+    v = read(571,'validation')
+    np.testing.assert_array_equal(v.v0,read(571,'unbounded').loss)
+    d = read(571,'diagnostics')
+    assert d.query('h==22').groupby(['branch','k']).available.sum().tolist()==[3807,3423,3807,3664,3175,3664]
