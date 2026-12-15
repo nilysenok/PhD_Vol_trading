@@ -1,0 +1,22 @@
+........................F                                                [100%]
+=================================== FAILURES ===================================
+__________ test_zero_rv_donor_is_not_eligible_even_positive_sections ___________
+
+    def test_zero_rv_donor_is_not_eligible_even_positive_sections():
+     dates=pd.date_range('2016-01-01',periods=22);rv=np.ones(22)*.01;rv[0]=0.
+     source=pd.DataFrame(dict(ticker=a.TICKERS[0],date=dates,rv=rv))
+     stamp=[d+pd.Timedelta(hours=h) for d in dates for h in (10,11)]
+     bars=pd.DataFrame(dict(timestamp=stamp,open=1.,close=np.exp(np.arange(44)*.001)))
+     tab=a.personal_features(source,bars)
+>    assert tab.iloc[-1].isna().all(), 'B unavailable when any of22 donor RV is zero'
+E    AssertionError: B unavailable when any of22 donor RV is zero
+E    assert np.False_
+E     +  where np.False_ = all()
+E     +    where all = x5     False\nx22    False\nx63     True\nt5     False\nt22    False\nt63    False\nN1     False\nN2     False\nA5     False\nA22    False\nName: 2016-01-22 00:00:00, dtype: bool.all
+E     +      where x5     False\nx22    False\nx63     True\nt5     False\nt22    False\nt63    False\nN1     False\nN2     False\nA5     False\nA22    False\nName: 2016-01-22 00:00:00, dtype: bool = isna()
+E     +        where isna = x5      1.000000\nx22     0.000000\nx63          NaN\nt5      1.000000\nt22     1.000000\nt63     1.000000\nN1     22.000000\nN2     22.000000\nA5      0.010000\nA22     0.009545\nName: 2016-01-22 00:00:00, dtype: float64.isna
+
+docs/plany/gibrid/proverka/test_krug588.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/proverka/test_krug588.py::test_zero_rv_donor_is_not_eligible_even_positive_sections
+1 failed, 24 passed in 0.80s

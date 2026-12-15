@@ -1,0 +1,24 @@
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent588 full 1 16615 excesses
+independent588 full 5 33230 excesses
+independent588 full 22 49850 excesses
+independent588 T2019 1 49850 excesses
+independent588 T2019 5 49850 excesses
+independent588 T2019 22 49850 excesses
+independent588 extended 1 68595 excesses
+independent588 extended 5 87020 excesses
+independent588 extended 22 104050 excesses
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug588.py", line 384, in <module>
+    assert args.early_approved != args.final_approved
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug588.py", line 356, in audit_final
+    delta=abs(p[col].to_numpy()-saved[col].to_numpy());assert np.isfinite(delta).all();lim=1e-14+1e-12*abs(saved[col].to_numpy())
+ValueError: independent pass exceeds threshold

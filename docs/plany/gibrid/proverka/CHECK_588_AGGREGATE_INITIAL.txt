@@ -1,0 +1,3 @@
+{"round": 588, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+588 H587_P22 1668 rows 5004 cells max 0.0
+PASS54 dividendpartition rows and sums, fixed original weights; no new forecast

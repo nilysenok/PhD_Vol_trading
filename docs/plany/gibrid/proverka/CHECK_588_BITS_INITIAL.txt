@@ -1,0 +1,3 @@
+PASS early_588 34 exact bitSHA
+PASS deep_588 51 exact bitSHA
+PASS85 total prescribed prefix hashes
