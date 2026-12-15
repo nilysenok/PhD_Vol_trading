@@ -1,0 +1,27 @@
+episodes PASS 7306 36530
+counts PASS 324 4212
+risks PASS 28512 199584
+bounds start_lo NA 0 max 0.0
+bounds start_hi NA 0 max 0.0
+bounds live_lo NA 0 max 0.0
+bounds live_hi NA 0 max 0.0
+bounds mass_lo NA 0 max 8.326672684688674e-17
+bounds mass_hi NA 0 max 1.1102230246251565e-16
+bounds PASS 972 10692
+hazard p NA 22364 max 5.551115123125783e-17
+hazard b NA 22364 max 2.7755575615628914e-17
+hazard t NA 22364 max 1.1102230246251565e-16
+hazard conditional NA 22736 max 5.551115123125783e-17
+hazard first NA 300 max 5.551115123125783e-17
+hazard replacement NA 300 max 5.551115123125783e-17
+hazard left NA 300 max 1.1102230246251565e-16
+hazard PASS 28512 199584
+support start_lo NA 0 max 0.0
+support start_hi NA 0 max 0.0
+support live_lo NA 0 max 0.0
+support live_hi NA 0 max 0.0
+support mass_lo NA 0 max 8.326672684688674e-17
+support mass_hi NA 0 max 1.1102230246251565e-16
+support PASS 54 756
+summary PASS 12 24
+PASS

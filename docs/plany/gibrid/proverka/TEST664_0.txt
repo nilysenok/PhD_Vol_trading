@@ -1,0 +1,12 @@
+test_complete (__main__.Wait) ... ok
+test_final (__main__.Wait) ... ok
+test_hazards (__main__.Wait) ... ok
+test_intervals (__main__.Wait) ... ok
+test_lag (__main__.Wait) ... ok
+test_renew (__main__.Wait) ... ok
+test_trigger (__main__.Wait) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK
