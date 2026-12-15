@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==587:
+        from . import clock587
+        return clock587
     if n==586:
         from . import range586
         return range586
@@ -338,6 +341,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==587:
+        note = 'цены при достижении границ долей объёма'
     if n==586:
         note = 'цена у края диапазона и продолжение при изменении участия'
     if n==585:
