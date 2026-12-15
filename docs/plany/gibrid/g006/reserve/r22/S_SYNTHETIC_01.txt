@@ -1,0 +1,10 @@
+SYNTHETIC completed 2015-01-01 issued 17
+SYNTHETIC completed 2015-01-14 issued 238
+SYNTHETIC completed 2015-01-28 issued 476
+SYNTHETIC completed 2015-02-01 issued 544
+SYNTHETIC completed 2015-02-14 issued 765
+SYNTHETIC completed 2015-02-28 issued 1003
+SYNTHETIC completed 2015-03-01 issued 1020
+SYNTHETIC completed 2015-03-14 issued 1241
+SYNTHETIC completed 2015-03-28 issued 1479
+SYNTHETIC completed 2015-04-01 issued 1547

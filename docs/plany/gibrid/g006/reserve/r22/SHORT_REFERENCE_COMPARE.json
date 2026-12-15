@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXACT_HEX_REFERENCE",
+  "old_sha256": "35625acbfb2dd71caabcf08c3a184b923f24c2077d1fc6cae84af3ae59ed55da",
+  "fast_sha256": "35625acbfb2dd71caabcf08c3a184b923f24c2077d1fc6cae84af3ae59ed55da",
+  "scope": "own short artificial fit coefficients, centers, mu and projection probabilities; rank exact",
+  "historical_reads": 0
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SYNTHETIC_M0_M1_S_CONTOUR",
+  "manifest_sha256": "eceb2428e0c46287ef7941f13a910e2da39fb9d1ad335218f7f1620372960259",
+  "verdict_sha256": "d7efd0d59300318de950ab227f4a5fe83b707cc327fdef43ca0c4fd1296b94a7",
+  "fast_code_lock_sha256": "d96699efc5d2ada270e8981f3314ca254f78542a7069c26323f338e5b2b8d0da",
+  "format_sha256": "6b5202ede12bdafd155cb49d86507fd7f0a7404136ef71d9619993602eca0ca1",
+  "artifacts": 89,
+  "artifact_bytes": 448610,
+  "historical_S_opened": 0,
+  "E_opened": 0,
+  "running_original_excluded": [
+    "S_SYNTHETIC_01.txt",
+    "synthetic_S_01/"
+  ],
+  "old_long_process_completed": false
+}

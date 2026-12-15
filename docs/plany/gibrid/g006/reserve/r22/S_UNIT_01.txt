@@ -1,0 +1,13 @@
+test_branches_have_separate_state (test_s_contour.ContourTests) ... ok
+test_calendar_boundaries (test_s_contour.ContourTests) ... ok
+test_daily_output_and_label_separation (test_s_contour.ContourTests) ... ok
+test_historical_adapter_rejected (test_s_contour.ContourTests) ... ok
+test_physical_prefix_and_future_change (test_s_contour.ContourTests) ... ok
+test_rotation_registered_direction (test_s_contour.ContourTests) ... ok
+test_source_forbids_same_or_future_date (test_s_contour.ContourTests) ... ok
+test_source_zero_and_absence_distinct (test_s_contour.ContourTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.859s
+
+OK

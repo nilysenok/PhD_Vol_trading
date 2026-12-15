@@ -1,0 +1,14 @@
+{
+  "status": "PASS_FORMAT",
+  "issuance": 1581,
+  "days": 93,
+  "labels": 1581,
+  "label_statuses": {
+    "valid_positive": 986,
+    "unresolved": 595
+  },
+  "missing_seal_fields": [],
+  "artificial_only": true,
+  "historical_S_opened": 0,
+  "E_opened": 0
+}

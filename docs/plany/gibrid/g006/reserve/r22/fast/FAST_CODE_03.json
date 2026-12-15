@@ -1,0 +1,22 @@
+{
+  "mode": "synthetic only",
+  "files": {
+    "real.py": "4b932ab94e668b4263ba32e82028a07940a551a4be645dc8e7a3cf0b21336ca8",
+    "model.py": "b0e702ba1fe2704e8bf576f1b29edee1fe5f765a619d391412756de90933963a",
+    "_fraction_policy.py": "60a47a4b0045f2b4ea8caa0b3703c60bbeddb472b0455c92556de61063d37fa5",
+    "run_fast.py": "e11daf9fbe508e95a997e3b5a3dad6f042ba034fb0b4daffddbf145325cfa305"
+  },
+  "own_parent_dependencies": {
+    "s_synthetic.py": "79866b5ad7ffd17617acc8bb896c1a16681a6496e71d3fd6e01ce76ea2b6dee6",
+    "s_flow.py": "b1aee83da8ea7f93a13cbbfe12bd3f6f96de530adc1f5de125d610a144318e85",
+    "s_choices.py": "1e7dbd0f4cac891101521b16434686fac023d0399512f395b7e9274c2627c4a7",
+    "s_digest.py": "4747313798d2ca1e4c4a1637ffe04c5a49681a96d950f045460e53ae5ac5a961",
+    "s_sink.py": "099ec09bea5ea0763c9aca8b32d4a9bdc4d9fa282d97e9cfd2506c8d789395f4",
+    "projection.py": "52040f1b45f56912d2e6bba1869c8901c7630032e06bd102cbfcc495c420cf17",
+    "protocol.py": "181b5cb208457c3f28cdd0a7c61aeff2be11b8d9f292df9d4f6631b7093f9f99",
+    "posthoc.py": "f83d0b095647e7c4cf182e13b6e4817562eccefb8914d8d61dbae3d4dc1041df"
+  },
+  "tests": "64/64 PASS",
+  "bit_budget": 8192,
+  "changes": "explicit artificial zero-date parameter; default input values unchanged; full block manifests and code version"
+}

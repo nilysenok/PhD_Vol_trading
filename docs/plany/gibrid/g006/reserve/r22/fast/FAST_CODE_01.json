@@ -1,0 +1,22 @@
+{
+  "mode": "synthetic only",
+  "files": {
+    "real.py": "4b932ab94e668b4263ba32e82028a07940a551a4be645dc8e7a3cf0b21336ca8",
+    "model.py": "b0e702ba1fe2704e8bf576f1b29edee1fe5f765a619d391412756de90933963a",
+    "run_fast.py": "054d5515bef7bbc72bd2227641c99ce64345b9ab21f1e2200f26898fc3661013",
+    "_fraction_policy.py": "60a47a4b0045f2b4ea8caa0b3703c60bbeddb472b0455c92556de61063d37fa5"
+  },
+  "own_parent_dependencies": {
+    "s_synthetic.py": "28bfd7427807e4b1cf85935ccb20ebaae5d60f5863b6a7471caea48dbe009d13",
+    "s_flow.py": "fd3f09971dda62fe62be1a974785c10960a0d03f6d1c198ea472739a43ca8761",
+    "s_choices.py": "1e7dbd0f4cac891101521b16434686fac023d0399512f395b7e9274c2627c4a7",
+    "s_digest.py": "9f93637821606646e5748d3c76459ba6b34c740c41e83fc5ce1e2f44f9ab94f5",
+    "s_sink.py": "98e0d3f7b502cf2a808b990703ae62f8898c1f85c89f69c6ccf790dcccd2d284",
+    "projection.py": "52040f1b45f56912d2e6bba1869c8901c7630032e06bd102cbfcc495c420cf17",
+    "protocol.py": "181b5cb208457c3f28cdd0a7c61aeff2be11b8d9f292df9d4f6631b7093f9f99",
+    "posthoc.py": "f83d0b095647e7c4cf182e13b6e4817562eccefb8914d8d61dbae3d4dc1041df"
+  },
+  "tests": "63/63 PASS",
+  "bit_budget": 8192,
+  "unchanged": "exact mathematical expressions, RN64, precision ceiling and residual thresholds"
+}

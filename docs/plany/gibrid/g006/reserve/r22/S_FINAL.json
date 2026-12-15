@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SYNTHETIC_S",
+  "unit_tests": 64,
+  "format": {
+    "status": "PASS_FORMAT",
+    "issuance": 1581,
+    "days": 93,
+    "labels": 1581,
+    "label_statuses": {
+      "valid_positive": 986,
+      "unresolved": 595
+    },
+    "missing_seal_fields": [],
+    "artificial_only": true,
+    "historical_S_opened": 0,
+    "E_opened": 0
+  },
+  "resources": {
+    "seconds": 12.838122416000001,
+    "cpu_seconds": 12.835398999999999,
+    "process_peak_bytes": 81838080,
+    "output_bytes": 47642
+  },
+  "counters": {
+    "source_calls": 458,
+    "issued": 1581,
+    "target_label_receipts": 986,
+    "source_rows_read": 1869,
+    "target_Y_unique": 713,
+    "e_updates": 713,
+    "signal_error_references": 17191,
+    "coarse_label_references": 986,
+    "market_label_references": 2907,
+    "first_target_label_receipt": "2015-02-03"
+  },
+  "code_lock_sha256": "d96699efc5d2ada270e8981f3314ca254f78542a7069c26323f338e5b2b8d0da",
+  "stream_seal_sha256": "a37fb79dd2e151e1581ddec59b42d78815a1830bfb7bd7cd62157e22e28ae960",
+  "source_version_change_02_to_03": "explicit artificial zero-date recipe; issuance/labels/geometry/residuals exactly unchanged",
+  "reference": "SHORT_REFERENCE_COMPARE.json PASS_EXACT_HEX_REFERENCE",
+  "historical_S_opened": 0,
+  "E_opened": 0,
+  "old_long_reference": "still running, not used as completed equivalence evidence"
+}
