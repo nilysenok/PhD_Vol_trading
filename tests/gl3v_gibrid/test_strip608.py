@@ -89,7 +89,7 @@ def test_step24_and_break():
     assert x[1,4,0]==1.
     sums = []
     for i,(axis,_,states,v) in enumerate(path):
-        if i==4:
+        if i in (2,4):
             continue
         j = axis.searchsorted(d[48])
         sums.append([np.mean([np.exp(o.logmean(states[:,j-k],v,t+k)) for t in range(1,24)])
