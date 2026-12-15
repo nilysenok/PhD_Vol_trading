@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<stdin>", line 137, in <module>
+  File "<stdin>", line 135, in test_cold_exact
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 357 / 357 (100%)
+Max absolute difference among violations: 4.4408921e-16
+Max relative difference among violations: 4.4408921e-16
+ ACTUAL: array([[[1., 1., 1.],
+        [1., 1., 1.],
+        [1., 1., 1.],...
+ DESIRED: array([[[1., 1., 1.],
+        [1., 1., 1.],
+        [1., 1., 1.],...
