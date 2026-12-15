@@ -1,0 +1,13 @@
+test_break (__main__.Checks) ... ok
+test_donors (__main__.Checks) ... ok
+test_equal (__main__.Checks) ... ok
+test_exchange (__main__.Checks) ... ok
+test_history (__main__.Checks) ... ok
+test_mass (__main__.Checks) ... ok
+test_rotation (__main__.Checks) ... ok
+test_same_m (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.164s
+
+OK

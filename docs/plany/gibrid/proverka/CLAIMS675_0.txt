@@ -1,0 +1,9 @@
+76dc84b004fdbfb6a4d2ae50108ca2c629fe456c438106ef6b1c5b1ddf2a4092
+        ready  negative  positive
+branch                           
+T2019   17040     12207      4833
+full     8438      6050      2388
+    daysR  minR  minU  minL  minE  minG  minC  current
+17     37     0     0     3     3     3     3       39
+53     37     0     0     3     3     3     3       39
+PASS
