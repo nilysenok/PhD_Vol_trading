@@ -1,0 +1,70 @@
+READY794.txt: OK
+release794.py: OK
+ISSUE794_0.txt: OK
+activity794.csv: OK
+decision794.csv: OK
+effects794.csv: OK
+gate794.csv: OK
+groups794.csv: OK
+ledger794.csv: OK
+params794.csv: OK
+support794.csv: OK
+usage794.csv: OK
+status 0 8009040 4b26a028b5812f4b0223991c703deff8477edd3b59fcc62f99c8349b65bb3d9b
+same order 4b26a028b5812f4b0223991c703deff8477edd3b59fcc62f99c8349b65bb3d9b
+identical matrix SHA 402
+release794.py: OK
+core794.py: OK
+PREFREEZE794.txt: OK
+AUDIT794_0.txt: OK
+SYNTH794.txt: OK
+PRE794_0.txt: OK
+support794.csv: OK
+gate794.csv: OK
+READY791.txt: OK
+release791.py: OK
+ISSUE791_0.txt: OK
+activity791.csv: OK
+decision791.csv: OK
+effects791.csv: OK
+gate791.csv: OK
+groups791.csv: OK
+ledger791.csv: OK
+params791.csv: OK
+support791.csv: OK
+core791.py: OK
+pre791.py: OK
+THEORY791.md: OK
+test791.py: OK
+TEST791_0.txt: OK
+core789.py: OK
+run789.py: OK
+core746.py: OK
+pre728.py: OK
+SYNTH789.txt: OK
+RUN789_0.txt: OK
+annual789.csv: OK
+decision789.csv: OK
+detail789.csv: OK
+files789.csv: OK
+gate789.csv: OK
+SYNTH790.txt: OK
+RUN790_0.txt: OK
+detail790.csv: OK
+gate790.csv: OK
+summary790.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 1001130 max 8.673617379884035e-19 4.380566296199037e-16 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 702 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 2392 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+effects 432 max 1.3010426069826053e-18 8.866429492192809e-12 strict abs, rel each side [0 0 0]
+params 7344 max 7.138345470281138e-12 6.898638275209041e-11 strict abs, rel each side [0 0 0]
+activity 162 max 1.0828680955935789e-17 1.371666935649611e-09 strict abs, rel each side [0 0 0]
+usage 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

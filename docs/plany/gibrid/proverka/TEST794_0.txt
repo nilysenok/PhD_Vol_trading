@@ -1,0 +1,17 @@
+test_fit (test789.Bands) ... ok
+test_future (test789.Bands) ... ok
+test_matrix (test789.Bands) ... ok
+test_gaussian (test786.Test) ... ok
+test_mask (test786.Test) ... ok
+test_truncate (test786.Test) ... ok
+test_hull (test791.Test) ... ok
+test_ledger (test791.Test) ... ok
+test_prefix (test791.Test) ... ok
+test_donors (test794.T) ... ok
+test_mix (test794.T) ... ok
+test_zero (test794.T) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.019s
+
+OK
