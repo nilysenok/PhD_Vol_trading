@@ -1,0 +1,32 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_release _________________________________
+numpy.exceptions.DTypePromotionError: The DType <class 'numpy.dtypes.DateTime64DType'> could not be promoted by <class 'numpy.dtypes._PyLongDType'>. This means that no common DType exists for the given inputs. For example they cannot be stored in a single array unless the dtype is `object`. The full list of DTypes is: (<class 'numpy.dtypes.DateTime64DType'>, <class 'numpy.dtypes._PyLongDType'>)
+
+The above exception was the direct cause of the following exception:
+
+    def test_release():
+        old=sample()
+        with pytest.raises(ValueError):
+            r.prepare([old],31)
+>       init=r.prepare([],1)
+
+tests/gl3v_gibrid/test_queue783.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+old = [], cut = 1
+
+    def prepare(old,cut):
+        if old:
+            d,t,x,r=map(np.concatenate,zip(*old))
+        else:
+            d=t=np.array([],dtype='datetime64[D]')
+            x=np.empty((0,17,4),int)
+            r=np.empty((0,17),int)
+>       if not (t<cut).all() or x.shape[1:]!=(17,4) or r.shape!=x.shape[:2]:
+E       numpy._core._exceptions._UFuncNoLoopError: ufunc 'less' did not contain a loop with signature matching types (<class 'numpy.dtypes.DateTime64DType'>, <class 'numpy.dtypes._PyLongDType'>) -> None
+
+models_v2/gl3v/gibrid/queue783.py:63: UFuncTypeError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue783.py::test_release - numpy._core._except...
+1 failed, 3 passed in 0.61s

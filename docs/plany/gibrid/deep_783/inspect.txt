@@ -1,0 +1,22 @@
+cd docs/plany/gibrid/early_783; python3 - <<'PY'
+import pandas as pd
+def outer(name):
+ t=pd.read_csv(name+'.csv',dtype={'block':str})
+ return t[~t.block.str.contains('Q')]
+a=outer('ledger')
+print(a[a.rule.isin(['XP','F0','U_F','V_F','W_F','K_F'])].pivot(index=['block','h'],columns='rule',values='loss').to_string(float_format='%.7f'))
+z=a[a.h==22]
+print(z[z.rule.isin(['XP','F0','U_F','V_F','W_F'])][['rule','rmse','mae','block']].to_string(index=False,float_format='%.9f'))
+print(outer('effects').query('h==22').drop(columns=['branch','h']).to_string(index=False,float_format='%.10f'))
+print(pd.read_csv('decision.csv').to_string(index=False))
+p=outer('params')
+print(p[(p.h==22)&(p.kind=='F')].groupby(['block','signal']).theta.first())
+y=outer('groups')
+y=y[y.h==22].pivot(index=['block','axis','key'],columns='rule',values='dq')
+for k in 'UVW':
+ d=y.F0-y[k+'_F']
+ print(k,(d>0).groupby(level=[0,1]).sum().to_dict())
+ for block in ['2016','2018']:
+  x=d.xs((block,'ticker'))
+  print(block,x.idxmin(),x.min(),x.idxmax(),x.max())
+PY
