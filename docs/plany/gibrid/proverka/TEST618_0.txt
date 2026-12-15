@@ -1,0 +1,21 @@
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (__main__.Online) ... ok
+test_future (__main__.Online) ... ok
+test_gradient (__main__.Online) ... ok
+test_missing (__main__.Online) ... ok
+test_pooled (__main__.Online) ... ok
+test_trial (__main__.Online) ... ok
+test_zeros (__main__.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.268s
+
+OK

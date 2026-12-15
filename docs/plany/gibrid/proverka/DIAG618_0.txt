@@ -1,0 +1,24 @@
+162 B XP T SHA PASS
+O {'B': 0, 'XP': 0, 'T': 0, 'P': 0, 'G': 0, 'OK': 0, 'OC': 0}
+R {'B': 0, 'XP': 0, 'T': 0, 'P': 0, 'G': 0, 'RK': 0, 'RC': 0}
+H {'B': 0, 'XP': 0, 'T': 0, 'P': 0, 'G': 0, 'HK': 0, 'HC': 0}
+918 endpoints n and v by direct calendar count PASS
+frozen constancy PASS
+scenario 0.005004168055803504 0.000834028009300584
+G,H simultaneous equal shock example [[1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]
+ [1. 0.]]
