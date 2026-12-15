@@ -1,0 +1,8 @@
+test_levels (__main__.Sign) ... ok
+test_peer (__main__.Sign) ... ok
+test_time (__main__.Sign) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
