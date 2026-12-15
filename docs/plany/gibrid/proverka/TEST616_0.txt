@@ -1,0 +1,28 @@
+test_branch (__main__.Continuation) ... ok
+test_future (__main__.Continuation) ... ok
+test_lag (__main__.Continuation) ... ok
+test_loss (__main__.Continuation) ... ok
+test_algebra (__main__.Marginals) ... ok
+test_cold (__main__.Marginals) ... ERROR
+test_coupled (__main__.Marginals) ... ok
+test_equal (__main__.Marginals) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+
+======================================================================
+ERROR: test_cold (__main__.Marginals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test616.py", line 105, in test_cold
+    t2=[];combine(x,B,B,b,mem,23,{},t2)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core616.py", line 28, in combine
+    log=np.log(Y/base)
+RuntimeWarning: invalid value encountered in divide
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.332s
+
+FAILED (errors=1)

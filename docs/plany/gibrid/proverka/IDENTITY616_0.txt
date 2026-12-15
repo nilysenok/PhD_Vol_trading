@@ -1,0 +1,50 @@
+freeze616.csv equal F 33 equal E 27 both 6
+S branch  h 
+T2019   1     12
+        5     12
+        22    12
+full    1      4
+        5      4
+        22     4
+dtype: int64
+W branch  h 
+T2019   1     0
+        5     0
+        22    0
+full    1     0
+        5     0
+        22    0
+dtype: int64
+J branch  h 
+T2019   1     12
+        5     12
+        22    12
+full    1      4
+        5      4
+        22     4
+dtype: int64
+ledger.csv equal F 33 equal E 27 both 6
+S branch  h 
+T2019   1     12
+        5     12
+        22    12
+full    1      4
+        5      4
+        22     4
+dtype: int64
+W branch  h 
+T2019   1     0
+        5     0
+        22    0
+full    1     0
+        5     0
+        22    0
+dtype: int64
+J branch  h 
+T2019   1     12
+        5     12
+        22    12
+full    1      4
+        5      4
+        22     4
+dtype: int64

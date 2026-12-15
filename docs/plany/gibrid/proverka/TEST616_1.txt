@@ -1,0 +1,18 @@
+test_branch (__main__.Continuation) ... ok
+test_future (__main__.Continuation) ... ok
+test_lag (__main__.Continuation) ... ok
+test_loss (__main__.Continuation) ... ok
+test_algebra (__main__.Marginals) ... ok
+test_cold (__main__.Marginals) ... ok
+test_coupled (__main__.Marginals) ... ok
+test_equal (__main__.Marginals) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.305s
+
+OK
