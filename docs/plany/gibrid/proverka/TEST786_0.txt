@@ -1,0 +1,8 @@
+test_gaussian (__main__.Test) ... ok
+test_mask (__main__.Test) ... ok
+test_truncate (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

@@ -1,0 +1,11 @@
+SYNTH786.txt: OK
+RUN786_0.txt: OK
+annual786.csv: OK
+files786.csv: OK
+gate786.csv: OK
+support786.csv: OK
+files 2 PASS
+annual 136 PASS
+support 162 PASS
+gate 18 PASS
+PASS
