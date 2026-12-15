@@ -1,0 +1,32 @@
+test_clock (test780.Test) ... ok
+test_parts (test780.Test) ... ok
+test_ties (test780.Test) ... ok
+test_both (test781.Test) ... ok
+test_delete (test781.Test) ... FAIL
+test_short (test781.Test) ... ok
+test_time (test781.Test) ... FAIL
+
+======================================================================
+FAIL: test_delete (test781.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test781.py", line 27, in test_delete
+    assert list(np.delete(layers(c)[1][:,j],j+2))==direct
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core781.py", line 18, in layers
+    assert reduced[2+j,j]==0 and reduced[2:,j].sum()==0
+AssertionError
+
+======================================================================
+FAIL: test_time (test781.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test781.py", line 13, in test_time
+    v=layers(a)[0];w=layers(b)[0]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core781.py", line 18, in layers
+    assert reduced[2+j,j]==0 and reduced[2:,j].sum()==0
+AssertionError
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=2)
