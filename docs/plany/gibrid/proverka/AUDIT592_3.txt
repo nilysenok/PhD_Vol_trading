@@ -1,0 +1,51 @@
+B hashes match K594 54
+prediction 594 847110 1.5612511283791264e-17 0.0001321053074660333 errors 0
+params rate 306 0.0 exceed 0
+params d1 306 0.0 exceed 0
+params d5 306 0.0 exceed 0
+params d22 306 0.0 exceed 0
+params d44 306 0.0 exceed 0
+params qG 306 0.0 exceed 0
+params vG 306 0.0 exceed 0
+params eG 306 0.0 exceed 0
+params qI 306 0.0 exceed 0
+params vI 306 0.0 exceed 0
+params eI 306 0.0 exceed 0
+params qP 306 0.0 exceed 0
+params vP 306 0.0 exceed 0
+params eP 306 0.0 exceed 0
+params 306 rows 0 cumulative errors
+states l 6120 1.7763568394002505e-14 exceed 0
+states z 6120 3.6637359812630166e-15 exceed 0
+states ll 6120 1.942890293094024e-16 exceed 0
+states lz 6120 8.326672684688674e-17 exceed 0
+states zz 6120 3.3306690738754696e-16 exceed 0
+states 6120 rows 0 cumulative errors
+ledger loss 594 8.326672684688674e-16 exceed 0
+ledger rmse 594 6.505213034913027e-19 exceed 0
+ledger mae 594 8.131516293641283e-19 exceed 0
+ledger 594 rows 0 cumulative errors
+empty independent-only groups 88
+groups dq 2024 3.608224830031759e-16 exceed 0
+groups 2024 rows 0 cumulative errors
+decision 18 rows 0 cumulative errors
+branch  h signal  wins  outer  names  passed
+ T2019  1      L    11   True     15    True
+ T2019  1      Z     8   True     15   False
+ T2019  1      P     6  False     15   False
+ T2019  5      L    10   True     15    True
+ T2019  5      Z     7   True     15   False
+ T2019  5      P     7  False     15   False
+ T2019 22      L     5   True     17   False
+ T2019 22      Z     6   True     17   False
+ T2019 22      P     5  False     17   False
+  full  1      L     3   True     16    True
+  full  1      Z     3   True     16    True
+  full  1      P     2   True     16   False
+  full  5      L     3   True     13    True
+  full  5      Z     2   True     13   False
+  full  5      P     2   True     13   False
+  full 22      L     1   True     12   False
+  full 22      Z     1   True     12   False
+  full 22      P     1   True     12   False
+PASS

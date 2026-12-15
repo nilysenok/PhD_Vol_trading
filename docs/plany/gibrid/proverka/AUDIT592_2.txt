@@ -1,0 +1,35 @@
+B hashes match K594 54
+prediction 594 847110 1.5612511283791264e-17 0.0001321053074660333 errors 0
+params rate 306 0.0 exceed 0
+params d1 306 0.0 exceed 0
+params d5 306 0.0 exceed 0
+params d22 306 0.0 exceed 0
+params d44 306 0.0 exceed 0
+params qG 306 0.0 exceed 0
+params vG 306 0.0 exceed 0
+params eG 306 0.0 exceed 0
+params qI 306 0.0 exceed 0
+params vI 306 0.0 exceed 0
+params eI 306 0.0 exceed 0
+params qP 306 0.0 exceed 0
+params vP 306 0.0 exceed 0
+params eP 306 0.0 exceed 0
+params 306 rows 0 cumulative errors
+states l 6120 1.7763568394002505e-14 exceed 0
+states z 6120 3.6637359812630166e-15 exceed 0
+states ll 6120 1.942890293094024e-16 exceed 0
+states lz 6120 8.326672684688674e-17 exceed 0
+states zz 6120 3.3306690738754696e-16 exceed 0
+states 6120 rows 0 cumulative errors
+ledger loss 594 8.326672684688674e-16 exceed 0
+ledger rmse 594 6.505213034913027e-19 exceed 0
+ledger mae 594 8.131516293641283e-19 exceed 0
+ledger 594 rows 0 cumulative errors
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit592.py", line 97, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit592.py", line 90, in main
+    for tag,keys in [('params',['branch','block','ticker']),('states',['branch','block','ticker','rule','day']),('ledger',rows),('groups',rows+['axis','key']),('decision',['branch','h','signal'])]:compare(tag,keys)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit592.py", line 50, in compare
+    assert x.index.equals(y.index)
+AssertionError

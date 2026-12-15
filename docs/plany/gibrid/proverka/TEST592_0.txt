@@ -1,0 +1,18 @@
+test_break (__main__.Check) ... ok
+test_empty (__main__.Check) ... ok
+test_initial (__main__.Check) ... ok
+test_moments (__main__.Check) ... ok
+test_nnls (__main__.Check) ... ok
+test_no_step_and_prefix (__main__.Check) ... ok
+test_pool (__main__.Check) ... ok
+test_quad (__main__.Check) ... ok
+test_scale_and_mean (__main__.Check) ... ok
+test_windows (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.099s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16

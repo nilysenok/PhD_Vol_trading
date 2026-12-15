@@ -1,0 +1,19 @@
+freeze full 2015Q1
+freeze full 2015Q2
+freeze full 2015Q3
+freeze full 2015Q4
+freeze full 2016
+freeze T2019 2015Q1
+freeze T2019 2015Q2
+freeze T2019 2015Q3
+freeze T2019 2015Q4
+freeze T2019 2016Q1
+freeze T2019 2016Q2
+freeze T2019 2016Q3
+freeze T2019 2016Q4
+freeze T2019 2017Q1
+freeze T2019 2017Q2
+freeze T2019 2017Q3
+freeze T2019 2017Q4
+freeze T2019 2018
+SHA frozen 594 306 6120 34 prefixes 36

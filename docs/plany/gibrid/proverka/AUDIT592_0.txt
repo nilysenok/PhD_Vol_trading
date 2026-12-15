@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit592.py", line 97, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit592.py", line 66, in main
+    assert frozen[frozen.rule=='B'].reset_index(drop=True).equals(check591[frozen.columns])
+AssertionError
