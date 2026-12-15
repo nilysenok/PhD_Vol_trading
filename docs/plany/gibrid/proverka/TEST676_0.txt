@@ -1,0 +1,13 @@
+test_break (__main__.Checks) ... ok
+test_direct (__main__.Checks) ... ok
+test_distinct (__main__.Checks) ... ok
+test_donors (__main__.Checks) ... ok
+test_history (__main__.Checks) ... ok
+test_permutation (__main__.Checks) ... ok
+test_strength (__main__.Checks) ... ok
+test_tied (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.134s
+
+OK
