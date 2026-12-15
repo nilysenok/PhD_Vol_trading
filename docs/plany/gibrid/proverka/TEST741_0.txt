@@ -1,0 +1,9 @@
+test_future (__main__.Test) ... ok
+test_rank (__main__.Test) ... ok
+test_sign (__main__.Test) ... ok
+test_threshold (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.057s
+
+OK

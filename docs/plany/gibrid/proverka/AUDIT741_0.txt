@@ -1,0 +1,28 @@
+SYNTH741.txt: OK
+RUN741_0.txt: OK
+axes741.csv: OK
+pairs741.csv: OK
+special741.csv: OK
+spectrum741.csv: OK
+summary741.csv: OK
+summary 54 {'zstable'} set()
+summary reconstruction max 4.99826531361737e-15
+summary spread max 1.303609997727051e-13
+summary PASS
+axes 192 set() set()
+axes rms max 1.3877787807814457e-17
+axes now max 2.0463630789890885e-12
+axes PASS
+spectrum 2436 set() set()
+spectrum value max 3.4843257602977224e-14
+spectrum PASS
+special 2 set() set()
+special error max 4.4674789676126147e-14
+special PASS
+pairs 288 set() set()
+pairs dot max 7.494005416219807e-16
+pairs train max 5.4643981972543813e-14
+pairs now max 1.7621459846850485e-12
+pairs peak max 6.821210263296962e-12
+pairs PASS
+PASS
