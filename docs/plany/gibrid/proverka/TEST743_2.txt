@@ -1,0 +1,15 @@
+test_clip (__main__.End) ... ok
+test_cut (__main__.End) ... ok
+test_empty (__main__.End) ... ok
+test_prefix (__main__.End) ... ok
+test_swap (__main__.End) ... ok
+test_b (test742.T) ... ok
+test_calendar (test742.T) ... ok
+test_morning (test742.T) ... ok
+test_stats (test742.T) ... ok
+test_wave (test742.T) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+OK

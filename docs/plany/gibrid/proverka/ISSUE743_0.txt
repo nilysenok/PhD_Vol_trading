@@ -1,0 +1,40 @@
+SYNTH743b.txt: OK
+PRE743_1.txt: OK
+gate743.csv: OK
+support743.csv: OK
+core743.py: OK
+test743.py: OK
+TEST743_2.txt: OK
+SYNTH743.txt: OK
+PRE743_0.txt: OK
+PRESTOP743.md: OK
+pre743b.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+ledger 756 2611a720544c16e5c9a82b3f6ab85589703c7ec8da30c703aff2a689c387e686
+groups 2408 b741d0d4a1c8be84db02a98438a60f12496eeef8525fdbb36e9801d37fbb689d
+branch  h signal  wins  outer  names  passed
+ T2019  1      F     0      0      1       0
+ T2019  1      D     0      0      5       0
+ T2019  1      W     0      0      3       0
+ T2019  5      F     0      0      2       0
+ T2019  5      D     2      0      2       0
+ T2019  5      W     0      0      4       0
+ T2019 22      F     0      0      2       0
+ T2019 22      D     0      0      4       0
+ T2019 22      W     0      0      7       0
+  full  1      F     0      0      0       0
+  full  1      D     0      0      4       0
+  full  1      W     0      0      0       0
+  full  5      F     0      0      0       0
+  full  5      D     0      0      5       0
+  full  5      W     0      0      3       0
+  full 22      F     0      0      0       0
+  full 22      D     0      0      4       0
+  full 22      W     0      0      2       0
+decision 18 d64991d3465c2171193c0e39e0e0bb748a41e152db04e20f7c48998f7b23355c
+PASS 17250240 ed0491ac6a195d7fc99798dab1ee754d826b4333e4e378974024f47124a4c6aa

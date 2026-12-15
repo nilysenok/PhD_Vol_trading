@@ -1,0 +1,38 @@
+core743.py: OK
+test743.py: OK
+test743_0.py.txt: OK
+TEST743_0.txt: OK
+TEST743_1.txt: OK
+STOP743.md: OK
+THEORY743.md: OK
+pre743.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre743.py", line 64, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre743.py", line 51, in run
+    for meta,s,X,hist,cur in stream():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre743.py", line 42, in stream
+    pd.testing.assert_frame_equal(pd.DataFrame(rows),cov.loc[br,b,h].reset_index(drop=True),check_exact=True,check_like=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1185, in __getitem__
+    return self._getitem_tuple(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1369, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1058, in _getitem_lowerdim
+    return cast(_LocIndexer, self)._handle_lowerdim_multi_index_axis0(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1389, in _handle_lowerdim_multi_index_axis0
+    return self._get_label(tup, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1382, in _get_label
+    return self.obj.xs(label, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4315, in xs
+    loc, new_index = index._get_loc_level(key, level=0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3248, in _get_loc_level
+    indexer = self.get_loc(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3104, in get_loc
+    warnings.warn(
+pandas.errors.PerformanceWarning: indexing past lexsort depth may impact performance.

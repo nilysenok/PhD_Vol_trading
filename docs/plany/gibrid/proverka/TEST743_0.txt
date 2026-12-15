@@ -1,0 +1,23 @@
+test_clip (__main__.End) ... ok
+test_cut (__main__.End) ... ok
+test_empty (__main__.End) ... FAIL
+test_prefix (__main__.End) ... ok
+test_swap (__main__.End) ... ok
+test_b (test742.T) ... ok
+test_calendar (test742.T) ... ok
+test_morning (test742.T) ... ok
+test_stats (test742.T) ... ok
+test_wave (test742.T) ... ok
+
+======================================================================
+FAIL: test_empty (__main__.End)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test743.py", line 28, in test_empty
+    assert (centre(short,0)[1:]==centre(short,0)[0]).all()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+FAILED (failures=1)

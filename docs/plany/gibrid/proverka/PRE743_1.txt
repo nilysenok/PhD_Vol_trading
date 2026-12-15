@@ -1,0 +1,53 @@
+core743.py: OK
+test743.py: OK
+TEST743_2.txt: OK
+SYNTH743.txt: OK
+PRE743_0.txt: OK
+PRESTOP743.md: OK
+pre743b.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+support 324 8e1664f16d0629bcdb6e793cb38a17764cca4c12f9db07bc33f192da2749a069
+branch  h signal mode  wins  outer  passed
+ T2019  1      D    J    12      1       1
+ T2019  1      D    T    12      1       1
+ T2019  1      F    J    12      1       1
+ T2019  1      F    T    12      1       1
+ T2019  1      W    J    12      1       1
+ T2019  1      W    T    12      1       1
+ T2019  5      D    J    11      1       1
+ T2019  5      D    T    11      1       1
+ T2019  5      F    J    11      1       1
+ T2019  5      F    T    11      1       1
+ T2019  5      W    J    11      1       1
+ T2019  5      W    T    11      1       1
+ T2019 22      D    J    11      1       1
+ T2019 22      D    T    11      1       1
+ T2019 22      F    J    11      1       1
+ T2019 22      F    T    11      1       1
+ T2019 22      W    J    11      1       1
+ T2019 22      W    T    11      1       1
+  full  1      D    J     4      1       1
+  full  1      D    T     4      1       1
+  full  1      F    J     4      1       1
+  full  1      F    T     4      1       1
+  full  1      W    J     4      1       1
+  full  1      W    T     4      1       1
+  full  5      D    J     3      1       1
+  full  5      D    T     3      1       1
+  full  5      F    J     3      1       1
+  full  5      F    T     3      1       1
+  full  5      W    J     3      1       1
+  full  5      W    T     3      1       1
+  full 22      D    J     3      1       1
+  full 22      D    T     3      1       1
+  full 22      F    J     3      1       1
+  full 22      F    T     3      1       1
+  full 22      W    J     3      1       1
+  full 22      W    T     3      1       1
+gate 36 7e46b1ed59e373c9305f1eec2b42f92d207a73b2a3abff31a17a152f37baa865
+PASS
