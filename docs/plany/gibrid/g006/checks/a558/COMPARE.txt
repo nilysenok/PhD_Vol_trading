@@ -1,0 +1,5 @@
+rv independent maximum 1.1102230246251563e-16 author maximum 0.0
+jump independent maximum 1.1102230246251563e-16 author maximum 0.0
+bv independent maximum 3.469446951953614e-18 author maximum 0.0
+PASS85 registered summary rows,85source rows; all bar/RV/S01 SHA identical; 68 exact prefixes; no row deleted
+Derived-output hashes are not raw-input admission hashes: independent fsum and author reduction may differ in last bits, within registered tolerance; indicator exact.

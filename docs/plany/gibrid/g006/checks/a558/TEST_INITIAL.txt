@@ -1,0 +1,47 @@
+.F......                                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_zero_and_single_return_pairs_empty ____________________
+
+    def test_zero_and_single_return_pairs_empty():
+        q=frame(['2014-06-09 10:00','2014-06-09 10:10','2014-06-10 10:00'],[100,100,100])
+        z=a.reconstruct(q)
+        np.testing.assert_array_equal(z[['rv','bv','jump','continuous','indicator']],0)
+>       q.close.iloc[-1]=200;z=a.reconstruct(q)
+
+docs/plany/gibrid/g006/checks/a558/test_audit.py:30:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <pandas.core.indexing._iLocIndexer object at 0x10c041720>, key = -1
+value = 200
+
+    @final
+    def __setitem__(self, key, value) -> None:
+        if not PYPY and not WARNING_CHECK_DISABLED and using_copy_on_write():
+            if sys.getrefcount(self.obj) <= 2:
+                warnings.warn(
+                    _chained_assignment_msg, ChainedAssignmentError, stacklevel=2
+                )
+        elif not PYPY and not WARNING_CHECK_DISABLED and not using_copy_on_write():
+            ctr = sys.getrefcount(self.obj)
+            ref_count = 2
+            if not warn_copy_on_write() and _check_cacher(self.obj):
+                # see https://github.com/pandas-dev/pandas/pull/56060#discussion_r1399245221
+                ref_count += 1
+            if ctr <= ref_count:
+>               warnings.warn(
+                    _chained_assignment_warning_msg, FutureWarning, stacklevel=2
+                )
+E               FutureWarning: ChainedAssignmentError: behaviour will change in pandas 3.0!
+E               You are setting values through chained assignment. Currently this works in certain cases, but when using Copy-on-Write (which will become the default behaviour in pandas 3.0) this will never work to update the original DataFrame or Series, because the intermediate object on which we are setting values will behave as a copy.
+E               A typical example is when you are setting values in a column of a DataFrame, like:
+E
+E               df["col"][row_indexer] = value
+E
+E               Use `df.loc[row_indexer, "col"] = values` instead, to perform the assignment in a single step and ensure this keeps updating the original `df`.
+E
+E               See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py:897: FutureWarning
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/g006/checks/a558/test_audit.py::test_zero_and_single_return_pairs_empty
+1 failed, 7 passed in 0.38s
