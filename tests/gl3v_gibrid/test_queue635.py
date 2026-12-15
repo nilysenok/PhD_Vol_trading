@@ -12,7 +12,7 @@ def fixture(yr=2016):
     rng = np.random.default_rng(619)
     x = pd.DataFrame(dict(ticker=np.repeat(names,len(d)),date=list(d)*17,
                           rv=np.exp(.35*rng.normal(size=len(d)*17))))
-    x['jump'] = rng.random(len(x))*x.rv
+    x['jump'] = rng.random(len(x))**16*x.rv
     x = x.loc[~((x.ticker=='T01')&x.date.isin(d[[168,173]]))]
     x.loc[(x.ticker=='T03')&x.date.eq(d[172]),['rv','jump']] = 0.
     return names,x,d.to_numpy('datetime64[D]')
