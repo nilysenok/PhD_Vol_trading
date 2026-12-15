@@ -1,0 +1,5 @@
+archived strides (408, 24, 8, 8568)
+new and restored (3264, 96, 32, 8) (408, 24, 8, 8568)
+U VR initial 24 8.881784197001252e-16 restored 0
+K U initial 28 8.881784197001252e-16 restored 0
+J SR initial 22 8.881784197001252e-16 restored 0
