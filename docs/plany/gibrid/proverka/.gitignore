@@ -2,3 +2,7 @@
 /HISTORY_561_full.pkl
 /HISTORY_561_T2019.pkl
 /HISTORY_561_extended.pkl
+# Generated pytest fixtures and host-local current symlinks.
+/synthetic_575_initial/
+/synthetic_575_second/
+/synthetic_575_final_harness/

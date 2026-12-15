@@ -1,0 +1,13 @@
+..........................                                               [100%]
+=============================== warnings summary ===============================
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+docs/plany/gibrid/proverka/test_krug575.py::test_fit_future_removal_fixed_queries
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug575.py:105: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value 'nan' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.
+    missing=query.copy();missing.loc[:,['x5','x22','x63','t5','t22','t63']]=np.nan;missing.e=0
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 6 warnings in 0.87s
