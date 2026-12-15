@@ -1,0 +1,29 @@
+.....F...                                                                [100%]
+=================================== FAILURES ===================================
+_________________________________ test_support _________________________________
+
+    def test_support():
+        names,p,s,_=setup_history()
+        param=pd.DataFrame(dict(ticker=names,start=23,qP=.003,vP=.4))
+        days=s[:2]
+        clock=np.unique(p.date.to_numpy('datetime64[D]'))
+        raw=g.replay(p,names,days[0],days,param)
+        c=np.ones((len(clock),17,51))
+        c[:,9:]=np.nan
+        c[clock==days[0],8]=np.nan
+        ok,features,a,q,m,_=g.positions(p,names,days,raw,clock,c)
+        assert ok[0].sum()==9 and not ok[1].any()
+        assert (q[ok]==1).all() and (m[ok]==40).all()
+        assert not a.any() and not features.any()
+        c[:,:9,1:]=2.
+        c[:,0,5]=np.nan
+        ok,_,a,q,m,_=g.positions(p,names,days,raw,clock,c)
+>       assert (a[ok]==1).all() and (m[ok]==34).all()
+E       assert (np.False_)
+E        +  where np.False_ = <built-in method all of numpy.ndarray object at 0x128a66f30>()
+E        +    where <built-in method all of numpy.ndarray object at 0x128a66f30> = array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n       0.]) == 1.all
+
+tests/gl3v_gibrid/test_queue733.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue733.py::test_support - assert (np.False_)
+1 failed, 8 passed in 1.06s

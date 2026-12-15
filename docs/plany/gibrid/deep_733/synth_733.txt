@@ -1,0 +1,96 @@
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________________ test_times __________________________________
+
+    def test_times():
+        names,p,s,_=setup_history()
+        param=pd.DataFrame(dict(ticker=names,start=23,qP=.003,vP=.4))
+        days=s[::35]
+        clock=np.unique(p.date.to_numpy('datetime64[D]'))
+        c=np.exp(np.random.default_rng(42).normal(size=(len(clock),17,51)))
+        def make(frame,ask,axis,grid):
+            raw=g.replay(frame,names,days[0],ask,param)
+            inputs=g.positions(frame,names,ask,raw,axis,grid)
+            xp=g.prior.old.forecast(raw[0],raw[1],5)
+            return g.signals(raw,inputs,xp,5)
+>       full=make(p,days,clock,c)
+
+tests/gl3v_gibrid/test_queue733.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gl3v_gibrid/test_queue733.py:24: in make
+    inputs=g.positions(frame,names,ask,raw,axis,grid)
+models_v2/gl3v/gibrid/queue733.py:38: in positions
+    return ready,all0,concentration,bars.div(stats[:,:,3],2*m),m,donors
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]])
+y = array([[80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80,
+        80],
+       [80, 80, 80, 80, 80, 80, 8... 80, 80, 80, 80, 80,
+        80],
+       [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80,
+        80]])
+
+    def div(x,y):
+>       return np.divide(x,y,out=np.zeros_like(x),where=y>0)
+E       numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+models_v2/gl3v/gibrid/queue732.py:53: UFuncTypeError
+_________________________________ test_support _________________________________
+
+    def test_support():
+        names,p,s,_=setup_history()
+        param=pd.DataFrame(dict(ticker=names,start=23,qP=.003,vP=.4))
+        days=s[:2]
+        clock=np.unique(p.date.to_numpy('datetime64[D]'))
+        raw=g.replay(p,names,days[0],days,param)
+        c=np.ones((len(clock),17,51))
+        c[:,9:]=np.nan
+        c[clock==days[0],8]=np.nan
+>       ok,features,a,q,m,_=g.positions(p,names,days,raw,clock,c)
+
+tests/gl3v_gibrid/test_queue733.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue733.py:38: in positions
+    return ready,all0,concentration,bars.div(stats[:,:,3],2*m),m,donors
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([[80, 80, 80, 80, 80, 80, 80, 80, 80,  0,  0,  0,  0,  0,  0,  0,
+         0],
+       [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0]])
+y = array([[80, 80, 80, 80, 80, 80, 80, 80, 80,  0,  0,  0,  0,  0,  0,  0,
+         0],
+       [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0]])
+
+    def div(x,y):
+>       return np.divide(x,y,out=np.zeros_like(x),where=y>0)
+E       numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+models_v2/gl3v/gibrid/queue732.py:53: UFuncTypeError
+_________________________________ test_center __________________________________
+
+    def test_center():
+        rng=np.random.default_rng(42)
+        a=rng.normal(size=(500,17))
+        i=np.arange(500)%17
+        w=rng.uniform(.1,1.,500)
+        now=rng.normal(size=(5,17,17))
+        centered,test,m=g.project(w,i,a,now)
+        for j in range(17):
+            np.testing.assert_allclose(w[i==j]@centered[i==j],0,atol=1.e-12)
+        z,_,rank=g.direction('DR',centered,test,w)
+        assert rank==11
+>       np.testing.assert_allclose((z*w)@centered[:,:11],0.,atol=1.e-10)
+E       RuntimeWarning: divide by zero encountered in matmul
+
+tests/gl3v_gibrid/test_queue733.py:78: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue733.py::test_times - numpy._core._exceptio...
+FAILED tests/gl3v_gibrid/test_queue733.py::test_support - numpy._core._except...
+FAILED tests/gl3v_gibrid/test_queue733.py::test_center - RuntimeWarning: divi...
+3 failed, 2 passed in 0.88s
