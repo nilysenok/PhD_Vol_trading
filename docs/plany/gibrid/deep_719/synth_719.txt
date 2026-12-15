@@ -1,0 +1,158 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        panel.loc[panel.ticker.eq('T08')&panel.date.isin(d[191::9]),'rv']=50.
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue719.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen719.py:86: in branch
+    info,params,table=g.fit(dict(**key,channel=ch),names,v[:,:,j],x[:,:,k],
+models_v2/gl3v/gibrid/queue719.py:95: in fit
+    table[i],rows=cell(*sample)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,...0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], dtype=uint8)
+z = array([[1.    , 0.    , 0.    , 0.    , 0.    ],
+       [0.9375, 0.0625, 0.    , 0.    , 0.    ],
+       [1.    , 0.  ...  , 0.    , 0.    ],
+       [1.    , 0.    , 0.    , 0.    , 0.    ],
+       [1.    , 0.    , 0.    , 0.    , 0.    ]])
+r = array([0.63616419, 1.49517939, 0.99087956, 1.59894348, 1.11367066,
+       0.73113872, 0.55306456, 0.49695366, 1.149396...30881  , 1.10148467,
+       0.43642976, 1.34435156, 0.97997289, 0.46430396, 0.73219286,
+       1.34230609, 1.17420277])
+
+    def cell(x,z,r):
+        n=len(r)
+        if (not n or (r<0).any() or not (r>0).any() or not np.isfinite(r).all()
+            or not np.isin(x,[0,1]).all() or z.shape!=(n,5)
+            or not (z>=0).all() or not (z.sum(1)==1.).all()):
+            raise ValueError('sample')
+        gamma=n/(n+22)
+        m=r.mean()
+        mass=z.sum(0)
+        pi=mass/n
+        total=(z*r[:,None]).sum(0)
+        mu=np.divide(total,mass,out=np.full(5,m),where=mass>0)
+        den=mass[1]+mass[2]
+        pooled=(total[1]+total[2])/den if den else m
+        coarse=mu.copy()
+        coarse[1:3]=pooled
+        np.testing.assert_allclose([pi@mu,pi@coarse],m,atol=1.e-11,rtol=1.e-11)
+        k=min(mass[1:3])
+        eta=k/(1+k)
+        table=np.ones((3,6))
+        rows=[]
+        for j in (0,1):
+            inside=x==j
+            nx=inside.sum()
+            w=nx/(nx+22)
+            L=gamma*w
+            px=z[inside].mean(0) if nx else pi
+            mx=r[inside].mean() if nx else m
+            c,f,d=1+L*(np.array([px@coarse,px@mu,mx])-m)/m
+            t=c+eta*(f-c)
+            diff=(L*(px[2]*pi[1]-px[1]*pi[2])*(mu[2]-mu[1])/(m*(pi[1]+pi[2]))
+                  if den else 0.)
+>           remainder=L*(r[inside]-z[inside]@mu).mean()/m if nx else 0.
+E           RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue719.py:56: RuntimeWarning
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        panel.loc[panel.ticker.eq('T08')&panel.date.isin(d[191::9]),'rv']=50.
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue719.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen719.py:86: in branch
+    info,params,table=g.fit(dict(**key,channel=ch),names,v[:,:,j],x[:,:,k],
+models_v2/gl3v/gibrid/queue719.py:95: in fit
+    table[i],rows=cell(*sample)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,...0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], dtype=uint8)
+z = array([[1., 0., 0., 0., 0.],
+       [1., 0., 0., 0., 0.],
+       [1., 0., 0., 0., 0.],
+       ...,
+       [1., 0., 0., 0., 0.],
+       [1., 0., 0., 0., 0.],
+       [1., 0., 0., 0., 0.]])
+r = array([0.63616419, 1.49517939, 0.99087956, 1.59894348, 1.11367066,
+       0.73113872, 0.55306456, 0.49695366, 1.149396...30881  , 1.10148467,
+       0.43642976, 1.34435156, 0.97997289, 0.46430396, 0.73219286,
+       1.34230609, 1.17420277])
+
+    def cell(x,z,r):
+        n=len(r)
+        if (not n or (r<0).any() or not (r>0).any() or not np.isfinite(r).all()
+            or not np.isin(x,[0,1]).all() or z.shape!=(n,5)
+            or not (z>=0).all() or not (z.sum(1)==1.).all()):
+            raise ValueError('sample')
+        gamma=n/(n+22)
+        m=r.mean()
+        mass=z.sum(0)
+        pi=mass/n
+        total=(z*r[:,None]).sum(0)
+        mu=np.divide(total,mass,out=np.full(5,m),where=mass>0)
+        den=mass[1]+mass[2]
+        pooled=(total[1]+total[2])/den if den else m
+        coarse=mu.copy()
+        coarse[1:3]=pooled
+        np.testing.assert_allclose([pi@mu,pi@coarse],m,atol=1.e-11,rtol=1.e-11)
+        k=min(mass[1:3])
+        eta=k/(1+k)
+        table=np.ones((3,6))
+        rows=[]
+        for j in (0,1):
+            inside=x==j
+            nx=inside.sum()
+            w=nx/(nx+22)
+            L=gamma*w
+            px=z[inside].mean(0) if nx else pi
+            mx=r[inside].mean() if nx else m
+            c,f,d=1+L*(np.array([px@coarse,px@mu,mx])-m)/m
+            t=c+eta*(f-c)
+            diff=(L*(px[2]*pi[1]-px[1]*pi[2])*(mu[2]-mu[1])/(m*(pi[1]+pi[2]))
+                  if den else 0.)
+>           remainder=L*(r[inside]-z[inside]@mu).mean()/m if nx else 0.
+E           RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue719.py:56: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue719.py::test_flow[2016] - RuntimeWarning: ...
+FAILED tests/gl3v_gibrid/test_queue719.py::test_flow[2018] - RuntimeWarning: ...
+2 failed, 4 passed in 2.28s
