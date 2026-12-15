@@ -1,0 +1,17 @@
+test_both (test711.K714) ... ok
+test_calendar (test711.K714) ... ok
+test_enumerate (test711.K714) ... ok
+test_equal (test711.K714) ... ok
+test_fraction (test711.K714) ... ok
+test_no_self (test711.K714) ... ok
+test_both (test718.K721) ... ok
+test_boundary (test718.K721) ... ok
+test_perm (test718.K721) ... ok
+test_both (__main__.K722) ... ok
+test_empty (__main__.K722) ... ok
+test_equal_activity (__main__.K722) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 21.268s
+
+OK

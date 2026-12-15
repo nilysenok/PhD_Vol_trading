@@ -1,0 +1,33 @@
+core719.py: OK
+test719.py: OK
+pre719.py: OK
+TEST719_0.txt: OK
+GUARD719.txt: OK
+THEORY719.md: OK
+SYNTH718.txt: OK
+RUN718_0.txt: OK
+decisions718.csv: OK
+gate718.csv: OK
+masks718.csv: OK
+rows718.csv: OK
+support718.csv: OK
+branch  h channel  n  wins  outer  passed
+ T2019  1       A 12    11      1       1
+ T2019  1       S 12    11      1       1
+ T2019  1       V 12    11      1       1
+ T2019  5       A 12    11      1       1
+ T2019  5       S 12    11      1       1
+ T2019  5       V 12    11      1       1
+ T2019 22       A 12    11      1       1
+ T2019 22       S 12    11      1       1
+ T2019 22       V 12    11      1       1
+  full  1       A  4     3      1       1
+  full  1       S  4     3      1       1
+  full  1       V  4     3      1       1
+  full  5       A  4     3      1       1
+  full  5       S  4     3      1       1
+  full  5       V  4     3      1       1
+  full 22       A  4     3      1       1
+  full 22       S  4     3      1       1
+  full 22       V  4     3      1       1
+PASS
