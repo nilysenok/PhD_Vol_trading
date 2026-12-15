@@ -1,0 +1,14 @@
+test_branch (__main__.Continuation) ... ok
+test_future (__main__.Continuation) ... ok
+test_lag (__main__.Continuation) ... ok
+test_loss (__main__.Continuation) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.434s
+
+OK
