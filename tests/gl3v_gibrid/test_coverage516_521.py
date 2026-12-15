@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 
-@pytest.mark.parametrize('n',range(516,560))
+@pytest.mark.parametrize('n',range(516,561))
 def test_unique_panels(n):
     base = Path(__file__).resolve().parents[2]/'docs/plany/gibrid'
     folder = 'g006/checks/k517' if n==517 else 'proverka'
@@ -83,3 +83,15 @@ def test_556_verified_parameters():
     keys = ['period','h','k']
     pd.testing.assert_series_equal(raw.set_index(keys).n.sort_index(),replay.set_index(keys).n.sort_index())
     assert replay.max_dB.max()<1.e-14
+
+
+@pytest.mark.parametrize('n', [558,559,560])
+def test_review_duplicates(n):
+    folder = Path(__file__).resolve().parents[2]/'docs/plany/gibrid/proverka'
+    raw = pd.read_csv(folder/f'NUMERICS_RAW_{n}.csv')
+    final = folder/f'NUMERICS_{n}.csv'
+    assert final.read_bytes()==(folder/f'NUMERICS_INDEPENDENT_{n}.csv').read_bytes()
+    keys = ['period','h','k']
+    assert len(raw)==54 and raw.groupby(keys).size().eq(2).all()
+    pd.testing.assert_frame_equal(raw.drop_duplicates().set_index(keys).sort_index(),
+                                  pd.read_csv(final).set_index(keys).sort_index(),check_exact=True)

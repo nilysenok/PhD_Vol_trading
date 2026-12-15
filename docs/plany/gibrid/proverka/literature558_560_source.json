@@ -1,0 +1,26 @@
+{
+  "url": "https://public.econ.duke.edu/~get/browse/courses/201/spr10/2010-PRESENTATIONS/2010-01-20-Tauchen/HT-JFEC-2005.pdf",
+  "status": 200,
+  "sha256": "8fd59afe1a1c966df49632fbfae7a4698023f79f04c93209617ce16eb73f4262",
+  "pages": 45,
+  "title": "nbi025 456..499",
+  "access": "2026-12-15",
+  "scope": "scientific article2005; no model/market-series calculations",
+  "local_ignored_copies": [
+    {
+      "path": "data/regen/gl3v_gibrid/literature558_560/literature558_560.pdf",
+      "sha256": "8fd59afe1a1c966df49632fbfae7a4698023f79f04c93209617ce16eb73f4262",
+      "git_ignored": true
+    },
+    {
+      "path": "data/regen/gl3v_gibrid/literature558_560/literature558_560_p31.png",
+      "sha256": "66b847fdf33ff5f31e1175afc8d5c7fa91fca91ac991cc009ed34692e32ba9f6",
+      "git_ignored": true
+    },
+    {
+      "path": "data/regen/gl3v_gibrid/literature558_560/literature558_560_p41.png",
+      "sha256": "d2ba7b3f1b21e1a367ef91ce1c70c87d20ac9c097add2cfd58fc05e690fe6c24",
+      "git_ignored": true
+    }
+  ]
+}

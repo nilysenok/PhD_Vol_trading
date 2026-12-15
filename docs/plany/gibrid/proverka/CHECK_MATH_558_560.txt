@@ -1,0 +1,6 @@
+iid synthetic 0.0 {'V': 1.0, 'rho1': 0.0, 'rho2': 0.0, 'A': 0.0, 'D': 0.0}
+iid synthetic 0.1 {'V': 1.2, 'rho1': -0.08333333333333334, 'rho2': 0.0, 'A': 0.1, 'D': 0.00265412065210778}
+iid synthetic 0.5 {'V': 2.0, 'rho1': -0.25, 'rho2': 0.0, 'A': 0.5, 'D': 0.03999996664300327}
+true AR1 synthetic -0.6 {'V': 1.0, 'rho1': -0.6, 'rho2': 0.36, 'A': 0.6, 'D': 0.07675846855941604}
+true AR1 synthetic 0.6 {'V': 1.0, 'rho1': 0.6, 'rho2': 0.36, 'A': -0.6, 'D': 0.07675846855941604}
+PASS analytic: iid Gaussian uncorrected BV has E(RV-BV)=v, hence E[J]>=v; no probability conclusion

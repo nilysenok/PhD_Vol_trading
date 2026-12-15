@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet560.py", line 61, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet560.py", line 43, in main
+    token(abs(q.loc['few','dq']),6);token(q.loc['rest','dq'],6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet560.py", line 11, in token
+    assert value.replace('-', '−') in text.replace('-', '−'),(value,d)
+AssertionError: ('0,001998', 6)

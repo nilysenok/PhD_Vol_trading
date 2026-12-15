@@ -1,0 +1,8 @@
+Initial synthetic run before early data: 1 failed, 7 passed.
+test_bar_parts used Series.first, which resolves to a pandas method.
+It also revealed concentration=0.9999999999999998 for a single return:
+sum(r**4)/(sum(r*r)**2) uses different multiplication grouping.
+The exact assertion concentration=1 was preserved. Implementation now
+squares the already computed r*r, making the single nonzero case exact.
+The test accesses ['first'] rather than the pandas method.
+No real data, results or acceptance thresholds were changed.

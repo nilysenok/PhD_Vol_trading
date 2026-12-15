@@ -1,0 +1,2 @@
+PASS648 exact early values/keys/SHA;486 V+54run+108extra;648attempts,0evaluation openings
+PASS published DECISION558/559/560 values,quarter failures,probability/conditional size/tail claims; early-only

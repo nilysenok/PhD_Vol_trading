@@ -1,0 +1,13 @@
+PASS648 exact early values/keys/SHA;486 V+54run+108extra;648attempts,0evaluation openings
+PASS published DECISION558/559/560 values,quarter failures,probability/conditional size/tail claims; early-only
+PASS baseline12M17/6goals/deltas/statuses/15p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima
+PASS published tail/month contrasts,all9test losses,JOINT ideals/correlations
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 196, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 195, in main
+    if args.aggregate_ready:aggregates()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 178, in aggregates
+    assert len(inv)==16 and len(ind)==2
+AssertionError

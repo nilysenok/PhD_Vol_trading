@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug560.py", line 394, in <module>
+    if FINAL_APPROVED:audit_final()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug560.py", line 355, in audit_final
+    previous=load('krug507');rules=('P5','P22','P63')
+NameError: name 'load' is not defined

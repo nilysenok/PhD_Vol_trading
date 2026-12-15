@@ -1,0 +1,10 @@
+test_absolute_gaussian_moment (__main__.Checks) ... ok
+test_finite_BV_and_scenario (__main__.Checks) ... ok
+test_invalid_inputs (__main__.Checks) ... ok
+test_noise_and_nonidentification (__main__.Checks) ... ok
+test_valid_and_zero_openings (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.029s
+
+OK

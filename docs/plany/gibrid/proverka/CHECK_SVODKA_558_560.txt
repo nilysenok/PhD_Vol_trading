@@ -1,0 +1,10 @@
+PASS648 exact early values/keys/SHA;486 V+54run+108extra;648attempts,0evaluation openings
+PASS published DECISION558/559/560 values,quarter failures,probability/conditional size/tail claims; early-only
+PASS baseline12M17/6goals/deltas/statuses/15p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima
+PASS published tail/month contrasts,all9test losses,JOINT ideals/correlations
+PASS S13 published metadata24slots/16PDF hashes,2independent records,no admission; original PDF not re-read
+PASS cumulative23067/25246attempts,2009/1948→2009/1954pairs,6047/5865→6047/5892numbers;648early0openings;width 50
+Numerical verdict 558 True ; aggregate checks do not replace reconstruction
+Numerical verdict 559 True ; aggregate checks do not replace reconstruction
+Numerical verdict 560 False ; aggregate checks do not replace reconstruction

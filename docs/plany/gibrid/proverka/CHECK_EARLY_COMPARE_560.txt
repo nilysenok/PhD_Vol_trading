@@ -1,0 +1,8 @@
+PASS validation 162 max 3.885780586188048e-16
+PASS unbounded 162 max 2.220446049250313e-16
+PASS extra 108 max 3.3306690738754696e-16
+PASS decomposition 30 max 1.6653345369377348e-16
+PASS diagnostics 306 max 0.0
+PASS severity 306 max 1.5853984791647235e-13
+PASS7293 coefficients; prefix-identical duplicates; max 3.880229471064922e-14
+PASS independent admission0/9; all predicates saved ADMISSION_560.csv

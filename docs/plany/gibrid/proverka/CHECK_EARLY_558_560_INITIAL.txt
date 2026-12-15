@@ -1,0 +1,9 @@
+PASS648 exact early values/keys/SHA;486 V+54run+108extra;648attempts,0evaluation openings
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 82, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 80, in main
+    early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka558_560_audit.py", line 63, in early
+    ext=v[v.block.isin(['2016','2018'])].set_index(KEY);uu=u.set_index(KEY).loc[ext.index];assert ext.model.lt(uu.loss).sum()==5
+AssertionError
