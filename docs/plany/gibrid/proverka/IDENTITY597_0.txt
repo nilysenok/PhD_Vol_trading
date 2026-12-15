@@ -1,0 +1,11 @@
+support min max 30 618 rank deficiencies 22
+branch  block   ticker  h 
+T2019   2015Q1  MTSS    22    11
+full    2015Q1  MTSS    22    11
+dtype: int64
+linear max error 2.7755575615628914e-17
+pos max error 7.37257477290143e-18
+raw grids by year
+2016 4284 3111.0
+2018 4318 3060.0
+PASS
