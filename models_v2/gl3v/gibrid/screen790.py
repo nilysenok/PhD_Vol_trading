@@ -59,7 +59,7 @@ def branch(tag,yr,out):
 
 
 def run(check):
-    guard(790,check,789)
+    guard(789,check,790)
     subprocess.run([sys.executable,'-W','error','-m','pytest','-q','tests/gl3v_gibrid/test_queue789.py',
                     'tests/gl3v_gibrid/test_queue790.py'],check=True)
     out=dict(detail=[],summary=[])
