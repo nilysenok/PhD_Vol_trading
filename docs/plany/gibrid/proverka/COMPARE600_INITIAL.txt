@@ -1,0 +1,7 @@
+support 108 max 0.0 strict exceedances 0
+names 918 max 1.304512053934559e-15 strict exceedances 0
+ledger 972 max 2.42861286636753e-16 strict exceedances 0
+blocks 54 max 1.3877787807814457e-16 strict exceedances 0
+drop 2991 max 1.6653345369377348e-16 strict exceedances 0
+boot 5994 max 1.8041124150158794e-16 strict exceedances 0
+PASS972 own and primary frozen vectors/hashes, exact17name order, max 1.304512053934559e-15

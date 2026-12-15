@@ -1,0 +1,26 @@
+{
+  "card_commit": "148c722c6f73500ae0dad057ee315aec14ced6db",
+  "card_sha256": "602e939d8b2ce05cb78033ebffa8c35e6178a5299a075ae13febd10dd3003ae3",
+  "branch": "gl3-v-gibrid",
+  "prefixes": [
+    "2014-2016",
+    "2014-2018"
+  ],
+  "tests_before_history": 21,
+  "actions": 972,
+  "deletions": 2991,
+  "bootstrap_rows": 5994,
+  "evaluation_openings": 0,
+  "strict_exceedances": 0,
+  "scripts": {
+    "profile600.py": "f49edc43b7782aef6396b41bb5584b976ae35df35587626db5c70f05dacdc4f0",
+    "input600.py": "708cc08fbcc0573b05af73daf99ee657d91272b6e1ec189b0933f86d9af34f68",
+    "run600.py": "80ef3550e487c29824587f7ae7b68af18cb17ec79574f23b10056222e3032317",
+    "test600.py": "ff3ad13ff841c5359a5a7e693be6663bd23069629d6ab282becab694cf775f4f",
+    "compare600.py": "3b7c541d43b9d939c78ca538039c25630427f1ec5b06fd9d2768e3588b8c2bfb",
+    "criteria600.py": "67fe78bd09138e70d629b03102eb04c047e0c47465134a07e95a1e9ee6f59999",
+    "physical600.py": "13acba9d4252c7bac4bccb4eb2bf6b187059ff7d88a90830794538746b8602e1",
+    "cert600.py": "b8529ca827501cb78768fb517906371f01796b1ef4209171d56e798604aacdee",
+    "claims600.py": "030ea9c77da75ba48403762962ea013a37d38964b7fc3baf410205cc49acca39"
+  }
+}

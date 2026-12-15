@@ -1,0 +1,1 @@
+PASS600 every manuscript numeric claim,cd/d²,extreme names,date concentration,rounding;0/6conditions; no RV/QLIKE implications

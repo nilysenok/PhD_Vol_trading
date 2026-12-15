@@ -1,0 +1,3 @@
+PHYSICAL600 full 15
+PHYSICAL600 T2019 54
+PASS54 exact physical action-prefix checks, all972vectors; no source on/after forecast-block start

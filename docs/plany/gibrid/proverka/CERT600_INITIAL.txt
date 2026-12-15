@@ -1,0 +1,7 @@
+PASS repeated first4quarters exact in both isolated prefixes,216actionSHA; overlap not independent
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/cert600.py", line 29, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/cert600.py", line 17, in run
+    q=drop[drop.branch.eq(row.branch)&drop.block.eq(row.block)&drop.signal.eq(row.signal)];s=support[support.branch.eq(row.branch)&support.block.eq(row.block)&support.signal.eq(row.signal)];expected=int(s.common.sum());assert len(q)==expected
+AssertionError

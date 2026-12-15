@@ -1,0 +1,7 @@
+branch,signal,wins,total,outer,passed
+T2019,B,4,12,False,False
+T2019,J,2,12,True,False
+T2019,P,0,12,False,False
+full,B,1,4,True,False
+full,J,0,4,False,False
+full,P,0,4,True,False
