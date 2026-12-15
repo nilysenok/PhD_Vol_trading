@@ -48,7 +48,11 @@ def test_paths():
                 rate+=p*v
             np.testing.assert_allclose([level,rate],10.+.5**H+np.array([S[initial,0],V[initial,0]]))
         np.testing.assert_allclose(A[0]+.5**H,1./(1+H))
-        assert A[0]>A[1]>0.
+        assert A[0]>A[1]
+        if H==2:
+            assert A[1]==0.  # two independent one-step draws equal the scalar law
+        else:
+            assert A[1]>0.
         assert A[0]==A[2]
 
 
