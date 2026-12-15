@@ -1,0 +1,8 @@
+test_defect (__main__.T) ... ok
+test_equal (__main__.T) ... ok
+test_masks (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+OK

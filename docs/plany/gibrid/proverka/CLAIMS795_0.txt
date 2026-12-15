@@ -1,0 +1,98 @@
+SYNTH795.txt: OK
+RUN795_0.txt: OK
+blocks795.csv: OK
+dates795.csv: OK
+detail795.csv: OK
+gate795.csv: OK
+T2019 17136
+all
+       own  donors   both  minimum  levels  spread      C      T      D      H  opposite  counts
+min     25      59     25       15      25      25     25     25     25     25        10       1
+max    254     254    254       16     254     253    253    253    253    253       105       2
+sum  17102   17136  17102     3520   17085   17084  16949  17056  17068  17068      5957     237
+   ticker   block  both
+88   IRAO  2015Q1    25
+quarters
+       own  donors   both  minimum  levels  spread      C      T      D      H  opposite  counts
+min     25      59     25       15      25      25     25     25     25     25        10       1
+max     66      66     66       16      66      66     66     66     66     66        36       2
+sum  12784   12818  12784     3248   12775   12783  12669  12761  12767  12767      4327     220
+   ticker   block  both
+88   IRAO  2015Q1    25
+outer
+      own  donors  both  minimum  levels  spread     C     T     D     H  opposite  counts
+min   254     254   254       16     252     253   250   251   253   253        90       1
+max   254     254   254       16     254     253   253   253   253   253       105       1
+sum  4318    4318  4318      272    4310    4301  4280  4295  4301  4301      1630      17
+    ticker block  both
+289   AFLT  2018   254
+290   ALRS  2018   254
+291   HYDR  2018   254
+292   IRAO  2018   254
+293   LKOH  2018   254
+branch block ticker  own  donors  both  minimum  levels  spread   C   T   D   H  opposite  counts
+ T2019  2018   AFLT  254     254   254       16     252     253 250 253 253 253        96       1
+ T2019  2018   ALRS  254     254   254       16     254     253 253 252 253 253        99       1
+ T2019  2018   HYDR  254     254   254       16     254     253 251 253 253 253       101       1
+ T2019  2018   IRAO  254     254   254       16     253     253 253 253 253 253        92       1
+ T2019  2018   LKOH  254     254   254       16     254     253 253 253 253 253        90       1
+ T2019  2018   LSRG  254     254   254       16     254     253 251 253 253 253        97       1
+ T2019  2018   MGNT  254     254   254       16     254     253 251 253 253 253        91       1
+ T2019  2018   MOEX  254     254   254       16     254     253 251 253 253 253        94       1
+ T2019  2018   MTLR  254     254   254       16     254     253 251 253 253 253        91       1
+ T2019  2018   MTSS  254     254   254       16     253     253 252 252 253 253        97       1
+ T2019  2018   NVTK  254     254   254       16     253     253 252 253 253 253        96       1
+ T2019  2018   OGKB  254     254   254       16     254     253 251 252 253 253       101       1
+ T2019  2018   PHOR  254     254   254       16     252     253 253 251 253 253        96       1
+ T2019  2018   RTKM  254     254   254       16     254     253 253 253 253 253       105       1
+ T2019  2018   SBER  254     254   254       16     254     253 252 253 253 253        97       1
+ T2019  2018   TATN  254     254   254       16     254     253 251 253 253 253        97       1
+ T2019  2018   VTBR  254     254   254       16     253     253 252 252 253 253        90       1
+gaps branch  block ticker  own  donors  both  minimum  levels  spread  C  T  D  H  opposite  counts
+ T2019 2015Q1   IRAO   25      59    25       16      25      25 25 25 25 25        10       1
+full 8534
+all
+      own  donors  both  minimum  levels  spread     C     T     D     H  opposite  counts
+min    25      59    25       15      25      25    25    25    25    25        10       1
+max   252     252   252       16     252     252   252   252   252   252        84       2
+sum  8500    8534  8500     1344    8488    8499  8426  8481  8483  8483      2874     101
+  ticker   block  both
+3   IRAO  2015Q1    25
+quarters
+      own  donors  both  minimum  levels  spread     C     T     D     H  opposite  counts
+min    25      59    25       15      25      25    25    25    25    25        10       1
+max    66      66    66       16      66      66    65    66    65    65        31       2
+sum  4216    4250  4216     1072    4215    4215  4174  4202  4199  4199      1561      84
+  ticker   block  both
+3   IRAO  2015Q1    25
+outer
+      own  donors  both  minimum  levels  spread     C     T     D     H  opposite  counts
+min   252     252   252       16     249     252   248   251   252   252        68       1
+max   252     252   252       16     252     252   252   252   252   252        84       1
+sum  4284    4284  4284      272    4273    4284  4252  4279  4284  4284      1313      17
+   ticker block  both
+68   AFLT  2016   252
+69   ALRS  2016   252
+70   HYDR  2016   252
+71   IRAO  2016   252
+72   LKOH  2016   252
+branch block ticker  own  donors  both  minimum  levels  spread   C   T   D   H  opposite  counts
+  full  2016   AFLT  252     252   252       16     249     252 251 252 252 252        79       1
+  full  2016   ALRS  252     252   252       16     252     252 252 252 252 252        76       1
+  full  2016   HYDR  252     252   252       16     252     252 250 252 252 252        73       1
+  full  2016   IRAO  252     252   252       16     252     252 250 251 252 252        79       1
+  full  2016   LKOH  252     252   252       16     252     252 250 252 252 252        74       1
+  full  2016   LSRG  252     252   252       16     252     252 250 252 252 252        74       1
+  full  2016   MGNT  252     252   252       16     251     252 251 251 252 252        76       1
+  full  2016   MOEX  252     252   252       16     251     252 250 252 252 252        80       1
+  full  2016   MTLR  252     252   252       16     251     252 251 252 252 252        80       1
+  full  2016   MTSS  252     252   252       16     251     252 249 251 252 252        82       1
+  full  2016   NVTK  252     252   252       16     252     252 250 251 252 252        84       1
+  full  2016   OGKB  252     252   252       16     252     252 250 252 252 252        68       1
+  full  2016   PHOR  252     252   252       16     250     252 250 252 252 252        73       1
+  full  2016   RTKM  252     252   252       16     251     252 250 251 252 252        74       1
+  full  2016   SBER  252     252   252       16     251     252 251 252 252 252        81       1
+  full  2016   TATN  252     252   252       16     252     252 248 252 252 252        83       1
+  full  2016   VTBR  252     252   252       16     252     252 249 252 252 252        77       1
+gaps branch  block ticker  own  donors  both  minimum  levels  spread  C  T  D  H  opposite  counts
+  full 2015Q1   IRAO   25      59    25       16      25      25 25 25 25 25        10       1
