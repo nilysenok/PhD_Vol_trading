@@ -1,0 +1,10 @@
+test_boundary (__main__.T) ... ok
+test_median (__main__.T) ... ok
+test_oracle (__main__.T) ... ok
+test_prefix (__main__.T) ... ok
+test_swap (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

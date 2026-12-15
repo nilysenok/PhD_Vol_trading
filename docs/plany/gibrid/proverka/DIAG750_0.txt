@@ -1,0 +1,15 @@
+SYNTH750.txt: OK
+RUN750_0.txt: OK
+gate750.csv: OK
+market750.csv: OK
+signatures750.csv: OK
+support750.csv: OK
+market 20 ['days', 'min_ready', 'max_ready', 'sets', 'sha256'] ['days', 'min_ready', 'max_ready', 'sets', 'sha256']
+{'days': 0, 'min_ready': 0, 'max_ready': 0, 'sets': 0, 'sha256': 0}
+signatures 108 ['sha256'] ['sha256']
+{'sha256': 108}
+support 1944 ['requests', 'ready', 'n', 'l1', 'l5', 'l22', 'A', 'D', 'M', 'H', 'AD_days', 'AD_sum', 'AD_equal', 'AM_days', 'AM_sum', 'AM_equal', 'AH_days', 'AH_sum', 'AH_equal', 'DM_days', 'DM_sum', 'DM_equal', 'DH_days', 'DH_sum', 'DH_equal', 'MH_days', 'MH_sum', 'MH_equal'] ['requests', 'ready', 'n', 'l1', 'l5', 'l22', 'A', 'D', 'M', 'H', 'AD_days', 'AD_sum', 'AD_equal', 'AM_days', 'AM_sum', 'AM_equal', 'DM_days', 'DM_sum', 'DM_equal', 'AH_days', 'AH_sum', 'AH_equal', 'DH_days', 'DH_sum', 'DH_equal', 'MH_days', 'MH_sum', 'MH_equal']
+{'requests': 0, 'ready': 0, 'n': 0, 'l1': 0, 'l5': 0, 'l22': 0, 'A': 0, 'D': 0, 'M': 0, 'H': 0, 'AD_days': 0, 'AD_sum': 0, 'AD_equal': 0, 'AM_days': 0, 'AM_sum': 0, 'AM_equal': 0, 'AH_days': 0, 'AH_sum': 0, 'AH_equal': 0, 'DM_days': 0, 'DM_sum': 0, 'DM_equal': 0, 'DH_days': 0, 'DH_sum': 0, 'DH_equal': 0, 'MH_days': 0, 'MH_sum': 0, 'MH_equal': 0}
+gate 12 ['wins', 'outer', 'passed'] ['wins', 'outer', 'passed']
+{'wins': 0, 'outer': 0, 'passed': 0}
+generated pair order ['AD', 'AM', 'AH', 'DM', 'DH', 'MH']

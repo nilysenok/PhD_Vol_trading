@@ -1,0 +1,15 @@
+order750.py: OK
+../kartochki/K753_ORDER.md: OK
+STOP750.txt: OK
+ORDER750_0.txt: OK
+signatures_order750.csv: OK
+SYNTH750.txt: OK
+RUN750_0.txt: OK
+gate750.csv: OK
+market750.csv: OK
+signatures750.csv: OK
+support750.csv: OK
+market 20 100 PASS
+signatures 108 108 PASS
+support 1944 54432 PASS
+gate 12 36 PASS
