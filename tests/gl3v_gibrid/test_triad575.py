@@ -79,3 +79,11 @@ def test_min_support_and_constant():
         assert s[2][k]==22 and s[3][k,'P'][1][-1]==0.
         assert s[3][k,'P'][1][0]==22
         np.testing.assert_array_equal(t.forecast(g,s,k,'P')[0],t.forecast(g,s,k,'V')[0])
+
+
+def test_join_legacy():
+    old = pd.DataFrame(dict(joint=[3],lead=[1],repeat=[7]))
+    new = pd.DataFrame(np.zeros((1,len(t.FIELDS))),columns=t.FIELDS)
+    combined = old.join(new,validate='one_to_one')
+    pd.testing.assert_frame_equal(combined[old.columns],old)
+    assert combined[t.X[63]].item()==0

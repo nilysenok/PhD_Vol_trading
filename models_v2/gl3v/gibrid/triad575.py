@@ -12,7 +12,7 @@ SPEC = sys.modules[__name__]
 fit = partial(runner.fit,spec=SPEC)
 adjust = partial(runner.adjust,spec=SPEC)
 all_forecasts = True
-X = dict(zip(K,['joint','lead','repeat']))
+X = dict(zip(K,['tri_joint','tri_lead','tri_repeat']))
 T = {k:'mirror_'+v for k,v in X.items()}
 OK = dict.fromkeys(K,'sync_ready')
 FLAGS = [*X.values(),*T.values()]
