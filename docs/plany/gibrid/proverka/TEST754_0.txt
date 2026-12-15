@@ -1,0 +1,23 @@
+test_events (test753.Check) ... ok
+test_prefix (test753.Check) ... ok
+test_small (test753.Check) ... ok
+test_before (__main__.CheckNew) ... ok
+test_emp (__main__.CheckNew) ... FAIL
+test_tree (__main__.CheckNew) ... ok
+test_early (test744.T) ... ok
+test_events (test744.T) ... ok
+test_prefix (test744.T) ... ok
+test_tree (test744.T) ... ok
+
+======================================================================
+FAIL: test_emp (__main__.CheckNew)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test754.py", line 8, in test_emp
+    assert not (weekday(t)==weekday(s)).any()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.186s
+
+FAILED (failures=1)

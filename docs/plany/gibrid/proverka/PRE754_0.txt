@@ -1,0 +1,46 @@
+core754.py: OK
+test754.py: OK
+test754b.py: OK
+TEST754_0.txt: OK
+TEST754_1.txt: OK
+THEORY754.md: OK
+STOP754.md: OK
+pre754.py: OK
+core753.py: OK
+pre744.py: OK
+core744.py: OK
+SYNTH753B.txt: OK
+RUN753B_0.txt: OK
+gate753B.csv: OK
+support753B.csv: OK
+core744.py: OK
+test744.py: OK
+TEST744_0.txt: OK
+THEORY744.md: OK
+pre744.py: OK
+support 162 a21bdf1c4fc6aa6c6f93d4647cf893d5a4610aed309c06c0d6f141c9257c3498
+mean 1.3877787807814457e-17 2.1480547635877878e-16
+square 1.3877787807814457e-17 2.609902407537912e-16
+162 confirmed
+branch  h phase  weakwins  weakouter  weak
+ T2019  1     H        12          1     1
+ T2019  1     N        12          1     1
+ T2019  1     P        12          1     1
+ T2019  5     H        12          1     1
+ T2019  5     N        12          1     1
+ T2019  5     P        12          1     1
+ T2019 22     H        12          1     1
+ T2019 22     N        12          1     1
+ T2019 22     P        12          1     1
+  full  1     H         4          1     1
+  full  1     N         4          1     1
+  full  1     P         4          1     1
+  full  5     H         4          1     1
+  full  5     N         4          1     1
+  full  5     P         4          1     1
+  full 22     H         4          1     1
+  full 22     N         4          1     1
+  full 22     P         4          1     1
+gate 18 8bae065569a72d75f8fcb959f3fa904d5f50c8b2cbf261669310f96aef19beeb
+18 confirmed
+PASS

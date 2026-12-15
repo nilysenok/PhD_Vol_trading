@@ -1,0 +1,39 @@
+release754.py: OK
+ISSUE754_0.txt: OK
+decision754.csv: OK
+gate754.csv: OK
+groups754.csv: OK
+ledger754.csv: OK
+support754.csv: OK
+0 9241200 683cb112aac337e55f058565ba0be8a4f5f206a641cd0c2889d8dbfa2ea8f80c
+core754.py: OK
+test754.py: OK
+test754b.py: OK
+TEST754_0.txt: OK
+TEST754_1.txt: OK
+THEORY754.md: OK
+STOP754.md: OK
+pre754.py: OK
+core753.py: OK
+pre744.py: OK
+core744.py: OK
+SYNTH753B.txt: OK
+RUN753B_0.txt: OK
+gate753B.csv: OK
+support753B.csv: OK
+core744.py: OK
+test744.py: OK
+TEST744_0.txt: OK
+THEORY744.md: OK
+pre744.py: OK
+confirmed values 1155150
+ledger brier max abs 1.3877787807814457e-17 relative 4.602511017243087e-16
+ledger err max abs 2.7755575615628914e-17 relative 5.323159041817126e-16
+ledger positive max abs 1.3877787807814457e-17 relative 5.556503361853863e-16
+ledger negative max abs 6.938893903907228e-18 relative 4.1496511165815107e-16
+ledger 810 confirmed
+groups brier max abs 2.7755575615628914e-17 relative 5.55936755497097e-16
+groups err max abs 5.551115123125783e-17 relative 6.202464650148506e-16
+groups 2580 confirmed
+decision 54 confirmed
+PASS

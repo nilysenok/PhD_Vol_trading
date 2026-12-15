@@ -1,0 +1,15 @@
+test_events (test753.Check) ... ok
+test_prefix (test753.Check) ... ok
+test_small (test753.Check) ... ok
+test_before (__main__.CheckNew) ... ok
+test_emp (__main__.CheckNew) ... ok
+test_tree (__main__.CheckNew) ... ok
+test_early (test744.T) ... ok
+test_events (test744.T) ... ok
+test_prefix (test744.T) ... ok
+test_tree (test744.T) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.187s
+
+OK
