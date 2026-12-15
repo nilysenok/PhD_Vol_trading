@@ -1,0 +1,62 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 6.245004513516506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 2.949029909160572e-17 fail 0
+gains linear 972 max 7.632783294297951e-17 fail 0
+gains logpart 972 max 8.326672684688674e-17 fail 0
+gains pos 972 max 3.122502256758253e-17 fail 0
+gains neg 972 max 2.42861286636753e-17 fail 0
+gains best_s 972 max 1.3010426069826053e-17 fail 0
+gains best_v 972 max 1.3010426069826053e-17 fail 0
+gains cost 972 max 2.42861286636753e-17 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.440892098500626e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 6.938893903907228e-17 fail 0
+decomposition within_date 162 max 6.5052130349130266e-18 fail 0
+decomposition between_date 162 max 3.198396408832238e-18 fail 0
+decomposition level 162 max 2.0816681711721685e-17 fail 0
+decomposition sorting 162 max 7.426784881525705e-18 fail 0
+decomposition cost 162 max 2.8189256484623115e-18 fail 0
+decomposition between 162 max 5.854691731421724e-18 fail 0
+decomposition within 162 max 4.9873299934333204e-18 fail 0
+decomposition gain 162 max 4.336808689942018e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+support cosineL 144 max 3.3306690738754696e-16 fail 0
+support cosineE 144 max 4.440892098500626e-16 fail 0
+support cosineG 144 max 4.440892098500626e-16 fail 0
+support cosineU 144 max 3.3306690738754696e-16 fail 0
+support cosineC 144 max 3.3306690738754696e-16 fail 0
+support rows 144 fields 4320 cumulative errors 0
+dates rows 1510 fields 1510 cumulative errors 0
+params center 16524 max 1.249000902703301e-16 fail 0
+params scale 16524 max 2.7755575615628914e-17 fail 0
+params theta 16524 max 9.71445146547012e-17 fail 0
+params kkt 16524 max 7.438494264988549e-15 fail 0
+params rows 16524 fields 181764 cumulative errors 0
+graph prior 25670 max 0.0 fail 0
+graph start 25670 max 0.0 fail 0
+graph n 25670 max 0.0 fail 0
+graph mask 25670 max 0.0 fail 0
+graph zeros 25670 max 0.0 fail 0
+graph ready 25670 max 0.0 fail 0
+graph m 25670 max 1.1102230246251565e-16 fail 0
+graph mA 25670 max 5.551115123125783e-17 fail 0
+graph mR 25670 max 1.1102230246251565e-16 fail 0
+graph H 25670 max 1.6653345369377348e-16 fail 0
+graph HA 25670 max 9.71445146547012e-17 fail 0
+graph e 25670 max 1.1102230246251565e-16 fail 0
+graph D 25670 max 1.3010426069826053e-18 fail 0
+graph Drot 25670 max 1.734723475976807e-18 fail 0
+graph DR 25670 max 1.734723475976807e-18 fail 0
+graph mincount 25670 max 0.0 fail 0
+graph maxcount 25670 max 0.0 fail 0
+graph rows 25670 fields 436390 cumulative errors 0
+pair theta 5202 max 2.0816681711721685e-17 fail 0
+pair thetaR 5202 max 2.7755575615628914e-17 fail 0
+pair rows 5202 fields 15606 cumulative errors 0
+PASS

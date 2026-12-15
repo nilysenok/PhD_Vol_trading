@@ -1,0 +1,7 @@
+2016 independent n 3617 nonzero 0 mean abs e 0.0 max abs e 0.0 D abs mean 0.0004917017894007954
+2016 primary n 3617 nonzero 0 mean abs e 0.0 max abs e 0.0 D abs mean 0.0004917017894007954
+2016 direct O1,C1 0 nonzero; max abs error 0
+2018 independent n 3870 nonzero 0 mean abs e 0.0 max abs e 0.0 D abs mean 0.00035024780686916717
+2018 primary n 3870 nonzero 0 mean abs e 0.0 max abs e 0.0 D abs mean 0.00035024780686916717
+2018 direct O1,C1 0 nonzero; max abs error 0
+PASS

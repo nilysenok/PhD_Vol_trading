@@ -1,0 +1,61 @@
+528b934db7e30c0832a623167dd204d0b4d54029310d58a6fb07ca63c970b6c5
+input initial and new identical
+bars initial and new identical
+graph initial and new identical
+pair initial and new identical
+features initial and new identical
+opened initial and new identical
+SHA initial-final by rule rule
+AC     6
+AE     6
+AG     6
+AL     6
+AR     6
+AU     6
+B     54
+OR    54
+P     54
+SC    54
+SE    54
+SG    54
+SL    54
+SR    54
+SU    54
+T     54
+VC     6
+VE     6
+VG     6
+VL     6
+VR     6
+VU     6
+XP    54
+dtype: int64
+2016 4284 3617 13.489632291954658 0.0004917017894007954
+all zero on ready rows
+2018 4318 3870 14.327131782945736 0.00035024780686916717
+all zero on ready rows
+            ready  capped  changed
+block rule                        
+2016  AR     3617       0     3617
+      SR     3617       0     3617
+      VR     3617       0     3617
+2018  AR     3870       0     3870
+      SR     3870       0     3870
+      VR     3870       0     3870
+block  rule
+2016   AR      3617
+       SR      3617
+       VR      3617
+2018   AR      3870
+       SR      3870
+       VR      3870
+Name: different, dtype: int64
+                    mean_b  within_date  between_date        level     sorting         cost     between      within          gain
+block signal                                                                                                                     
+2016  SR      -1846.467068     0.685919      4.914713  -269.070173    5.600633     3.780113    5.400363    0.200270   -267.249653
+      VR     -42329.916448  -218.691841    -54.899103 -6168.384003 -273.590944  1129.057975 -212.955130  -60.635814  -7571.032923
+      AR     -58001.160085  -122.455587    -96.102786 -8452.023015 -218.558373  2231.036702 -166.034154  -52.524218 -10901.618090
+2018  SR      -1124.128740   -35.386027     12.696656    70.744643  -22.689371     1.272880  -41.656482   18.967111     46.782393
+      VR     -13879.519905    67.358789     61.960366   873.477963  129.319154   111.213758   -6.123164  135.442318    891.583359
+      AR     -18582.063067   174.984955    104.781777  1169.422481  279.766732   205.414156   55.352772  224.413960   1243.775057
+PASS
