@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555):
+    if first not in (552,555,558):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -19,19 +19,23 @@ def register(first=552):
     items = [(i, 'loss') for i in range(first, first+3)]
     if first==552:
         items.append((552, 'q_norm'))
+    if first==558:
+        items.extend([(559,'run'),(560,'extra')])
     for i, field in items:
-        src = ROOT / f'early_{i}' / ('ray.csv' if field == 'q_norm' else 'unbounded.csv')
+        src = ROOT / f'early_{i}' / {'loss':'unbounded.csv','q_norm':'ray.csv'}.get(field,field+'.csv')
         raw = src.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         expected = set()
         for branch, y in [('full', 2016), ('T2019', 2018)]:
             blocks = [str(y)]
-            if field == 'loss':
+            if field != 'q_norm':
                 blocks += [f'{a}Q{q}' for a in range(2015, y) for q in range(1, 5)]
             expected.update(product([branch], blocks, [1, 5, 22],
-                                    [63] if field == 'q_norm' else [5, 22, 63]))
+                                    {'q_norm':[63],'run':[22],'extra':[22,63]}.get(field,[5,22,63])))
         for row in csv.DictReader(io.StringIO(raw.decode())):
             branch = row['branch']
+            if field in ('run','extra'):
+                row[field]=row['loss']
             key = (branch, row.get('block', '2016' if branch == 'full' else '2018'),
                    int(row['h']), int(row.get('k', 63)))
             if key not in expected or not math.isfinite(float(row[field])):
@@ -46,7 +50,7 @@ def register(first=552):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
