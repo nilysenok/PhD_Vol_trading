@@ -1,0 +1,29 @@
+core742.py: OK
+test742.py: OK
+TEST742_0.txt: OK
+THEORY742.md: OK
+run742.py: OK
+coverage 1020 9bf43965511397d107b1afd0c80a603a9b766d83affdc067088bddfdfae18c71
+masks 20 1f56eda48b329ce05eb1917f97ca17cf6abfc9fab8f7ff1095597d0d47c24146
+moments 1404 fe3e5a61cb7ac7abfc9ba0af661cb009c556eaf51bd82cc13db69f449ada925c
+branch  h signal  wins  outer  passed
+ T2019  1      D     8      1       0
+ T2019  1      F    10      1       1
+ T2019  1      W     7      0       0
+ T2019  5      D     5      0       0
+ T2019  5      F     6      1       0
+ T2019  5      W     0      0       0
+ T2019 22      D     2      0       0
+ T2019 22      F     2      1       0
+ T2019 22      W     1      1       0
+  full  1      D     2      1       0
+  full  1      F     3      1       1
+  full  1      W     3      1       1
+  full  5      D     0      1       0
+  full  5      F     1      1       0
+  full  5      W     0      0       0
+  full 22      D     2      0       0
+  full 22      F     0      1       0
+  full 22      W     0      1       0
+decision 18 4c3fe9160c08da66a47618fc90123f48f0aa1e22736b2404092188485415a9f6
+PASS

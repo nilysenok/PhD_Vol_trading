@@ -1,0 +1,10 @@
+test_b (__main__.T) ... ok
+test_calendar (__main__.T) ... ok
+test_morning (__main__.T) ... ok
+test_stats (__main__.T) ... ok
+test_wave (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+OK
