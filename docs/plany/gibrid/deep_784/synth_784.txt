@@ -1,0 +1,106 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_influence ________________________________
+
+    def test_influence():
+        x,y,a,b=sample()
+        m=(22+y.sum(0))/(22+len(y))
+>       H,g,d,e,du=r.influence(x,y,m,a,b)
+
+tests/gl3v_gibrid/test_queue784.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue784.py:67: in influence
+    hess,g,mat,hi,gi=system(x,r0/m,a,b)
+models_v2/gl3v/gibrid/queue784.py:40: in system
+    hi=incidence(x,x,a,b)*P*w
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([[ 0.87230694, -0.22231492,  0.65277577,  0.36496657, -0.70796798,
+         1.13814227,  0.3469504 ,  0.49539327....57028024,
+        -0.17144726,  0.75857805,  0.23503314,  0.80116771,  0.08892013,
+        -0.04789647,  0.81200765]])
+y = array([[ 0.87230694, -0.22231492,  0.65277577,  0.36496657, -0.70796798,
+         1.13814227,  0.3469504 ,  0.49539327....57028024,
+        -0.17144726,  0.75857805,  0.23503314,  0.80116771,  0.08892013,
+        -0.04789647,  0.81200765]])
+a = array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+b = array([ 4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+
+    def incidence(x,y,a,b):
+        # Sum over neighbours of (x_j-x_l)(y_j-y_l)' at each vertex.
+        x=x-x.mean(0)
+        y=y-y.mean(0)
+>       total=x.T@y+len(x)*x[:,:,None]*y[:,None,:]
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue784.py:30: RuntimeWarning
+__________________________________ test_same ___________________________________
+
+    def test_same():
+        x,y,a,b=sample()
+        z=2.+np.arange(len(x))[:,None]-.7*x
+>       H,g,delta,_,_=r.influence(x,z,np.ones(17),a,b)
+
+tests/gl3v_gibrid/test_queue784.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue784.py:67: in influence
+    hess,g,mat,hi,gi=system(x,r0/m,a,b)
+models_v2/gl3v/gibrid/queue784.py:40: in system
+    hi=incidence(x,x,a,b)*P*w
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = array([[ 0.87230694, -0.22231492,  0.65277577,  0.36496657, -0.70796798,
+         1.13814227,  0.3469504 ,  0.49539327....57028024,
+        -0.17144726,  0.75857805,  0.23503314,  0.80116771,  0.08892013,
+        -0.04789647,  0.81200765]])
+y = array([[ 0.87230694, -0.22231492,  0.65277577,  0.36496657, -0.70796798,
+         1.13814227,  0.3469504 ,  0.49539327....57028024,
+        -0.17144726,  0.75857805,  0.23503314,  0.80116771,  0.08892013,
+        -0.04789647,  0.81200765]])
+a = array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+b = array([ 4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+
+    def incidence(x,y,a,b):
+        # Sum over neighbours of (x_j-x_l)(y_j-y_l)' at each vertex.
+        x=x-x.mean(0)
+        y=y-y.mean(0)
+>       total=x.T@y+len(x)*x[:,:,None]*y[:,None,:]
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue784.py:30: RuntimeWarning
+_________________________________ test_kernel __________________________________
+
+    def test_kernel():
+        x,y,a,b=sample()
+        t=np.arange(len(y))
+        t[6:]+=5
+        k=np.maximum(0,1-np.abs(t-t[:,None])/7)
+        v=x-x.mean(0)
+>       np.testing.assert_allclose(r.covariance(x,t,5),v.T@k@v,atol=1.e-13)
+
+tests/gl3v_gibrid/test_queue784.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+u = array([[ 0.5479121 , -0.12224312,  0.71719584,  0.39473606, -0.8116453 ,
+         0.9512447 ,  0.5222794 ,  0.57212861....71932081,
+        -0.16177136,  0.93246382,  0.19208511,  0.86604644,  0.60872183,
+        -0.0652368 ,  0.5695269 ]])
+t = array([ 0,  1,  2,  3,  4,  5, 11, 12, 13, 14, 15, 16, 17, 18]), h = 5
+
+    def covariance(u,t,h):
+        # All zero-padded moving windows, including windows across quarter gaps.
+        index=t-t.min()
+        window=h+2
+        z=np.zeros((int(index.max())+2*window,u.shape[1]))
+        z[index+window]=u-u.mean(axis=0)
+        z=z.cumsum(axis=0)
+        v=z[window:]-z[:-window]
+>       return v.T@v/window
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue784.py:23: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue784.py::test_influence - RuntimeWarning: d...
+FAILED tests/gl3v_gibrid/test_queue784.py::test_same - RuntimeWarning: divide...
+FAILED tests/gl3v_gibrid/test_queue784.py::test_kernel - RuntimeWarning: divi...
+3 failed, 1 passed in 0.43s
