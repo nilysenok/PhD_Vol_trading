@@ -1,0 +1,10 @@
+1.19522447494802e-15
+1.7520707107365752e-15
+mean_b          5.904119e-18
+between_date    3.620118e-18
+level           2.034885e-18
+dtype: float64
+mean_b          6.703419e-18
+between_date    3.668775e-18
+level           3.421381e-18
+dtype: float64

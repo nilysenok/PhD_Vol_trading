@@ -1,0 +1,9 @@
+54 48
+    branch   block   h  days    n
+1     full  2015Q1   1    59  976
+24    full  2015Q1   5    59  908
+47    full  2015Q1  22    59  619
+346  T2019  2015Q1   1    59  976
+369  T2019  2015Q1   5    59  908
+392  T2019  2015Q1  22    59  619
+Q1 zero-member, every remaining block maximal count PASS

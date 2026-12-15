@@ -1,0 +1,17 @@
+kktmax 5.329070518200751e-15 bound 0 identified 864 clip 106
+gain and sorting 1.1546753136970622e-17 6.505213034913027e-19
+gain and sorting 4.675621868843738e-19 8.673617379884035e-19
+prior dates PASS
+prior coverage PASS
+prior features PASS
+prior support PASS
+own opened PASS
+own features PASS
+own support PASS
+own bars PASS
+own input PASS
+calendar and mass PASS 25670 0.0
+max_sum 1.19522447494802e-15
+members 4530 small 354
+date split PASS 3.2526065174565133e-19
+date split PASS 4.336808689942018e-19
