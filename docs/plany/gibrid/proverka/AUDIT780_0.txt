@@ -1,0 +1,9 @@
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+clock 54 PASS
+moment 162 PASS
+gate 18 PASS
+PASS
