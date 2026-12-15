@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka579_581_audit.py", line 30, in <module>
+    assert float(r['value'])==float(cross[year]['cross'])
+KeyError: '2016'

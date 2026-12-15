@@ -1,0 +1,10 @@
+EARLY PASS: 486 V + 2 cross, SHA and independent values, admission0/27
+Counters PASS main23823 2072/2011 6236/6054; early6500; all31804 2072/2021 6236/6117
+Round tables checked 579 36/18 independent D0 True
+Round tables checked 580 36/18 independent D0 True
+Round tables checked 581 36/18 independent D0 False
+PROVISIONAL independent full forecast verdict pending 581
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka579_581_audit.py", line 67, in <module>
+    assert 'К концу круга 581 учтено 23823 попытки' in f
+AssertionError
