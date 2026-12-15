@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==559:
+        from . import chance559
+        return chance559
     if n==558:
         from . import krug558_560
         return krug558_560
@@ -254,6 +257,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==559:
+        note = 'прямая вероятность избытка RV над BV'
     if n==558:
         note = 'фильтр фоновой дисперсии'
     if n==557:
