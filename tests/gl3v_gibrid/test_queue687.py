@@ -44,7 +44,7 @@ def test_projection(k):
     w=m.features(1.+r,2.+r)
     out=dict(gradient=[],geometry=[])
     m.geometry({},r,w,list(range(17)),out)
-    v=(r.reshape(8,51)@L).reshape(8,17,3)
+    v=(np.einsum('si,ij->sj',r.reshape(8,51),L,optimize=False)).reshape(8,17,3)
     for i in range(17):
         for j in range(3):
             i0,j0=np.indices((17,3))

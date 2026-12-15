@@ -76,13 +76,17 @@ def decompose(r):
     c=r.mean(1,keepdims=True)-a
     d=r-a-b-c
     parts=np.stack(np.broadcast_arrays(a,b,c,d),axis=-1).reshape(len(r),51,4)
-    gram=parts.transpose(0,2,1)@parts
+    gram=np.einsum('nia,nib->nab',parts,parts,optimize=False)
     np.testing.assert_allclose(gram*(1.-np.eye(4)),0.,atol=1.e-9)
     return parts
 
 
+def norm(a):
+    return np.sqrt(np.square(a).sum())
+
+
 def angle(a,b):
-    x,y=np.linalg.norm(a),np.linalg.norm(b)
+    x,y=norm(a),norm(b)
     return (a*b).sum()/x/y if min(x,y)>1.e-12 else None
 
 
@@ -92,14 +96,14 @@ def geometry(key,r,w,names,out):
     gs={}
     reports=[]
     for k,L in operators().items():
-        value=r.reshape(-1,51)@L
+        value=np.einsum('si,ij->sj',r.reshape(-1,51),L,optimize=False)
         mapped=parts[:,:,1:]*np.array(SPECTRA[k])
         np.testing.assert_allclose(value,mapped.sum(2),atol=1.e-9,rtol=1.e-9)
         energies=(mapped**2).mean((0,1))
         total=(value**2).mean(1)
         np.testing.assert_allclose(energies.sum(),total.mean(),atol=1.e-9,rtol=1.e-9)
-        peak=total.max()/total.sum() if np.linalg.norm(value)>1.e-12 else None
-        spread=L@w
+        peak=total.max()/total.sum() if norm(value)>1.e-12 else None
+        spread=np.einsum('ij,sjk->sik',L,w,optimize=False)
         if k=='S':
             np.testing.assert_allclose(spread[:,:,1],spread[:,:,2],atol=1.e-9)
         if k=='V':
@@ -108,7 +112,7 @@ def geometry(key,r,w,names,out):
         gs[k]=g
         reports.append(dict(**key,channel=k,energy=total.mean(),
             identity=energies[0],term=energies[1],interaction=energies[2],peak=peak,
-            **dict(zip(('w0','wx','wz','wu'),(spread**2).mean((0,1)))),norm=np.linalg.norm(g)))
+            **dict(zip(('w0','wx','wz','wu'),(spread**2).mean((0,1)))),norm=norm(g)))
         for j,row in enumerate(g):
             out['gradient'].append(dict(**key,channel=k,ticker=names[j//3],h=H[j%3],
                 **dict(zip(('g0','gx','gz','gu'),row))))
