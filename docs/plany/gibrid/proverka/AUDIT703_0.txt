@@ -1,0 +1,22 @@
+SYNTH703.txt: OK
+PRE703_0.txt: OK
+coverage703.csv: OK
+coverage 306
+requests exact
+valid exact
+pairs exact
+usable exact
+Z exact
+C exact
+P exact
+M exact
+B exact
+L exact
+D exact
+empty exact
+tied exact
+upper exact
+lower exact
+above8 exact
+sha256 exact
+PASS

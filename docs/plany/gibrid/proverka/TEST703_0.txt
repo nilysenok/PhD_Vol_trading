@@ -1,0 +1,9 @@
+test_alignment (__main__.Test) ... ok
+test_bands (__main__.Test) ... ok
+test_limits (__main__.Test) ... ok
+test_whole (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.528s
+
+OK
