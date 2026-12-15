@@ -1,0 +1,9 @@
+SYNTH752.txt: OK
+PRE752_0.txt: OK
+cross752.csv: OK
+gate752.csv: OK
+support752.csv: OK
+support 108 PASS
+gate 12 PASS
+cross 108 PASS
+PASS

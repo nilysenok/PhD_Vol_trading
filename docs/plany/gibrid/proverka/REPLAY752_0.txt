@@ -1,0 +1,189 @@
+SYNTH752.txt: OK
+PRE752_0.txt: OK
+cross752.csv: OK
+gate752.csv: OK
+support752.csv: OK
+core752.py: OK
+pre752.py: OK
+test752.py: OK
+THEORY752.md: OK
+TEST752_0.txt: OK
+core751.py: OK
+core750.py: OK
+release743.py: OK
+ISSUE743_0.txt: OK
+decision743.csv: OK
+gate743.csv: OK
+groups743.csv: OK
+ledger743.csv: OK
+support743.csv: OK
+SYNTH743b.txt: OK
+PRE743_1.txt: OK
+gate743.csv: OK
+support743.csv: OK
+core743.py: OK
+test743.py: OK
+TEST743_2.txt: OK
+SYNTH743.txt: OK
+PRE743_0.txt: OK
+PRESTOP743.md: OK
+pre743b.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+K746 756 17250240 e8684a4978dbc04b02a1f80c31035957be35899eceb1a8ed753bf6d73d4cfa33 5.551115123125783e-17 2.2203931537812258e-16
+SYNTH751.txt: OK
+PRE751_0.txt: OK
+STOP751.md: OK
+pre751b.py: OK
+order750.py: OK
+core751.py: OK
+pre751.py: OK
+test751.py: OK
+TEST751_0.txt: OK
+THEORY751.md: OK
+core750.py: OK
+test750.py: OK
+release743.py: OK
+core746.py: OK
+core742.py: OK
+pre728.py: OK
+SYNTH750.txt: OK
+RUN750_0.txt: OK
+gate750.csv: OK
+market750.csv: OK
+signatures750.csv: OK
+support750.csv: OK
+order750.py: OK
+../kartochki/K753_ORDER.md: OK
+STOP750.txt: OK
+ORDER750_0.txt: OK
+signatures_order750.csv: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+K754 2862 K755 cc92913d084ab4c3b9988981c55cc2bcace34a4f3a8e85c560940586107498cc
+ledger 5022 e6be6b5ca060714edc04e617d0b61f50b92078798b27567132bef573fd7657fa
+effects 4752 e5e07bf3451ce6b7b15eec30919aa5d89ea70f625c51f9ad7792f452c064b059
+interaction 648 d91def3a50ab5b9ea0bfae8ae197dc5ab45c4f88748874a00df47f10732b211f
+groups 17112 034f6034927e0fd8e2f22eba2ef6cfb3017d73b2982a9b193657ccf771f464cb
+branch  h signal law  wins  outer  names  passed
+ T2019  1     FT   A     0      0      1       0
+ T2019  1     FT   D     0      0      5       0
+ T2019  1     FT   M     0      0      1       0
+ T2019  1     FJ   A     1      0      1       0
+ T2019  1     FJ   D     1      0      5       0
+ T2019  1     FJ   M     0      0      1       0
+ T2019  1     DT   A     0      0      3       0
+ T2019  1     DT   D     1      0      4       0
+ T2019  1     DT   M     0      0      0       0
+ T2019  1     DJ   A     1      0      3       0
+ T2019  1     DJ   D     1      0      4       0
+ T2019  1     DJ   M     0      0      0       0
+ T2019  1     WT   A     0      1      8       0
+ T2019  1     WT   D     0      1      9       0
+ T2019  1     WT   M     0      0      2       0
+ T2019  1     WJ   A     6      1      7       0
+ T2019  1     WJ   D     4      1      9       0
+ T2019  1     WJ   M     1      0      2       0
+ T2019  5     FT   A     0      0      2       0
+ T2019  5     FT   D     0      0      6       0
+ T2019  5     FT   M     0      0      1       0
+ T2019  5     FJ   A     2      0      2       0
+ T2019  5     FJ   D     4      0      6       0
+ T2019  5     FJ   M     2      0      1       0
+ T2019  5     DT   A     1      0      3       0
+ T2019  5     DT   D     3      0      5       0
+ T2019  5     DT   M     1      0      1       0
+ T2019  5     DJ   A     0      0      0       0
+ T2019  5     DJ   D     1      0      0       0
+ T2019  5     DJ   M     0      0      0       0
+ T2019  5     WT   A     0      1      8       0
+ T2019  5     WT   D     0      1     10       0
+ T2019  5     WT   M     0      0      3       0
+ T2019  5     WJ   A     3      1      8       0
+ T2019  5     WJ   D     2      1     10       0
+ T2019  5     WJ   M     2      0      3       0
+ T2019 22     FT   A     0      0      2       0
+ T2019 22     FT   D     0      0      8       0
+ T2019 22     FT   M     0      0      4       0
+ T2019 22     FJ   A     3      0      0       0
+ T2019 22     FJ   D     5      0      0       0
+ T2019 22     FJ   M     2      0      0       0
+ T2019 22     DT   A     1      0      2       0
+ T2019 22     DT   D     2      0      5       0
+ T2019 22     DT   M     0      0      2       0
+ T2019 22     DJ   A     1      0      2       0
+ T2019 22     DJ   D     2      0      5       0
+ T2019 22     DJ   M     0      0      2       0
+ T2019 22     WT   A     1      1      9       0
+ T2019 22     WT   D     1      1     14       0
+ T2019 22     WT   M     1      1      4       0
+ T2019 22     WJ   A     5      1      9       0
+ T2019 22     WJ   D     6      1     13       0
+ T2019 22     WJ   M     4      1      4       0
+  full  1     FT   A     0      0      0       0
+  full  1     FT   D     0      0      0       0
+  full  1     FT   M     0      0      0       0
+  full  1     FJ   A     0      0      1       0
+  full  1     FJ   D     0      0      2       0
+  full  1     FJ   M     0      0      0       0
+  full  1     DT   A     0      0      2       0
+  full  1     DT   D     0      0      3       0
+  full  1     DT   M     0      0      0       0
+  full  1     DJ   A     1      0      2       0
+  full  1     DJ   D     0      0      3       0
+  full  1     DJ   M     0      0      0       0
+  full  1     WT   A     0      0      1       0
+  full  1     WT   D     0      0      2       0
+  full  1     WT   M     0      0      1       0
+  full  1     WJ   A     3      1      7       0
+  full  1     WJ   D     2      1      7       0
+  full  1     WJ   M     1      0      1       0
+  full  5     FT   A     0      0      1       0
+  full  5     FT   D     0      0      1       0
+  full  5     FT   M     0      0      0       0
+  full  5     FJ   A     0      0      2       0
+  full  5     FJ   D     2      0      7       0
+  full  5     FJ   M     0      0      1       0
+  full  5     DT   A     0      0      3       0
+  full  5     DT   D     0      0      7       0
+  full  5     DT   M     0      0      1       0
+  full  5     DJ   A     0      0      4       0
+  full  5     DJ   D     1      0      8       0
+  full  5     DJ   M     0      0      4       0
+  full  5     WT   A     0      0      2       0
+  full  5     WT   D     0      0      3       0
+  full  5     WT   M     0      0      1       0
+  full  5     WJ   A     0      0      7       0
+  full  5     WJ   D     0      1     12       0
+  full  5     WJ   M     0      0      4       0
+  full 22     FT   A     0      0      0       0
+  full 22     FT   D     0      0      0       0
+  full 22     FT   M     0      0      0       0
+  full 22     FJ   A     2      0      0       0
+  full 22     FJ   D     2      0      0       0
+  full 22     FJ   M     1      0      0       0
+  full 22     DT   A     0      0      2       0
+  full 22     DT   D     1      0      7       0
+  full 22     DT   M     0      0      5       0
+  full 22     DJ   A     0      0      2       0
+  full 22     DJ   D     1      0      6       0
+  full 22     DJ   M     0      0      4       0
+  full 22     WT   A     0      0      2       0
+  full 22     WT   D     0      0      4       0
+  full 22     WT   M     0      0      3       0
+  full 22     WJ   A     2      1     10       0
+  full 22     WJ   D     3      1     12       1
+  full 22     WJ   M     1      1      5       0
+decision 108 7266d9246456eaaf56e412e5740ec66ccc43bc622a7c6b34691e110cc59cbc54
+PASS 57295440 cc92913d084ab4c3b9988981c55cc2bcace34a4f3a8e85c560940586107498cc
+DAILY 2995344 b0b9d6d0e34b2a272f30a25deb552cca51ec45e0ce23acfc309822a51b981670

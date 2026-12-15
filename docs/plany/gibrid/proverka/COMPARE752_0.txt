@@ -1,0 +1,25 @@
+release752.py: OK
+ISSUE752_0.txt: OK
+cross752.csv: OK
+decision752.csv: OK
+effects752.csv: OK
+gate752.csv: OK
+groups752.csv: OK
+interaction752.csv: OK
+ledger752.csv: OK
+support752.csv: OK
+status 0 60290784
+57295440 cc92913d084ab4c3b9988981c55cc2bcace34a4f3a8e85c560940586107498cc 2995344 1d990d966d17af0b0a762fc36c358bc1ba715e62bb034753a5eb3781148ea2a0
+SHA identical 5022 7161930
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+daily 374418 max 2.7755575615628914e-17 1.106264431031102e-15 2.7755575615628914e-17 strict abs, rel each side [0 0 0]
+support 108 max 0.0 0.0 strict abs, rel each side on levels [0 0 0]
+gate 12 max 0.0 0.0 strict abs, rel each side on levels [0 0 0]
+ledger 5022 max 2.220446049250313e-16 6.094007613956706e-16 strict abs, rel each side on levels [0 0 0]
+groups 17112 max 2.7755575615628914e-17 1.2330889017078093e-13 strict abs, rel each side on levels [0 0 0]
+cross 108 max 0.0 0.0 strict abs, rel each side on levels [0 0 0]
+effects 4752 max 2.220446049250313e-16 2.881869948249232e-07 strict abs, rel each side on levels [0 0 0]
+interaction 648 max 2.461138931542095e-16 4.960957879038591e-06 strict abs, rel each side on levels [0 0 0]
+decision 108 max 0.0 0.0 strict abs, rel each side on levels [0 0 0]
+PASS

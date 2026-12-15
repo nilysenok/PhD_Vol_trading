@@ -1,0 +1,95 @@
+core752.py: OK
+pre752.py: OK
+test752.py: OK
+THEORY752.md: OK
+TEST752_0.txt: OK
+core751.py: OK
+core750.py: OK
+release743.py: OK
+ISSUE743_0.txt: OK
+decision743.csv: OK
+gate743.csv: OK
+groups743.csv: OK
+ledger743.csv: OK
+support743.csv: OK
+SYNTH743b.txt: OK
+PRE743_1.txt: OK
+gate743.csv: OK
+support743.csv: OK
+core743.py: OK
+test743.py: OK
+TEST743_2.txt: OK
+SYNTH743.txt: OK
+PRE743_0.txt: OK
+PRESTOP743.md: OK
+pre743b.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+K746 756 17250240 e8684a4978dbc04b02a1f80c31035957be35899eceb1a8ed753bf6d73d4cfa33 5.551115123125783e-17 2.2203931537812258e-16
+SYNTH751.txt: OK
+PRE751_0.txt: OK
+STOP751.md: OK
+pre751b.py: OK
+order750.py: OK
+core751.py: OK
+pre751.py: OK
+test751.py: OK
+TEST751_0.txt: OK
+THEORY751.md: OK
+core750.py: OK
+test750.py: OK
+release743.py: OK
+core746.py: OK
+core742.py: OK
+pre728.py: OK
+SYNTH750.txt: OK
+RUN750_0.txt: OK
+gate750.csv: OK
+market750.csv: OK
+signatures750.csv: OK
+support750.csv: OK
+order750.py: OK
+../kartochki/K753_ORDER.md: OK
+STOP750.txt: OK
+ORDER750_0.txt: OK
+signatures_order750.csv: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+K754 2862 K755 cc92913d084ab4c3b9988981c55cc2bcace34a4f3a8e85c560940586107498cc
+support 108 cd98703c12757c0e1381661e61a9280975e483f093b0c51d020ea389903962b3
+branch  h base  wins  outer  passed
+ T2019  1    O    11      1       1
+ T2019  1    R    11      1       1
+ T2019  5    O    12      1       1
+ T2019  5    R    12      1       1
+ T2019 22    O    12      1       1
+ T2019 22    R    12      1       1
+  full  1    O     3      1       1
+  full  1    R     3      1       1
+  full  5    O     4      1       1
+  full  5    R     4      1       1
+  full 22    O     4      1       1
+  full 22    R     4      1       1
+gate 12 17ec3b64acadea689ab727b789bbfc975a8445af94daca0d691c4dd4845763c6
+cross 108 8ff0935ebaf184bd6a42d65ecf354da8395aeb1c0fc171d97464471329be2048
+h            1008
+active     147777
+refused         0
+B               0
+A               0
+D               0
+G               0
+V               0
+M               0
+dtype: int64
+PASS

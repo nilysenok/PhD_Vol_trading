@@ -1,0 +1,19 @@
+test_complete (__main__.Checks) ... ok
+test_formula (__main__.Checks) ... ok
+test_sets (__main__.Checks) ... ok
+test_signed (__main__.Checks) ... ok
+test_boundary (test750.T) ... ok
+test_median (test750.T) ... ok
+test_oracle (test750.T) ... ok
+test_prefix (test750.T) ... ok
+test_swap (test750.T) ... ok
+test_den (test751.Test) ... ok
+test_derived (test751.Test) ... ok
+test_math (test751.Test) ... ok
+test_round (test751.Test) ... ok
+test_target (test751.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.054s
+
+OK

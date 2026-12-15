@@ -1,0 +1,92 @@
+branch  h signal law  wins  outer  names  passed
+ T2019  1     WJ   A     6      1      7       0
+ T2019  1     WJ   D     4      1      9       0
+ T2019  1     WJ   M     1      0      2       0
+ T2019  5     WJ   A     3      1      8       0
+ T2019  5     WJ   D     2      1     10       0
+ T2019  5     WJ   M     2      0      3       0
+ T2019 22     WJ   A     5      1      9       0
+ T2019 22     WJ   D     6      1     13       0
+ T2019 22     WJ   M     4      1      4       0
+  full  1     WJ   A     3      1      7       0
+  full  1     WJ   D     2      1      7       0
+  full  1     WJ   M     1      0      1       0
+  full  5     WJ   A     0      0      7       0
+  full  5     WJ   D     0      1     12       0
+  full  5     WJ   M     0      0      4       0
+  full 22     WJ   A     2      1     10       0
+  full 22     WJ   D     3      1     12       1
+  full 22     WJ   M     1      1      5       0
+h            1008
+active     147777
+refused         0
+B               0
+A               0
+D               0
+G               0
+V               0
+M               0
+dtype: int64
+branch block  h base signal  composition       value  interaction
+  full  2016 22    R     WJ   8.82621781  8.44109140  -5.63653846
+  full  2016 22    O     WJ   8.17341170  3.22903086   1.19420160
+ T2019  2018 22    R     WJ   9.92819060  6.28249127  -0.57472098
+ T2019  2018 22    O     WJ -15.30908255 -0.65309834  34.72594940
+2016 rule
+OWJC    18.131761
+OWJB    67.474963
+OWJA    81.707650
+OWJD    78.494067
+OWJG    75.648375
+OWJV    70.703994
+OWJM    80.071607
+Name: loss, dtype: float64
+B/D 0.8596186399506728
+direct rule
+XP    0.3141738261
+RD0   0.6404969375
+RM0   0.4366512938
+OD0   0.7100230751
+OM0   0.4328790738
+MAE/RMSE                 mae           rmse
+rule                              
+OWJB 0.000302457317 0.000483249693
+OWJD 0.000302404980 0.000483229048
+branch block  h rule  ref        gain  dates  win  flips
+  full  2016 22 OWJD OWJB 11.01910384    230  141      0
+  full  2016 22 OWJM OWJB 12.59664416    230  146      0
+OWJD ticker 17 12 11.019103841339277
+OWJD month 11 8 11.019103841338385
+OWJD t 2 2 11.019103841339305
+OWJM ticker 17 10 12.596644160679928
+OWJM month 11 6 12.596644160678547
+OWJM t 2 2 12.59664416068066
+2018 rule
+OWJC     94.108636
+OWJB    254.357215
+OWJA    290.593141
+OWJD    300.173265
+OWJG    239.048133
+OWJV    253.704117
+OWJM    273.120984
+Name: loss, dtype: float64
+B/D 0.8473679863892333
+direct rule
+XP    0.4259225735
+RD0   0.7660995600
+RM0   0.5431313782
+OD0   0.7605305318
+OM0   0.5423439947
+MAE/RMSE                 mae           rmse
+rule                              
+OWJB 0.000266735211 0.000795087801
+OWJD 0.000266702162 0.000795074788
+branch block  h rule  ref        gain  dates  win  flips
+ T2019  2018 22 OWJD OWJB 45.81604993    232  143      0
+ T2019  2018 22 OWJM OWJB 18.76376850    232  114      0
+OWJD ticker 17 14 45.81604993317873
+OWJD month 11 8 45.81604993318196
+OWJD t 2 2 45.81604993317973
+OWJM ticker 17 10 18.7637685041782
+OWJM month 11 5 18.763768504176674
+OWJM t 2 2 18.763768504174994
