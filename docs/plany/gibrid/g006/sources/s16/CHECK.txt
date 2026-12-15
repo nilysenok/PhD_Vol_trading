@@ -1,0 +1,6 @@
+2016-12-31 {'end': '2016-12-31', 'days': 592, 'full_days': 0, 'first_full': '', 'last_full': ''}
+2018-12-31 {'end': '2018-12-31', 'days': 1098, 'full_days': 0, 'first_full': '', 'last_full': ''}
+2019-12-31 {'end': '2019-12-31', 'days': 1350, 'full_days': 3, 'first_full': '2019-12-16', 'last_full': '2019-12-30'}
+2025-12-31 {'end': '2025-12-31', 'days': 2871, 'full_days': 850, 'first_full': '2019-12-16', 'last_full': '2025-12-30'}
+2026-02-03 {'end': '2026-02-03', 'days': 2892, 'full_days': 869, 'first_full': '2019-12-16', 'last_full': '2026-02-03'}
+PASS inventory; common full date at first boundary: False
