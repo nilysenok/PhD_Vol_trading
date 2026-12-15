@@ -1,0 +1,50 @@
+release740.py: OK
+template740.py: OK
+ISSUE740_0.txt: OK
+freeze740.csv: OK
+counts740.csv: OK
+params740.csv: OK
+SYNTH740.txt: OK
+PRE740_0.txt: OK
+coverage740.csv: OK
+gate740.csv: OK
+masks740.csv: OK
+support740.csv: OK
+core740.py: OK
+test740.py: OK
+TEST740_0.txt: OK
+THEORY740.md: OK
+pre740.py: OK
+core740.py: OK
+test740.py: OK
+TEST740_0.txt: OK
+THEORY740.md: OK
+pre740.py: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+branch  h signal  wins  outer  names  passed
+ T2019  1      P     0  False     13   False
+ T2019  1      G     0  False      6   False
+ T2019  1      N     0  False      7   False
+ T2019  5      P     1   True     14   False
+ T2019  5      G     3  False      0   False
+ T2019  5      N     0  False      9   False
+ T2019 22      P     0   True     16   False
+ T2019 22      G     3  False     13   False
+ T2019 22      N     0  False      7   False
+  full  1      P     0  False     10   False
+  full  1      G     0  False      8   False
+  full  1      N     0  False      9   False
+  full  5      P     0  False      3   False
+  full  5      G     0  False      5   False
+  full  5      N     0  False      4   False
+  full 22      P     0  False      2   False
+  full 22      G     2  False      7   False
+  full 22      N     0  False      4   False
+PASS 810 SHA and metrics

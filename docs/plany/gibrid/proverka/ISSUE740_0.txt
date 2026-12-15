@@ -1,0 +1,37 @@
+SYNTH740.txt: OK
+PRE740_0.txt: OK
+coverage740.csv: OK
+gate740.csv: OK
+masks740.csv: OK
+support740.csv: OK
+core740.py: OK
+test740.py: OK
+TEST740_0.txt: OK
+THEORY740.md: OK
+pre740.py: OK
+core740.py: OK
+test740.py: OK
+TEST740_0.txt: OK
+THEORY740.md: OK
+pre740.py: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+      rank           kkt  clipped  identified
+rule                                         
+GC       0  7.771561e-15        0          48
+GL      42  3.386180e-15     2074          48
+GR      42  3.885781e-15     1938          48
+NC       0  1.408595e-15        0          48
+NL      42  1.387779e-15        0          48
+NR      42  2.720046e-15        0          48
+PC       0  2.775558e-15        0          48
+PL      42  4.996004e-15     1751          48
+PR      42  3.552714e-15     1010          48
+U        0  5.107026e-15        2          48
+PASS 810 540 9180
