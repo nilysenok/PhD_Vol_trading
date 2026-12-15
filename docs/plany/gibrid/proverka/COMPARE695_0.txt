@@ -1,0 +1,35 @@
+exit 0 length 16018080 digest 2c415917e1db65c3eeafb17dfa926df8ba4b3cc67ff8804084682b20f00b95d3
+all SHA before comparison PASS 16018080
+PRE695_0.txt: OK
+SYNTH695.txt: OK
+TEST695_0.txt: OK
+THEORY695.md: OK
+audit695.py: OK
+base695.py: OK
+coeff695.csv: OK
+compare695.py: OK
+core695.py: OK
+coverage695.csv: OK
+dist695.csv: OK
+fit695.csv: OK
+metrics695.py: OK
+release695.py: OK
+repeats695.py: OK
+review695.py: OK
+run695.py: OK
+score695.py: OK
+source695.csv: OK
+test695.py: OK
+window695.csv: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+logerr 2.1316282072803006e-14
+prediction 1404 2002260 3.621235256101585e-17 3.615286290644392e-08 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'SR': np.float64(1.5612511283791264e-17), 'SL': np.float64(1.5612511283791264e-17), 'SE': np.float64(1.5612511283791264e-17), 'SG': np.float64(1.5612511283791264e-17), 'SD': np.float64(1.5612511283791264e-17), 'SC': np.float64(1.5612511283791264e-17), 'VR': np.float64(1.5612511283791264e-17), 'VL': np.float64(1.5612511283791264e-17), 'VE': np.float64(1.5612511283791264e-17), 'VG': np.float64(1.5612511283791264e-17), 'VD': np.float64(1.5612511283791264e-17), 'VC': np.float64(1.5612511283791264e-17), 'AR': np.float64(1.5612511283791264e-17), 'AL': np.float64(1.5612511283791264e-17), 'AE': np.float64(1.5612511283791264e-17), 'AG': np.float64(1.5612511283791264e-17), 'AD': np.float64(1.5612511283791264e-17), 'AC': np.float64(1.5612511283791264e-17), 'U': np.float64(1.5612511283791264e-17), 'K': np.float64(1.5612511283791264e-17), 'J': np.float64(1.5612511283791264e-17)}
+ledger loss 1404 max 4.996003610813204e-16 fail 0
+ledger rmse 1404 max 7.589415207398531e-19 fail 0
+ledger mae 1404 max 8.673617379884035e-19 fail 0
+ledger rows 1404 fields 8424 cumulative errors 0

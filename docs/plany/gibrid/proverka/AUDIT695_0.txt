@@ -1,0 +1,43 @@
+PRE695_0.txt: OK
+SYNTH695.txt: OK
+TEST695_0.txt: OK
+THEORY695.md: OK
+audit695.py: OK
+base695.py: OK
+coeff695.csv: OK
+compare695.py: OK
+core695.py: OK
+coverage695.csv: OK
+dist695.csv: OK
+fit695.csv: OK
+metrics695.py: OK
+release695.py: OK
+repeats695.py: OK
+review695.py: OK
+run695.py: OK
+score695.py: OK
+source695.csv: OK
+test695.py: OK
+window695.csv: OK
+core695.py: OK
+test695.py: OK
+THEORY695.md: OK
+TEST695_0.txt: OK
+fit complete 378 0 0 0
+fit residual 378 4.904709059218779e-15 0 0
+coeff b0 19278 3.767819389821625e-15 0 0
+coeff bx 19278 1.609823385706477e-15 0 0
+coeff bz 19278 1.0130785099704553e-15 0 0
+coeff bu 19278 1.4944642745540193e-15 0 0
+coeff t0 19278 3.3082140422142145e-15 0 0
+coeff tx 19278 9.159339953157541e-16 0 0
+coeff tz 19278 1.0130785099704553e-15 0 0
+coeff tu 19278 9.575673587391975e-16 0 0
+PASS
+distance 384 1.033895191682177e-15 min db 0.00028578845664460097
+M 6.661338147750939e-16
+q 2.3314683517128287e-15
+VS 3.6637359812630166e-15
+AV 2.1094237467877974e-15
+PASS windows 14922
+PASS distance

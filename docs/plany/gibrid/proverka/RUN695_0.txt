@@ -1,0 +1,28 @@
+PRE695_0.txt: OK
+SYNTH695.txt: OK
+TEST695_0.txt: OK
+THEORY695.md: OK
+audit695.py: OK
+base695.py: OK
+coeff695.csv: OK
+compare695.py: OK
+core695.py: OK
+coverage695.csv: OK
+dist695.csv: OK
+fit695.csv: OK
+metrics695.py: OK
+release695.py: OK
+repeats695.py: OK
+review695.py: OK
+run695.py: OK
+score695.py: OK
+source695.csv: OK
+test695.py: OK
+window695.csv: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+PASS 1404 19278

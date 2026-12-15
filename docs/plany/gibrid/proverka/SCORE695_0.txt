@@ -1,0 +1,49 @@
+PRE695_0.txt: OK
+SYNTH695.txt: OK
+TEST695_0.txt: OK
+THEORY695.md: OK
+audit695.py: OK
+base695.py: OK
+coeff695.csv: OK
+compare695.py: OK
+core695.py: OK
+coverage695.csv: OK
+dist695.csv: OK
+fit695.csv: OK
+metrics695.py: OK
+release695.py: OK
+repeats695.py: OK
+review695.py: OK
+run695.py: OK
+score695.py: OK
+source695.csv: OK
+test695.py: OK
+window695.csv: OK
+SHA equal to K595 108
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+B and XP worst vs K595 0.0
+branch  h signal  wins  outer  names  passed
+ T2019  1      S     0  False     10   False
+ T2019  1      V     0  False     10   False
+ T2019  1      A     0  False      9   False
+ T2019  5      S     0  False     10   False
+ T2019  5      V     0  False      9   False
+ T2019  5      A     0  False     10   False
+ T2019 22      S     0  False     11   False
+ T2019 22      V     0  False     10   False
+ T2019 22      A     0  False      8   False
+  full  1      S     0  False     11   False
+  full  1      V     0  False     11   False
+  full  1      A     0  False     10   False
+  full  5      S     0  False      9   False
+  full  5      V     0  False      9   False
+  full  5      A     0  False      8   False
+  full 22      S     0  False     10   False
+  full 22      V     0  False     10   False
+  full 22      A     0  False     11   False
+PASS 1404 SHA, metrics and K595 controls

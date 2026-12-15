@@ -1,0 +1,5 @@
+93cfee266b53cde18b75d70826471f076dfbab5618dc21e8a2fce63ca746daef  AUDIT695_0.txt
+7cd683f7f70702dbf2f967d30989de827dbe87d393ced4804d8b714bc7ecfd6d  ../early_695/coeff.csv
+f0c7cb67c8ae6813d0f09663a546661137229a1d37ae57bbcd14b30b104952ae  ../early_695/distance.csv
+f12c2fde3ce4d12b2b0372278ddb7ca515f7ea6f264b244be5edbc93ddeb2d0f  ../early_695/fit.csv
+2a8ce8f2b96876aba2638a7b9f5c56c530fd716f7a3859409e759bee946a9b46  ../early_695/window.csv
