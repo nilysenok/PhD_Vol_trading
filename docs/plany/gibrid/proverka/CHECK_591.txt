@@ -1,0 +1,357 @@
+Independent K594/591 early-only. Initial numerical and auxiliary stops retained. Final numerical PASS; admission0/9.
+
+
+===== CHECK_TEST_591_INITIAL.txt =====
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.090s
+
+OK
+
+===== CHECK_TEST_591_FINAL.txt =====
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.087s
+
+OK
+
+===== CHECK_591_INITIAL.txt =====
+independent591 full 2015Q1 1 25 frozen and scored
+independent591 full 2015Q1 5 25 frozen and scored
+independent591 full 2015Q1 22 25 frozen and scored
+independent591 full 2015Q2 1 25 frozen and scored
+independent591 full 2015Q2 5 25 frozen and scored
+independent591 full 2015Q2 22 25 frozen and scored
+independent591 full 2015Q3 1 25 frozen and scored
+independent591 full 2015Q3 5 25 frozen and scored
+independent591 full 2015Q3 22 25 frozen and scored
+independent591 full 2015Q4 1 25 frozen and scored
+independent591 full 2015Q4 5 25 frozen and scored
+independent591 full 2015Q4 22 25 frozen and scored
+independent591 full 2016 1 25 frozen and scored
+independent591 full 2016 5 25 frozen and scored
+independent591 full 2016 22 25 frozen and scored
+independent591 T2019 2015Q1 1 25 frozen and scored
+independent591 T2019 2015Q1 5 25 frozen and scored
+independent591 T2019 2015Q1 22 25 frozen and scored
+independent591 T2019 2015Q2 1 25 frozen and scored
+independent591 T2019 2015Q2 5 25 frozen and scored
+independent591 T2019 2015Q2 22 25 frozen and scored
+independent591 T2019 2015Q3 1 25 frozen and scored
+independent591 T2019 2015Q3 5 25 frozen and scored
+independent591 T2019 2015Q3 22 25 frozen and scored
+independent591 T2019 2015Q4 1 25 frozen and scored
+independent591 T2019 2015Q4 5 25 frozen and scored
+independent591 T2019 2015Q4 22 25 frozen and scored
+independent591 T2019 2016Q1 1 25 frozen and scored
+independent591 T2019 2016Q1 5 25 frozen and scored
+independent591 T2019 2016Q1 22 25 frozen and scored
+independent591 T2019 2016Q2 1 25 frozen and scored
+independent591 T2019 2016Q2 5 25 frozen and scored
+independent591 T2019 2016Q2 22 25 frozen and scored
+independent591 T2019 2016Q3 1 25 frozen and scored
+independent591 T2019 2016Q3 5 25 frozen and scored
+independent591 T2019 2016Q3 22 25 frozen and scored
+independent591 T2019 2016Q4 1 25 frozen and scored
+independent591 T2019 2016Q4 5 25 frozen and scored
+independent591 T2019 2016Q4 22 25 frozen and scored
+independent591 T2019 2017Q1 1 25 frozen and scored
+independent591 T2019 2017Q1 5 25 frozen and scored
+independent591 T2019 2017Q1 22 25 frozen and scored
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug591.py", line 111, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--early-only',action='store_true');args=p.parse_args();assert args.early_only;run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug591.py", line 101, in run
+    models=fit_block(branch,block,raw,start,h);output=predictions(state,models)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug591.py", line 52, in fit_block
+    p=c.Problem(B,u,s['active'],y,method);beta,grad,it=p.solve();result[method,sig]=beta
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core591.py", line 109, in solve
+    assert norm<=1e-9,('gradient failure',self.method,norm)
+AssertionError: ('gradient failure', 'M', 1.0363644646385025e-06)
+
+===== CHECK_SOLVER_STOP_591.txt =====
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/solver591.py", line 19, in <module>
+    assert any(r['status']=='INITIAL_FAIL' for r in rows)
+AssertionError
+
+===== CHECK_SOLVER_STOP_591_REPEAT.txt =====
+REPRODUCED591 J 1.0363644646385025e-06 full Newton residual 1.327805078614253e-14 rounded objective change 1.1368683772161603e-13
+
+===== CHECK_TEST_591_SOLVER_FIX.txt =====
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.088s
+
+OK
+
+===== CHECK_TEST_591_EXTENDED.txt =====
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.100s
+
+OK
+
+===== CHECK_591_REPEAT.txt =====
+independent591 full 2015Q1 1 25 frozen and scored
+independent591 full 2015Q1 5 25 frozen and scored
+independent591 full 2015Q1 22 25 frozen and scored
+independent591 full 2015Q2 1 25 frozen and scored
+independent591 full 2015Q2 5 25 frozen and scored
+independent591 full 2015Q2 22 25 frozen and scored
+independent591 full 2015Q3 1 25 frozen and scored
+independent591 full 2015Q3 5 25 frozen and scored
+independent591 full 2015Q3 22 25 frozen and scored
+independent591 full 2015Q4 1 25 frozen and scored
+independent591 full 2015Q4 5 25 frozen and scored
+independent591 full 2015Q4 22 25 frozen and scored
+independent591 full 2016 1 25 frozen and scored
+independent591 full 2016 5 25 frozen and scored
+independent591 full 2016 22 25 frozen and scored
+independent591 T2019 2015Q1 1 25 frozen and scored
+independent591 T2019 2015Q1 5 25 frozen and scored
+independent591 T2019 2015Q1 22 25 frozen and scored
+independent591 T2019 2015Q2 1 25 frozen and scored
+independent591 T2019 2015Q2 5 25 frozen and scored
+independent591 T2019 2015Q2 22 25 frozen and scored
+independent591 T2019 2015Q3 1 25 frozen and scored
+independent591 T2019 2015Q3 5 25 frozen and scored
+independent591 T2019 2015Q3 22 25 frozen and scored
+independent591 T2019 2015Q4 1 25 frozen and scored
+independent591 T2019 2015Q4 5 25 frozen and scored
+independent591 T2019 2015Q4 22 25 frozen and scored
+independent591 T2019 2016Q1 1 25 frozen and scored
+independent591 T2019 2016Q1 5 25 frozen and scored
+independent591 T2019 2016Q1 22 25 frozen and scored
+independent591 T2019 2016Q2 1 25 frozen and scored
+independent591 T2019 2016Q2 5 25 frozen and scored
+independent591 T2019 2016Q2 22 25 frozen and scored
+independent591 T2019 2016Q3 1 25 frozen and scored
+independent591 T2019 2016Q3 5 25 frozen and scored
+independent591 T2019 2016Q3 22 25 frozen and scored
+independent591 T2019 2016Q4 1 25 frozen and scored
+independent591 T2019 2016Q4 5 25 frozen and scored
+independent591 T2019 2016Q4 22 25 frozen and scored
+independent591 T2019 2017Q1 1 25 frozen and scored
+independent591 T2019 2017Q1 5 25 frozen and scored
+independent591 T2019 2017Q1 22 25 frozen and scored
+independent591 T2019 2017Q2 1 25 frozen and scored
+independent591 T2019 2017Q2 5 25 frozen and scored
+independent591 T2019 2017Q2 22 25 frozen and scored
+independent591 T2019 2017Q3 1 25 frozen and scored
+independent591 T2019 2017Q3 5 25 frozen and scored
+independent591 T2019 2017Q3 22 25 frozen and scored
+independent591 T2019 2017Q4 1 25 frozen and scored
+independent591 T2019 2017Q4 5 25 frozen and scored
+independent591 T2019 2017Q4 22 25 frozen and scored
+independent591 T2019 2018 1 25 frozen and scored
+independent591 T2019 2018 5 25 frozen and scored
+independent591 T2019 2018 22 25 frozen and scored
+PASS591 own freeze1350 outputs/648 fits; no primary results read
+
+===== CHECK_COMPARE_591_INITIAL.txt =====
+PARAM591 full 2015Q1 1
+PARAM591 full 2015Q1 5
+PARAM591 full 2015Q1 22
+PARAM591 full 2015Q2 1
+PARAM591 full 2015Q2 5
+PARAM591 full 2015Q2 22
+PARAM591 full 2015Q3 1
+PARAM591 full 2015Q3 5
+PARAM591 full 2015Q3 22
+PARAM591 full 2015Q4 1
+PARAM591 full 2015Q4 5
+PARAM591 full 2015Q4 22
+PARAM591 full 2016 1
+PARAM591 full 2016 5
+PARAM591 full 2016 22
+PARAM591 T2019 2015Q1 1
+PARAM591 T2019 2015Q1 5
+PARAM591 T2019 2015Q1 22
+PARAM591 T2019 2015Q2 1
+PARAM591 T2019 2015Q2 5
+PARAM591 T2019 2015Q2 22
+PARAM591 T2019 2015Q3 1
+PARAM591 T2019 2015Q3 5
+PARAM591 T2019 2015Q3 22
+PARAM591 T2019 2015Q4 1
+PARAM591 T2019 2015Q4 5
+PARAM591 T2019 2015Q4 22
+PARAM591 T2019 2016Q1 1
+PARAM591 T2019 2016Q1 5
+PARAM591 T2019 2016Q1 22
+PARAM591 T2019 2016Q2 1
+PARAM591 T2019 2016Q2 5
+PARAM591 T2019 2016Q2 22
+PARAM591 T2019 2016Q3 1
+PARAM591 T2019 2016Q3 5
+PARAM591 T2019 2016Q3 22
+PARAM591 T2019 2016Q4 1
+PARAM591 T2019 2016Q4 5
+PARAM591 T2019 2016Q4 22
+PARAM591 T2019 2017Q1 1
+PARAM591 T2019 2017Q1 5
+PARAM591 T2019 2017Q1 22
+PARAM591 T2019 2017Q2 1
+PARAM591 T2019 2017Q2 5
+PARAM591 T2019 2017Q2 22
+PARAM591 T2019 2017Q3 1
+PARAM591 T2019 2017Q3 5
+PARAM591 T2019 2017Q3 22
+PARAM591 T2019 2017Q4 1
+PARAM591 T2019 2017Q4 5
+PARAM591 T2019 2017Q4 22
+PARAM591 T2019 2018 1
+PARAM591 T2019 2018 5
+PARAM591 T2019 2018 22
+PASS all1350 SHA of each side and 1925250 forecast comparisons; max 1.3877787807814457e-17
+PASS591 support 918 empty zero groups additionally 0
+PASS591 groups 4600 empty zero groups additionally 200
+PASS591 independent metrics, coefficients, sequential gzip, all dates/names and groups; no tensor file written
+
+===== CHECK_REPRO_591_INITIAL.txt =====
+PREFIX591 full 2015Q1 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 full 2015Q2 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 full 2015Q3 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 full 2015Q4 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 full 2016 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2015Q1 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2015Q2 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2015Q3 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2015Q4 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2016Q1 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2016Q2 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2016Q3 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2016Q4 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2017Q1 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2017Q2 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2017Q3 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2017Q4 physical2x17 states/25 forecasts; all training inputs mature only
+PREFIX591 T2019 2018 physical2x17 states/25 forecasts; all training inputs mature only
+PASS591108 endpoint/h cases,45900 forecast values,54 training input comparisons,300 overlapping ledger rows
+
+===== CHECK_DECISION_591_INITIAL.txt =====
+signal  h  passed  full_annual  full_quarters  full_names  T2019_annual  T2019_quarters  T2019_names
+     A  1   False         True              0           9          True               4            4
+     A  5   False        False              0           6          True               1            8
+     A 22   False        False              0           3         False               0            6
+     C  1   False        False              0           8         False               3            6
+     C  5   False        False              0           5         False               0            9
+     C 22   False        False              0           7         False               0            8
+     J  1   False        False              0           7          True               4            7
+     J  5   False        False              0           6          True               1            9
+     J 22   False        False              0           7          True               0            7
+METHOD591 A all3 horizons pass False
+METHOD591 C all3 horizons pass False
+METHOD591 J all3 horizons pass False
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: np.int64(2018)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 786, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: np.int64(2018)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3239, in _get_loc_level
+    return (self._engine.get_loc(key), None)
+  File "pandas/_libs/index.pyx", line 789, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('T2019', np.int64(2018), np.int64(1), 'B')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/decision591.py", line 21, in <module>
+    target=v.loc[(branch,block,h,rule),'loss']-v.loc[(branch,block,h,'B'),'loss']
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1185, in __getitem__
+    return self._getitem_tuple(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1369, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1042, in _getitem_lowerdim
+    return self._getitem_nested_tuple(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1154, in _getitem_nested_tuple
+    obj = getattr(obj, self.name)._getitem_axis(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1432, in _getitem_axis
+    return self._get_label(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1382, in _get_label
+    return self.obj.xs(label, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4315, in xs
+    loc, new_index = index._get_loc_level(key, level=0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3241, in _get_loc_level
+    raise KeyError(key) from err
+KeyError: ('T2019', np.int64(2018), np.int64(1), 'B')
+
+===== CHECK_DECISION_591_REPEAT.txt =====
+signal  h  passed  full_annual  full_quarters  full_names  T2019_annual  T2019_quarters  T2019_names
+     A  1   False         True              0           9          True               4            4
+     A  5   False        False              0           6          True               1            8
+     A 22   False        False              0           3         False               0            6
+     C  1   False        False              0           8         False               3            6
+     C  5   False        False              0           5         False               0            9
+     C 22   False        False              0           7         False               0            8
+     J  1   False        False              0           7          True               4            7
+     J  5   False        False              0           6          True               1            9
+     J 22   False        False              0           7          True               0            7
+METHOD591 A all3 horizons pass False
+METHOD591 C all3 horizons pass False
+METHOD591 J all3 horizons pass False
+PASS591 all yearly registered group sums and1350attempts, zero full/test2019 openings
+
+===== CHECK_INITIAL_OVERLAP_591.txt =====
+PASS1050 pre-stop forecast matrices:1046 identical raw SHA;4 roundoff differences independently reproduced, max 8.673617379884035e-19 within original tolerances; no old output rewritten
+
+===== CHECK_OTCHET_591_INITIAL.txt =====
+PASS591 all reported numerical results, examples, groups,1350attempts and1925250forecasts; author run/test counts require separate logs
+
+PRIMARY REPLAY LOG:
+............                                                             [100%]
+12 passed in 0.92s
+full 2015Q1 frozen
+full 2015Q2 frozen
+full 2015Q3 frozen
+full 2015Q4 frozen
+full 2016 frozen
+T2019 2015Q1 frozen
+T2019 2015Q2 frozen
+T2019 2015Q3 frozen
+T2019 2015Q4 frozen
+T2019 2016Q1 frozen
+T2019 2016Q2 frozen
+T2019 2016Q3 frozen
+T2019 2016Q4 frozen
+T2019 2017Q1 frozen
+T2019 2017Q2 frozen
+T2019 2017Q3 frozen
+T2019 2017Q4 frozen
+T2019 2018 frozen
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      A     4   True      4   False
+1   T2019   1      C     3  False      6   False
+2   T2019   1      J     4   True      7   False
+3   T2019   5      A     1   True      8   False
+4   T2019   5      C     0  False      9   False
+5   T2019   5      J     1   True      9   False
+6   T2019  22      A     0  False      6   False
+7   T2019  22      C     0  False      8   False
+8   T2019  22      J     0   True      7   False
+9    full   1      A     0   True      9   False
+10   full   1      C     0  False      8   False
+11   full   1      J     0  False      7   False
+12   full   5      A     0  False      6   False
+13   full   5      C     0  False      5   False
+14   full   5      J     0  False      6   False
+15   full  22      A     0  False      3   False
+16   full  22      C     0  False      7   False
+17   full  22      J     0  False      7   False
+PASS: byte-for-byte replay 591 incl. 12 tests

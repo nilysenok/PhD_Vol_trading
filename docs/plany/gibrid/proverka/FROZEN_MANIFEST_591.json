@@ -1,0 +1,38 @@
+{
+  "docs/plany/gibrid/proverka/core591.py": {
+    "bytes": 6602,
+    "sha256": "8849d6904bb33d4157574f4066737a630ce0f8abe37956fe0f04b6f7a6648d50"
+  },
+  "docs/plany/gibrid/proverka/krug591.py": {
+    "bytes": 7823,
+    "sha256": "666b266e7d24f1d93d3692f2a553926f2b77e70fcddd32dd6cfcdac957493704"
+  },
+  "docs/plany/gibrid/proverka/test_krug591.py": {
+    "bytes": 4959,
+    "sha256": "28efe93951a184095860a44ebcf386864e9882a7468378b3c5ac349eee8d120c"
+  },
+  "docs/plany/gibrid/proverka/early_591/groups.csv": {
+    "bytes": 257592,
+    "sha256": "95376dff70b986f090f6851be5314d7edfe437e40be53a68c83aeedcb8d50197"
+  },
+  "docs/plany/gibrid/proverka/early_591/input.csv": {
+    "bytes": 5146,
+    "sha256": "23c0c30f109a8c39fad559620e572e44dd06b48c4331b907f52da145d8779616"
+  },
+  "docs/plany/gibrid/proverka/early_591/ledger.csv": {
+    "bytes": 212256,
+    "sha256": "adaf5182141cd9c7f1582f755e1b2b220d7b95ce696df0a68d97ae706f199002"
+  },
+  "docs/plany/gibrid/proverka/early_591/frozen.csv": {
+    "bytes": 117299,
+    "sha256": "55682a16f691608c9b692e2edbe04ca37311fc2c7b41930a888463d23a666fe5"
+  },
+  "docs/plany/gibrid/proverka/early_591/support.csv": {
+    "bytes": 66517,
+    "sha256": "8697ceecab65fd8e6865fd9700b7902724a95feea8e82d38607d6e4a77ee3ceb"
+  },
+  "docs/plany/gibrid/proverka/early_591/params.csv": {
+    "bytes": 444477,
+    "sha256": "b68189aacabed8b048fb15ccbc2298d8d150cbdf0a5c3587e6a35b97c233939c"
+  }
+}

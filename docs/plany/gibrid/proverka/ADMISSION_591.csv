@@ -1,0 +1,10 @@
+signal,h,passed,full_annual,full_quarters,full_names,T2019_annual,T2019_quarters,T2019_names
+A,1,False,True,0,9,True,4,4
+A,5,False,False,0,6,True,1,8
+A,22,False,False,0,3,False,0,6
+C,1,False,False,0,8,False,3,6
+C,5,False,False,0,5,False,0,9
+C,22,False,False,0,7,False,0,8
+J,1,False,False,0,7,True,4,7
+J,5,False,False,0,6,True,1,9
+J,22,False,False,0,7,True,0,7

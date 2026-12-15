@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/solver591.py", line 19, in <module>
+    assert any(r['status']=='INITIAL_FAIL' for r in rows)
+AssertionError

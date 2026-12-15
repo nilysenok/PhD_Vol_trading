@@ -1,0 +1,1 @@
+PASS1050 pre-stop forecast matrices:1046 identical raw SHA;4 roundoff differences independently reproduced, max 8.673617379884035e-19 within original tolerances; no old output rewritten

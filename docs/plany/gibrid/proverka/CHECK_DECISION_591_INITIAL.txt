@@ -1,0 +1,60 @@
+signal  h  passed  full_annual  full_quarters  full_names  T2019_annual  T2019_quarters  T2019_names
+     A  1   False         True              0           9          True               4            4
+     A  5   False        False              0           6          True               1            8
+     A 22   False        False              0           3         False               0            6
+     C  1   False        False              0           8         False               3            6
+     C  5   False        False              0           5         False               0            9
+     C 22   False        False              0           7         False               0            8
+     J  1   False        False              0           7          True               4            7
+     J  5   False        False              0           6          True               1            9
+     J 22   False        False              0           7          True               0            7
+METHOD591 A all3 horizons pass False
+METHOD591 C all3 horizons pass False
+METHOD591 J all3 horizons pass False
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: np.int64(2018)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 786, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: np.int64(2018)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3239, in _get_loc_level
+    return (self._engine.get_loc(key), None)
+  File "pandas/_libs/index.pyx", line 789, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('T2019', np.int64(2018), np.int64(1), 'B')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/decision591.py", line 21, in <module>
+    target=v.loc[(branch,block,h,rule),'loss']-v.loc[(branch,block,h,'B'),'loss']
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1185, in __getitem__
+    return self._getitem_tuple(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1369, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1042, in _getitem_lowerdim
+    return self._getitem_nested_tuple(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1154, in _getitem_nested_tuple
+    obj = getattr(obj, self.name)._getitem_axis(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1432, in _getitem_axis
+    return self._get_label(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1382, in _get_label
+    return self.obj.xs(label, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4315, in xs
+    loc, new_index = index._get_loc_level(key, level=0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3241, in _get_loc_level
+    raise KeyError(key) from err
+KeyError: ('T2019', np.int64(2018), np.int64(1), 'B')
