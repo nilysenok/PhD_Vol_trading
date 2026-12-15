@@ -1,0 +1,23 @@
++zsh:4> git rev-parse HEAD
+ba9b4e2f16c207ba927da640a51867dee8278144
++zsh:5> python3 --version
+Python 3.9.6
++zsh:6> python3 -m pytest --version
+pytest 8.4.2
++zsh:7> python3 -c 'import numpy,pandas;print(numpy.__version__,pandas.__version__)'
+2.0.2 2.3.3
++zsh:8> shasum -a256 tests/gl3v_gibrid/test_queue691.py tests/gl3v_gibrid/test_queue692.py tests/gl3v_gibrid/test_queue693.py tests/gl3v_gibrid/test_queue694.py tests/gl3v_gibrid/test_queue695.py tests/gl3v_gibrid/test_queue696.py tests/gl3v_gibrid/test_queue697.py tests/gl3v_gibrid/test_queue698.py tests/gl3v_gibrid/test_queue699.py tests/gl3v_gibrid/test_queue700.py
+f5b5f8d95eb1f2d176645527d58e0ab3b9cc8b234b58ca88f92b8fe830e1e5e3  tests/gl3v_gibrid/test_queue691.py
+dff3ab336b0b4de66d056d08b555fd9392abdcdc3fc9b9a0e98598c8f2146d5f  tests/gl3v_gibrid/test_queue692.py
+bf79d0b357aaa1bb7f36a0d295350aa31594399ee5ee992b0bc6774cf80b1ae7  tests/gl3v_gibrid/test_queue693.py
+60db5b226616c4bb42147b3f2d2b0d5545c65b129e928b98199325cd748d73e2  tests/gl3v_gibrid/test_queue694.py
+244b480537f4ad75eebc54ea19ad280647d8a1ecf682f35fe1b6ec1eccc677b9  tests/gl3v_gibrid/test_queue695.py
+9caa324aad3de3cc0daad5180fd8bcd8fd9d811b9562640a425e04ebff7cbe5d  tests/gl3v_gibrid/test_queue696.py
+1fdf9eea02774a39d95f6747b08a166e3e6d79baff7edb59fe3a4a9c66f9eefb  tests/gl3v_gibrid/test_queue697.py
+8127b5c3be46a7f6315c6c13f052a0376f54b04d3e17d50526da081823c66752  tests/gl3v_gibrid/test_queue698.py
+a80b1b5f21279f842cbafc5c42a2a35611fe69eb2626071c794695867be80920  tests/gl3v_gibrid/test_queue699.py
+ad4ac25218fdcae4d273f8672d89f1615c8751cc7ea73b045fa11c8725dde1e1  tests/gl3v_gibrid/test_queue700.py
++zsh:9> python3 -W error -m pytest -q tests/gl3v_gibrid/test_queue691.py tests/gl3v_gibrid/test_queue692.py tests/gl3v_gibrid/test_queue693.py tests/gl3v_gibrid/test_queue694.py tests/gl3v_gibrid/test_queue695.py tests/gl3v_gibrid/test_queue696.py tests/gl3v_gibrid/test_queue697.py tests/gl3v_gibrid/test_queue698.py tests/gl3v_gibrid/test_queue699.py tests/gl3v_gibrid/test_queue700.py '--tb=short'
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 23.08s
