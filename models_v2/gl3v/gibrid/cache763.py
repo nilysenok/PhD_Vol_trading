@@ -25,7 +25,7 @@ def check(tag,x):
 
 def load(tag):
     payload=gzip.decompress(path(tag).read_bytes())
-    return check(tag,np.frombuffer(payload,dtype='<i8').reshape(-1,21))
+    return check(tag,np.frombuffer(payload,dtype='<i8').reshape(-1,16))
 
 
 def freeze():
