@@ -1,0 +1,125 @@
+{
+  "status": "PASS_S51_B_EXTRACTION",
+  "levels_compared": 215,
+  "columns_compared": 40,
+  "documents_compared": 20,
+  "markers": 660,
+  "markers_each_term": 330,
+  "added_keys": [
+    [
+      "2015-09-17",
+      2015,
+      -1
+    ],
+    [
+      "2015-09-17",
+      2016,
+      -1
+    ]
+  ],
+  "unchanged_A_keys": 213,
+  "changed_columns": 2,
+  "unchanged_columns": 38,
+  "source_versions_dates_equal": true,
+  "old_A_failure_preserved": true,
+  "own_out05_unchanged": true,
+  "negative_vector_witness": [
+    {
+      "release": "2015-09-17",
+      "year": 2015,
+      "rate8": -1,
+      "x_offset": 0.0,
+      "width": 3.55999755859375,
+      "below_zero_points": 4.58001708984375,
+      "residual": 0.00015989127393367664
+    },
+    {
+      "release": "2015-09-17",
+      "year": 2016,
+      "rate8": -1,
+      "x_offset": 1.52587890625e-05,
+      "width": 3.55999755859375,
+      "below_zero_points": 4.58001708984375,
+      "residual": 0.00015989127393367664
+    }
+  ],
+  "yearly": [
+    {
+      "year": 2014,
+      "releases": 4,
+      "in_year": 3,
+      "current": 66,
+      "next": 66,
+      "delays": [
+        3,
+        14,
+        3,
+        55
+      ],
+      "new_keys": 0
+    },
+    {
+      "year": 2015,
+      "releases": 4,
+      "in_year": 4,
+      "current": 68,
+      "next": 68,
+      "delays": [
+        3,
+        29,
+        17,
+        9
+      ],
+      "new_keys": 2
+    },
+    {
+      "year": 2016,
+      "releases": 4,
+      "in_year": 4,
+      "current": 68,
+      "next": 68,
+      "delays": [
+        13,
+        3,
+        2,
+        17
+      ],
+      "new_keys": 0
+    },
+    {
+      "year": 2017,
+      "releases": 4,
+      "in_year": 4,
+      "current": 65,
+      "next": 65,
+      "delays": [
+        40,
+        45,
+        12,
+        2
+      ],
+      "new_keys": 0
+    },
+    {
+      "year": 2018,
+      "releases": 4,
+      "in_year": 4,
+      "current": 63,
+      "next": 63,
+      "delays": [
+        2,
+        3,
+        21,
+        2
+      ],
+      "new_keys": 0
+    }
+  ],
+  "network_requests": 0,
+  "author_code_read": false,
+  "source_PDF_read": false,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "documentary_limit": "PIN/PLAN attest pre-query registration; author implementation and execution internals are not inspected",
+  "author_freeze_sha256": "f77b15438bb70b96ca46f9d10b2eac3c8cb9fcf0f0c326f9da8bd34c801dca1f"
+}

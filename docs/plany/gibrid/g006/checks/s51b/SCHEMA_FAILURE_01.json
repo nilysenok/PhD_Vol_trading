@@ -1,0 +1,8 @@
+{
+  "stage": "manual_inspection_of_frozen_author_event_schema",
+  "error": "AttributeError",
+  "message": "list object has no attribute items",
+  "cause": "event is [release,status,metadata], not dict",
+  "source_or_values_changed": false,
+  "network": false
+}

@@ -1,0 +1,11 @@
+{
+  "tests": 9,
+  "status": "PASS",
+  "network": false,
+  "author_B_tables_read": false,
+  "own_frozen_sha256": "c2983c050adc1d9f84c31a75a9e89bf8a123ed63345ecdb3fa4bd402f10324d8",
+  "files": {
+    "test_b.py": "7d8cbcf4b915ed66034734b5a8228825bf68ce768c2620ab0d187082df9bb9b4",
+    "SYNTHETIC_01.txt": "057ee307c14afa772610c4fe315a0b3ce222679b9f8aedc326e8ce67e8c6dc82"
+  }
+}

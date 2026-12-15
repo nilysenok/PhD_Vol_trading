@@ -1,0 +1,14 @@
+test_boundary (test_b.Tests) ... ok
+test_date (test_b.Tests) ... ok
+test_foreign_object_not_dot (test_b.Tests) ... ok
+test_grid_not_redefined (test_b.Tests) ... ok
+test_negative_zero_positive (test_b.Tests) ... ok
+test_no_negative_clamp (test_b.Tests) ... ok
+test_sha_and_capture (test_b.Tests) ... ok
+test_signature_labels (test_b.Tests) ... ok
+test_three_levels_both_columns_resolutions (test_b.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.049s
+
+OK
