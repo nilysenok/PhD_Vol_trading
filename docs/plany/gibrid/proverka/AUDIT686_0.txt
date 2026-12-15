@@ -1,0 +1,72 @@
+coverage686.csv: OK
+graph686.csv: OK
+input686.csv: OK
+personal686.csv: OK
+support686.csv: OK
+core686.py: OK
+run686.py: OK
+test686.py: OK
+TEST686_0.txt: OK
+SUPPORT686_0.txt: OK
+graph n 918 0.0 0
+graph ready 918 0.0 0
+graph Smean 918 2.220446049250313e-16 0
+graph Smin 918 4.440892098500626e-16 0
+graph Smax 918 4.440892098500626e-16 0
+graph SM 918 8.471001677889944e-14 0
+graph SW 918 9.336975637097567e-14 0
+graph Sz 918 1.5931700403370996e-14 0
+graph Sdirect 918 3.061439990403869e-14 0
+graph Vmean 918 0.0 0
+graph Vmin 918 0.0 0
+graph Vmax 918 0.0 0
+graph VM 918 1.5121237595394632e-13 0
+graph VW 918 1.5260015473472777e-13 0
+graph Vz 918 1.709743457922741e-14 0
+graph Vdirect 918 3.073929999430902e-14 0
+graph Amean 918 0.0 0
+graph Amin 918 0.0 0
+graph Amax 918 0.0 0
+graph AM 918 1.2079226507921703e-13 0
+graph AW 918 1.1235457009206584e-13 0
+graph Az 918 2.2398749521812533e-14 0
+graph Adirect 918 3.5083047578154947e-14 0
+support training 144 0.0 0
+support ready 144 0.0 0
+support transitions 144 0.0 0
+support available 144 0.0 0
+support minimum 144 0.0 0
+support eligible 144 0.0 0
+support personal 144 0.0 0
+support peakR 144 5.384581669432009e-15 0
+support peakU 144 5.218048215738236e-15 0
+support peakC 144 3.3861802251067274e-15 0
+support daysR 144 0.0 0
+support minR 144 0.0 0
+support daysL 144 0.0 0
+support minL 144 0.0 0
+support distanceL 144 6.38378239159465e-15 0
+support differentL 144 0.0 0
+support cosineL 144 1.2212453270876722e-15 0
+support daysE 144 0.0 0
+support minE 144 0.0 0
+support distanceE 144 1.099120794378905e-14 0
+support differentE 144 0.0 0
+support cosineE 144 5.9396931817445875e-15 0
+support daysG 144 0.0 0
+support minG 144 0.0 0
+support distanceG 144 2.0539125955565396e-15 0
+support differentG 144 0.0 0
+support cosineG 144 2.55351295663786e-15 0
+support daysU 144 0.0 0
+support minU 144 0.0 0
+support distanceU 144 1.0859368959614812e-15 0
+support differentU 144 0.0 0
+support cosineU 144 4.440892098500626e-16 0
+support daysC 144 0.0 0
+support minC 144 0.0 0
+support distanceC 144 4.6629367034256575e-15 0
+support differentC 144 0.0 0
+support cosineC 144 1.6653345369377348e-15 0
+support active 144 0.0 0
+PASS
