@@ -95,6 +95,9 @@ def test_flow(yr):
     assert len(a)==17*(yr-2014)
     assert len(q)==102*len(run.blocks(yr))
     assert a[0]['complete']==a[0]['days']-1
-    assert a[yr-2014]['complete']==a[yr-2014]['days']
+    for r in a:
+        has_bad=(panel.ticker.eq(r['ticker'])&panel.date.eq(proj.BREAK)).any()
+        assert r['complete']==r['days']-int(r['year']==2015 and has_bad)
+    assert a[yr-2014]['ticker']=='T00' and a[yr-2014]['miss0']==1
     assert all(r['pooled']==0 for r in q if r['block']=='2015Q1')
     assert all(r['active'] for r in q if r['block']==str(yr))
