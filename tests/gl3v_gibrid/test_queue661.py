@@ -1,4 +1,5 @@
 import io
+import math
 from collections import defaultdict
 import numpy as np
 import pandas as pd
@@ -59,7 +60,7 @@ def test_rank():
     for j in range(3):
         z=proj.contrast(past,j,'R')
         for mode in 'LEGUC':
-            assert abs(z@proj.contrast(past,j,mode))<1.e-10
+            assert abs(math.fsum(z*proj.contrast(past,j,mode)))<1.e-10
     np.testing.assert_array_equal(arc[4],old)
     assert all(r['rank']==0 for r in proj.project((*arc[:4],np.zeros_like(old)),x)[2])
 
