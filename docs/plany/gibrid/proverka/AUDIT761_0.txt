@@ -1,0 +1,7 @@
+SYNTH761.txt: OK
+PRE761_0.txt: OK
+gate761.csv: OK
+support761.csv: OK
+support 54 PASS
+gate 6 PASS
+PASS
