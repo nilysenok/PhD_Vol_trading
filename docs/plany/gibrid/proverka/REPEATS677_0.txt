@@ -1,0 +1,7 @@
+K677 cross-round 486 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/freeze677.csv 324 PASS
+K677 cross-round 486 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_677/ledger.csv 324 PASS
+1572786
+K679 cross-round 486 PASS
+K679 cross-round 486 PASS

@@ -1,0 +1,4 @@
+     minimum  maximum      maxR      minR         error  cauchy
+min       15       16  0.002699  0.000861  1.040834e-17     0.0
+max       16       16  0.033953  0.001985  1.665335e-16     0.0
+25478
