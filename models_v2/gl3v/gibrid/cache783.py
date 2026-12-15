@@ -88,7 +88,7 @@ def build(check):
     assert len(set(q[3] for q in lines))==len(lines)==54
     content=pd.DataFrame(lines,columns=['branch','block','h','key','sha256']).to_csv(index=False).encode()
     file=ROOT/'early_783'/'index.csv'
-    if check:
+    if check or file.exists():
         assert file.read_bytes()==content
     else:
         with file.open('xb') as f:
