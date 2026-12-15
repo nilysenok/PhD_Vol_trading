@@ -1,0 +1,39 @@
+SYNTH745.txt: OK
+PRE745_0.txt: OK
+gate745.csv: OK
+support745.csv: OK
+core745.py: OK
+test745.py: OK
+TEST745_0.txt: OK
+THEORY745.md: OK
+pre745.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+ledger 864 3689cc846bd66286323526a9c6e7618c0f4064a93558ae92043a644b694da0ca
+params 324 61a8b7db7d63aa4ef493e22984214b5383ace05110a534aeadbb12b05a7e77c4
+groups 2752 7617fd2e0b5238c56937bfb08e4aaa4f14d75d755c126d5a2c499872f7b1c461
+branch  h signal  wins  outer  names  passed
+ T2019  1      G     0      0      1       0
+ T2019  1      M     0      0      5       0
+ T2019  1      F     0      0      9       0
+ T2019  5      G     1      0      1       0
+ T2019  5      M     0      0      5       0
+ T2019  5      F     0      0      7       0
+ T2019 22      G     2      0      3       0
+ T2019 22      M     0      0      1       0
+ T2019 22      F     1      0      7       0
+  full  1      G     0      1      5       0
+  full  1      M     0      0      3       0
+  full  1      F     0      0      3       0
+  full  5      G     1      0      0       0
+  full  5      M     0      0      1       0
+  full  5      F     0      0      3       0
+  full 22      G     0      0      4       0
+  full 22      M     0      0      2       0
+  full 22      F     0      0      5       0
+decision 18 acf42ef59af1e42f4f6266611426caeee570658039c76cf6156263988251e79a
+PASS 19714560 a7492c97080a9d2f24de9da2904498de725bdfbc3f2101bac6d5b70b3d06c8d4

@@ -1,0 +1,44 @@
+release745.py: OK
+ISSUE745_0.txt: OK
+decision745.csv: OK
+gate745.csv: OK
+groups745.csv: OK
+ledger745.csv: OK
+params745.csv: OK
+support745.csv: OK
+SYNTH745.txt: OK
+PRE745_0.txt: OK
+gate745.csv: OK
+support745.csv: OK
+core745.py: OK
+test745.py: OK
+TEST745_0.txt: OK
+THEORY745.md: OK
+pre745.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+status 0 19714560 7511e9a7a7924c36bacd63ec993caf4a9d12b82e6b841246ded48e7dfeb74ba4
+stream pairs 1232160 max 1.6667223157185163e-14
+theta 2.8380076066980564e-15
+end 2.7755575615628914e-17
+both 8.326672684688674e-17
+tilt 5.814034149953518e-17
+cost 3.729655473350135e-17
+equal_cost 3.485709984540897e-17
+gain_end 2.508572776588336e-17
+gain_both 8.104411239329146e-17
+ledger 864 PASS
+end 1.6653345369377348e-16
+both 2.498001805406602e-16
+tilt 1.5807667674838655e-16
+cost 8.185726402265558e-17
+equal_cost 6.993104012531504e-17
+gain_end 1.7867651802561113e-16
+gain_both 2.3570555229834866e-16
+groups 2752 PASS
+decision 18 PASS
+params 324 3.765876499528531e-12 PASS

@@ -1,0 +1,13 @@
+test_cold (__main__.Model) ... ok
+test_cut (__main__.Model) ... ok
+test_effect (__main__.Model) ... ok
+test_expected (__main__.Model) ... ok
+test_early (test744.T) ... ok
+test_events (test744.T) ... ok
+test_prefix (test744.T) ... ok
+test_tree (test744.T) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.105s
+
+OK

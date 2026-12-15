@@ -1,0 +1,21 @@
+core745.py: OK
+test745.py: OK
+TEST745_0.txt: OK
+THEORY745.md: OK
+pre745.py: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+support 54 3f54fdf53014e929f26af818ad0119f4d80196e14ef5b7a80a46a0d0e2bdf450
+branch  h  wins  outer  passed
+ T2019  1    12      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     4      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 99aefbe950dd69236dba54d04ea6492e7d24eb3989d3258df08d9d5f1dc8a2d8
+PASS
