@@ -18,12 +18,16 @@ def admission(n):
     pd.testing.assert_frame_equal(v[cols],prev[cols],check_exact=True)
     v['old'] = prev.model
     v['win'] = v.model.lt(v[['control','v0','diagonal','loss','old']].min(axis=1))
+    if n==581:
+        older = read(579,'validation')
+        pd.testing.assert_frame_equal(v[cols],older[cols],check_exact=True)
+        v['win'] &= v.model.lt(older.model)
     d = read(n,'diagnostics')
     dec = read(n,'decomposition').set_index(['branch','h','rule'])
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n in (570,571,579,580):
+    if n in (570,571,579,580,581):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -262,3 +266,21 @@ def test_decision580():
     w = a.pivot(index='block',columns='k',values='model')
     delta = (a.diagonal+a.loss).groupby(a.block).first()-w[5]-w[22]
     np.testing.assert_allclose(delta,t.cross,atol=1.e-13,rtol=0.)
+
+
+def test_decision581():
+    result = admission(581)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':1}
+    p = read(581,'COEF')
+    a = p[p.active]
+    assert len(p)==5967 and len(a)==5922
+    assert a.b3.gt(0.).all() and a.b4.gt(0.).all()
+    np.testing.assert_allclose(a.b4/(a.b3+a.b4),a.b7,rtol=0.,atol=1.e-14)
+    np.testing.assert_allclose(np.log(a.b9/a.b8),a.b10,rtol=0.,atol=1.e-14)
+    h = a.query("model=='P' and k==5 and h==22 and cut in ['2016-01-01','2018-01-01']")
+    w = h.b3+h.b4
+    assert len(h)==34 and 5.146<w.min()<5.148 and 16.387<w.max()<16.389
+    for table,field in [('validation','diagonal'),('unbounded','loss')]:
+        g = read(581,table).groupby(['branch','block','h'])[field].nunique()
+        assert len(g)==54 and g.eq(1).all()
