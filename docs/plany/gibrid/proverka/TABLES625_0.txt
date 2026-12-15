@@ -1,0 +1,55 @@
+counts rows 18360 fields 18360 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 200
+groups dq 4600 max 6.245004513516506e-17 fail 0
+groups rows 4600 fields 9200 cumulative errors 0
+gains gain 486 max 1.9081958235744878e-16 fail 0
+gains linear 486 max 8.465450562766819e-16 fail 0
+gains logpart 486 max 6.591949208711867e-16 fail 0
+gains pos 486 max 1.700029006457271e-16 fail 0
+gains neg 486 max 3.677613769070831e-16 fail 0
+gains best_s 486 max 2.688821387764051e-17 fail 0
+gains best_v 486 max 2.710505431213761e-17 fail 0
+gains cost 486 max 9.020562075079397e-17 fail 0
+gains rows 486 fields 4860 cumulative errors 0
+ledger loss 1350 max 7.271960811294775e-15 fail 0
+ledger rmse 1350 max 1.3010426069826053e-18 fail 0
+ledger mae 1350 max 1.2468324983583301e-18 fail 0
+ledger rows 1350 fields 8100 cumulative errors 0
+dates rows 4530 fields 13590 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params gradient 108 max 4.484435801304844e-12 fail 0
+params b0 108 max 1.582067810090848e-14 fail 0
+params b1 108 max 9.631184738623233e-15 fail 0
+params b2 108 max 2.9484878080743293e-15 fail 0
+params b3 108 max 6.63358257213531e-15 fail 0
+params b4 108 max 8.61116733474887e-15 fail 0
+params b5 108 max 9.270362255620057e-15 fail 0
+params b6 108 max 4.1147640850169864e-15 fail 0
+params b7 108 max 0.0 fail 0
+params rows 108 fields 1188 cumulative errors 0
+B XP T P OR equal
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'LI': 48, 'LO': 48, 'LC': 48, 'LM': 48, 'LD': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'JI': 48, 'JO': 48, 'JC': 48, 'JM': 48, 'JD': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'CI': 48, 'CO': 48, 'CC': 48, 'CM': 48, 'CD': 48} 48
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'LI': 48, 'LO': 48, 'LC': 48, 'LM': 48, 'LD': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'JI': 48, 'JO': 48, 'JC': 48, 'JM': 48, 'JD': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'CI': 48, 'CO': 48, 'CC': 48, 'CM': 48, 'CD': 48} 48
+loads score 2754 max 3.907985046680551e-13 fail 0
+loads info 2754 max 2.8421709430404007e-12 fail 0
+loads mu 2754 max 3.3306690738754696e-16 fail 0
+loads sd 2754 max 1.3877787807814457e-16 fail 0
+loads I 2754 max 1.7486012637846216e-15 fail 0
+loads O 2754 max 4.163336342344337e-16 fail 0
+loads R 2754 max 1.734723475976807e-15 fail 0
+loads C 2754 max 1.734723475976807e-15 fail 0
+loads M 2754 max 1.7069679003611782e-15 fail 0
+loads D 2754 max 1.7069679003611782e-15 fail 0
+loads rows 2754 fields 27540 cumulative errors 0
+scale mu 486 max 3.3306690738754696e-16 fail 0
+scale sd 486 max 1.3877787807814457e-16 fail 0
+scale rows 486 fields 972 cumulative errors 0
+378 prior SHA PASS
+378 prior SHA PASS
+same A G params,scale
+PASS
