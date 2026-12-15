@@ -1,0 +1,13 @@
+test_alignment (__main__.K662) ... ok
+test_cold (__main__.K662) ... ok
+test_dup (__main__.K662) ... ok
+test_prefix (__main__.K662) ... ok
+test_segment (__main__.K662) ... ok
+test_sign (__main__.K662) ... ok
+test_winners (__main__.K662) ... ok
+test_zeros (__main__.K662) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.067s
+
+OK

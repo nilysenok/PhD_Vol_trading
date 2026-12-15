@@ -1,0 +1,133 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 192
+groups dq 4416 max 6.245004513516506e-17 fail 0
+groups rows 4416 fields 8832 cumulative errors 0
+gains gain 1134 max 1.4384313510272528e-17 fail 0
+gains linear 1134 max 1.831624045142699e-17 fail 0
+gains logpart 1134 max 1.42606466999734e-17 fail 0
+gains pos 1134 max 1.0516761073109393e-17 fail 0
+gains neg 1134 max 1.07742590890747e-17 fail 0
+gains best_s 1134 max 9.066640667410031e-18 fail 0
+gains best_v 1134 max 9.063252535621014e-18 fail 0
+gains cost 1134 max 4.445228907190568e-18 fail 0
+gains rows 1134 fields 11340 cumulative errors 0
+ledger loss 1296 max 4.440892098500626e-16 fail 0
+ledger rmse 1296 max 7.589415207398531e-19 fail 0
+ledger mae 1296 max 8.673617379884035e-19 fail 0
+ledger rows 1296 fields 7776 cumulative errors 0
+decomposition mean_b 162 max 3.0357660829594124e-18 fail 0
+decomposition within_date 162 max 5.841139204265655e-18 fail 0
+decomposition between_date 162 max 1.4004630991665788e-18 fail 0
+decomposition level 162 max 1.0842021724855044e-18 fail 0
+decomposition sorting 162 max 7.237049501340742e-18 fail 0
+decomposition cost 162 max 3.8116482626443515e-21 fail 0
+decomposition between 162 max 6.098637220230962e-19 fail 0
+decomposition within 162 max 7.315823565435392e-18 fail 0
+decomposition gain 162 max 1.4026865606531214e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 17442 fields 17442 cumulative errors 0
+transfer linear 2754 max 5.946171289725188e-19 fail 0
+transfer linearE 2754 max 6.2341624917916505e-19 fail 0
+transfer cost 2754 max 3.441071348220595e-21 fail 0
+transfer costE 2754 max 2.6469779601696886e-21 fail 0
+transfer gain 2754 max 5.946171289725188e-19 fail 0
+transfer gainE 2754 max 6.2256921623191075e-19 fail 0
+transfer rows 2754 fields 16524 cumulative errors 0
+fit base_t 18 max 2.7755575615628914e-17 fail 0
+fit rmsF0 18 max 2.710505431213761e-19 fail 0
+fit rmsSR 18 max 1.3010426069826053e-18 fail 0
+fit rmsSE 18 max 8.673617379884035e-19 fail 0
+fit rmsSD 18 max 4.336808689942018e-19 fail 0
+fit rmsSK 18 max 1.1926223897340549e-18 fail 0
+fit rmsSL 18 max 1.0842021724855044e-18 fail 0
+fit rmsSU 18 max 1.1926223897340549e-18 fail 0
+fit rmsVR 18 max 1.1926223897340549e-18 fail 0
+fit rmsVE 18 max 6.505213034913027e-19 fail 0
+fit rmsVD 18 max 4.336808689942018e-19 fail 0
+fit rmsVK 18 max 1.3010426069826053e-18 fail 0
+fit rmsVL 18 max 1.3010426069826053e-18 fail 0
+fit rmsVU 18 max 1.3010426069826053e-18 fail 0
+fit rmsAR 18 max 1.0842021724855044e-18 fail 0
+fit rmsAE 18 max 8.673617379884035e-19 fail 0
+fit rmsAD 18 max 6.505213034913027e-19 fail 0
+fit rmsAK 18 max 1.0842021724855044e-18 fail 0
+fit rmsAL 18 max 1.0842021724855044e-18 fail 0
+fit rmsAU 18 max 1.0842021724855044e-18 fail 0
+fit checkSSE 18 max 3.3306690738754696e-16 fail 0
+fit checkSSD 18 max 5.551115123125783e-16 fail 0
+fit checkSSK 18 max 6.661338147750939e-16 fail 0
+fit checkSSL 18 max 5.551115123125783e-16 fail 0
+fit checkSSU 18 max 1.3322676295501878e-15 fail 0
+fit checkSF0 18 max 6.661338147750939e-16 fail 0
+fit checkVVE 18 max 3.3306690738754696e-16 fail 0
+fit checkVVD 18 max 3.3306690738754696e-16 fail 0
+fit checkVVK 18 max 4.440892098500626e-16 fail 0
+fit checkVVL 18 max 9.992007221626409e-16 fail 0
+fit checkVVU 18 max 1.1102230246251565e-15 fail 0
+fit checkVF0 18 max 4.440892098500626e-16 fail 0
+fit checkAAE 18 max 4.440892098500626e-16 fail 0
+fit checkAAD 18 max 3.3306690738754696e-16 fail 0
+fit checkAAK 18 max 2.220446049250313e-16 fail 0
+fit checkAAL 18 max 6.661338147750939e-16 fail 0
+fit checkAAU 18 max 9.992007221626409e-16 fail 0
+fit checkAF0 18 max 3.3306690738754696e-16 fail 0
+fit rows 18 fields 720 cumulative errors 0
+support base_t 18 max 2.7755575615628914e-17 fail 0
+support rmsF0 18 max 2.710505431213761e-19 fail 0
+support rmsSR 18 max 1.3010426069826053e-18 fail 0
+support rmsSE 18 max 8.673617379884035e-19 fail 0
+support rmsSD 18 max 4.336808689942018e-19 fail 0
+support rmsSK 18 max 1.1926223897340549e-18 fail 0
+support rmsSL 18 max 1.0842021724855044e-18 fail 0
+support rmsSU 18 max 1.1926223897340549e-18 fail 0
+support rmsVR 18 max 1.1926223897340549e-18 fail 0
+support rmsVE 18 max 6.505213034913027e-19 fail 0
+support rmsVD 18 max 4.336808689942018e-19 fail 0
+support rmsVK 18 max 1.3010426069826053e-18 fail 0
+support rmsVL 18 max 1.3010426069826053e-18 fail 0
+support rmsVU 18 max 1.3010426069826053e-18 fail 0
+support rmsAR 18 max 1.0842021724855044e-18 fail 0
+support rmsAE 18 max 8.673617379884035e-19 fail 0
+support rmsAD 18 max 6.505213034913027e-19 fail 0
+support rmsAK 18 max 1.0842021724855044e-18 fail 0
+support rmsAL 18 max 1.0842021724855044e-18 fail 0
+support rmsAU 18 max 1.0842021724855044e-18 fail 0
+support checkSSE 18 max 3.3306690738754696e-16 fail 0
+support checkSSD 18 max 5.551115123125783e-16 fail 0
+support checkSSK 18 max 6.661338147750939e-16 fail 0
+support checkSSL 18 max 5.551115123125783e-16 fail 0
+support checkSSU 18 max 1.3322676295501878e-15 fail 0
+support checkSF0 18 max 6.661338147750939e-16 fail 0
+support checkVVE 18 max 3.3306690738754696e-16 fail 0
+support checkVVD 18 max 3.3306690738754696e-16 fail 0
+support checkVVK 18 max 4.440892098500626e-16 fail 0
+support checkVVL 18 max 9.992007221626409e-16 fail 0
+support checkVVU 18 max 1.1102230246251565e-15 fail 0
+support checkVF0 18 max 4.440892098500626e-16 fail 0
+support checkAAE 18 max 4.440892098500626e-16 fail 0
+support checkAAD 18 max 3.3306690738754696e-16 fail 0
+support checkAAK 18 max 2.220446049250313e-16 fail 0
+support checkAAL 18 max 6.661338147750939e-16 fail 0
+support checkAAU 18 max 9.992007221626409e-16 fail 0
+support checkAF0 18 max 3.3306690738754696e-16 fail 0
+support available 18 max 0.0 fail 0
+support eligible 18 max 0.0 fail 0
+support rows 18 fields 792 cumulative errors 0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare659.py", line 38, in <module>
+    a['tied'+c]=a['tied'+c].astype(float)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 6665, in astype
+    new_data = self._mgr.astype(dtype=dtype, copy=copy, errors=errors)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/internals/managers.py", line 449, in astype
+    return self.apply(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/internals/managers.py", line 363, in apply
+    applied = getattr(b, f)(**kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/internals/blocks.py", line 784, in astype
+    new_values = astype_array_safe(values, dtype, copy=copy, errors=errors)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py", line 237, in astype_array_safe
+    new_values = astype_array(values, dtype, copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py", line 182, in astype_array
+    values = _astype_nansafe(values, dtype, copy=copy)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py", line 133, in _astype_nansafe
+    return arr.astype(dtype, copy=True)
+ValueError: could not convert string to float: 'False'
