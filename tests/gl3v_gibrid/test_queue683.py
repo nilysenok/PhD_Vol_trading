@@ -29,6 +29,10 @@ def test_laws():
     rng=np.random.default_rng(42)
     d=rng.random((64,3))
     x=rng.random((64,3))
+    with pytest.raises(ArithmeticError,match='shape'):
+        proj.integrate(x,d,x)
+    d[:,0]*=2.
+    d[:,1]=np.maximum(d[:,0]-1.,0.)
     y=rng.random(64)
     r=2*np.arange(64)/63.-1.
     p=rng.random(64)
