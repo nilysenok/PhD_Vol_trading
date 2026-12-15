@@ -1,0 +1,5 @@
+PASS baseline12M17/6goals/deltas/statuses/12p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima;stage counts3/8/0/0
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+PASS 486 exact early values/SHA/no openings;main23283/2027/1966/6101/5919;early3096,reserve163,R10A432,R10B1,total26975/2027/1973/6101/5958
+PASS registered narrative contrasts and JOINT limits;R10A status/ledger and R10B registry only;no reserve bounds or raw panels reopened
