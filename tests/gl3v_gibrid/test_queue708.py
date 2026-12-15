@@ -83,13 +83,13 @@ def test_cut():
 
 @pytest.mark.parametrize('yr',[2016,2018])
 def test_flow(yr):
-    names,panel,d=fixture()
+    names,panel,d=fixture(yr)
     r=np.random.default_rng(708)
     arr=r.normal(size=(len(d),17,51))
     arr[r.random(arr.shape)<.1]=np.nan
     grid=run.inputs.mask(d,names,panel,arr)
     assert np.isnan(grid[d==np.datetime64('2015-01-20')]).all()
-    a,q,c=run.branch('full',yr,panel,d,grid)
+    a,q,c=run.branch('full' if yr==2016 else 'T2019',yr,panel,d,grid)
     assert len(a)==17*(yr-2014)
     assert len(q)==51*len(run.blocks(yr))
     assert all(r['pooled']==0 for r in q if r['block']=='2015Q1')
