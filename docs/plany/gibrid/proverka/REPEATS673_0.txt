@@ -1,0 +1,3 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/freeze673.csv 324 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_673/ledger.csv 324 PASS
+1572786

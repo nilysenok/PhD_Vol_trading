@@ -1,0 +1,11 @@
+test_eligibility (__main__.Checks) ... ok
+test_gap (__main__.Checks) ... ok
+test_history (__main__.Checks) ... ok
+test_personal (__main__.Checks) ... ok
+test_price (__main__.Checks) ... ok
+test_shape (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.143s
+
+OK

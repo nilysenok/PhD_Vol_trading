@@ -1,0 +1,67 @@
+SUPPORT673_0.txt: OK
+TEST673_0.txt: OK
+core673.py: OK
+coverage673.csv: OK
+input673.csv: OK
+keys673.csv: OK
+maps673.csv: OK
+personal673.csv: OK
+prices673.csv: OK
+run673.py: OK
+support673.csv: OK
+test673.py: OK
+../kartochki/K676_krug673.md: OK
+../deep_672/tests_660_672.txt: OK
+../deep_672/tests_672.txt: OK
+law n00 918 0.0 0
+law n01 918 0.0 0
+law n10 918 0.0 0
+law n11 918 0.0 0
+law spread0 918 0.0 0
+law spread1 918 0.0 0
+law p 918 0.0 0
+law m0 918 2.220446049250313e-16 0
+law m1 918 1.7763568394002505e-15 0
+law mu 918 1.3322676295501878e-15 0
+law ready 918 0.0 0
+law error 918 2.983724378680108e-16 0
+support training 144 0.0 0
+support ready 144 0.0 0
+support transitions 144 0.0 0
+support available 144 0.0 0
+support minimum 144 0.0 0
+support eligible 144 0.0 0
+support personal 144 0.0 0
+support row_min 144 0.0 0
+support peakR 144 1.0685896612017132e-15 0
+support peakU 144 1.672273430841642e-15 0
+support peakC 144 4.440892098500626e-16 0
+support daysR 144 0.0 0
+support minR 144 0.0 0
+support daysL 144 0.0 0
+support minL 144 0.0 0
+support distanceL 144 1.3322676295501878e-15 0
+support differentL 144 0.0 0
+support cosineL 144 1.3322676295501878e-15 0
+support daysE 144 0.0 0
+support minE 144 0.0 0
+support distanceE 144 3.3306690738754696e-16 0
+support differentE 144 0.0 0
+support cosineE 144 9.992007221626409e-16 0
+support daysG 144 0.0 0
+support minG 144 0.0 0
+support distanceG 144 2.220446049250313e-16 0
+support differentG 144 0.0 0
+support cosineG 144 7.077671781985373e-16 0
+support daysU 144 0.0 0
+support minU 144 0.0 0
+support distanceU 144 3.608224830031759e-16 0
+support differentU 144 0.0 0
+support cosineU 144 3.2439329000766293e-15 0
+support daysC 144 0.0 0
+support minC 144 0.0 0
+support distanceC 144 3.885780586188048e-16 0
+support differentC 144 0.0 0
+support cosineC 144 2.0816681711721685e-15 0
+support active 144 0.0 0
+PASS

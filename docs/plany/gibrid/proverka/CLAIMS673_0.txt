@@ -1,0 +1,51 @@
+66228c5f87154ec8276553842e5064b0d9e693daa4335314c6b70ad7a8386b0c
+error 3.95516952522712e-16 5.030698080332741e-16
+signal
+A   0.0062372660
+S   0.0689576155
+V   0.0825286362
+rule               SR           VR          AR
+block h                                       
+2016  1    105.304964   109.230351 -200.097709
+      5   -154.235956   -64.791017  238.250317
+      22  -263.148947  -201.190535  -32.294623
+2018  1   2866.442010  2696.817584 -110.463756
+      5    726.444920    57.411670  -62.364017
+      22  -101.952970   127.079252   20.389842
+    block   h signal       level      sorting        cost  within_date  between_date
+36   2016   1     SR  -41.666206   151.166931    4.195761   101.208709     49.958223
+42   2016  22     SR -292.616795   104.050871   74.583023   158.583086    -54.532215
+43   2016  22     VR  -51.742394  -138.023377   11.424764  -117.739356    -20.284021
+44   2016  22     AR  265.882259  -211.839431   86.337451  -260.651123     48.811692
+153  2018   1     SR   -0.327796  3376.256883  509.487078  2480.517072    895.739811
+159  2018  22     SR  -15.908884   -84.236959    1.807127   -49.476278    -34.760681
+160  2018  22     VR  172.548193    -5.953623   39.515318   157.488616   -163.442240
+161  2018  22     AR   66.974813   -35.238849   11.346123  -121.813061     86.574212
+V h22 to U,L block
+2016   -609.500871
+2018    759.977183
+dtype: float64 block
+2016     80.444401
+2018   -258.561554
+dtype: float64
+             rmse          mae
+323  4.8334261531 3.0262138812
+327  4.8348351515 3.0316551238
+333  4.8351926237 3.0279291316
+339  4.8315539859 3.0186752247
+1220 7.9515759323 2.6690943221
+1224 7.9516356368 2.6683361971
+1230 7.9521036144 2.6742873266
+1236 7.9517461342 2.6702782424
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims673.py", line 22, in <module>
+    print('sign discrepancies',(np.sign(a)!=np.sign(b)).sum())
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py", line 44, in __ne__
+    return self._cmp_method(other, operator.ne)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 7919, in _cmp_method
+    self, other = self._align_for_op(other, axis, flex=False, level=None)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 8218, in _align_for_op
+    raise ValueError(
+ValueError: Can only compare identically-labeled (both index and columns) DataFrame objects
