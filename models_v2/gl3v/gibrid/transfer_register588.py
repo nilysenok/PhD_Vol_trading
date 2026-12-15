@@ -37,7 +37,7 @@ def inventory(n):
 
 
 def cross(n):
-    path = ROOT/f'early_{n}/CROSS.csv'
+    path = ROOT/f'early_{n}'/('CONTROLS.csv' if n==590 else 'CROSS.csv')
     raw = path.read_bytes()
     digest = sha256(raw).hexdigest()
     out = StringIO()
@@ -46,7 +46,7 @@ def cross(n):
     key = lambda row: tuple(row[x] for x in ('branch','block','h','k'))
     with (path.parent/'transfer.csv').open() as f:
         diag = {key(r):r for r in csv.DictReader(f)}
-    expected = set(product(diag, 'IGD', ('5','22')))
+    expected = set(product(diag, ('I','G','D','X','R','W','WE') if n==590 else 'IGD', ('5','22')))
     for row in csv.DictReader(StringIO(raw.decode())):
         i,method,anchor = key(row),row['method'],row['anchor']
         expected.remove((i,method,anchor))
@@ -78,7 +78,7 @@ if __name__=='__main__':
             out.write(data)
     print(len(data.splitlines())-1,'early transfer controls')
 
-    if args.n==589:
+    if args.n in (589,590):
         target = ROOT/f'g006/knowledge/CROSS_{args.n}.csv'
         data = cross(args.n)
         if args.check:
