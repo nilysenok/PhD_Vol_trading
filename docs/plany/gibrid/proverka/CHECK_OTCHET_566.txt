@@ -1,0 +1,4 @@
+early PASS
+groups PASS
+summary DM PASS
+targets JOINT PASS

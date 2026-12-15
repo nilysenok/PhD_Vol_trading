@@ -59,3 +59,17 @@ def coefficients(n,widths):
 
 def test_coefficient_prefix564():
     coefficients(564,{5:16,22:16,63:17})
+
+
+def test_decision565():
+    result = admission(565)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':4,'full':0}
+    assert not result.groupby(['h','k']).passed.all().any()
+    coefficients(565,{5:13,22:17,63:17})
+
+
+def test_decision566():
+    result = admission(566)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    assert not result.groupby(['h','k']).passed.all().any()
+    coefficients(566,{5:13,22:13,63:16})

@@ -1,0 +1,5 @@
+PASS 1989 support sets 5967 models 72 inactive
+               min  max  count
+cut        k
+2015-01-01 22   10   18     21
+           63    7   21     51
