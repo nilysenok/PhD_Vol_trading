@@ -1,0 +1,1 @@
+Calling finalize.py from first/ failed before processing outputs. FileNotFoundError: '../S51_CHECK.md'. Run in s51a with explicit first/ output path instead.

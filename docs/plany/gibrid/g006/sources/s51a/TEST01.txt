@@ -1,0 +1,9 @@
+test_calendar (__main__.Test) ... ok
+test_grid (__main__.Test) ... ok
+test_pin (__main__.Test) ... ok
+test_shapes (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
