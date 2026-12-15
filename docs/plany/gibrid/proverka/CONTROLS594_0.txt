@@ -1,0 +1,9 @@
+unsupported C all four revert to XP 13
+C identity abs max 1.7763568394002505e-15
+CN identity abs max 1.7763568394002505e-15
+ratio identity abs max 0.0
+grid 0 valid 1224
+grid 1 valid 1201
+target G max residual 5.551115123125783e-16
+target GG max residual 3.3306690738754696e-16
+PASS

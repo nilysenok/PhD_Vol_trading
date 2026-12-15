@@ -1,0 +1,179 @@
+prior primary SHA same 108 of 108
+prediction 648 924120 1.8908485888147197e-16 0.00035215043408660387 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.1275702593849246e-17), 'A': np.float64(1.8908485888147197e-16), 'F': np.float64(1.3877787807814457e-17), 'AQ': np.float64(1.9081958235744878e-17), 'G': np.float64(1.474514954580286e-17), 'GG': np.float64(2.2551405187698492e-17), 'GN': np.float64(1.214306433183765e-17), 'C': np.float64(2.916503843986007e-17), 'CM': np.float64(2.688821387764051e-17), 'CU': np.float64(2.949029909160572e-17), 'CN': np.float64(3.8163916471489756e-17)}
+ledger loss 648 max 1.7208456881689926e-15 fail 0
+ledger rmse 648 max 8.782037597132586e-18 fail 0
+ledger mae 648 max 8.348356728138384e-18 fail 0
+ledger rows 648 fields 3888 cumulative errors 0
+states l 6732 max 4.440892098500626e-14 fail 0
+states z 6732 max 2.425837308805967e-14 fail 0
+states ll 6732 max 2.6922908347160046e-15 fail 0
+states lz 6732 max 1.7139067942650854e-15 fail 0
+states zz 6732 max 2.3869795029440866e-15 fail 0
+states rows 6732 fields 33660 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 96
+groups dq 2208 max 7.012619651636243e-16 fail 0
+groups rows 2208 fields 4416 cumulative errors 0
+moments D 2448 max 0.0 fail 0
+moments Q 2448 max 7.105427357601002e-15 fail 23
+DIFF ('moments', 'Q', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('T2019', '2016Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2016', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Q', ('full', '2016', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+moments Z 2448 max 4.440892098500626e-16 fail 23
+DIFF ('moments', 'Z', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('T2019', '2016Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2016', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'Z', ('full', '2016', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+moments E 2448 max 2.220446049250313e-16 fail 23
+DIFF ('moments', 'E', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2016Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('T2019', '2016Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q1', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q1', 'PHOR', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q2', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q3', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2015Q4', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2016', 'LSRG', np.int64(1), np.int64(22)), np.float64(nan), np.float64(0.0))
+DIFF ('moments', 'E', ('full', '2016', 'LSRG', np.int64(1), np.int64(44)), np.float64(nan), np.float64(0.0))
+moments U 2448 max 8.881784197001252e-16 fail 0
+moments W 2448 max 4.440892098500626e-16 fail 0
+moments cov 2448 max 6.661338147750939e-16 fail 0
+moments ratio 2448 max 4.440892098500626e-16 fail 0
+moments C 2448 max 1.1102230246251565e-15 fail 0
+moments CN 2448 max 8.881784197001252e-16 fail 0
+moments rows 2448 fields 29376 cumulative errors 69
+DIFF ('params', 'rankC', ('T2019', '2015Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2015Q1', 'PHOR'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2015Q2', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2015Q3', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2015Q4', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2016Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('T2019', '2016Q2', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2015Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2015Q1', 'PHOR'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2015Q2', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2015Q3', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2015Q4', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankC', ('full', '2016', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2015Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2015Q1', 'PHOR'), np.int64(0), np.int64(3))
+DIFF ('params', 'rankCM', ('T2019', '2015Q2', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2015Q3', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2015Q4', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2016Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('T2019', '2016Q2', 'LSRG'), np.int64(0), np.int64(3))
+DIFF ('params', 'rankCM', ('full', '2015Q1', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('full', '2015Q1', 'PHOR'), np.int64(0), np.int64(3))
+DIFF ('params', 'rankCM', ('full', '2015Q2', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('full', '2015Q3', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('full', '2015Q4', 'LSRG'), np.int64(0), np.int64(2))
+DIFF ('params', 'rankCM', ('full', '2016', 'LSRG'), np.int64(0), np.int64(2))
+params eG 306 max 0.0 fail 0
+params alphaG 306 max 3.552713678800501e-15 fail 0
+params errG 306 max 6.661338147750939e-16 fail 0
+params eGG 306 max 0.0 fail 0
+params alphaGG 306 max 1.7763568394002505e-15 fail 0
+params errGG 306 max 4.440892098500626e-16 fail 0
+params qXP 306 max 0.0 fail 0
+params vXP 306 max 0.0 fail 0
+params qA 306 max 1.0408340855860843e-16 fail 0
+params vA 306 max 2.886579864025407e-15 fail 0
+params qIA 306 max 2.220446049250313e-16 fail 0
+params vIA 306 max 4.9960036108132044e-15 fail 0
+params eIA 306 max 2.3314683517128287e-15 fail 0
+params qF 306 max 6.331740687315346e-17 fail 0
+params vF 306 max 1.8318679906315083e-15 fail 0
+params qIF 306 max 9.020562075079397e-17 fail 0
+params vIF 306 max 2.609024107869118e-15 fail 0
+params eIF 306 max 9.992007221626409e-16 fail 0
+params qAQ 306 max 0.0 fail 0
+params vAQ 306 max 2.886579864025407e-15 fail 0
+params qG 306 max 0.0 fail 0
+params vG 306 max 0.0 fail 0
+params qGG 306 max 0.0 fail 0
+params vGG 306 max 0.0 fail 0
+params qGN 306 max 0.0 fail 0
+params vGN 306 max 0.0 fail 0
+params qC 306 max 5.204170427930421e-17 fail 0
+params vC 306 max 5.551115123125783e-16 fail 0
+params qIC 306 max 1.0408340855860843e-16 fail 0
+params vIC 306 max 1.27675647831893e-15 fail 0
+params eIC 306 max 0.0 fail 0
+params qCM 306 max 1.0061396160665481e-16 fail 0
+params vCM 306 max 2.886579864025407e-15 fail 0
+params qICM 306 max 2.220446049250313e-16 fail 0
+params vICM 306 max 4.9960036108132044e-15 fail 0
+params eICM 306 max 2.3314683517128287e-15 fail 0
+params qCU 306 max 7.025630077706069e-17 fail 0
+params vCU 306 max 7.771561172376096e-16 fail 0
+params qICU 306 max 1.942890293094024e-16 fail 0
+params vICU 306 max 1.887379141862766e-15 fail 0
+params eICU 306 max 0.0 fail 0
+params qCN 306 max 1.5352302762394743e-16 fail 0
+params vCN 306 max 4.218847493575595e-15 fail 0
+params qICN 306 max 2.7755575615628914e-16 fail 0
+params vICN 306 max 6.328271240363392e-15 fail 0
+params eICN 306 max 2.9976021664879227e-15 fail 0
+params rows 306 fields 18054 cumulative errors 95
+trigamma G worst 5.551115123125783e-16
+trigamma GG worst 3.3306690738754696e-16
+trigamma G worst 3.3306690738754696e-16
+trigamma GG worst 2.220446049250313e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare594.py", line 68, in <module>
+    if __name__=='__main__':compare()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare594.py", line 66, in compare
+    assert not fail,len(fail)
+AssertionError: 95

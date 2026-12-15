@@ -1,0 +1,26 @@
+freeze {'branch': 'full', 'block': '2015Q1'}
+freeze {'branch': 'full', 'block': '2015Q2'}
+freeze {'branch': 'full', 'block': '2015Q3'}
+freeze {'branch': 'full', 'block': '2015Q4'}
+freeze {'branch': 'full', 'block': '2016'}
+freeze {'branch': 'T2019', 'block': '2015Q1'}
+freeze {'branch': 'T2019', 'block': '2015Q2'}
+freeze {'branch': 'T2019', 'block': '2015Q3'}
+freeze {'branch': 'T2019', 'block': '2015Q4'}
+freeze {'branch': 'T2019', 'block': '2016Q1'}
+freeze {'branch': 'T2019', 'block': '2016Q2'}
+freeze {'branch': 'T2019', 'block': '2016Q3'}
+freeze {'branch': 'T2019', 'block': '2016Q4'}
+freeze {'branch': 'T2019', 'block': '2017Q1'}
+freeze {'branch': 'T2019', 'block': '2017Q2'}
+freeze {'branch': 'T2019', 'block': '2017Q3'}
+freeze {'branch': 'T2019', 'block': '2017Q4'}
+freeze {'branch': 'T2019', 'block': '2018'}
+freeze 648
+input 34
+bars 34
+states 6732
+params 306
+lags 2448
+models 3366
+PASS 36 physical prefixes, 4 repeated blocks

@@ -1,0 +1,57 @@
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_exp (__main__.Gamma) ... ok
+test_gamma_quadrature (__main__.Gamma) ... ERROR
+test_gn (__main__.Gamma) ... ok
+test_regularize (__main__.Gamma) ... ok
+test_chain (__main__.Pairs) ... ok
+test_channels (__main__.Pairs) ... ok
+test_double (__main__.Pairs) ... ok
+test_prefix (__main__.Pairs) ... ERROR
+test_trace (__main__.Pairs) ... ok
+
+======================================================================
+ERROR: test_gamma_quadrature (__main__.Gamma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test594.py", line 20, in test_gamma_quadrature
+    mu=integ(1)/integ(0);C=(integ(2)/integ(0)-mu*mu)*s
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test594.py", line 19, in integ
+    return quad(f,-14,14,epsabs=1e-14,epsrel=1e-13)[0]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/scipy/integrate/_quadpack_py.py", line 464, in quad
+    retval = _quad(func, a, b, args, full_output, epsabs, epsrel, limit,
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/scipy/integrate/_quadpack_py.py", line 611, in _quad
+    return _quadpack._qagse(func,a,b,args,full_output,epsabs,epsrel,limit)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test594.py", line 18, in f
+    return t**n*exp(-p*(x+y*exp(-x))-.5*t*t)
+NameError: name 'exp' is not defined
+
+======================================================================
+ERROR: test_prefix (__main__.Pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test594.py", line 89, in test_prefix
+    empty=calibrate(a,[np.full_like(x,np.nan) for x in p],c)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core594.py", line 107, in calibrate
+    stats={label:pool([r[0][label] for r in fits]) for label in GROUPS}
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core594.py", line 107, in <dictcomp>
+    stats={label:pool([r[0][label] for r in fits]) for label in GROUPS}
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core592.py", line 44, in pool
+    i=np.where(ok[:,None],raw,g)
+ValueError: operands could not be broadcast together with shapes (3,1) (3,2) (3,) 
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.179s
+
+FAILED (errors=2)
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16

@@ -1,0 +1,33 @@
+SHA equal by rule rule
+B     54
+XP     0
+Name: same, dtype: int64
+branch  h signal  wins  outer  names  passed
+ T2019  1      A     4  False      2   False
+ T2019  1      G     3  False      2   False
+ T2019  1      C     1   True     10   False
+ T2019  5      A     1  False      2   False
+ T2019  5      G     3  False      1   False
+ T2019  5      C     1   True     10   False
+ T2019 22      A     0  False      1   False
+ T2019 22      G     1  False      3   False
+ T2019 22      C     4   True     11   False
+  full  1      A     0  False      8   False
+  full  1      G     1   True     11   False
+  full  1      C     0  False      1   False
+  full  5      A     0  False      8   False
+  full  5      G     1  False     13   False
+  full  5      C     0  False      1   False
+  full 22      A     0  False      9   False
+  full 22      G     0   True     13   False
+  full 22      C     1  False      0   False
+prior B XP max abs 1.5612511283791264e-17
+independent labels and metrics B/XP within tolerance K595
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score594.py", line 113, in <module>
+    score_all()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score594.py", line 110, in score_all
+    expand()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score594.py", line 60, in expand
+    assert not rec.cold and (ml.loc[list(GROUPS),'eligible']==True).all()
+AssertionError

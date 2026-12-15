@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score594.py", line 99, in <module>
+    score_all()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score594.py", line 78, in score_all
+    assert shared.equals(old[old.rule.isin(['B','XP'])].reset_index(drop=True))
+AssertionError
