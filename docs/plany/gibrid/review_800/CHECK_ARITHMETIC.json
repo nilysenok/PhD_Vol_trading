@@ -1,0 +1,20 @@
+{
+  "scope": "arithmetic of published aggregates, no new loss or forecast estimates",
+  "test2019_gaps": [
+    "0.019264",
+    "0.035629",
+    "0.081451"
+  ],
+  "early_chain": [
+    200138,
+    201002,
+    201704,
+    203270,
+    205268,
+    206510
+  ],
+  "new_791_800": 6372,
+  "values_798_800": 3726,
+  "personal_support_800": 918,
+  "post_sha256": "1d0b2305cf45d30f80d0e300f8e78a4f1c944425f30a0a650550c5b765733b4c"
+}

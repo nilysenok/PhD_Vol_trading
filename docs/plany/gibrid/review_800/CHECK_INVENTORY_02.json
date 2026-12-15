@@ -1,0 +1,288 @@
+{
+  "scope": "documents only; no panels, model implementation, network, R22 or test execution",
+  "status": "PASS",
+  "errors": [],
+  "inventory_rows": 800,
+  "distinct_reports": 468,
+  "prior_rows_equal": true,
+  "empty_cards_first_500": 500,
+  "verification_rows": 112,
+  "roles": {
+    "verification": 101,
+    "amendment": 11
+  },
+  "verification_rounds": 100,
+  "verification_749": 2,
+  "unique_hashed_documents": 880,
+  "synthetic_log": "492 passed in 102.86s; execution itself not independently repeated",
+  "synthetic_files_present": 100,
+  "missing_test_files": [],
+  "links": [
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../OTCHET_krugi_798_800.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "inventory.csv",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "verification.csv",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "replay.txt",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "JOINT_701_800.txt",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/CRITIQUE800_PRE.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/CRITIQUE800_CHECK.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/CRITIQUE800_POST.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_500/arch/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_600/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_700/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_710/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_720/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_730/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_740/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_750/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_760/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_770/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_780/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../review_790/REVIZIYA.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../deep_791/ANALIZ.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../OTCHET_krugi_792_794.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../OTCHET_krugi_795_797.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../OTCHET_krugi_798_800.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../deep_501/ANALIZ.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "https://cris.maastrichtuniversity.nl/ws/files/65505312/Wilms_2021_multivariate_volatility_forecasts_for_stock.pdf#page=7",
+      "kind": "external_not_requested"
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/LITERATURE800_PRE.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/LITERATURE800_CHECK.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/knowledge/BRIDGE800_CHECK.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/sources/S87_CHECK.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AJOC_2014_038_R_NS0010#page=1",
+      "kind": "external_not_requested"
+    },
+    {
+      "from": "review_800/REVIZIYA.md",
+      "link": "../g006/sources/S86_CHECK.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "CRITIQUE800_PRE.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_800.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_791.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_792.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_793.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_794.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_795.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_797.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_799.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "../../proverka/VERDIKT_800.md",
+      "kind": "local",
+      "exists": true
+    },
+    {
+      "from": "g006/knowledge/CRITIQUE800_POST.md",
+      "link": "CRITIQUE800_CHECK.md",
+      "kind": "local",
+      "exists": true
+    }
+  ],
+  "input_sha": {
+    "review_800/inventory.csv": "9fa605155c043d6c6ed601b5c85e7db6f4f5b9f8a2a5ea11633d35e2fc9e695d",
+    "review_800/verification.csv": "5c44a49ef78448225b69935e2cb76f1e854862bf2b16d16a5a45b9c60cbcc3fd",
+    "review_800/replay.txt": "a81941860051a6b5e4e10a28b723bf53d895ec0b9e6a896d419d412c381c95f8",
+    "review_800/JOINT_701_800.txt": "c16abafba19d0539f853fca2f9fc74321598920ae5a644ea3a280894e300f5b5",
+    "review_700/inventory.csv": "fe7a06c20fa07d911ce82133ab41b4ca796d22e68e243fb76b6e8551e4ec0d7d",
+    "review_800/REVIZIYA.md": "556e953c01a4089788fb87e2108fb1055922a573706a56622ceea1f1c88f34a0",
+    "g006/knowledge/CRITIQUE800_POST.md": "1d0b2305cf45d30f80d0e300f8e78a4f1c944425f30a0a650550c5b765733b4c"
+  },
+  "script_sha256": "1526609461397cd7451284798e21440040fd39216d16642ac7c3ba947d4dc195"
+}
