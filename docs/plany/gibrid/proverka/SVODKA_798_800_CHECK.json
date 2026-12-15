@@ -1,0 +1,75 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "R22": "excluded_by_instruction",
+  "minima": [
+    {
+      "year": "2016",
+      "h": "1",
+      "rule": "U_X",
+      "value": "0.26225239284322877"
+    },
+    {
+      "year": "2016",
+      "h": "5",
+      "rule": "W_X",
+      "value": "0.28808116109504395"
+    },
+    {
+      "year": "2016",
+      "h": "22",
+      "rule": "U_X",
+      "value": "0.3172218258635415"
+    },
+    {
+      "year": "2018",
+      "h": "1",
+      "rule": "U_X",
+      "value": "0.380392915158941"
+    },
+    {
+      "year": "2018",
+      "h": "5",
+      "rule": "W_X",
+      "value": "0.41257466906676993"
+    },
+    {
+      "year": "2018",
+      "h": "22",
+      "rule": "S_X",
+      "value": "0.4271197803100246"
+    }
+  ],
+  "links": 11,
+  "widths": [
+    49,
+    39
+  ],
+  "early_added": 1242,
+  "values": 3726,
+  "cumulative": 206510,
+  "sha256": {
+    "OTCHET_krugi_795_797.md": "94823642bb88565c2222d45b01ffead9c6372be4a9162c8861036045fa2d1a96",
+    "OTCHET_krugi_798_800.md": "1e41dc316ec9ef33c99c8368db16a203c54e45fbc6ef9ab6e84dff8bffb78af2",
+    "deep_798/ANALIZ.md": "3103ca28d7b35543e25f787ea39e11d7e4f5bf7b4dfaf4f3597f3cdade73ffc0",
+    "deep_799/ANALIZ.md": "4cd8dd7a462a82e2ccc56ec1d5178bc7d1eda1bf0c62e8498392c0c62cf2857d",
+    "deep_800/ANALIZ.md": "5aa7ee6a3afff56d3bba8ed205bae49b741cab3bc1261958750c88c5dd3a09b4",
+    "deep_800/RECHECK.txt": "b5b845ab449f28691adbb5d552bbf7b8ec52c85f7a82be4780c2551127265d9f",
+    "g006/knowledge/BRIDGE800_CHECK.md": "fc3081fbd256e986427c92251d2ba7a7b8eaa859cc208845357189da1f16b9bd",
+    "g006/knowledge/MAP.md": "62d8a7d787762ce5d6f2033fd9963bf12bba51eef4520eba06f4654e8c85910d",
+    "g006/knowledge/MECHANISMS.csv": "bac7edcf6dda068873c0809bbcedf13d482b2a8bf82451efb9ec93dedee2f171",
+    "g006/sources/S87_PRE.md": "0043e6b2a1b32749fb1a5c5259533518d31f2ca6d10e01e05e421873c42cfbd0",
+    "proverka/VERDIKT_798.md": "010c7548b17f2091d8aaf6d43559febb948492ad7953dadc73e4ea410b1ae647",
+    "proverka/VERDIKT_799.md": "4a25fd9331c6a8afa76135029ddc8a485dc47866a74aa6a54bbe87873f422e17",
+    "proverka/VERDIKT_800.md": "f9bd38d2bd2d0ab8d45cc007f2f72e0963cb7964f0b2ae258ccb2bb8a795956a",
+    "proverka/decision800.csv": "19f3f97fad136f172929000fe7abc02843aff59df456bf866ba1459f32b6f0e6",
+    "proverka/detail798.csv": "b675040d1da7d699aed2b85438d3343a70f2e01e35ca005b4620c12d6e9b0168",
+    "proverka/detail799.csv": "f313e22429dcc0b9f0e4dc516ebb99826a3f5b29617a10475256beee22317e0d",
+    "proverka/effects800.csv": "db7dc5edb4ce7f8f796c82a54b5474390f5275cefd29376d879a335f11877f30",
+    "proverka/gate798.csv": "660cbb0f3d84c34a72e1e630eafb09d8fb1d16bd70562dbb7ee5178b7da8269f",
+    "proverka/gate799.csv": "f36d5c865bc5df7de7240553678022ae8d79289f6948025b07e87a0421783a8b",
+    "proverka/gate800.csv": "4f832f3c7079bd1dba882f25da68c6fcef5f3bbe1e70bd0bed1a9200c5ef6186",
+    "proverka/groups800.csv": "616b057c8d1de589af80ac13acff201cce4b44c7e00527c5316c88980af4e16b",
+    "proverka/ledger800.csv": "215a0ce9ce1a9416a5e3508b984e8484414834cc53cbc90feed8bb1d831816ba",
+    "proverka/support800.csv": "d03317eb8b17e9ae46036bda6526c2bcd2fd74433f9b1b9e258f7c843212db06"
+  }
+}
