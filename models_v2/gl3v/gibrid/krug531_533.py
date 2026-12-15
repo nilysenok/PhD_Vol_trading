@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==577:
+        from . import load577
+        return load577
     if n==576:
         from . import krug576_578
         return krug576_578
@@ -308,6 +311,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==577:
+        note = 'индивидуальная экспозиция и эффект общей даты'
     if n==576:
         note = 'прямая связь и эффект обратной шкалы'
     if n==575:
