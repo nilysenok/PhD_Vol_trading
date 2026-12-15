@@ -47,14 +47,18 @@ def test_causal():
         proj.past(t,t[:,None,None]+np.zeros_like(r,dtype=int),r)
 
 
+def mul(a,b):
+    return np.einsum('ij,jk->ik',a,b)
+
+
 def test_basis():
     rng=np.random.default_rng(33)
     basis=np.linalg.qr(proj.P[:,:16])[0]
     x=rng.normal(size=17)
     c=np.eye(17)+np.outer(x,x)
     q,m=proj.operators(c[None])
-    for u in [basis,basis@np.linalg.qr(rng.normal(size=(16,16)))[0]]:
-        raw=u@np.linalg.inv(u.T@c@u)@u.T
+    for u in [basis,mul(basis,np.linalg.qr(rng.normal(size=(16,16)))[0])]:
+        raw=mul(mul(u,np.linalg.inv(mul(mul(u.T,c),u))),u.T)
         np.testing.assert_allclose(m['A'][0],raw*16*q[0]/np.trace(raw),atol=1.e-12)
     order=rng.permutation(17)
     _,a=proj.operators(c[order][:,order][None])
@@ -83,7 +87,7 @@ def test_gradient():
                     m=np.ones_like(m)
                 x=proj.prepare(w,rule)[:,:,j]
                 y=(x*b[:,j]).sum(2)
-                res=r[:,:,j]@proj.P-m[:,None]*(y@proj.P)
+                res=mul(r[:,:,j],proj.P)-m[:,None]*(mul(y,proj.P))
                 u=np.einsum('tij,tj->ti',ops[k],res)
                 score=np.einsum('tij,ti,t->ij',x,u,m)/17.
                 if mode=='G':

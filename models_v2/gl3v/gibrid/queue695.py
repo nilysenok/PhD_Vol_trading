@@ -18,7 +18,7 @@ def operators(c):
         inv=np.linalg.solve(h,np.broadcast_to(I,h.shape))
         z=inv.sum(axis=2)
         mat=inv-z[:,:,None]*z[:,None,:]/z.sum(1)[:,None,None]
-        np.testing.assert_allclose(mat@h@P,np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
+        np.testing.assert_allclose(np.einsum('tij,tjk,kl->til',mat,h,P),np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
         out[kind]=mat*(16.*q/np.trace(mat,axis1=1,axis2=2))[:,None,None]
     for mat in out.values():
         np.testing.assert_allclose(mat,mat.swapaxes(1,2),atol=1.e-9,rtol=1.e-9)
@@ -48,7 +48,7 @@ def past(t,v,r):
         c=np.empty((n,N,N))
         for i,(l,u) in enumerate(zip(start,end)):
             x=e[l:u,:,j]
-            c[i]=(22.*I+x.T@x)/(22+u-l)
+            c[i]=(22.*I+np.einsum('si,sj->ij',x,x))/(22+u-l)
             mass[i]=(22.+a[l:u,j].sum())/(22+u-l)
         q,mats=operators(c)
         frames.append((mass,mats))
@@ -76,13 +76,13 @@ def solve(w,r,rule,frame):
     q=P if key=='I' else ops[key]
     d,reg=base.incidence(w,mode)
     d=d*m[:,None,None]
-    wd=q@d
+    wd=np.einsum('tij,tjk->tik',np.broadcast_to(q,(len(r),N,N)),d)
     e=r-r.mean(1,keepdims=True)
     rhs=np.einsum('tij,ti->j',wd,e)/N
     mat=reg+np.einsum('tij,tik->jk',d,wd)/N
     mat=.5*(mat+mat.T)
     b=np.linalg.solve(mat,rhs)
-    err=abs(mat@b-rhs).max()/(1.+abs(rhs).max())
+    err=abs(np.einsum('ij,j->i',mat,b)-rhs).max()/(1.+abs(rhs).max())
     if not err<=1.e-10:
         raise ArithmeticError('normal equations')
     b=b.reshape(-1,4)
