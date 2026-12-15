@@ -1,0 +1,7 @@
+early PASS
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet570.py", line 42, in <module>
+    check((-1 if key=='rest' else 1)*d.loc[d.key==key,'dq'].item(),target)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet570.py", line 10, in check
+    assert target in text and f"{v:.{len(s.split('.')[1])}f}"==s,(v,s)
+AssertionError: (0.008522474896893, '0.008523')

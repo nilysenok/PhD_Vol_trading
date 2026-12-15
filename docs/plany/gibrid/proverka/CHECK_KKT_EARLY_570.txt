@@ -1,0 +1,25 @@
+first-order 2015-01-01 459
+first-order 2015-04-01 918
+first-order 2015-07-01 1377
+first-order 2015-10-01 1836
+first-order 2016-01-01 2295
+first-order 2016-04-01 2754
+first-order 2016-07-01 3213
+first-order 2016-10-01 3672
+first-order 2017-01-01 4131
+first-order 2017-04-01 4590
+first-order 2017-07-01 5049
+first-order 2017-10-01 5508
+first-order 2018-01-01 5967
+KKT PASS 5967 rows 5967 active max delta 2.4424906541753444e-14 theta max 7.105427357601002e-15
+          rank  live      residual
+k  model
+5  P        11   663  9.986456e-14
+   T        11   663  9.947598e-14
+   V        10     0  9.853229e-14
+22 P        12   663  1.956768e-15
+   T        12   663  2.109424e-15
+   V         0     0  0.000000e+00
+63 P        13   663  1.915135e-15
+   T        13   663  1.999269e-15
+   V        13   663  2.053913e-15

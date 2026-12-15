@@ -1,0 +1,1 @@
+COEF 20655 45 max component 2.4424906541753444e-14 strict exceedances 0 own max residual 1.3278267374516872e-13

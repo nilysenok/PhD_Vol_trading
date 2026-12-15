@@ -1,0 +1,243 @@
+first-order 2015-01-01 459
+first-order 2015-04-01 918
+first-order 2015-07-01 1377
+first-order 2015-10-01 1836
+first-order 2016-01-01 2295
+first-order 2016-04-01 2754
+first-order 2016-07-01 3213
+first-order 2016-10-01 3672
+first-order 2017-01-01 4131
+first-order 2017-04-01 4590
+first-order 2017-07-01 5049
+first-order 2017-10-01 5508
+first-order 2018-01-01 5967
+first-order 2018-04-01 6426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2018-07-01 6885
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2018-10-01 7344
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2019-01-01 7803
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2019-04-01 8262
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2019-07-01 8721
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2019-10-01 9180
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2020-01-01 9639
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2020-04-01 10098
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2020-07-01 10557
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2020-10-01 11016
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2021-01-01 11475
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2021-04-01 11934
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2021-07-01 12393
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2021-10-01 12852
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2022-01-01 13311
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2022-04-01 13770
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2022-07-01 14229
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2022-10-01 14688
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2023-01-01 15147
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2023-04-01 15606
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2023-07-01 16065
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2023-10-01 16524
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2024-01-01 16983
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2024-04-01 17442
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2024-07-01 17901
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2024-10-01 18360
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2025-01-01 18819
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2025-04-01 19278
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2025-07-01 19737
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2025-10-01 20196
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: divide by zero encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: overflow encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug570.py:162: RuntimeWarning: invalid value encountered in matmul
+  return q@(1-v)+22*(d-t),22+(q*q)@v
+first-order 2026-01-01 20655
+KKT PASS 20655 rows 20655 active max delta 2.4424906541753444e-14 theta max 9.853229343548264e-15
+          rank  live      residual
+k  model
+5  P        11  2295  1.246225e-13
+   T        11  2295  1.352252e-13
+   V        10     0  1.278977e-13
+22 P        12  2295  2.026157e-15
+   T        12  2295  2.109424e-15
+   V         0     0  0.000000e+00
+63 P        13  2295  2.060851e-15
+   T        13  2295  1.999269e-15
+   V        13  2295  2.053913e-15

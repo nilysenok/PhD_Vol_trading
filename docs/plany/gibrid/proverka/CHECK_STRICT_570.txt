@@ -1,0 +1,20 @@
+strict full 1 total exceptions 0
+strict full 5 total exceptions 0
+strict full 22 total exceptions 0
+strict T2019 1 total exceptions 0
+strict T2019 5 total exceptions 0
+strict T2019 22 total exceptions 0
+strict extended 1 total exceptions 0
+strict extended 5 total exceptions 0
+strict extended 22 total exceptions 0
+752043 x1          4.302114e-16
+x2          3.469447e-17
+x3          1.942890e-16
+b1          0.000000e+00
+b2          0.000000e+00
+b3          0.000000e+00
+B           8.076873e-15
+forecast    1.630640e-16
+dtype: float64
+strict vs first own COEF 16983 5.551115123125783e-16
+PASS strict rerun
