@@ -1,0 +1,43 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+minimum full 2015Q1 [113  43  59  11  51  24]
+minimum full 2015Q2 [140  58  85  19  55  25]
+minimum full 2015Q3 [201  69 132  29  69  29]
+minimum full 2015Q4 [267  91 178  36  89  40]
+minimum full 2016 [331 102 221  45 110  40]
+minimum T2019 2015Q1 [113  43  59  11  51  24]
+minimum T2019 2015Q2 [140  58  85  19  55  25]
+minimum T2019 2015Q3 [201  69 132  29  69  29]
+minimum T2019 2015Q4 [267  91 178  36  89  40]
+minimum T2019 2016Q1 [331 102 221  45 110  40]
+minimum T2019 2016Q2 [392 117 268  54 124  49]
+minimum T2019 2016Q3 [453 138 306  66 147  60]
+minimum T2019 2016Q4 [519 163 362  75 157  66]
+minimum T2019 2017Q1 [583 177 407  88 175  74]
+minimum T2019 2017Q2 [645 196 446 100 196  86]
+minimum T2019 2017Q3 [706 213 490 110 215  95]
+minimum T2019 2017Q4 [771 231 545 119 225  95]
+minimum T2019 2018 [835 261 587 132 248 106]
+new ('T2019', np.int64(1), 'A') 11 12
+new ('T2019', np.int64(1), 'S') 11 12
+new ('T2019', np.int64(1), 'V') 11 12
+new ('T2019', np.int64(5), 'A') 11 12
+new ('T2019', np.int64(5), 'S') 11 12
+new ('T2019', np.int64(5), 'V') 11 12
+new ('T2019', np.int64(22), 'A') 11 12
+new ('T2019', np.int64(22), 'S') 11 12
+new ('T2019', np.int64(22), 'V') 11 12
+new ('full', np.int64(1), 'A') 3 4
+new ('full', np.int64(1), 'S') 3 4
+new ('full', np.int64(1), 'V') 3 4
+new ('full', np.int64(5), 'A') 3 4
+new ('full', np.int64(5), 'S') 3 4
+new ('full', np.int64(5), 'V') 3 4
+new ('full', np.int64(22), 'A') 3 4
+new ('full', np.int64(22), 'S') 3 4
+new ('full', np.int64(22), 'V') 3 4
+failures []
