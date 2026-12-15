@@ -1,0 +1,27 @@
+branch  h  k  external  quarters  total  personal  changed_names  brier  admit
+  full  1  5     False         0      4  0.000161             17  False  False
+ T2019  1  5      True         3     12 -0.000007             17   True  False
+  full  1 22     False         0      4  0.000310             17  False  False
+ T2019  1 22      True         2     12  0.000015             17   True  False
+  full  1 63     False         0      4  0.000450             17  False  False
+ T2019  1 63     False         1     12  0.000144             17   True  False
+  full  5  5     False         0      4  0.000544             17   True  False
+ T2019  5  5     False         0     12  0.000479             17   True  False
+  full  5 22     False         0      4  0.000870             17   True  False
+ T2019  5 22     False         0     12  0.000460             17   True  False
+  full  5 63     False         0      4  0.001865             17   True  False
+ T2019  5 63     False         1     12  0.000903             17   True  False
+  full 22  5     False         1      4  0.000238             17   True  False
+ T2019 22  5     False         1     12  0.000357             17   True  False
+  full 22 22     False         0      4  0.000348             17   True  False
+ T2019 22 22     False         0     12  0.000295             17   True  False
+  full 22 63     False         0      4  0.000726             17   True  False
+ T2019 22 63     False         0     12  0.000514             17   True  False
+branch  h  months       uc        ec   reverse  economic  qx   px  false
+  full  1      12 0.019680  0.021606  0.000085      True 204  805    602
+ T2019  1      11 0.004381 -0.003660 -0.000019     False 221  821    635
+  full  5      12 0.019680  0.021606  0.000051      True 204 1239   1036
+ T2019  5      11 0.004381 -0.003660 -0.000010     False 204 1206   1020
+  full 22       0      NaN       NaN       NaN     False   0    0    904
+ T2019 22       0      NaN       NaN       NaN     False   0    0    889
+PASS independent admission rules; no pair admits; empty economic groups do not pass

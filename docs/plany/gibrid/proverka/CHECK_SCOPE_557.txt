@@ -1,0 +1,4 @@
+PASS K560 exactly matches505b972fd
+SHA256 174408534069604515fa8deeba0c2d35aa5989da6ab5bc8650cff8792d00fefa
+Initial stage only2016/2018, separate final permission subsequently given.
+W=26 confirmed by owner-agent;33 coefficient slots maximum.

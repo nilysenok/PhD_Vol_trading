@@ -1,0 +1,2 @@
+PASS85 S02 SHA,5 S01 SHA;27unique panels/752043values;9 CHANNELS repeat logs identical
+PASS45cut COEF keys/masks/cube/counts; independent KKT on all 18360 models;max beta gap 1.0362544156095055e-13 max pg {'pg_own': 9.992007221626409e-14, 'pg_author': 1.0625278434872598e-11}

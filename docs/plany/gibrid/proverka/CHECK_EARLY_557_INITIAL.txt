@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug557.py", line 241, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--early-approved',action='store_true');args=parser.parse_args();EARLY_APPROVED=args.early_approved;early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug557.py", line 222, in early
+    raw=read_raw(f'{year}-12-31');p=pairs(raw)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug557.py", line 130, in pairs
+    def pairs(raw):return append(raw,earlier.old.pairs(raw))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug557.py", line 106, in append
+    cal=calendar_features(axis,h,pd.DatetimeIndex(query.unique()).sort_values()).reindex(query).reset_index(drop=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug557.py", line 33, in calendar_features
+    assert h in H
+AssertionError

@@ -1,0 +1,11 @@
+test_attach_calendar_independent_of_future_target (__main__.Checks) ... ok
+test_calendar_brute_and_future (__main__.Checks) ... ok
+test_daily_boundaries_and_partial_grid (__main__.Checks) ... ok
+test_drift_common_prices_and_prefix (__main__.Checks) ... ok
+test_fit_only_mature_and_future_query_target_is_unused (__main__.Checks) ... ok
+test_training_duplicates_and_KKT (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.826s
+
+OK

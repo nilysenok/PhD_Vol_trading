@@ -1,0 +1,8 @@
+PASS validation 162 max 4.829470157119431e-15
+PASS162 D controls retained against previous independent555
+PASS diagnostics 306 max 0
+PASS decomposition 30 max 3.3306690738754696e-16
+PASS calendar 102 max 0.0
+PASS mechanism 72 max 2.0816681711721685e-17
+PASS COEF structural masks 5304 active 5304 max_beta_gap 1.0362544156095055e-13
+PASS independent early K560 comparisons only; no final results opened

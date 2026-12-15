@@ -1,0 +1,47 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'full_bez2022'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 786, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'full_bez2022'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3239, in _get_loc_level
+    return (self._engine.get_loc(key), None)
+  File "pandas/_libs/index.pyx", line 789, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('full_bez2022', 5)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet557.py", line 21, in <module>
+    for h in (5,22):assert total.loc[('full_bez2022',h)]>0
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1185, in __getitem__
+    return self._getitem_tuple(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1369, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1058, in _getitem_lowerdim
+    return cast(_LocIndexer, self)._handle_lowerdim_multi_index_axis0(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1395, in _handle_lowerdim_multi_index_axis0
+    raise ek
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1389, in _handle_lowerdim_multi_index_axis0
+    return self._get_label(tup, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1382, in _get_label
+    return self.obj.xs(label, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4315, in xs
+    loc, new_index = index._get_loc_level(key, level=0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3241, in _get_loc_level
+    raise KeyError(key) from err
+KeyError: ('full_bez2022', 5)

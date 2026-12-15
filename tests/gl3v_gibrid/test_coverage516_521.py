@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 
-@pytest.mark.parametrize('n',range(516,557))
+@pytest.mark.parametrize('n',range(516,560))
 def test_unique_panels(n):
     base = Path(__file__).resolve().parents[2]/'docs/plany/gibrid'
     folder = 'g006/checks/k517' if n==517 else 'proverka'

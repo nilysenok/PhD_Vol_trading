@@ -1,0 +1,18 @@
+test_attach_calendar_independent_of_future_target (__main__.Checks) ... ok
+test_calendar_brute_and_future (__main__.Checks) ... ok
+test_daily_boundaries_and_partial_grid (__main__.Checks) ... ok
+test_drift_common_prices_and_prefix (__main__.Checks) ... FAIL
+test_training_duplicates_and_KKT (__main__.Checks) ... ok
+
+======================================================================
+FAIL: test_drift_common_prices_and_prefix (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug557.py", line 52, in test_drift_common_prices_and_prefix
+    zero=m.drift(raw,[pd.Timestamp('2022-03-15')]);self.assertTrue(zero.a.eq(0).all())
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.416s
+
+FAILED (failures=1)
