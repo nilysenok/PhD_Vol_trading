@@ -1,0 +1,15 @@
+independent561 full 1 26 excesses
+independent561 full 5 81 excesses
+independent561 full 22 141 excesses
+independent561 T2019 1 141 excesses
+independent561 T2019 5 141 excesses
+independent561 T2019 22 141 excesses
+independent561 extended 1 168 excesses
+independent561 extended 5 228 excesses
+independent561 extended 22 288 excesses
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug561.py", line 236, in <module>
+    for h in H:
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug561.py", line 219, in audit_final
+    return out
+ValueError: independent pass exceeds threshold

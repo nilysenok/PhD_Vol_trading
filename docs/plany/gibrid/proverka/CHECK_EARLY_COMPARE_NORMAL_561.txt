@@ -1,0 +1,6 @@
+PASS validation 162 max 5.329070518200751e-15
+PASS unbounded 162 max 9.769962616701378e-15
+PASS decomposition 30 max 1.3322676295501878e-15
+PASS diagnostics 306 max 2.3037127760972e-15
+COEF 5964 max 7.993605777301127e-15 strict exceedances 0
+PASS independent criteria admission0/9; down/up sums excluded here, retained separate FAIL audit

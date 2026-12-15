@@ -1,0 +1,28 @@
+PASS validation 162 max 3.4638958368304884e-14
+PASS unbounded 162 max 3.6415315207705135e-14
+PASS decomposition 30 max 1.3100631690576847e-14
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 53, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 23, in main
+    compare('diagnostics',['branch','h','ticker','k'],{'active':'available','available':'eligible','changed':'changed_v','changed_i':'changed','floor_P':'floor_p','floor_V':'floor_v','floor_T':'floor_t'})
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 16, in compare
+    np.testing.assert_allclose(a[ok],b[ok],rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 8 / 306 (2.61%)
+Max absolute difference among violations: 8.75264305e-11
+Max relative difference among violations: 1.0923759e-11
+ ACTUAL: array([ 5.268983e-03,  2.201900e-01, -2.509499e-01, -4.621617e-02,
+       -5.639774e-02, -1.766980e-01, -3.585831e-01, -2.196265e-01,
+        1.527940e+00,  6.709050e+00,  5.820756e+00,  7.900952e-01,...
+ DESIRED: array([ 5.268983e-03,  2.201900e-01, -2.509499e-01, -4.621617e-02,
+       -5.639774e-02, -1.766980e-01, -3.585831e-01, -2.196265e-01,
+        1.527940e+00,  6.709050e+00,  5.820756e+00,  7.900952e-01,...

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 48, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 21, in main
+    for name in ['validation','unbounded']:compare(name,KEY)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare561.py", line 16, in compare
+    np.testing.assert_allclose(a[ok],b[ok],rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 54 / 162 (33.3%)
+Max absolute difference among violations: 0.95913926
+Max relative difference among violations: 0.60110464
+ ACTUAL: array([1.718984, 1.615988, 1.516764, 2.828939, 2.428697, 3.388606,
+       2.61205 , 2.069343, 2.200272, 2.440567, 3.110036, 3.871137,
+       2.491606, 2.64509 , 4.537785, 1.296206, 1.322588, 1.344012,...
+ DESIRED: array([1.543721, 1.615988, 1.516764, 2.644411, 2.428697, 3.388606,
+       1.933508, 2.069343, 2.200272, 1.996962, 3.110036, 3.871137,
+       2.298907, 2.64509 , 4.537785, 1.453093, 1.322588, 1.344012,...

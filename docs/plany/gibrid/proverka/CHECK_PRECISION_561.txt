@@ -1,0 +1,3 @@
+PRECISION561 full
+PRECISION561 T2019
+Registered sums 612 original exceeds 21 fixed beta still exceeds 0 max arithmetic 3.019806626980426e-14 max beta effect 8.957989905411523e-11 max fixed beta delta 4.547473508864641e-12
