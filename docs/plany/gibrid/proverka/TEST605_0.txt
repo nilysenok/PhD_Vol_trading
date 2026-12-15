@@ -1,0 +1,81 @@
+test_equal (__main__.Bridge) ... FAIL
+test_margin (__main__.Bridge) ... FAIL
+test_shape (__main__.Bridge) ... ok
+test_w (__main__.Bridge) ... FAIL
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_break (test602.Odds) ... ok
+test_flags (test602.Odds) ... ok
+test_identity (test602.Odds) ... ok
+test_integer (test602.Odds) ... ok
+test_peers (test602.Odds) ... ok
+test_solve (test602.Odds) ... ok
+test_table (test602.Odds) ... ok
+test_transfer (test602.Odds) ... ok
+test_alignment (test601.Repeat) ... ok
+test_half (test601.Repeat) ... ok
+test_identity (test601.Repeat) ... ok
+test_mirror (test601.Repeat) ... ok
+test_prefix (test601.Repeat) ... ok
+test_support (test601.Repeat) ... ok
+test_zeros (test601.Repeat) ... ok
+test_actual_ratio (test603.Severity) ... ok
+test_bound (test603.Severity) ... ok
+test_inclusion (test603.Severity) ... ok
+test_severity (test603.Severity) ... ok
+test_unseen (test603.Severity) ... ok
+
+======================================================================
+FAIL: test_equal (__main__.Bridge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test605.py", line 11, in test_equal
+    np.testing.assert_array_equal(b[:,0],1.)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 2 (100%)
+Max absolute difference among violations: 2.22044605e-16
+Max relative difference among violations: 2.22044605e-16
+ ACTUAL: array([1., 1.])
+ DESIRED: array(1.)
+
+======================================================================
+FAIL: test_margin (__main__.Bridge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test605.py", line 17, in test_margin
+    self.assertEqual(stat['ready'],n==22)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_w (__main__.Bridge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test605.py", line 55, in test_w
+    self.assertTrue((v<np.datetime64('2015-04-01')).all())
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.229s
+
+FAILED (failures=3)
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16

@@ -1,0 +1,37 @@
+inputs_K606 rows 27846 fields 194922 cumulative errors 0
+inputs rows 27846 fields 194922 cumulative errors 0
+past_early_603 z 48906 max 1.1368683772161603e-13 fail 0
+past_early_603 rows 48906 fields 97812 cumulative errors 0
+past_early_605 z 48906 max 1.1368683772161603e-13 fail 0
+past_early_605 rows 48906 fields 97812 cumulative errors 0
+middle y 48906 max 0.0 fail 0
+middle f 48906 max 1.3877787807814457e-17 fail 0
+middle rows 48906 fields 293436 cumulative errors 0
+counts rows 13770 fields 55080 cumulative errors 0
+params q 5508 max 0.0 fail 0
+params r 5508 max 0.0 fail 0
+params l 5508 max 0.0 fail 0
+params a 5508 max 1.4432899320127035e-15 fail 0
+params b 5508 max 1.687538997430238e-14 fail 0
+params qx 5508 max 0.0 fail 0
+params rx 5508 max 0.0 fail 0
+params lx 5508 max 0.0 fail 0
+params A 5508 max 4.440892098500626e-16 fail 0
+params O 5508 max 4.440892098500626e-16 fail 0
+params T 5508 max 4.440892098500626e-16 fail 0
+params U 5508 max 1.1102230246251565e-15 fail 0
+params rows 5508 fields 110160 cumulative errors 0
+own additional empty groups 136
+groups dq 3128 max 5.551115123125783e-17 fail 0
+groups rows 3128 fields 6256 cumulative errors 0
+gains gain 162 max 2.4069288229178198e-17 fail 0
+gains linear 162 max 5.854691731421724e-17 fail 0
+gains logpart 162 max 6.635317295611287e-17 fail 0
+gains pos 162 max 2.0816681711721685e-17 fail 0
+gains neg 162 max 2.42861286636753e-17 fail 0
+gains best_s 162 max 1.6696713456276768e-17 fail 0
+gains best_v 162 max 1.6696713456276768e-17 fail 0
+gains cost 162 max 1.5612511283791264e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+PASS
