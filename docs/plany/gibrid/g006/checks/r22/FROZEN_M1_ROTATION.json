@@ -1,0 +1,14 @@
+{
+  "status": "PASS_M1_SYNTHETIC_52",
+  "rotation_contract_sha256": "7665d131afc33ee33750efbcf5d9867693607cfad66d4183ff1def012f38d7ca",
+  "files": {
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "test_part03.py": "f0d21b92a9a816e63cee8f3eba1eb4a29b36419c2010ac33cba9c4eac558d199",
+    "POLICIES_PRE_ROTATION.txt": "2b743b35b6a560d366fc5b77a89180512dd159525b58971eb1d98920d14fefa0",
+    "TEST_PART03_PRE_ROTATION.txt": "89616e6051275670a78dd3e65fb0affe62a433c9102dc658e6e1cec914f2b168",
+    "M1_TEST_11_ROTATION.txt": "15fdd40970311889b5708809852750420cf653e0f4a56be83d73b7648e1259ee",
+    "M1_ROTATION_ADDENDUM.md": "42dd3942a4d9a68062b4c34551ef6761f212d5fe98de26a8c5c1260eb3518c36"
+  },
+  "history_S": false,
+  "evaluation_E": false
+}

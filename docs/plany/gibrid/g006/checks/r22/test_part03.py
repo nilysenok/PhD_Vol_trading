@@ -72,3 +72,14 @@ class MoreM1(unittest.TestCase):
         self.assertIsNone(empty['pi'])
         self.assertFalse(zero['empty'])
         self.assertEqual(zero['pi'], [.5] * 17)
+
+    def test_52_rotation_registered_direction(self):
+        args = test_part02.M1().synthetic_menu()
+        menu, _ = policies.issue_menu(*args, {'D': True, 'U': True, 'S': False})
+        b, x, mu, errors = args[:4]
+        d = [state.error_signals(row)['D'] for row in errors]
+        u = [state.error_signals(row)['U'] for row in errors]
+        expected_d = num.issue(b, x, mu, build_z(d[-1:] + d[:-1]))
+        expected_u = num.issue(b, x, mu, build_z(u[-1:] + u[:-1]))
+        self.assertEqual(menu['DC'], expected_d['pi'])
+        self.assertEqual(menu['UC'], expected_u['pi'])

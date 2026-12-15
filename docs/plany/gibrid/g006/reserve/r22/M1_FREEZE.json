@@ -1,0 +1,30 @@
+{
+  "stage": "M1 frozen before S contour",
+  "history_read": false,
+  "files": {
+    "M0.json": "80d48a153a6450ea1fee87a245e7af132a3aecb0d35f8f23e890f885654180a9",
+    "M0.md": "c7a8aba2a993880c93a2d0e1e6bc3ccb7d7650e2b8a8866dbc577d4c2c429546",
+    "FIRST_STOP.md": "2d1fb81b3b4eedd343c6f6c8eb9924d92c28d7194661e6a2b20c91deafcfdcc8",
+    "INITIAL_CODE_01.json.gz": "a10860b1d9fff71eaab86d0fcf4894c208595a1d3080242f10a0f4fd6b8c25ed",
+    "M1.json": "4ecd6436904cffc01d75df4ad9ce7a21bb4b6838d0786b5640540f2d3b5d55fb",
+    "M1_FINAL.json": "13d8ef23851e4f31863ef850f05b86c5a2ced81badd0d52a8801abdeefbc4fbb",
+    "M1_NUMERICAL_PROTOCOL.md": "138605d341c1a834a229122f464aebe40ab4a981e997779e5900f4ee669f886c",
+    "SCHEMAS.json": "b357b4c0415bfeab4673aed626c9cd5e1ad9625878706f1091ef66ab21756c72",
+    "SCHEMAS_A.json": "f63bad10a4e2d1f0337f909afd31fed2100b96db875cfee9a5545b31db394753",
+    "SYNTHETIC_CERTIFICATE.json": "1c1d77331ae9c23ee088d1ab8048c639481fc2d19e690265715ecf18ad09e044",
+    "POSTHOC_SYNTHETIC_CERTIFICATE.json": "ae5e0b90b9314acba472d26a9f75c9ca5f8a843f067d6a3023dabc6c7122e116",
+    "protocol.py": "181b5cb208457c3f28cdd0a7c61aeff2be11b8d9f292df9d4f6631b7093f9f99",
+    "posthoc.py": "f83d0b095647e7c4cf182e13b6e4817562eccefb8914d8d61dbae3d4dc1041df",
+    "real.py": "0f5f0eab6d4f5fbd36aaa00f21e28b0b053c626aff61bb66847a43332dcaa5d2",
+    "model.py": "2d9099f5d190a844dca865a5955b2dfc3ddd7b00d22217044b27467d9606a8e2",
+    "projection.py": "52040f1b45f56912d2e6bba1869c8901c7630032e06bd102cbfcc495c420cf17",
+    "test_clock.py": "a0d269a586827ea721574a9af98391ca151126b33df5c05a49a18fcf59e26662",
+    "test_math.py": "a159ad1e4d4d0fb8ef380730202c9de8a790c74bb77e80e291604ead795f4876",
+    "M1_SYNTHETIC_01.txt": "8db6dffdb29de4e94085edf0f5950f3e035b7146046192d9adbd9b8e3e9cc339",
+    "M1_SYNTHETIC_02.txt": "9efd520f4bece3f0692162b794a3ffd9756ca4df126396b71b03deeeafd2a0f8",
+    "M1_SYNTHETIC_03.txt": "f276b9e2db9ca1d93ed6a4ae1edf331dffbafb38837a5bf75f690242ccf1c480",
+    "M1_SYNTHETIC_04.txt": "bf4059f115125caaddd296c416b57e9d47a4b36c35c7e93891d5cbb1b7d20a3f",
+    "M1_SYNTHETIC_05.txt": "bf4059f115125caaddd296c416b57e9d47a4b36c35c7e93891d5cbb1b7d20a3f",
+    "M1_SYNTHETIC_06_POST.txt": "ab45badd8966785bbe0b9af33a4f40a7205c47fab334ca5f9b40a4689fdb897c"
+  }
+}

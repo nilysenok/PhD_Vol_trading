@@ -32,7 +32,7 @@ def issue_menu(b, x, mu, errors, market_input, centers, betas, ready):
                 value.append((1 + d0 / (1 + abs(d0))) / 2)
             return value
         produce('C', coarse)
-        produce('DC', raw(z[1:] + z[:1]))
+        produce('DC', raw(z[-1:] + z[:-1]))
         result['DN'] = d['pi_N']
     else:
         result.update({name: [.5] * n for name in ['D', 'C', 'DC', 'DN']})
@@ -45,7 +45,7 @@ def issue_menu(b, x, mu, errors, market_input, centers, betas, ready):
                     (2 * (1 + ctx.sqrt(interval(signal['variance']))))
                     for row, signal in zip(errors, signals)]
         produce('UV', variance_only)
-        produce('UC', raw(z[1:] + z[:1]))
+        produce('UC', raw(z[-1:] + z[:-1]))
         result['UN'] = u['pi_N']
     else:
         result.update({name: [.5] * n for name in ['U', 'UP', 'UV', 'UC', 'UN']})

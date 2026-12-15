@@ -1,0 +1,57 @@
+test_01_exact_span_and_rank (test_part01.M1) ... ok
+test_02_constant_mu_dependency (test_part01.M1) ... ok
+test_03_identical_price_ratios (test_part01.M1) ... ok
+test_04_equal_experts (test_part01.M1) ... ok
+test_05_constant_signal (test_part01.M1) ... ok
+test_06_posthoc_weighted_projection (test_part01.M1) ... ok
+test_07_rounding_requires_certificate (test_part01.M1) ... ok
+test_08_calendar_target_and_holiday (test_part01.M1) ... ok
+test_09_physical_prefix_and_future (test_part01.M1) ... ok
+test_10_exact_ewma_and_invalid_positions (test_part01.M1) ... ok
+test_11_dedup_and_zeros (test_part01.M1) ... ok
+test_12_pair_order_not_mean_variance (test_part01.M1) ... ok
+test_13_market_same_mean_different_shape (test_part01.M1) ... ok
+test_14_masks_and_measures (test_part01.M1) ... ok
+test_15_u_changes_direction (test_part01.M1) ... ok
+test_16_lottery_not_mean_price (test_part01.M1) ... ok
+test_17_exact_log_dependence (test_part01.M1) ... ok
+test_18_refinement_and_half_even (test_part01.M1) ... ok
+test_19_stop_after_768 (test_part01.M1) ... ok
+test_20_zero_signal_and_saved_complement (test_part01.M1) ... ok
+test_21_repeated_reveal (test_part01.M1) ... ok
+test_22_coarse_fit_and_saved_mu (test_part02.M1) ... ok
+test_23_coarse_cold_and_zero (test_part02.M1) ... ok
+test_24_fit_boundary_and_duplicates (test_part02.M1) ... ok
+test_25_fit_physical_prefix (test_part02.M1) ... ok
+test_26_loading_exact_and_constant (test_part02.M1) ... ok
+test_27_recipient_exclusion_and_eight (test_part02.M1) ... ok
+test_28_full_rank_zero_projector (test_part02.M1) ... ok
+test_29_uv_bound (test_part02.M1) ... ok
+test_30_scaled_original_balances (test_part02.M1) ... ok
+test_31_january_target_unreachable (test_part02.M1) ... ok
+test_32_menu_complete_and_ready_flags (test_part02.M1) ... ok
+test_33_full_synthetic_issue (test_part02.M1) ... ok
+test_34_no_fine_read_when_cold (test_part02.M1) ... ok
+test_35_u_fine_permutation_preserves_coarse (test_part02.M1) ... ok
+test_36_form_fine_preserves_mean_and_fixed (test_part02.M1) ... ok
+test_37_break_only_input_not_new_target_filter (test_part02.M1) ... ok
+test_38_d_sign_coarse_compatible (test_part02.M1) ... ok
+test_39_unique_date_guard (test_part02.M1) ... ok
+test_40_mask_breaks_live_balance (test_part02.M1) ... ok
+test_41_n_complement_rounding_recorded (test_part02.M1) ... ok
+test_42_nonfinite_interval_rejected (test_part02.M1) ... ok
+test_43_overflow_rounding_stops (test_part02.M1) ... ok
+test_44_direct_gram_crosscheck (test_part02.M1) ... ok
+test_45_all_block_edges_prefix (test_part03.MoreM1) ... ok
+test_46_exclusive_source_block_and_cut (test_part03.MoreM1) ... ok
+test_47_real_log_price_identity (test_part03.MoreM1) ... ok
+test_48_zero_and_missing_not_same_measure (test_part03.MoreM1) ... ok
+test_49_silent_input_source_forbidden (test_part03.MoreM1) ... ok
+test_50_posthoc_ideal_not_saved (test_part03.MoreM1) ... ok
+test_51_empty_posthoc_not_zero_direction (test_part03.MoreM1) ... ok
+test_52_rotation_registered_direction (test_part03.MoreM1) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 2.349s
+
+OK
