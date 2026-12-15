@@ -1,0 +1,7 @@
+{
+  "old_account_snapshot_matches_initial": true,
+  "changed_since_first_lock": [
+    "account_r17.py"
+  ],
+  "explanation": "Exact balanced sum and new registered-source diagnostics/comparison files; fitting and feature kernels unchanged"
+}
