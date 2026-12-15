@@ -1,0 +1,11 @@
+....                                                                     [100%]
+4 passed in 0.32s
+full 1
+full 5
+full 22
+T2019 1
+T2019 5
+T2019 22
+clock 54 6470c28f03905714284fd20fe97b02917e668b5a568a0f30301c44a38e7ce569
+moment 162 c9354aa6700b00956b976a85326ab3926ecd915be1838907af2b69de884cc21b
+gate 18 faad1d527567850387911673c7c549f574f3f198ff2309ed00e975203896ba95
