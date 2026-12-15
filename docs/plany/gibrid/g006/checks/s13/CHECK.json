@@ -1,0 +1,17 @@
+{
+  "slots": 24,
+  "pdf_sha": 16,
+  "status_counts": {
+    "date_unconfirmed": 10,
+    "dated": 1,
+    "title_unconfirmed": 1,
+    "quarter_unconfirmed": 4,
+    "404": 1,
+    "ConnectionError": 1,
+    "not_checked": 6
+  },
+  "no_publication_admission": true,
+  "input_sha256": "dc1cfe49270eff6aeef8343ddf5f72c46bb0970a61781b256bbd3e0010bc3980",
+  "repeat": "2_metadata_rows_match",
+  "remaining_pdf_not_independently_parsed": 14
+}
