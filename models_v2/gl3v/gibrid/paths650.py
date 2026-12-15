@@ -112,8 +112,13 @@ def apply(a,weights,x,mark):
     w = weights[0]
     out[:,:,0,1] = act(w[4])
     out[:,:,1,1] = act(w[5])
-    out[:,:,2,1] = x*np.einsum('ij,tij->ti',w[2,np.arange(d)[:,None],donors],
-                                mark[:,np.roll(donors,-1,axis=1)])
+    # The stride of a mixed advanced index depends on the number of dates.
+    # Accumulate in fixed donor order even when evaluating a single prefix.
+    shifted = np.zeros_like(x)
+    for k in range(d-1):
+        contribution = w[2,np.arange(d),donors[:,k]]
+        shifted += contribution*mark[:,donors[:,(k+1)%(d-1)]]
+    out[:,:,2,1] = x*shifted
     out[:,:,:,2] = ((x.sum(axis=1,keepdims=True)-x)/(d-1))[:,:,None]
     out[:,:,0,3] = act(a-np.diag(np.diag(a)))
     out[:,:,1,3] = out[:,:,0,0]
