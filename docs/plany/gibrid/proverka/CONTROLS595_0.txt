@@ -1,0 +1,3 @@
+six exact sorted median controls 183072
+chronology, strict sizes, assignments incl. last day and precise floor PASS 4590
+bounds 130 ready 4540 nearest 0.00026004490913812683

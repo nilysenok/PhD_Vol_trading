@@ -1,0 +1,27 @@
+{'branch': 'full', 'block': '2015Q1'}
+{'branch': 'full', 'block': '2015Q2'}
+{'branch': 'full', 'block': '2015Q3'}
+{'branch': 'full', 'block': '2015Q4'}
+{'branch': 'full', 'block': '2016'}
+{'branch': 'T2019', 'block': '2015Q1'}
+{'branch': 'T2019', 'block': '2015Q2'}
+{'branch': 'T2019', 'block': '2015Q3'}
+{'branch': 'T2019', 'block': '2015Q4'}
+{'branch': 'T2019', 'block': '2016Q1'}
+{'branch': 'T2019', 'block': '2016Q2'}
+{'branch': 'T2019', 'block': '2016Q3'}
+{'branch': 'T2019', 'block': '2016Q4'}
+{'branch': 'T2019', 'block': '2017Q1'}
+{'branch': 'T2019', 'block': '2017Q2'}
+{'branch': 'T2019', 'block': '2017Q3'}
+{'branch': 'T2019', 'block': '2017Q4'}
+{'branch': 'T2019', 'block': '2018'}
+freeze 594
+counts 9180
+params 4590
+paths 30512
+raw 30512
+prior 19204
+bars 34
+input 34
+PASS 36 truncated S01 prefixes, 612 feature edges, 4 repeated blocks

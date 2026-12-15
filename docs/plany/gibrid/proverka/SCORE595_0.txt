@@ -1,0 +1,23 @@
+SHA equal to prior K595 54
+minimum distance to threshold 0.00026004490913812683
+B and XP worst vs K595 1.0408340855860843e-17
+branch  h signal  wins  outer  names  passed
+ T2019  1      E     0  False      3   False
+ T2019  1      R     0  False      3   False
+ T2019  1      T     0  False      2   False
+ T2019  5      E     2  False      5   False
+ T2019  5      R     2  False      3   False
+ T2019  5      T     0  False      4   False
+ T2019 22      E     0  False      8   False
+ T2019 22      R     0  False      3   False
+ T2019 22      T     0  False      5   False
+  full  1      E     0  False      9   False
+  full  1      R     0  False      5   False
+  full  1      T     0  False      7   False
+  full  5      E     1  False     10   False
+  full  5      R     0   True      9   False
+  full  5      T     0  False     11   False
+  full 22      E     0  False     11   False
+  full 22      R     0   True     12   False
+  full 22      T     0  False     10   False
+PASS 594 SHA, metrics and K595 controls

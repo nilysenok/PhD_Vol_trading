@@ -1,0 +1,34 @@
+prior primary SHA same 108 of 108
+prediction 594 847110 2.2551405187698492e-17 6.880875459969455e-05 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.734723475976807e-17), 'E': np.float64(2.0816681711721685e-17), 'ED': np.float64(1.6479873021779667e-17), 'EF': np.float64(2.2551405187698492e-17), 'R': np.float64(1.3877787807814457e-17), 'RD': np.float64(1.5612511283791264e-17), 'RF': np.float64(2.2551405187698492e-17), 'T': np.float64(1.734723475976807e-17), 'TD': np.float64(1.3010426069826053e-17), 'TF': np.float64(2.2551405187698492e-17)}
+ledger loss 594 max 3.885780586188048e-16 fail 0
+ledger rmse 594 max 3.2526065174565133e-19 fail 0
+ledger mae 594 max 4.336808689942018e-19 fail 0
+ledger rows 594 fields 3564 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 88
+groups dq 2024 max 1.5265566588595902e-16 fail 0
+groups rows 2024 fields 4048 cumulative errors 0
+params sumz 4590 max 1.6370904631912708e-11 fail 0
+params t 4590 max 3.268496584496461e-13 fail 0
+params shape 4590 max 4.760636329592671e-13 fail 0
+params r 4590 max 6.661338147750939e-15 fail 0
+params power 4590 max 6.252776074688882e-13 fail 0
+params adjusted 4590 max 3.552713678800501e-14 fail 0
+params high 4590 max 1.5006662579253316e-11 fail 0
+params share 4590 max 1.609823385706477e-15 fail 0
+params rows 4590 fields 50490 cumulative errors 0
+prior a 19204 max 7.105427357601002e-15 fail 0
+prior V 19204 max 4.440892098500626e-16 fail 0
+prior F 19204 max 2.7755575615628914e-17 fail 0
+prior r 19204 max 1.2789769243681803e-13 fail 0
+prior Z 19204 max 1.5006662579253316e-11 fail 0
+prior rows 19204 fields 96020 cumulative errors 0
+paths x0 30512 max 0.0 fail 0
+paths x1 30512 max 0.0 fail 0
+paths x2 30512 max 0.0 fail 0
+paths x3 30512 max 0.0 fail 0
+paths x4 30512 max 0.0 fail 0
+paths x5 30512 max 0.0 fail 0
+paths rows 30512 fields 457680 cumulative errors 0
+counts rows 9180 fields 18360 cumulative errors 0
+PASS

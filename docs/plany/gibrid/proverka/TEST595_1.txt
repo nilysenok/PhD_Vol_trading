@@ -1,0 +1,37 @@
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_causality (__main__.Features) ... ok
+test_control_only_unavailable (__main__.Features) ... ok
+test_gap (__main__.Features) ... ok
+test_median (__main__.Features) ... ok
+test_permutation (__main__.Features) ... ok
+test_ties (__main__.Features) ... ok
+test_timing (__main__.Features) ... ok
+test_exp (test594.Gamma) ... ok
+test_gamma_quadrature (test594.Gamma) ... ok
+test_gn (test594.Gamma) ... ok
+test_regularize (test594.Gamma) ... ok
+test_carry (__main__.Priors) ... ok
+test_floor (__main__.Priors) ... ok
+test_moment (__main__.Priors) ... ok
+test_prior (__main__.Priors) ... ok
+test_support (__main__.Priors) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.158s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16
+Gamma direct errors 7.632783294297951e-16 8.049116928532385e-16
+Gamma direct errors 2.7755575615628914e-17 2.220446049250313e-16
+Gamma direct errors 0.0 2.7755575615628914e-17
