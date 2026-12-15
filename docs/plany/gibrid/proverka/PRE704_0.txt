@@ -1,0 +1,36 @@
+STOP704.md: OK
+TEST704_0.txt: OK
+TEST704_1.txt: OK
+THEORY704.md: OK
+WHY704.txt: OK
+core704.py: OK
+pre704.initial: OK
+pre704.py: OK
+test704.initial: OK
+test704.py: OK
+{'branch': 'full', 'block': '2015Q1'}
+{'branch': 'full', 'block': '2015Q2'}
+{'branch': 'full', 'block': '2015Q3'}
+{'branch': 'full', 'block': '2015Q4'}
+{'branch': 'full', 'block': '2016'}
+{'branch': 'T2019', 'block': '2015Q1'}
+{'branch': 'T2019', 'block': '2015Q2'}
+{'branch': 'T2019', 'block': '2015Q3'}
+{'branch': 'T2019', 'block': '2015Q4'}
+{'branch': 'T2019', 'block': '2016Q1'}
+{'branch': 'T2019', 'block': '2016Q2'}
+{'branch': 'T2019', 'block': '2016Q3'}
+{'branch': 'T2019', 'block': '2016Q4'}
+{'branch': 'T2019', 'block': '2017Q1'}
+{'branch': 'T2019', 'block': '2017Q2'}
+{'branch': 'T2019', 'block': '2017Q3'}
+{'branch': 'T2019', 'block': '2017Q4'}
+{'branch': 'T2019', 'block': '2018'}
+PASS XP 54 codes 306
+{'branch': 'full', 'h': 1, 'n': 4, 'wins': 2, 'outer': 1, 'passed': 0}
+{'branch': 'full', 'h': 5, 'n': 4, 'wins': 3, 'outer': 1, 'passed': 1}
+{'branch': 'full', 'h': 22, 'n': 4, 'wins': 3, 'outer': 1, 'passed': 1}
+{'branch': 'T2019', 'h': 1, 'n': 12, 'wins': 10, 'outer': 1, 'passed': 1}
+{'branch': 'T2019', 'h': 5, 'n': 12, 'wins': 11, 'outer': 1, 'passed': 1}
+{'branch': 'T2019', 'h': 22, 'n': 12, 'wins': 11, 'outer': 1, 'passed': 1}
+PASS 918

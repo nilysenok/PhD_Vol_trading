@@ -1,0 +1,20 @@
+test_limit (__main__.Extra) ... ok
+test_synthetic_branches (__main__.Extra) ... FAIL
+test_toy (__main__.Extra) ... ok
+test_alignment (test703.Test) ... ok
+test_bands (test703.Test) ... ok
+test_limits (test703.Test) ... ok
+test_whole (test703.Test) ... ok
+
+======================================================================
+FAIL: test_synthetic_branches (__main__.Extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test704.py", line 57, in test_synthetic_branches
+    assert all(r['passed'] for r in gate(rows))
+AssertionError
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.387s
+
+FAILED (failures=1)
