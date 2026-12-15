@@ -1,0 +1,25 @@
+{
+  "synthetic_only": true,
+  "seed": 564563,
+  "rows": 4284,
+  "actions": 1053,
+  "cells": 4511052,
+  "block": 16,
+  "work_bits": 128,
+  "q_bits": 96,
+  "terms": 41,
+  "loss_seconds": 44.02522795400002,
+  "group_seconds": 0.6035715390000057,
+  "aggregate_seconds": 0.2876667909999995,
+  "total_seconds": 45.107054749999996,
+  "cells_per_second": 102465.1594016366,
+  "max_width_integer_quanta": 1,
+  "bit_upper_relation": "certified",
+  "CM_CZ_intersection": true,
+  "context_counts": {
+    "H": 68,
+    "M": 136,
+    "Z": 272
+  },
+  "numpy": "2.0.2"
+}

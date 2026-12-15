@@ -1,0 +1,1 @@
+PASS 4284 persisted label sign certificates; all valid Z proofs use strict-positive lower or nonpositive upper, no epsilon

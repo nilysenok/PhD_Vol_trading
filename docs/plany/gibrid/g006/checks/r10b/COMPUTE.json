@@ -1,0 +1,13 @@
+{
+  "status": "INDEPENDENT_COMPUTED_PENDING_PRIMARY_COMPARISON",
+  "rows": 4284,
+  "actions": 1053,
+  "cells": 4511052,
+  "work": 128,
+  "q": 96,
+  "labels": 4284,
+  "physical_prefixes": 68,
+  "byte_sha": "66571fc5c54d60c2516a42f22d13de8a740b6e213b8ee0b2f2514bf73a1b96bd",
+  "bit_inequality": "certified",
+  "seconds": 48.878249000000004
+}

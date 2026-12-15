@@ -1,0 +1,5 @@
+date,d_ours,reason_ours,Z_ours,M_ours,ticker,quarter_ours,d_primary,reason_primary,Z_primary,M_primary,quarter_primary
+2019-05-03,2019-05-02,no_late,0,1,OGKB,2,2019-05-02,ok,0,0,2
+2019-05-06,2019-05-03,no_late,0,1,OGKB,2,2019-05-03,ok,0,0,2
+2019-04-22,2019-04-19,no_late,0,1,PHOR,2,2019-04-19,ok,0,0,2
+2019-09-20,2019-09-19,no_late,0,1,PHOR,3,2019-09-19,ok,0,0,3

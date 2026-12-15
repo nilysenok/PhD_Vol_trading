@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "labels": 4284,
+  "physical_prefixes": 68,
+  "cell_counts": {
+    "cells": 219,
+    "action_intervals": 230607,
+    "contained": 230607,
+    "disjoint": 0,
+    "unresolved": 0
+  },
+  "all_parent_sums_exact": true,
+  "all_witnesses_valid": true,
+  "bounds": 6,
+  "source_endpoints_independently_certified": true,
+  "target_status": {
+    "C_H": "empirical_upper_witness",
+    "C_M": "empirical_upper_witness",
+    "C_Z": "empirical_upper_witness"
+  },
+  "no_primary_code_read": true,
+  "outputs": {
+    "printed_bounds_outward": 12,
+    "registry_attempts": 1,
+    "registry_pairs": 1,
+    "registry_numbers": 12,
+    "forecast_input_records": 1053,
+    "bar_input_records": 17,
+    "artifact_hashes": 8,
+    "implementation_hashes_not_read": 7
+  }
+}

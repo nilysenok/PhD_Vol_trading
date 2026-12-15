@@ -1,0 +1,17 @@
+{"synthetic_only": true, "columns": 16, "cells": 4096, "elapsed": 0.034980042}
+{"synthetic_only": true, "columns": 32, "cells": 8192, "elapsed": 0.07639579199999999}
+{"synthetic_only": true, "columns": 48, "cells": 12288, "elapsed": 0.11172275000000001}
+{"synthetic_only": true, "columns": 64, "cells": 16384, "elapsed": 0.146542542}
+{"synthetic_only": true, "columns": 80, "cells": 20480, "elapsed": 0.181457334}
+{"synthetic_only": true, "columns": 96, "cells": 24576, "elapsed": 0.21600262499999998}
+{"synthetic_only": true, "columns": 112, "cells": 28672, "elapsed": 0.250485167}
+{"synthetic_only": true, "columns": 128, "cells": 32768, "elapsed": 0.284907625}
+{"synthetic_only": true, "columns": 144, "cells": 36864, "elapsed": 0.31933812500000003}
+{"synthetic_only": true, "columns": 160, "cells": 40960, "elapsed": 0.354475709}
+{"synthetic_only": true, "columns": 176, "cells": 45056, "elapsed": 0.38970475000000004}
+{"synthetic_only": true, "columns": 192, "cells": 49152, "elapsed": 0.424713417}
+{"synthetic_only": true, "columns": 208, "cells": 53248, "elapsed": 0.45966425}
+{"synthetic_only": true, "columns": 224, "cells": 57344, "elapsed": 0.494518542}
+{"synthetic_only": true, "columns": 240, "cells": 61440, "elapsed": 0.5293025}
+{"synthetic_only": true, "columns": 256, "cells": 65536, "elapsed": 0.5643318749999999}
+{"synthetic_only": true, "seed": 564563, "rows": 256, "actions": 256, "cells": 65536, "block": 16, "work_bits": 128, "q_bits": 96, "terms": 41, "loss_seconds": 0.546294251, "group_seconds": 0.00794770800000004, "aggregate_seconds": 0.06259204200000001, "total_seconds": 0.626963167, "cells_per_second": 119964.65252935639, "max_width_integer_quanta": 1, "bit_upper_relation": "certified", "CM_CZ_intersection": true, "context_counts": {"H": 68, "M": 136, "Z": 272}, "numpy": "2.0.2"}
