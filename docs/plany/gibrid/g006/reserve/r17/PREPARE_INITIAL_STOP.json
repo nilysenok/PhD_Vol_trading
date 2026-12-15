@@ -1,0 +1,9 @@
+{
+  "stage": "prepare",
+  "reason": "ModuleNotFoundError models_v2",
+  "predictions": 0,
+  "new_losses": 0,
+  "first_prefix_normalized_verified": true,
+  "repair": "PYTHONPATH repository root; no numerical code changes",
+  "saved_directory": "out_initial_loader_stop"
+}

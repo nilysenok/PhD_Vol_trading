@@ -1,0 +1,177 @@
+{
+  "status": "PASS_PREPARE_ONLY",
+  "query_rows": 25670,
+  "policy_values": 154020,
+  "frozen_vectors": 162,
+  "coefficient_rows": 306,
+  "prefix_replays": 36,
+  "new_losses": 0,
+  "full_openings": 0,
+  "test2019_openings": 0,
+  "source_code_manifest_sha": "894dae4b467972b4d6833762af02cd511848cd8c582e1679a19f9c71da2a643e",
+  "forecast_seal_sha": "f82a6116853c4e5a309335fba4ca95fb8cf2e59b90f4f95e8c245ad56ab1874e",
+  "support": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "outer": 0,
+      "ready_all": false,
+      "minimum_dates": 0,
+      "component_direct": 39,
+      "component_transitions": 53
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 25,
+      "component_direct": 64,
+      "component_transitions": 100
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 63,
+      "component_direct": 102,
+      "component_transitions": 160
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 106,
+      "component_direct": 145,
+      "component_transitions": 225
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "outer": 1,
+      "ready_all": true,
+      "minimum_dates": 147,
+      "component_direct": 186,
+      "component_transitions": 288
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "outer": 0,
+      "ready_all": false,
+      "minimum_dates": 0,
+      "component_direct": 39,
+      "component_transitions": 53
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 25,
+      "component_direct": 64,
+      "component_transitions": 100
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 63,
+      "component_direct": 102,
+      "component_transitions": 160
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 106,
+      "component_direct": 145,
+      "component_transitions": 225
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 147,
+      "component_direct": 186,
+      "component_transitions": 288
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 185,
+      "component_direct": 224,
+      "component_transitions": 348
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 223,
+      "component_direct": 262,
+      "component_transitions": 408
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 266,
+      "component_direct": 305,
+      "component_transitions": 473
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q1",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 307,
+      "component_direct": 346,
+      "component_transitions": 536
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q2",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 346,
+      "component_direct": 385,
+      "component_transitions": 597
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q3",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 384,
+      "component_direct": 423,
+      "component_transitions": 657
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q4",
+      "outer": 0,
+      "ready_all": true,
+      "minimum_dates": 426,
+      "component_direct": 465,
+      "component_transitions": 721
+    },
+    {
+      "branch": "E2018",
+      "block": "2018",
+      "outer": 1,
+      "ready_all": true,
+      "minimum_dates": 467,
+      "component_direct": 506,
+      "component_transitions": 784
+    }
+  ]
+}
