@@ -1,0 +1,13 @@
+test_branch (test691.Synthetic) ... ok
+test_cos (test691.Synthetic) ... ok
+test_duplicated (test691.Synthetic) ... ok
+test_gap (test691.Synthetic) ... ok
+test_both (__main__.Trial) ... ok
+test_fit (__main__.Trial) ... ok
+test_issue (__main__.Trial) ... ok
+test_move (__main__.Trial) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.032s
+
+OK

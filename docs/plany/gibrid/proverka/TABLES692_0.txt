@@ -1,0 +1,29 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 208
+groups dq 4784 max 6.245004513516506e-17 fail 0
+groups rows 4784 fields 9568 cumulative errors 0
+gains gain 162 max 3.608224830031759e-16 fail 0
+gains linear 162 max 1.1102230246251565e-15 fail 0
+gains logpart 162 max 6.106226635438361e-16 fail 0
+gains pos 162 max 1.8041124150158794e-16 fail 0
+gains neg 162 max 4.996003610813204e-16 fail 0
+gains best_s 162 max 6.938893903907228e-18 fail 0
+gains best_v 162 max 6.938893903907228e-18 fail 0
+gains cost 162 max 8.565197162635485e-18 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 1404 max 6.661338147750939e-16 fail 0
+ledger rmse 1404 max 7.589415207398531e-19 fail 0
+ledger mae 1404 max 8.673617379884035e-19 fail 0
+ledger rows 1404 fields 8424 cumulative errors 0
+decomposition mean_b 162 max 9.992007221626409e-16 fail 0
+decomposition within_date 162 max 3.165870343657673e-17 fail 0
+decomposition between_date 162 max 4.5102810375396984e-17 fail 0
+decomposition level 162 max 2.220446049250313e-16 fail 0
+decomposition sorting 162 max 4.705437428587089e-17 fail 0
+decomposition cost 162 max 3.0531133177191805e-16 fail 0
+decomposition between 162 max 2.862293735361732e-17 fail 0
+decomposition within 162 max 4.90059381963448e-17 fail 0
+decomposition gain 162 max 3.469446951953614e-16 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 19278 fields 57834 cumulative errors 0
+PASS

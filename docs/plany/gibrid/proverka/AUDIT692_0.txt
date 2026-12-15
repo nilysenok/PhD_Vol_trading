@@ -1,0 +1,36 @@
+PRE692_0.txt: OK
+SYNTH692.txt: OK
+TEST692_0.txt: OK
+THEORY692.md: OK
+audit692.py: OK
+base692.py: OK
+coeff692.csv: OK
+compare692.py: OK
+core692.py: OK
+coverage692.csv: OK
+dist692.csv: OK
+fit692.csv: OK
+metrics692.py: OK
+run692.py: OK
+score692.py: OK
+source692.csv: OK
+test692.py: OK
+core692.py: OK
+test692.py: OK
+THEORY692.md: OK
+TEST692_0.txt: OK
+fit complete 378 0 0 0
+fit residual 378 1.6804382817445975e-15 0 0
+fit one 378 0 0 0
+fit two 378 0 0 0
+coeff b0 19278 8.326672684688674e-16 0 0
+coeff bx 19278 9.159339953157541e-16 0 0
+coeff bz 19278 1.1657341758564144e-15 0 0
+coeff bu 19278 1.0824674490095276e-15 0 0
+coeff t0 19278 6.106226635438361e-16 0 0
+coeff tx 19278 7.91033905045424e-16 0 0
+coeff tz 19278 9.020562075079397e-16 0 0
+coeff tu 19278 9.71445146547012e-16 0 0
+PASS
+distance 384 1.4432899320127035e-15 min db 0.00040754576176152315
+PASS distance
