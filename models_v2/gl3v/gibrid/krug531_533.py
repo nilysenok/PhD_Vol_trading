@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==560:
+        from . import size560
+        return size560
     if n==559:
         from . import chance559
         return chance559
@@ -257,6 +260,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==560:
+        note = 'масштаб положительного избытка RV над BV'
     if n==559:
         note = 'прямая вероятность избытка RV над BV'
     if n==558:

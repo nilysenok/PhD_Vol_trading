@@ -16,7 +16,7 @@ MODELS = ('P','T','V')
 
 
 def preflight():
-    paths = ['memory516','bv558','filter558','back558','compact519','event559']
+    paths = ['memory516','bv558','filter558','back558','compact519','event559','mass560','size560']
     subprocess.run([sys.executable,'-m','pytest','-q',*[f'tests/gl3v_gibrid/test_{p}.py'
                                                      for p in paths]],check=True)
 
