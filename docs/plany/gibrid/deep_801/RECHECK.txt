@@ -1,0 +1,66 @@
+.....                                                                    [100%]
+5 passed in 0.23s
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 1} 35
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 5} 70
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 22} 105
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 1} 140
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 5} 175
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 22} 210
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 1} 245
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 5} 280
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 22} 315
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 1} 350
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 5} 385
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 22} 420
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 1} 455
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 5} 490
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 22} 525
+full 2016
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 1} 560
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 5} 595
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 22} 630
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 1} 665
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 5} 700
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 22} 735
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 1} 770
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 5} 805
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 22} 840
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 1} 875
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 5} 910
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 22} 945
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 1} 980
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 5} 1015
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 22} 1050
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 1} 1085
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 5} 1120
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 22} 1155
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 1} 1190
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 5} 1225
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 22} 1260
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 1} 1295
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 5} 1330
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 22} 1365
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 1} 1400
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 5} 1435
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 22} 1470
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 1} 1505
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 5} 1540
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 22} 1575
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 1} 1610
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 5} 1645
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 22} 1680
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 1} 1715
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 5} 1750
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 22} 1785
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 1} 1820
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 5} 1855
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 22} 1890
+T2019 2018
+support 270 032add9d6f886ad392cd8bf23cd40bb1ce1831f5f2afa84fdda62217057e0936
+ledger 1890 dab0562f705ca0e021efe5d987f7b26f783568bd6b77ea560113f19c67888c78
+groups 6440 3410a615b94335ef918962fe8d0da5d877a8141a97f5a490343983d157942fd5
+effects 270 3de8e875054133dd7d0b357ae8b270f9167f8928618147175680cd7deeb84b3b
+gate 30 c6091e7e22ebca57a23d23d586b87791a71f041a30c73810a1236277203a8cb1
+decision 18 0bc1e50b9b4f19eb7d9abd00e41bac850c107fa2aad996fa090c1108287ec1bb
+<f8 C 21562800 1a4e46ce79d486622d2663b69355f25dc3a6126ee146be1ea94a6cb81249f197
+<f8 C 21562800 1a4e46ce79d486622d2663b69355f25dc3a6126ee146be1ea94a6cb81249f197

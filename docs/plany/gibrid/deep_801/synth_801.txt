@@ -1,0 +1,29 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________________ test_m17 ___________________________________
+
+    def test_m17():
+        p=fixture()
+        B,X,Y=p[:,:,0],p[:,:,2],p[:,:,3]
+        Y[:10,0]=0
+        Y[0,1:6]=0
+>       d,H,_,_=r.actions(p,5)
+
+tests/gl3v_gibrid/test_queue801.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+panel = array([[[ 0.48876457,  0.63600211,  6.9050133 ,  0.        ],
+        [ 0.67243558,  1.2702727 ,  2.67398734,  0.     ...  [ 0.72978982,  0.83372519,  0.14127549,  0.8462475 ],
+        [ 0.81815698,  1.88612358,  0.16362682,  0.35964219]]])
+h = 5
+
+    def actions(panel,h):
+        if not (panel.ndim==3 and panel.shape[1:]==(17,4)
+                and np.isfinite(panel).all() and (panel>0).all()):
+>           raise ValueError('input or coverage')
+E           ValueError: input or coverage
+
+models_v2/gl3v/gibrid/queue801.py:13: ValueError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue801.py::test_m17 - ValueError: input or co...
+1 failed, 4 passed in 0.26s

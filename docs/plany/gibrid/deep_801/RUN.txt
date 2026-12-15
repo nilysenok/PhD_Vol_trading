@@ -1,0 +1,6 @@
+.....                                                                    [100%]
+5 passed in 0.24s
+full 2016
+T2019 2018
+support 270 032add9d6f886ad392cd8bf23cd40bb1ce1831f5f2afa84fdda62217057e0936
+gate 30 c6091e7e22ebca57a23d23d586b87791a71f041a30c73810a1236277203a8cb1
