@@ -1,0 +1,9 @@
+{
+  "status": "OWN_PREP_INVENTORY_SEALED",
+  "files": {
+    "A_BINDINGS.jsonl.gz": "c8b6776173a06f0b104e06aa16aad3c2980794e97068fcad9ef1a826ddf51fc8",
+    "OBJECTS.jsonl.gz": "9e77969d10d46440adfdec9673c4316de1025a36d6337f2f47f682ab8b83acc7",
+    "RULES_SHA.txt": "151688b2de557ba2a114bf3652b2380817ac33b5aa97fdcf048fb4774b23bece",
+    "SUMMARY.json": "cb0dc1ed75415cfc1f3a640e6307a0f0a315c7158b47972441380527640d2486"
+  }
+}

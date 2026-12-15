@@ -1,0 +1,120 @@
+"""Synthetic PREP faults and resume. Output is never deleted."""
+from pathlib import Path
+import argparse
+import copy
+import gzip
+import json
+import unittest
+from unittest.mock import patch
+from adapter import Store,Stop,KINDS,digest,record_key,canonical
+from artificial import make
+
+PARENT=None
+
+
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.blocks,cls.pin=make()
+
+    def store(self,suffix=''):
+        return Store(PARENT/(self._testMethodName+suffix),copy.deepcopy(self.pin))
+
+    def test_roundtrip_all_fields_shared_A(self):
+        store=self.store();result=store.run(self.blocks)
+        self.assertEqual(result['unique_objects'],2)
+        seen=set();count=0
+        for i,payload in enumerate(self.blocks):
+            for kind in KINDS:
+                expected=[]
+                for row in payload[kind]:
+                    key=tuple(record_key(kind,row))
+                    if key not in seen:
+                        expected.append(row);seen.add(key)
+                p=store.path/f'BLOCK_{i:02d}_{kind}.jsonl.gz'
+                with gzip.open(p,'rt') as stream:
+                    actual=[store.decode(kind,json.loads(line)) for line in stream]
+                self.assertEqual(canonical(actual),canonical(expected));count+=len(actual)
+        self.assertGreater(count,200)
+
+    def test_stop_then_resume_exact_next_block(self):
+        full=self.store('_baseline');full.run(self.blocks)
+        interrupted=self.store('_resume')
+        with self.assertRaises(Stop):
+            interrupted.run(self.blocks,stop_after=1)
+        resumed=Store(interrupted.path,self.pin)
+        self.assertEqual(resumed.completed,2)
+        resumed.run(self.blocks)
+        self.assertTrue((resumed.path/'STOP_INITIAL.txt').exists())
+        for p in full.path.glob('BLOCK_*.gz'):
+            self.assertEqual(p.read_bytes(),(resumed.path/p.name).read_bytes())
+
+    def test_substitute_object_and_missing_key(self):
+        for field in ['models','daily']:
+            store=self.store('_'+field)
+            bad=copy.deepcopy(self.blocks);bad[0][field]=bad[0][field][1:]
+            with self.assertRaises(Stop):
+                store.run(bad)
+            self.assertTrue((store.path/'STOP_INITIAL.txt').exists())
+
+    def test_duplicate_key_even_with_new_pin(self):
+        bad=copy.deepcopy(self.blocks)
+        bad[1]['certificates'].append(copy.deepcopy(bad[1]['certificates'][0]))
+        pin=copy.deepcopy(self.pin);pin['blocks'][1]['sha256']=digest(bad[1])
+        store=Store(PARENT/self._testMethodName,pin)
+        with self.assertRaises(Stop):
+            store.run(bad)
+
+    def test_date_and_type_rejected(self):
+        for value in [123,'2015-99-99','2014-12-31']:
+            row=copy.deepcopy(self.blocks[0]['daily'][0]);row['s']=value
+            with self.assertRaises(Stop):
+                record_key('daily',row)
+        row=copy.deepcopy(self.blocks[1]['certificates'][0]);row['policy']='UNKNOWN'
+        with self.assertRaises(Stop):
+            record_key('certificates',row)
+
+    def test_changed_resume_pin(self):
+        store=self.store()
+        with self.assertRaises(Stop):
+            store.run(self.blocks,stop_after=0)
+        bad=copy.deepcopy(self.pin);bad['blocks'][1]['sha256']='0'*64
+        with self.assertRaises(Stop):
+            Store(store.path,bad)
+
+    def test_corrupted_checkpoint_stream(self):
+        store=self.store()
+        with self.assertRaises(Stop):
+            store.run(self.blocks,stop_after=0)
+        p=store.path/'BLOCK_00_daily.jsonl.gz'
+        original=p.read_bytes()
+        (store.path/'ORIGINAL_DAILY.gz').write_bytes(original)
+        p.write_bytes(original+b'corrupted synthetic test')
+        with self.assertRaises(Stop):
+            Store(store.path,self.pin)
+
+    def test_corrupted_A_witness(self):
+        store=self.store();store.run(self.blocks)
+        p=next((store.path/'objects').glob('*.json'))
+        original=p.read_bytes();(store.path/'ORIGINAL_PROOF.json').write_bytes(original)
+        payload=json.loads(original);payload['A_sha256']='0'*64
+        p.write_bytes(canonical(payload))
+        with self.assertRaises(Stop):
+            Store(store.path,self.pin)
+
+    def test_disk_gate_before_output_block(self):
+        store=self.store()
+        with patch('adapter.shutil.disk_usage',return_value=type('Disk',(),{'free':0})()):
+            with self.assertRaises(Stop):
+                store.run(self.blocks)
+        self.assertFalse(any(store.path.glob('BLOCK_*.gz')))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--out',required=True)
+    args=parser.parse_args();PARENT=Path(args.out).resolve()
+    if Path(__file__).resolve().parent not in PARENT.parents:
+        raise Stop('local synthetic unit output only')
+    PARENT.mkdir()
+    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))
+    raise SystemExit(0 if result.wasSuccessful() else 1)

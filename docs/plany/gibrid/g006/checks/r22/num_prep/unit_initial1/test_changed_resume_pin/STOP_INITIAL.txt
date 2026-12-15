@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_prep/adapter.py", line 166, in run
+    raise Stop('INJECTED_SYNTHETIC_STOP_AFTER_SEALED_BLOCK')
+adapter.Stop: INJECTED_SYNTHETIC_STOP_AFTER_SEALED_BLOCK

@@ -1,0 +1,18 @@
+test_changed_resume_pin (__main__.Tests) ... ok
+test_checkpoint_signature_corruption (__main__.Tests) ... ok
+test_corrupted_A_witness (__main__.Tests) ... ok
+test_corrupted_checkpoint_stream (__main__.Tests) ... ok
+test_date_and_type_rejected (__main__.Tests) ... ok
+test_disk_gate_before_output_block (__main__.Tests) ... ok
+test_duplicate_key_even_with_new_pin (__main__.Tests) ... ok
+test_old_hash_reproduction_no_new_hash_substitute (__main__.Tests) ... ok
+test_old_observer_field_semantics (__main__.Tests) ... ok
+test_partial_block_is_preserved_and_refused (__main__.Tests) ... ok
+test_roundtrip_all_fields_shared_A (__main__.Tests) ... ok
+test_stop_then_resume_exact_next_block (__main__.Tests) ... ok
+test_substitute_object_and_missing_key (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.187s
+
+OK

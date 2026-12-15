@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_prep/adapter.py", line 176, in run
+    self.block(index,blocks[index])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_prep/adapter.py", line 132, in block
+    raise Stop('block object/key/type/SHA differs')
+adapter.Stop: block object/key/type/SHA differs

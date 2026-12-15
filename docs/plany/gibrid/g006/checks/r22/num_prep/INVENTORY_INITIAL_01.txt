@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OWN_METADATA_INVENTORY",
+  "blocks": 18,
+  "issuance_keys": 37264,
+  "certificate_keys": 22132,
+  "parameter_rows": 306,
+  "old_files": 112,
+  "registry_rows": 45600,
+  "ready_dates": 2012,
+  "unique_A": 1146,
+  "repeated_A_dates": 866,
+  "old_score_SHA_stored": 0,
+  "old_coefficient_SHA_stored": 0,
+  "history_replayed": false,
+  "E_openings": 0
+}

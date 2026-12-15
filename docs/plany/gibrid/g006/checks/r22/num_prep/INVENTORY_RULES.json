@@ -1,0 +1,23 @@
+{
+  "status": "DECLARED_BEFORE_DECODE",
+  "stage": "R22_NUM_PREP",
+  "own_S_directory": "historical_S_run1",
+  "own_S_freeze_sha256": "65a96f42241b409b31851440500dda90e9c8398483043dc01e67319539bc6b60",
+  "own_NUM_freeze_sha256": "5c99dc1b13b716496830fc719ca3edee78758eaa445d7a0bc281a991e95b546f",
+  "old_file_objects": "exactly every file in own FROZEN_OWN.files; no external paths",
+  "old_certificate_keys": ["branch", "block", "s", "policy"],
+  "old_certificate_sha": "geometry.sha256, canonical full internal certificate without LF",
+  "old_score_keys": ["branch", "block", "s", "policy"],
+  "old_score_sha": "not individually stored; null, never replaced by a new digest",
+  "old_coefficient_keys": ["branch", "block", "cut", "ticker", "model", "precision"],
+  "old_coefficient_models": ["coarse", "S", "M", "F"],
+  "old_coefficient_sha": "no coefficient_sha256 in original independent schema; null",
+  "cold_numeric_objects": "NOT_APPLICABLE_COLD, no fabricated coefficient",
+  "certificate_policy_order": ["D", "C", "DC", "U", "UP", "UV", "UC", "S", "SM", "SF", "SG"],
+  "expected_branches": ["E2016", "E2018"],
+  "expected_blocks": 18,
+  "expected_issuance_keys": 37264,
+  "expected_certificate_keys": 22132,
+  "A_binding": "new PREP hash of active [ticker,B_hex,X_hex,mu_hex], canonical JSON plus LF; not an old certificate SHA",
+  "permissions": "only own sealed S; no 02, foreign streams, source histories, replay or E"
+}

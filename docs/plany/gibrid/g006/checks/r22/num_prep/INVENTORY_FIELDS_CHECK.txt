@@ -1,0 +1,13 @@
+{
+  "status": "PASS_METADATA_REGISTRY_FIELDS",
+  "counts": {
+    "old_file": 112,
+    "coefficient": 1224,
+    "certificate": 22132,
+    "score": 22132
+  },
+  "A_dates": 2012,
+  "unique_A": 1146,
+  "history_replayed": false,
+  "E_openings": 0
+}
