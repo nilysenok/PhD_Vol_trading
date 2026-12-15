@@ -1,0 +1,3 @@
+Round tables checked 573 36/18 independent D0 True
+Round tables checked 574 36/18 independent D0 True
+Round tables checked 575 36/18 independent D0 False
