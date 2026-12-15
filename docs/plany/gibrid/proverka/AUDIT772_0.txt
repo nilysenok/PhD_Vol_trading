@@ -1,0 +1,57 @@
+SYNTH772.txt: OK
+RUN772_0.txt: OK
+compare772.csv: OK
+gate772.csv: OK
+moments772.csv: OK
+support772.csv: OK
+support 162 PASS
+gate 18 PASS
+mu 0.0 0.0
+minimum 0.0 0.0
+m0r 0.0 0.0
+m0i 0.0 0.0
+m1r 0.0 0.0
+m1i 0.0 0.0
+m2r 0.0 0.0
+m2i 0.0 0.0
+m3r 0.0 0.0
+m3i 0.0 0.0
+m4r 0.0 0.0
+m4i 0.0 0.0
+m5r 0.0 0.0
+m5i 0.0 0.0
+m6r 0.0 0.0
+m6i 0.0 0.0
+h0r 0.0 0.0
+h0i 0.0 0.0
+h1r 0.0 0.0
+h1i 0.0 0.0
+tr 0.0 0.0
+ti 0.0 0.0
+gap 0.0 0.0
+den 0.0 0.0
+num 0.0 0.0
+beta 0.0 0.0
+sse 0.0 0.0
+lr 0.0 0.0
+li 0.0 0.0
+jmag 0.0 0.0
+imag 0.0 0.0
+cmag 0.0 0.0
+dropT 0.0 0.0
+dropC 0.0 0.0
+dropL 0.0 0.0
+dropI 0.0 0.0
+dropJ 0.0 0.0
+moments 1836 PASS
+dotT 0.0 0.0
+dotC 0.0 0.0
+dotL 0.0 0.0
+dotD 0.0 0.0
+cross 0.0 0.0
+errT 0.0 0.0
+errC 0.0 0.0
+errL 0.0 0.0
+err0 0.0 0.0
+compare 918 PASS
+PASS

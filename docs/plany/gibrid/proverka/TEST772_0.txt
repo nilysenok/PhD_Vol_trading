@@ -1,0 +1,18 @@
+test_affine (__main__.Tests) ... FAIL
+test_curve (__main__.Tests) ... ok
+test_empty (__main__.Tests) ... ok
+test_shift (__main__.Tests) ... ok
+test_time (__main__.Tests) ... ok
+
+======================================================================
+FAIL: test_affine (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test772.py", line 17, in test_affine
+    assert abs(d['beta']-1)<1e-10 and d['sse']<1e-23 and d['jmag']<1e-12
+AssertionError
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+FAILED (failures=1)
