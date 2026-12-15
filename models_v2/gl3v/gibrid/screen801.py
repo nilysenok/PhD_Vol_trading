@@ -63,6 +63,7 @@ def release(out,buf,key,base,data,names,s,frame,external):
     for k,rows in table.items():
         out[k].extend(dict(**key,**a) for a in rows)
     loss={a['rule']:a['loss'] for a in table['ledger']}
+    print('ledger in memory',key,len(out['ledger']),flush=True)
     for j,k in enumerate(r.RULES):
         row=r.moments(y,B,X,d[:,:,j,0],H[:,:,j,0])
         for q,f in [('B','B'),('X','XP')]:

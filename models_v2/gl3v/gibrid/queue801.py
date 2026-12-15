@@ -56,12 +56,13 @@ def support(M,data):
 def moments(y,B,X,d,H):
     ok=y>0
     assert (ok.any(0)).all()
+    assert all(np.isfinite(a).all() for a in (H,d,B,X,y[ok]))
     w=np.broadcast_to(1/(17*ok.sum(0)),y.shape)[ok]
-    values=dict(all_h=H.mean(),valid_h=H[ok].mean(),weight_h=w@H[ok],
+    values=dict(all_h=H.mean(),valid_h=H[ok].mean(),weight_h=np.sum(w*H[ok]),
                 adverse=int((H < -EPS).sum()))
     for name,f in [('B',B),('X',X)]:
         u=f[ok]*d[ok]
-        values['odd_'+name]=w@(np.arctanh(u)-y[ok]*d[ok])
-        values['cost_'+name]=w@(-.5*np.log1p(-u**2))
+        values['odd_'+name]=np.sum(w*(np.arctanh(u)-y[ok]*d[ok]))
+        values['cost_'+name]=np.sum(w*(-.5*np.log1p(-u**2)))
     assert abs(values['odd_X']-values['odd_B']-values['weight_h'])<1.e-11
     return values
