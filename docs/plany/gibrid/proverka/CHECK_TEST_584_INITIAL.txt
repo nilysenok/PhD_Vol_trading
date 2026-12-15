@@ -1,0 +1,25 @@
+test_components (__main__.Past) ... ok
+test_covariance (__main__.Past) ... ok
+test_equal_constant (__main__.Past) ... ok
+test_timer (__main__.Past) ... ok
+test_timing (__main__.Past) ... ok
+test_boundary (test_krug583.Synthetic) ... ok
+test_constant (test_krug583.Synthetic) ... ok
+test_empty_inner (test_krug583.Synthetic) ... ok
+test_hierarchy (test_krug583.Synthetic) ... ok
+test_ir_delta (test_krug583.Synthetic) ... ok
+test_large_integer (test_krug583.Synthetic) ... ok
+test_missing_day (test_krug583.Synthetic) ... ok
+test_opening_reversal_and_renewal (test_krug583.Synthetic) ... ok
+test_opposite_shift (test_krug583.Synthetic) ... ok
+test_prefix_and_query (test_krug583.Synthetic) ... ok
+test_quantization (test_krug583.Synthetic) ... ok
+test_remove_first (test_krug583.Synthetic) ... ok
+test_rv_invariant (test_krug583.Synthetic) ... ok
+test_single_x (test_krug583.Synthetic) ... ok
+test_zero (test_krug583.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.050s
+
+OK

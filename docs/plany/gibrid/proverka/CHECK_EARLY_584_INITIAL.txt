@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug584.py", line 251, in <module>
+    if EARLY_APPROVED:early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug584.py", line 122, in early
+    raw=read_raw(f'{year}-12-31');p=pairs(raw)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug584.py", line 85, in pairs
+    def pairs(raw):return append(STATES[id(raw)],origin.pairs(raw))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug584.py", line 58, in append
+    tab=state[key];where=tab.index.searchsorted(q.date.iloc[ids],side='left')-1
+KeyError: ('AFLT', np.int64(0))

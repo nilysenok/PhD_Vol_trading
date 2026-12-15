@@ -1,0 +1,1 @@
+PASS independent bit hashes 102 max scaled residual 4.60538599291459e-16
