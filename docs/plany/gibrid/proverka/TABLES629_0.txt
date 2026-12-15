@@ -1,0 +1,42 @@
+counts rows 11016 fields 11016 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 136
+groups dq 3128 max 6.245004513516506e-17 fail 0
+groups rows 3128 fields 6256 cumulative errors 0
+gains gain 810 max 1.7418385527337432e-17 fail 0
+gains linear 810 max 3.241764495731658e-17 fail 0
+gains logpart 810 max 3.892285799222961e-17 fail 0
+gains pos 810 max 1.3186608922854948e-17 fail 0
+gains neg 810 max 1.0408340855860843e-17 fail 0
+gains best_s 810 max 8.847947348340811e-18 fail 0
+gains best_v 810 max 8.848000287900015e-18 fail 0
+gains cost 810 max 5.421010862427522e-18 fail 0
+gains rows 810 fields 8100 cumulative errors 0
+ledger loss 918 max 4.996003610813204e-16 fail 0
+ledger rmse 918 max 7.589415207398531e-19 fail 0
+ledger mae 918 max 8.673617379884035e-19 fail 0
+ledger rows 918 fields 5508 cumulative errors 0
+dates rows 4530 fields 13590 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params norm 648 max 2.6978419498391304e-14 fail 0
+params energy 648 max 7.904787935331115e-14 fail 0
+params step 648 max 4.631711680858075e-16 fail 0
+params t0 648 max 4.883246584874712e-16 fail 0
+params t1 648 max 2.185751579730777e-16 fail 0
+params rows 648 fields 5184 cumulative errors 0
+B XP T P OR equal
+V {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'VC': 48, 'VM': 48, 'VQ': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JM': 48, 'JQ': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DC': 48, 'DM': 48, 'DQ': 48} 48
+V {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'VC': 48, 'VM': 48, 'VQ': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JM': 48, 'JQ': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DC': 48, 'DM': 48, 'DQ': 48} 48
+270 prior SHA PASS
+270 prior SHA PASS
+exact 576 1512 {'JQ': 23, 'VQ': 15, 'DQ': 8}
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare629.py", line 69, in <module>
+    right=certificates(A/'certificates.csv',True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare629.py", line 36, in certificates
+    param=(b if main else p).set_index(rows)
+AttributeError: 'PosixPath' object has no attribute 'set_index'
