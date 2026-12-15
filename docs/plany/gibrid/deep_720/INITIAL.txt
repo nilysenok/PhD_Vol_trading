@@ -1,0 +1,8 @@
+Коммит 7822fcef5, python3 -W error -m models_v2.gl3v.gibrid.screen720
+Восстановлено по выводу терминала 7899. Шесть тестов прошли.
+screen720.py:85 print(name,len(payload),g.digest(payload))
+queue720.py:100 return sha256(a.tobytes()).hexdigest()
+AttributeError: 'bytes' object has no attribute 'tobytes'
+Сохранён первый stats.csv 0c8c678d4e53765b0d228f27fc64a136df228d0f14446d10ed802d65ebe3cadf.
+Техническая повторная попытка прочесть вывод уже закрытого сеанса вернула Unknown process id 7899.
+Вычисления и правило не менялись. При продолжении проверить существующий файл байт в байт до записи остальных.

@@ -76,13 +76,14 @@ def run(check):
         dst=DIR/(name+('.csv.gz' if name=='panel' else '.csv'))
         if name=='panel':
             payload=gzip.compress(payload,mtime=0)
-        if check:
+        if check or (name=='stats' and dst.exists() and
+                     g.sha256(dst.read_bytes()).hexdigest()=='0c8c678d4e53765b0d228f27fc64a136df228d0f14446d10ed802d65ebe3cadf'):
             if dst.read_bytes()!=payload:
                 raise ValueError(name)
         else:
             with dst.open('xb') as f:
                 f.write(payload)
-        print(name,len(payload),g.digest(payload))
+        print(name,len(payload),g.sha256(payload).hexdigest())
     print(pd.DataFrame(decisions))
 
 
