@@ -1,0 +1,84 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 6.245004513516506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 4.5319650809894085e-17 fail 0
+gains linear 972 max 2.896988204881268e-16 fail 0
+gains logpart 972 max 3.2612801348363973e-16 fail 0
+gains pos 972 max 9.584347204771859e-17 fail 0
+gains neg 972 max 1.0495077029659683e-16 fail 0
+gains best_s 972 max 2.1467203015212988e-17 fail 0
+gains best_v 972 max 2.1467203015212988e-17 fail 0
+gains cost 972 max 1.0083080204115191e-16 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.440892098500626e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 3.152859917587847e-16 fail 0
+decomposition within_date 162 max 2.539743589047294e-17 fail 0
+decomposition between_date 162 max 1.3010426069826053e-17 fail 0
+decomposition level 162 max 4.0223900599212215e-17 fail 0
+decomposition sorting 162 max 2.667137344314341e-17 fail 0
+decomposition cost 162 max 1.0787811616230769e-17 fail 0
+decomposition between 162 max 4.675621868843738e-18 fail 0
+decomposition within 162 max 2.3093506273941244e-17 fail 0
+decomposition gain 162 max 3.968179951296946e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+projection before 162 max 1.1368683772161603e-13 fail 0
+projection after 162 max 1.1368683772161603e-13 fail 0
+projection beta0 162 max 1.1823875212257917e-14 fail 0
+projection beta1 162 max 1.6431300764452317e-14 fail 0
+projection beta2 162 max 1.7319479184152442e-14 fail 0
+projection beta3 162 max 2.0872192862952943e-14 fail 0
+projection beta4 162 max 1.3292318634672284e-15 fail 0
+projection beta5 162 max 1.5508427875232655e-15 fail 0
+projection beta6 162 max 5.1486592766991635e-15 fail 0
+projection beta7 162 max 1.2044401934141469e-15 fail 0
+projection beta8 162 max 3.927413949611491e-15 fail 0
+projection beta9 162 max 1.8561541192951836e-15 fail 0
+projection beta10 162 max 3.5388358909926865e-16 fail 0
+projection rows 162 fields 2592 cumulative errors 0
+support before 144 max 1.1368683772161603e-13 fail 0
+support after 144 max 5.684341886080802e-14 fail 0
+support cosineL 144 max 4.559555378122654e-15 fail 0
+support cosineE 144 max 1.2320687695560094e-14 fail 0
+support cosineG 144 max 3.8315902746786656e-14 fail 0
+support cosineU 144 max 3.4208353710005826e-14 fail 0
+support cosineC 144 max 1.3029494983771218e-14 fail 0
+support beta0 144 max 1.1823875212257917e-14 fail 0
+support beta1 144 max 1.6431300764452317e-14 fail 0
+support beta2 144 max 1.199040866595169e-14 fail 0
+support beta3 144 max 1.9539925233402755e-14 fail 0
+support beta4 144 max 1.3292318634672284e-15 fail 0
+support beta5 144 max 1.5508427875232655e-15 fail 0
+support beta6 144 max 2.7200464103316335e-15 fail 0
+support beta7 144 max 1.2044401934141469e-15 fail 0
+support beta8 144 max 3.927413949611491e-15 fail 0
+support beta9 144 max 1.8561541192951836e-15 fail 0
+support beta10 144 max 3.5388358909926865e-16 fail 0
+support rows 144 fields 6624 cumulative errors 0
+dates rows 1510 fields 1510 cumulative errors 0
+params center 16524 max 7.615436059538183e-16 fail 0
+params scale 16524 max 2.220446049250313e-16 fail 0
+params theta 16524 max 6.938893903907228e-16 fail 0
+params kkt 16524 max 1.0269562977782698e-14 fail 0
+params rows 16524 fields 181764 cumulative errors 0
+graph n 25670 max 0.0 fail 0
+graph q 25670 max 3.552713678800501e-15 fail 0
+graph bv 25670 max 1.1102230246251565e-16 fail 0
+graph jump 25670 max 3.552713678800501e-15 fail 0
+graph g 25670 max 0.0 fail 0
+graph a 25670 max 0.0 fail 0
+graph r 25670 max 0.0 fail 0
+graph z 25670 max 0.0 fail 0
+graph w 25670 max 0.0 fail 0
+graph W0 25670 max 3.3306690738754696e-16 fail 0
+graph W1 25670 max 4.440892098500626e-16 fail 0
+graph W2 25670 max 3.3306690738754696e-16 fail 0
+graph W3 25670 max 3.3306690738754696e-16 fail 0
+graph W4 25670 max 0.0 fail 0
+graph W5 25670 max 9.228728892196614e-16 fail 0
+graph rows 25670 fields 410720 cumulative errors 0
+PASS

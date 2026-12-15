@@ -1,0 +1,88 @@
+9a253ce72dfcb64c1c9fc41a9529b566feafb5fbf729c9d1ebe841407a45502e
+2016 4284 4238 H 290 neg 116 pos 174 zeros 289 3699 275
+2.5587171270657905e-16 1.452830911130576e-17
+2018 4318 4308 H 224 neg 83 pos 141 zeros 376 3906 351
+2.671474153004283e-16 5.366800753803247e-18
+block  h signal  negative  positive     before      after  variance  rank
+ 2016  1      S       431       577  27.221402   4.837395 17.770557    10
+ 2016  1      V       431       577 378.277445 290.032768 76.671970    11
+ 2016  1      A       431       577  28.102772  18.994197 67.588340    11
+ 2016  5      S       414       534  25.539882   4.454648 17.441927    10
+ 2016  5      V       414       534 353.315081 270.685610 76.613093    11
+ 2016  5      A       414       534  26.387110  16.900056 64.046634    11
+ 2016 22      S       319       394  20.278604   3.454851 17.036926    10
+ 2016 22      V       319       394 268.222768 202.522067 75.505174    11
+ 2016 22      A       319       394  21.377162  13.912378 65.080566    11
+ 2018  1      S       612       864  43.661416   7.826208 17.924769    10
+ 2018  1      V       612       864 552.860613 485.041402 87.733036    11
+ 2018  1      A       612       864  41.430350  29.796820 71.920270    11
+ 2018  5      S       580       805  40.868299   7.258221 17.760028    10
+ 2018  5      V       580       805 517.071555 453.576297 87.720218    11
+ 2018  5      A       580       805  38.496241  27.144933 70.513203    11
+ 2018 22      S       449       600  31.968742   5.679756 17.766591    10
+ 2018 22      V       449       600 391.260178 341.762108 87.349065    11
+ 2018 22      A       449       600  30.282155  21.509297 71.029610    11
+block rule     theta    scale
+ 2016   SR  0.017338 0.035998
+ 2016   VR  0.018395 0.275609
+ 2016   AR -0.032900 0.072317
+ 2018   SR  0.009943 0.026432
+ 2018   VR  0.011519 0.204918
+ 2018   AR -0.016761 0.051556
+loss rule            XP        SR        VR        AR
+block h                                         
+2016  1   0.262190  0.262938  0.262152  0.262275
+      5   0.288567  0.289160  0.288553  0.288549
+      22  0.314174  0.315547  0.314087  0.314397
+2018  1   0.378837  0.378692  0.378762  0.378775
+      5   0.416263  0.415791  0.416212  0.416270
+      22  0.425923  0.426041  0.425550  0.426289
+rmse rule            XP        SR        VR        AR
+block h                                         
+2016  1   4.679024  4.686980  4.678931  4.679968
+      5   4.783469  4.790212  4.783512  4.783158
+      22  4.833426  4.848206  4.834166  4.834617
+2018  1   7.603052  7.603798  7.602960  7.603038
+      5   7.753859  7.753876  7.753867  7.753748
+      22  7.951576  7.952265  7.951132  7.952269
+mae rule            XP        SR        VR        AR
+block h                                         
+2016  1   2.713618  2.731114  2.713563  2.714806
+      5   2.876776  2.889067  2.876837  2.876967
+      22  3.026214  3.048342  3.026833  3.025364
+2018  1   2.419575  2.424730  2.419752  2.419738
+      5   2.584788  2.588874  2.584523  2.584701
+      22  2.669094  2.672723  2.670218  2.669315
+Traceback (most recent call last):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py", line 218, in _na_arithmetic_op
+    result = func(left, right)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/computation/expressions.py", line 242, in evaluate
+    return _evaluate(op, op_str, a, b)  # type: ignore[misc]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/computation/expressions.py", line 73, in _evaluate_standard
+    return op(a, b)
+TypeError: can't multiply sequence by non-int of type 'float'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims661.py", line 20, in <module>
+    print((ext('decomposition').query('h==22').set_index(['block','signal'])*1e6).to_string())
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py", line 202, in __mul__
+    return self._arith_method(other, operator.mul)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 7935, in _arith_method
+    new_data = self._dispatch_frame_op(other, op, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 7967, in _dispatch_frame_op
+    bm = self._mgr.apply(array_op, right=right)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/internals/managers.py", line 361, in apply
+    applied = b.apply(f, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/internals/blocks.py", line 395, in apply
+    result = func(self.values, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py", line 283, in arithmetic_op
+    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py", line 227, in _na_arithmetic_op
+    result = _masked_arith_op(left, right, op)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/ops/array_ops.py", line 182, in _masked_arith_op
+    result[mask] = op(xrav[mask], y)
+TypeError: can't multiply sequence by non-int of type 'float'
