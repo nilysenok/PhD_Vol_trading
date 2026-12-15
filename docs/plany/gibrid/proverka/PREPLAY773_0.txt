@@ -1,0 +1,58 @@
+core773.py: OK
+test773.py: OK
+TEST773_0.txt: OK
+pre773.py: OK
+THEORY773.md: OK
+run771.py: OK
+core771.py: OK
+core772.py: OK
+../kartochki/K776_krug773.md: OK
+SYNTH771.txt: OK
+RUN771_0.txt: OK
+gate771.csv: OK
+moments771.csv: OK
+support771.csv: OK
+SYNTH772.txt: OK
+RUN772_0.txt: OK
+compare772.csv: OK
+gate772.csv: OK
+moments772.csv: OK
+support772.csv: OK
+core771.py: OK
+run771.py: OK
+test771.py: OK
+TEST771_0.txt: OK
+THEORY771.md: OK
+pre728.py: OK
+core746.py: OK
+../kartochki/K774_krug771.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+done full 2015Q1
+done full 2015Q2
+done full 2015Q3
+done full 2015Q4
+done full 2016
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+done T2019 2015Q1
+done T2019 2015Q2
+done T2019 2015Q3
+done T2019 2015Q4
+done T2019 2016Q1
+done T2019 2016Q2
+done T2019 2016Q3
+done T2019 2016Q4
+done T2019 2017Q1
+done T2019 2017Q2
+done T2019 2017Q3
+done T2019 2017Q4
+done T2019 2018
+support 54 e21e1aec5a37f5311f3fbec2d930e237ea3019836572e27ed4eec1beda548b98
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS

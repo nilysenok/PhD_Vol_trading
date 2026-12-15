@@ -1,0 +1,20 @@
+READY773.txt: OK
+ISSUE773_0.txt: OK
+decision773.csv: OK
+effects773.csv: OK
+gate773.csv: OK
+groups773.csv: OK
+ledger773.csv: OK
+params773.csv: OK
+support773.csv: OK
+status 0 11089440 ed9e53f62ef93ff493af9a3776f86010f1816946bb7785d937fee1e1a78b86ee
+identical matrix SHA 972
+stream 1386180 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 972 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 3312 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+effects 216 max 1.249000902703301e-16 1.0923626437477772e-10 strict abs, rel each side [0 0 0]
+params 3672 max 0.0 0.0 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

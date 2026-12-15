@@ -1,0 +1,19 @@
+test_axis (test771.Verify) ... ok
+test_complex (test771.Verify) ... ok
+test_skew (test771.Verify) ... ok
+test_spurious (test771.Verify) ... ok
+test_stats (test771.Verify) ... ok
+test_affine (test772C.Tests) ... ok
+test_curve (test772C.Tests) ... ok
+test_empty (test772C.Tests) ... ok
+test_quadrants (test772C.Tests) ... ok
+test_shift (test772C.Tests) ... ok
+test_time (test772C.Tests) ... ok
+test_empty (test773.Verify) ... ok
+test_limit (test773.Verify) ... ok
+test_mirror (test773.Verify) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.031s
+
+OK
