@@ -1,0 +1,14 @@
+PASS 486 V and 0/27
+TRANSFER and CROSS PASS 3888+2592 including sources SHA
+R15A ledger only PASS 18x13 0 openings
+Counters PASS 24147 2099/2038 6317/6135; total40770 2102/2048 6326/6198
+Round tables checked 588 36/18 independent D0 True
+Round tables checked 589 36/18 independent D0 True
+Round tables checked 590 36/18 independent D0 False
+PROVISIONAL independent full forecast verdict pending 590
+Report 81 loss 135 p-values 9 stages PASS
+162 DM_BENCHMARKS lag, DM, p1/p2, HLN, Holm PASS from T/mean/LRV
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka588_590_audit.py", line 186, in <module>
+    assert float(r['moment'+j])>0 and float(r['K'+j])<0
+AssertionError
