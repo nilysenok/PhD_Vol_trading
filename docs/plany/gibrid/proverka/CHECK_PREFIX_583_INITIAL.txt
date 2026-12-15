@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/prefix583.py", line 30, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/prefix583.py", line 19, in run
+    b=a.origin.audit.read(path,['timestamp','open','close'],end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/a522/audit.py", line 26, in read
+    assert end in ENDS
+AssertionError

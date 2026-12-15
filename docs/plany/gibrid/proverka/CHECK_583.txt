@@ -1,0 +1,323 @@
+Independent K586 / 583. Initial failures retained below; final status PASS.
+
+
+===== CHECK_TEST_583_INITIAL.txt =====
+.F...........
+======================================================================
+FAIL: test_constant (__main__.Synthetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug583.py", line 15, in test_constant
+    f=a.personal_features(self.source(),self.bars());self.assertTrue(f.iloc[:21].isna().all().all());np.testing.assert_array_equal(f.iloc[21:,:6],0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 54 (1.85%)
+Max absolute difference among violations: 1.
+Max relative difference among violations: inf
+ ACTUAL: array([[0., 1., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0., 0.],...
+ DESIRED: array(0)
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.029s
+
+FAILED (failures=1)
+
+===== CHECK_TEST_583_EXTENDED.txt =====
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.034s
+
+OK
+
+===== CHECK_EARLY_583_INITIAL.txt =====
+EARLY583 full 2015Q1
+EARLY583 full 2015Q2
+EARLY583 full 2015Q3
+EARLY583 full 2015Q4
+EARLY583 full 2016
+EARLY583 T2019 2015Q1
+EARLY583 T2019 2015Q2
+EARLY583 T2019 2015Q3
+EARLY583 T2019 2015Q4
+EARLY583 T2019 2016Q1
+EARLY583 T2019 2016Q2
+EARLY583 T2019 2016Q3
+EARLY583 T2019 2016Q4
+EARLY583 T2019 2017Q1
+EARLY583 T2019 2017Q2
+EARLY583 T2019 2017Q3
+EARLY583 T2019 2017Q4
+EARLY583 T2019 2018
+PASS independent early583; two-prefix personal features exact; no evaluation reads
+
+===== CHECK_COMPARE_EARLY_583_INITIAL.txt =====
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive
+ 1  5   False         True              0           True              17              17             17          True               1            True               17               17              17
+ 1 22   False        False              0           True              17              17             17          True               1            True               17               17              16
+ 1 63   False        False              0          False              17              17              9         False               0            True               17               17               6
+ 5  5   False        False              0          False              17              17             17         False               1           False               17               17              15
+ 5 22   False        False              0          False              17              17             16         False               2            True               17               17              15
+ 5 63   False        False              0          False              17              17             10         False               0           False               17               17               7
+22  5   False        False              0          False              17              17             12         False               0           False               17               17              13
+22 22   False        False              0          False              17              17             13          True               0           False               17               17              13
+22 63   False        False              0          False              17              17             10         False               0           False               17               17               9
+PASS validation 162 2.220446049250313e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 306 6.661338147750939e-16
+PASS criteria 0 of 9
+COEF 5967 13 max component 1.1102230246251565e-15 strict exceedances 0 own max residual 0.0
+
+===== CHECK_PARAMETERS_EARLY_583_INITIAL.txt =====
+PARAMETERS583 2015-01-01 459
+PARAMETERS583 2015-04-01 918
+PARAMETERS583 2015-07-01 1377
+PARAMETERS583 2015-10-01 1836
+PARAMETERS583 2016-01-01 2295
+PARAMETERS583 2016-04-01 2754
+PARAMETERS583 2016-07-01 3213
+PARAMETERS583 2016-10-01 3672
+PARAMETERS583 2017-01-01 4131
+PARAMETERS583 2017-04-01 4590
+PARAMETERS583 2017-07-01 5049
+PARAMETERS583 2017-10-01 5508
+PARAMETERS583 2018-01-01 5967
+PASS all support/counts/positive multipliers/shared T,V 5967 active 5967 maxdiff 1.1102230246251565e-15
+
+===== CHECK_PREFIX_583_INITIAL.txt =====
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/prefix583.py", line 30, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/prefix583.py", line 19, in run
+    b=a.origin.audit.read(path,['timestamp','open','close'],end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/a522/audit.py", line 26, in read
+    assert end in ENDS
+AssertionError
+
+===== CHECK_PREFIX_583_PHYSICAL.txt =====
+PASS physical two-source prefix 2016 2016-01-04
+PASS physical two-source prefix 2016 2016-12-30
+PASS physical two-source prefix 2018 2018-01-03
+PASS physical two-source prefix 2018 2018-12-29
+PASS 68 physical stock prefixes; all earlier signal states and queried bits exact
+
+===== CHECK_DECISION_583_INITIAL.txt =====
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+
+===== CHECK_583_INITIAL.txt =====
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent583 full 1 0 excesses
+independent583 full 5 0 excesses
+independent583 full 22 0 excesses
+independent583 T2019 1 0 excesses
+independent583 T2019 5 0 excesses
+independent583 T2019 22 0 excesses
+independent583 extended 1 0 excesses
+independent583 extended 5 0 excesses
+independent583 extended 22 0 excesses
+PASS 583 full 1
+PASS 583 T2019 1
+PASS 583 extended 1
+PASS 583 full 5
+PASS 583 T2019 5
+PASS 583 extended 5
+PASS 583 full 22
+PASS 583 T2019 22
+PASS 583 extended 22
+583 36 registered metrics; 18 opening rows: PASS
+583 12784731 comparisons; max 1.0796918914479647e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+583 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+583 h1 RMSE compared with all3 original108 rows on identical keys PASS
+583 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+583 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+583 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS independent583 all forecasts/statistics/CHANNELS
+
+===== CHECK_PARAMETERS_583_INITIAL.txt =====
+PARAMETERS583 2015-01-01 459
+PARAMETERS583 2015-04-01 918
+PARAMETERS583 2015-07-01 1377
+PARAMETERS583 2015-10-01 1836
+PARAMETERS583 2016-01-01 2295
+PARAMETERS583 2016-04-01 2754
+PARAMETERS583 2016-07-01 3213
+PARAMETERS583 2016-10-01 3672
+PARAMETERS583 2017-01-01 4131
+PARAMETERS583 2017-04-01 4590
+PARAMETERS583 2017-07-01 5049
+PARAMETERS583 2017-10-01 5508
+PARAMETERS583 2018-01-01 5967
+PARAMETERS583 2018-04-01 6426
+PARAMETERS583 2018-07-01 6885
+PARAMETERS583 2018-10-01 7344
+PARAMETERS583 2019-01-01 7803
+PARAMETERS583 2019-04-01 8262
+PARAMETERS583 2019-07-01 8721
+PARAMETERS583 2019-10-01 9180
+PARAMETERS583 2020-01-01 9639
+PARAMETERS583 2020-04-01 10098
+PARAMETERS583 2020-07-01 10557
+PARAMETERS583 2020-10-01 11016
+PARAMETERS583 2021-01-01 11475
+PARAMETERS583 2021-04-01 11934
+PARAMETERS583 2021-07-01 12393
+PARAMETERS583 2021-10-01 12852
+PARAMETERS583 2022-01-01 13311
+PARAMETERS583 2022-04-01 13770
+PARAMETERS583 2022-07-01 14229
+PARAMETERS583 2022-10-01 14688
+PARAMETERS583 2023-01-01 15147
+PARAMETERS583 2023-04-01 15606
+PARAMETERS583 2023-07-01 16065
+PARAMETERS583 2023-10-01 16524
+PARAMETERS583 2024-01-01 16983
+PARAMETERS583 2024-04-01 17442
+PARAMETERS583 2024-07-01 17901
+PARAMETERS583 2024-10-01 18360
+PARAMETERS583 2025-01-01 18819
+PARAMETERS583 2025-04-01 19278
+PARAMETERS583 2025-07-01 19737
+PARAMETERS583 2025-10-01 20196
+PARAMETERS583 2026-01-01 20655
+PASS all support/counts/positive multipliers/shared T,V 20655 active 20655 maxdiff 1.709743457922741e-14
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters583.py", line 61, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--final-approved',action='store_true');inspect(parser.parse_args().final_approved)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters583.py", line 59, in inspect
+    if final:coef(m.ROOT/'proverka/COEF_583.csv')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare583.py", line 57, in coef
+    a=read(file)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare583.py", line 10, in read
+    return pd.read_csv(file,float_precision='round_trip')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/COEF_583.csv'
+
+===== CHECK_COEF_583_FINAL.txt =====
+COEF 20655 45 max component 1.709743457922741e-14 strict exceedances 0 own max residual 0.0
+
+===== CHECK_DEEP_583_INITIAL.txt =====
+{"round": 583, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+583 H582_P22 1668 rows 5004 cells max 0.0
+
+===== CHECK_D0_583_INITIAL.txt =====
+DONE H583_P5 1 full 213 0.0214
+DONE H583_P5 1 full_bez2022 0 0.0001
+DONE H583_P5 5 full 805 0.0806
+DONE H583_P5 5 full_bez2022 0 0.0001
+DONE H583_P5 22 full 1041 0.1042
+DONE H583_P5 22 full_bez2022 546 0.0547
+DONE H583_P22 1 full 213 0.0214
+DONE H583_P22 1 full_bez2022 0 0.0001
+DONE H583_P22 5 full 805 0.0806
+DONE H583_P22 5 full_bez2022 0 0.0001
+DONE H583_P22 22 full 1040 0.1041
+DONE H583_P22 22 full_bez2022 537 0.0538
+DONE H583_P63 1 full 215 0.0216
+DONE H583_P63 1 full_bez2022 0 0.0001
+DONE H583_P63 5 full 805 0.0806
+DONE H583_P63 5 full_bez2022 0 0.0001
+DONE H583_P63 22 full 1045 0.1046
+DONE H583_P63 22 full_bez2022 571 0.0572
+Independent D0 calculation complete
+PASS 583 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling
+
+===== CHECK_OTCHET_583_TABLES_INITIAL.txt =====
+PASS583report27target/fact/delta/status rows, 45 p/Holm cells;central filtered36attempts/18openings identical to local;other-circle results not opened
+
+===== CHECK_OTCHET_583_INITIAL.txt =====
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 31, in main
+    claim(1,'H583_P5','full','shock','rest','-0.002875')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 30, in claim
+    z=delta[delta.rule.eq(rule)&delta.h.eq(h)&delta.period.eq(period)&delta.axis.eq(axis)&delta.key.eq(key)];assert len(z)==1;(token(z.dq.item(),st))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 11, in token
+    assert f'{value:.{len(st.split(".")[1])}f}'==st,(value,st)
+AssertionError: (-0.005657945621047714, '-0.002875')
+
+===== CHECK_OTCHET_583_SECOND.txt =====
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 32, in main
+    claim(1,'H583_P5','T2019','shock','single','0.001016')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 30, in claim
+    z=delta[delta.rule.eq(rule)&delta.h.eq(h)&delta.period.eq(period)&delta.axis.eq(axis)&delta.key.eq(key)];assert len(z)==1;(token(z.dq.item(),st))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 10, in token
+    assert st.replace('.',',') in text,(st,'claim absent')
+AssertionError: ('0.001016', 'claim absent')
+
+===== CHECK_OTCHET_583_ALLCLAIMS.txt =====
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 49, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 47, in main
+    assert not errors,errors
+AssertionError: [('0.001016', 'claim absent'), (-0.0008794774717812617, '-0.000880', 'rounding')]
+
+===== CHECK_OTCHET_583_FINAL.txt =====
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+PASS all new numerical ANALIZ claims, early gates, years/names/months, shock groups, metrics, ratios and uncertainty; interpretive claims remain descriptive

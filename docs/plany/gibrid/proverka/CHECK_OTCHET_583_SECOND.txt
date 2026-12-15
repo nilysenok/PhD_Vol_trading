@@ -1,0 +1,17 @@
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 32, in main
+    claim(1,'H583_P5','T2019','shock','single','0.001016')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 30, in claim
+    z=delta[delta.rule.eq(rule)&delta.h.eq(h)&delta.period.eq(period)&delta.axis.eq(axis)&delta.key.eq(key)];assert len(z)==1;(token(z.dq.item(),st))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 10, in token
+    assert st.replace('.',',') in text,(st,'claim absent')
+AssertionError: ('0.001016', 'claim absent')

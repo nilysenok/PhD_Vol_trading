@@ -1,0 +1,8 @@
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+PASS all new numerical ANALIZ claims, early gates, years/names/months, shock groups, metrics, ratios and uncertainty; interpretive claims remain descriptive

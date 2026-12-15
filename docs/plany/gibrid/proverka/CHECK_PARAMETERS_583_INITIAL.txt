@@ -1,0 +1,66 @@
+PARAMETERS583 2015-01-01 459
+PARAMETERS583 2015-04-01 918
+PARAMETERS583 2015-07-01 1377
+PARAMETERS583 2015-10-01 1836
+PARAMETERS583 2016-01-01 2295
+PARAMETERS583 2016-04-01 2754
+PARAMETERS583 2016-07-01 3213
+PARAMETERS583 2016-10-01 3672
+PARAMETERS583 2017-01-01 4131
+PARAMETERS583 2017-04-01 4590
+PARAMETERS583 2017-07-01 5049
+PARAMETERS583 2017-10-01 5508
+PARAMETERS583 2018-01-01 5967
+PARAMETERS583 2018-04-01 6426
+PARAMETERS583 2018-07-01 6885
+PARAMETERS583 2018-10-01 7344
+PARAMETERS583 2019-01-01 7803
+PARAMETERS583 2019-04-01 8262
+PARAMETERS583 2019-07-01 8721
+PARAMETERS583 2019-10-01 9180
+PARAMETERS583 2020-01-01 9639
+PARAMETERS583 2020-04-01 10098
+PARAMETERS583 2020-07-01 10557
+PARAMETERS583 2020-10-01 11016
+PARAMETERS583 2021-01-01 11475
+PARAMETERS583 2021-04-01 11934
+PARAMETERS583 2021-07-01 12393
+PARAMETERS583 2021-10-01 12852
+PARAMETERS583 2022-01-01 13311
+PARAMETERS583 2022-04-01 13770
+PARAMETERS583 2022-07-01 14229
+PARAMETERS583 2022-10-01 14688
+PARAMETERS583 2023-01-01 15147
+PARAMETERS583 2023-04-01 15606
+PARAMETERS583 2023-07-01 16065
+PARAMETERS583 2023-10-01 16524
+PARAMETERS583 2024-01-01 16983
+PARAMETERS583 2024-04-01 17442
+PARAMETERS583 2024-07-01 17901
+PARAMETERS583 2024-10-01 18360
+PARAMETERS583 2025-01-01 18819
+PARAMETERS583 2025-04-01 19278
+PARAMETERS583 2025-07-01 19737
+PARAMETERS583 2025-10-01 20196
+PARAMETERS583 2026-01-01 20655
+PASS all support/counts/positive multipliers/shared T,V 20655 active 20655 maxdiff 1.709743457922741e-14
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters583.py", line 61, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--final-approved',action='store_true');inspect(parser.parse_args().final_approved)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters583.py", line 59, in inspect
+    if final:coef(m.ROOT/'proverka/COEF_583.csv')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare583.py", line 57, in coef
+    a=read(file)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare583.py", line 10, in read
+    return pd.read_csv(file,float_precision='round_trip')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/COEF_583.csv'

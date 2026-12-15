@@ -1,0 +1,30 @@
+.F...........
+======================================================================
+FAIL: test_constant (__main__.Synthetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug583.py", line 15, in test_constant
+    f=a.personal_features(self.source(),self.bars());self.assertTrue(f.iloc[:21].isna().all().all());np.testing.assert_array_equal(f.iloc[21:,:6],0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 54 (1.85%)
+Max absolute difference among violations: 1.
+Max relative difference among violations: inf
+ ACTUAL: array([[0., 1., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0., 0.],...
+ DESIRED: array(0)
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.029s
+
+FAILED (failures=1)

@@ -1,0 +1,13 @@
+PASS decision 2016 5 4921 419
+PASS decision 2016 22 4921 350
+PASS decision 2016 63 4921 1866
+PASS decision 2018 5 13489 1102
+PASS decision 2018 22 13489 965
+PASS decision 2018 63 13489 5059
+PASS every numerical early DECISION claim; all nine admission failures reproduced
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 49, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet583.py", line 47, in main
+    assert not errors,errors
+AssertionError: [('0.001016', 'claim absent'), (-0.0008794774717812617, '-0.000880', 'rounding')]

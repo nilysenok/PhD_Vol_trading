@@ -1,0 +1,5 @@
+PASS physical two-source prefix 2016 2016-01-04
+PASS physical two-source prefix 2016 2016-12-30
+PASS physical two-source prefix 2018 2018-01-03
+PASS physical two-source prefix 2018 2018-12-29
+PASS 68 physical stock prefixes; all earlier signal states and queried bits exact
