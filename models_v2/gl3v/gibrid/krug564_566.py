@@ -214,7 +214,10 @@ def early(check,number=564,trainer=trained,source=prepare,spec=paths):
             sample = pairs[pairs.date.ge(block.start_time)&pairs.tp.le(block.end_time)]
             for h,g in sample.groupby('h'):
                 z = g[g.y.gt(0)]
-                v,rows = adjust(z,h,model,True,spec)
+                if getattr(spec,"cross_section",False):
+                    v,rows = spec.adjust(z,h,model,True)
+                else:
+                    v,rows = adjust(z,h,model,True,spec)
                 def loss(col):
                     ratio = z.y/v[col]
                     return (ratio-np.log(ratio)-1).groupby(z.ticker).mean().mean()

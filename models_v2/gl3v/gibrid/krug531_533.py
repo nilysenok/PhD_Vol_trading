@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==580:
+        from . import share580
+        return share580
     if n==579:
         from . import krug579_581
         return krug579_581
@@ -317,6 +320,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==580:
+        note = 'масштаб и состав риска на общей дате запроса'
     if n==579:
         note = 'синхронность личных и чужих рангов амплитуд'
     if n==578:
