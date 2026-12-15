@@ -1,0 +1,18 @@
+{
+  "candidate": "E2016_04",
+  "historical_started": false,
+  "adapter_identical_to_E2018": {
+    "adapter.py": "4e1e813d242bd7bb8c4bee9660a764539b5bce757d3d75f95fbdcc016bed7caf",
+    "history_sink.py": "bac20c383f55f7e5ebdf6cc45bf90a8e86792bc5b212cddb6cb29816fdcd80be"
+  },
+  "cache_core": {
+    "projection_cached.py": "82465248749aeb3fd97104a56992d8220a6b3811539bc82ad60ef62883aceeaf",
+    "choices_cached.py": "3774906a81a410fa5f97e7a6b77708ad41f1cb78ac97d90ee49e9e6263e11c4c",
+    "prefix_cache.py": "115866148fc3295b300f3ab58c9d5ee53ca9069ff26123de6cac3a528780c028",
+    "fit_cache_top.py": "102b60b3e182219f043ed88a28faa231b753f1d2680f84e6d5372def1d5edea4",
+    "history_flow_opt.py": "0e99262420d48dac559ead061bbfe18129deedd3e1400c0cfa820237593dca51"
+  },
+  "reference_02_has_final_branch_seal": false,
+  "reference_02_has_final_run_protocol": false,
+  "E_opened": 0
+}
