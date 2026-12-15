@@ -1,0 +1,459 @@
+{
+  "card_commit": "4cb8c60a4",
+  "stage": "metadata_only_no_history",
+  "source_document": "docs/plany/gibrid/g006/reserve/r17/R17_SOURCE_LOCK.json",
+  "source_document_sha256": "08d7f0b3e495d9aaaaf4a009c7a0e4ed007ad8f83e1a7fd4a0957efc3100ca6d",
+  "caches": [
+    {
+      "end": 2016,
+      "path": "g006/cache/K621_S01_2016_29989b4404d294aeac5952d90bf528e9a2a3a05c6963538fec526ed7500f6fd7.gz",
+      "uncompressed_sha256": "be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f",
+      "compressed_sha256": "e16da42d5aae8506450b951524aa8721b0a93775e5a4f1b86ad55c87e5b2673c",
+      "reason": "published owner verification of Git blob and diff c27a7c799; no cache read here"
+    },
+    {
+      "end": 2018,
+      "path": "g006/cache/K621_S01_2018_29989b4404d294aeac5952d90bf528e9a2a3a05c6963538fec526ed7500f6fd7.gz",
+      "uncompressed_sha256": "424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9",
+      "compressed_sha256": "af541c2081d8442b91881db3299019f4767d49a7470d73801be4da3a91d25c46",
+      "reason": "published owner verification of Git blob and diff c27a7c799; no cache read here"
+    }
+  ],
+  "selected_matrices": [
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "B",
+      "days": 59,
+      "sha256": "055ff4aadf82549539b862282357981fc6df99ca07e2e6bffb24096ce4540271"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "XP",
+      "days": 59,
+      "sha256": "5922eee784a31031a7b3dbcfd37f10a67dd6b916b2812e9fdabad54e89716e56"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "T",
+      "days": 59,
+      "sha256": "5cce38de5421958762791e9ff536eb1ca290fcb7d54c15d409915ec982833568"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "B",
+      "days": 61,
+      "sha256": "9ba224bc99aa904cfd6c7fe6c7a574610da36c901f6f31861d3fe76271286384"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "XP",
+      "days": 61,
+      "sha256": "f1e1d4a72c10fed1db10499bf509801d4203b20eb72d8620e7da6e4a442f25d1"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "T",
+      "days": 61,
+      "sha256": "86e25ace8f3842c94c21e6ce3768f6b6ddddd5d0f5f858ec00a365f542e0af8d"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "B",
+      "days": 66,
+      "sha256": "f658f31f99db5b5893dfa509d40ed2d8b2ebb396fe62727ec50200fd445007c4"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "XP",
+      "days": 66,
+      "sha256": "cc96db87df38333bcb193f957fb71064cf7b30a40973a276cea4693f8865ba21"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "T",
+      "days": 66,
+      "sha256": "5c3cfc33eed06058e34b5a7cd8d6ef532d35b30cc91f7c25f81a87c348e27900"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "B",
+      "days": 64,
+      "sha256": "14d9fdfbe440d239f732c7a30db8f17c242a62a0ca2d94cebef91bf72dd575fb"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "XP",
+      "days": 64,
+      "sha256": "03edd122ec06470e8abc3bf70204475e728227bdedead44ed90926128f5e81f1"
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "T",
+      "days": 64,
+      "sha256": "5d0537c3857dcd22c4b78f3509090c7bd3a4b25fa0cd50d1cd35184317a59dde"
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 22,
+      "rule": "B",
+      "days": 252,
+      "sha256": "582bbae1c592bd97ef9d461b8102f73d82d3c38c2e16c6ff47e77f609e45cecb"
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 22,
+      "rule": "XP",
+      "days": 252,
+      "sha256": "90c950d989afbda562018d98f0c9d7aebc813137db9785d988c54a7065bb3187"
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 22,
+      "rule": "T",
+      "days": 252,
+      "sha256": "688ce874a84fdb5fcb05f7efd73e0d6e50521d5cb0b6259edb41a38cbd4e07b3"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "B",
+      "days": 59,
+      "sha256": "055ff4aadf82549539b862282357981fc6df99ca07e2e6bffb24096ce4540271"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "XP",
+      "days": 59,
+      "sha256": "5922eee784a31031a7b3dbcfd37f10a67dd6b916b2812e9fdabad54e89716e56"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 22,
+      "rule": "T",
+      "days": 59,
+      "sha256": "5cce38de5421958762791e9ff536eb1ca290fcb7d54c15d409915ec982833568"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "B",
+      "days": 61,
+      "sha256": "9ba224bc99aa904cfd6c7fe6c7a574610da36c901f6f31861d3fe76271286384"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "XP",
+      "days": 61,
+      "sha256": "f1e1d4a72c10fed1db10499bf509801d4203b20eb72d8620e7da6e4a442f25d1"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 22,
+      "rule": "T",
+      "days": 61,
+      "sha256": "86e25ace8f3842c94c21e6ce3768f6b6ddddd5d0f5f858ec00a365f542e0af8d"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "B",
+      "days": 66,
+      "sha256": "f658f31f99db5b5893dfa509d40ed2d8b2ebb396fe62727ec50200fd445007c4"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "XP",
+      "days": 66,
+      "sha256": "cc96db87df38333bcb193f957fb71064cf7b30a40973a276cea4693f8865ba21"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 22,
+      "rule": "T",
+      "days": 66,
+      "sha256": "5c3cfc33eed06058e34b5a7cd8d6ef532d35b30cc91f7c25f81a87c348e27900"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "B",
+      "days": 64,
+      "sha256": "14d9fdfbe440d239f732c7a30db8f17c242a62a0ca2d94cebef91bf72dd575fb"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "XP",
+      "days": 64,
+      "sha256": "03edd122ec06470e8abc3bf70204475e728227bdedead44ed90926128f5e81f1"
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 22,
+      "rule": "T",
+      "days": 64,
+      "sha256": "5d0537c3857dcd22c4b78f3509090c7bd3a4b25fa0cd50d1cd35184317a59dde"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 22,
+      "rule": "B",
+      "days": 61,
+      "sha256": "81c5815a53f3a6895581f4ed8a0724b14fdadf2610ede8cb19763464c79e567f"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 22,
+      "rule": "XP",
+      "days": 61,
+      "sha256": "e8b681ab1e4e4eda6daa7a42210a9ea0a6b67f38bb54b03e565bafb0f8e3abec"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 22,
+      "rule": "T",
+      "days": 61,
+      "sha256": "b6e095e0ade098381edccd402d3f10dfa500da541924480fff6dd56d6127d77b"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 22,
+      "rule": "B",
+      "days": 61,
+      "sha256": "a7511c626aec7396ab2dba3eda123f210db22a8ea666f5b5e506450158df5bce"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 22,
+      "rule": "XP",
+      "days": 61,
+      "sha256": "b7d62db13564cf679b59bec27db0ddf5751061c2400ac0229d9fecef1bb52366"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 22,
+      "rule": "T",
+      "days": 61,
+      "sha256": "e2c0a60a1aee4eb9a74fb4d444216f796d31f0effd221be940442e134845c7aa"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 22,
+      "rule": "B",
+      "days": 66,
+      "sha256": "c3b73f2739f9927f5662cae61b316e9c4a680a0b484c2149f9ad77c7b1bc04ff"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 22,
+      "rule": "XP",
+      "days": 66,
+      "sha256": "f5920399863865a78b186f62686a1723b278aae523caa6eac25dd9d69cd6b63a"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 22,
+      "rule": "T",
+      "days": 66,
+      "sha256": "567c493acf0a6616d4b1c92a79bd8134bb51b216da4294100cb9462e047ffe27"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 22,
+      "rule": "B",
+      "days": 64,
+      "sha256": "9dba1b4823975412fcbcae30b0a640d842c993a9891b8585deaa50d4a52ea570"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 22,
+      "rule": "XP",
+      "days": 64,
+      "sha256": "50043c58bb7c9b876b423035757960814050322cdc120d17cfc3255bd7c6c52e"
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 22,
+      "rule": "T",
+      "days": 64,
+      "sha256": "f5d419482212672905a048b58be64b646a391dc002c7f5b9bf7090569fa8feea"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 22,
+      "rule": "B",
+      "days": 62,
+      "sha256": "81aa3fb8b03f9ab9f78ec36a774ff2d9d402722ee8831049275ae7ee0bb5e45f"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 22,
+      "rule": "XP",
+      "days": 62,
+      "sha256": "56847f3b8fe5c876b89b2a2bcc206d0ffc7441565358ed941fb7bfa0c3d16c19"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 22,
+      "rule": "T",
+      "days": 62,
+      "sha256": "c519573c31e1e5717e897570fc1455ed7d4b08527055b3af9253a9c1e84df30b"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 22,
+      "rule": "B",
+      "days": 61,
+      "sha256": "be49a1a99d0b73741ecbb6c6de396cfb84b578f6997c87d715a7b0be08e1e8be"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 22,
+      "rule": "XP",
+      "days": 61,
+      "sha256": "8f057e6782ef43584de9f2bbfc5e2de2370848dac8b57ff7f7eae00000d2386e"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 22,
+      "rule": "T",
+      "days": 61,
+      "sha256": "831074b9e9591e4dc48b688dbb714012372d78705fc400910a4aa60453777cae"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 22,
+      "rule": "B",
+      "days": 65,
+      "sha256": "68ddb1afb2d7e3b12fb83fac8d7bcaf3a74ef4a32918920897e2a19df6543ede"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 22,
+      "rule": "XP",
+      "days": 65,
+      "sha256": "8f5433f93d6ea389c7f0d487f8f08eddfd92ed4ee1dbdf3deb46ca32734bc18d"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 22,
+      "rule": "T",
+      "days": 65,
+      "sha256": "b68a10faff10fcd9ec5b98486c76d4d7895f48ee3e67176069c7481179179e98"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 22,
+      "rule": "B",
+      "days": 64,
+      "sha256": "1f4402537aeadded7b6a831c3298d83d8adcea0bac50b31987959b043e169d62"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 22,
+      "rule": "XP",
+      "days": 64,
+      "sha256": "1d71ead8464198d159faa2c4769acdba79933f249d60a4764b145ce8548f387c"
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 22,
+      "rule": "T",
+      "days": 64,
+      "sha256": "41c3e65e8ee8197872c54bdef710db6d4f09631c274830469e957eb9f28289de"
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 22,
+      "rule": "B",
+      "days": 254,
+      "sha256": "ddb581831afc5f7a5f1d66dc6f80be6dadf9b45702e955836f49f359e1237d07"
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 22,
+      "rule": "XP",
+      "days": 254,
+      "sha256": "7be031870a1bc71ed8eaa7b7e220b1407c2a2599d558d14fa1ebb6f8d0e15ee7"
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 22,
+      "rule": "T",
+      "days": 254,
+      "sha256": "73d94f19e5b4240854f3d6d3b008e350c3b0a1a8d840c7577d2ae902cbf26ce0"
+    }
+  ],
+  "order": "C little-endian float64; source ledger order; only h22/B,XP,T retained; other 216 skipped by length",
+  "axis": "union of ticker,date from each physically filtered permitted S01 prefix; ascending within block",
+  "legacy_comparison_index": "R17 independent original h was string 22; R18 index h is integer 22. Compare reconstructed keys and values, do not assert legacy index SHA equivalence."
+}
