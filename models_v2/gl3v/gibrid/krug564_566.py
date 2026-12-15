@@ -90,7 +90,8 @@ def sample(block,spec=paths):
 
 
 def panel(frame,spec=paths):
-    return {t:sample(g,spec) for t,g in frame.groupby('ticker')}
+    params = {t:sample(g,spec) for t,g in frame.groupby('ticker')}
+    return spec.join(params) if hasattr(spec,'join') else params
 
 
 def fit(data,cut,spec=paths):
@@ -111,7 +112,7 @@ def trained(end,cut):
 
 
 def predict(g,s,k,label,spec=paths):
-    if label!='V' and hasattr(spec,'forecast'):
+    if (label!='V' or getattr(spec,'all_forecasts',False)) and hasattr(spec,'forecast'):
         return spec.forecast(g,s,k,label)
     pars,beta,_,_ = s[3][k,label]
     names = fields(k,label,spec)
@@ -140,9 +141,12 @@ def adjust(q,h,model,extra=False,spec=paths):
             active = g.loc[ix] if valid else g.iloc[:0]
             active = active[active[spec.OK[k]].eq(1)]
             slope = s[3][k,'P'][1][-1] if valid else 0.
+            sign = int(np.sign(slope))
+            if valid and hasattr(spec,'sign'):
+                slope,sign = spec.sign(s,k)
             info = dict(h=h,ticker=t,k=k,n=n,eligible=s[2][k] if s else 0,
                         available=len(active),changed=0,changed_v=0,changed_t=0,
-                        beta=slope,sign=int(np.sign(slope)))
+                        beta=slope,sign=sign)
             preds = []
             for label in ('p','v','t'):
                 f,m,a = predict(active,s,k,label.upper(),spec) if len(active) else (None,0,0.)
