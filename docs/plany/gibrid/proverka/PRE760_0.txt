@@ -1,0 +1,30 @@
+core760.py: OK
+pre760.py: OK
+THEORY760.md: OK
+test760.py: OK
+test760B.py: OK
+TEST760_0.txt: OK
+TEST760_1.txt: OK
+STOP760.md: OK
+core746.py: OK
+core758.py: OK
+core759.py: OK
+pre728.py: OK
+SYNTH759.txt: OK
+RUN759_0.txt: OK
+gate759.csv: OK
+geometry759.csv: OK
+means759.csv: OK
+support759.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+support 54 f2525bd267d3881901dcce154058d1a15d5adf69fc24aae7ec6abe2f77a99d6b
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS

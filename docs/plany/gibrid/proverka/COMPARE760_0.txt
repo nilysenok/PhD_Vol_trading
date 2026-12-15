@@ -1,0 +1,21 @@
+READY760.txt: OK
+release760.py: OK
+ISSUE760_0.txt: OK
+decision760.csv: OK
+effects760.csv: OK
+gate760.csv: OK
+groups760.csv: OK
+ledger760.csv: OK
+params760.csv: OK
+support760.csv: OK
+status 0 9857280 298ed01af4ebace2f4ec1ee654e3e455dbf9c5423f55a728143d9a8c36f7b93a
+identical matrix SHA 864
+stream 1232160 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 864 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 2944 max 1.3877787807814457e-17 5.893641467785422e-12 strict abs, rel each side [0 0 0]
+params 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 594 max 8.673617379884035e-19 1.7622673401878473e-14 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

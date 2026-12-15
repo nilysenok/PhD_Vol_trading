@@ -1,0 +1,49 @@
+SYNTH760.txt: OK
+PRE760_0.txt: OK
+gate760.csv: OK
+support760.csv: OK
+core760.py: OK
+pre760.py: OK
+THEORY760.md: OK
+test760.py: OK
+test760B.py: OK
+TEST760_0.txt: OK
+TEST760_1.txt: OK
+STOP760.md: OK
+core746.py: OK
+core758.py: OK
+core759.py: OK
+pre728.py: OK
+SYNTH759.txt: OK
+RUN759_0.txt: OK
+gate759.csv: OK
+geometry759.csv: OK
+means759.csv: OK
+support759.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 864 eaf6f99c0f23df7aa0791569369e9a5e905c06ef0ee5e1b910f1325a8128cc39
+effects 594 4077862be94d8df54badb001e4fb07390a03af6702867903c7648a7c37a79dfc
+params 162 052a8e74a5b34f67af47d3b6d4c429cdae360149585659fdd4d36f4fc08efd80
+groups 2944 362dedd0417467bc7e4c71b028f12b21cdcb06273dd316a46888ced741607c30
+branch  h signal  wins  outer  names  passed
+ T2019  1      N     4      0      2       0
+ T2019  1      S     0      0      0       0
+ T2019  1      V     0      0      0       0
+ T2019  5      N     4      0      1       0
+ T2019  5      S     1      0      1       0
+ T2019  5      V     0      0      0       0
+ T2019 22      N     2      0      1       0
+ T2019 22      S     3      0      0       0
+ T2019 22      V     0      0      0       0
+  full  1      N     2      0      5       0
+  full  1      S     0      0      0       0
+  full  1      V     0      0      0       0
+  full  5      N     2      0      5       0
+  full  5      S     0      0      1       0
+  full  5      V     0      0      0       0
+  full 22      N     1      0      5       0
+  full 22      S     2      0      4       0
+  full 22      V     0      0      0       0
+decision 18 8bca385d792955df1f0bbfe3df2848450707c92d490bb1b05f610c524e729287
+PASS 9857280 298ed01af4ebace2f4ec1ee654e3e455dbf9c5423f55a728143d9a8c36f7b93a
