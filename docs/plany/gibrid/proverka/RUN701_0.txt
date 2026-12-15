@@ -1,0 +1,37 @@
+PRE701_0.txt: OK
+PRE701_1.txt: OK
+STOP701.md: OK
+STOPSHA701.txt: OK
+SYNTH701.txt: OK
+SYNTH701a.txt: OK
+TEST701_0.txt: OK
+TEST701_1.txt: OK
+THEORY701.md: OK
+audit701.csv: OK
+audit701.initial: OK
+audit701.py: OK
+base701.py: OK
+coeff701.csv: OK
+compare701.py: OK
+core701.py: OK
+coverage701.csv: OK
+dist701.csv: OK
+fit701.csv: OK
+metrics701.py: OK
+networks701.csv: OK
+profiles701.csv: OK
+release701.py: OK
+repeats701.py: OK
+review701.py: OK
+run701.initial: OK
+run701.py: OK
+score701.py: OK
+source701.csv: OK
+test701.py: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+PASS 1404 19278

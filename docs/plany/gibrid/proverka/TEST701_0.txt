@@ -1,0 +1,16 @@
+test_accept (__main__.Synthetic) ... ok
+test_both (__main__.Synthetic) ... ok
+test_equal (__main__.Synthetic) ... ok
+test_graph (__main__.Synthetic) ... ok
+test_profile (__main__.Synthetic) ... ok
+test_solution (__main__.Synthetic) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.847s
+
+OK

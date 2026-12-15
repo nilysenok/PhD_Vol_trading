@@ -1,0 +1,14 @@
+T2019 [False, True, True, True, True, True, True, True, True, True, True, True, True] 12
+full [False, True, True, True, True] 4
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run701.py", line 90, in <module>
+    if __name__=='__main__':prepare()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run701.py", line 66, in prepare
+    sol,history,net,prof=fit701(r,W[ok],t,v[ok],part,cut,restore(meta))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run701.py", line 25, in restore
+    q=part('moments')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run701.py", line 23, in part
+    df=verified(tag)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run701.py", line 19, in verified
+    assert hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name in (D/'SHA'+year+'.txt').read_text()
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'

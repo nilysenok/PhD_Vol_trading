@@ -1,0 +1,44 @@
+exit 0 length 16018080 digest 8182e2b502536f126ce80e608c63f240345330e863b9b2bb064ce7657f1fdb0a
+all SHA before comparison PASS 16018080
+PRE701_0.txt: OK
+PRE701_1.txt: OK
+STOP701.md: OK
+STOPSHA701.txt: OK
+SYNTH701.txt: OK
+SYNTH701a.txt: OK
+TEST701_0.txt: OK
+TEST701_1.txt: OK
+THEORY701.md: OK
+audit701.csv: OK
+audit701.initial: OK
+audit701.py: OK
+base701.py: OK
+coeff701.csv: OK
+compare701.py: OK
+core701.py: OK
+coverage701.csv: OK
+dist701.csv: OK
+fit701.csv: OK
+metrics701.py: OK
+networks701.csv: OK
+profiles701.csv: OK
+release701.py: OK
+repeats701.py: OK
+review701.py: OK
+run701.initial: OK
+run701.py: OK
+score701.py: OK
+source701.csv: OK
+test701.py: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+logerr 2.1316282072803006e-14
+prediction 1404 2002260 3.621235256101585e-17 3.615286290644392e-08 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'SR': np.float64(1.5612511283791264e-17), 'SL': np.float64(1.5612511283791264e-17), 'SE': np.float64(1.5612511283791264e-17), 'SG': np.float64(1.5612511283791264e-17), 'SD': np.float64(1.5612511283791264e-17), 'SC': np.float64(1.5612511283791264e-17), 'VR': np.float64(1.5612511283791264e-17), 'VL': np.float64(1.5612511283791264e-17), 'VE': np.float64(1.5612511283791264e-17), 'VG': np.float64(1.5612511283791264e-17), 'VD': np.float64(1.5612511283791264e-17), 'VC': np.float64(1.5612511283791264e-17), 'AR': np.float64(1.5612511283791264e-17), 'AL': np.float64(1.5612511283791264e-17), 'AE': np.float64(1.5612511283791264e-17), 'AG': np.float64(1.5612511283791264e-17), 'AD': np.float64(1.5612511283791264e-17), 'AC': np.float64(1.5612511283791264e-17), 'U': np.float64(1.5612511283791264e-17), 'K': np.float64(1.5612511283791264e-17), 'J': np.float64(1.5612511283791264e-17)}
+ledger loss 1404 max 4.996003610813204e-16 fail 0
+ledger rmse 1404 max 7.589415207398531e-19 fail 0
+ledger mae 1404 max 8.673617379884035e-19 fail 0
+ledger rows 1404 fields 8424 cumulative errors 0

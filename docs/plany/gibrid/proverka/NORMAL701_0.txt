@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/normal701.py", line 40, in <module>
+    for flag in (False,True):verify(flag)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/normal701.py", line 5, in verify
+    co=data('coeff');a=data('audit').set_index(['branch','block','rule','h']).sort_index()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/normal701.py", line 4, in data
+    return load(P/'early_701'/(tag+'.csv') if primary else D/(tag+'701.csv'))
+NameError: free variable 'D' referenced before assignment in enclosing scope

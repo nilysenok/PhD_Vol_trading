@@ -1,0 +1,78 @@
+PRE701_0.txt: OK
+PRE701_1.txt: OK
+STOP701.md: OK
+STOPSHA701.txt: OK
+SYNTH701.txt: OK
+SYNTH701a.txt: OK
+TEST701_0.txt: OK
+TEST701_1.txt: OK
+THEORY701.md: OK
+audit701.csv: OK
+audit701.initial: OK
+audit701.py: OK
+base701.py: OK
+coeff701.csv: OK
+compare701.py: OK
+core701.py: OK
+coverage701.csv: OK
+dist701.csv: OK
+fit701.csv: OK
+metrics701.py: OK
+networks701.csv: OK
+profiles701.csv: OK
+release701.py: OK
+repeats701.py: OK
+review701.py: OK
+run701.initial: OK
+run701.py: OK
+score701.py: OK
+source701.csv: OK
+test701.py: OK
+PRE701_0.txt: OK
+STOP701.md: OK
+STOPSHA701.txt: OK
+SYNTH701.txt: OK
+TEST701_0.txt: OK
+TEST701_1.txt: OK
+THEORY701.md: OK
+audit701.initial: OK
+audit701.py: OK
+base701.py: OK
+compare701.py: OK
+core701.py: OK
+coverage701.csv: OK
+metrics701.py: OK
+release701.py: OK
+repeats701.py: OK
+review701.py: OK
+run701.initial: OK
+run701.py: OK
+score701.py: OK
+test701.py: OK
+fit complete 378 0 0 0
+fit residual 378 7.635142224839093e-16 0 0
+coeff b0 19278 6.38378239159465e-16 0 0
+coeff bx 19278 6.106226635438361e-16 0 0
+coeff bz 19278 0.0 0 0
+coeff bu 19278 0.0 0 0
+coeff t0 19278 5.967448757360216e-16 0 0
+coeff tx 19278 0.0 0 0
+coeff tz 19278 0.0 0 0
+coeff tu 19278 0.0 0 0
+PASS
+distance 432 6.938893903907228e-17 min db 3.6052307081308257e-06
+nphi 0
+phi 0.0
+nmarket 0
+market 0.0
+PASS profiles 272
+w 1.97758476261356e-15
+PASS networks 32640
+b0 3.0531133177191805e-16
+norm 2.949029909160572e-17
+energy 5.421010862427522e-19
+low 2.19824158875781e-14
+high 1.3100631690576847e-14
+residual 1.3384953093014376e-16
+PASS audit 720
+PASS distance
