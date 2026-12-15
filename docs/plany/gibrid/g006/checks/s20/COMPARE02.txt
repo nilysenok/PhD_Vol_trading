@@ -1,0 +1,8 @@
+not independently replicated by other reader ('Nov14', 'SC') 2014-11-SC
+not independently replicated by other reader ('May15', 'SC') 2015-05-SC
+not independently replicated by other reader ('Nov15', 'SC') 2015-11-SC
+shared PDF SHA/date/pages/section PASS 45
+shared name/page/column/class PASS 42
+outstanding Counter({('May15', 'SC'): 3, ('Nov14', 'SC'): 2, ('Nov15', 'SC'): 2})
+notice SHA/time/posted/withdrawal PASS 4
+48 slots time coverage PASS: four indirect, 44 no bound, zero admitted

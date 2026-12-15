@@ -1,0 +1,5 @@
+period,kind,url,status,checked_utc,http,location,error,size,sha256,pages,created,modified,date,close,ru_status,summary,check_revision,first_release_minute,confirmed_file_version,all_revisions
+Nov14,SC,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov14_SCPublicList.pdf,network_error,2026-12-15T03:27:24.935675+00:00,200,,timeout('The read operation timed out'),,,,,,,,unknown,,,unverified,no,unknown
+May15,SC,https://www.msci.com/eqb/gimi/smallcap/MSCI_May15_SCPublicList.pdf,network_error,2026-12-15T03:27:44.448187+00:00,200,,timeout('The read operation timed out'),,,,,,,,unknown,,,unverified,no,unknown
+Nov15,SC,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov15_SCPublicList.pdf,network_error,2026-12-15T03:28:03.844939+00:00,200,,timeout('The read operation timed out'),,,,,,,,unknown,,,unverified,no,unknown
+Nov19,SC,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov19_SCPublicList.pdf,pdf,2026-12-15T03:28:23.183672+00:00,200,,,24212,7e645e47543872443c8e928447786b51d51c0fdf9e864136337520b06fb4b829,9,D:20191106105253Z,,2019-11-07,"November 26, 2019",text_and_totals,"[[1, 'RUSSIA 1 2']]",,unverified,no,unknown
