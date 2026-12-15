@@ -1,0 +1,26 @@
+test_01_exact_span_and_rank (__main__.M1) ... ok
+test_02_constant_mu_dependency (__main__.M1) ... ok
+test_03_identical_price_ratios (__main__.M1) ... ok
+test_04_equal_experts (__main__.M1) ... ok
+test_05_constant_signal (__main__.M1) ... ok
+test_06_posthoc_weighted_projection (__main__.M1) ... ok
+test_07_rounding_requires_certificate (__main__.M1) ... ok
+test_08_calendar_target_and_holiday (__main__.M1) ... ok
+test_09_physical_prefix_and_future (__main__.M1) ... ok
+test_10_exact_ewma_and_invalid_positions (__main__.M1) ... ok
+test_11_dedup_and_zeros (__main__.M1) ... ok
+test_12_pair_order_not_mean_variance (__main__.M1) ... ok
+test_13_market_same_mean_different_shape (__main__.M1) ... ok
+test_14_masks_and_measures (__main__.M1) ... ok
+test_15_u_changes_direction (__main__.M1) ... ok
+test_16_lottery_not_mean_price (__main__.M1) ... ok
+test_17_exact_log_dependence (__main__.M1) ... ok
+test_18_refinement_and_half_even (__main__.M1) ... ok
+test_19_stop_after_768 (__main__.M1) ... ok
+test_20_zero_signal_and_saved_complement (__main__.M1) ... ok
+test_21_repeated_reveal (__main__.M1) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.187s
+
+OK

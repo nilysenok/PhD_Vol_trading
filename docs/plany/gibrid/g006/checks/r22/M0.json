@@ -1,0 +1,17 @@
+{
+  "status": "PASS_M0_DOCUMENTARY",
+  "registered_documents": {
+    "R22_FINAL_DRAFT.md": "b4d1892d5be25cab2456297718277a2604bd5f61e2529b0619585d05cde59d05",
+    "R22_S01_PROJECTION_LOCK.json": "f6e14fc274655e7b68dfc630ad43e2d2769dd4835b0a06bab76a3923c152a3c4",
+    "R22_SOURCE_LOCK.json": "518fbae549c73df4a6f3bc8a6ac9b4274f1dfb330406542a639415938f9d14db"
+  },
+  "registration_sha256": "5419e64d151cac6025b87a79bce8bf2c4a737eeb600f08c87746cb92cd6cda46",
+  "independent_signature_rows": 34,
+  "all_independent_signatures_equal": true,
+  "normalization": "Per ticker SHA256 of concatenated rows ticker UTF-8 + 0x00 + date ASCII YYYY-MM-DD + 0x00 + float64 little endian RV, strictly ascending date, no rounding",
+  "source_reopened": false,
+  "history_S": false,
+  "evaluation_E": false,
+  "forecasts": 0,
+  "evaluations": 0
+}

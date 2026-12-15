@@ -1,0 +1,54 @@
+test_U_readdressing_is_not_scalar_shrink (test_math.ProjectionTests) ... ok
+test_constant_score_and_zero_geometry (test_math.ProjectionTests) ... ok
+test_empty_posthoc (test_math.ProjectionTests) ... ok
+test_equal_row_rank_bound (test_math.ProjectionTests) ... ok
+test_exact_mu_dependency (test_math.ProjectionTests) ... ok
+test_global_full_rank_and_rounding (test_math.ProjectionTests) ... ok
+test_inactive (test_math.ProjectionTests) ... ok
+test_invalid_dimensions (test_math.ProjectionTests) ... ok
+test_posthoc_positive_support (test_math.ProjectionTests) ... ok
+test_wrong_balance_is_not_tolerated (test_math.ProjectionTests) ... ok
+test_U_bounds (test_math.RealTests) ... ok
+test_equations (test_math.RealTests) ... ok
+test_exact_binary64 (test_math.RealTests) ... ok
+test_exact_endpoint_conversion (test_math.RealTests) ... ok
+test_fit_cold (test_math.RealTests) ... ok
+test_fit_constant (test_math.RealTests) ... ok
+test_g_bounds (test_math.RealTests) ... ok
+test_half_even (test_math.RealTests) ... ok
+test_interval_log_rn (test_math.RealTests) ... ok
+test_log_relation_not_rounded_quotient (test_math.RealTests) ... ok
+test_lottery_not_average_price (test_math.RealTests) ... ok
+test_market_bound (test_math.RealTests) ... ok
+test_rational_sqrt_and_structural_zero (test_math.RealTests) ... ok
+test_zero_and_constant_U (test_math.RealTests) ... ok
+test_D_fine_substitution_preserves_coarse_phi (test_clock.ClockTests) ... ok
+test_EWMA_init_once (test_clock.ClockTests) ... ok
+test_IRAO_special_position (test_clock.ClockTests) ... ok
+test_S_fine_substitution_preserves_M_and_F (test_clock.ClockTests) ... ok
+test_U_fine_substitution_preserves_coarse (test_clock.ClockTests) ... ok
+test_bad_positions_not_compressed (test_clock.ClockTests) ... ok
+test_base_prices_remain_pure_when_groups_cold (test_clock.ClockTests) ... ok
+test_calendar_holiday_target (test_clock.ClockTests) ... ok
+test_cross_block_excluded (test_clock.ClockTests) ... ok
+test_donors_exclude_self_and_minimum (test_clock.ClockTests) ... ok
+test_duplicate_representative_stops (test_clock.ClockTests) ... ok
+test_empty_issue (test_clock.ClockTests) ... ok
+test_error_order_and_invalid_before_window (test_clock.ClockTests) ... ok
+test_error_uses_stored_prices (test_clock.ClockTests) ... ok
+test_history_and_evaluate_guards (test_clock.ClockTests) ... ok
+test_ledger (test_clock.ClockTests) ... ok
+test_market_no_future (test_clock.ClockTests) ... ok
+test_no_personal_support_is_NA (test_clock.ClockTests) ... ok
+test_no_same_date_receipt (test_clock.ClockTests) ... ok
+test_phi_window_cap (test_clock.ClockTests) ... ok
+test_prefix_physical_and_future_replacement (test_clock.ClockTests) ... ok
+test_representative_before_label (test_clock.ClockTests) ... ok
+test_target_January20_unreachable (test_clock.ClockTests) ... ok
+test_three_measures_not_substituted (test_clock.ClockTests) ... ok
+test_tp_equals_cut_excluded (test_clock.ClockTests) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.217s
+
+OK

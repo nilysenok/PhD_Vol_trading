@@ -1,0 +1,184 @@
+{
+  "issuance_key": [
+    "branch",
+    "block",
+    "s",
+    "ticker"
+  ],
+  "order": {
+    "names": "registered alphabetical 17",
+    "blocks": "ascending cut",
+    "queries": "ascending s then ticker",
+    "fields": "registered list order"
+  },
+  "issuance": {
+    "branch": "str",
+    "block": "str",
+    "s": "ISO date",
+    "ticker": "UTF-8 str",
+    "u": "int >= 0",
+    "target_idx": "int = u+23",
+    "B": "saved float64 positive",
+    "X": "saved float64 positive",
+    "mu_old": "certified RN64 nonnegative",
+    "source_cut": "ISO date",
+    "ready_D": "public global bool",
+    "ready_U": "public global bool",
+    "ready_S": "public global bool",
+    "phi": "7 real expressions/enclosures",
+    "z": "per-rule expression",
+    "ideal_delta": "per-rule intervals with refinement recipe",
+    "pi": "per-rule certified RN64",
+    "pi_N": "RN64 exact ideal complement",
+    "residuals": "ideal/saved/N raw and normalized intervals"
+  },
+  "issuance_forbidden_before_receipt": [
+    "v",
+    "Y",
+    "future_R",
+    "future_P",
+    "future_joint_mask"
+  ],
+  "labels": {
+    "join": "original issuance key and target_idx",
+    "v": "ISO date only after receipt",
+    "received": "ISO date 08:00 Moscow",
+    "Y": "original binary64 >=0 when valid",
+    "validity": "bool",
+    "reason": "str including undefined target separately from invalid value"
+  },
+  "parameters": {
+    "join": [
+      "branch",
+      "cut",
+      "ticker"
+    ],
+    "fields": [
+      "fit_ready",
+      "centers",
+      "qbar",
+      "beta",
+      "T_center",
+      "market_beta",
+      "beta_G",
+      "support",
+      "prefix_recipe",
+      "coefficient_enclosures"
+    ]
+  },
+  "geometry_U": [
+    "s",
+    "norm_D_squared",
+    "norm_U_squared",
+    "cosine_or_NA",
+    "sign_flips",
+    "unresolved_signs",
+    "zero_D",
+    "zero_U"
+  ],
+  "F0": {
+    "global": true,
+    "common": [
+      "date",
+      "17 names",
+      "B",
+      "X",
+      "A",
+      "source_cut",
+      "parameters",
+      "public readiness",
+      "phi",
+      "mu_old"
+    ],
+    "D": [
+      "error_mean",
+      "error_var",
+      "abs_last_error"
+    ],
+    "U": [
+      "last_error",
+      "z_D"
+    ],
+    "S": [
+      "T_M",
+      "T_F",
+      "all frozen slopes"
+    ],
+    "counterfactual": "all coarse fields and parameters fixed; no complete fine buffer in F0"
+  },
+  "policies": [
+    "B",
+    "X",
+    "Q0",
+    "D",
+    "C",
+    "DC",
+    "DN",
+    "U",
+    "UP",
+    "UV",
+    "UC",
+    "UN",
+    "S",
+    "SM",
+    "SF",
+    "SG",
+    "SN"
+  ],
+  "measures": [
+    "omega_R",
+    "nu_R",
+    "nu_P"
+  ],
+  "comparisons": {
+    "D": [
+      "B",
+      "X",
+      "Q0",
+      "C",
+      "DC"
+    ],
+    "U": [
+      "B",
+      "X",
+      "Q0",
+      "D",
+      "UP",
+      "UV",
+      "UC"
+    ],
+    "S": [
+      "B",
+      "X",
+      "Q0",
+      "SM",
+      "SF",
+      "SG"
+    ]
+  },
+  "ledger": [
+    "profile_id",
+    "branch",
+    "block",
+    "measure_id",
+    "kind",
+    "policy",
+    "comparison",
+    "status",
+    "attempts",
+    "repeat",
+    "reason"
+  ],
+  "planned": {
+    "absolute": 306,
+    "pair": 918,
+    "posthoc": 756,
+    "profiles": 1980,
+    "derived": 972
+  },
+  "historical_opened": 0,
+  "S_authorized": false,
+  "E_authorized": false,
+  "posthoc_input_pending": "ideal delta versus delta_saved requires explicit clarification before historical E; no selection by results",
+  "scope": "M1 pure functions only; source adapter and live chronological orchestrator excluded until separate S authorization"
+}

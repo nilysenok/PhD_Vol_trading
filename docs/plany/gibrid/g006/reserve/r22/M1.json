@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SYNTHETIC_M1",
+  "tests": 54,
+  "final_log": "M1_SYNTHETIC_05.txt",
+  "initial_log": "M1_SYNTHETIC_01.txt",
+  "initial_errors": 2,
+  "initial_code": "INITIAL_CODE_01.json.gz",
+  "historical_reads_current_stage": 0,
+  "historical_S_opened": 0,
+  "evaluation_E_opened": 0,
+  "code_sha256": {
+    "protocol.py": "181b5cb208457c3f28cdd0a7c61aeff2be11b8d9f292df9d4f6631b7093f9f99",
+    "real.py": "0f5f0eab6d4f5fbd36aaa00f21e28b0b053c626aff61bb66847a43332dcaa5d2",
+    "model.py": "2d9099f5d190a844dca865a5955b2dfc3ddd7b00d22217044b27467d9606a8e2",
+    "projection.py": "e69d373bd6cd7741e5494fb61a3e6e9e3cad463625a4ae99601823a1c2211bb0",
+    "test_clock.py": "a0d269a586827ea721574a9af98391ca151126b33df5c05a49a18fcf59e26662",
+    "test_math.py": "19aede45993e8ac9708752c2032b617270cae4356bac31967e1b94cf5cd778fb"
+  },
+  "python": "3.9.6",
+  "mpmath": "1.3.0",
+  "time": "2026-12-15T13:54:01.947416+00:00",
+  "limitations": [
+    "pure functions; no S01 loader or historical orchestration",
+    "unknown rank stops instead of arbitrary truncation",
+    "interval assurance conditional on mpmath.iv and exact CPython Fraction rounding",
+    "historical POSTHOC input requires explicit ideal-versus-saved clarification before E",
+    "no empirical support or calibration conclusion"
+  ]
+}

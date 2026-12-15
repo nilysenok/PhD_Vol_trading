@@ -1,0 +1,35 @@
+test_01_exact_span_and_rank (__main__.M1) ... ok
+test_02_constant_mu_dependency (__main__.M1) ... ok
+test_03_identical_price_ratios (__main__.M1) ... ok
+test_04_equal_experts (__main__.M1) ... ok
+test_05_constant_signal (__main__.M1) ... ok
+test_06_posthoc_weighted_projection (__main__.M1) ... ok
+test_07_rounding_requires_certificate (__main__.M1) ... ok
+test_08_calendar_target_and_holiday (__main__.M1) ... ok
+test_09_physical_prefix_and_future (__main__.M1) ... ok
+test_10_exact_ewma_and_invalid_positions (__main__.M1) ... ok
+test_11_dedup_and_zeros (__main__.M1) ... ok
+test_12_pair_order_not_mean_variance (__main__.M1) ... ok
+test_13_market_same_mean_different_shape (__main__.M1) ... ok
+test_14_masks_and_measures (__main__.M1) ... ok
+test_15_u_changes_direction (__main__.M1) ... ok
+test_16_lottery_not_mean_price (__main__.M1) ... ok
+test_17_exact_log_dependence (__main__.M1) ... ok
+test_18_refinement_and_half_even (__main__.M1) ... ok
+test_19_stop_after_768 (__main__.M1) ... ok
+test_20_zero_signal_and_saved_complement (__main__.M1) ... ok
+test_21_repeated_reveal (__main__.M1) ... ok
+test_22_coarse_fit_and_saved_mu (__main__.M1) ... ok
+test_23_coarse_cold_and_zero (__main__.M1) ... ok
+test_24_fit_boundary_and_duplicates (__main__.M1) ... ok
+test_25_fit_physical_prefix (__main__.M1) ... ok
+test_26_loading_exact_and_constant (__main__.M1) ... ok
+test_27_recipient_exclusion_and_eight (__main__.M1) ... ok
+test_28_full_rank_zero_projector (__main__.M1) ... ok
+test_29_uv_bound (__main__.M1) ... ok
+test_30_scaled_original_balances (__main__.M1) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.359s
+
+OK
