@@ -1,0 +1,17 @@
+{
+  "status": "PASS_OWN_RASTER",
+  "documents": 20,
+  "verified_documents": 20,
+  "frequency_rows": 215,
+  "first_stop": null,
+  "method": "color-separated raster with black-gap repair and EDT deblending; PDF text anchors only; no vector paths",
+  "zooms": [
+    3,
+    5
+  ],
+  "historical_sources_only": true,
+  "PDF_or_raster_saved": false,
+  "model_evaluations": 0,
+  "forecast_openings": 0,
+  "author_outputs_read": false
+}

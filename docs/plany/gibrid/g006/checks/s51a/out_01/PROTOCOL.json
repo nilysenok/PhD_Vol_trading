@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL_WITH_STOPS",
+  "documents": 20,
+  "verified_documents": 4,
+  "frequency_rows": 54,
+  "first_stop": {
+    "release": "2014-09-17",
+    "reason": "resolution_disagreement"
+  },
+  "method": "dark raster connected components; PDF text coordinates only for axes/year anchors; no vector paths",
+  "zooms": [
+    3,
+    5
+  ],
+  "historical_sources_only": true,
+  "PDF_or_raster_saved": false,
+  "model_evaluations": 0,
+  "forecast_openings": 0,
+  "author_outputs_read": false
+}

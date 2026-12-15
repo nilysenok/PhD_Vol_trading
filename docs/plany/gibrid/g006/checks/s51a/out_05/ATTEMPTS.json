@@ -1,0 +1,1852 @@
+[
+  {
+    "release": "2014-03-19",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2014": {
+          "8": 1,
+          "2": 15
+        },
+        "2015": {
+          "24": 1,
+          "18": 1,
+          "16": 1,
+          "12": 1,
+          "10": 1,
+          "8": 5,
+          "6": 2,
+          "4": 2,
+          "2": 2
+        }
+      },
+      {
+        "2014": {
+          "8": 1,
+          "2": 15
+        },
+        "2015": {
+          "24": 1,
+          "18": 1,
+          "16": 1,
+          "12": 1,
+          "10": 1,
+          "8": 5,
+          "6": 2,
+          "4": 2,
+          "2": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.14729884838923368,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 1903
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.1439511596493288,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 1911
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.137702963894339,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 5674
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.13905990124873835,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 5676
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2014-06-18",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2014": {
+          "8": 1,
+          "2": 15
+        },
+        "2015": {
+          "24": 1,
+          "18": 1,
+          "16": 1,
+          "14": 1,
+          "12": 1,
+          "10": 3,
+          "8": 3,
+          "6": 1,
+          "4": 1,
+          "2": 3
+        }
+      },
+      {
+        "2014": {
+          "8": 1,
+          "2": 15
+        },
+        "2015": {
+          "24": 1,
+          "18": 1,
+          "16": 1,
+          "14": 1,
+          "12": 1,
+          "10": 3,
+          "8": 3,
+          "6": 1,
+          "4": 1,
+          "2": 3
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.14828583498508996,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 1904
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.14828583498508996,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 1913
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.14264331765514093,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 5661
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.14258938155094825,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 5670
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2014-09-17",
+    "calibration": {
+      "year_y": 598.1885375976562,
+      "y0": 566.6777954101562,
+      "rate_scale": 39.698004150390624,
+      "centers": {
+        "2014": 148.1959991455078,
+        "2015": 228.14599609375
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2014": {
+          "7": 1,
+          "1": 16
+        },
+        "2015": {
+          "23": 1,
+          "15": 4,
+          "13": 1,
+          "11": 3,
+          "9": 2,
+          "7": 3,
+          "3": 1,
+          "1": 2
+        }
+      },
+      {
+        "2014": {
+          "7": 1,
+          "1": 16
+        },
+        "2015": {
+          "23": 1,
+          "15": 4,
+          "13": 1,
+          "11": 3,
+          "9": 2,
+          "7": 3,
+          "3": 1,
+          "1": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.11061074458281395,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 1987
+        },
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.11951023051385512,
+          "color_mode": "blue_only",
+          "deblended_chains": 5,
+          "black_gap_repair_pixels": 2032
+        }
+      },
+      {
+        "2014": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.12404550899344735,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 5977
+        },
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.12404550899344735,
+          "color_mode": "blue_only",
+          "deblended_chains": 5,
+          "black_gap_repair_pixels": 6020
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2014-12-17",
+    "calibration": {
+      "year_y": 598.1569213867188,
+      "y0": 566.6502685546875,
+      "rate_scale": 39.70118408203125,
+      "centers": {
+        "2014": 148.19630432128906,
+        "2015": 228.1483154296875
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2014": {
+          "1": 17
+        },
+        "2015": {
+          "15": 4,
+          "13": 2,
+          "9": 3,
+          "7": 4,
+          "5": 2,
+          "1": 2
+        }
+      },
+      {
+        "2014": {
+          "1": 17
+        },
+        "2015": {
+          "15": 4,
+          "13": 2,
+          "9": 3,
+          "7": 4,
+          "5": 2,
+          "1": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.1049749804319311,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 2015
+        },
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.12812603675959444,
+          "color_mode": "blue_only",
+          "deblended_chains": 6,
+          "black_gap_repair_pixels": 2023
+        }
+      },
+      {
+        "2014": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09825813626636815,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 5940
+        },
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10821410309745882,
+          "color_mode": "blue_only",
+          "deblended_chains": 6,
+          "black_gap_repair_pixels": 6018
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2015-03-18",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2015": {
+          "13": 1,
+          "11": 2,
+          "9": 1,
+          "7": 3,
+          "5": 7,
+          "3": 1,
+          "1": 2
+        },
+        "2016": {
+          "30": 1,
+          "27": 2,
+          "21": 1,
+          "18": 1,
+          "17": 1,
+          "15": 3,
+          "13": 6,
+          "9": 1,
+          "3": 1
+        }
+      },
+      {
+        "2015": {
+          "13": 1,
+          "11": 2,
+          "9": 1,
+          "7": 3,
+          "5": 7,
+          "3": 1,
+          "1": 2
+        },
+        "2016": {
+          "30": 1,
+          "27": 2,
+          "21": 1,
+          "18": 1,
+          "17": 1,
+          "15": 3,
+          "13": 6,
+          "9": 1,
+          "3": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09589419758877593,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 2035
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09399958201931469,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 2029
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0941645923435841,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 6015
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0937430761961231,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 6048
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2015-06-17",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2015": {
+          "7": 5,
+          "5": 5,
+          "3": 5,
+          "1": 2
+        },
+        "2016": {
+          "23": 2,
+          "21": 1,
+          "19": 1,
+          "18": 1,
+          "17": 1,
+          "15": 1,
+          "13": 3,
+          "11": 4,
+          "9": 1,
+          "7": 1,
+          "3": 1
+        }
+      },
+      {
+        "2015": {
+          "7": 5,
+          "5": 5,
+          "3": 5,
+          "1": 2
+        },
+        "2016": {
+          "23": 2,
+          "21": 1,
+          "19": 1,
+          "18": 1,
+          "17": 1,
+          "15": 1,
+          "13": 3,
+          "11": 4,
+          "9": 1,
+          "7": 1,
+          "3": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09444708329469353,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 2032
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0945514850268836,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 2035
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0941645923435841,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 6028
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09360394083775425,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 6037
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2015-09-17",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 549.8129272460938,
+      "rate_scale": 36.64400024414063,
+      "centers": {
+        "2015": 148.1959991455078,
+        "2016": 228.14599609375
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2015": {
+          "7": 1,
+          "5": 5,
+          "3": 7,
+          "1": 3,
+          "-1": 1
+        },
+        "2016": {
+          "23": 1,
+          "19": 1,
+          "17": 2,
+          "15": 1,
+          "13": 3,
+          "11": 2,
+          "9": 4,
+          "7": 2,
+          "-1": 1
+        }
+      },
+      {
+        "2015": {
+          "7": 1,
+          "5": 5,
+          "3": 7,
+          "1": 3,
+          "-1": 1
+        },
+        "2016": {
+          "23": 1,
+          "19": 1,
+          "17": 2,
+          "15": 1,
+          "13": 3,
+          "11": 2,
+          "9": 4,
+          "7": 2,
+          "-1": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10496050283462988,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10184185880011243,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10070762754359386,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10034774571913374,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2015-12-16",
+    "calibration": {
+      "year_y": 446.21636962890625,
+      "y0": 409.574951171875,
+      "rate_scale": 49.981991577148435,
+      "centers": {
+        "2015": 148.1959991455078,
+        "2016": 228.14599609375
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2015": {
+          "3": 15,
+          "1": 2
+        },
+        "2016": {
+          "17": 1,
+          "13": 2,
+          "11": 7,
+          "9": 3,
+          "7": 4
+        }
+      },
+      {
+        "2015": {
+          "3": 15,
+          "1": 2
+        },
+        "2016": {
+          "17": 1,
+          "13": 2,
+          "11": 7,
+          "9": 3,
+          "7": 4
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07976808948747482,
+          "color_mode": "blue_only",
+          "deblended_chains": 2,
+          "black_gap_repair_pixels": 0
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07714654683728384,
+          "color_mode": "blue_only",
+          "deblended_chains": 3,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.08510334441133693,
+          "color_mode": "blue_only",
+          "deblended_chains": 2,
+          "black_gap_repair_pixels": 0
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07270056189061158,
+          "color_mode": "blue_only",
+          "deblended_chains": 4,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2016-03-16",
+    "calibration": {
+      "year_y": 446.2703552246094,
+      "y0": 409.62896728515625,
+      "rate_scale": 49.981991577148435,
+      "centers": {
+        "2016": 158.18600463867188,
+        "2017": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2016": {
+          "11": 4,
+          "9": 3,
+          "7": 9,
+          "5": 1
+        },
+        "2017": {
+          "22": 1,
+          "21": 1,
+          "19": 3,
+          "17": 3,
+          "15": 5,
+          "13": 4
+        }
+      },
+      {
+        "2016": {
+          "11": 4,
+          "9": 3,
+          "7": 9,
+          "5": 1
+        },
+        "2017": {
+          "22": 1,
+          "21": 1,
+          "19": 3,
+          "17": 3,
+          "15": 5,
+          "13": 4
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07769303390356797,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07708727910907065,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 11
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07348429685819013,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0751283907659186,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 22
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2016-06-15",
+    "calibration": {
+      "year_y": 446.2703552246094,
+      "y0": 409.62896728515625,
+      "rate_scale": 49.981991577148435,
+      "centers": {
+        "2016": 158.18600463867188,
+        "2017": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "versions": [
+      {
+        "2016": {
+          "11": 1,
+          "9": 1,
+          "7": 9,
+          "5": 6
+        },
+        "2017": {
+          "19": 1,
+          "18": 1,
+          "17": 1,
+          "15": 3,
+          "13": 4,
+          "11": 6,
+          "5": 1
+        }
+      },
+      {
+        "2016": {
+          "11": 1,
+          "9": 1,
+          "7": 9,
+          "5": 6
+        },
+        "2017": {
+          "19": 1,
+          "18": 1,
+          "17": 1,
+          "15": 3,
+          "13": 4,
+          "11": 6,
+          "5": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07695849728453208,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07839969018488091,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 11
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07434357223866517,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07368719786557065,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 25
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2016-09-21",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2016": 148.1959991455078,
+        "2017": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2016": {
+          "9": 1,
+          "7": 3,
+          "5": 10,
+          "3": 3
+        },
+        "2017": {
+          "17": 1,
+          "15": 2,
+          "14": 1,
+          "13": 2,
+          "11": 1,
+          "9": 7,
+          "7": 1,
+          "5": 2
+        }
+      },
+      {
+        "2016": {
+          "9": 1,
+          "7": 3,
+          "5": 10,
+          "3": 3
+        },
+        "2017": {
+          "17": 1,
+          "15": 2,
+          "14": 1,
+          "13": 2,
+          "11": 1,
+          "9": 7,
+          "7": 1,
+          "5": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0752093323802594,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0781884687176948,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 9
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07371976421154347,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07522503695197358,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 21
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2016-12-14",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.98198547363281,
+      "centers": {
+        "2016": 148.1959991455078,
+        "2017": 228.14599609375
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2016": {
+          "5": 17
+        },
+        "2017": {
+          "17": 1,
+          "14": 1,
+          "13": 3,
+          "11": 6,
+          "9": 4,
+          "7": 2
+        }
+      },
+      {
+        "2016": {
+          "5": 17
+        },
+        "2017": {
+          "17": 1,
+          "14": 1,
+          "13": 3,
+          "11": 6,
+          "9": 4,
+          "7": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07365904598073936,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10105616462441969,
+          "color_mode": "blue_only",
+          "deblended_chains": 4,
+          "black_gap_repair_pixels": 11
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07365904598073936,
+          "color_mode": "blue_only",
+          "deblended_chains": 1,
+          "black_gap_repair_pixels": 0
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.09038565347366401,
+          "color_mode": "blue_only",
+          "deblended_chains": 4,
+          "black_gap_repair_pixels": 22
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2017-03-15",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2017": 158.18600463867188,
+        "2018": 258.13800048828125
+      },
+      "gap": 99.947998046875
+    },
+    "versions": [
+      {
+        "2017": {
+          "17": 1,
+          "13": 4,
+          "11": 9,
+          "9": 1,
+          "7": 2
+        },
+        "2018": {
+          "27": 1,
+          "26": 1,
+          "24": 1,
+          "23": 1,
+          "21": 1,
+          "19": 3,
+          "17": 6,
+          "15": 1,
+          "13": 1,
+          "7": 1
+        }
+      },
+      {
+        "2017": {
+          "17": 1,
+          "13": 4,
+          "11": 9,
+          "9": 1,
+          "7": 2
+        },
+        "2018": {
+          "27": 1,
+          "26": 1,
+          "24": 1,
+          "23": 1,
+          "21": 1,
+          "19": 3,
+          "17": 6,
+          "15": 1,
+          "13": 1,
+          "7": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0781884687176948,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0781884687176948,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 34
+        }
+      },
+      {
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07392854854425046,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07484239994327524,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 68
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2017-06-14",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.98188781738281,
+      "centers": {
+        "2017": 158.18600463867188,
+        "2018": 258.13641357421875
+      },
+      "gap": 99.94520568847656
+    },
+    "versions": [
+      {
+        "2017": {
+          "13": 4,
+          "11": 8,
+          "9": 4
+        },
+        "2018": {
+          "25": 1,
+          "22": 1,
+          "21": 3,
+          "19": 2,
+          "17": 5,
+          "15": 2,
+          "13": 1,
+          "9": 1
+        }
+      },
+      {
+        "2017": {
+          "13": 4,
+          "11": 8,
+          "9": 4
+        },
+        "2018": {
+          "25": 1,
+          "22": 1,
+          "21": 3,
+          "19": 2,
+          "17": 5,
+          "15": 2,
+          "13": 1,
+          "9": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07656795842488151,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07801745810631644,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 11
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07346268653668275,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07447282822115575,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 26
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2017-09-20",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2017": 148.1959991455078,
+        "2018": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2017": {
+          "13": 1,
+          "11": 11,
+          "9": 4
+        },
+        "2018": {
+          "21": 1,
+          "20": 1,
+          "19": 3,
+          "17": 6,
+          "15": 2,
+          "13": 1,
+          "9": 2
+        }
+      },
+      {
+        "2017": {
+          "13": 1,
+          "11": 11,
+          "9": 4
+        },
+        "2018": {
+          "21": 1,
+          "20": 1,
+          "19": 3,
+          "17": 6,
+          "15": 2,
+          "13": 1,
+          "9": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07669890054897621,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0781884687176948,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 10
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07346610920204988,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07541811671296728,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 22
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2017-12-13",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2017": 148.1959991455078,
+        "2018": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2017": {
+          "11": 14,
+          "9": 2
+        },
+        "2018": {
+          "21": 1,
+          "19": 3,
+          "17": 6,
+          "15": 3,
+          "13": 1,
+          "11": 1,
+          "9": 1
+        }
+      },
+      {
+        "2017": {
+          "11": 14,
+          "9": 2
+        },
+        "2018": {
+          "21": 1,
+          "19": 3,
+          "17": 6,
+          "15": 3,
+          "13": 1,
+          "11": 1,
+          "9": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0736574557853178,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07669890054897621,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07392854854425046,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0751298567768579,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2018-03-21",
+    "calibration": {
+      "year_y": 473.1389465332031,
+      "y0": 435.0675354003906,
+      "rate_scale": 57.46998291015625,
+      "centers": {
+        "2018": 156.17599487304688,
+        "2019": 257.46600341796875
+      },
+      "gap": 101.28511047363281
+    },
+    "versions": [
+      {
+        "2018": {
+          "21": 1,
+          "19": 6,
+          "17": 6,
+          "13": 2
+        },
+        "2019": {
+          "31": 1,
+          "27": 3,
+          "25": 2,
+          "23": 5,
+          "22": 1,
+          "21": 1,
+          "17": 1,
+          "13": 1
+        }
+      },
+      {
+        "2018": {
+          "21": 1,
+          "19": 6,
+          "17": 6,
+          "13": 2
+        },
+        "2019": {
+          "31": 1,
+          "27": 3,
+          "25": 2,
+          "23": 5,
+          "22": 1,
+          "21": 1,
+          "17": 1,
+          "13": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.054756107565818724,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.05629340066262856,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 8
+        }
+      },
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.054430701521777536,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.05539170980251029,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 17
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2018-06-13",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.98188781738281,
+      "centers": {
+        "2018": 158.18600463867188,
+        "2019": 258.13641357421875
+      },
+      "gap": 99.94520568847656
+    },
+    "versions": [
+      {
+        "2018": {
+          "21": 1,
+          "19": 7,
+          "17": 5,
+          "15": 2
+        },
+        "2019": {
+          "29": 1,
+          "27": 3,
+          "25": 4,
+          "23": 4,
+          "21": 1,
+          "17": 1,
+          "15": 1
+        }
+      },
+      {
+        "2018": {
+          "21": 1,
+          "19": 7,
+          "17": 5,
+          "15": 2
+        },
+        "2019": {
+          "29": 1,
+          "27": 3,
+          "25": 4,
+          "23": 4,
+          "21": 1,
+          "17": 1,
+          "15": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07801745810631644,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07801745810631644,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07479056118391725,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.07447282822115575,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2018-09-26",
+    "calibration": {
+      "year_y": 473.1389465332031,
+      "y0": 435.0675354003906,
+      "rate_scale": 57.46998291015625,
+      "centers": {
+        "2018": 146.04600524902344,
+        "2019": 227.07611083984375
+      },
+      "gap": 81.03010559082031
+    },
+    "versions": [
+      {
+        "2018": {
+          "19": 12,
+          "17": 4
+        },
+        "2019": {
+          "29": 1,
+          "27": 4,
+          "25": 4,
+          "23": 4,
+          "21": 1,
+          "19": 1,
+          "17": 1
+        }
+      },
+      {
+        "2018": {
+          "19": 12,
+          "17": 4
+        },
+        "2019": {
+          "29": 1,
+          "27": 4,
+          "25": 4,
+          "23": 4,
+          "21": 1,
+          "19": 1,
+          "17": 1
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.052166731676308586,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.057129455340483304,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.05445488132095022,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.055103726194381863,
+          "color_mode": "blue_only",
+          "deblended_chains": 0,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  },
+  {
+    "release": "2018-12-19",
+    "calibration": {
+      "year_y": 444.0008850097656,
+      "y0": 407.34698486328125,
+      "rate_scale": 49.981939697265624,
+      "centers": {
+        "2018": 148.19610595703125,
+        "2019": 228.14651489257812
+      },
+      "gap": 79.95999145507812
+    },
+    "versions": [
+      {
+        "2018": {
+          "19": 15,
+          "17": 2
+        },
+        "2019": {
+          "25": 6,
+          "23": 5,
+          "21": 4,
+          "19": 2
+        }
+      },
+      {
+        "2018": {
+          "19": 15,
+          "17": 2
+        },
+        "2019": {
+          "25": 6,
+          "23": 5,
+          "21": 4,
+          "19": 2
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10169481383717738,
+          "color_mode": "blue_only",
+          "deblended_chains": 3,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.10458550641033781,
+          "color_mode": "blue_only",
+          "deblended_chains": 4,
+          "black_gap_repair_pixels": 0
+        }
+      },
+      {
+        "2018": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.0864117055953173,
+          "color_mode": "blue_only",
+          "deblended_chains": 4,
+          "black_gap_repair_pixels": 0
+        },
+        "2019": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 0,
+          "max_grid_residual": 0.08785705188189752,
+          "color_mode": "blue_only",
+          "deblended_chains": 3,
+          "black_gap_repair_pixels": 0
+        }
+      }
+    ],
+    "status": "raster_verified_two_resolutions",
+    "reason": ""
+  }
+]

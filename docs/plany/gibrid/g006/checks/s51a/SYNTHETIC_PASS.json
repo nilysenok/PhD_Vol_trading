@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tests": 12,
+  "log": "SYNTHETIC_02.txt",
+  "initial_failure": "SYNTHETIC_01.txt",
+  "historical_inputs_read": false
+}

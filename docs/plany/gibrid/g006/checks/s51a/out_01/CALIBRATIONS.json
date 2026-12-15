@@ -1,0 +1,182 @@
+[
+  {
+    "release": "2014-03-19",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14183279086626932
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 192,
+          "max_grid_residual": 0.14454654608116524
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.1387376808438363
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 192,
+          "max_grid_residual": 0.14164026805327623
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": true,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2014-06-18",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14875646372866624
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 196,
+          "max_grid_residual": 0.1456719176702137
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14025121799092455
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 196,
+          "max_grid_residual": 0.14444734461907593
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": true,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2015-03-18",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 552,
+          "max_grid_residual": 0.09437915249615347
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 559,
+          "max_grid_residual": 0.09832473063143432
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 541,
+          "max_grid_residual": 0.09452760295446172
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 560,
+          "max_grid_residual": 0.09533447613637946
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2015-06-17",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 552,
+          "max_grid_residual": 0.10033788718421821
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 561,
+          "max_grid_residual": 0.09601571661995223
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 541,
+          "max_grid_residual": 0.09423151769973703
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 562,
+          "max_grid_residual": 0.09533447613637946
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  }
+]

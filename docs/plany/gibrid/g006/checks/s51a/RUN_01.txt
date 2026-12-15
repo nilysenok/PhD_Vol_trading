@@ -1,0 +1,21 @@
+2014-03-19 raster_verified_two_resolutions 
+2014-06-18 raster_verified_two_resolutions 
+2014-09-17 unknown resolution_disagreement
+2014-12-17 unknown no_raster_markers
+2015-03-18 raster_verified_two_resolutions 
+2015-06-17 raster_verified_two_resolutions 
+2015-09-17 unknown no_raster_markers
+2015-12-16 unknown no_raster_markers
+2016-03-16 unknown no_raster_markers
+2016-06-15 unknown no_raster_markers
+2016-09-21 unknown no_raster_markers
+2016-12-14 unknown no_raster_markers
+2017-03-15 unknown no_raster_markers
+2017-06-14 unknown no_raster_markers
+2017-09-20 unknown no_raster_markers
+2017-12-13 unknown no_raster_markers
+2018-03-21 unknown no_raster_markers
+2018-06-13 unknown no_raster_markers
+2018-09-26 unknown no_raster_markers
+2018-12-19 unknown no_raster_markers
+{"status": "PARTIAL_WITH_STOPS", "documents": 20, "verified_documents": 4, "frequency_rows": 54, "first_stop": {"release": "2014-09-17", "reason": "resolution_disagreement"}, "method": "dark raster connected components; PDF text coordinates only for axes/year anchors; no vector paths", "zooms": [3, 5], "historical_sources_only": true, "PDF_or_raster_saved": false, "model_evaluations": 0, "forecast_openings": 0, "author_outputs_read": false}

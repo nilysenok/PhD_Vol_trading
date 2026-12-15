@@ -1,0 +1,28 @@
+test_anchors_and_upper_panel (test_raster.Tests) ... ok
+test_availability (test_raster.Tests) ... ok
+test_dark_grid_crossing_blue_markers (test_raster.Tests) ... ok
+test_foreign_objects (test_raster.Tests) ... FAIL
+test_grayscale_markers (test_raster.Tests) ... ok
+test_grid (test_raster.Tests) ... ok
+test_light_blue_markers (test_raster.Tests) ... ok
+test_missing_points (test_raster.Tests) ... ok
+test_no_axis (test_raster.Tests) ... ok
+test_non_grid_points (test_raster.Tests) ... ok
+test_sha_and_capture (test_raster.Tests) ... ok
+test_tolerance (test_raster.Tests) ... ok
+test_two_columns_and_repeat (test_raster.Tests) ... ok
+test_two_resolutions (test_raster.Tests) ... ok
+test_year_required (test_raster.Tests) ... ok
+
+======================================================================
+FAIL: test_foreign_objects (test_raster.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/s51a/test_raster.py", line 40, in test_foreign_objects
+    self.assertGreater(d[2014]['rejected_objects'],0);self.assertEqual(sum(table[2014].values()),4)
+AssertionError: 0 not greater than 0
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.151s
+
+FAILED (failures=1)

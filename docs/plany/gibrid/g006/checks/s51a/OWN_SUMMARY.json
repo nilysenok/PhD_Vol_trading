@@ -1,0 +1,65 @@
+{
+  "status": "OWN_RASTER_FROZEN_BEFORE_COMPARISON",
+  "final_directory": "out_05",
+  "documents": 20,
+  "target_columns": 40,
+  "frequency_rows": 215,
+  "total_markers": 660,
+  "prior_19_confirmed_documents_unchanged": true,
+  "synthetic_tests_final": 19,
+  "full_extraction_passes": 5,
+  "extra_single_document_probes": 3,
+  "source_urls_unique": 20,
+  "author_outputs_read": false,
+  "calendar_coverage": [
+    {
+      "release_year": 2014,
+      "release_documents": 4,
+      "current_columns": 4,
+      "next_columns": 4,
+      "release_year_documents_available_before_next_Jan1": 3,
+      "all_documents_available_before_next_Jan1": 3
+    },
+    {
+      "release_year": 2015,
+      "release_documents": 4,
+      "current_columns": 4,
+      "next_columns": 4,
+      "release_year_documents_available_before_next_Jan1": 4,
+      "all_documents_available_before_next_Jan1": 8
+    },
+    {
+      "release_year": 2016,
+      "release_documents": 4,
+      "current_columns": 4,
+      "next_columns": 4,
+      "release_year_documents_available_before_next_Jan1": 4,
+      "all_documents_available_before_next_Jan1": 12
+    },
+    {
+      "release_year": 2017,
+      "release_documents": 4,
+      "current_columns": 4,
+      "next_columns": 4,
+      "release_year_documents_available_before_next_Jan1": 4,
+      "all_documents_available_before_next_Jan1": 16
+    },
+    {
+      "release_year": 2018,
+      "release_documents": 4,
+      "current_columns": 4,
+      "next_columns": 4,
+      "release_year_documents_available_before_next_Jan1": 4,
+      "all_documents_available_before_next_Jan1": 20
+    }
+  ],
+  "first_partial_versions_preserved": [
+    "out_01",
+    "out_02",
+    "out_03",
+    "out_04"
+  ],
+  "convention": "early rate8=2 is published lower group, not latent individual rate; no interpolation",
+  "new_forecasts": 0,
+  "new_losses": 0
+}

@@ -1,0 +1,52 @@
+{
+  "status": "FAIL_REPRODUCIBILITY",
+  "own_rows": 215,
+  "author_rows": 213,
+  "own_markers": 660,
+  "author_markers": 658,
+  "differences": [
+    {
+      "release": "2015-09-17",
+      "year": 2015,
+      "rate8": -1,
+      "own": [
+        "20151002221348",
+        "2015-10-04T00:00:00Z",
+        1
+      ],
+      "author": null
+    },
+    {
+      "release": "2015-09-17",
+      "year": 2016,
+      "rate8": -1,
+      "own": [
+        "20151002221348",
+        "2015-10-04T00:00:00Z",
+        1
+      ],
+      "author": null
+    }
+  ],
+  "count_differences": [
+    {
+      "release": "2015-09-17",
+      "own": [
+        17,
+        17
+      ],
+      "author": [
+        16,
+        16
+      ]
+    }
+  ],
+  "source_rows_equal": 20,
+  "source_SHA_capture_availability_equal": true,
+  "both_freezes_verified": true,
+  "author_implementation_read": false,
+  "source_text_reopened": false,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "author_freeze_sha256": "4e1ff5486667ebaf6706cb12347ef0bc4ff636ca345b250e73abbe2003a650ac"
+}

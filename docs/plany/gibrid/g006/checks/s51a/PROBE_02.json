@@ -1,0 +1,23 @@
+{
+  "release": "2014-12-17",
+  "source_sha256": "1f9a27c326313880dbe285f9d43f91e4ff0f15d3347e00f5170f918de9cbbd93",
+  "calibration": {
+    "year_y": 598.1569213867188,
+    "y0": 566.6502685546875,
+    "rate_scale": 39.70118408203125,
+    "centers": {
+      "2014": 148.19630432128906,
+      "2015": 228.1483154296875
+    },
+    "gap": 79.95999145507812
+  },
+  "blue_components": 1,
+  "largest_components": [
+    {
+      "width_pt": 72.0,
+      "height_pt": 4.666666666666667,
+      "area_pixels": 2474
+    }
+  ],
+  "author_outputs_read": false
+}

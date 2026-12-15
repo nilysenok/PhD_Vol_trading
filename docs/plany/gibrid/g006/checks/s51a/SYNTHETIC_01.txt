@@ -1,0 +1,25 @@
+test_anchors_and_upper_panel (test_raster.Tests) ... ok
+test_availability (test_raster.Tests) ... ok
+test_foreign_objects (test_raster.Tests) ... ok
+test_grid (test_raster.Tests) ... ok
+test_missing_points (test_raster.Tests) ... ok
+test_no_axis (test_raster.Tests) ... ok
+test_non_grid_points (test_raster.Tests) ... FAIL
+test_sha_and_capture (test_raster.Tests) ... ok
+test_tolerance (test_raster.Tests) ... ok
+test_two_columns_and_repeat (test_raster.Tests) ... ok
+test_two_resolutions (test_raster.Tests) ... ok
+test_year_required (test_raster.Tests) ... ok
+
+======================================================================
+FAIL: test_non_grid_points (test_raster.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/s51a/test_raster.py", line 45, in test_non_grid_points
+    with self.assertRaises(Unresolved):segment(picture(),3,cal,1)
+AssertionError: Unresolved not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.125s
+
+FAILED (failures=1)

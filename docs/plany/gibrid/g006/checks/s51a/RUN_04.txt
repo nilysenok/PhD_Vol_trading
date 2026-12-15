@@ -1,0 +1,21 @@
+2014-03-19 raster_verified_two_resolutions 
+2014-06-18 raster_verified_two_resolutions 
+2014-09-17 raster_verified_two_resolutions 
+2014-12-17 raster_verified_two_resolutions 
+2015-03-18 raster_verified_two_resolutions 
+2015-06-17 raster_verified_two_resolutions 
+2015-09-17 raster_verified_two_resolutions 
+2015-12-16 raster_verified_two_resolutions 
+2016-03-16 raster_verified_two_resolutions 
+2016-06-15 raster_verified_two_resolutions 
+2016-09-21 raster_verified_two_resolutions 
+2016-12-14 raster_verified_two_resolutions 
+2017-03-15 unknown two_column_count_disagreement
+2017-06-14 raster_verified_two_resolutions 
+2017-09-20 raster_verified_two_resolutions 
+2017-12-13 raster_verified_two_resolutions 
+2018-03-21 raster_verified_two_resolutions 
+2018-06-13 raster_verified_two_resolutions 
+2018-09-26 raster_verified_two_resolutions 
+2018-12-19 raster_verified_two_resolutions 
+{"status": "PARTIAL_WITH_STOPS", "documents": 20, "verified_documents": 19, "frequency_rows": 200, "first_stop": {"release": "2017-03-15", "reason": "two_column_count_disagreement"}, "method": "color-separated raster components with distance-transform deblending; PDF text anchors only; no vector paths", "zooms": [3, 5], "historical_sources_only": true, "PDF_or_raster_saved": false, "model_evaluations": 0, "forecast_openings": 0, "author_outputs_read": false}

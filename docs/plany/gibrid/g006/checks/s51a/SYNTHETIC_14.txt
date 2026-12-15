@@ -1,0 +1,24 @@
+test_anchors_and_upper_panel (test_raster.Tests) ... ok
+test_availability (test_raster.Tests) ... ok
+test_black_grid_overpaint (test_raster.Tests) ... ok
+test_dark_grid_crossing_blue_markers (test_raster.Tests) ... ok
+test_foreign_objects (test_raster.Tests) ... ok
+test_grayscale_markers (test_raster.Tests) ... ok
+test_grid (test_raster.Tests) ... ok
+test_light_blue_markers (test_raster.Tests) ... ok
+test_missing_points (test_raster.Tests) ... ok
+test_no_axis (test_raster.Tests) ... ok
+test_non_grid_points (test_raster.Tests) ... ok
+test_sha_and_capture (test_raster.Tests) ... ok
+test_small_and_large_chains_two_resolutions (test_raster.Tests) ... ok
+test_tolerance (test_raster.Tests) ... ok
+test_touching_row (test_raster.Tests) ... ok
+test_two_columns_and_repeat (test_raster.Tests) ... ok
+test_two_resolutions (test_raster.Tests) ... ok
+test_white_vertical_gap_not_joined (test_raster.Tests) ... ok
+test_year_required (test_raster.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.464s
+
+OK

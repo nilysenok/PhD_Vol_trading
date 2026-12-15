@@ -1,0 +1,632 @@
+[
+  {
+    "release": "2014-03-19",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14729884838923368
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 192,
+          "max_grid_residual": 0.1439511596493288
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 198,
+          "max_grid_residual": 0.137702963894339
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 192,
+          "max_grid_residual": 0.13905990124873835
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": true,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2014-06-18",
+    "calibration": {
+      "year_y": 594.3884887695312,
+      "y0": 571.4778442382812,
+      "rate_scale": 30.09000244140625,
+      "centers": {
+        "2014": 158.18600463867188,
+        "2015": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14828583498508996
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 196,
+          "max_grid_residual": 0.14828583498508996
+        }
+      },
+      {
+        "2014": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 199,
+          "max_grid_residual": 0.14264331765514093
+        },
+        "2015": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 196,
+          "max_grid_residual": 0.14258938155094825
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": true,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2015-03-18",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 552,
+          "max_grid_residual": 0.09589419758877593
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 559,
+          "max_grid_residual": 0.09399958201931469
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 541,
+          "max_grid_residual": 0.0941645923435841
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 560,
+          "max_grid_residual": 0.0937430761961231
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2015-06-17",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 566.6129150390625,
+      "rate_scale": 39.697998046875,
+      "centers": {
+        "2015": 158.18600463867188,
+        "2016": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 552,
+          "max_grid_residual": 0.09444708329469353
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 561,
+          "max_grid_residual": 0.0945514850268836
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 541,
+          "max_grid_residual": 0.0941645923435841
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 562,
+          "max_grid_residual": 0.09360394083775425
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2015-09-17",
+    "calibration": {
+      "year_y": 598.1143798828125,
+      "y0": 549.8129272460938,
+      "rate_scale": 36.64400024414063,
+      "centers": {
+        "2015": 148.1959991455078,
+        "2016": 228.14599609375
+      },
+      "gap": 79.95999145507812
+    },
+    "diagnostics": [
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 477,
+          "max_grid_residual": 0.10496050283462988
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 476,
+          "max_grid_residual": 0.10184185880011243
+        }
+      },
+      {
+        "2015": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 467,
+          "max_grid_residual": 0.10070762754359386
+        },
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 473,
+          "max_grid_residual": 0.10034774571913374
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2016-03-16",
+    "calibration": {
+      "year_y": 446.2703552246094,
+      "y0": 409.62896728515625,
+      "rate_scale": 49.981991577148435,
+      "centers": {
+        "2016": 158.18600463867188,
+        "2017": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07769303390356797
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.07708727910907065
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07348429685819013
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.0751283907659186
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2016-06-15",
+    "calibration": {
+      "year_y": 446.2703552246094,
+      "y0": 409.62896728515625,
+      "rate_scale": 49.981991577148435,
+      "centers": {
+        "2016": 158.18600463867188,
+        "2017": 258.13599395751953
+      },
+      "gap": 99.94499206542969
+    },
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07695849728453208
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.07839969018488091
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07434357223866517
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.07368719786557065
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2016-09-21",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2016": 148.1959991455078,
+        "2017": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "diagnostics": [
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.0752093323802594
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 409,
+          "max_grid_residual": 0.0781884687176948
+        }
+      },
+      {
+        "2016": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.07371976421154347
+        },
+        "2017": {
+          "accepted": 17,
+          "unresolved": 0,
+          "rejected_objects": 409,
+          "max_grid_residual": 0.07522503695197358
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2017-06-14",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.98188781738281,
+      "centers": {
+        "2017": 158.18600463867188,
+        "2018": 258.13641357421875
+      },
+      "gap": 99.94520568847656
+    },
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07656795842488151
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.07801745810631644
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07346268653668275
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.07447282822115575
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2017-09-20",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2017": 148.1959991455078,
+        "2018": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.07669890054897621
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 409,
+          "max_grid_residual": 0.0781884687176948
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.07346610920204988
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 409,
+          "max_grid_residual": 0.07541811671296728
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2017-12-13",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.981387329101565,
+      "centers": {
+        "2017": 148.1959991455078,
+        "2018": 228.14801025390625
+      },
+      "gap": 79.95999145507812
+    },
+    "diagnostics": [
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.0736574557853178
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.07669890054897621
+        }
+      },
+      {
+        "2017": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.07392854854425046
+        },
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.0751298567768579
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2018-03-21",
+    "calibration": {
+      "year_y": 473.1389465332031,
+      "y0": 435.0675354003906,
+      "rate_scale": 57.46998291015625,
+      "centers": {
+        "2018": 156.17599487304688,
+        "2019": 257.46600341796875
+      },
+      "gap": 101.28511047363281
+    },
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 516,
+          "max_grid_residual": 0.054756107565818724
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 514,
+          "max_grid_residual": 0.05629340066262856
+        }
+      },
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 516,
+          "max_grid_residual": 0.054430701521777536
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 515,
+          "max_grid_residual": 0.05539170980251029
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2018-06-13",
+    "calibration": {
+      "year_y": 443.8403625488281,
+      "y0": 407.1989440917969,
+      "rate_scale": 49.98188781738281,
+      "centers": {
+        "2018": 158.18600463867188,
+        "2019": 258.13641357421875
+      },
+      "gap": 99.94520568847656
+    },
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07801745810631644
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 516,
+          "max_grid_residual": 0.07801745810631644
+        }
+      },
+      {
+        "2018": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 501,
+          "max_grid_residual": 0.07479056118391725
+        },
+        "2019": {
+          "accepted": 15,
+          "unresolved": 0,
+          "rejected_objects": 516,
+          "max_grid_residual": 0.07447282822115575
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  },
+  {
+    "release": "2018-09-26",
+    "calibration": {
+      "year_y": 473.1389465332031,
+      "y0": 435.0675354003906,
+      "rate_scale": 57.46998291015625,
+      "centers": {
+        "2018": 146.04600524902344,
+        "2019": 227.07611083984375
+      },
+      "gap": 81.03010559082031
+    },
+    "diagnostics": [
+      {
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.052166731676308586
+        },
+        "2019": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.057129455340483304
+        }
+      },
+      {
+        "2018": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.05445488132095022
+        },
+        "2019": {
+          "accepted": 16,
+          "unresolved": 0,
+          "rejected_objects": 411,
+          "max_grid_residual": 0.055103726194381863
+        }
+      }
+    ],
+    "lower_boundary_convention_expected": false,
+    "lower_boundary_text_token_detected": false
+  }
+]

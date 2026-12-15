@@ -1,0 +1,180 @@
+{
+  "release": "2017-03-15",
+  "source_sha256": "972c8e7c7b9d95b899ecd1cb1652fa657b013747384597dad12a58b72180fdaa",
+  "calibration": {
+    "year_y": 443.8403625488281,
+    "y0": 407.1989440917969,
+    "rate_scale": 49.981387329101565,
+    "centers": {
+      "2017": 158.18600463867188,
+      "2018": 258.13800048828125
+    },
+    "gap": 99.947998046875
+  },
+  "blue_components": 18,
+  "components": [
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 404,
+      "fill": 0.7637051039697542,
+      "corners": 0,
+      "rate8_center": 27.073275510665617,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 397,
+      "fill": 0.7504725897920604,
+      "corners": 0,
+      "rate8_center": 26.071359885097685,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 2.0,
+      "area_pixels": 179,
+      "fill": 0.7782608695652173,
+      "corners": 2,
+      "rate8_center": 24.243492649198043,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 2.0,
+      "area_pixels": 180,
+      "fill": 0.782608695652174,
+      "corners": 2,
+      "rate8_center": 23.90135063637818,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 23.072479123161365,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 21.071615776423133,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 403,
+      "fill": 0.7618147448015122,
+      "corners": 0,
+      "rate8_center": 19.074842399943275,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 404,
+      "fill": 0.7637051039697542,
+      "corners": 0,
+      "rate8_center": 19.073465871015838,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.4,
+      "height_pt": 4.6,
+      "area_pixels": 401,
+      "fill": 0.7924901185770751,
+      "corners": 0,
+      "rate8_center": 19.072506920428236,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.4,
+      "height_pt": 4.6,
+      "area_pixels": 404,
+      "fill": 0.7984189723320159,
+      "corners": 0,
+      "rate8_center": 17.074068123023736,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 406,
+      "fill": 0.7674858223062382,
+      "corners": 0,
+      "rate8_center": 17.06912105393268,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.4,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.8003952569169961,
+      "corners": 0,
+      "rate8_center": 17.073208837255084,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 17.070995667716144,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 17.073208837255084,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 17.073604046101323,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.4,
+      "area_pixels": 403,
+      "fill": 0.7964426877470355,
+      "corners": 0,
+      "rate8_center": 15.074623776352045,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.6,
+      "area_pixels": 405,
+      "fill": 0.7655954631379962,
+      "corners": 0,
+      "rate8_center": 13.07148214377863,
+      "at_boundary": false
+    },
+    {
+      "width_pt": 4.6,
+      "height_pt": 4.4,
+      "area_pixels": 404,
+      "fill": 0.7984189723320159,
+      "corners": 0,
+      "rate8_center": 7.072879799952069,
+      "at_boundary": false
+    }
+  ],
+  "author_outputs_read": false
+}
