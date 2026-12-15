@@ -1,0 +1,70 @@
+...............                                                          [100%]
+15 passed in 25.15s
+......                                                                   [100%]
+6 passed in 6.10s
+annual 47469 f3c0d5c66314de3a462c2f9adad6fa29d8a0d272d0bb8026c0c75ffb0edc723a
+support 38464 bb29a6d070644a2754f1988211cc698f3e67eb499c42ddcf695f8079b5f287e4
+contrast 57833 bef9e83e52637328c7411cacb66db39ae55967c34a89854732ff38c437ae8fe5
+gate 519 1de7f70df4be7a0606655495988e7aca676cc155ae1046927a2bd084ea0c8c6f
+channel branch  h  n  wins  outer  passed
+ active  T2019  1 12    11      1       1
+ active  T2019  5 12    11      1       1
+ active  T2019 22 12    11      1       1
+ active   full  1  4     3      1       1
+ active   full  5  4     3      1       1
+ active   full 22  4     3      1       1
+      S  T2019  1 12    11      1       1
+      S  T2019  5 12    11      1       1
+      S  T2019 22 12    11      1       1
+      S   full  1  4     3      1       1
+      S   full  5  4     3      1       1
+      S   full 22  4     3      1       1
+      V  T2019  1 12    11      1       1
+      V  T2019  5 12    11      1       1
+      V  T2019 22 12    11      1       1
+      V   full  1  4     3      1       1
+      V   full  5  4     3      1       1
+      V   full 22  4     3      1       1
+      A  T2019  1 12    11      1       1
+      A  T2019  5 12    11      1       1
+      A  T2019 22 12    11      1       1
+      A   full  1  4     3      1       1
+      A   full  5  4     3      1       1
+      A   full 22  4     3      1       1
+  branch   h   n  wins  outer  passed
+0  T2019   1  12    11      1       1
+1  T2019   5  12    11      1       1
+2  T2019  22  12    11      1       1
+3   full   1   4     3      1       1
+4   full   5   4     3      1       1
+5   full  22   4     3      1       1
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      S     0  False     10   False
+1   T2019   1      V     0  False     11   False
+2   T2019   1      A     0  False      8   False
+3   T2019   5      S     1   True     10   False
+4   T2019   5      V     0  False      4   False
+5   T2019   5      A     1  False      8   False
+6   T2019  22      S     0  False     13   False
+7   T2019  22      V     0  False      7   False
+8   T2019  22      A     1  False      8   False
+9    full   1      S     0  False      8   False
+10   full   1      V     0  False      3   False
+11   full   1      A     0  False      9   False
+12   full   5      S     0  False      9   False
+13   full   5      V     0  False     12   False
+14   full   5      A     0  False      6   False
+15   full  22      S     0  False      9   False
+16   full  22      V     0  False     14   False
+17   full  22      A     1  False      9   False
+storage.txt 80 74df58d0631e2a9539670e27fb81ba4d922a27068f72182a7f82c70be41ad261
+support.csv 50609 c68c2152e914738285e0283c80fa08ba8694f922b81b5f9fd8c2f200b86344a7
+params.csv 144667 fcc3fcede20c58701c080d7aa17d8749aff7fb971e455c27b0a61dee7da130a8
+centers.csv 187435 ce335b66995ca0e0204222b489ceef3a2453f7cff6f6d380e6ce873bcba5122b
+ledger.csv 194110 5b3a3f2f5fb7a537e6ae4b8840f62ccb20f8ba4427631c80dd6f630f0fa204df
+groups.csv 226478 862f63ef73b65bb4dd8c30919fbfb21231f8e4bc948fa9ccba773b59a56b0e90
+counts.csv 478014 5042b77f233d5608395fb3b2dfabf403244e652529bfee2bd8d51b33997fbc64
+gains.csv 187340 dc6179a9eedcee587b9000e867a92c0292c2e8494be3e4a929329da160a78549
+decomposition.csv 23142 9e760abbddd45296244b6a43345f750fc136149589d8037d6f1dfc32799843fa
+gate.csv 130 ba0f5353d196267810ce047bf64ec4956eb43895a7a8f5c48e55c7e0204e3b63
+decision.csv 510 fccec2fda7e8f9196d2617d7c36c19be60cdea1ab22e2190ab10374a23ebfb24

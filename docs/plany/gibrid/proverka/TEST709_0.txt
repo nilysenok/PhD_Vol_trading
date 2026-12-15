@@ -1,0 +1,23 @@
+test_both (__main__.K712) ... ok
+test_exact (__main__.K712) ... ok
+test_branch (test639.Slots) ... ok
+test_cold (test639.Slots) ... ok
+test_dates (test639.Slots) ... ok
+test_formula (test639.Slots) ... ok
+test_future (test639.Slots) ... ok
+test_invariance (test639.Slots) ... ok
+test_kkt (test639.Slots) ... ok
+test_mask (test639.Slots) ... ok
+test_rank (test639.Slots) ... ok
+test_reverse (test639.Slots) ... ok
+test_zero (test639.Slots) ... ok
+test_calendar (test708.Tests) ... ok
+test_gate (test708.Tests) ... ok
+test_limit (test708.Tests) ... ok
+test_path (test708.Tests) ... ok
+test_visibility (test708.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.893s
+
+OK

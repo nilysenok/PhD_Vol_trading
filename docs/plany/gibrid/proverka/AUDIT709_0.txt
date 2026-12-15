@@ -1,0 +1,18 @@
+SYNTH709.txt: OK
+PRE709_0.txt: OK
+support709.csv: OK
+gate709.csv: OK
+support 918
+pairs exact
+dates exact
+weight 7.105427357601002e-15
+origins exact
+pooled exact
+usable exact
+active exact
+gate 6
+n exact
+wins exact
+outer exact
+passed exact
+PASS
