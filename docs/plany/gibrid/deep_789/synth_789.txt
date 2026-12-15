@@ -1,0 +1,44 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+___________________________ test_spectrum_and_noise ____________________________
+
+    def test_spectrum_and_noise():
+        for n in (1,2,3,7,50):
+            for w in (-.5,-.32,0,.5):
+                mat=np.eye(n)+w*(np.eye(n,k=1)+np.eye(n,k=-1))
+                pred=1+2*w*np.cos(np.pi*np.arange(1,n+1)/(n+1))
+                assert min(pred)>0
+                np.testing.assert_allclose(np.linalg.eigvalsh(mat),sorted(pred),atol=2e-15)
+                a=np.arange(n)-2
+                _,m,R,C=r.measure(a.tolist(),int(a@a),22)
+                assert m==n-1
+>               np.testing.assert_allclose((R+w*C)/r.U,a@mat@a)
+E               RuntimeWarning: divide by zero encountered in matmul
+
+tests/gl3v_gibrid/test_queue789.py:16: RuntimeWarning
+_______________________________ test_constrained _______________________________
+
+    def test_constrained():
+        assert not r.fit([(1,j,3) for j in range(50)])[2]
+        base=[(2,100+j,j) for j in range(22)]
+        for x in (base,base+[(2,1000,-200)]):
+            w,info,ok=r.fit(x)
+            assert ok and w['V']==w['M']
+            assert w['D']==(-r.HALF if x==base else 0)
+            if x!=base:
+                assert info['low']<0<info['high']
+            for k in range(len(x)+1):
+                t=x[:k]+x[k+1:]
+                s=r.stats(t)
+>               assert r.variance(s,w['D'])<=r.variance(s,0)
+E               assert Fraction(207699, 6050000000000000000) <= 3.4330413223140495e-14
+E                +  where Fraction(207699, 6050000000000000000) = <function variance at 0x12aaf1550>((22, 3330, 30, 1259310, -173690, 43310), Fraction(0, 1))
+E                +    where <function variance at 0x12aaf1550> = r.variance
+E                +  and   3.4330413223140495e-14 = <function variance at 0x12aaf1550>((22, 3330, 30, 1259310, -173690, 43310), 0)
+E                +    where <function variance at 0x12aaf1550> = r.variance
+
+tests/gl3v_gibrid/test_queue789.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue789.py::test_spectrum_and_noise - RuntimeW...
+FAILED tests/gl3v_gibrid/test_queue789.py::test_constrained - assert Fraction...
+2 failed, 2 passed in 0.87s

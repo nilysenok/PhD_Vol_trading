@@ -1,0 +1,7 @@
+........                                                                 [100%]
+8 passed in 0.90s
+files 2 61bbe59acaab75b59db78834518abd0d4fd29424ca5bc430d3cfdb3e2d2730a5
+annual 136 3b78aea00e6aee45aab4273ca4d6da941ea31c69d0af2cacad2f4fef5a0d26e7
+detail 1530 c658afcaac9b99597afb8e6c6fcb8af40f17cf606c036e4cabbb744af27516e1
+decision 144 cd5174550eb4f5d2b705c5818b7275ac0030e09b81fa70f504fcd69987d4e76d
+gate 16 83d323769ae35a98467a16315d53831d6203eac745bf6f212fa0fa87beee6808
