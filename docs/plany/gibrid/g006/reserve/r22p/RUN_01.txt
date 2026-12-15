@@ -1,0 +1,38 @@
+{
+  "stage": "own_frozen",
+  "attempts": 0,
+  "evaluations": 0,
+  "versions": {
+    "python": "3.9.6",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "pyarrow": "21.0.0"
+  },
+  "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+  "columns": [
+    "ticker",
+    "date",
+    "rv"
+  ],
+  "metadata": [
+    {
+      "path": "docs/plany/gibrid/g006/parts/a558/sources.csv",
+      "early_rows": 34,
+      "common_SHA_confirmed": true
+    },
+    {
+      "path": "docs/plany/gibrid/g006/checks/a558/sources.csv",
+      "early_rows": 34,
+      "common_SHA_confirmed": true
+    }
+  ],
+  "common": {
+    "2016-12-31": "48325848f8399749a098964691f3421272fc8c29a538f0cc36ec734f0b33349b",
+    "2018-12-31": "71bbd0acf16fd2126d45a5dc49c3e55e82143ac5e2a34c8a935e045fbf8e1ebc"
+  },
+  "normalized_common_equal": true,
+  "exact_nesting": true,
+  "rows": 34,
+  "signatures_sha256": "cb95db5f9e89c2f5dafc9e7596606827de40e2b63fa2c7e1994493d5d61e5bd4",
+  "status": "PASS_PRIMARY_EXTRACTION"
+}

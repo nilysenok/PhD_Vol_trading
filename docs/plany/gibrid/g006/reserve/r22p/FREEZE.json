@@ -1,0 +1,19 @@
+{
+  "stage": "own_frozen_before_independent_comparison",
+  "status": "PASS_PRIMARY_EXTRACTION",
+  "evaluations": 0,
+  "forecasts": 0,
+  "files": {
+    "core.py": "a1c6c7b9a25eef181008480c63ad165d6aa09fb1913fc9ee98dcc9d11115978a",
+    "test_core.py": "4c0ca65162482d4e27c9e79edea0652af8f7c21c22a63e8c84f426874d6d7192",
+    "run.py": "5b0cd92094cb9f67aa633c5d34463f0caabb840160daa34c51faea96a16bc9de",
+    "SYNTHETIC_01.txt": "c7c0d478ed6838544f4147f391041ef6d2bc0429a9a006ef14bd1a40cf1df22e",
+    "CORE_FREEZE.json": "aa1c3317886f12893852f6667188986231a186fdb13631fd251d7b6adbc161cf",
+    "CODE_FREEZE.json": "6e5a271e3ce2b441b5b7f09c142bc3fb0b35359dd7bb108595e180c300c2ece6",
+    "PROTOCOL.json": "62a453f14b1efa764dfa9d392d4f047f8b6f064840778116f73d0e585d135c33",
+    "SIGNATURES.csv": "cb95db5f9e89c2f5dafc9e7596606827de40e2b63fa2c7e1994493d5d61e5bd4",
+    "RUN_01.txt": "60c3f6fdfa8a42f690e90b036b0590cff3eac1353466c529a185dc96cad869d3",
+    "README.md": "183ce9cc9a3e96e569d9dc3a77033d1d5d47eed281b2b2fed906e11256698a3c"
+  },
+  "time": "2026-12-15T13:39:11.522828+00:00"
+}

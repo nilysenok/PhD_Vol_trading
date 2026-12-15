@@ -1,0 +1,13 @@
+test_bounds (test_core.Tests) ... ok
+test_dates_and_names (test_core.Tests) ... ok
+test_duplicate (test_core.Tests) ... ok
+test_invalid_type_and_value (test_core.Tests) ... ok
+test_nested_and_bit (test_core.Tests) ... ok
+test_normalization_and_signed_zero (test_core.Tests) ... ok
+test_order (test_core.Tests) ... ok
+test_substitute_expected (test_core.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.042s
+
+OK

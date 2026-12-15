@@ -1,0 +1,10 @@
+{
+  "stage": "core_and_synthetic_frozen_before_metadata_headers",
+  "synthetic": "8/8 PASS; /usr/bin/python3 -B -W error::RuntimeWarning -m unittest -v test_core",
+  "files": {
+    "core.py": "a1c6c7b9a25eef181008480c63ad165d6aa09fb1913fc9ee98dcc9d11115978a",
+    "test_core.py": "4c0ca65162482d4e27c9e79edea0652af8f7c21c22a63e8c84f426874d6d7192"
+  },
+  "time": "2026-12-15T13:38:01.371391+00:00",
+  "historical_projection_read": false
+}
