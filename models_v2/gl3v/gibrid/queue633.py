@@ -54,7 +54,7 @@ def cells(ids,xx,w):
     def weighted(col):
         return np.bincount(idx,weights=w*col,minlength=17*22)
     sums = np.column_stack([weighted(col) for col in xx[:,3:].T])
-    mu = np.divide(sums,mass[:,None],out=np.zeros_like(sums),where=mass[:,None]>0.)
+    mu = np.divide(sums,mass[:,None],out=np.zeros_like(sums,dtype=float),where=mass[:,None]>0.)
     if np.max(abs(xx[:,3:]),initial=0.)>1.+1.e-12:
         raise ValueError('range')
     if np.max(abs(np.column_stack([weighted(col) for col in ((xx[:,3:]-mu[idx])*.5).T])))>1.e-10:

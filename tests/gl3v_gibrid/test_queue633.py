@@ -21,7 +21,7 @@ def fixture(yr=2016):
 def test_axes():
     names,panel,axis = fixture()
     d,y = run.histories(panel,names)
-    xp = {h:np.ones_like(y) for h in (1,5)}
+    xp = {1:np.ones_like(y),'jump':y*.5}
     a = g.signals(d,y,names,xp,d)
     assert a[2]['first']==a[2]['origins'] and np.all(a[0][:,:,0]<=21)
     assert np.any(a[0][:,2,0]!=a[0][:,0,0])
