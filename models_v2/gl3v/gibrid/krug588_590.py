@@ -92,9 +92,9 @@ def controls(n,check,spec=SPEC):
                     raise ValueError('control support')
                 for k in K:
                     t,p = q[f'd{k}'],q[k]
-                    r = q[f'm{k}'] if n==589 else relative(p,t)
-                    if n==589:
-                        for method in 'IGD':
+                    r = q[f'm{k}'] if n in (589,590) else relative(p,t)
+                    if n in (589,590):
+                        for method in ('IGD' if n==589 else ['I','G','D','X','R','W','WE']):
                             for size,anchor in ((5,a),(22,b)):
                                 ratio = g.y/(anchor*q[f'{method}{k}'])
                                 loss = (ratio-np.log(ratio)-1).groupby(g.ticker).mean().mean()
@@ -106,8 +106,11 @@ def controls(n,check,spec=SPEC):
                         for ticker,x in np.log(r).groupby(g.ticker):
                             support.append(dict(branch=branch,h=h,k=k,ticker=ticker,
                                            distinct=x.round(12).nunique(),changed_r=(x.abs()>1.e-12).sum()))
+                            if n==590:
+                                for key in ('active','ready','flips','clips'):
+                                    support[-1][key] = int(q.loc[x.index,f'{key}{k}'].sum())
     if cross:
-        day.save(dst/'CROSS.csv',pd.DataFrame(cross).to_csv(index=False),check)
+        day.save(dst/('CONTROLS.csv' if n==590 else 'CROSS.csv'),pd.DataFrame(cross).to_csv(index=False),check)
     cols = 'branch block h k a5 new5 t5 p5 a22 new22 t22 p22 moment5 moment22 K5 K22 H worst'.split()
     for name,value in [('transfer',pd.DataFrame(results)[cols]),('support',pd.DataFrame(support))]:
         if not np.isfinite(value.select_dtypes('number')).all(axis=None):
@@ -141,7 +144,7 @@ def calculate(base_frame,period,h,n):
     for b,g in q.groupby(q.date.dt.to_period('Q')):
         forecasts,_ = spec.adjust(g,h,spec.trained(end,boundary(period,b)))
         for k in K:
-            v.loc[g.index,k] = (forecasts[f'm{k}'] if n==589 else
+            v.loc[g.index,k] = (forecasts[f'm{k}'] if n in (589,590) else
                                   relative(forecasts[k],forecasts[f'd{k}']))
     return apply_ratio(p,v,n)
 
@@ -159,6 +162,9 @@ def engine(n):
     if n==589:
         from . import band589
         return band589
+    if n==590:
+        from . import surprise590
+        return surprise590
     raise ValueError('number')
 
 
@@ -168,6 +174,8 @@ def execute(n,check):
         spec.preflight()
     locked(n,('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md',*spec.EXTRA))
     note = 'перенос личного уточнения P/T' if n==588 else 'ограничение переноса на зрелой истории'
+    if n==590:
+        note = 'перенос остатка сверх линейного контроля памяти'
     run(n,check,[f'P{k}' for k in K],calculate,note+', после full и 2019')
     (ROOT/f'deep_{n}').mkdir(exist_ok=True)
     div = []
