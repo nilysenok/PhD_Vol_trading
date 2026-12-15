@@ -30,9 +30,13 @@ def test_full_branch_synthetic(monkeypatch):
                               rv=values,jump=.2*values))
     monkeypatch.setattr(screen612,'source',lambda end:panel)
     out = defaultdict(list)
-    screen612.branch('fake',2015,BytesIO(),out,BytesIO())
+    screen612.branch('full',2015,BytesIO(),out,BytesIO())
     assert len(out['ledger'])==20*3
     assert len(out['features'])==6
+    frame = {k:pd.DataFrame(v) for k,v in out.items()}
+    for key in ('ledger','groups'):
+        frame[key]['block'] = frame[key]['block'].replace({'2015':'2016'})
+    assert len(run.decision(frame))==9
 
 
 

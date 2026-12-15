@@ -131,12 +131,12 @@ def branch(tag,yr,buffer,all_rows,extra):
 def decision(results):
     ix = ['branch','block','h']
     v = results['ledger'].pivot(index=ix,columns='rule',values='loss')
-    g = results['groups'].query("axis=='ticker'")
+    groups = results['groups'].query("axis=='ticker'")
     rows = []
     for (branch,h),a in v.groupby(level=['branch','h']):
         outer = '2016' if branch=='full' else '2018'
         q = a.index.get_level_values('block')!=outer
-        tick = g[g.branch.eq(branch)&g.h.eq(h)].pivot(index='key',columns='rule',values='dq')
+        tick = groups[groups.branch.eq(branch)&groups.h.eq(h)].pivot(index='key',columns='rule',values='dq')
         for s in g.CHANNELS:
             controls = ['B','XP']+[s+label for label in 'FLCUG']
             r = s+'R'
