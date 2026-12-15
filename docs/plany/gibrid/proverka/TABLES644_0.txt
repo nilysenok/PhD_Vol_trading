@@ -1,0 +1,50 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 6.245004513516506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 3.813681141717762e-17 fail 0
+gains linear 972 max 8.023096076392733e-17 fail 0
+gains logpart 972 max 6.396792817664476e-17 fail 0
+gains pos 972 max 2.862293735361732e-17 fail 0
+gains neg 972 max 2.5153490401663703e-17 fail 0
+gains best_s 972 max 1.532790821351382e-17 fail 0
+gains best_v 972 max 1.532790821351382e-17 fail 0
+gains cost 972 max 1.9081958235744878e-17 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.996003610813204e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 6.418476861114186e-17 fail 0
+decomposition within_date 162 max 1.9895109865109006e-17 fail 0
+decomposition between_date 162 max 4.7704895589362195e-18 fail 0
+decomposition level 162 max 2.222614453595284e-17 fail 0
+decomposition sorting 162 max 1.8810907692623502e-17 fail 0
+decomposition cost 162 max 1.5178830414797062e-18 fail 0
+decomposition between 162 max 1.5842904245444434e-17 fail 0
+decomposition within 162 max 8.544868371901382e-18 fail 0
+decomposition gain 162 max 3.9437854024160224e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+effect hit 972 max 1.919037845299343e-17 fail 0
+effect rest 972 max 6.938893903907228e-18 fail 0
+effect linear 972 max 1.5612511283791264e-17 fail 0
+effect cost 972 max 1.2576745200831851e-17 fail 0
+effect rows 972 fields 3888 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare644.py", line 19, in <module>
+    effect=load(D/'expanded644.csv')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare644.py", line 2, in load
+    def load(filename):return pd.read_csv(filename,keep_default_na=False,float_precision='round_trip',dtype={'block':str,'key':str})
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/expanded644.csv'
