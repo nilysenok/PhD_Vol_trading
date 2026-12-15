@@ -94,7 +94,8 @@ def test_support_and_clock():
     with pytest.raises(ValueError):
         g.fit([sm],d[-1])
     keep=sm[1]!=0
-    assert g.fit([tuple(v[keep] for v in sm)],d[-1]+1)[1]['t']==0.
+    _,cold,rows=g.fit([tuple(v[keep] for v in sm)],d[-1]+1)
+    assert cold['base_t']==0. and all(r['t']==0. for r in rows)
     info=g.fit([],d[0])[1]
     assert info['N']==0 and not info['active']
     with pytest.raises(ValueError):
