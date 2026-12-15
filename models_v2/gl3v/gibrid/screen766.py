@@ -85,6 +85,8 @@ def branch(tag,yr,panel,rows,prior,out):
 
 def run(check):
     guard(765,check,766)
+    card='docs/plany/gibrid/kartochki/K769B_krug766.md'
+    assert subprocess.check_output(['git','show','15fcc97d4:'+card],cwd=ROOT.parents[2])==(ROOT.parents[2]/card).read_bytes()
     r.mp.dps=72
     subprocess.run([sys.executable,'-W','error','-m','pytest','-q','tests/gl3v_gibrid/test_queue766.py'],check=True)
     ref=inputs()

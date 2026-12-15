@@ -2,7 +2,7 @@
 import numpy as np
 from mpmath import mp
 from .queue759 import UNIT as U,even
-from .queue763 import exact
+from .queue759 import project
 from . import pair591 as p,queue765 as angles
 
 
@@ -32,7 +32,7 @@ def geometry(rows,k,strong):
     w=design(rows,k,strong)
     if not w:
         return dict(n=0,rank=0,without=0,raw=0.,rms=0.)
-    rank,without,rms=exact(w)
+    rank,without,rms=next(project([[a*U for a in col] for col in w],[len(w)-1]))
     n=len(w[-1])
     raw=float(mp.sqrt(mp.mpf(sum(t*t for t in w[-1]))/n)/U)
     return dict(n=n,rank=rank,without=without,raw=raw,rms=rms)

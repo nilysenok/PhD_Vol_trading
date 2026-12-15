@@ -86,3 +86,18 @@ def test_query():
     x[24:]=0
     assert np.array_equal(old,r.angles.query(f,x,d[[24]]))
     assert np.array_equal(old,r.angles.query(f.iloc[:24],x[:24],d[[24]]))
+
+
+def test_repeated_control():
+    with r.mp.workdps(72):
+        z=np.random.default_rng(16).integers(-U,U,size=(50,32))
+        z[:,0]=24
+        z[:,2]=np.arange(len(z))%7+9
+        z[:,3:5]=np.abs(z[:,3:5])%8
+        w=r.design(z,'s',True)
+        assert w[0]==w[1]
+        a=r.geometry(z,'s',True)
+        assert a['rank']==len(w)-1 and a['without']==len(w)-2 and a['rms']>0
+        z[:,25]=0
+        b=r.geometry(z,'s',True)
+        assert b['rank']==b['without']==a['without'] and b['rms']==0
