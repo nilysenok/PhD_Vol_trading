@@ -35,12 +35,12 @@ def prepare(end):
     return x,z,None
 
 
-def fit(data,cut):
+def fit(data,cut,panel=api.panel):
     if cut<=START:
         raise ValueError('training cut')
     stat,result = day.fit(data,cut),{}
     for h,frame in mem.mature(data,cut).groupby('h'):
-        params = api.panel(frame[frame.date>=START].groupby('ticker'),h)
+        params = panel(frame[frame.date>=START].groupby('ticker'),h)
         for t,block in frame.groupby('ticker'):
             p,width,_ = order.controls(block,h,stat[h].loc[t,22])
             result[h,t] = p,width,params.get(t,(0,None,np.zeros((4,3),int),None))
@@ -101,8 +101,8 @@ def calibration(g,h,k,model):
                 **dict(zip(api.PROBS,probs)),brier=score(3),brier_t=score(6))
 
 
-def parameters(end,cut):
-    result = trained(end,cut)[1]
+def parameters(end,cut,trainer=trained):
+    result = trainer(end,cut)[1]
     rows = []
     for (h,t),(_,_,(n,level,counts,tab)) in result.items():
         for b in range(4):
@@ -117,7 +117,7 @@ def parameters(end,cut):
     return pd.DataFrame(rows)
 
 
-def coefficients(all_cuts):
+def coefficients(all_cuts,number=568,trainer=trained):
     periods = [('2016-12-31','2015Q1','2016Q1'),('2018-12-31','2015Q1','2018Q1')]
     if all_cuts:
         periods += [('2025-12-31','2017Q2','2025Q4'),('2026-02-03','2017Q2','2026Q1')]
@@ -125,26 +125,26 @@ def coefficients(all_cuts):
     for end,start,stop in periods:
         for period in pd.period_range(start,stop,freq='Q'):
             cut = period.start_time
-            rows = parameters(end,cut)
+            rows = parameters(end,cut,trainer)
             pd.testing.assert_frame_equal(unique.setdefault(cut,rows),rows,check_exact=True)
     table = pd.concat([unique[d] for d in sorted(unique)],ignore_index=True)
-    if all_cuts and table.iloc[:13*612].to_csv(index=False)!=(ROOT/'early_568/COEF.csv').read_text():
+    if all_cuts and table.iloc[:13*612].to_csv(index=False)!=(ROOT/f'early_{number}/COEF.csv').read_text():
         raise ValueError('prefix mismatch')
     return table
 
 
-def early(check,number=568):
+def early(check,number=568,source=prepare,trainer=trained):
     cal = []
     path = ROOT/f'early_{number}'
     path.mkdir(exist_ok=True,parents=True)
     scores,detail,parts = [],[],[]
     for b in ('full','T2019'):
         year = day.VAL[b]
-        data = prepare(f'{year}-12-31')
+        data = source(f'{year}-12-31')
         pairs = data[1]
         blocks = list(pd.period_range('2015Q1',f'{year-1}Q4',freq='Q'))+[pd.Period(str(year),freq='Y')]
         for block in blocks:
-            model = trained(f'{year}-12-31',block.start_time)
+            model = trainer(f'{year}-12-31',block.start_time)
             sample = pairs[pairs.date.ge(block.start_time)&pairs.tp.le(block.end_time)]
             for h,g in sample.groupby('h'):
                 z = g[g.y.gt(0)]
@@ -168,7 +168,7 @@ def early(check,number=568):
     cols = ['branch','block','h','k','n','zeros','names','control','v0']
     pd.testing.assert_frame_equal(val[cols],ref[cols],check_exact=True)
     unbounded = val[['branch','block','h','k']].assign(loss=val.pop('unbounded'))
-    for name,value in [('COEF',coefficients(False)),('validation',val),('calibration',cal),('diagnostics',detail),
+    for name,value in [('COEF',coefficients(False,number,trainer)),('validation',val),('calibration',cal),('diagnostics',detail),
                        ('unbounded',unbounded),('decomposition',parts)]:
         day.save(path/f'{name}.csv',pd.DataFrame(value).to_csv(index=False),check)
 
