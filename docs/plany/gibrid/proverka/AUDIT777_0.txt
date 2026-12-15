@@ -1,0 +1,11 @@
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+files 2 PASS
+clock 306 PASS
+support 162 PASS
+gate 18 PASS
+PASS

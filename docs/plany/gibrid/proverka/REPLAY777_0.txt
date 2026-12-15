@@ -1,0 +1,41 @@
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+done full
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+done T2019
+branch  days                                                           issued                                                         receipts
+  full   502 b00b2879e7ba1218f686e53fbb2f6fbfbda22ce5f129711f3d448ff2db72cafe 453146c72823a23b1b6e25102a8f7ef78c1abb5fb331d32e547f6ffc9281a498
+ T2019  1008 af348bd585d724bf0e1dee8411c61c954adf262efedcfba22fc0948114091fa0 82526687595e0da446717d6474c3fb42214b42d500e2e3eeb1624c6ec2aae68e
+files 2 60b224ea21e9df67ab9fd889a3c0e85b550f2ce940b093c9f9ad3f9d9d47932b
+clock 306 51adabc7d62dfc302295c226ec5ac2e294d8c1f464c654e652ce723c3e00a6a2
+support 162 f76b6288e3fef63a0510af05da7fa41feb841e3c5e072cfc36b4d37cdb9f37d1
+branch  h signal  wins  outer  passed
+ T2019  1      f    11      1       1
+ T2019  1      l    11      1       1
+ T2019  1      s    11      1       1
+ T2019  5      f    11      1       1
+ T2019  5      l    11      1       1
+ T2019  5      s    11      1       1
+ T2019 22      f    10      1       1
+ T2019 22      l    10      1       1
+ T2019 22      s    10      1       1
+  full  1      f     3      1       1
+  full  1      l     3      1       1
+  full  1      s     3      1       1
+  full  5      f     3      1       1
+  full  5      l     3      1       1
+  full  5      s     3      1       1
+  full 22      f     2      1       0
+  full 22      l     2      1       0
+  full 22      s     2      1       0
+gate 18 d9ae7c39446eb98003f0247adc547475aab3d9b995de21be8eb780bfabd430e9
+PASS

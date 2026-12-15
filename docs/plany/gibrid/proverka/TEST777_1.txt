@@ -1,0 +1,9 @@
+test_edge (__main__.Test) ... ok
+test_exact (__main__.Test) ... ok
+test_holes (__main__.Test) ... ok
+test_ranks (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK

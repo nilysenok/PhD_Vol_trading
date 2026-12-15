@@ -1,0 +1,27 @@
+test_edge (__main__.Test) ... ERROR
+test_exact (__main__.Test) ... ok
+test_holes (__main__.Test) ... ERROR
+test_ranks (__main__.Test) ... ok
+
+======================================================================
+ERROR: test_edge (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test777.py", line 5, in test_edge
+    s=BAD+np.arange(55);y=np.ones(len(s));p=np.ones((len(s),4))
+  File "pandas/_libs/tslibs/timestamps.pyx", line 469, in pandas._libs.tslibs.timestamps._Timestamp.__add__
+TypeError: Addition/subtraction of integers and integer-arrays with Timestamp is no longer supported.  Instead of adding/subtracting `n`, use `n * obj.freq`
+
+======================================================================
+ERROR: test_holes (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test777.py", line 13, in test_holes
+    s=BAD+np.arange(55);d=np.delete(s,8);y=np.ones(len(d));p=np.ones((len(s),4))
+  File "pandas/_libs/tslibs/timestamps.pyx", line 469, in pandas._libs.tslibs.timestamps._Timestamp.__add__
+TypeError: Addition/subtraction of integers and integer-arrays with Timestamp is no longer supported.  Instead of adding/subtracting `n`, use `n * obj.freq`
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (errors=2)
