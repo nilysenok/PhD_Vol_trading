@@ -1,0 +1,119 @@
+READY783.txt: OK
+release783.py: OK
+ISSUE783_0.txt: OK
+decision783.csv: OK
+effects783.csv: OK
+gate783.csv: OK
+groups783.csv: OK
+ledger783.csv: OK
+params783.csv: OK
+support783.csv: OK
+release784.py: OK
+core784.py: OK
+actions784.py: OK
+testactions784.py: OK
+ACTION784_0.txt: OK
+PREFREEZE784.txt: OK
+AUDIT784_0.txt: OK
+SYNTH784.txt: OK
+PRE784_0.txt: OK
+support784.csv: OK
+gate784.csv: OK
+core784.py: OK
+pre784.py: OK
+THEORY784.md: OK
+test784.py: OK
+TEST784_0.txt: OK
+core783.py: OK
+core780.py: OK
+run777.py: OK
+pre728.py: OK
+SYNTH783.txt: OK
+PRE783_0.txt: OK
+support783.csv: OK
+gate783.csv: OK
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1890 010293de4039fca1eb4f7d4417a00c0dacc397cdbb30cefdb1c513efbd328744
+effects 648 7c85aa06cbf82fdd73e7add7277714f74d91bfde5c574cbd787c9246c4b894cf
+params 216 16cbcd9cc207244440ea90fca7ba682cc25907bfaf51ac3b4ae270d034215566
+slopes 3672 0074dcb5d82a4ac19542c2768ad890d68a81e95d6fa2b130f59367e89db874a5
+groups 6440 089f441a321e79cde26a04db33631ae65f7ab7e3e707817f49a02dd51574ff61
+branch  h signal kind  wins  outer  names  passed
+ T2019  1      U    R     4      0      2       0
+ T2019  1      U    S     0      0      0       0
+ T2019  1      U    Z     0      0      1       0
+ T2019  1      V    R     4      0      0       0
+ T2019  1      V    S     0      0      0       0
+ T2019  1      V    Z     1      0      0       0
+ T2019  1      W    R     0      0      0       0
+ T2019  1      W    S     0      0      0       0
+ T2019  1      W    Z     0      0      1       0
+ T2019  5      U    R     1      0      1       0
+ T2019  5      U    S     0      0      0       0
+ T2019  5      U    Z     2      0      2       0
+ T2019  5      V    R     4      0      1       0
+ T2019  5      V    S     0      0      0       0
+ T2019  5      V    Z     2      0      2       0
+ T2019  5      W    R     0      0      0       0
+ T2019  5      W    S     0      0      0       0
+ T2019  5      W    Z     0      0      0       0
+ T2019 22      U    R     0      0      2       0
+ T2019 22      U    S     0      0      0       0
+ T2019 22      U    Z     1      0      4       0
+ T2019 22      V    R     1      0      2       0
+ T2019 22      V    S     0      0      0       0
+ T2019 22      V    Z     0      0      1       0
+ T2019 22      W    R     0      0      0       0
+ T2019 22      W    S     0      0      0       0
+ T2019 22      W    Z     0      0      0       0
+  full  1      U    R     1      0      3       0
+  full  1      U    S     0      0      0       0
+  full  1      U    Z     0      0      4       0
+  full  1      V    R     1      0      4       0
+  full  1      V    S     0      0      0       0
+  full  1      V    Z     1      0      6       0
+  full  1      W    R     0      0      1       0
+  full  1      W    S     0      0      0       0
+  full  1      W    Z     0      1      1       0
+  full  5      U    R     0      1      4       0
+  full  5      U    S     0      0      0       0
+  full  5      U    Z     1      0      3       0
+  full  5      V    R     0      0      4       0
+  full  5      V    S     0      0      0       0
+  full  5      V    Z     1      0      3       0
+  full  5      W    R     0      0      0       0
+  full  5      W    S     0      0      0       0
+  full  5      W    Z     0      0      0       0
+  full 22      U    R     0      0      5       0
+  full 22      U    S     0      0      0       0
+  full 22      U    Z     0      0      2       0
+  full 22      V    R     0      0      4       0
+  full 22      V    S     0      0      0       0
+  full 22      V    Z     0      0      1       0
+  full 22      W    R     0      1      0       0
+  full 22      W    S     0      0      0       0
+  full 22      W    Z     0      1      0       0
+decision 54 eabcd7411d1e9bb8e8998a1e63a9d0f4f252aa9e469f1b61840786395aabda84
+PASS 21562800 fcfab9e74e20ffbb2e89b243eaec25d073c8649fcbd1d509e0483cad2b64544d

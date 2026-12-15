@@ -1,0 +1,12 @@
+test_limit (__main__.New) ... ok
+test_matrix (__main__.New) ... ok
+test_no_cache (__main__.New) ... ok
+test_exclusion (test783.Test) ... ok
+test_graph (test783.Test) ... ok
+test_issuance (test783.Test) ... ok
+test_window (test783.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK

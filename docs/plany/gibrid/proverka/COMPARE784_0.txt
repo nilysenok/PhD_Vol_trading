@@ -1,0 +1,70 @@
+READY784.txt: OK
+release784.py: OK
+ISSUE784_0.txt: OK
+decision784.csv: OK
+effects784.csv: OK
+gate784.csv: OK
+groups784.csv: OK
+ledger784.csv: OK
+params784.csv: OK
+slopes784.csv: OK
+support784.csv: OK
+status 0 21562800 1ed1fe0597d8b8a06db6719d039b0bfb143a6946065f5026d6d3c2d9f88b9359
+identical matrix SHA 537
+release784.py: OK
+core784.py: OK
+actions784.py: OK
+testactions784.py: OK
+ACTION784_0.txt: OK
+PREFREEZE784.txt: OK
+AUDIT784_0.txt: OK
+SYNTH784.txt: OK
+PRE784_0.txt: OK
+support784.csv: OK
+gate784.csv: OK
+core784.py: OK
+pre784.py: OK
+THEORY784.md: OK
+test784.py: OK
+TEST784_0.txt: OK
+core783.py: OK
+core780.py: OK
+run777.py: OK
+pre728.py: OK
+SYNTH783.txt: OK
+PRE783_0.txt: OK
+support783.csv: OK
+gate783.csv: OK
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 2695350 max 1.734723475976807e-18 6.260541193875974e-16 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1890 max 1.6653345369377348e-16 6.319976434244794e-16 strict abs, rel each side [0 0 0]
+groups 6440 max 2.0816681711721685e-17 6.565469597056756e-13 strict abs, rel each side [0 0 0]
+effects 648 max 2.1748417953701416e-17 4.218240037322272e-06 strict abs, rel each side [0 0 0]
+params 216 max 3.410605131648481e-13 2.98783781046647e-14 strict abs, rel each side [0 0 0]
+slopes 3672 max 4.440892098500626e-16 6.072253637537091e-12 strict abs, rel each side [0 0 0]
+decision 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

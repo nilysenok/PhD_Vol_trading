@@ -1,0 +1,14 @@
+READY784.txt: OK
+release784.py: OK
+ISSUE784_0.txt: OK
+decision784.csv: OK
+effects784.csv: OK
+gate784.csv: OK
+groups784.csv: OK
+ledger784.csv: OK
+params784.csv: OK
+slopes784.csv: OK
+support784.csv: OK
+own 540 540
+author 540 540
+PASS
