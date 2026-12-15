@@ -1,0 +1,32 @@
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_all (test612.Position) ... ok
+test_eligible (test612.Position) ... ok
+test_features (test612.Position) ... ok
+test_gate (test612.Position) ... ok
+test_windows (test612.Position) ... ok
+test_branch (__main__.Reprice) ... FAIL
+test_future (__main__.Reprice) ... ok
+test_gap (__main__.Reprice) ... ok
+test_gate (__main__.Reprice) ... ok
+test_shapes (__main__.Reprice) ... ok
+
+======================================================================
+FAIL: test_branch (__main__.Reprice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test613.py", line 38, in test_branch
+    import score613 as suite
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score613.py", line 1, in <module>
+    from run613 import *
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run613.py", line 7, in <module>
+    assert 'Ran 10 tests' in (D/'TEST613_0.txt').read_text() and '\nOK\n' in (D/'TEST613_0.txt').read_text()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.326s
+
+FAILED (failures=1)

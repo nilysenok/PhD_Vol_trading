@@ -1,0 +1,28 @@
+SHA equal to K595 108
+support full 1 4 4
+support full 5 4 4
+support full 22 4 4
+support T2019 1 12 12
+support T2019 5 12 12
+support T2019 22 12 12
+B and XP worst vs K595 0.0
+branch  h signal  wins  outer  names  passed
+ T2019  1      N     1  False     14   False
+ T2019  1      P     0  False     14   False
+ T2019  1      R     0  False     14   False
+ T2019  5      N     0  False     12   False
+ T2019  5      P     0   True     12   False
+ T2019  5      R     0  False     12   False
+ T2019 22      N     0  False     12   False
+ T2019 22      P     1  False     12   False
+ T2019 22      R     0  False     11   False
+  full  1      N     0  False      9   False
+  full  1      P     0  False      9   False
+  full  1      R     0  False      9   False
+  full  5      N     0  False      8   False
+  full  5      P     0  False      8   False
+  full  5      R     0  False      8   False
+  full 22      N     0  False      9   False
+  full 22      P     0  False      9   False
+  full 22      R     0  False      9   False
+PASS 1080 SHA, metrics and K595 controls
