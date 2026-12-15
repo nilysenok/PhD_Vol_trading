@@ -1,0 +1,18 @@
+{
+  "status": "PASS_REGISTERED_E2016_04_BEFORE_SOURCE",
+  "code_lock_sha256": "e0f6b293bb0777652e794f1597d1c44560c91795e80dc6ffb297da44ee81a192",
+  "three_new_synthetic_cases_sha256": "1efeebc356b5ed48ba47bb330a6bbcbe8c5148e39b3689474470c9e779576cb3",
+  "cache_unit_sha256": "2d43ecde2a94a735cd3c134fa21653275f231b67e7dbab5ffebe27f9f3480fc5",
+  "adapter_freeze_sha256": "ce8e9be1801922dc26f2ef57f707c9f23d36ca40d1599bf976a48abbdb51b559",
+  "resources": {
+    "disk_free_bytes": 3595993088,
+    "reclaimable_memory_estimate_bytes": 13158809600,
+    "memory_method": "free+inactive+speculative pages; not a guaranteed reservation",
+    "additional_memory_budget_bytes": 4294967296,
+    "disk_budget_bytes": 33554432,
+    "resource_gate_passed": true
+  },
+  "reference02_final_seal_available": false,
+  "historical04_started": false,
+  "E_opened": 0
+}

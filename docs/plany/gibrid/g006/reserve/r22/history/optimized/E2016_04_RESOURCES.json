@@ -1,0 +1,10 @@
+{
+  "disk_free_bytes": 3597881344,
+  "reclaimable_memory_estimate_bytes": 13150306304,
+  "memory_method": "free+inactive+speculative pages; estimate, not guaranteed limit",
+  "observed_prior_E2018_peak_bytes": 2925608960,
+  "additional_memory_budget_bytes": 4294967296,
+  "disk_budget_bytes": 33554432,
+  "not_a_historical_opening": true,
+  "resource_gate_passed": true
+}

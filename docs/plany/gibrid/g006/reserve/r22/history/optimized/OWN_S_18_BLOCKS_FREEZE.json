@@ -1,0 +1,25 @@
+{
+  "status": "OWN_18_BLOCKS_S_FROZEN_PENDING_SEPARATE_COMPARISON",
+  "branches": [
+    {
+      "branch": "E2016_04",
+      "freeze": "own_S_E2016_04/OWN_FINAL_FREEZE.json",
+      "sha256": "3d33e0db1e58d9bb37c65a4506076160ca993449d9bc1c3819912e075f1d81ee",
+      "blocks": 5,
+      "issued": 12427
+    },
+    {
+      "branch": "E2018_03",
+      "freeze": "own_S_E2018_03/OWN_FINAL_FREEZE.json",
+      "sha256": "a8cf30eb7609236756ac6ee02320c8c5f26f79b2cbb405cbc4e11aec0b76015b",
+      "blocks": 13,
+      "issued": 24837
+    }
+  ],
+  "total_blocks": 18,
+  "total_keys": 37264,
+  "E_opened": 0,
+  "independent_materials_read": false,
+  "old02_verified": false,
+  "old02_running_unchanged": true
+}
