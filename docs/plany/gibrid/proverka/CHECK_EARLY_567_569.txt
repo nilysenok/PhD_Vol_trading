@@ -1,0 +1,2 @@
+PASS EARLY: 810 exact values = 486 loss + 162 Brier + 162 Brier control; 4 source SHAs; no outcome openings.
+PASS cumulative additional early attempts: 3906 (390 preceding entries anchored in preceding audit).
