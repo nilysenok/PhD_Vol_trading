@@ -1,0 +1,64 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 4.701100619897147e-16 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 9.400574936535566e-16 fail 0
+gains linear 972 max 3.503490900169659e-15 fail 0
+gains logpart 972 max 3.5490273914140502e-15 fail 0
+gains pos 972 max 5.733261088103347e-16 fail 0
+gains neg 972 max 3.677613769070831e-16 fail 0
+gains best_s 972 max 1.0928757898653885e-16 fail 0
+gains best_v 972 max 1.093959992037874e-16 fail 0
+gains cost 972 max 6.722053469410127e-16 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 8.881784197001252e-16 fail 0
+ledger rmse 1242 max 9.215718466126788e-19 fail 0
+ledger mae 1242 max 1.0299920638612292e-18 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 2.1163626406917047e-16 fail 0
+decomposition within_date 162 max 2.0708261494473135e-17 fail 0
+decomposition between_date 162 max 9.86623976961809e-18 fail 0
+decomposition level 162 max 6.852157730108388e-17 fail 0
+decomposition sorting 162 max 2.3527187142935446e-17 fail 0
+decomposition cost 162 max 6.071532165918825e-18 fail 0
+decomposition between 162 max 1.691355389077387e-17 fail 0
+decomposition within 162 max 1.3877787807814457e-17 fail 0
+decomposition gain 162 max 5.117434254131581e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 33048 cumulative errors 0
+support cosineL 144 max 1.4432899320127035e-15 fail 0
+support cosineE 144 max 2.6645352591003757e-15 fail 0
+support cosineG 144 max 4.4020342926387457e-14 fail 0
+support cosineU 144 max 8.104628079763643e-15 fail 0
+support cosineC 144 max 5.329070518200751e-15 fail 0
+support rows 144 fields 4320 cumulative errors 0
+dates rows 1510 fields 27180 cumulative errors 0
+params localN 4590 max 0.0 fail 0
+params localK 4590 max 0.0 fail 0
+params localT 4590 max 8.526512829121202e-14 fail 0
+params localU 4590 max 4.547473508864641e-13 fail 0
+params donorN 4590 max 0.0 fail 0
+params donorK 4590 max 0.0 fail 0
+params donorT 4590 max 3.979039320256561e-13 fail 0
+params donorU 4590 max 2.7284841053187847e-12 fail 0
+params rootp 4590 max 0.0 fail 0
+params roota 4590 max 1.0547118733938987e-15 fail 0
+params rootc 4590 max 3.9968028886505635e-15 fail 0
+params Rp 4590 max 0.0 fail 0
+params Ra 4590 max 6.38378239159465e-16 fail 0
+params Rc 4590 max 1.5543122344752192e-15 fail 0
+params Gp 4590 max 0.0 fail 0
+params Ga 4590 max 1.0824674490095276e-15 fail 0
+params Gc 4590 max 4.107825191113079e-15 fail 0
+params Up 4590 max 0.0 fail 0
+params Ua 4590 max 7.771561172376096e-16 fail 0
+params Uc 4590 max 1.1102230246251565e-15 fail 0
+params Ep 4590 max 0.0 fail 0
+params Ea 4590 max 1.3877787807814457e-15 fail 0
+params Ec 4590 max 1.7763568394002505e-15 fail 0
+params rows 4590 fields 137700 cumulative errors 0
+calibration brier 12 max 2.7755575615628914e-17 fail 0
+calibration mark 12 max 8.326672684688674e-17 fail 0
+calibration background 12 max 2.7755575615628914e-16 fail 0
+calibration rows 12 fields 84 cumulative errors 0
+PASS
