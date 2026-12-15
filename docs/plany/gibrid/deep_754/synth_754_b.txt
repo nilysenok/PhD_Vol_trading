@@ -1,0 +1,23 @@
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+________________________________ test_no_future ________________________________
+
+    def test_no_future():
+        days=[np.arange(16000+i%2,16100) for i in range(17)]
+        future=[np.r_[a,np.arange(16100+i%3,16200,2)] for i,a in enumerate(days)]
+        s=np.arange(16100,16106)
+        first=r.issue(days,s,16100)[1]
+        other=r.issue(future,s,16100)[1]
+        for h in r.c.H:
+            assert first[h].shape==(5,len(s),17,3)
+            np.testing.assert_array_equal(first[h],other[h])
+            assert first[h].min()>=0 and first[h].sum(-1).max()<=1.+1.e-14
+>       assert (first[22][3]!=first[22][4]).any()
+E       assert np.False_
+E        +  where np.False_ = <built-in method any of numpy.ndarray object at 0x10b784870>()
+E        +    where <built-in method any of numpy.ndarray object at 0x10b784870> = array([[[0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        ...., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.]]]) != array([[[0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        ...., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.]]]).any
+
+tests/gl3v_gibrid/test_queue754.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue754.py::test_no_future - assert np.False_
+1 failed, 5 passed in 0.26s
