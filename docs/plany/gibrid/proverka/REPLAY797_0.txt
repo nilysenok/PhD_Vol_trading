@@ -1,0 +1,75 @@
+release797.py: OK
+core797.py: OK
+PREFREEZE797.txt: OK
+AUDIT797_0.txt: OK
+SYNTH797.txt: OK
+PRE797_0.txt: OK
+support797.csv: OK
+gate797.csv: OK
+READY796.txt: OK
+release796.py: OK
+ISSUE796_0.txt: OK
+contrasts796.csv: OK
+decision796.csv: OK
+effects796.csv: OK
+gate796.csv: OK
+groups796.csv: OK
+ledger796.csv: OK
+params796.csv: OK
+support796.csv: OK
+core797.py: OK
+pre797.py: OK
+THEORY797.md: OK
+test797.py: OK
+TEST797_0.txt: OK
+core795.py: OK
+run795.py: OK
+core746.py: OK
+core796.py: OK
+pre728.py: OK
+SYNTH795.txt: OK
+RUN795_0.txt: OK
+blocks795.csv: OK
+dates795.csv: OK
+detail795.csv: OK
+gate795.csv: OK
+SYNTH796.txt: OK
+PRE796_0.txt: OK
+support796.csv: OK
+gate796.csv: OK
+core795.py: OK
+run795.py: OK
+THEORY795.md: OK
+test795.py: OK
+TEST795_0.txt: OK
+core592.py: OK
+run592.py: OK
+source636.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1998 9efc6aaf23f41081ee056e68c520d6f618b3532ad55069f5b46911acd175491b
+effects 1728 52f56cbf56afc2d56e722429e406a9407eac574339ce42333722d353f32f3fd8
+params 29376 78b5e5a6ddbd2430bfa0dc35d533c676ea9aefeda72fd9d59eee8c5ed436b25a
+contrasts 162 d2915581fa257dfe86ab67d21637e68e693d43e6d96d739e854bf8556956fc7a
+groups 6808 b99f6694ea41b04f8a70de801df87a6d0f140114b20993c3a29adb5cab4e7c1c
+branch  h rule  wins  outer  names  passed
+ T2019  1  I_J     1      0      1       0
+ T2019  1  M_J     0      0      1       0
+ T2019  1  V_J     0      0      0       0
+ T2019  5  I_J     1      0      0       0
+ T2019  5  M_J     1      0      0       0
+ T2019  5  V_J     0      0      0       0
+ T2019 22  I_J     0      0      1       0
+ T2019 22  M_J     0      0      0       0
+ T2019 22  V_J     0      0      0       0
+  full  1  I_J     0      0      3       0
+  full  1  M_J     0      0      0       0
+  full  1  V_J     0      0      0       0
+  full  5  I_J     1      0      0       0
+  full  5  M_J     1      0      0       0
+  full  5  V_J     0      0      0       0
+  full 22  I_J     0      0      0       0
+  full 22  M_J     0      0      0       0
+  full 22  V_J     0      0      0       0
+decision 18 8967cc103b4b7e577de0beb529bd28a1cb32b33751357c50d6732174107c6363
+PASS 22794960 6698f7e29383b1fb41c35ebd9f920da946277a07f3e928e6eacea6514554f2fe

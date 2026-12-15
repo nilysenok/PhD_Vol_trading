@@ -1,0 +1,74 @@
+READY797.txt: OK
+release797.py: OK
+ISSUE797_0.txt: OK
+contrasts797.csv: OK
+decision797.csv: OK
+effects797.csv: OK
+gate797.csv: OK
+groups797.csv: OK
+ledger797.csv: OK
+params797.csv: OK
+support797.csv: OK
+status 0 22794960 25260115413f4c26c4a7e631b63f9badca674f2a20d424d8728fd5e08f72e5dc
+primary rotation 216 1.734723475976807e-18 4.19150548229974e-16
+same order 25260115413f4c26c4a7e631b63f9badca674f2a20d424d8728fd5e08f72e5dc
+identical matrix SHA 462
+release797.py: OK
+core797.py: OK
+PREFREEZE797.txt: OK
+AUDIT797_0.txt: OK
+SYNTH797.txt: OK
+PRE797_0.txt: OK
+support797.csv: OK
+gate797.csv: OK
+READY796.txt: OK
+release796.py: OK
+ISSUE796_0.txt: OK
+contrasts796.csv: OK
+decision796.csv: OK
+effects796.csv: OK
+gate796.csv: OK
+groups796.csv: OK
+ledger796.csv: OK
+params796.csv: OK
+support796.csv: OK
+core797.py: OK
+pre797.py: OK
+THEORY797.md: OK
+test797.py: OK
+TEST797_0.txt: OK
+core795.py: OK
+run795.py: OK
+core746.py: OK
+core796.py: OK
+pre728.py: OK
+SYNTH795.txt: OK
+RUN795_0.txt: OK
+blocks795.csv: OK
+dates795.csv: OK
+detail795.csv: OK
+gate795.csv: OK
+SYNTH796.txt: OK
+PRE796_0.txt: OK
+support796.csv: OK
+gate796.csv: OK
+core795.py: OK
+run795.py: OK
+THEORY795.md: OK
+test795.py: OK
+TEST795_0.txt: OK
+core592.py: OK
+run592.py: OK
+source636.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 2849370 max 3.3306690738754696e-16 2.546852603168224e-13 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1998 max 1.1102230246251565e-15 5.9274868158727746e-15 strict abs, rel each side [0 0 0]
+groups 6808 max 2.498001805406602e-16 2.038110152452345e-12 strict abs, rel each side [0 0 0]
+effects 1728 max 1.5508427875232655e-15 4.4714014283471384e-12 strict abs, rel each side [0 0 0]
+params 29376 max 9.931666439930634e-12 1533.6119818629672 strict abs, rel each side [0 0 0]
+contrasts 162 max 1.1102230246251565e-15 2.522915774859303e-09 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

@@ -1,0 +1,15 @@
+test_defect (test795.T) ... ok
+test_equal (test795.T) ... ok
+test_masks (test795.T) ... ok
+test_avail (test796.Joint) ... ok
+test_clock (test796.Joint) ... ok
+test_newton (test796.Joint) ... ok
+test_tied (test796.Joint) ... ok
+test_future (test797.Size) ... ok
+test_pair (test797.Size) ... ok
+test_turn (test797.Size) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.112s
+
+OK

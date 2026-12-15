@@ -1,0 +1,16 @@
+proverka/ledger797.csv 216
+loss 0.0
+mae 0.0
+rmse 0.0
+proverka/ledger797.csv 24
+loss 5.551115123125783e-17
+mae 5.421010862427522e-20
+rmse 1.0842021724855044e-19
+early_797/ledger.csv 216
+loss 0.0
+mae 0.0
+rmse 0.0
+early_797/ledger.csv 24
+loss 5.551115123125783e-17
+mae 5.421010862427522e-20
+rmse 1.0842021724855044e-19
