@@ -1,0 +1,22 @@
+{
+  "card_sha256": "d6403a6dcd777a6ff4e26f58e2fb79fa5371be3f36dea7bd9c0a399895c6ee96",
+  "card_commit": "988d7536f",
+  "branch": "gl3-v-gibrid",
+  "files": {
+    "summary.csv": "12eb61a6e54b9394b67473eb9284ba4b70174085d8595d121c0ede0c0b45d17b",
+    "audit.py": "f3afc023148eef545349ce061ef22356e03007089cbd06e2e157187467b7aad0",
+    "CHECK.txt": "614860c9b32a7264b10533c906b1549c62099db596f51636288ef28ce77583d5",
+    "TEST_INITIAL.txt": "9b00258399b9ce0417ff62b697d538d08e1e2cc480a0d55feeaf42892ed61606",
+    "VERDIKT.md": "5da5e4ed6b32b1e9950691e3e7b0174f10f0d18b293061e5891993cb9c4af65d",
+    "issues.csv": "929de905b9fb37d1de105f318d560c500d220d4e82c5c5db160ce7aa9d15656e",
+    "test_audit.py": "e73085bd785641a593dbb2fa007c1b92b969c979dbc2a93a049b19ffa2a14847",
+    "COMPARE.txt": "8752464c5a126a64f35c2f16f8622cc7b673e397a479aec867397ed1626865d9",
+    "prefix.csv": "2fd3dc125b2f6532ed5d4850d920e2fbb3362c31f0426a4e097b513287fd07d8",
+    "TEST.txt": "549ca11e4fe3df25ea1c34a3bac944e6e63975250497b6adc3e172fa62165968",
+    "compare.py": "e6ff649fcbf21704ffaea6cde32d21f9c481df630dbac9ce6074910077f44c44",
+    "sources.csv": "21928e774010f506e9a95471942887a2468cdcc89c22a3fbda1da9763c376280"
+  },
+  "raw_whole_file_hashes": false,
+  "new_forecasts": 0,
+  "loss_openings": 0
+}

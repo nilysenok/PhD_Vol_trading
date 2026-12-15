@@ -2,3 +2,6 @@ A558 independently reconstructed 2016-12-31
 A558 independently reconstructed 2018-12-31
 A558 independently reconstructed 2019-12-31
 A558 independently reconstructed 2025-12-31
+A558 independently reconstructed 2026-02-03
+FAILURE_COUNTS {'absent': 0, 'extra': 0, 'err_rv': 0, 'err_jump': 0, 'err_i': 0, 'err_add': 0, 'nonfinite': 0, 'negative': 0, 'above': 0, 'zero_err': 0, 'err_bv': 0}
+PASS85 combinations,68 exact prefix comparisons; BV present True no forecasting/QLIKE/statistical tests
