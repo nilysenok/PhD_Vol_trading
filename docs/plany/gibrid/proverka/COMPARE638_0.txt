@@ -1,0 +1,11 @@
+support 48 480 PASS
+coverage_diag 204 1224 PASS
+      block   h ticker  total  grid  peak  direct  both  active
+107  2015Q3   1   LSRG     65    40    17       8     0       0
+124  2015Q3   5   LSRG     61    38    17       8     0       0
+141  2015Q3  22   LSRG     44    24     9       4     0       0
+    total  grid  peak  direct  both  active
+h                                          
+1    4172  4052  3848    3803  3759    3759
+5    3900  3793  3601    3556  3514    3514
+22   2744  2661  2532    2498  2465    2465

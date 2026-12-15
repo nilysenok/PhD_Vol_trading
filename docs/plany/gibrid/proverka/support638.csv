@@ -1,0 +1,13 @@
+train,lowest,current,feedback,history,minimum,names,local,second,branch,block,h,dates,rows,pairs,transitions,ready,active
+0,0,26,False,0,44,17,17,True,full,2015Q1,1,54,916,53,47,46,True
+57,26,16,True,46,59,17,17,True,full,2015Q2,1,100,1698,100,60,59,True
+117,45,0,False,105,64,17,17,True,full,2015Q3,1,159,2701,160,65,64,True
+182,45,5,True,169,62,17,17,True,full,2015Q4,1,223,3789,225,63,62,True
+0,0,22,False,0,36,17,17,True,full,2015Q1,5,54,912,53,47,42,True
+53,22,15,True,42,55,17,17,True,full,2015Q2,5,96,1626,100,60,55,True
+109,41,0,False,97,60,17,17,True,full,2015Q3,5,151,2561,160,65,60,True
+170,41,5,True,157,58,17,17,True,full,2015Q4,5,211,3581,225,63,58,True
+0,0,11,False,0,2,17,17,True,full,2015Q1,22,39,655,53,47,25,True
+36,11,6,True,25,38,17,17,True,full,2015Q2,22,64,1080,100,60,38,True
+75,29,0,False,63,43,17,17,True,full,2015Q3,22,102,1726,160,65,43,True
+119,29,4,True,106,41,17,17,True,full,2015Q4,22,145,2457,225,63,41,True

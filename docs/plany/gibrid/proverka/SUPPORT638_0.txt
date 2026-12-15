@@ -1,0 +1,9 @@
+support full 1 4 4 2 4
+support full 5 4 4 2 4
+support full 22 4 4 2 4
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run638.py", line 100, in precheck
+    if failure:raise ValueError('unsupported')
+ValueError: unsupported
+insufficient [('full', 1, np.int64(2)), ('full', 5, np.int64(2)), ('full', 22, np.int64(2))]
