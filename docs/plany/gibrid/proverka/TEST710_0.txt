@@ -1,0 +1,51 @@
+test_both (test709.K712) ... ok
+test_exact (test709.K712) ... ok
+test_both (__main__.K713) ... ok
+test_pair (__main__.K713) ... FAIL
+test_sign (__main__.K713) ... ok
+test_branch (test639.Slots) ... ok
+test_cold (test639.Slots) ... ok
+test_dates (test639.Slots) ... ok
+test_formula (test639.Slots) ... ok
+test_future (test639.Slots) ... ok
+test_invariance (test639.Slots) ... ok
+test_kkt (test639.Slots) ... ok
+test_mask (test639.Slots) ... ok
+test_rank (test639.Slots) ... ok
+test_reverse (test639.Slots) ... ok
+test_zero (test639.Slots) ... ok
+test_calendar (test708.Tests) ... ok
+test_gate (test708.Tests) ... ok
+test_limit (test708.Tests) ... ok
+test_path (test708.Tests) ... ok
+test_visibility (test708.Tests) ... ok
+
+======================================================================
+FAIL: test_pair (__main__.K713)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test710.py", line 33, in test_pair
+    np.testing.assert_equal(c,a);np.testing.assert_allclose(x,b,atol=1.e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-14
+
+Mismatched elements: 11 / 45 (24.4%)
+Max absolute difference among violations: 0.07707792
+Max relative difference among violations: 4.30697785
+ ACTUAL: array([[-0.115698,  0.069465,  0.027243,  0.      , -0.001252,  0.      ,
+         0.107589,  0.085689,  0.155359],
+       [-0.011202, -0.019189, -0.04789 ,  0.048395, -0.008756,  0.048395,...
+ DESIRED: array([[-0.115698,  0.028172,  0.027243,  0.      , -0.001252,  0.      ,
+         0.107589,  0.088979,  0.155359],
+       [-0.011202, -0.003616, -0.04789 ,  0.048395, -0.024711,  0.048395,...
+
+----------------------------------------------------------------------
+Ran 21 tests in 3.251s
+
+FAILED (failures=1)
