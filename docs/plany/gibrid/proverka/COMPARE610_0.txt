@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/base610.py", line 47, in compare
+    print('exit',check.returncode,'length',len(check.stdout),'digest',hashlib.sha256(check.stdout).hexdigest(),flush=True)
+NameError: name 'hashlib' is not defined
+prior primary SHA same 108 of 108

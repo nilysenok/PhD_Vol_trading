@@ -1,0 +1,36 @@
+dates rows 4914 fields 14742 cumulative errors 0
+norm limits 9.993503439910373e-13 9.687221457244344e-12
+params b0 972 max 4.27158308724529e-14 fail 0
+params b1 972 max 9.270362255620057e-14 fail 0
+params b2 972 max 4.496403249731884e-14 fail 0
+params b3 972 max 9.781064846947629e-14 fail 0
+params b4 972 max 4.1418257712422246e-14 fail 0
+params b5 972 max 3.232136780439987e-14 fail 0
+params rows 972 fields 10692 cumulative errors 0
+counts rows 16524 fields 33048 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 160
+groups dq 3680 max 3.0253577421035516e-15 fail 0
+groups rows 3680 fields 7360 cumulative errors 0
+nonpositive maximum over nonempty dates
+   branch   block   h signal    best_s
+12   full  2015Q2   5     PR -0.000195
+16   full  2015Q2  22     DR -0.000012
+17   full  2015Q2  22     HR -0.000050
+57  T2019  2015Q2   5     PR -0.000195
+61  T2019  2015Q2  22     DR -0.000012
+62  T2019  2015Q2  22     HR -0.000050
+gains gain 162 max 1.5557000132560006e-14 fail 0
+gains linear 162 max 2.0261570199409107e-14 fail 0
+gains logpart 162 max 3.577693696854567e-14 fail 0
+gains pos 162 max 3.524958103184872e-15 fail 0
+gains neg 162 max 1.8721135752741702e-14 fail 0
+gains best_s 162 max 6.739400704169896e-16 fail 0
+gains best_v 162 max 6.74807432154978e-16 fail 0
+gains cost 162 max 1.7832957333041577e-14 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 1080 max 1.9373391779708982e-14 fail 0
+ledger rmse 1080 max 8.890457814381136e-17 fail 0
+ledger mae 1080 max 8.044780119842443e-17 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
+PASS

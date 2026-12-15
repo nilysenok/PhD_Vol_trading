@@ -1,0 +1,10 @@
+test_decode (__main__.Ordered) ... ok
+test_grid (__main__.Ordered) ... ok
+test_ir (__main__.Ordered) ... ok
+test_pairs (__main__.Ordered) ... ok
+test_scenario (__main__.Ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.517s
+
+OK

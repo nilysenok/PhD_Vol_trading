@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/feature610.py", line 8, in <module>
+    digest=hashlib.sha256(check.stdout).hexdigest();length=len(check.stdout)
+NameError: name 'hashlib' is not defined
