@@ -1,0 +1,40 @@
+FF..........................                                             [100%]
+=================================== FAILURES ===================================
+______________ test_common_target_requires_s_and_u_and_all_names _______________
+
+    def test_common_target_requires_s_and_u_and_all_names():
+        cells=sample(6);z=pd.concat([g.reset_index() for _,g in cells],ignore_index=True)
+        assert len(m.make_panel(z,NAMES))==6
+        missing=z.drop(index=0);assert len(m.make_panel(missing,NAMES))==5
+        changed=z.copy();changed.loc[0,'date']+=pd.Timedelta(days=1)
+>       assert len(m.make_panel(changed,NAMES))==5
+
+docs/plany/gibrid/proverka/test_krug577.py:25:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+z =     ticker       date feature_source  h  ... x5     dfrac     afrac  cover
+0      n00 2015-02-01     2015-01-30  1  .....82  0.293014    0.8
+101    n16 2015-02-05     2015-02-04  1  ...  1  0.375982  0.293014    0.8
+
+[102 rows x 12 columns]
+names = ('n00', 'n01', 'n02', 'n03', 'n04', 'n05', ...)
+
+    def make_panel(z,names=TICKERS):
+>       assert not z.duplicated(['ticker','date','h']).any()
+E       AssertionError
+
+docs/plany/gibrid/proverka/krug577.py:123: AssertionError
+________________ test_gap_is_u_not_s_and_21_vs_22_second_dates _________________
+
+    def test_gap_is_u_not_s_and_21_vs_22_second_dates():
+        for L,live,nsecond in [(47,False,21),(48,True,22)]:
+            cells=sample(L,lag=2);v=m.procedure(cells,True,NAMES)
+            q=v[5,'P',NAMES[0]]
+>           assert q['beta'][2]==nsecond and q['live']==live
+E           assert (np.float64(22.0) == 21)
+
+docs/plany/gibrid/proverka/test_krug577.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/proverka/test_krug577.py::test_common_target_requires_s_and_u_and_all_names
+FAILED docs/plany/gibrid/proverka/test_krug577.py::test_gap_is_u_not_s_and_21_vs_22_second_dates
+2 failed, 26 passed in 1.14s

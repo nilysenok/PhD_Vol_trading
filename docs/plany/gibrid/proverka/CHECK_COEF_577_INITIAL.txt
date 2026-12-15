@@ -1,0 +1,2 @@
+COEF 20655 45 max component 1.5210055437364645e-14 strict exceedances 0 own max residual 0.0
+PASS577 exact L/half/gap/regime counts; shared metadata; centered exposures/updates; common cap; V=F

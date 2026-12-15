@@ -1,0 +1,1 @@
+PASS577 ANALIZ all registered counts/early slopes/deltas/groups/DM numbers and limits;sha256 52695f010fe89926c3ba63310cf09151f95a01e8d8699e7bc68f8054fa4cb3c6
