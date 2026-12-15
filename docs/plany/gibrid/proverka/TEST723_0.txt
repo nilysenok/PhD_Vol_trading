@@ -1,0 +1,10 @@
+test_aggregate (__main__.Crossing) ... ok
+test_both (__main__.Crossing) ... ok
+test_equal (__main__.Crossing) ... ok
+test_scale (__main__.Crossing) ... ok
+test_ties (__main__.Crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.148s
+
+OK
