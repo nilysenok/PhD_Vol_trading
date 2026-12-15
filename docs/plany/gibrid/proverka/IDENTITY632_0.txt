@@ -1,0 +1,189 @@
+support full 1 4 4 3 4
+support full 5 4 4 3 4
+support full 22 4 4 3 4
+support T2019 1 12 12 11 12
+support T2019 5 12 12 11 12
+support T2019 22 12 12 11 12
+Physical dates 96 failed support []
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+support full 1 4 4 3 4
+support full 5 4 4 3 4
+support full 22 4 4 3 4
+support T2019 1 12 12 11 12
+support T2019 5 12 12 11 12
+support T2019 22 12 12 11 12
+Physical dates 96 failed support []
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+{'branch': 'full', 'block': '2015Q1'} 1 MZ MR 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 1 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 1 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 5 MZ MR 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 5 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 5 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 22 MZ MR 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 22 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q1'} 22 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q2'} 1 MZ MR 1.0842021724855044e-19 2.1778390822191383e-06
+{'branch': 'full', 'block': '2015Q2'} 1 IZ IE 5.421010862427522e-20 1.376855649649517e-06
+{'branch': 'full', 'block': '2015Q2'} 1 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q2'} 5 MZ MR 4.336808689942018e-19 3.713602357871764e-06
+{'branch': 'full', 'block': '2015Q2'} 5 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q2'} 5 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q2'} 22 MZ MR 2.168404344971009e-19 3.102321534122728e-06
+{'branch': 'full', 'block': '2015Q2'} 22 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q2'} 22 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 1 MZ MR 2.168404344971009e-19 2.6263163805026817e-06
+{'branch': 'full', 'block': '2015Q3'} 1 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 1 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 5 MZ MR 5.421010862427522e-20 1.62102898782027e-06
+{'branch': 'full', 'block': '2015Q3'} 5 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 5 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 22 MZ MR 2.168404344971009e-19 2.3167684657300626e-06
+{'branch': 'full', 'block': '2015Q3'} 22 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q3'} 22 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q4'} 1 MZ MR 4.336808689942018e-19 3.2941197090314484e-06
+{'branch': 'full', 'block': '2015Q4'} 1 IZ IE 4.336808689942018e-19 1.6383499139254535e-06
+{'branch': 'full', 'block': '2015Q4'} 1 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q4'} 5 MZ MR 2.168404344971009e-19 2.6809555471755828e-06
+{'branch': 'full', 'block': '2015Q4'} 5 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q4'} 5 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2015Q4'} 22 MZ MR 2.168404344971009e-19 1.972807402364049e-06
+{'branch': 'full', 'block': '2015Q4'} 22 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2015Q4'} 22 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2016'} 1 MZ MR 2.168404344971009e-19 3.370921468476624e-06
+{'branch': 'full', 'block': '2016'} 1 IZ IE 0.0 0.0
+{'branch': 'full', 'block': '2016'} 1 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2016'} 5 MZ MR 4.336808689942018e-19 2.989508258667786e-06
+{'branch': 'full', 'block': '2016'} 5 IZ IE 2.168404344971009e-19 3.028353993488635e-06
+{'branch': 'full', 'block': '2016'} 5 BZ BR 0.0 0.0
+{'branch': 'full', 'block': '2016'} 22 MZ MR 2.168404344971009e-19 2.441059956103561e-06
+{'branch': 'full', 'block': '2016'} 22 IZ IE 1.0842021724855044e-19 1.7530557884696318e-06
+{'branch': 'full', 'block': '2016'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 1 MZ MR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 5 MZ MR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 22 MZ MR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q1'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q2'} 1 MZ MR 1.0842021724855044e-19 2.1778390822191383e-06
+{'branch': 'T2019', 'block': '2015Q2'} 1 IZ IE 5.421010862427522e-20 1.376855649649517e-06
+{'branch': 'T2019', 'block': '2015Q2'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q2'} 5 MZ MR 4.336808689942018e-19 3.713602357871764e-06
+{'branch': 'T2019', 'block': '2015Q2'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q2'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q2'} 22 MZ MR 2.168404344971009e-19 3.102321534122728e-06
+{'branch': 'T2019', 'block': '2015Q2'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q2'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 1 MZ MR 2.168404344971009e-19 2.6263163805026817e-06
+{'branch': 'T2019', 'block': '2015Q3'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 5 MZ MR 5.421010862427522e-20 1.62102898782027e-06
+{'branch': 'T2019', 'block': '2015Q3'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 22 MZ MR 2.168404344971009e-19 2.3167684657300626e-06
+{'branch': 'T2019', 'block': '2015Q3'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q3'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q4'} 1 MZ MR 4.336808689942018e-19 3.2941197090314484e-06
+{'branch': 'T2019', 'block': '2015Q4'} 1 IZ IE 4.336808689942018e-19 1.6383499139254535e-06
+{'branch': 'T2019', 'block': '2015Q4'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q4'} 5 MZ MR 2.168404344971009e-19 2.6809555471755828e-06
+{'branch': 'T2019', 'block': '2015Q4'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q4'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q4'} 22 MZ MR 2.168404344971009e-19 1.972807402364049e-06
+{'branch': 'T2019', 'block': '2015Q4'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2015Q4'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q1'} 1 MZ MR 2.168404344971009e-19 3.1311813355436075e-06
+{'branch': 'T2019', 'block': '2016Q1'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q1'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q1'} 5 MZ MR 2.168404344971009e-19 2.5876627376342215e-06
+{'branch': 'T2019', 'block': '2016Q1'} 5 IZ IE 2.168404344971009e-19 3.028353993488635e-06
+{'branch': 'T2019', 'block': '2016Q1'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q1'} 22 MZ MR 2.168404344971009e-19 2.441059956103561e-06
+{'branch': 'T2019', 'block': '2016Q1'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q1'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q2'} 1 MZ MR 2.168404344971009e-19 3.265062305012713e-06
+{'branch': 'T2019', 'block': '2016Q2'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q2'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q2'} 5 MZ MR 1.0842021724855044e-19 2.947938509332921e-06
+{'branch': 'T2019', 'block': '2016Q2'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q2'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q2'} 22 MZ MR 2.168404344971009e-19 2.4403598937839883e-06
+{'branch': 'T2019', 'block': '2016Q2'} 22 IZ IE 1.0842021724855044e-19 1.454964648096626e-06
+{'branch': 'T2019', 'block': '2016Q2'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q3'} 1 MZ MR 2.168404344971009e-19 3.0831741540305364e-06
+{'branch': 'T2019', 'block': '2016Q3'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q3'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q3'} 5 MZ MR 2.168404344971009e-19 2.571824049320575e-06
+{'branch': 'T2019', 'block': '2016Q3'} 5 IZ IE 5.421010862427522e-20 9.474557091175122e-07
+{'branch': 'T2019', 'block': '2016Q3'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q3'} 22 MZ MR 2.168404344971009e-19 2.8318856573162003e-06
+{'branch': 'T2019', 'block': '2016Q3'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q3'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q4'} 1 MZ MR 4.336808689942018e-19 2.6256270927978427e-06
+{'branch': 'T2019', 'block': '2016Q4'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q4'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q4'} 5 MZ MR 2.168404344971009e-19 1.937151444400511e-06
+{'branch': 'T2019', 'block': '2016Q4'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q4'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2016Q4'} 22 MZ MR 2.168404344971009e-19 2.838687092095332e-06
+{'branch': 'T2019', 'block': '2016Q4'} 22 IZ IE 2.710505431213761e-20 8.693215111129405e-07
+{'branch': 'T2019', 'block': '2016Q4'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q1'} 1 MZ MR 2.168404344971009e-19 2.7209564501195067e-06
+{'branch': 'T2019', 'block': '2017Q1'} 1 IZ IE 1.0842021724855044e-19 1.251877952483191e-06
+{'branch': 'T2019', 'block': '2017Q1'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q1'} 5 MZ MR 5.421010862427522e-20 1.1306998974807422e-06
+{'branch': 'T2019', 'block': '2017Q1'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q1'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q1'} 22 MZ MR 1.0842021724855044e-19 2.0680559325288463e-06
+{'branch': 'T2019', 'block': '2017Q1'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q1'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q2'} 1 MZ MR 4.336808689942018e-19 2.97412077096465e-06
+{'branch': 'T2019', 'block': '2017Q2'} 1 IZ IE 5.421010862427522e-20 1.6831861885659429e-06
+{'branch': 'T2019', 'block': '2017Q2'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q2'} 5 MZ MR 1.0842021724855044e-19 2.1126232526335154e-06
+{'branch': 'T2019', 'block': '2017Q2'} 5 IZ IE 5.421010862427522e-20 1.01525924131473e-06
+{'branch': 'T2019', 'block': '2017Q2'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q2'} 22 MZ MR 4.336808689942018e-19 3.0570584420922408e-06
+{'branch': 'T2019', 'block': '2017Q2'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q2'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q3'} 1 MZ MR 2.168404344971009e-19 2.560271759537349e-06
+{'branch': 'T2019', 'block': '2017Q3'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q3'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q3'} 5 MZ MR 2.168404344971009e-19 2.019624812417602e-06
+{'branch': 'T2019', 'block': '2017Q3'} 5 IZ IE 1.0842021724855044e-19 1.6974861651269041e-06
+{'branch': 'T2019', 'block': '2017Q3'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q3'} 22 MZ MR 4.336808689942018e-19 3.293661304022168e-06
+{'branch': 'T2019', 'block': '2017Q3'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q3'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 1 MZ MR 1.0842021724855044e-19 1.7488808473137867e-06
+{'branch': 'T2019', 'block': '2017Q4'} 1 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 5 MZ MR 5.421010862427522e-20 1.5095123652651918e-06
+{'branch': 'T2019', 'block': '2017Q4'} 5 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 22 MZ MR 2.168404344971009e-19 2.685180890570235e-06
+{'branch': 'T2019', 'block': '2017Q4'} 22 IZ IE 0.0 0.0
+{'branch': 'T2019', 'block': '2017Q4'} 22 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2018'} 1 MZ MR 2.168404344971009e-19 2.8228430457388817e-06
+{'branch': 'T2019', 'block': '2018'} 1 IZ IE 2.168404344971009e-19 1.922490438700099e-06
+{'branch': 'T2019', 'block': '2018'} 1 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2018'} 5 MZ MR 2.168404344971009e-19 3.1138639162648176e-06
+{'branch': 'T2019', 'block': '2018'} 5 IZ IE 1.0842021724855044e-19 1.892021643583456e-06
+{'branch': 'T2019', 'block': '2018'} 5 BZ BR 0.0 0.0
+{'branch': 'T2019', 'block': '2018'} 22 MZ MR 2.168404344971009e-19 2.8468910888253507e-06
+{'branch': 'T2019', 'block': '2018'} 22 IZ IE 5.421010862427522e-20 1.5884816636976568e-06
+{'branch': 'T2019', 'block': '2018'} 22 BZ BR 0.0 0.0
+PASS Z 162 231030 4.336808689942018e-19 3.713602357871764e-06
