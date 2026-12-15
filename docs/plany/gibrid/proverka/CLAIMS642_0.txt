@@ -1,0 +1,51 @@
+efa2285955c4c1bde873b7036baa45d9ab6db4b6b9c3d9aa2c32220f961b1968
+rule              FR         PR          RR
+block h                                    
+2016  1    38.718094   3.765758   30.542561
+      5    58.997512  14.805583   42.163804
+      22  129.590416  80.159443  133.191606
+2018  1    -3.158673 -22.541675   -6.857132
+      5    -5.511717   2.595235   -5.322021
+      22  -13.827796 -11.279182  -16.062410
+check rule              FR         PR          RR
+block h                                    
+2016  1    38.718094   3.765758   30.542561
+      5    58.997512  14.805583   42.163804
+      22  129.590416  80.159443  133.191606
+2018  1    -3.158673 -22.541675   -6.857132
+      5    -5.511717   2.595235   -5.322021
+      22  -13.827796 -11.279182  -16.062410 [[38.72, 3.77, 30.54], [59, 14.81, 42.16], [129.59, 80.16, 133.19], [-3.16, -22.54, -6.86], [-5.51, 2.6, -5.32], [-13.83, -11.28, -16.06]]
+span 102 3.3306690738754696e-16 0.0
+span 102 3.3306690738754696e-16 0.0
+check        actual  expected     brier    static
+252  0.864962  0.910734  0.118797  0.118388
+258  0.767008  0.897685  0.195722  0.194678
+264  0.818414  0.934438  0.161652  0.160275
+954  0.904158  0.901063  0.086715  0.086737
+960  0.848884  0.844692  0.128273  0.128300
+966  0.897819  0.884334  0.091841  0.091932 [[0.864962, 0.910734, 0.118797, 0.118388], [0.767008, 0.897685, 0.195722, 0.194678], [0.818414, 0.934438, 0.161652, 0.160275], [0.904158, 0.901063, 0.086715, 0.086737], [0.848884, 0.844692, 0.128273, 0.1283], [0.89782, 0.884334, 0.091841, 0.091932]]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims642.py", line 30, in <module>
+    check(cal[['actual','expected','brier','static']],[[.864962,.910734,.118797,.118388],[.767008,.897685,.195722,.194678],[.818414,.934438,.161652,.160275],[.904158,.901063,.086715,.086737],[.848884,.844692,.128273,.1283],[.897820,.884334,.091841,.091932]],6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims642.py", line 8, in check
+    np.testing.assert_array_equal(np.around(np.asarray(x),d),target)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 24 (4.17%)
+Max absolute difference among violations: 1.e-06
+Max relative difference among violations: 1.113809e-06
+ ACTUAL: array([[0.864962, 0.910734, 0.118797, 0.118388],
+       [0.767008, 0.897685, 0.195722, 0.194678],
+       [0.818414, 0.934438, 0.161652, 0.160275],...
+ DESIRED: array([[0.864962, 0.910734, 0.118797, 0.118388],
+       [0.767008, 0.897685, 0.195722, 0.194678],
+       [0.818414, 0.934438, 0.161652, 0.160275],...

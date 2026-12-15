@@ -1,0 +1,48 @@
+counts rows 16524 fields 16524 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 6.245004513516506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 4.5685569043107943e-17 fail 0
+gains linear 972 max 1.0760706561918632e-16 fail 0
+gains logpart 972 max 8.397145825900232e-17 fail 0
+gains pos 972 max 4.716279450311944e-17 fail 0
+gains neg 972 max 3.6361430359732605e-17 fail 0
+gains best_s 972 max 1.5429552167184335e-17 fail 0
+gains best_v 972 max 1.543632843076237e-17 fail 0
+gains cost 972 max 2.2754693095039524e-17 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.996003610813204e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+probability brier 972 max 5.551115123125783e-17 fail 0
+probability static 972 max 5.551115123125783e-17 fail 0
+probability brier_u 972 max 3.469446951953614e-18 fail 0
+probability static_u 972 max 1.3552527156068805e-20 fail 0
+probability actual 972 max 2.220446049250313e-16 fail 0
+probability expected 972 max 4.440892098500626e-16 fail 0
+probability rows 972 fields 7776 cumulative errors 0
+decomposition mean_b 162 max 6.274820073259857e-17 fail 0
+decomposition within_date 162 max 2.2609003428111785e-17 fail 0
+decomposition between_date 162 max 5.112445454998414e-18 fail 0
+decomposition level 162 max 1.6588293239028218e-17 fail 0
+decomposition sorting 162 max 2.2798738808296748e-17 fail 0
+decomposition cost 162 max 2.1175823681357508e-19 fail 0
+decomposition between 162 max 1.7060937623596117e-17 fail 0
+decomposition within 162 max 1.1813859812917752e-17 fail 0
+decomposition gain 162 max 4.809791887688819e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+support rows 144 fields 1872 cumulative errors 0
+dates rows 25670 fields 385050 cumulative errors 0
+params lo 16524 max 1.1102230246251565e-16 fail 0
+params hi 16524 max 1.1102230246251565e-16 fail 0
+params mu0 16524 max 1.6653345369377348e-15 fail 0
+params mu1 16524 max 1.7763568394002505e-15 fail 0
+params muu 16524 max 2.220446049250313e-16 fail 0
+params pi0 16524 max 0.0 fail 0
+params pi1 16524 max 0.0 fail 0
+params piu 16524 max 0.0 fail 0
+params rows 16524 fields 214812 cumulative errors 0
+active 126 probabilities 16524
+PASS

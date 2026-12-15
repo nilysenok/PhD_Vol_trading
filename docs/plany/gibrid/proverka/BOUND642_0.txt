@@ -1,0 +1,6 @@
+identities [np.float64(1.0028870095490916e-18), np.float64(1.0842021724855044e-19), np.float64(8.666461576774062e-20)]
+bounds PASS
+identities [np.float64(2.5370330836160804e-17), np.float64(1.1434944787933055e-19), np.float64(6.430378618062838e-20)]
+bounds PASS
+support repeat
+PASS

@@ -1,0 +1,7 @@
+support full 1 4 4 3 3 3 4
+support full 5 4 4 3 3 3 4
+support full 22 4 4 3 3 3 4
+support T2019 1 12 12 11 11 11 12
+support T2019 5 12 12 11 11 11 12
+support T2019 22 12 12 11 11 11 12
+insufficient []
