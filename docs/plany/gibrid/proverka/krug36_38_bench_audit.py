@@ -7,6 +7,22 @@ import pandas as pd
 spec=importlib.util.spec_from_file_location('a36',Path(__file__).with_name('krug36.py'))
 a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
 UP=Path('/Users/nilysenok/Developer')
+spec588=importlib.util.spec_from_file_location('independent_compact588_bench',Path(__file__).with_name('compact588.py'))
+compact588=importlib.util.module_from_spec(spec588);spec588.loader.exec_module(compact588)
+
+
+def forecast_panels(n,h,root):
+    if n>=588:
+        for key in ('P22','P5','P63'):
+            path=compact588.DATA/f'krug_{n}'/f'H{n}_{key}_full_h{h}.parquet'
+            name=f'H{n}_{key}'
+            columns=['ticker','date','tp','rv',name]
+            yield path,compact588.read_registered(path,columns=columns),name
+    else:
+        paths=sorted(root.glob(f'H{n}*_full_h{h}.parquet'))
+        for path in paths:
+            p=pd.read_parquet(path);name=next(c for c in p if c.startswith(f'H{n}'))
+            yield path,p,name
 
 
 def loss_pvalue(g,name,h):
@@ -23,9 +39,7 @@ def audit(n):
     table=pd.read_csv(Path('docs/plany/gibrid')/f'krug_{n}'/'DM_BENCHMARKS.csv')
     computed=[]
     for h in (1,5,22):
-        paths=sorted(root.glob(f'H{n}*_full_h{h}.parquet'))
-        for path in paths:
-            p=pd.read_parquet(path);name=next(c for c in p if c.startswith(f'H{n}'))
+        for path,p,name in forecast_panels(n,h,root):
             hj=a.load('full',h)[['ticker','date','tp','rv','B']].rename(columns={'B':'base'})
             lgpath=UP/'PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady'/f'LGBM_NH_full_h{h}{"k1" if h==22 else ""}.parquet'
             xgpath=UP/'PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026'/f'XGB_X026_h{h}.parquet'

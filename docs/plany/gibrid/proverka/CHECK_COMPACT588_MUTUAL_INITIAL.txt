@@ -1,0 +1,19 @@
+PASS source fixture 588 full 1 P22 4 2ea9a4b00536745c7a53d68b10f0e1598c92fd69f2e39e960355e18b2466280d
+PASS source fixture 588 full 1 P5 4 44461ffe5fb660bf5ea413b2ae500b24de98cf56ae8edba08c404e0fabdcc36b
+PASS source fixture 588 full 1 P63 4 95bb26049443514b467b3d3fae961c960019639b79253340bcaee6f6efee1f66
+PASS source fixture 588 T2019 22 P22 4 07a35e97f0e3c552e60cf77627fcf9ee2f6fc8a836a1bb181fd7cf03c8eca0de
+PASS source fixture 588 T2019 22 P5 4 4db9d1e710355d4552d04fc5c7a462d703f1af64b16c2e0a4727e010645ca24b
+PASS source fixture 588 T2019 22 P63 4 deb863046fa3a7951286ae393fb8c0471e5fd5be3d26eca2be9fe334918267f6
+PASS source fixture 588 extended 5 P22 4 feceee640ab991e54a1a0b234728b5b7f4cb990a9c9ef0a8df13079d30bfc945
+PASS source fixture 588 extended 5 P5 4 a4b5a3e7fc464ccafdb3d0131014b32cd23bb617f86ae15daac1ae3e84454a7c
+PASS source fixture 588 extended 5 P63 4 8dec60aa9b8ed085585d4ef0bfe1ec908b72983737e1459cfc042ce17ea2d298
+PASS source fixture 589 full 1 P22 4 5ccee01568dc1d534c84202007615b91ec60cbb44ee5810ad77b89b147752985
+PASS source fixture 589 full 1 P5 4 3f35f4252a23ad37280a3d7c21060feef2fd40ad792efadd44cf694d064dd3d0
+PASS source fixture 589 full 1 P63 4 b41a796d1d15e045ccf516a22b645bf74ddc974d91af7654f2827b99613895b3
+PASS source fixture 589 T2019 22 P22 4 56bf3eb6b48ed0871755c8055a32eddee0b6a6fd7ad21116969021e92f442721
+PASS source fixture 589 T2019 22 P5 4 1375cfcba5dd0971d39ba37c8abd6ff87dd86d7a1f467a0471938947bd985f31
+PASS source fixture 589 T2019 22 P63 4 d0b1306165925a998056893bf35d92d5a806e96feb860273516fe9480a11bd37
+PASS source fixture 589 extended 5 P22 4 ad9cfeec903051500002819a2f38213e0573493d875f1dbcd9429bd0b8228e0f
+PASS source fixture 589 extended 5 P5 4 c3ef39afd9c0c3896a3f02c294d3137dff76c11cb430a7437bc51008f76b460c
+PASS source fixture 589 extended 5 P63 4 b5c8ce105403e0b3025d8e9c0d5290e67c3bab0f1792563cba9b6e15e20571dd
+PASS all source synthetic fixtures:18 panels, both versions, only synthetic

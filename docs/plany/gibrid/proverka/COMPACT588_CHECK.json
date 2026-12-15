@@ -1,0 +1,9 @@
+{
+  "code_sha256": "26d2b7f8d7c6557ce231a66ed376d2eb1340d0403033b09631617b583fbdb674",
+  "tests_sha256": "2ee38a6ce300e147c312759b2024aa2ba6548ae5c7e0fe6a19831b694db3c48b",
+  "benchmark_sha256": "57db6de6cbbe5f2f759182c3d0478369a32bf284862e0362fe2b9de4954f94c3",
+  "frozen_synthetic_sha256": "f73591ad65b3f414394ce90cba0722ba6ae25420b48a157031df4a5b5b7bff9d",
+  "real_data_read": false,
+  "mutual_A_panels": 18,
+  "mutual_B_panels": 9
+}
