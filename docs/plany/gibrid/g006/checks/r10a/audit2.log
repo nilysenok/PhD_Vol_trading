@@ -1,0 +1,25 @@
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+availability, masked gaps, zeros, support, physical truncation, personal time PASS
+maturity, S22, ties, opposites, placebo, permutation PASS
+M17 unequal axes, tied loss and decomposition PASS
+S01_RV_P000 2, BARS_S02_P000 34 verified
+cells 11934 requests 76950 ledger 1200
+ h hyp  branch  names  wins  lower  within  accept
+ 1   A    2016      0     0  False   False   False
+ 1   A    2018      0     2  False   False   False
+ 1   B    2016      0     0  False    True   False
+ 1   B    2018      0     1  False   False   False
+ 1   C    2016      0     0   True   False   False
+ 1   C    2018      1     2   True   False   False
+ 5   A    2016      0     0  False   False   False
+ 5   A    2018      0     1  False   False   False
+ 5   B    2016      0     0  False   False   False
+ 5   B    2018      0     0  False   False   False
+ 5   C    2016      0     1  False   False   False
+ 5   C    2018      0     3  False   False   False
+22   A    2016      0     0  False   False   False
+22   A    2018      0     0  False   False   False
+22   B    2016      0     0  False   False   False
+22   B    2018      0     0  False   False   False
+22   C    2016      0     1  False   False   False
+22   C    2018      2     3  False   False   False

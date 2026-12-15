@@ -1,0 +1,21 @@
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+forecast.parquet forecast.parquet
+76950 rows 25 fields
+cells.parquet params.csv
+11934 rows 10 fields
+SHA.csv input_SHA.csv
+36 rows 2 fields
+first.csv first_available.csv
+34 rows 3 fields
+decision.csv decision.csv
+18 rows 5 fields
+ledger.csv R10A_EARLY_LEDGER.csv
+m17 roundoff 278 max abs 1.214306433183765e-16
+day roundoff 251 max abs 5.551115123125783e-17
+within roundoff 75 max abs 2.7755575615628914e-17
+1200 rows 8 fields
+FAIL [('within', 75, {(2016, '2015Q3', 22, 'loss', 'E63', '', 0): 0.20060072673455004}, {(2016, '2015Q3', 22, 'loss', 'E63', '', 0): 0.20060072673455})]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r10a/compare.py", line 59, in <module>
+    assert all([compare(source,Path(target),keys) for (source,keys),target in zip(pairs,sys.argv[1:])])
+AssertionError

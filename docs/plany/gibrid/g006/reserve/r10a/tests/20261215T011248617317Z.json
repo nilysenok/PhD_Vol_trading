@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "tests": 10,
+  "failures": 1,
+  "errors": 0,
+  "source_hashes": {
+    "synthetic.py": "ea82e4eabd21f69a700b82423ebedb812996fa05e192f8a3c744923502d97c63",
+    "test_model.py": "2c9edede92bab785014dae4cb51f7b24a2844613a0e04489e5552bce8768c654",
+    "metrics.py": "1f2f1b35593192c87d257ff224e7f79bccf74a1c786a98a2578ed67a1eed0e2f",
+    "model.py": "3fb1108b1b72051e640d5df4e2408f0e8192a4e67b971faece2d49c126e2a8cc",
+    "inputs.py": "38dc13ad341d166006ca5df03bd57d4103359062b855647dbc1ae6ea05b213f2"
+  },
+  "log": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r10a/tests/20261215T011248617317Z.txt",
+  "real_tables_opened": false
+}

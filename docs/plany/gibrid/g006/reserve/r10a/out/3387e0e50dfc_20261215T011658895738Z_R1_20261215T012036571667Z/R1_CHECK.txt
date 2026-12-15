@@ -1,0 +1,9 @@
+PASS
+source_manifest_all_SHA=PASS
+forecast_unchanged_SHA=PASS
+all_M17_exact_unchanged=PASS
+all_decisions_exact_unchanged=PASS
+corrected_cells=44
+new_attempts=0
+full_openings=0
+test2019_openings=0

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r10a/repair.py", line 45, in main
+    if p.is_file():manifest.append(dict(relative_path=str(p.relative_to(inputs.PROJECT)),storage='git',bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 929, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'docs/plany/gibrid/g006/reserve/r10a/out/3387e0e50dfc_20261215T011658895738Z_R1_20261215T012036571667Z/CORRECTION_DIFF.csv' is not in the subpath of '/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid' OR one path is relative and the other is absolute.

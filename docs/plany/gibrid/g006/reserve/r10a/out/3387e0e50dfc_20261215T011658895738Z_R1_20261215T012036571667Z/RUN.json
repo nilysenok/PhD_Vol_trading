@@ -1,0 +1,37 @@
+{
+  "card_sha256": "3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7",
+  "forecast_rows": 76950,
+  "ledger_rows": 1200,
+  "attempts": 432,
+  "full_openings": 0,
+  "test2019_openings": 0,
+  "run": "3387e0e50dfc_20261215T011658895738Z_R1_20261215T012036571667Z",
+  "synthetic_record": "docs/plany/gibrid/g006/reserve/r10a/tests/20261215T012030020253Z.json",
+  "code_sha256": {
+    "repair.py": "a4f6085ad9e4985e003760869ef1914cd0d32d694878f6aef06625d44211af22",
+    "synthetic.py": "cc8bf7e866c5b04bb955bf6fa638e9dad20e26410c7829415b3b93bcc9e1dabf",
+    "test_model.py": "b60d6c11ebe56555be4de9612cfa8324d694cad11a17d0015c6f61328ea02f93",
+    "metrics.py": "ac961960d96266da181baced0c76ed15993c068e2bc8a633526d894e1d32cdb2",
+    "run.py": "de8c800d88ec4c0f666c9525b31387882fe36273277c657c1c5d78fde1b57790",
+    "model.py": "c51047a0455bc2498f639994688f3effdaba39d2350110b23c3ecb0f4eea107b",
+    "inputs.py": "383a77d1aad76781dceb9a48d0a30f25fb554e602f41f5ee1cade3c3617480b1",
+    "pipeline.py": "cb1d4b77a3eb3e94ea95d01b1a5b205950a36b2796d91b93bc6e8d735be41f8f",
+    "report.py": "ec3b7504d795a13ae75857d7b6019ec29877738b05d0e644d340c4d961b43092"
+  },
+  "large_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/data/regen/gl3v_gibrid/r10a/3387e0e50dfc_20261215T011658895738Z",
+  "small_path": "docs/plany/gibrid/g006/reserve/r10a/out/3387e0e50dfc_20261215T011658895738Z_R1_20261215T012036571667Z",
+  "independent_check": "pending",
+  "source_run": "docs/plany/gibrid/g006/reserve/r10a/out/3387e0e50dfc_20261215T011658895738Z",
+  "correction": "R1 singleton within=0",
+  "added_attempts": 0,
+  "source_code_sha256": {
+    "synthetic.py": "cc8bf7e866c5b04bb955bf6fa638e9dad20e26410c7829415b3b93bcc9e1dabf",
+    "test_model.py": "ee312dc4d793a6682ba1b6f164703f7fd878cae0ef82ef43b4f28a1ba7ea25b3",
+    "metrics.py": "e687cee83dc4d90bf1c06a79cbccadfe736cdc18f45fc4045f39ef7cca5f8ce9",
+    "run.py": "de8c800d88ec4c0f666c9525b31387882fe36273277c657c1c5d78fde1b57790",
+    "model.py": "c51047a0455bc2498f639994688f3effdaba39d2350110b23c3ecb0f4eea107b",
+    "inputs.py": "383a77d1aad76781dceb9a48d0a30f25fb554e602f41f5ee1cade3c3617480b1",
+    "pipeline.py": "cb1d4b77a3eb3e94ea95d01b1a5b205950a36b2796d91b93bc6e8d735be41f8f",
+    "report.py": "f5ee9de12cb797498f5b7489da897ae7595ec226d49f695f62df9ef72765d359"
+  }
+}

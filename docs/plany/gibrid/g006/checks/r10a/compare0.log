@@ -1,0 +1,23 @@
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+forecast.parquet forecast.parquet
+76950 rows 25 fields
+cells.parquet params.csv
+11934 rows 10 fields
+FAIL [('queries', 8379, {(2016, '2015Q1', 1, 'AFLT', "(0, 0, 'P', 0)"): 0}, {(2016, '2015Q1', 1, 'AFLT', "(0, 0, 'P', 0)"): 59}), ('labeled', 8358, {(2016, '2015Q1', 1, 'AFLT', "(0, 0, 'P', 0)"): 0}, {(2016, '2015Q1', 1, 'AFLT', "(0, 0, 'P', 0)"): 58})]
+SHA.csv input_SHA.csv
+36 rows 2 fields
+first.csv first_available.csv
+34 rows 3 fields
+decision.csv decision.csv
+18 rows 5 fields
+ledger.csv R10A_EARLY_LEDGER.csv
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r10a/compare.py", line 54, in <module>
+    assert all([compare(source,Path(target),keys) for (source,keys),target in zip(pairs,sys.argv[1:])])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r10a/compare.py", line 54, in <listcomp>
+    assert all([compare(source,Path(target),keys) for (source,keys),target in zip(pairs,sys.argv[1:])])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r10a/compare.py", line 24, in compare
+    theirs=frame(right)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r10a/compare.py", line 21, in frame
+    assert not x.duplicated(keys).any()
+AssertionError

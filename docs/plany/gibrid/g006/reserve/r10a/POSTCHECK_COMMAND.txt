@@ -1,0 +1,26 @@
+from pathlib import Path
+import hashlib,json,math
+import pandas as pd
+b=Path('docs/plany/gibrid/g006/reserve/r10a')
+p=b/'out/3387e0e50dfc_20261215T011658895738Z_R1_20261215T012101250778Z'
+r=json.loads((p/'RUN.json').read_text()); f=pd.read_parquet(Path(r['large_path'])/'forecast.parquet'); l=pd.read_csv(p/'R10A_EARLY_LEDGER.csv',float_precision='round_trip')
+keys=['branch','block','h','kind','rule','ticker','month']
+assert len(l)==1200 and not l.duplicated(keys).any() and l.attempts.sum()==432
+assert l.full_openings.sum()==l.test2019_openings.sum()==0
+assert f.t.max()<=pd.Timestamp('2018-12-31') and f.d.dropna().lt(f.loc[f.d.notna(),'t']).all()
+assert (f.loc[f.tp.notna(),'tp']<=pd.to_datetime(f.loc[f.tp.notna(),'branch'].astype(str)+'-12-31')).all()
+for x in ['P0','A','B','C','V']:
+ for k in [5,22,63]:assert (f.loc[f[x+'_idx'].eq(k),x]==f.loc[f[x+'_idx'].eq(k),'E'+str(k)]).all()
+assert (f.loc[f.support.eq(0),'C']==f.loc[f.support.eq(0),'B']).all()
+assert (f.loc[f.support.eq(0),'V']==f.loc[f.support.eq(0),'B']).all()
+maxerr=0.
+for row in l[(l.kind=='contrast')&(l.block.astype(str)==l.branch.astype(str))].itertuples():
+ for kind in ['ticker','month']:
+  own=l[(l.kind==kind)&l.branch.eq(row.branch)&l.h.eq(row.h)&l.rule.eq(row.rule)]
+  if len(own):maxerr=max(maxerr,abs(math.fsum(own.m17.dropna())-row.m17))
+assert maxerr<1e-14
+for row in pd.read_csv(p/'manifest.csv').itertuples():assert hashlib.sha256(Path(row.relative_path).read_bytes()).hexdigest()==row.sha256
+q=pd.read_csv(p/'params.csv');assert len(q)==11934
+assert l.loc[l.kind.eq('ticker'),'within'].eq(0).all()
+text=f'PASS registered tables\nforecast_rows={len(f)}\nledger=1200\nattempts=432\nadded_attempts_R1=0\nfull_openings=0\ntest2019_openings=0\nparams=11934\nmanifest_all_SHA=PASS\nlatest_origin={f.t.max()}\nlatest_target={f.tp.max()}\noriginal_weight_partition_max_error={maxerr:.17g}\nall_forecasts_exact_selected_experts=PASS\nsupport_zero_exact_B_fallback=PASS\nsingleton_within_exact_zero=PASS\n'
+(b/'POSTCHECK_R1.txt').write_text(text);print(text)

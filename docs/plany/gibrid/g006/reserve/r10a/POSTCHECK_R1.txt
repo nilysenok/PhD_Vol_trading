@@ -1,0 +1,15 @@
+PASS registered tables
+forecast_rows=76950
+ledger=1200
+attempts=432
+added_attempts_R1=0
+full_openings=0
+test2019_openings=0
+params=11934
+manifest_all_SHA=PASS
+latest_origin=2018-12-29 00:00:00
+latest_target=2018-12-29 00:00:00
+original_weight_partition_max_error=8.6736173798840355e-19
+all_forecasts_exact_selected_experts=PASS
+support_zero_exact_B_fallback=PASS
+singleton_within_exact_zero=PASS

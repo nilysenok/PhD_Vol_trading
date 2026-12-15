@@ -1,0 +1,23 @@
+test_energy_boundary_and_reasons (test_model.ModelTests) ... ok
+test_exact_half_decimal_and_units (test_model.ModelTests) ... ok
+test_fallbacks_p_equals_r_and_label_reassignment (test_model.ModelTests) ... ok
+test_five_and_shift_no_compression (test_model.ModelTests) ... FAIL
+test_gate_before_io_and_empty_training (test_model.ModelTests) ... ok
+test_irao_target_not_removed_from_evaluation (test_model.ModelTests) ... ok
+test_metrics_identity_unequal_papers_subsets_and_exact_zero (test_model.ModelTests) ... ok
+test_physical_prefix_and_unknown_future (test_model.ModelTests) ... ok
+test_prefix_exact_and_fallbacks (test_model.ModelTests) ... ok
+test_zero_scores_and_counterexample_constant_shrink (test_model.ModelTests) ... ok
+
+======================================================================
+FAIL: test_five_and_shift_no_compression (test_model.ModelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r10a/test_model.py", line 58, in test_five_and_shift_no_compression
+    daily.Z=np.arange(50)%2;z=m.history('AFLT',raw,daily);self.assertTrue((z.R[4:]==0).all())
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.406s
+
+FAILED (failures=1)

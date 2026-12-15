@@ -1,0 +1,14 @@
+Manifest SHA PASS
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+availability, masked gaps, zeros, support, physical truncation, personal time PASS
+maturity, S22, ties, opposites, placebo, permutation PASS
+M17 unequal axes, tied loss and decomposition PASS
+S01_RV_P000 2, BARS_S02_P000 34 verified
+PASS 34 ['E5', 'E22', 'E63']
+PASS 30512 ['e', 'M', 'Z', 'reason', 'late', 'other', 'total', 'z_precision']
+PASS 91536 ['d', 'M', 'Z', 'reason', 'R', 'P', 'support', 'E5', 'E5_back', 'E22', 'E22_back', 'E63', 'E63_back', 'tp', 'Y', 'e', 'z_precision', 'label_status']
+PASS 11934 ['n_dates', 'active', 'n_zero', 'n_break', 'first_target', 'last_target']
+forecast auxiliary PASS
+PASS 9 ['accept']
+PASS 1200 ['attempts']
+PASS loss keys

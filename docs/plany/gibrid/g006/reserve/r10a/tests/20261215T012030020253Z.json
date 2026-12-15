@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "repair.py": "a4f6085ad9e4985e003760869ef1914cd0d32d694878f6aef06625d44211af22",
+    "synthetic.py": "cc8bf7e866c5b04bb955bf6fa638e9dad20e26410c7829415b3b93bcc9e1dabf",
+    "test_model.py": "b60d6c11ebe56555be4de9612cfa8324d694cad11a17d0015c6f61328ea02f93",
+    "metrics.py": "ac961960d96266da181baced0c76ed15993c068e2bc8a633526d894e1d32cdb2",
+    "run.py": "de8c800d88ec4c0f666c9525b31387882fe36273277c657c1c5d78fde1b57790",
+    "model.py": "c51047a0455bc2498f639994688f3effdaba39d2350110b23c3ecb0f4eea107b",
+    "inputs.py": "383a77d1aad76781dceb9a48d0a30f25fb554e602f41f5ee1cade3c3617480b1",
+    "pipeline.py": "cb1d4b77a3eb3e94ea95d01b1a5b205950a36b2796d91b93bc6e8d735be41f8f",
+    "report.py": "ec3b7504d795a13ae75857d7b6019ec29877738b05d0e644d340c4d961b43092"
+  },
+  "log": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r10a/tests/20261215T012030020253Z.txt",
+  "real_tables_opened": false,
+  "metadata_error": ""
+}

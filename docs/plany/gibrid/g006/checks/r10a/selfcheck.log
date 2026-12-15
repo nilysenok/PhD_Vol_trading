@@ -1,0 +1,14 @@
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+forecast.parquet forecast.parquet
+76950 rows 25 fields
+cells.parquet cells.parquet
+11934 rows 10 fields
+SHA.csv SHA.csv
+36 rows 2 fields
+first.csv first.csv
+34 rows 3 fields
+decision.csv decision.csv
+18 rows 5 fields
+ledger.csv ledger.csv
+1200 rows 7 fields
+R10A MATCH

@@ -1,0 +1,5 @@
+R10A aeea24396 3387e0e50dfcc30083826f80c73a28dbecae4687c4e31c59c84c34a77845f5e7 PASS
+availability, masked gaps, zeros, support, physical truncation, personal time PASS
+maturity, S22, ties, opposites, placebo, permutation PASS
+M17 unequal axes, tied loss and decomposition PASS
+S01_RV_P000 2, BARS_S02_P000 34 verified
