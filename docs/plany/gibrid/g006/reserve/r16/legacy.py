@@ -3,7 +3,7 @@ from pathlib import PurePosixPath
 from collections import Counter
 from decimal import Decimal
 from numeric import I
-from io16 import read, digest, SOURCE, EXPECTED
+from io16 import read, digest, SOURCE, EXPECTED, path_for
 
 LEDGER_SHA = '701c45b9835801793d0ae74a391bbe5a873a48ae6a099a2d06d003fd50f342bb'
 
@@ -48,7 +48,7 @@ def old_registry(losses, newledger):
     # Only called after all own M0 and R16 aggregates were already written.
     EXPECTED['R15A_EARLY_LEDGER'] = LEDGER_SHA
     try:
-        path = SOURCE / 'R15A_EARLY_LEDGER.csv.gz'
+        path = path_for('R15A_EARLY_LEDGER')
         if digest(path) != LEDGER_SHA:
             raise ValueError('legacy ledger SHA mismatch')
         rows, _ = read('R15A_EARLY_LEDGER', ('branch','block','h','kind','rule','ticker','m17'))
