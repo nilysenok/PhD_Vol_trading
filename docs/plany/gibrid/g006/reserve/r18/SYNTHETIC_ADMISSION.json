@@ -1,0 +1,19 @@
+{
+  "status": "READY_FOR_OWNER_CODE_FREEZE_NO_HISTORY",
+  "synthetic_tests": 41,
+  "synthetic_exit": 0,
+  "synthetic_log": "SYNTHETIC07.txt.gz",
+  "source_lock_sha256": "8567ea9e0543e92794273102af80f0445c265911ef1b2557b86b75f1643684bb",
+  "code_manifest_sha256": "1b61d221dbdffc207c39d761e9c06a5e959b20ae464fa431bf70651cffa69611",
+  "frozen_files": 29,
+  "maximum_python_lines": 182,
+  "historical_input_rows_read": 0,
+  "historical_output_exists": false,
+  "historical_attempts": 0,
+  "planned_loss_attempts": 144,
+  "planned_new_losses": 108,
+  "planned_replays": 36,
+  "planned_ledger_rows": 1728,
+  "separate_evaluate_guard": true,
+  "automatic_stage_all": false
+}
