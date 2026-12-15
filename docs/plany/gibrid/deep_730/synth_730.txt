@@ -1,0 +1,92 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_center __________________________________
+
+    def test_center():
+        rng=np.random.default_rng(42)
+        a=rng.normal(size=(500,16))
+        i=np.arange(500)%17
+        w=rng.uniform(.1,1.,500)
+        now=rng.normal(size=(5,17,16))
+        centered,test,m=g.project(w,i,a,now)
+        for j in range(17):
+            np.testing.assert_allclose(w[i==j]@centered[i==j],0,atol=1.e-12)
+>       z,_,rank=g.direction('TR',centered,test,w)
+
+tests/gl3v_gibrid/test_queue730.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'TR'
+x = array([[ 0.05848164, -1.3936445 ,  0.94130976, ...,  1.27661611,
+         0.59234962, -0.62199524],
+       [ 0.3314457...934, -0.8748599 ],
+       [ 0.41696558,  0.48950659, -0.22195004, ..., -1.31626012,
+         0.06010181,  0.00604858]])
+now = array([[[-2.06332247e+00, -7.78789794e-02,  2.24485885e+00, ...,
+         -6.04132419e-01, -1.32332724e+00, -8.8950113...[-3.08065262e-01, -3.74848807e-01, -1.18502000e+00, ...,
+          1.44407420e+00,  1.43987268e-03, -9.29130367e-01]]])
+w = array([0.56723373, 0.66226801, 0.29153175, 0.50315269, 0.28243302,
+       0.11977901, 0.98281276, 0.33323186, 0.633797...68, 0.8029814 , 0.33089351, 0.12873653, 0.84269221,
+       0.55539202, 0.39396982, 0.11028619, 0.1317947 , 0.81336094])
+
+    def direction(k,x,now,w):
+        j=0 if k=='U' else dict(A=10,T=12,M=14)[k[0]]+int(k.endswith('L'))
+        z,u=x[:,j],now[:,:,j]
+        rank=0
+        if k[-1] in 'RL':
+            stop=10 if k.startswith('A') else 11
+            root=np.sqrt(w)
+            coef,_,rank,_=np.linalg.lstsq(x[:,:stop]*root[:,None],z*root,rcond=1.e-10)
+>           z=z-x[:,:stop]@coef
+E           RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue730.py:92: RuntimeWarning
+___________________________________ test_fit ___________________________________
+
+    def test_fit():
+        names,p,s,x=setup_history()
+        rng=np.random.default_rng(42)
+        obs=rng.normal(size=(len(s),17,16))
+        valid=np.ones(x.shape[:2],bool)
+        xp=x[:,:,0]
+        history=g.train(s,s[:,None]+np.ones(valid.shape,dtype=int),valid,obs,xp*np.exp(obs[:,:,0]),xp)
+        with pytest.raises(ValueError):
+            g.apply([history],s[-1],obs,valid,xp)
+        fallback,rows=g.apply([],s[-1],obs,valid,xp)
+        assert all((v==xp).all() for v in fallback.values())
+>       pred,rows=g.apply([history],s[-1]+2,obs,valid,xp)
+
+tests/gl3v_gibrid/test_queue730.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue730.py:119: in apply
+    z,u,rank=direction(k,old,new,w)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'AR'
+x = array([[ 0.21623946, -1.18620646,  0.71756784, ...,  1.10435232,
+         0.47340344, -0.75536418],
+       [ 0.3516421...96 ,  0.40641928],
+       [ 0.0515563 ,  0.6718875 , -0.50609658, ...,  0.42017935,
+        -0.51338915, -0.59368665]])
+now = array([[[ 2.16239459e-01, -1.18620646e+00,  7.17567842e-01, ...,
+          1.10435232e+00,  4.73403437e-01, -7.5536417...[ 5.15562972e-02,  6.71887501e-01, -5.06096581e-01, ...,
+          4.20179352e-01, -5.13389153e-01, -5.93686650e-01]]])
+w = array([0.05882353, 0.05882353, 0.05882353, ..., 0.05882353, 0.05882353,
+       0.05882353])
+
+    def direction(k,x,now,w):
+        j=0 if k=='U' else dict(A=10,T=12,M=14)[k[0]]+int(k.endswith('L'))
+        z,u=x[:,j],now[:,:,j]
+        rank=0
+        if k[-1] in 'RL':
+            stop=10 if k.startswith('A') else 11
+            root=np.sqrt(w)
+            coef,_,rank,_=np.linalg.lstsq(x[:,:stop]*root[:,None],z*root,rcond=1.e-10)
+>           z=z-x[:,:stop]@coef
+E           RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue730.py:92: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue730.py::test_center - RuntimeWarning: divi...
+FAILED tests/gl3v_gibrid/test_queue730.py::test_fit - RuntimeWarning: divide ...
+2 failed, 2 passed in 0.98s
