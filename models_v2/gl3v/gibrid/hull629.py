@@ -15,7 +15,7 @@ PAIRS.extend((k+'Q','XP') for k in CHANNELS)
 def closest(points):
     m = len(points)
     w = (Q(1),)+(Q(0),)*(m-1)
-    a = points[0]
+    a = tuple(points[0])
     for i,j in combinations(range(m),2):
         p = points[i]
         diff = tuple(v-u for u,v in zip(p,points[j]))
