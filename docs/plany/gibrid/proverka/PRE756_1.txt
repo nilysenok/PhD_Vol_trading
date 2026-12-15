@@ -1,0 +1,18 @@
+core756.py: OK
+test756.py: OK
+THEORY756.md: OK
+TEST756_0.txt: OK
+pre756.py: OK
+core592.py: OK
+support 60 4459eaa8b715b8ab074e1a091a301415f188eeb18771db50e6b9b40ad61f8248
+T2019 all 11 12 1
+full all 3 4 1
+branch signal  wins  outer  passed
+ T2019      R    11      1       1
+ T2019      D    11      1       1
+ T2019      B    11      1       1
+  full      R     3      1       1
+  full      D     3      1       1
+  full      B     3      1       1
+gate 6 3a85b547563afc49a2099ba11ed794f5fdd0342f0aaf7de767e9c70f6aa56bcf
+PASS

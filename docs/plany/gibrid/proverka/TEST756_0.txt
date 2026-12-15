@@ -1,0 +1,9 @@
+test_exact (__main__.Test) ... ok
+test_exclusion (__main__.Test) ... ok
+test_limits (__main__.Test) ... ok
+test_shape (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK

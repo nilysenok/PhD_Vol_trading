@@ -1,0 +1,20 @@
+SYNTH756.txt: OK
+PRE756_0.txt: OK
+gate756.csv: OK
+support756.csv: OK
+core756.py: OK
+test756.py: OK
+THEORY756.md: OK
+TEST756_0.txt: OK
+pre756.py: OK
+core592.py: OK
+moments 294 dcf648078d7ccaf3edfbd786ad731dcaedc8f4d93305486dee565c4961745759
+branch signal  names  wins  outer  passed
+  full      R      6     0      0       0
+  full      D      4     0      0       0
+  full      B      6     0      0       0
+ T2019      R      7     0      0       0
+ T2019      D      2     0      0       0
+ T2019      B      6     0      0       0
+decision 6 3e4fedabf6192cd6d8566d26b22fcabb12c4042dcfb20da9162c653fb3ff2a6b
+PASS

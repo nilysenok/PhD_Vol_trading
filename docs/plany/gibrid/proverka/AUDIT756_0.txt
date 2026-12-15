@@ -1,0 +1,7 @@
+SYNTH756.txt: OK
+PRE756_0.txt: OK
+gate756.csv: OK
+support756.csv: OK
+support 60 PASS
+gate 6 PASS
+PASS

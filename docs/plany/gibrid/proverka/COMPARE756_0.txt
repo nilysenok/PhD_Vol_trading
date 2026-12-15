@@ -1,0 +1,18 @@
+release756.py: OK
+RUN756_0.txt: OK
+decision756.csv: OK
+gate756.csv: OK
+moments756.csv: OK
+support756.csv: OK
+x 288 0.0 0.0
+a18 288 0.0 0.0
+a23 288 0.0 0.0
+a28 288 0.0 0.0
+d18 288 0.0 0.0
+d28 288 0.0 0.0
+m23 288 0.0 0.0
+m18 288 0.0 0.0
+m28 288 0.0 0.0
+moments 294 PASS
+decision 6 PASS
+PASS
