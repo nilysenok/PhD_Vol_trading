@@ -56,8 +56,9 @@ class Filter:
             or valid[1]!=valid[6] or (valid[6] and obs[6]<=0)
             or valid[3]!=(obs[2]==1) or valid[5]!=(obs[4]==1)):
             raise ValueError('invalid observations')
-        numer=np.where(obs[:,None]==1,self.k+1,self.n-self.k+1)
-        ll=np.where(valid[:,None],np.log(numer/(self.n+2.)),0.)
+        numer=np.where(obs[:6,None]==1,self.k[:6]+1,self.n[:6]-self.k[:6]+1)
+        ll=np.zeros_like(self.k)
+        ll[:6]=np.where(valid[:6,None],np.log(numer/(self.n[:6]+2.)),0.)
         ll[6]=log_density(self.n[6],self.k[6],obs[6]) if valid[6] else 0.
         joint=np.stack([ll[0]+ll[1],ll[0]+ll[6],ll[2:6].sum(axis=0)])
         lw+=np.concatenate([joint,joint,ll])
