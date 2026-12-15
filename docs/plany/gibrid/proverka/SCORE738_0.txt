@@ -1,0 +1,74 @@
+release738.py: OK
+template738.py: OK
+ISSUE738_0.txt: OK
+freeze738.csv: OK
+counts738.csv: OK
+params738.csv: OK
+SYNTH738.txt: OK
+PRE738_0.txt: OK
+coverage738.csv: OK
+gate738.csv: OK
+masks738.csv: OK
+support738.csv: OK
+core738.py: OK
+test738.py: OK
+TEST738_0.txt: OK
+THEORY738.md: OK
+pre738.py: OK
+core738.py: OK
+test738.py: OK
+TEST738_0.txt: OK
+THEORY738.md: OK
+pre738.py: OK
+SYNTH735.txt: OK
+RUN735_0.txt: OK
+pairs735.csv: OK
+profile735.csv: OK
+summary735.csv: OK
+values735.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+full 2015Q1 C=Z/289 24
+full 2015Q2 C=Z/289 61
+full 2015Q3 C=Z/289 66
+full 2015Q4 C=Z/289 64
+full 2016 C=Z/289 252
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+T2019 2015Q1 C=Z/289 24
+T2019 2015Q2 C=Z/289 61
+T2019 2015Q3 C=Z/289 66
+T2019 2015Q4 C=Z/289 64
+T2019 2016Q1 C=Z/289 61
+T2019 2016Q2 C=Z/289 61
+T2019 2016Q3 C=Z/289 66
+T2019 2016Q4 C=Z/289 64
+T2019 2017Q1 C=Z/289 62
+T2019 2017Q2 C=Z/289 61
+T2019 2017Q3 C=Z/289 65
+T2019 2017Q4 C=Z/289 64
+T2019 2018 C=Z/289 254
+branch  h signal  wins  outer  names  passed
+ T2019  1      C     0  False     13   False
+ T2019  1      B     1  False      6   False
+ T2019  1      I     0  False      7   False
+ T2019  5      C     1  False      9   False
+ T2019  5      B     0  False     11   False
+ T2019  5      I     0  False      8   False
+ T2019 22      C     2  False      2   False
+ T2019 22      B     0  False      8   False
+ T2019 22      I     0  False      4   False
+  full  1      C     0  False      9   False
+  full  1      B     0  False      8   False
+  full  1      I     0  False      9   False
+  full  5      C     0  False      2   False
+  full  5      B     0  False      9   False
+  full  5      I     0  False      6   False
+  full 22      C     0   True     11   False
+  full 22      B     0  False      8   False
+  full 22      I     0  False     11   False
+PASS 810 SHA and metrics
