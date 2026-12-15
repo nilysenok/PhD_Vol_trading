@@ -69,7 +69,12 @@ def masks(raw):
 
 
 def quadratic(w,values):
-    return np.einsum('tki,mij,tkj->tm',values,w,values,optimize=False)
+    out = np.empty((len(values),len(w)))
+    for i in range(0,len(values),2048):
+        v = values[i:i+2048]
+        pair = np.einsum('tki,tkj->tij',v,v)
+        out[i:i+2048] = np.einsum('tij,mij->tm',pair,w)
+    return out
 
 
 def evaluate(net,raw):

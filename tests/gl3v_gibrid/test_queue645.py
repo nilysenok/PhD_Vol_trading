@@ -117,8 +117,17 @@ def test_exposure():
         np.testing.assert_array_equal(z,f)
 
 
+def test_additive_coverage():
+    names,panel,axis,raw = build()
+    net = proj.graph(raw)
+    np.testing.assert_allclose(proj.project(net[3]),0.,atol=1.e-12)
+    assert not proj.evaluate(net,raw[:3])[:,:,32+4].any()
+
+
 def test_branch():
     names,panel,axis,raw = build()
+    for i in range(0,16,2):
+        raw[i:i+10,i:i+2,:4] = np.nan
     symbols = {}
     rng = np.random.default_rng(621)
     for block in run.blocks(2016):
