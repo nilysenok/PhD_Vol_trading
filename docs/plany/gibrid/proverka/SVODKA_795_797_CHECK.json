@@ -1,0 +1,122 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "R22": "excluded_by_instruction",
+  "minima": [
+    {
+      "round": 796,
+      "year": "2016",
+      "h": "1",
+      "rule": "C_J",
+      "value": "0.263040332892872"
+    },
+    {
+      "round": 796,
+      "year": "2016",
+      "h": "5",
+      "rule": "C_J",
+      "value": "0.2908046181694512"
+    },
+    {
+      "round": 796,
+      "year": "2016",
+      "h": "22",
+      "rule": "A_J",
+      "value": "0.31555494680782087"
+    },
+    {
+      "round": 796,
+      "year": "2018",
+      "h": "1",
+      "rule": "A_J",
+      "value": "0.377044113974136"
+    },
+    {
+      "round": 796,
+      "year": "2018",
+      "h": "5",
+      "rule": "C_J",
+      "value": "0.41768191058507714"
+    },
+    {
+      "round": 796,
+      "year": "2018",
+      "h": "22",
+      "rule": "C_J",
+      "value": "0.4259545244367808"
+    },
+    {
+      "round": 797,
+      "year": "2016",
+      "h": "1",
+      "rule": "I_J",
+      "value": "0.2630588042576932"
+    },
+    {
+      "round": 797,
+      "year": "2016",
+      "h": "5",
+      "rule": "I_J",
+      "value": "0.2908539184318534"
+    },
+    {
+      "round": 797,
+      "year": "2016",
+      "h": "22",
+      "rule": "I_J",
+      "value": "0.3156142351691346"
+    },
+    {
+      "round": 797,
+      "year": "2018",
+      "h": "1",
+      "rule": "I_J",
+      "value": "0.3772183506856384"
+    },
+    {
+      "round": 797,
+      "year": "2018",
+      "h": "5",
+      "rule": "I_J",
+      "value": "0.4179890313774057"
+    },
+    {
+      "round": 797,
+      "year": "2018",
+      "h": "22",
+      "rule": "I_J",
+      "value": "0.42624776717689133"
+    }
+  ],
+  "mae_percent": "-0.1363695380882423671171932400",
+  "rmse_percent": "0.020844501326573171895183900",
+  "links": 12,
+  "widths": [
+    49,
+    47
+  ],
+  "early_added": 3564,
+  "values": 10692,
+  "cumulative": 205268,
+  "sha256": {
+    "OTCHET_krugi_792_794.md": "bb76c8de3392d4dd592bed6544b989f43416f607152ed77bb2cb91a49b28136e",
+    "OTCHET_krugi_795_797.md": "94823642bb88565c2222d45b01ffead9c6372be4a9162c8861036045fa2d1a96",
+    "deep_795/ANALIZ.md": "f0ed87a429176c052ceb369a945026826e2988b2ca5dc55769db0879cd54e538",
+    "deep_796/ANALIZ.md": "30688d839460596342b5a6b8a1e075aa70c3969bde12ff95b77313b3f608bc64",
+    "deep_797/ANALIZ.md": "523aa3b29a8755252be805d77d9475698107fe118179a81b436a7b74c7cacee8",
+    "deep_797/RECHECK.txt": "d393317cb1f02b81fdb6c30b44dc5ab351e7e26f7c2efc0a0c46073847555061",
+    "g006/knowledge/JOINT796_CHECK.md": "5da6a50568198a45b97c09352b8d447857009192d0d1015e562e3b7b2b538c91",
+    "g006/knowledge/MAP.md": "0f9c744e65ff66df7164a4d1fea79313bde268177b4ea65dc0cb101cb041c223",
+    "g006/knowledge/MECHANISMS.csv": "315f0f834d2424225177d4de0d40b33ef29b109226a2080c5ce820e43cc09a6d",
+    "g006/sources/S86_CHECK.md": "c796d58c75e5b80aed1e1644727024438489debf3ccb71c0c62b99c6b8fb177b",
+    "proverka/VERDIKT_795.md": "48ad52caa95e689904c30340080803cc773d9ded7340ac3a8fdc7a31254faed7",
+    "proverka/VERDIKT_796.md": "4f0a0bd26a40cfc4eafe0feca077d591ae6758452735fbdce537c798dab72db6",
+    "proverka/VERDIKT_797.md": "04e6bdda7485c77c4e2f67b3652b8f5f6960d5c57a79d08fb5893fa596308cdd",
+    "proverka/contrasts796.csv": "2766cc6eaad68fa5175069c9ada6c3b0720294ad61c00ab22e22002c900471de",
+    "proverka/decision796.csv": "846a13bfc668ce5ae1a7dd3f0abf11c339372c185c4e1c9f8a02af82f5659632",
+    "proverka/decision797.csv": "8967cc103b4b7e577de0beb529bd28a1cb32b33751357c50d6732174107c6363",
+    "proverka/detail795.csv": "7f9e9873f4f1002599b0c609d87bf83466ce667f61b94f932878a82d78f08a62",
+    "proverka/gate795.csv": "499d0f6ec9e8436c859f562dcce1ff91e286bbb04e348f64809889c585f0b012",
+    "proverka/ledger796.csv": "4df678b37f828fd9389861450637fb4e2717a50f05bee2e8751700a37c792772",
+    "proverka/ledger797.csv": "9efc6aaf23f41081ee056e68c520d6f618b3532ad55069f5b46911acd175491b"
+  }
+}
