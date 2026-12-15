@@ -1,0 +1,12 @@
+1 {'branch': 'full', 'block': '2015Q1', 'h': 1, 'ticker': 'ALL', 'scope': 'Q', 'C': 408, 'S': 890, 'V': 952, 'U': 976, 'C_days': 24, 'S_days': 58, 'V_days': 58, 'U_days': 58, 'v_sum': 29.176470588235293, 'w_sum': 29.176470588235293, 'diff_sum': 0.0} min 24 ['IRAO']
+5 {'branch': 'full', 'block': '2015Q1', 'h': 5, 'ticker': 'ALL', 'scope': 'Q', 'C': 340, 'S': 822, 'V': 884, 'U': 908, 'C_days': 20, 'S_days': 54, 'V_days': 54, 'U_days': 54, 'v_sum': 29.176470588235293, 'w_sum': 29.176470588235293, 'diff_sum': 0.0} min 20 ['IRAO']
+22 {'branch': 'full', 'block': '2015Q1', 'h': 22, 'ticker': 'ALL', 'scope': 'Q', 'C': 51, 'S': 533, 'V': 595, 'U': 619, 'C_days': 3, 'S_days': 37, 'V_days': 37, 'U_days': 37, 'v_sum': 29.176470588235293, 'w_sum': 29.176470588235293, 'diff_sum': 0.0} min 3 ['IRAO']
+branch  block  h ticker scope    C    S    V    U  C_days  S_days  V_days  U_days     v_sum     w_sum  diff_sum
+ T2019 2015Q4  1    ALL   YTD 3604 4086 4148 4172     212     246     246     246 29.176471 29.176471       0.0
+ T2019 2015Q4  5    ALL   YTD 3332 3814 3876 3900     196     230     230     230 29.176471 29.176471       0.0
+ T2019 2015Q4 22    ALL   YTD 2176 2658 2720 2744     128     162     162     162 29.176471 29.176471       0.0
+branch  block  h ticker scope     C     S     V     U  C_days  S_days  V_days  U_days     v_sum     w_sum  diff_sum
+ T2019 2017Q4  1    ALL   YTD 12036 12518 12580 12604     708     742     742     742 29.176471 29.176471       0.0
+ T2019 2017Q4  5    ALL   YTD 11220 11702 11764 11788     660     694     694     694 29.176471 29.176471       0.0
+ T2019 2017Q4 22    ALL   YTD  7752  8234  8296  8320     456     490     490     490 29.176471 29.176471       0.0
+PASS

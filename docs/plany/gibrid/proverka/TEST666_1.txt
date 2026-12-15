@@ -1,0 +1,16 @@
+test_full_design (__main__.Masks) ... ok
+test_future (__main__.Masks) ... ok
+test_prior (__main__.Masks) ... ok
+test_vertices (__main__.Masks) ... ok
+test_complete (test664.Wait) ... ok
+test_final (test664.Wait) ... ok
+test_hazards (test664.Wait) ... ok
+test_intervals (test664.Wait) ... ok
+test_lag (test664.Wait) ... ok
+test_renew (test664.Wait) ... ok
+test_trigger (test664.Wait) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.105s
+
+OK
