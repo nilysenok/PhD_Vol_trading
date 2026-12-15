@@ -1,0 +1,8 @@
+SYNTH749B.txt: OK
+PRE749B_0.txt: OK
+support749B.csv: OK
+gate749B.csv: OK
+sigma2 0.0
+support 162 PASS
+gate 6 PASS
+PASS

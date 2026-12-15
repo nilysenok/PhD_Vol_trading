@@ -1,0 +1,12 @@
+test_empty (test747.T) ... ok
+test_graph (test747.T) ... ok
+test_masks (test747.T) ... ok
+test_own (test747.T) ... ok
+test_cost (__main__.Test) ... ok
+test_turn (__main__.Test) ... ok
+test_zero (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.137s
+
+OK

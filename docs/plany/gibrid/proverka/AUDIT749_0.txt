@@ -1,0 +1,8 @@
+SYNTH749.txt: OK
+PRE749_0.txt: OK
+support749.csv: OK
+gate749.csv: OK
+sigma2 6.776263578034403e-21
+support 162 PASS
+gate 6 PASS
+PASS

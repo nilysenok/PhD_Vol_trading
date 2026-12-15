@@ -1,0 +1,15 @@
+test_moments (__main__.DecimalTest) ... ok
+test_rank (__main__.DecimalTest) ... ok
+test_small (__main__.DecimalTest) ... ok
+test_empty (test747.T) ... ok
+test_graph (test747.T) ... ok
+test_masks (test747.T) ... ok
+test_own (test747.T) ... ok
+test_cost (test749.Test) ... ok
+test_turn (test749.Test) ... ok
+test_zero (test749.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.379s
+
+OK

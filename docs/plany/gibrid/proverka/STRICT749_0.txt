@@ -1,0 +1,54 @@
+release749b.py: OK
+ISSUE749_1.txt: OK
+decision749.csv: OK
+effects749.csv: OK
+gate749.csv: OK
+groups749.csv: OK
+ledger749.csv: OK
+params749.csv: OK
+support749.csv: OK
+status 0 10473360 164c74b6eddb01a5b1e4e9746ae5113b12499efe13d4033e2712aab9dd89a74e
+SYNTH749.txt: OK
+PRE749_0.txt: OK
+support749.csv: OK
+gate749.csv: OK
+core749.py: OK
+test749.py: OK
+TEST749_0.txt: OK
+THEORY749.md: OK
+pre749.py: OK
+core747.py: OK
+test747.py: OK
+core746.py: OK
+core591.py: OK
+pre728.py: OK
+SYNTH747.txt: OK
+RUN747_0.txt: OK
+decision747.csv: OK
+geometry747.csv: OK
+names747.csv: OK
+pairs747.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 1309170 max 1.3938936810342639e-14 1.684052897132915e-11
+price abs >1e-11 0 relative 47
+support 162 6.776263578034403e-21
+ledger 918 1.4183099139586375e-13
+empty 0
+groups 3128 4.440892098500626e-14
+params 162 8.998149447769777e-13
+effects 648 1.4948025456318348e-13
+decision 18 0.0
+table abs 0 relative 293
+                          max  size
+tag     k                          
+effects cost     1.490344e-11    20
+        dcost    2.427640e-09    24
+        dlinear  2.341364e-10    20
+        gain     3.002528e-09    78
+        linear   6.487249e-09    86
+        square   1.392706e-11    20
+groups  dq       2.638442e-09    41
+params  LKOH     1.160774e-09     1
+        MGNT     2.423091e-09     1
+        MTSS     2.757438e-09     2

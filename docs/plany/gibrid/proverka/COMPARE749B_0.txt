@@ -1,0 +1,21 @@
+release_exact749B.py: OK
+ISSUE749B_0.txt: OK
+decision749B.csv: OK
+effects749B.csv: OK
+gate749B.csv: OK
+groups749B.csv: OK
+ledger749B.csv: OK
+params749B.csv: OK
+support749B.csv: OK
+status 0 10473360 be4192e9301b81c9c16ebd1bd40ea4f741ff3f4ecaff64c28b4244c071caa753
+identical matrix SHA 918
+stream 1309170 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 918 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 3128 max 1.3877787807814457e-17 3.0125992842930697e-13 strict abs, rel each side [0 0 0]
+params 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 648 max 3.469446951953614e-18 5.597636403988779e-13 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+A/B decision changes 0
+PASS

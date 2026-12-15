@@ -1,0 +1,41 @@
+release749b.py: OK
+ISSUE749_1.txt: OK
+decision749.csv: OK
+effects749.csv: OK
+gate749.csv: OK
+groups749.csv: OK
+ledger749.csv: OK
+params749.csv: OK
+support749.csv: OK
+status 0 10473360 164c74b6eddb01a5b1e4e9746ae5113b12499efe13d4033e2712aab9dd89a74e
+SYNTH749.txt: OK
+PRE749_0.txt: OK
+support749.csv: OK
+gate749.csv: OK
+core749.py: OK
+test749.py: OK
+TEST749_0.txt: OK
+THEORY749.md: OK
+pre749.py: OK
+core747.py: OK
+test747.py: OK
+core746.py: OK
+core591.py: OK
+pre728.py: OK
+SYNTH747.txt: OK
+RUN747_0.txt: OK
+decision747.csv: OK
+geometry747.csv: OK
+names747.csv: OK
+pairs747.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 1309170 max 1.3938936810342639e-14 1.684052897132915e-11
+ledger 918 1.4183099139586375e-13
+empty 0
+groups 3128 4.440892098500626e-14
+params 162 8.998149447769777e-13
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare749.py", line 29, in <module>
+    assert set(x)==set(y)
+AssertionError
