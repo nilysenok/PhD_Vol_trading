@@ -1,0 +1,56 @@
+core714.py: OK
+run714.py: OK
+test714.py: OK
+TEST714_0.txt: OK
+THEORY714.md: OK
+core711.py: OK
+run711.py: OK
+SYNTH711.txt: OK
+RUN711_0.txt: OK
+annual711.csv: OK
+gate711.csv: OK
+rows711.csv: OK
+support711.csv: OK
+annual 102
+rows 3672
+branch  h channel     cross  cross_names  cross_passes       gap  gap_names  gap_passes
+ T2019  1       A  0.015740           17             1  0.008624         17           1
+ T2019  1       S  0.033441           17             1  0.029506         17           1
+ T2019  1       V  0.008279           17             1  0.014409         17           1
+ T2019  5       A  0.003736           11             1  0.005829         15           1
+ T2019  5       S  0.010252           17             1  0.020852         17           1
+ T2019  5       V -0.007403            0             0  0.009678         17           1
+ T2019 22       A -0.001575            6             0 -0.004310          3           0
+ T2019 22       S  0.010360           16             1  0.024447         17           1
+ T2019 22       V  0.003101           14             1  0.015321         17           1
+  full  1       A  0.019516           17             1  0.010091         16           1
+  full  1       S  0.053483           17             1  0.032748         17           1
+  full  1       V  0.017850           17             1  0.022549         17           1
+  full  5       A -0.001707            7             0  0.001221          8           0
+  full  5       S  0.042583           17             1  0.030327         17           1
+  full  5       V  0.025067           17             1  0.012195         17           1
+  full 22       A  0.000911           10             1 -0.003181          5           0
+  full 22       S -0.007144            2             0  0.033246         17           1
+  full 22       V  0.008443           17             1  0.005634         17           1
+support 2754
+gate 18
+branch  h channel  n  wins  outer  passed
+  full  1       A  4     3      1       1
+  full  1       S  4     3      1       1
+  full  1       V  4     3      1       1
+  full  5       A  4     3      1       1
+  full  5       S  4     3      1       1
+  full  5       V  4     3      1       1
+  full 22       A  4     3      1       1
+  full 22       S  4     3      1       1
+  full 22       V  4     3      1       1
+ T2019  1       A 12    11      1       1
+ T2019  1       S 12    11      1       1
+ T2019  1       V 12    11      1       1
+ T2019  5       A 12    11      1       1
+ T2019  5       S 12    11      1       1
+ T2019  5       V 12    11      1       1
+ T2019 22       A 12    11      1       1
+ T2019 22       S 12    11      1       1
+ T2019 22       V 12    11      1       1
+PASS

@@ -1,0 +1,5 @@
+86beed2a1f9845d8be55f5965d6d5cd4025cbac83ca47f2dfec41c86ec8a9174
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims714.py", line 17, in <module>
+    row=x.loc[ch,22,f[0]]
+NameError: name 'ch' is not defined

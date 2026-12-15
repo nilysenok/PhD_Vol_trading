@@ -1,0 +1,24 @@
+SYNTH714.txt: OK
+RUN714_0.txt: OK
+annual714.csv: OK
+decisions714.csv: OK
+gate714.csv: OK
+rows714.csv: OK
+support714.csv: OK
+distance 1.1368683772161603e-13
+annual 102 10
+c11 0.0
+c12 0.0
+c21 0.0
+c22 0.0
+g11 0.0
+g12 0.0
+g21 0.0
+g22 0.0
+diag 0.0
+cross 0.0
+gap 0.0
+rows 3672 37
+support 2754 13
+gate 18 4
+PASS
