@@ -1,0 +1,9 @@
+test_empty (__main__.T) ... ok
+test_graph (__main__.T) ... ok
+test_masks (__main__.T) ... ok
+test_own (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.125s
+
+OK

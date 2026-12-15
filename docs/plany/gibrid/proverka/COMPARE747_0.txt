@@ -1,0 +1,15 @@
+SYNTH747.txt: OK
+RUN747_0.txt: OK
+decision747.csv: OK
+geometry747.csv: OK
+names747.csv: OK
+pairs747.csv: OK
+pairs 7344 PASS
+names 918 PASS
+energy 4.547473508864641e-12
+residual 2.1316282072803006e-14
+ratio 2.949029909160572e-17
+lower 1.1213252548714081e-14
+upper 1.27675647831893e-14
+geometry 162 PASS
+decision 36 PASS
