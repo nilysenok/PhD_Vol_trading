@@ -1,0 +1,7 @@
+SYNTHETIC PASS: grouping, inactive masking, exact zero, timestamp modulo
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/a662/audit.py", line 74, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/a662/audit.py", line 59, in run
+    assert (z.start>=0).all(), 'Unknown first-bar timestamps require separate handling'
+AssertionError: Unknown first-bar timestamps require separate handling

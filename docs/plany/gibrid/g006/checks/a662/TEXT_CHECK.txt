@@ -1,0 +1,12 @@
+BLOCK 2016 [{'branch': 'full', 'block': '2016', 'ready': 0, 'total': 667, 'active': 621, 'g': 575, 'a': 539, 'r': 589, 'z': 575, 'w': 565}, {'branch': 'full', 'block': '2016', 'ready': 1, 'total': 3617, 'active': 3617, 'g': 3374, 'a': 0, 'r': 3374, 'z': 3558, 'w': 3517}]
+SECOND 2016 35400 [{'branch': 'full', 'block': '2016', 'ready': 0, 'second': 35400, 'total': 42, 'active': 34, 'g': 32, 'a': 0, 'r': 32, 'z': 32, 'w': 28}, {'branch': 'full', 'block': '2016', 'ready': 1, 'second': 35400, 'total': 3617, 'active': 3617, 'g': 3374, 'a': 0, 'r': 3374, 'z': 3558, 'w': 3517}]
+SECOND 2016 36000 [{'branch': 'full', 'block': '2016', 'ready': 0, 'second': 36000, 'total': 593, 'active': 567, 'g': 525, 'a': 526, 'r': 538, 'z': 524, 'w': 519}]
+BLOCK 2018 [{'branch': 'T2019', 'block': '2018', 'ready': 0, 'total': 448, 'active': 438, 'g': 392, 'a': 402, 'r': 417, 'z': 408, 'w': 389}, {'branch': 'T2019', 'block': '2018', 'ready': 1, 'total': 3870, 'active': 3870, 'g': 3540, 'a': 0, 'r': 3540, 'z': 3791, 'w': 3744}]
+SECOND 2018 35400 [{'branch': 'T2019', 'block': '2018', 'ready': 0, 'second': 35400, 'total': 14, 'active': 13, 'g': 13, 'a': 0, 'r': 13, 'z': 13, 'w': 10}, {'branch': 'T2019', 'block': '2018', 'ready': 1, 'second': 35400, 'total': 3870, 'active': 3870, 'g': 3540, 'a': 0, 'r': 3540, 'z': 3791, 'w': 3744}]
+SECOND 2018 36000 [{'branch': 'T2019', 'block': '2018', 'ready': 0, 'second': 36000, 'total': 429, 'active': 421, 'g': 376, 'a': 400, 'r': 400, 'z': 393, 'w': 376}]
+EARLY full 2015Q1 [{'active': 935, 'a': 915}]
+EARLY full 2015Q2 [{'active': 925, 'a': 644}]
+AFTER_Q2 full nonzero_a 0
+EARLY T2019 2015Q1 [{'active': 935, 'a': 915}]
+EARLY T2019 2015Q2 [{'active': 925, 'a': 644}]
+AFTER_Q2 T2019 nonzero_a 0

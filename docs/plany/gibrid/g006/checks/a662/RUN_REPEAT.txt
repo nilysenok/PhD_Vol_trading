@@ -1,0 +1,30 @@
+SYNTHETIC PASS: grouping, inactive masking, exact zero, timestamp modulo
+{
+  "blocks": 18,
+  "day_rows": 1510,
+  "inputs": {
+    "graph661.csv": "137aec82dbbcbc070675b991073359768300a9e51eafb3baf37bb9881b19522b",
+    "graph662.csv": "5d20f76e82e641da5af395ea9b7a127bd06aa78d32de228c0b6e3aa3eedc5b5f",
+    "opened661.csv": "02997f06b619f41ffc5a85c200f5fec6337be5d9aaa04b311952602a52ba3f0a",
+    "opened662.csv": "02997f06b619f41ffc5a85c200f5fec6337be5d9aaa04b311952602a52ba3f0a"
+  },
+  "outputs": {
+    "block": {
+      "rows": 36,
+      "sha256": "b26bc0fe70c1a5749d97e60bb686fe9dfe9b0cdd3ffc009faabac0afaf511078"
+    },
+    "second": {
+      "rows": 99,
+      "sha256": "ac0f45260b3bf63acff8e2fa33b4b21e693e986c0e6e86846601baed646feeca"
+    },
+    "ticker": {
+      "rows": 530,
+      "sha256": "9fe060864d6fb7ed2669b691304e721dea2d1805bd4a9a13d2519a462361a0e5"
+    }
+  },
+  "ready661": 25296,
+  "ready662": 22141,
+  "rows": 25670,
+  "sign_checks": 25296,
+  "tickers": 17
+}
