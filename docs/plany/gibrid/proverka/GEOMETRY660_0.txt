@@ -1,0 +1,9 @@
+2016 10954 err 4.440892098500626e-16 positive J 9257 control mass 0.17954903517593257 RMS [0.15252354 0.09354905 0.09078909]
+subset sum     4284
+size    4284
+Name: ready, dtype: int64
+2018 19556 err 4.440892098500626e-16 positive J 16314 control mass 0.17159191280598804 RMS [0.15314635 0.09636413 0.09141413]
+subset sum     4318
+size    4318
+Name: ready, dtype: int64
+PASS

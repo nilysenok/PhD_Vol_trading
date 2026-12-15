@@ -1,0 +1,18 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/freeze660.csv
+SG VG 54
+SG AG 54
+SE VC 54
+AR-SR positive gain per h h
+1     8
+5     7
+22    8
+dtype: int64
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_660/ledger.csv
+SG VG 54
+SG AG 54
+SE VC 54
+AR-SR positive gain per h h
+1     8
+5     7
+22    8
+dtype: int64
