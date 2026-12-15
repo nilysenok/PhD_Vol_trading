@@ -1,0 +1,17 @@
+SYNTH711.txt: OK
+RUN711_0.txt: OK
+annual711.csv: OK
+gate711.csv: OK
+rows711.csv: OK
+support711.csv: OK
+annual 102 12
+lo0 0.0
+hi0 0.0
+lo1 0.0
+hi1 0.0
+lower 0.0
+upper 0.0
+rows 2754 24
+support 5508 9
+gate 36 4
+PASS

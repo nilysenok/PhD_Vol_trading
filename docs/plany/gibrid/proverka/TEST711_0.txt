@@ -1,0 +1,11 @@
+test_both (__main__.K714) ... ok
+test_calendar (__main__.K714) ... ok
+test_enumerate (__main__.K714) ... ok
+test_equal (__main__.K714) ... ok
+test_fraction (__main__.K714) ... ok
+test_no_self (__main__.K714) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.350s
+
+OK
