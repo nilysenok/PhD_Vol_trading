@@ -33,7 +33,7 @@ def calculate(n):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('round',type=int,choices=(*range(45,54),55,56,*range(60,90),*range(93,579)))
+    parser.add_argument('round',type=int,choices=(*range(45,54),55,56,*range(60,90),*range(93,582)))
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args();doc,tables=calculate(args.round)
     for name,t in tables.items():
