@@ -151,8 +151,11 @@ def test_stream():
 
 def test_driver_horizons():
     import inspect
-    assert inspect.getclosurevars(run.run).globals['f'].H==run.f.H
+    for driver in (run.branch,run.timed_support):
+        assert inspect.getclosurevars(driver).globals['f'].H==run.f.H
     assert tuple(run.f.H)==(1,5,22)
+
+
 @pytest.mark.parametrize('channel','SVA')
 def test_decision(channel):
     rows=[]
