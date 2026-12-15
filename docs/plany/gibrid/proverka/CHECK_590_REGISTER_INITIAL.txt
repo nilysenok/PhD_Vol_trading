@@ -1,0 +1,3 @@
+PASS1296transfer+1944extra controls, exact identifiers/SHA, no openings
+PASS12initial full files physically byte-identical to final
+PASS initial replay18attempts/3pairs/9numbers; repeated rules explicit

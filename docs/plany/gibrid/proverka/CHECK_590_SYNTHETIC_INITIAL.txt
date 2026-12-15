@@ -1,0 +1,15 @@
+.........F............                                                   [100%]
+=================================== FAILURES ===================================
+____________________ Cases.test_maturity_and_request_clocks ____________________
+
+self = <test_krug590.Cases testMethod=test_maturity_and_request_clocks>
+
+    def test_maturity_and_request_clocks(self):
+     # The condition for gamma has no tp or outcome and excludes query s itself.
+>    s=pd.to_datetime(['2015-01-01','2015-01-02','2015-01-03']);c=pd.Timestamp('2015-01-03');x=np.array([.2,.4,100.]);W=np.column_stack([np.ones(3),np.zeros((3,3))]);p=a.projection(W[s<c],x[s<c]);self.assertEqual(p['gamma'][0],.3)
+E    AssertionError: np.float64(0.29999999999999993) != 0.3
+
+docs/plany/gibrid/proverka/test_krug590.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/proverka/test_krug590.py::Cases::test_maturity_and_request_clocks
+1 failed, 21 passed in 0.99s

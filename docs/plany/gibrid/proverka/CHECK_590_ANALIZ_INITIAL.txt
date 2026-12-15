@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet590.py", line 58, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet590.py", line 43, in run
+    claim(q(590,'full',22)-q(589,'full',22),'0.001811');claim(q(590,'full_bez2022',22)-q(589,'full_bez2022',22),'-0.002201');claim(q(590,'T2019',22)-q(589,'T2019',22),'0.001784')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet590.py", line 10, in claim
+    assert literal.replace('.',',').replace('-','−') in text,literal
+AssertionError: -0.002201

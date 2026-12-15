@@ -1,0 +1,3 @@
+own x_hex ['0x1.7a8636cbf1c1cp-6', '0x1.7a8636cbf1bddp-6', '0x1.7a8636cbf1bddp-6'] mask 5 ready False exact array([ 2.31032882e-02,  0.00000000e+00, -3.42121834e-14,  0.00000000e+00])
+primary x_hex ['0x1.7a8636cbf1b9fp-6', '0x1.7a8636cbf1b9fp-6', '0x1.7a8636cbf1b9fp-6'] mask 5 ready False exact array([0.02310329, 0.        , 0.        , 0.        ])
+PASS both exact input certificates; strict cross-input g2 discrepancy remains recorded, output inactive

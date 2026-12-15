@@ -1,0 +1,3 @@
+{"round": 590, "status": "PASS", "summaries": 18, "groups": 1717, "joint": 18, "scalar_comparisons": 14186, "maximum_difference": 3.1086244689504383e-15, "diagnostic_openings": 0, "new_forecasts": 0}
+590 H589_P22 1668 rows 5004 cells max 0.0
+PASS54 D-partition, fixed full period weights

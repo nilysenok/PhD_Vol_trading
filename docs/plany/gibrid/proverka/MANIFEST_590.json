@@ -1,0 +1,23 @@
+{
+  "branch": "gl3-v-gibrid",
+  "card_commit": "d235d2706",
+  "card_sha256": "69ac26ef3aff99e2f493336321241f20d9c22414fa5dc93cd58d6c6e2bb23d12",
+  "forecasts": 752043,
+  "forecast_exceedances": 0,
+  "projection_strict_exceedances": 1,
+  "inactive_projection_only": true,
+  "scripts": {
+    "krug590.py": "a15e7e6756abf70ba780732596bb325904810544b4b69c307c216664bb1f0799",
+    "full590.py": "264a2ba3bf5c0222105b3a0b500e78437761e74216a5013164585e505d0ea7d8",
+    "test_krug590.py": "858990589afc723b6bc9edef49ce3ab60aca1c49ca44ffc7619f8ea24cc4fe47",
+    "metadata590.py": "558efc9de5452c3e1cd4add409172f40b7f39c01a03305e6325500edc52587c4",
+    "certificate590.py": "069b2dea729d2078a03db506cc5fa8834e23607cd0e7fd5110aee92d60592635",
+    "clocks590.py": "a3d1aabc787a8292bc9b7e184393d082105082e955477f2929a70ea0125cb44b",
+    "aggregate590.py": "d32f27b35267d0b2e2f842ae41aa56519056ff3c59953bb4c9e7ff52076c0064",
+    "d0_590.py": "dc291eccf69428ca5e43262ab05c5d368ad941858e5a3e8058a080390b709d3a",
+    "registry590.py": "0f336ab1b4114f7f27abd57225ee884288f015b2e9dde89c619b87526de9566d",
+    "otchet590.py": "90a2b5c198e5f628be19e1e4560a7cb43922f1fa23c09964b33329a3573d394a",
+    "otchet590_tables.py": "6fe58fd7a5a48b628fc049be3c8c1028683d4eb27c72559370b54a841b03c5a2",
+    "criteria590.py": "bbc4f81bbcd966f5dd3219050703d55fd1b0b15107a287e93536bfc094b46766"
+  }
+}

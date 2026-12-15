@@ -1,0 +1,2 @@
+PASS all6885 projection clocks, empty states and rank support,45cuts
+PASS reported primary inactive gamma against exact rational certificate; original cross-input FAIL retained

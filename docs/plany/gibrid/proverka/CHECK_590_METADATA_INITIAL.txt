@@ -1,0 +1,5 @@
+STRICT inactive g2 FAIL retained; exact two-input certificate exists; all other projection parameters pass
+PROJ 6885 45 cuts max 3.400213669898459e-14
+COEF 20655 max 4.440892098500626e-15 0exceedances
+PASS51full+34early bitSHA
+MATMUL 21945 maxratio 0.05959004778244792 warnings 3981

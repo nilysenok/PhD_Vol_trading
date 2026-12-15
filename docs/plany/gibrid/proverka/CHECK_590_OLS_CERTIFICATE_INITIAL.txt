@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision590.py", line 34, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision590.py", line 16, in run
+    augmented=[row+[y] for row,y in zip(A,rhs)];n=len(keep);assert len(A)==n
+AssertionError

@@ -1,0 +1,13 @@
+rows ticker       date  h  k        x
+  LKOH 2015-03-19 22 63 0.023103
+  LKOH 2015-03-20 22 63 0.023103
+  LKOH 2015-03-23 22 63 0.023103
+x_constant_binary64 False mask 5 ready False
+raw_lstsq array([ 2.31032882e-02,  0.00000000e+00, -3.40529650e-14,  0.00000000e+00]) exact_binary_input array([ 2.31032882e-02,  0.00000000e+00, -3.42121834e-14,  0.00000000e+00]) offset_lstsq array([ 2.31032882e-02,  0.00000000e+00, -3.42121834e-14,  0.00000000e+00])
+reported array([ 2.31032882e-02,  0.00000000e+00, -5.08283106e-17,  0.00000000e+00]) exact_difference array([2.59861577e-15, 0.00000000e+00, 3.41613551e-14, 0.00000000e+00])
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision590.py", line 36, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision590.py", line 32, in run
+    assert len(np.unique(x))==1
+AssertionError

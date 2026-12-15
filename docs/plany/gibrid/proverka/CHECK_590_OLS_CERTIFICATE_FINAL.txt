@@ -1,0 +1,13 @@
+own x_hex ['0x1.7a8636cbf1c1cp-6', '0x1.7a8636cbf1bddp-6', '0x1.7a8636cbf1bddp-6'] mask 5 ready False exact array([ 2.31032882e-02,  0.00000000e+00, -3.42121834e-14,  0.00000000e+00])
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/certificate590.py", line 34, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/certificate590.py", line 24, in run
+    W=p[m.WCOL].to_numpy(float);x=p.x.to_numpy(float);fit=m.projection(W,x);exact=exact_fit(W,x,fit['keep'])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 4119, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 6264, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['w0', 'w1', 'w3'] not in index"

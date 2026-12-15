@@ -1,0 +1,7 @@
+proj 1989 max 3.400213669898459e-14 strict exceedances 1
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare590.py", line 25, in <module>
+    for name,key,report in [('proj',PROJKEY,'PROJ'),('validation',KEY,None),('unbounded',KEY,None),('transfer',KEY,None),('controls',KEY+['method','anchor'],'CONTROLS'),('support',['branch','h','k','ticker'],None),('diagnostics',['branch','h','k','ticker'],None),('decomposition',['branch','h','rule'],None),('bits',['end','ticker'],'BITS')]:compare(name,key,report)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare590.py", line 22, in compare
+    if failed:pd.DataFrame(failed).to_csv(P/f'EXCEED_EARLY_590_{name}.csv',index=False,mode='x');raise AssertionError(name)
+AssertionError: proj
