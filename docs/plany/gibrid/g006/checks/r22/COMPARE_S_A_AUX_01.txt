@@ -1,0 +1,125 @@
+{
+  "status": "PASS_AVAILABLE_METADATA_ONLY",
+  "totals": {
+    "parameters": 306,
+    "equation_rows": 1632,
+    "residuals": 22132,
+    "ready_dates": 2012,
+    "cold_dates": 180
+  },
+  "blocks": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "residuals": 0,
+      "parameters": 17
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "residuals": 1001,
+      "parameters": 17
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "residuals": 4026,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "residuals": 0,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "residuals": 1001,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "residuals": 1001,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "residuals": 1001,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q1",
+      "residuals": 990,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q2",
+      "residuals": 1001,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q3",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q4",
+      "residuals": 1012,
+      "parameters": 17
+    },
+    {
+      "branch": "E2018",
+      "block": "2018",
+      "residuals": 4015,
+      "parameters": 17
+    }
+  ],
+  "pending": [
+    "cross-program numeric coefficients and scores",
+    "ideal geometry and certificate contents behind author hashes"
+  ],
+  "E_openings": 0
+}

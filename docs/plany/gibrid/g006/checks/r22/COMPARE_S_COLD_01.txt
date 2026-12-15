@@ -1,0 +1,24 @@
+{
+  "status": "PASS_EMPTY_RESIDUAL_PROOF",
+  "blocks": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "calendar_days": 90,
+      "issuance": 1530,
+      "frozen_training_rows": 0,
+      "ready_dates": 0,
+      "required_residual_rows": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "calendar_days": 90,
+      "issuance": 1530,
+      "frozen_training_rows": 0,
+      "ready_dates": 0,
+      "required_residual_rows": 0
+    }
+  ],
+  "E_openings": 0
+}

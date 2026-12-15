@@ -1,0 +1,14 @@
+{
+  "status": "FIRST_STOP_EXACT_FIELD",
+  "row": 1,
+  "key": {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "s": "2015-01-01",
+    "ticker": "AFLT"
+  },
+  "field": "source_cut",
+  "author": "2014-12-31",
+  "independent": "2015-01-01",
+  "E_openings": 0
+}

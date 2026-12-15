@@ -1,0 +1,1 @@
+PASS_SYNTHETIC_S_A: both dates, weekend, cut, four corruptions

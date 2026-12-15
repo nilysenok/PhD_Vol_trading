@@ -1,0 +1,2 @@
+PASS_SYNTHETIC_S_A: both dates, weekend, cut, four corruptions
+PASS_S_A_SHARED_FIELDS {'issuance': 37264, 'labels': 37264} difference fields 0
