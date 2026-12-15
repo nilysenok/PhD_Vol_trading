@@ -1,0 +1,9 @@
+test_limits (__main__.T) ... ok
+test_linear (__main__.T) ... ok
+test_overlap (__main__.T) ... ok
+test_path (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK
