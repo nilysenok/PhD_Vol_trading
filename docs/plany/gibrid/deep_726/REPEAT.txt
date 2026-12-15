@@ -1,0 +1,23 @@
+....                                                                     [100%]
+4 passed in 0.53s
+calendar 918 1bf15763e0c938e90e71ba07208ca1a783b4dbfb1db80770762de52e9b0d06c8
+summary 972 9bb20dd206372f5daa28ef509abad29537b0a21b1019939795875e2fa33a53bf
+groups 1394 ee6f0bdc4a73be8a24e4c47b23efce8fe27db6fa5fb3f27c23ef69ddeff24243
+theory 5 017030b14757007ca03f5ffd8bcc64db2119b7084dd6a2d8f26d21b493f535bf
+gate 75 7cba08215ed2e138f0eb18397c788568ac0d697178a6597e7837cb474a8c98ac
+ h law field  direction  full_inner  full_outer  T2019_inner  T2019_outer  passed
+ 1   E     A          1           4           1           12            1       1
+ 1   E     B         -1           4           1           12            1       1
+ 1   E     H          1           4           1           12            1       1
+ 1   L     A          1           3           1           11            1       1
+ 1   L     B         -1           3           1           11            1       1
+ 1   M     A          1           3           1           11            1       1
+ 1   M     B         -1           3           1           11            1       1
+ 1   N     A          1           4           1           12            1       1
+ 1   N     B         -1           4           1           12            1       1
+ 5   E     A          1           4           1           12            1       1
+ 5   E     B         -1           4           1           12            1       1
+ 5   E     H          1           4           1           12            1       1
+22   E     A          1           4           1           12            1       1
+22   E     B         -1           4           1           12            1       1
+22   E     H          1           4           1           12            1       1
