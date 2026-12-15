@@ -1,0 +1,9 @@
+test_boundary (__main__.Check) ... ok
+test_episode (__main__.Check) ... ok
+test_holiday (__main__.Check) ... ok
+test_no_xp (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

@@ -1,0 +1,7 @@
+SYNTH755.txt: OK
+RUN755_0.txt: OK
+gate755.csv: OK
+support755.csv: OK
+support 486 PASS
+gate 18 PASS
+PASS
