@@ -60,6 +60,12 @@ def run():
     token=HERE/'R18B_PERMISSION.json'
     if not token.exists()or json.loads(token.read_text()).get('card_commit')!='3bbed310a':raise PermissionError('separate out_B signal')
     source=AUTHOR/'out';candidate=AUTHOR/'out_B';results=[]
+    allowed={'FORECAST_SEAL.json.gz','PREPARATION.json.gz'}|{name+'.csv.gz'for name in ['R18_EARLY_LEDGER','codes','coefficients','coverage','coverage_prepare','dates','decision','feature_prediction','forecasts','frozen','price_diagnostics','verdict']}
+    _,old_manifest=read_csv(source/'manifest.csv.gz')
+    if {r['file']for r in old_manifest}!=allowed:raise AssertionError('R18-B fixed source whitelist')
+    for r in old_manifest:check_sha(sha(source/r['file']),r['sha256'])
+    expected_files={'R18_EARLY_LEDGER.csv.gz','feature_prediction.csv.gz','R18_B_MANIFEST.csv.gz','R18_B_PROTOCOL.json.gz'}
+    if {p.name for p in candidate.iterdir()}!=expected_files:raise AssertionError('R18-B exactly4 files')
     for name,value in SOURCE.items():check_sha(sha(source/name),value)
     for name,ledger in [('R18_EARLY_LEDGER.csv.gz',True),('feature_prediction.csv.gz',False)]:
         fields,a=read_csv(source/name);fields2,b=read_csv(candidate/name)
@@ -72,6 +78,21 @@ def run():
         a=next(x for x in manifest if x['file']==r['file'])
         for field in ('source_sha256','sha256','changed_rows','changed_cells'):
             if str(r[field])!=a[field]:raise AssertionError('R18-B manifest '+field)
+    with gzip.open(candidate/'R18_B_PROTOCOL.json.gz','rt')as f:protocol=json.load(f)
+    check_sha(sha(AUTHOR.parent/'R18_B.md'),protocol['card_sha256'])
+    check_sha(SOURCE['manifest.csv.gz'],protocol['source_manifest_sha256'])
+    check_sha(sha(AUTHOR/'EVALUATE_CHECK_INITIAL.json'),protocol['initial_fail_sha256'])
+    check_sha(sha(candidate/'R18_B_MANIFEST.csv.gz'),protocol['manifest_sha256'])
+    for field,v in dict(changed_cells=56,changed_physical_rows=4,logical_rows=2,loss_attempts=144,new_losses=108,repeat_losses=36,ledger_rows=1728,new_evaluations=0,history_openings=0).items():
+        if protocol[field]!=v:raise AssertionError('R18-B protocol '+field)
+    if protocol['scientific_status']!='fail':raise AssertionError('R18-B scientific status')
+    for name in ['R18_EARLY_LEDGER.csv.gz','feature_prediction.csv.gz']:
+        _,rows=read_csv(source/name);_,changes=expected(rows,name.startswith('R18_EARLY'))
+        expected_changes=[]
+        for i in sorted({r[0]for r in changes}):
+            row=rows[i];fields=[k for k in row if any(r[0]==i and r[1]==k for r in changes)]
+            expected_changes.append(dict(row=i,key=[row[k]for k in ('branch','block','h')],fields=fields))
+        if expected_changes!=protocol['changes'][name]:raise AssertionError('R18-B exact protocol changes')
     from storage18 import write
     write(HERE/'R18B_CHECK_INITIAL.jsonl.gz',results)
     print('R18_B_EXACT_PASS',results,flush=True)

@@ -1,0 +1,271 @@
+{
+  "code_files": 53,
+  "maximum_lines": 182,
+  "files": [
+    {
+      "file": "account18.py",
+      "lines": 135,
+      "sha256": "ca2ea69ba406bd171a7f121d4c4599a52be381975ea92fba5362db3977b48bf9"
+    },
+    {
+      "file": "check_anchors18.py",
+      "lines": 64,
+      "sha256": "11a065db77e36e073ad93e491cd6544e7eb817254682d9b96fee6798d26329fb"
+    },
+    {
+      "file": "check_private18.py",
+      "lines": 22,
+      "sha256": "f73cb935d02397aba01b1abb9b938e9eea56297e1e09dee5faf7bf5bd9723a58"
+    },
+    {
+      "file": "check_r18b.py",
+      "lines": 100,
+      "sha256": "c344b3cb0da9389cd5210077826f645ddb7092a61e38c17bef04112e78c97423"
+    },
+    {
+      "file": "check_r18c.py",
+      "lines": 89,
+      "sha256": "f702cc6020b5b1fcfd493176d319c344af03f84526dfc91fb8d19cdf3e48e84c"
+    },
+    {
+      "file": "check_r18c_protocol.py",
+      "lines": 34,
+      "sha256": "3416b91be2c7b79c90ba592b7db5ae3907c00e24925192a57cd1a5d648e239c8"
+    },
+    {
+      "file": "coeff18.py",
+      "lines": 24,
+      "sha256": "e79286995b1f8e103b38dfec302d5c77e50fe8f92ba8fb2ec3d24932c5b5d6bb"
+    },
+    {
+      "file": "compare_apps18.py",
+      "lines": 85,
+      "sha256": "de4d08e99f7b3306d0153ce47d87d2d368ee3174cffd335af341d286ab107811"
+    },
+    {
+      "file": "compare_forecast_math18.py",
+      "lines": 50,
+      "sha256": "434a1f60c800b2c8706efad90043e9cc63b939518ffd3208be09ff492f276210"
+    },
+    {
+      "file": "compare_forecasts18.py",
+      "lines": 87,
+      "sha256": "494121385eff376a91854ff73edcc2a7776be1c61bf6b0e5e3cd23abaa763b11"
+    },
+    {
+      "file": "compare_inputs18.py",
+      "lines": 18,
+      "sha256": "e424f8ccda77d01d2c32185a7dbb74b3284d2eb5fa5022765b22256e6576be87"
+    },
+    {
+      "file": "compare_launch18.py",
+      "lines": 18,
+      "sha256": "8c6fc7a24b7f021d514fb5a2b146534abd05eeb9e8b79a19c63375f4285d1eea"
+    },
+    {
+      "file": "compare_ledger18.py",
+      "lines": 61,
+      "sha256": "ab1570ffc2c923cb2b786bac8b16a14c89175a75384fcc991c7ee9fefb4926e1"
+    },
+    {
+      "file": "compare_text18.py",
+      "lines": 101,
+      "sha256": "bc87c244bf3765e6b78ea387023130092a0481d66b7fd5005f6c57640e0aeb9a"
+    },
+    {
+      "file": "compare_tools18.py",
+      "lines": 90,
+      "sha256": "deaf52c6c07f43d58740c7d98539f7bcef7fc129eea4b2b87735506f9b8bc05c"
+    },
+    {
+      "file": "composition.py",
+      "lines": 42,
+      "sha256": "a6f61d5dd4a026977dc406137fac563f8af4143396a2ec4c39c5f2ee41830e02"
+    },
+    {
+      "file": "decision18.py",
+      "lines": 40,
+      "sha256": "67e92f1e8f1b719380e46189da8f6aceae3a7cd0eee848a392f0067823d85558"
+    },
+    {
+      "file": "eval_guard18.py",
+      "lines": 20,
+      "sha256": "216ddc4c3a0b044f00ef376bc8745f7887b9fd51d037bdce9d784def292c768b"
+    },
+    {
+      "file": "evaluate18.py",
+      "lines": 71,
+      "sha256": "e951a3ddcd730d3b2c28c2855d3c8bc027f9a9cacfcca416a9a462aed6ee2649"
+    },
+    {
+      "file": "evaluate_launch18.py",
+      "lines": 13,
+      "sha256": "e7111d16cc954abd899bf05d5388428955effe26a896e4a848aba0551c9ceddd"
+    },
+    {
+      "file": "export18.py",
+      "lines": 43,
+      "sha256": "9647ff292377df8d3fea3cf854eacc722d71aecad1eccedcc4b05ef0876c2b15"
+    },
+    {
+      "file": "ledger18.py",
+      "lines": 91,
+      "sha256": "775eed243a6c146e72cf73d9a66340fe8e5525e36761359738531e3cf72f796b"
+    },
+    {
+      "file": "math18.py",
+      "lines": 63,
+      "sha256": "96c9081bf8b7ee9b042380d977b41a58f7d87f6f7300ceac03dc768122146d87"
+    },
+    {
+      "file": "model.py",
+      "lines": 92,
+      "sha256": "66a797d82c0aa37ce2c667ac56657a227e073fbdfd393e59bcee7ad6dc7e45cd"
+    },
+    {
+      "file": "numeric.py",
+      "lines": 182,
+      "sha256": "c57f499ed43e4e6635e1d440e74a196689c33876062893aa51aa2c79e5fed908"
+    },
+    {
+      "file": "pipeline18.py",
+      "lines": 41,
+      "sha256": "b49e1aa584ed4bb816f29c7e758a60ad4f08e5f33d45bed81f8147e8dd37e9c7"
+    },
+    {
+      "file": "post_launch18.py",
+      "lines": 16,
+      "sha256": "4027e40e542bf7cb7dce78cb18df532274851c9b9990245cd589555776ffd986"
+    },
+    {
+      "file": "prepare18.py",
+      "lines": 74,
+      "sha256": "374f05f8df8998756877e646ca5c87cdbe9bae7fe34f3957ef1ab20635956e9f"
+    },
+    {
+      "file": "prepare_launch.py",
+      "lines": 13,
+      "sha256": "f871709c2a512aa764a9c96b77b81c8cc30ed77b70874b5fc1a9d696dafba81c"
+    },
+    {
+      "file": "public18.py",
+      "lines": 24,
+      "sha256": "6263e140167a46588f5be9e105f7f6731eb88391da379ade075b1d75abb0a5b6"
+    },
+    {
+      "file": "ratio18.py",
+      "lines": 17,
+      "sha256": "baedc2a020697b5f6dc3bd3f2c6e825ff86713749afcb118aa7a2f207a1aee85"
+    },
+    {
+      "file": "read_own18.py",
+      "lines": 32,
+      "sha256": "7da3a328344db30eb8379c99a4f637303c596e5e201873649bd388e843942ec7"
+    },
+    {
+      "file": "registry.py",
+      "lines": 33,
+      "sha256": "68312410195b51547bfc80aeff169b1397aa91a23fb38453a4092155a0f3cd9a"
+    },
+    {
+      "file": "replay18.py",
+      "lines": 43,
+      "sha256": "c897e646ea41a5cc9f774f31e421fb4dac6ba863b6c1f051b9e4b4afd1e2d961"
+    },
+    {
+      "file": "resolve_comparisons18.py",
+      "lines": 52,
+      "sha256": "582195b9f4bf4d365356382849e5e00079657515185066d935d3a53d798006e3"
+    },
+    {
+      "file": "serialize18.py",
+      "lines": 54,
+      "sha256": "f0785dfc0fd71cf6554247493b3c780c0ef6fd82e01c9062c70348621d7ea1d9"
+    },
+    {
+      "file": "source18.py",
+      "lines": 52,
+      "sha256": "110761b117d864843e3c47c1541ab792b9908f491569baf496c89bc33ca72277"
+    },
+    {
+      "file": "sqrt18.py",
+      "lines": 26,
+      "sha256": "18657f003196a335a57f70d89a1ca3dac6335a57d714a6fd89fdbf211d6b98e9"
+    },
+    {
+      "file": "stats18.py",
+      "lines": 83,
+      "sha256": "95577309678aa757b04b3a27e37be2ba771385a94a660279aca8086c28d796e6"
+    },
+    {
+      "file": "storage18.py",
+      "lines": 43,
+      "sha256": "32beb58412e20941c9ab4650bdc0694057610ced6f39244de4311ec9a3cd252d"
+    },
+    {
+      "file": "supplement18.py",
+      "lines": 42,
+      "sha256": "d6ecd9192b8ac5dfc5b7836de9a610370aef88097e5041acc39a2b01f1e2114f"
+    },
+    {
+      "file": "test_certificates.py",
+      "lines": 72,
+      "sha256": "e4375f06566fb15bc10307e4eee282b93721e1a4e92e38487085984ec9603848"
+    },
+    {
+      "file": "test_core.py",
+      "lines": 149,
+      "sha256": "b0efc5a35af21512f1ee0fa68d25d5a469c9d35decf902c4ec708672148c3209"
+    },
+    {
+      "file": "test_eval_export.py",
+      "lines": 22,
+      "sha256": "1118fa1bbb2079cc73300fc24fa0c26dd669e7d5ab3b3bb1bdf37681a8148635"
+    },
+    {
+      "file": "test_eval_guard.py",
+      "lines": 51,
+      "sha256": "8372ca125b7937468f27890e5c2700a7c95879cf01838de2b0e7733695342136"
+    },
+    {
+      "file": "test_export_stats.py",
+      "lines": 38,
+      "sha256": "ba396862ce5503d247a3f0376c3957fab0890a6367e646e57c4a5ef02285a8e7"
+    },
+    {
+      "file": "test_pipeline.py",
+      "lines": 29,
+      "sha256": "c7050bdb9303be9410ea62fc5a117b79fd3b8b9b9868a5df581b4db1820449c0"
+    },
+    {
+      "file": "test_r18b.py",
+      "lines": 49,
+      "sha256": "7065ee069ea6b424459b6c4e34e4d1b48a13e85a730e6b7ba0338e696f73a542"
+    },
+    {
+      "file": "test_r18c.py",
+      "lines": 46,
+      "sha256": "1cb2776dd885ac0a918603893b94ecd788c9e5f5c5b79a5b50fe95c2ab4fb62b"
+    },
+    {
+      "file": "test_replay_integration.py",
+      "lines": 92,
+      "sha256": "d474cd3af023a5051817988cbcdb074492c6bd47ffa0ef90ee99f1b95c035f8f"
+    },
+    {
+      "file": "timeline.py",
+      "lines": 58,
+      "sha256": "bd67fe92153fa212c99e7b3737fc5c0acb7436e3208638b9b0d2158d6af3976d"
+    },
+    {
+      "file": "trace18.py",
+      "lines": 41,
+      "sha256": "5bf8598a5db427c4bb823a01265c3e1dc2f356a81c4f44814c191337663b9d96"
+    },
+    {
+      "file": "validate_eval18.py",
+      "lines": 69,
+      "sha256": "ce3c52e394c4d67f591a7f5241b6990f786a7edb29bb96c254ccafa26cf55d99"
+    }
+  ]
+}

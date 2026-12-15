@@ -1,0 +1,17 @@
+{
+  "stage": "synthetic_frozen_before_out_C",
+  "files": [
+    {
+      "file": "check_r18c.py",
+      "sha256": "f702cc6020b5b1fcfd493176d319c344af03f84526dfc91fb8d19cdf3e48e84c"
+    },
+    {
+      "file": "test_r18c.py",
+      "sha256": "1cb2776dd885ac0a918603893b94ecd788c9e5f5c5b79a5b50fe95c2ab4fb62b"
+    },
+    {
+      "file": "SYNTHETIC_11_R18C.txt.gz",
+      "sha256": "07f2c52323a609f120f3993bf1bd0ea5eec77e823fc87bf9cd5bd405a2802354"
+    }
+  ]
+}

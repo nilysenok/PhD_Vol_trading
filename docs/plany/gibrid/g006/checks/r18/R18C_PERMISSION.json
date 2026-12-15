@@ -1,0 +1,6 @@
+{
+  "card_commit": "53d38e40d",
+  "authorization_commit": "6b3d2d941",
+  "synthetic_seal_sha256": "58449ca1926218bca8f359b47f11efc1776fe69c0d537f91a79c21f6deb44d4d",
+  "scope": "Only original/corrected frozen next_equal overlay, no history"
+}

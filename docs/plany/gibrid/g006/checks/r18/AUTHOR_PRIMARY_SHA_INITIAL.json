@@ -1,0 +1,66 @@
+{
+  "authorization_commit": "2dc66f7b0",
+  "files": [
+    {
+      "file": "FORECAST_SEAL.json.gz",
+      "sha256": "5b3114d95a664d81ba5f1680e50dfe5de413e5085472a8a1b73f8fb15e0494bd"
+    },
+    {
+      "file": "PREPARATION.json.gz",
+      "sha256": "cd7f39321917e3d15f9ede812ec1506536adb9b4868e8abb0e58d79399ce0786"
+    },
+    {
+      "file": "R18_EARLY_LEDGER.csv.gz",
+      "sha256": "babc2e746b1ef6fdab103a9d19b23ae824366c18d6644e400a6ff4bab82881a6"
+    },
+    {
+      "file": "codes.csv.gz",
+      "sha256": "23213a98f1d4ed57a6c7316d8a0edec74b5c2e4a45d7a569cb39b0f963f59906"
+    },
+    {
+      "file": "coefficients.csv.gz",
+      "sha256": "0261e6a3f80dca47ec7381e67a1c85d46670544f6d0fd7813a42af6805686144"
+    },
+    {
+      "file": "coverage.csv.gz",
+      "sha256": "e59e630580ca46dbd8ded87f2e781803f942532db5ecb6d744568cd30a710b55"
+    },
+    {
+      "file": "coverage_prepare.csv.gz",
+      "sha256": "fb7573e8fb42dbe3c9f48d2493dfc0ba408b89a019ba2fac7a6a687fabc9d4ee"
+    },
+    {
+      "file": "dates.csv.gz",
+      "sha256": "2fabf2e13de88907c0e4462c30f47fbf0178e875140b346712b0978e06b90996"
+    },
+    {
+      "file": "decision.csv.gz",
+      "sha256": "43320f1c07eab18865a82d57386f5a70134bfd15b5f24ddc53a3592a7167b27c"
+    },
+    {
+      "file": "feature_prediction.csv.gz",
+      "sha256": "7951ea4f92adac95509aeb18181fbbca645fe5be7e24c8bad30f155e26e9584e"
+    },
+    {
+      "file": "forecasts.csv.gz",
+      "sha256": "abe7ad7899f3eda76448e45d99e2f24236448baebd4c47909281d30a964c232a"
+    },
+    {
+      "file": "frozen.csv.gz",
+      "sha256": "80a38b632c60bf7f833eaeb83fb5e9dba4246332acb63b676b558b55d916abe6"
+    },
+    {
+      "file": "manifest.csv.gz",
+      "sha256": "2f01477bab162ebd4f70eb30da677cee3945490c73ff3ce2e4d22c1a55c1c05f"
+    },
+    {
+      "file": "price_diagnostics.csv.gz",
+      "sha256": "3dad665d29c0bb96640aacfcef2a8dc60e1a87258a2db68a7b685b66093d4ff8"
+    },
+    {
+      "file": "verdict.csv.gz",
+      "sha256": "e99c6625f1365a97dc94aeb4bd77fd82792eb6f387733b441db9b23f4caab89b"
+    }
+  ],
+  "code_reads": 0
+}
