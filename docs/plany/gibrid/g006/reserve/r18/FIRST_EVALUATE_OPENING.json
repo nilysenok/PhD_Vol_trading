@@ -1,0 +1,11 @@
+{
+  "stage": "evaluate",
+  "authorization_commit": "11de10ab5",
+  "first_opening": true,
+  "planned_loss_attempts": 144,
+  "planned_new_losses": 108,
+  "planned_repeat_losses": 36,
+  "planned_ledger_rows": 1728,
+  "full_openings": 0,
+  "test2019_openings": 0
+}
