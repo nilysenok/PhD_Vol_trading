@@ -1,0 +1,25 @@
+SYNTH688.txt: OK
+PRE688_0.txt: OK
+coeff688.csv: OK
+coverage688.csv: OK
+dist688.csv: OK
+fit688.csv: OK
+source688.csv: OK
+core688.py: OK
+run688.py: OK
+score688.py: OK
+test688.py: OK
+TEST688_1.txt: OK
+THEORY688.md: OK
+../kartochki/K691_krug688.md: OK
+fit complete 342 0 0 0
+fit residual 342 2.831641803142084e-14 0 0
+coeff b0 17442 2.1649348980190553e-15 0 0
+coeff bx 17442 2.55351295663786e-15 0 0
+coeff bz 17442 1.3461454173580023e-15 0 0
+coeff bu 17442 9.992007221626409e-16 0 0
+coeff t0 17442 1.609823385706477e-15 0 0
+coeff tx 17442 2.192690473634684e-15 0 0
+coeff tz 17442 1.1934897514720433e-15 0 0
+coeff tu 17442 8.881784197001252e-16 0 0
+PASS

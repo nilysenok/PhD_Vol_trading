@@ -1,0 +1,18 @@
+test_both (__main__.Cases) ... ok
+test_caps (__main__.Cases) ... ok
+test_derivative (__main__.Cases) ... ok
+test_edges (__main__.Cases) ... ok
+test_null (__main__.Cases) ... ok
+test_profile (__main__.Cases) ... ok
+test_spaces (__main__.Cases) ... ok
+test_unit (__main__.Cases) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.886s
+
+OK

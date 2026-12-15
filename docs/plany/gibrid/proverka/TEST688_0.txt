@@ -1,0 +1,28 @@
+test_both (__main__.Cases) ... FAIL
+test_caps (__main__.Cases) ... ok
+test_derivative (__main__.Cases) ... ok
+test_edges (__main__.Cases) ... ok
+test_null (__main__.Cases) ... ok
+test_profile (__main__.Cases) ... ok
+test_spaces (__main__.Cases) ... ok
+test_unit (__main__.Cases) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+======================================================================
+FAIL: test_both (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test688.py", line 94, in test_both
+    s.decisions()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/score688.py", line 39, in decisions
+    assert len(xp)==17
+AssertionError
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.703s
+
+FAILED (failures=1)
