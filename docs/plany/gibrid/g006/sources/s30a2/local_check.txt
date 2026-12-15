@@ -1,0 +1,11 @@
+All pins, date plan, request order, observed gaps and saved SHA PASS
+requests, headers, responses, checked, unrequested: 13 13 12 6 489
+status {200: 13} min gap 2.104
+months_checked {'2015-01': 6}
+classes {'CONTENTS': 6, 'RULE': 38, 'PRORULE': 32, 'NOTICE': 396, 'AIDS': 6, 'PRESDOCU': 4}
+duplicate ids 0 []
+records {'inter_issue_1': 3, 'inter_issue_0': 2}
+exceptions {'mods_header': 6, 'page_gaps': 5, 'front_blocks': 6, 'cover_mismatch': 1, 'check_parts': 5, 'inter_issue': 3}
+flags {'review': 444, 'possible_revision': 37, 'class': 4}
+last checked {'timeUTC': '2026-12-15T06:55:14.435+00:00', 'step': 'check', 'date': '2015-01-09', 'issue': 6, 'rows': 92, 'exceptions': 2, 'sha': '43ac319ad56c3c1a9fdf931cb7c842dfa5569a12a6a8ca939ddec446000479c6'}
+last log record {'timeUTC': '2026-12-15T06:55:38.876+00:00', 'step': 'STOP', 'i': 12, 'date': '2015-01-12', 'kind': 'M', 'reason': 'timeout The read operation timed out', 'monthly': {'2015-01': 6}}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T06:54:42.236+00:00",
+  "volume": 80,
+  "first": 1,
+  "last": 251,
+  "sha256": {
+    "plan.tsv": "b776aea4c8a9f4505158df780abd8cd2cbd0258caf291f843cd52bcc79b87889",
+    "calendar.tsv": "99eb4cee13a139f00fd0a03938d89bac7a7fe259d9bc9bd0f6a3ed4cd51a631d",
+    "../S30_A2_CARD.md": "2adcfef2ba4a89a327002d7e691f5de303c3524723e6a2cfb4ea02f8619fef29",
+    "../S30_A_CHECK.md": "caf3a872903d01f3a6304a65fe4a8fdd68f8320cd5970d1e95ae4c366586c41f",
+    "../S30_CHECK.md": "50bf0e06dde3f745087a2f686807f435b5e94c3a22e78db8fd116139ac6f1d92",
+    "pilot.py": "fe5ffb3060701ab535bac8b30fb1b3536e2086c05b506efc4699fddb090ab690",
+    "tests.py": "128d4eba01474ba2b72871c3137eb02635c595d594d3b576c9b750b316665871",
+    "tests.log": "17c2104c99c35e82be4400df81f93410d35f3659db2f43eaa112f5be93e7c690",
+    "../S30_A_CARD.md": "12b6c020a9ff4454779d6057fd2850c7afcd8261de074da579bae7fb6cbf2f81",
+    "../S30_PILOT_PRE.md": "6c22f20cfeec002f15793028d0c6eb8c92fefc7aaa917eb40f398f17a679e324"
+  }
+}

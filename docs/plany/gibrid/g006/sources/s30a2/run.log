@@ -1,0 +1,28 @@
+2015-01-02 1 75
+2015-01-05 2 91
+2015-01-06 3 94
+2015-01-07 4 62
+2015-01-08 5 68
+2015-01-09 6 92
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a2/pilot.py", line 323, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a2/pilot.py", line 283, in main
+    b=fetch(i,d,k,path)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a2/pilot.py", line 94, in fetch
+    b=r.read(cap+1)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 459, in read
+    n = self.readinto(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 493, in readinto
+    return self._readinto_chunked(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 598, in _readinto_chunked
+    n = self._safe_readinto(temp_mvb)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 621, in _safe_readinto
+    n = self.fp.readinto(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1270, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1128, in read
+    return self._sslobj.read(len, buffer)
+socket.timeout: The read operation timed out

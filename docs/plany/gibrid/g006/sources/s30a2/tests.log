@@ -1,0 +1,17 @@
+test_books (__main__.Tests) ... ok
+test_calendar (__main__.Tests) ... ok
+test_correction (__main__.Tests) ... ok
+test_dtd (__main__.Tests) ... ok
+test_fullcalendar (__main__.Tests) ... ok
+test_last_page (__main__.Tests) ... ok
+test_layout (__main__.Tests) ... ok
+test_missing (__main__.Tests) ... ok
+test_neighbors (__main__.Tests) ... ok
+test_reissue (__main__.Tests) ... ok
+test_split (__main__.Tests) ... ok
+test_stops (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK
