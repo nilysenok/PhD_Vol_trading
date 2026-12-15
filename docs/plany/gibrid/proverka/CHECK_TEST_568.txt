@@ -1,0 +1,1 @@
+K571 SHA PASS; exits, reciprocal entries, no S, unit scale, donor masks, discontinuity, prefix, causality and maturity PASS

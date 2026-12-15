@@ -1,0 +1,42 @@
+validation
+MATCH rows 162 max abs 2.220446049250313e-16
+unbounded
+MATCH rows 162 max abs 4.440892098500626e-16
+calibration
+MATCH rows 162 max abs 1.5709655798445965e-14
+decomposition
+MATCH rows 30 max abs 1.1102230246251565e-16
+diagnostics
+MATCH rows 306 max abs 0
+COEF
+MATCH rows 7956 max abs 1.7763568394002505e-15
+MATCH rows 162 max abs 0
+                 model  diagonal  unbounded     ok  quarters  better  changed  personal     brier   brier_t   more   pass
+branch h  k
+T2019  1  5   0.454169  0.454227   0.448950  False         0      12       17     False  0.488334  0.488176  False  False
+          22  0.454028  0.454028   0.448950  False         0       0       17     False  0.488566  0.488566  False  False
+          63  0.449406  0.449021   0.448950  False         0       7       17     False  0.488334  0.488334   True  False
+       5  5   0.498854  0.498885   0.508054  False         0      10       17     False  0.624920  0.625062   True  False
+          22  0.498868  0.498880   0.508054  False         1       8       17     False  0.624930  0.624917  False  False
+          63  0.505795  0.506882   0.508054  False         0      11       17     False  0.624920  0.624920  False  False
+       22 5   0.481850  0.481808   0.489314  False         1       8       17     False  0.314240  0.313731  False  False
+          22  0.481854  0.481964   0.489314  False         0       9       17     False  0.314777  0.314369  False  False
+          63  0.488700  0.489016   0.489314  False         0       7       17     False  0.314240  0.314240  False  False
+full   1  5   0.302030  0.301986   0.316365  False         0       7       17      True  0.445594  0.444426  False  False
+          22  0.302057  0.302057   0.316365  False         0       0       17      True  0.445457  0.445457  False  False
+          63  0.312157  0.312945   0.316365  False         0      12       17     False  0.445594  0.445594  False  False
+       5  5   0.327957  0.327973   0.331643  False         0       9       17     False  0.626792  0.621946  False  False
+          22  0.327982  0.327978   0.331643  False         0       7       17     False  0.625943  0.626078   True  False
+          63  0.329588  0.330710   0.331643  False         0      14       17     False  0.626792  0.626792  False  False
+       22 5   0.391522  0.391387   0.397340  False         0      11       17     False  0.316713  0.314692  False  False
+          22  0.391355  0.391426   0.397340  False         0       8       17     False  0.318308  0.315993  False  False
+          63  0.397112  0.396644   0.397340  False         0       9       17     False  0.316713  0.316713  False  False
+accepted 0
+                n  s_count  k_count  n_count
+branch h  k
+T2019  1  5  3538     2408      504      626
+       5  5  3482     1171     1707      604
+       22 5  3242       40     2629      573
+full   1  5  3617     2616      460      541
+       5  5  3563     1356     1674      533
+       22 5  3317       95     2716      506

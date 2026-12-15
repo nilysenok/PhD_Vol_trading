@@ -1,0 +1,13 @@
+MATCH rows 27540 max abs 5.773159728050814e-15
+frozen cutoffs and duplicate prefixes agree 55080 27540
+              rows  dates  names
+period   h
+T2019    1    3552    252     17
+         5    3552    252     17
+         22   3552    252     17
+extended 1   32187   2351     17
+         5   32131   2347     17
+         22  31877   2330     17
+full     1   31800   2325     17
+         5   31799   2325     17
+         22  31800   2325     17
