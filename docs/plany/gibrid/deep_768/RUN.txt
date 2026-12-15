@@ -1,0 +1,8 @@
+....                                                                     [100%]
+4 passed in 0.76s
+full 93952eb29f381e862a71ae237ae9409e702926980cbfaeb10bad96b474c6553c
+T2019 54da48d0399130d0a407f12d9a93f6cffec92ed71bf8d202f8bf899a71dfacc6
+files 2 48f7416cfb3bfab5605383761ecfddbbff3de6e4f2fae07ee607a3a1e07b31e6
+annual 136 5b26f53e68f071503d9d569a0ddd5151ec1266245530fdd27cb342f95d988efb
+support 162 2dc824267f25e8a4badde12af1efc04095a8f796606fddbe821bb84ebbb71cad
+gate 18 b40ea2d9eb1f68a861331dbee75556c49e5d524b77fedb3c8a710db8beb76f3a
