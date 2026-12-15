@@ -1,0 +1,13 @@
+{
+  "status": "INDEPENDENT_FROZEN_PENDING_COMPARISON",
+  "cells": 68,
+  "rows": 4284,
+  "actions": 1053,
+  "loss_cells": 4511052,
+  "matrix_sha": "e1971bbbf1a8179332fdfbf40e0d522785a0083e50b58e50223212ddf8942aa5",
+  "y_sha": "984808dd2ddecc3872c8fa4e5460d98f25e9411b4607882987833999b4f34bb5",
+  "card_sha": "43e2397adc688779727dd7a40e470160a03d92929ede38dd8db0384b178f7548",
+  "joint_in_every_H": false,
+  "seconds": 56.964033792,
+  "cell_sha": "c79c6de871883a0353bba2ad02cdce6362c89cd5b1eb75a1b38ef043fc06018b"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 140, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--authorized',action='store_true');compare(p.parse_args().authorized)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 112, in compare
+    records.append(validate_cell(primary[key],own[key],b.rv.to_numpy(float),F[idx],b.date,b.tp))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 56, in validate_cell
+    ext(p['star'],o['star'],'star')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 24, in ext
+    assert p['gap']==o['gap'],(where,'gap')
+AssertionError: ('star', 'gap')

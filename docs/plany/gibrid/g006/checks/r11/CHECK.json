@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "cells": 68,
+  "rows": 4284,
+  "actions": 1053,
+  "intervals": 12,
+  "CH_repeat": true,
+  "max_width": "1987/1247843559599663317098317217792",
+  "joint_in_every_H": false,
+  "D_folds": 4284,
+  "M_folds": 204,
+  "all_cell_digests_equal": true,
+  "all_exact_tie_sets_equal": true,
+  "primal_dual_all_actions_verified": true,
+  "attempts": 3,
+  "pairs": 3,
+  "new_numbers": 24,
+  "no_primary_code_read": true
+}

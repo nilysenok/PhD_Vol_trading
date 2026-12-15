@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 138, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--authorized',action='store_true');compare(p.parse_args().authorized)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 110, in compare
+    records.append(validate_cell(primary[key],own[key],b.rv.to_numpy(float),F[idx],b.date,b.tp))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r11/compare.py", line 48, in validate_cell
+    for key in ['ticker','quarter','n','n_i','names','bits','rows']:assert p[key]==o[key],key
+AssertionError: names
