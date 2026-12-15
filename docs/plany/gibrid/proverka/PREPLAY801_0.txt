@@ -1,0 +1,44 @@
+core801.py: OK
+pre801.py: OK
+THEORY801.md: OK
+test801.py: OK
+TEST801_0.txt: OK
+core592.py: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS archive 270
+support 270 288bd8749d7f7652cdf7609b98192bbba050420254620f3d873ccad5b6b816eb
+branch  h signal  wins  outer  passed
+ T2019  1      A    12      1       1
+ T2019  1      C    12      1       1
+ T2019  1      J    12      1       1
+ T2019  1      L    12      1       1
+ T2019  1      T    12      1       1
+ T2019  5      A    12      1       1
+ T2019  5      C    12      1       1
+ T2019  5      J    12      1       1
+ T2019  5      L    12      1       1
+ T2019  5      T    12      1       1
+ T2019 22      A    12      1       1
+ T2019 22      C    12      1       1
+ T2019 22      J    12      1       1
+ T2019 22      L    12      1       1
+ T2019 22      T    12      1       1
+  full  1      A     4      1       1
+  full  1      C     4      1       1
+  full  1      J     4      1       1
+  full  1      L     4      1       1
+  full  1      T     4      1       1
+  full  5      A     4      1       1
+  full  5      C     4      1       1
+  full  5      J     4      1       1
+  full  5      L     4      1       1
+  full  5      T     4      1       1
+  full 22      A     4      1       1
+  full 22      C     4      1       1
+  full 22      J     4      1       1
+  full 22      L     4      1       1
+  full 22      T     4      1       1
+gate 30 c6091e7e22ebca57a23d23d586b87791a71f041a30c73810a1236277203a8cb1
+PASS

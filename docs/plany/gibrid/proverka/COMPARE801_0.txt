@@ -1,0 +1,20 @@
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+status 0 21562800 1a4e46ce79d486622d2663b69355f25dc3a6126ee146be1ea94a6cb81249f197
+same order 1a4e46ce79d486622d2663b69355f25dc3a6126ee146be1ea94a6cb81249f197
+identical matrix SHA 1890
+stream 2695350 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 270 max 4.5536491244391186e-17 1.6590909090909092 strict abs, rel each side [0 0 0]
+gate 30 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1890 max 2.220446049250313e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 6440 max 1.3877787807814457e-17 3.0086107597423447e-10 strict abs, rel each side [0 0 0]
+effects 270 max 1.0164395367051604e-19 inf strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

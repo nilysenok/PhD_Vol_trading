@@ -1,0 +1,9 @@
+test_cancel (__main__.Sign) ... ok
+test_equal (__main__.Sign) ... ok
+test_rotation (__main__.Sign) ... ok
+test_weights (__main__.Sign) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
