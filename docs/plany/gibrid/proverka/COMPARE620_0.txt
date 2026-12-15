@@ -1,0 +1,20 @@
+prior primary SHA same 108 of 108
+exit 0 length 8625120 digest c815f3e52b1a7a5be49f6f2db2a5d6f40c912ee72bd8a747a3dea79c51db43ff
+all SHA before comparison PASS 8625120
+support full 1 4 4 3 3 4
+support full 5 4 4 3 3 4
+support full 22 4 4 3 3 4
+support T2019 1 12 12 11 11 12
+support T2019 5 12 12 11 11 12
+support T2019 22 12 12 11 11 12
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+prediction 756 1078140 1.732555071631836e-16 0.000919580170363069 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'MR': np.float64(3.621235256101585e-17), 'MK': np.float64(3.621235256101585e-17), 'MC': np.float64(3.621235256101585e-17), 'IR': np.float64(1.732555071631836e-16), 'IK': np.float64(3.642919299551295e-17), 'IC': np.float64(5.453536927602087e-17), 'RR': np.float64(3.621235256101585e-17), 'RK': np.float64(1.3660947373317356e-16), 'RC': np.float64(3.621235256101585e-17)}
+ledger loss 756 max 4.996003610813204e-16 fail 0
+ledger rmse 756 max 7.589415207398531e-19 fail 0
+ledger mae 756 max 8.673617379884035e-19 fail 0
+ledger rows 756 fields 4536 cumulative errors 0

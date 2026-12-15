@@ -1,0 +1,26 @@
+counts rows 8262 fields 8262 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 112
+groups dq 2576 max 6.245004513516506e-17 fail 0
+groups rows 2576 fields 5152 cumulative errors 0
+gains gain 162 max 1.8473129482104208e-16 fail 0
+gains linear 162 max 8.345047674815927e-17 fail 0
+gains logpart 162 max 1.5269478822021033e-16 fail 0
+gains pos 162 max 2.9223962816231407e-16 fail 0
+gains neg 162 max 1.2344356417796714e-16 fail 0
+gains best_s 162 max 7.635761144503142e-17 fail 0
+gains best_v 162 max 7.635761806247632e-17 fail 0
+gains cost 162 max 6.601210984594501e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 756 max 4.996003610813204e-16 fail 0
+ledger rmse 756 max 7.589415207398531e-19 fail 0
+ledger mae 756 max 8.673617379884035e-19 fail 0
+ledger rows 756 fields 4536 cumulative errors 0
+dates rows 4530 fields 31710 cumulative errors 0
+support rows 48 fields 528 cumulative errors 0
+params beta 486 max 4.06112697724087e-13 fail 0
+params gradient 486 max 8.935448735092333e-12 fail 0
+params rows 486 fields 1944 cumulative errors 0
+B XP T P OR equal
+distinct all except cold PASS
+PASS
