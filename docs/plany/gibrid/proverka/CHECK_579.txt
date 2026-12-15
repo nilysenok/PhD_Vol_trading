@@ -1,0 +1,274 @@
+### CHECK_TEST_579_INITIAL.txt
+test_const_and_zero (__main__.Synthetic579) ... ok
+test_contrarian (__main__.Synthetic579) ... ok
+test_half_and_permutation_mean (__main__.Synthetic579) ... ok
+test_hierarchy_and_empty (__main__.Synthetic579) ... ok
+test_invalid_prices (__main__.Synthetic579) ... ok
+test_maturity_and_zero (__main__.Synthetic579) ... ok
+test_no_x_variation (__main__.Synthetic579) ... ok
+test_ranks_and_ties (__main__.Synthetic579) ... ok
+test_scale_names (__main__.Synthetic579) ... ok
+test_self_excluded (__main__.Synthetic579) ... ok
+test_strict_query_and_future (__main__.Synthetic579) ... ok
+test_two_pairs_and_gaps (__main__.Synthetic579) ... FAIL
+
+======================================================================
+FAIL: test_two_pairs_and_gaps (__main__.Synthetic579)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test_krug579.py", line 31, in test_two_pairs_and_gaps
+    p=np.full((1,51,17),np.nan);p[:,[0,1,2,26,27,28],:]=1.;v=m.stock_features(p);np.testing.assert_array_equal(v[0,:,:6],0);np.testing.assert_array_equal(v[0,:,-2:],[2,2])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 771, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+(shapes (17, 2), (2,) mismatch)
+ ACTUAL: array([[2., 2.],
+       [2., 2.],
+       [2., 2.],...
+ DESIRED: array([2, 2])
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.028s
+
+FAILED (failures=1)
+
+
+### CHECK_TEST_579_FINAL.txt
+test_const_and_zero (__main__.Synthetic579) ... ok
+test_contrarian (__main__.Synthetic579) ... ok
+test_half_and_permutation_mean (__main__.Synthetic579) ... ok
+test_hierarchy_and_empty (__main__.Synthetic579) ... ok
+test_invalid_prices (__main__.Synthetic579) ... ok
+test_maturity_and_zero (__main__.Synthetic579) ... ok
+test_no_x_variation (__main__.Synthetic579) ... ok
+test_ranks_and_ties (__main__.Synthetic579) ... ok
+test_scale_names (__main__.Synthetic579) ... ok
+test_self_excluded (__main__.Synthetic579) ... ok
+test_strict_query_and_future (__main__.Synthetic579) ... ok
+test_two_pairs_and_gaps (__main__.Synthetic579) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.032s
+
+OK
+
+
+### CHECK_EARLY_579_INITIAL.txt
+EARLY579 full 2015Q1
+EARLY579 full 2015Q2
+EARLY579 full 2015Q3
+EARLY579 full 2015Q4
+EARLY579 full 2016
+EARLY579 T2019 2015Q1
+EARLY579 T2019 2015Q2
+EARLY579 T2019 2015Q3
+EARLY579 T2019 2015Q4
+EARLY579 T2019 2016Q1
+EARLY579 T2019 2016Q2
+EARLY579 T2019 2016Q3
+EARLY579 T2019 2016Q4
+EARLY579 T2019 2017Q1
+EARLY579 T2019 2017Q2
+EARLY579 T2019 2017Q3
+EARLY579 T2019 2017Q4
+EARLY579 T2019 2018
+PASS independent early579; two-prefix features exact; no evaluation reads
+
+
+### CHECK_COMPARE_EARLY_579_INITIAL.txt
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive
+ 1  5   False        False              0          False              17              17             13         False               0           False               17               17              11
+ 1 22   False        False              0          False              17              17             10         False               0           False               17               17              10
+ 1 63   False        False              0          False              17              17             10          True               0           False               17               17               8
+ 5  5   False        False              0          False              17              17              8         False               0           False               17               17              10
+ 5 22   False        False              0          False              17              17              9         False               0           False               17               17               9
+ 5 63   False        False              0          False              17              17             12          True               1           False               17               17               9
+22  5   False        False              0           True              17              17             11         False               0            True               17               17              11
+22 22   False        False              0           True              17              17              9         False               0           False               17               17               7
+22 63   False        False              0           True              17              17              7         False               0           False               17               17               7
+PASS validation 162 2.7755575615628914e-16
+PASS unbounded 162 1.6653345369377348e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 306 8.187894806610529e-16
+PASS criteria 0 of 9
+COEF 5958 13 max component 1.3322676295501878e-15 strict exceedances 0 own max residual 0.0
+
+
+### CHECK_PARAMETERS_EARLY_579_INITIAL.txt
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters579.py", line 58, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--final-approved',action='store_true');inspect(parser.parse_args().final_approved)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/parameters579.py", line 47, in inspect
+    if min(counts)==0:np.testing.assert_array_equal(vals,job['co'][row.k,'T']['values'][2*t:2*t+2])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 2 (100%)
+Max absolute difference among violations: 2.22044605e-16
+Max relative difference among violations: 1.42173138e-16
+ ACTUAL: array([1.56179, 1.56179])
+ DESIRED: array([1.56179, 1.56179])
+
+
+### CHECK_PARAMETERS_EARLY_579_FINAL.txt
+PARAMETERS579 2015-01-01 459
+PARAMETERS579 2015-04-01 918
+PARAMETERS579 2015-07-01 1377
+PARAMETERS579 2015-10-01 1836
+PARAMETERS579 2016-01-01 2295
+PARAMETERS579 2016-04-01 2754
+PARAMETERS579 2016-07-01 3213
+PARAMETERS579 2016-10-01 3672
+PARAMETERS579 2017-01-01 4131
+PARAMETERS579 2017-04-01 4590
+PARAMETERS579 2017-07-01 5049
+PARAMETERS579 2017-10-01 5508
+PARAMETERS579 2018-01-01 5967
+PASS all support/counts/positive multipliers/shared T,V 5967 active 5958 maxdiff 1.3322676295501878e-15
+
+
+### CHECK_579_INITIAL.txt
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent579 full 1 0 excesses
+independent579 full 5 0 excesses
+independent579 full 22 0 excesses
+independent579 T2019 1 0 excesses
+independent579 T2019 5 0 excesses
+independent579 T2019 22 0 excesses
+independent579 extended 1 0 excesses
+independent579 extended 5 0 excesses
+independent579 extended 22 0 excesses
+PASS 579 full 1
+PASS 579 T2019 1
+PASS 579 extended 1
+PASS 579 full 5
+PASS 579 T2019 5
+PASS 579 extended 5
+PASS 579 full 22
+PASS 579 T2019 22
+PASS 579 extended 22
+579 36 registered metrics; 18 opening rows: PASS
+579 12784731 comparisons; max 8.423817199343375e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+579 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+579 h1 RMSE compared with all3 original108 rows on identical keys PASS
+579 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+579 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+579 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS independent579 all forecasts/statistics/CHANNELS
+
+
+### CHECK_PARAMETERS_579_INITIAL.txt
+PARAMETERS579 2015-01-01 459
+PARAMETERS579 2015-04-01 918
+PARAMETERS579 2015-07-01 1377
+PARAMETERS579 2015-10-01 1836
+PARAMETERS579 2016-01-01 2295
+PARAMETERS579 2016-04-01 2754
+PARAMETERS579 2016-07-01 3213
+PARAMETERS579 2016-10-01 3672
+PARAMETERS579 2017-01-01 4131
+PARAMETERS579 2017-04-01 4590
+PARAMETERS579 2017-07-01 5049
+PARAMETERS579 2017-10-01 5508
+PARAMETERS579 2018-01-01 5967
+PARAMETERS579 2018-04-01 6426
+PARAMETERS579 2018-07-01 6885
+PARAMETERS579 2018-10-01 7344
+PARAMETERS579 2019-01-01 7803
+PARAMETERS579 2019-04-01 8262
+PARAMETERS579 2019-07-01 8721
+PARAMETERS579 2019-10-01 9180
+PARAMETERS579 2020-01-01 9639
+PARAMETERS579 2020-04-01 10098
+PARAMETERS579 2020-07-01 10557
+PARAMETERS579 2020-10-01 11016
+PARAMETERS579 2021-01-01 11475
+PARAMETERS579 2021-04-01 11934
+PARAMETERS579 2021-07-01 12393
+PARAMETERS579 2021-10-01 12852
+PARAMETERS579 2022-01-01 13311
+PARAMETERS579 2022-04-01 13770
+PARAMETERS579 2022-07-01 14229
+PARAMETERS579 2022-10-01 14688
+PARAMETERS579 2023-01-01 15147
+PARAMETERS579 2023-04-01 15606
+PARAMETERS579 2023-07-01 16065
+PARAMETERS579 2023-10-01 16524
+PARAMETERS579 2024-01-01 16983
+PARAMETERS579 2024-04-01 17442
+PARAMETERS579 2024-07-01 17901
+PARAMETERS579 2024-10-01 18360
+PARAMETERS579 2025-01-01 18819
+PARAMETERS579 2025-04-01 19278
+PARAMETERS579 2025-07-01 19737
+PARAMETERS579 2025-10-01 20196
+PARAMETERS579 2026-01-01 20655
+PASS all support/counts/positive multipliers/shared T,V 20655 active 20646 maxdiff 5.773159728050814e-15
+COEF 20646 45 max component 5.773159728050814e-15 strict exceedances 0 own max residual 0.0
+
+
+### CHECK_DEEP_579_INITIAL.txt
+{"round": 579, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 5.065392549852277e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+579 H578_P22 1668 rows 5004 cells max 0.0
+
+
+### CHECK_D0_579_INITIAL.txt
+DONE H579_P5 1 full 229 0.023
+DONE H579_P5 1 full_bez2022 0 0.0001
+DONE H579_P5 5 full 807 0.0808
+DONE H579_P5 5 full_bez2022 0 0.0001
+DONE H579_P5 22 full 1063 0.1064
+DONE H579_P5 22 full_bez2022 483 0.0484
+DONE H579_P22 1 full 228 0.0229
+DONE H579_P22 1 full_bez2022 0 0.0001
+DONE H579_P22 5 full 807 0.0808
+DONE H579_P22 5 full_bez2022 0 0.0001
+DONE H579_P22 22 full 1064 0.1065
+DONE H579_P22 22 full_bez2022 488 0.0489
+DONE H579_P63 1 full 227 0.0228
+DONE H579_P63 1 full_bez2022 0 0.0001
+DONE H579_P63 5 full 807 0.0808
+DONE H579_P63 5 full_bez2022 0 0.0001
+DONE H579_P63 22 full 1068 0.1069
+DONE H579_P63 22 full_bez2022 497 0.0498
+Independent D0 calculation complete
+PASS 579 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling
+
+
+### CHECK_OTCHET_579_INITIAL.txt
+PASS early numerical prose and limits
+PASS evaluation numerical prose, groups, DM and rounding; no JOINT required by K582
+
+
+### CHECK_OTCHET_TABLES_579_INITIAL.txt
+PASS579report27target/fact/delta/status rows, 45 p/Holm cells;central filtered36attempts/18openings identical to local;other-circle results not opened
+
+
+### CHECK_BITS_579_INITIAL.txt
+PASS all85 independently frozen prefix state SHA; max date03.02.2026
+PASS BITS 50906 rows 407248 values/date/ready comparisons exactly 47413 ready

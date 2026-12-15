@@ -1,0 +1,2 @@
+PASS all85 independently frozen prefix state SHA; max date03.02.2026
+PASS BITS 50906 rows 407248 values/date/ready comparisons exactly 47413 ready

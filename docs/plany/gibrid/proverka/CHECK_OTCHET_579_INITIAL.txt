@@ -1,0 +1,2 @@
+PASS early numerical prose and limits
+PASS evaluation numerical prose, groups, DM and rounding; no JOINT required by K582

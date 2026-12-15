@@ -1,0 +1,17 @@
+test_const_and_zero (__main__.Synthetic579) ... ok
+test_contrarian (__main__.Synthetic579) ... ok
+test_half_and_permutation_mean (__main__.Synthetic579) ... ok
+test_hierarchy_and_empty (__main__.Synthetic579) ... ok
+test_invalid_prices (__main__.Synthetic579) ... ok
+test_maturity_and_zero (__main__.Synthetic579) ... ok
+test_no_x_variation (__main__.Synthetic579) ... ok
+test_ranks_and_ties (__main__.Synthetic579) ... ok
+test_scale_names (__main__.Synthetic579) ... ok
+test_self_excluded (__main__.Synthetic579) ... ok
+test_strict_query_and_future (__main__.Synthetic579) ... ok
+test_two_pairs_and_gaps (__main__.Synthetic579) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.032s
+
+OK
