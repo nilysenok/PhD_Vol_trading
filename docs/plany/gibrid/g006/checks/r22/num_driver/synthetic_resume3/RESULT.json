@@ -1,0 +1,65 @@
+{
+  "mode": "synthetic",
+  "results": [
+    {
+      "branch": "E2016",
+      "source_receipts": 457,
+      "counts": {
+        "issuance": 1564,
+        "labels": 1564,
+        "signal_updates": 1117,
+        "training_labels": 1154,
+        "active_D": 2,
+        "active_U": 2,
+        "active_S": 2,
+        "valid_positive": 1153,
+        "valid_zero": 1,
+        "invalid": 1,
+        "unresolved": 409
+      },
+      "numeric_checks": [
+        {
+          "status": "PASS_DRIVER_DIRECT_READER",
+          "counts": {
+            "models": 17,
+            "training": 68,
+            "daily": 90,
+            "certificates": 0,
+            "geometry": 90,
+            "provenance": 81
+          },
+          "direct_balance_checks": 0,
+          "artificial_only": true,
+          "E_openings": 0
+        },
+        {
+          "status": "PASS_DRIVER_DIRECT_READER",
+          "counts": {
+            "models": 17,
+            "training": 68,
+            "daily": 2,
+            "certificates": 22,
+            "geometry": 2,
+            "provenance": 122
+          },
+          "direct_balance_checks": 500,
+          "artificial_only": true,
+          "E_openings": 0
+        }
+      ],
+      "closed_blocks": [
+        "2015Q1",
+        "2015Q2"
+      ]
+    }
+  ],
+  "old_certificate_SHA_matched": 22,
+  "prefix_receipts_exact": false,
+  "prefix_reused_from_verified_reference": true,
+  "history_executed": false,
+  "E_openings": 0,
+  "cpu_seconds": 23.967227,
+  "wall_seconds": 23.999872542,
+  "peak_rss_platform": 159088640,
+  "bytes": 881156
+}

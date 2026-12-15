@@ -1,0 +1,9 @@
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR models.jsonl.gz
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR training.jsonl.gz
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR daily.jsonl.gz
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR certificates.jsonl.gz
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR geometry.jsonl.gz
+UNCHANGED_NUMERIC_STREAM_AFTER_REPAIR provenance.jsonl.gz
+PASS: expected stop, no resource leak, new identifier, 92 days, 22 old certificate SHA, 500 checks
+FINAL_RESOURCE 23.949708 160038912 883126
+CODE_LINES [('assemble.py', 100), ('bootstrap.py', 67), ('numeric_verify.py', 127), ('observer.py', 115), ('registry.py', 115), ('resume.py', 52), ('run.py', 171), ('sink.py', 144), ('temporal.py', 78), ('test_driver.py', 171), ('transport.py', 25)]

@@ -1,0 +1,30 @@
+[
+  {
+    "status": "PASS_DRIVER_DIRECT_READER",
+    "counts": {
+      "models": 17,
+      "training": 68,
+      "daily": 90,
+      "certificates": 0,
+      "geometry": 90,
+      "provenance": 81
+    },
+    "direct_balance_checks": 0,
+    "artificial_only": true,
+    "E_openings": 0
+  },
+  {
+    "status": "PASS_DRIVER_DIRECT_READER",
+    "counts": {
+      "models": 17,
+      "training": 68,
+      "daily": 2,
+      "certificates": 22,
+      "geometry": 2,
+      "provenance": 122
+    },
+    "direct_balance_checks": 500,
+    "artificial_only": true,
+    "E_openings": 0
+  }
+]

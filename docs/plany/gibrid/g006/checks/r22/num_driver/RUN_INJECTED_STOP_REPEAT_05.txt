@@ -1,0 +1,15 @@
+S complete: {'issuance': 1564, 'labels': 1564, 'signal_updates': 1117, 'training_labels': 1154, 'active_D': 2, 'active_U': 2, 'active_S': 2, 'valid_positive': 1153, 'valid_zero': 1, 'invalid': 1, 'unresolved': 409}; seconds=8.452
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_driver/run.py", line 171, in <module>
+    args=parser.parse_args();run(args.mode,args.out,args.authorization_sha,args.resume_from,args.resume_through,args.stop_after_block)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_driver/run.py", line 151, in run
+    result=synthetic(out,plan,resumed,resume_from,stop_after) if mode=='synthetic' else historical(out,plan,authorization,resumed,stop_after)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_driver/run.py", line 110, in synthetic
+    result=replay(out,'E2016',second,BLOCKS,prefix_sha,registry,'synthetic',resumed,stop_after)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_driver/run.py", line 52, in replay
+    result=engine.run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/history_engine.py", line 193, in run
+    self.seal(block)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num_driver/observer.py", line 115, in seal
+    raise Stop('INJECTED_STOP_AFTER_SEALED_BLOCK')
+bootstrap.Stop: INJECTED_STOP_AFTER_SEALED_BLOCK

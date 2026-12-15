@@ -1,0 +1,118 @@
+{
+  "status": "R22_SYNTHETIC_ENGINE",
+  "count": {
+    "issuance": 1564,
+    "labels": 1564,
+    "signal_updates": 1117,
+    "training_labels": 1154,
+    "active_D": 2,
+    "active_U": 2,
+    "active_S": 2,
+    "valid_positive": 1153,
+    "valid_zero": 1,
+    "invalid": 1,
+    "unresolved": 409
+  },
+  "first": "2015-01-01",
+  "stop": "2015-04-03",
+  "read_first": "2014-01-01",
+  "read_last": "2015-04-02",
+  "reads": 457,
+  "elapsed_seconds": 20.037469916,
+  "max_rss_bytes": 171458560,
+  "block_counts": {
+    "2015Q1": {
+      "issuance": 1530,
+      "labels": 1530,
+      "signal_updates": 1117,
+      "training_labels": 1154,
+      "fit_label_accesses": 0,
+      "loading_label_accesses": 0
+    },
+    "2015Q2": {
+      "issuance": 34,
+      "labels": 34,
+      "signal_updates": 0,
+      "training_labels": 0,
+      "fit_label_accesses": 1154,
+      "loading_label_accesses": 1154
+    }
+  },
+  "actual_history_reads": 0,
+  "evaluations": 0,
+  "code_sha256": {
+    "history_engine.py": "276163fff6e5b65a25e0908d39c44f24f6360e415784d7cd830d99025641eaa3",
+    "history_streams.py": "1f3d159246f414fc20b1418e0a2e9dcd0736cf8f6359340414b4a9072801b89f",
+    "history_source.py": "80a8e270c283cd57f30ea15616ed2f4b1dd8f4d0b6bc24666d43ce63c6ab53c4",
+    "history_expressions.py": "f1947d70aecca3ad067b94720dfd885ecc010d6118eadc7d1947886b4962205a",
+    "history_menu.py": "935c49c00cd2728b070c9134b6a70aa2f80d508db5f0d8a3e92f8e59578d05c0",
+    "state.py": "eeba1a380af94e140870e884d9ffa7a19740a3c8a467cf6f086a0a4abe270a35",
+    "fit.py": "290407354a6688d064af78892e7388f4940c5b1dc1ab6600d7224eebeb416f34",
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "exact.py": "c0c2e9b9f721aa854254e0a261622f127ae2479f4f08e142cec68a8d49a8988b",
+    "intervals.py": "862d89e9778af3a964c4e927b3661bffedb858e087c328c468033e73fd32e896"
+  },
+  "format_contract_sha256": "1b83d49eb258c228bde4596a85361bceae300af791f3760b61e64a039d502343",
+  "block_boundaries": {
+    "2015Q1": {
+      "cut": "2015-01-01",
+      "stop": "2015-04-01"
+    },
+    "2015Q2": {
+      "cut": "2015-04-01",
+      "stop": "2015-04-03"
+    }
+  },
+  "files": {
+    "geometry_E2016_2015Q1.jsonl.gz": {
+      "rows": 0,
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "geometry_E2016_2015Q2.jsonl.gz": {
+      "rows": 22,
+      "bytes": 1029,
+      "sha256": "6ba0c7fb4e7742029678c63d7cc1017fe515089566079d73f84ae95007ca30a8"
+    },
+    "issuance_E2016_2015Q1.jsonl.gz": {
+      "rows": 1530,
+      "bytes": 32482,
+      "sha256": "4575b6c7c0a06f0359dfdbaea758897febd41e423d95bb17c6e02297640214e0"
+    },
+    "issuance_E2016_2015Q2.jsonl.gz": {
+      "rows": 34,
+      "bytes": 5157,
+      "sha256": "a81de3df1b5167c1c90b06789da3baa417d99d24ce6d6a9a83a0ecb86b607fc9"
+    },
+    "labels_E2016_2015Q1.jsonl.gz": {
+      "rows": 1530,
+      "bytes": 10865,
+      "sha256": "8c1ee58b548009e9721f2510d7d2df964874acb6ff8f2c52c295fdc1ebdedf48"
+    },
+    "labels_E2016_2015Q2.jsonl.gz": {
+      "rows": 34,
+      "bytes": 325,
+      "sha256": "c52d7b31df2d79b0c3293bc239aa601aa23fa419564465bf60f304827038430d"
+    },
+    "parameters_E2016_2015Q1.jsonl.gz": {
+      "rows": 17,
+      "bytes": 216,
+      "sha256": "6c199b07b6dc961aa5724ae7405db6e7d67185953d5d854e61ad7a5bde31905d"
+    },
+    "parameters_E2016_2015Q2.jsonl.gz": {
+      "rows": 17,
+      "bytes": 29031,
+      "sha256": "64a2c252bf37da733dfb7e265fbbfc81a1927a099d771250004396e7d2b024e6"
+    },
+    "residuals_E2016_2015Q1.jsonl.gz": {
+      "rows": 0,
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "residuals_E2016_2015Q2.jsonl.gz": {
+      "rows": 22,
+      "bytes": 14465,
+      "sha256": "e6de9c540ab495541d8edab38737c77a15e6334ea88417f9bd8b823622a74e25"
+    }
+  }
+}

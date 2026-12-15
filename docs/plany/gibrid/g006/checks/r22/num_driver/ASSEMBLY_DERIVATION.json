@@ -1,0 +1,10 @@
+{
+  "source": "frozen own num/exporter.py",
+  "source_sha256": "9a5819f2c65e84248ccb8716d40cf6c5bf54decf2b6c5279694d4d5f0556eead",
+  "changes": [
+    "replace artificial-only caller contract with verified temporal context",
+    "replace artificial hardcoded training block bounds with pinned per-branch bounds",
+    "private per-replay cut/ticker/precision model cache over immutable matured rows"
+  ],
+  "numeric_formula_changes": false
+}

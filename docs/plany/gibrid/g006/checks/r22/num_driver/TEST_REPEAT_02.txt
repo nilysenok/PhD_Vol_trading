@@ -1,0 +1,17 @@
+test_coarse_cache_is_private_and_precision_keyed (__main__.Tests) ... ok
+test_code_change_at_resume_and_missing_stream (__main__.Tests) ... ok
+test_future_row_rejected_before_NUM_fit (__main__.Tests) ... ok
+test_historical_gate_precedes_loader (__main__.Tests) ... ok
+test_missing_extra_duplicate_input_keys (__main__.Tests) ... ok
+test_non_session_still_has_receipt (__main__.Tests) ... ok
+test_old_SHA_and_extra_key (__main__.Tests) ... ok
+test_partial_legacy_handles_always_close (__main__.Tests) ... ok
+test_prefix_SHA_substitution (__main__.Tests) ... ok
+test_resume_gap_or_unregistered_boundary (__main__.Tests) ... ok
+test_strict_prefix_before_value_access (__main__.Tests) ... ok
+test_two_GiB_reserve_inside_write (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.314s
+
+OK

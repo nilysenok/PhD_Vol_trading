@@ -1,0 +1,9 @@
+{
+  "source": "frozen own num/validate.py",
+  "source_sha256": "89f3578dac71e6e7452f5a9f99f9d255b833ce1b670697aa10dfce34f837a139",
+  "changes": [
+    "own num_driver scope instead of own num scope",
+    "gated NUM_S outputs allow authorized history later",
+    "restore shared full witnesses before unchanged numerical checks"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "stage": "NUM_S",
+  "artificial_only": true,
+  "E_openings": 0,
+  "branch": "E2016",
+  "block": "2015Q2",
+  "source_prefix_sha256": "324728acabb03e3cc69e2371558dc31e10050aa917de1ca05b2db2ff47e05a4c",
+  "driver_id": "c005df99200c172624d208fe30cf692e18084ae1ed4d55b3a893f277d77eae32",
+  "cut": "2015-04-01",
+  "stop": "2015-04-03",
+  "counts": {
+    "models": 17,
+    "training": 68,
+    "daily": 2,
+    "certificates": 22,
+    "geometry": 2,
+    "provenance": 122
+  },
+  "files": {
+    "models.jsonl.gz": "574fe6dc703a288d1b357511868625fd2d44121e98bfb6bdf0949942c4063f38",
+    "training.jsonl.gz": "f041007c99f93295fc68e62fd5f9cf45b2bcbbbbbfe8c98880d7da443876834f",
+    "daily.jsonl.gz": "91665a6d05c0f2303f833c330cb39774f5620595632d3d312761df8ff692fcf7",
+    "certificates.jsonl.gz": "ca9a6a473899af7a6fed9f8fc4fafc8caefd5baed03ab63ddf4d47ca934ef36f",
+    "geometry.jsonl.gz": "beabadeec326db6b07dd3ce693314e5be55e09cb5d579122d8e4797b632d33d8",
+    "provenance.jsonl.gz": "91a1ee3b7a2b2e5c68249d4dceb27abb6f60a86387f6a7f78b9ba889b49603cf"
+  },
+  "refinements": []
+}

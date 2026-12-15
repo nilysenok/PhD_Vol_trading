@@ -1,0 +1,62 @@
+[
+  {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "key": [
+      "reproduced_stream",
+      "E2016",
+      "geometry_E2016_2015Q1.jsonl.gz"
+    ],
+    "original_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "reproduced_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "status": "PURE_STREAM_REPRODUCED"
+  },
+  {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "key": [
+      "reproduced_stream",
+      "E2016",
+      "issuance_E2016_2015Q1.jsonl.gz"
+    ],
+    "original_sha256": "4575b6c7c0a06f0359dfdbaea758897febd41e423d95bb17c6e02297640214e0",
+    "reproduced_sha256": "4575b6c7c0a06f0359dfdbaea758897febd41e423d95bb17c6e02297640214e0",
+    "status": "PURE_STREAM_REPRODUCED"
+  },
+  {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "key": [
+      "reproduced_stream",
+      "E2016",
+      "labels_E2016_2015Q1.jsonl.gz"
+    ],
+    "original_sha256": "8c1ee58b548009e9721f2510d7d2df964874acb6ff8f2c52c295fdc1ebdedf48",
+    "reproduced_sha256": "8c1ee58b548009e9721f2510d7d2df964874acb6ff8f2c52c295fdc1ebdedf48",
+    "status": "PURE_STREAM_REPRODUCED"
+  },
+  {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "key": [
+      "reproduced_stream",
+      "E2016",
+      "parameters_E2016_2015Q1.jsonl.gz"
+    ],
+    "original_sha256": "6c199b07b6dc961aa5724ae7405db6e7d67185953d5d854e61ad7a5bde31905d",
+    "reproduced_sha256": "6c199b07b6dc961aa5724ae7405db6e7d67185953d5d854e61ad7a5bde31905d",
+    "status": "PURE_STREAM_REPRODUCED"
+  },
+  {
+    "branch": "E2016",
+    "block": "2015Q1",
+    "key": [
+      "reproduced_stream",
+      "E2016",
+      "residuals_E2016_2015Q1.jsonl.gz"
+    ],
+    "original_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "reproduced_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "status": "PURE_STREAM_REPRODUCED"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "object_file_sha256": "bed06189c86f16e937b7b363421a076910b01400b01db261ccddb015a59b94f7",
+  "prefix_sha256": "324728acabb03e3cc69e2371558dc31e10050aa917de1ca05b2db2ff47e05a4c",
+  "baseline_files": {
+    "BLOCK_MANIFEST_E2016_2015Q1.json": "33356aaf3a85ac679154ea68cdf9f3b243b85a3c482754af98a8a676657fc8f9",
+    "BLOCK_MANIFEST_E2016_2015Q2.json": "3aa133b781a50245feb2afab9831be2dedd27df29462a8ff40a66c8f26547286",
+    "MANIFEST.json": "84a0f844d424b49be65529fb7969c07afeab5e77b37cafa025534b5118c7cf4b",
+    "geometry_E2016_2015Q1.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "geometry_E2016_2015Q2.jsonl.gz": "6ba0c7fb4e7742029678c63d7cc1017fe515089566079d73f84ae95007ca30a8",
+    "issuance_E2016_2015Q1.jsonl.gz": "4575b6c7c0a06f0359dfdbaea758897febd41e423d95bb17c6e02297640214e0",
+    "issuance_E2016_2015Q2.jsonl.gz": "a81de3df1b5167c1c90b06789da3baa417d99d24ce6d6a9a83a0ecb86b607fc9",
+    "labels_E2016_2015Q1.jsonl.gz": "8c1ee58b548009e9721f2510d7d2df964874acb6ff8f2c52c295fdc1ebdedf48",
+    "labels_E2016_2015Q2.jsonl.gz": "c52d7b31df2d79b0c3293bc239aa601aa23fa419564465bf60f304827038430d",
+    "parameters_E2016_2015Q1.jsonl.gz": "6c199b07b6dc961aa5724ae7405db6e7d67185953d5d854e61ad7a5bde31905d",
+    "parameters_E2016_2015Q2.jsonl.gz": "64a2c252bf37da733dfb7e265fbbfc81a1927a099d771250004396e7d2b024e6",
+    "residuals_E2016_2015Q1.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "residuals_E2016_2015Q2.jsonl.gz": "e6de9c540ab495541d8edab38737c77a15e6334ea88417f9bd8b823622a74e25"
+  },
+  "code_id": "ad016673afe19e246c362ad82cd8642ae31c49ae2b85e966e63cb96cc1791bf6",
+  "status": "PINNED_BEFORE_NUMERICAL_REPLAY"
+}

@@ -1,0 +1,9 @@
+EXACT certificates.jsonl.gz 272747 ca9a6a473899af7a6fed9f8fc4fafc8caefd5baed03ab63ddf4d47ca934ef36f
+EXACT daily.jsonl.gz 9204 91665a6d05c0f2303f833c330cb39774f5620595632d3d312761df8ff692fcf7
+EXACT geometry.jsonl.gz 10621 beabadeec326db6b07dd3ce693314e5be55e09cb5d579122d8e4797b632d33d8
+EXACT models.jsonl.gz 100605 574fe6dc703a288d1b357511868625fd2d44121e98bfb6bdf0949942c4063f38
+EXACT provenance.jsonl.gz 2135 91a1ee3b7a2b2e5c68249d4dceb27abb6f60a86387f6a7f78b9ba889b49603cf
+EXACT training.jsonl.gz 1370 f041007c99f93295fc68e62fd5f9cf45b2bcbbbbbfe8c98880d7da443876834f
+PASS: all six new-block streams and manifest byte semantics agree; old block referenced unchanged
+DIRECT_CHECKS 500
+BLOCK_COUNTS [{'models': 17, 'training': 68, 'daily': 90, 'certificates': 0, 'geometry': 90, 'provenance': 81}, {'models': 17, 'training': 68, 'daily': 2, 'certificates': 22, 'geometry': 2, 'provenance': 122}]

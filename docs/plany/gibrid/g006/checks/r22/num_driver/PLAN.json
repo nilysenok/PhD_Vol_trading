@@ -1,0 +1,170 @@
+{
+  "scope": "R22_NUM_S_ONLY",
+  "E_allowed": false,
+  "history_permission": false,
+  "source_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+  "source_fields": [
+    "ticker",
+    "date",
+    "rv"
+  ],
+  "source_ends": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "source_common_SHA": [
+    "48325848f8399749a098964691f3421272fc8c29a538f0cc36ec734f0b33349b",
+    "71bbd0acf16fd2126d45a5dc49c3e55e82143ac5e2a34c8a935e045fbf8e1ebc"
+  ],
+  "official_blocks": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "cut": "2015-01-01",
+      "stop": "2015-04-01",
+      "outer": false
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "cut": "2015-04-01",
+      "stop": "2015-07-01",
+      "outer": false
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "cut": "2015-07-01",
+      "stop": "2015-10-01",
+      "outer": false
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "cut": "2015-10-01",
+      "stop": "2016-01-01",
+      "outer": false
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "cut": "2016-01-01",
+      "stop": "2017-01-01",
+      "outer": true
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "cut": "2015-01-01",
+      "stop": "2015-04-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "cut": "2015-04-01",
+      "stop": "2015-07-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "cut": "2015-07-01",
+      "stop": "2015-10-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "cut": "2015-10-01",
+      "stop": "2016-01-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "cut": "2016-01-01",
+      "stop": "2016-04-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "cut": "2016-04-01",
+      "stop": "2016-07-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "cut": "2016-07-01",
+      "stop": "2016-10-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "cut": "2016-10-01",
+      "stop": "2017-01-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q1",
+      "cut": "2017-01-01",
+      "stop": "2017-04-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q2",
+      "cut": "2017-04-01",
+      "stop": "2017-07-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q3",
+      "cut": "2017-07-01",
+      "stop": "2017-10-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q4",
+      "cut": "2017-10-01",
+      "stop": "2018-01-01",
+      "outer": false
+    },
+    {
+      "branch": "E2018",
+      "block": "2018",
+      "cut": "2018-01-01",
+      "stop": "2019-01-01",
+      "outer": true
+    }
+  ],
+  "own_old_S_freeze_sha256": "65a96f42241b409b31851440500dda90e9c8398483043dc01e67319539bc6b60",
+  "own_registry_freeze_sha256": "a14bb68465c03f9cfc02bf6a99faacc5474936ef48f956fb40bae6edd7873634",
+  "legacy_code_sha256": {
+    "history_engine.py": "276163fff6e5b65a25e0908d39c44f24f6360e415784d7cd830d99025641eaa3",
+    "history_streams.py": "1f3d159246f414fc20b1418e0a2e9dcd0736cf8f6359340414b4a9072801b89f",
+    "history_source.py": "80a8e270c283cd57f30ea15616ed2f4b1dd8f4d0b6bc24666d43ce63c6ab53c4",
+    "history_expressions.py": "f1947d70aecca3ad067b94720dfd885ecc010d6118eadc7d1947886b4962205a",
+    "history_menu.py": "935c49c00cd2728b070c9134b6a70aa2f80d508db5f0d8a3e92f8e59578d05c0",
+    "state.py": "eeba1a380af94e140870e884d9ffa7a19740a3c8a467cf6f086a0a4abe270a35",
+    "fit.py": "290407354a6688d064af78892e7388f4940c5b1dc1ab6600d7224eebeb416f34",
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "exact.py": "c0c2e9b9f721aa854254e0a261622f127ae2479f4f08e142cec68a8d49a8988b",
+    "intervals.py": "862d89e9778af3a964c4e927b3661bffedb858e087c328c468033e73fd32e896",
+    "contracts.py": "69195eddbc44e7834b731c2905d9f6008ab6bd58a503db6b1b9f376b66f861e4"
+  },
+  "reserve_bytes": 2147483648,
+  "synthetic_identity": "NUM_DRIVER_SYN_001",
+  "synthetic_partial_block": "2015Q2 ends2015-04-03 only for artificial cold+two ready days; never a historical bound",
+  "external_own_dependencies": {
+    "checks/r22p/audit.py": "c94157eb033a07302429ddf76372c760bcc613449061b3c0cc1692fddd11672d",
+    "checks/r22p/signatures.csv": "cb95db5f9e89c2f5dafc9e7596606827de40e2b63fa2c7e1994493d5d61e5bd4",
+    "reserve/R22_SOURCE_LOCK.json": "518fbae549c73df4a6f3bc8a6ac9b4274f1dfb330406542a639415938f9d14db"
+  }
+}
