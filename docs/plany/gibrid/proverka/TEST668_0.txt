@@ -1,0 +1,23 @@
+test_decomp (__main__.Joint) ... ok
+test_enum (__main__.Joint) ... ok
+test_integral (__main__.Joint) ... ok
+test_omit (__main__.Joint) ... ok
+test_prefix (__main__.Joint) ... ok
+test_rules (__main__.Joint) ... ok
+test_survival (__main__.Joint) ... ok
+test_full_design (test666.Masks) ... ok
+test_future (test666.Masks) ... ok
+test_prior (test666.Masks) ... ok
+test_vertices (test666.Masks) ... ok
+test_complete (test664.Wait) ... ok
+test_final (test664.Wait) ... ok
+test_hazards (test664.Wait) ... ok
+test_intervals (test664.Wait) ... ok
+test_lag (test664.Wait) ... ok
+test_renew (test664.Wait) ... ok
+test_trigger (test664.Wait) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.627s
+
+OK

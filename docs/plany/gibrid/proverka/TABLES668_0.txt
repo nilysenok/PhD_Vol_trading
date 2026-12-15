@@ -1,0 +1,42 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 1.2750217548429532e-15 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 1.1267028976469362e-15 fail 0
+gains linear 972 max 7.143591274072492e-15 fail 0
+gains logpart 972 max 6.494804694057166e-15 fail 0
+gains pos 972 max 2.143250854569345e-15 fail 0
+gains neg 972 max 2.4086635463937967e-15 fail 0
+gains best_s 972 max 3.377831868378589e-16 fail 0
+gains best_v 972 max 3.377831868378589e-16 fail 0
+gains cost 972 max 1.366962099069724e-15 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 1.1657341758564144e-15 fail 0
+ledger rmse 1242 max 2.168404344971009e-18 fail 0
+ledger mae 1242 max 1.8431436932253575e-18 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 5.0714640820181955e-15 fail 0
+decomposition within_date 162 max 5.618335657819884e-16 fail 0
+decomposition between_date 162 max 2.888314587501384e-16 fail 0
+decomposition level 162 max 1.19522447494802e-15 fail 0
+decomposition sorting 162 max 5.381979584218044e-16 fail 0
+decomposition cost 162 max 1.8756697583999227e-16 fail 0
+decomposition between 162 max 3.9898639947466563e-16 fail 0
+decomposition within 162 max 4.98732999343332e-16 fail 0
+decomposition gain 162 max 1.1188966420050406e-15 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+support cosineL 144 max 7.216449660063518e-15 fail 0
+support cosineE 144 max 7.771561172376096e-15 fail 0
+support cosineG 144 max 1.5210055437364645e-14 fail 0
+support cosineU 144 max 1.3766765505351941e-14 fail 0
+support cosineC 144 max 4.440892098500626e-16 fail 0
+support rows 144 fields 4464 cumulative errors 0
+dates rows 1510 fields 1510 cumulative errors 0
+params center 16524 max 5.009881398621019e-15 fail 0
+params scale 16524 max 1.2351231148954867e-15 fail 0
+params theta 16524 max 6.7480743215497796e-15 fail 0
+params kkt 16524 max 7.993605777301127e-15 fail 0
+params rows 16524 fields 181764 cumulative errors 0
+graph rows 25670 fields 205360 cumulative errors 0
+PASS
