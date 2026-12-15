@@ -1,0 +1,33 @@
+dates rows 4914 fields 14742 cumulative errors 0
+norm limits 8.167876315161751e-13 8.740686813851232e-12
+params b0 972 max 8.210099267103033e-14 fail 0
+params b1 972 max 9.298117831235686e-14 fail 0
+params b2 972 max 3.101685575046531e-14 fail 0
+params b3 972 max 1.201816424156732e-14 fail 0
+params b4 972 max 1.3846562785246874e-14 fail 0
+params b5 972 max 3.241851231905457e-14 fail 0
+params rows 972 fields 10692 cumulative errors 0
+counts rows 16524 fields 33048 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 160
+groups dq 3680 max 1.663599813461758e-15 fail 0
+groups rows 3680 fields 7360 cumulative errors 0
+gains gain 162 max 6.382047668118673e-15 fail 0
+gains linear 162 max 6.17735029795341e-15 fail 0
+gains logpart 162 max 2.0643209364124004e-16 fail 0
+gains pos 162 max 1.0446504772332332e-14 fail 0
+gains neg 162 max 1.2413681194090032e-14 fail 0
+gains best_s 162 max 7.444132116285473e-16 fail 0
+gains best_v 162 max 7.444132116285473e-16 fail 0
+gains cost 162 max 5.431419203283383e-15 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 1080 max 1.5654144647214707e-14 fail 0
+ledger rmse 1080 max 6.461844948013606e-17 fail 0
+ledger mae 1080 max 6.722053469410127e-17 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
+budget deviation 972 max 5.515587986337778e-13 fail 0
+budget rows 972 fields 972 cumulative errors 0
+budget max 1.1258355359089478e-15 G max 17.598754113121206
+budget max 1.1587952819525071e-15 G max 17.598754113120858
+support rows 48 fields 144 cumulative errors 0
+PASS

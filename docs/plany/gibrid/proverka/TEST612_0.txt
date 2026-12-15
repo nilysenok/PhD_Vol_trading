@@ -1,0 +1,15 @@
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_all (__main__.Position) ... ok
+test_eligible (__main__.Position) ... ok
+test_features (__main__.Position) ... ok
+test_gate (__main__.Position) ... ok
+test_windows (__main__.Position) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.944s
+
+OK

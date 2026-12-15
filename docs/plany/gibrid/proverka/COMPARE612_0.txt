@@ -1,0 +1,14 @@
+prior primary SHA same 108 of 108
+exit 0 length 12321600 digest bc5080fc1147a7beba0df8256043f201e952f97418feebbd2d632e6ff7355ee9
+all SHA before comparison PASS 12321600
+support full 1 4 4
+support full 5 4 4
+support full 22 4 4
+support T2019 1 12 12
+support T2019 5 12 12
+support T2019 22 12 12
+prediction 1080 1540200 9.358833152894874e-16 0.001378666458835388 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'RR': np.float64(7.73686670285656e-16), 'RF': np.float64(8.23126289350995e-16), 'RL': np.float64(8.821068875342064e-16), 'RC': np.float64(9.358833152894874e-16), 'RU': np.float64(8.179221189230645e-16), 'RG': np.float64(3.0531133177191805e-16), 'JR': np.float64(2.45029690981724e-16), 'JF': np.float64(8.448103328007051e-16), 'JL': np.float64(8.821068875342064e-16), 'JC': np.float64(4.154662724964453e-16), 'JU': np.float64(6.010816844259637e-16), 'JG': np.float64(2.983724378680108e-16), 'HR': np.float64(8.838416110101832e-16), 'HF': np.float64(8.838416110101832e-16), 'HL': np.float64(8.821068875342064e-16), 'HC': np.float64(8.8557633448616e-16), 'HU': np.float64(8.838416110101832e-16), 'HG': np.float64(2.983724378680108e-16)}
+ledger loss 1080 max 1.5654144647214707e-14 fail 0
+ledger rmse 1080 max 6.461844948013606e-17 fail 0
+ledger mae 1080 max 6.722053469410127e-17 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
