@@ -1,0 +1,64 @@
+core767.py: OK
+test767.py: OK
+pre767.py: OK
+TEST767_0.txt: OK
+THEORY767.md: OK
+run766B.py: OK
+core766.py: OK
+../kartochki/K770_krug767.md: OK
+SYNTH766B.txt: OK
+RUN766_1.txt: OK
+counts766.csv: OK
+gate766.csv: OK
+geometry766.csv: OK
+support766.csv: OK
+SYNTH765.txt: OK
+RUN765_0.txt: OK
+annual765.csv: OK
+files765.csv: OK
+gate765.csv: OK
+support765.csv: OK
+daily765_2016.gz: OK
+daily765_2018.gz: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+done full 2015Q1
+done full 2015Q2
+done full 2015Q3
+done full 2015Q4
+done full 2016
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+done T2019 2015Q1
+done T2019 2015Q2
+done T2019 2015Q3
+done T2019 2015Q4
+done T2019 2016Q1
+done T2019 2016Q2
+done T2019 2016Q3
+done T2019 2016Q4
+done T2019 2017Q1
+done T2019 2017Q2
+done T2019 2017Q3
+done T2019 2017Q4
+done T2019 2018
+support 162 f07c7c430c056eeaedb8263a867b6ef3b46f95e863a87a96c2662a9ad0c99efe
+branch  h signal  wins  outer  passed
+ T2019  1      l    11      1       1
+ T2019  1      s    11      1       1
+ T2019  1      w    11      1       1
+ T2019  5      l    11      1       1
+ T2019  5      s    11      1       1
+ T2019  5      w    11      1       1
+ T2019 22      l    11      1       1
+ T2019 22      s    11      1       1
+ T2019 22      w    11      1       1
+  full  1      l     3      1       1
+  full  1      s     3      1       1
+  full  1      w     3      1       1
+  full  5      l     3      1       1
+  full  5      s     3      1       1
+  full  5      w     3      1       1
+  full 22      l     3      1       1
+  full 22      s     3      1       1
+  full 22      w     3      1       1
+gate 18 9e170fa8e3093fdd574bd333f07cb9ab63b47bd91c6d5016b4098276dbf16683
+PASS

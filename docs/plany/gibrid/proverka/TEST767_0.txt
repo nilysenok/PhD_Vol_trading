@@ -1,0 +1,12 @@
+test_actions (__main__.Test) ... ok
+test_background (__main__.Test) ... ok
+test_both (__main__.Test) ... ok
+test_compensation (__main__.Test) ... ok
+test_freq (__main__.Test) ... ok
+test_marks (__main__.Test) ... ok
+test_protect (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

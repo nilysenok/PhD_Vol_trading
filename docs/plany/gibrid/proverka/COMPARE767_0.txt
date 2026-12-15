@@ -1,0 +1,22 @@
+READY767.txt: OK
+ISSUE767_0.txt: OK
+decision767.csv: OK
+effects767.csv: OK
+gate767.csv: OK
+groups767.csv: OK
+ledger767.csv: OK
+params767.csv: OK
+prob767.csv: OK
+support767.csv: OK
+status 0 11705520 3bdbe5a1735da249cd0dd008e5d40b7e8b1294a89ca91ef8bc1c5ef1c66e6c0e
+identical matrix SHA 1026
+stream 1463190 PASS
+support 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 918 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 3128 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+params 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 162 max 0.0 0.0 strict abs, rel each side [0 0 0]
+prob 108 max 4.6629367034256575e-15 5.5740412522425406e-15 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

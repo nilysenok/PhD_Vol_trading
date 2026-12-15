@@ -1,0 +1,12 @@
+SYNTH767.txt: OK
+PRE767_0.txt: OK
+gate767.csv: OK
+support767.csv: OK
+sigma 0.0 0.0
+c 0.0 0.0
+p 0.0 0.0
+a 0.0 0.0
+m 0.0 0.0
+support 162 PASS
+gate 18 PASS
+PASS
