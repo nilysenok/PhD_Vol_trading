@@ -1,0 +1,15 @@
+SYNTH718.txt: OK
+RUN718_0.txt: OK
+decisions718.csv: OK
+gate718.csv: OK
+masks718.csv: OK
+rows718.csv: OK
+support718.csv: OK
+masks 1224 13
+d 0.0
+e 0.0
+bound 0.0
+rows 3672 24
+support 2754 11
+gate 18 4
+PASS

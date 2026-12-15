@@ -1,0 +1,8 @@
+SYNTH716.txt: OK
+RUN716_0.txt: OK
+decisions716.csv: OK
+gate716.csv: OK
+masks716.csv: OK
+rows716.csv: OK
+support716.csv: OK
+PASS 18/18

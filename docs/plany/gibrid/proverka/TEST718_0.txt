@@ -1,0 +1,18 @@
+test_both (test716.End) ... ok
+test_direct (test716.End) ... ok
+test_intervals (test716.End) ... ok
+test_states (test716.End) ... ok
+test_both (test711.K714) ... ok
+test_calendar (test711.K714) ... ok
+test_enumerate (test711.K714) ... ok
+test_equal (test711.K714) ... ok
+test_fraction (test711.K714) ... ok
+test_no_self (test711.K714) ... ok
+test_both (__main__.K721) ... ok
+test_boundary (__main__.K721) ... ok
+test_perm (__main__.K721) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.160s
+
+OK
