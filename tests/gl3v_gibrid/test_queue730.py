@@ -56,10 +56,10 @@ def test_center():
     now=rng.normal(size=(5,17,16))
     centered,test,m=g.project(w,i,a,now)
     for j in range(17):
-        np.testing.assert_allclose(w[i==j]@centered[i==j],0,atol=1.e-12)
+        np.testing.assert_allclose(np.sum(w[i==j,None]*centered[i==j],axis=0),0,atol=1.e-12)
     z,_,rank=g.direction('TR',centered,test,w)
     assert rank==11
-    np.testing.assert_allclose((z*w)@centered[:,:11],0.,atol=1.e-10)
+    np.testing.assert_allclose(np.sum((z*w)[:,None]*centered[:,:11],axis=0),0.,atol=1.e-10)
     centered[:,12]=centered[:,2]
     z,_,_=g.direction('TR',centered,test,w)
     assert abs(z).max()<1.e-10

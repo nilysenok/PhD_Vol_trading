@@ -89,8 +89,10 @@ def direction(k,x,now,w):
         stop=10 if k.startswith('A') else 11
         root=np.sqrt(w)
         coef,_,rank,_=np.linalg.lstsq(x[:,:stop]*root[:,None],z*root,rcond=1.e-10)
-        z=z-x[:,:stop]@coef
-        u=u-now[:,:,:stop]@coef
+        if not np.isfinite(coef).all():
+            raise ArithmeticError('projection')
+        z=z-np.einsum('ij,j->i',x[:,:stop],coef)
+        u=u-np.einsum('ijk,k->ij',now[:,:,:stop],coef)
     return z,u,rank
 
 
