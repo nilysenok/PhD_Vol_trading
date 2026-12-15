@@ -18,7 +18,7 @@ def admission(n):
     pd.testing.assert_frame_equal(v[cols],prev[cols],check_exact=True)
     v['old'] = prev.model
     v['win'] = v.model.lt(v[['control','v0','diagonal','loss','old']].min(axis=1))
-    if n==581:
+    if n in (581,582):
         older = read(579,'validation')
         pd.testing.assert_frame_equal(v[cols],older[cols],check_exact=True)
         v['win'] &= v.model.lt(older.model)
@@ -27,7 +27,7 @@ def admission(n):
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n in (570,571,579,580,581):
+    if n in (570,571,579,580,581,582):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -284,3 +284,14 @@ def test_decision581():
     for table,field in [('validation','diagonal'),('unbounded','loss')]:
         g = read(581,table).groupby(['branch','block','h'])[field].nunique()
         assert len(g)==54 and g.eq(1).all()
+
+
+def test_decision582():
+    result = admission(582)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    d = read(582,'diagnostics')
+    g = d.sign.gt(0.).groupby([d.h,d.k,d.branch]).sum()
+    assert g.groupby(level=0).min().lt(9).all()
+    for f in ('COEF','validation','unbounded','diagnostics','interaction','decomposition'):
+        assert (ROOT/f'early_582/{f}.csv').read_bytes()==(ROOT/f'early_580/{f}.csv').read_bytes()
