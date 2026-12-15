@@ -1,0 +1,15 @@
+test_edge (test777.Test) ... ok
+test_exact (test777.Test) ... ok
+test_holes (test777.Test) ... ok
+test_ranks (test777.Test) ... ok
+test_half (test778.Test) ... ok
+test_prefix (test778.Test) ... ok
+test_removed (test778.Test) ... ok
+test_windows (test778.Test) ... ok
+test_both (test779.Test) ... ok
+test_edge (test779.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.062s
+
+OK

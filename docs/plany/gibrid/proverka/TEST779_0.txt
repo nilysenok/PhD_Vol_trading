@@ -1,0 +1,27 @@
+test_edge (test777.Test) ... ok
+test_exact (test777.Test) ... ok
+test_holes (test777.Test) ... ok
+test_ranks (test777.Test) ... ok
+test_half (test778.Test) ... ok
+test_prefix (test778.Test) ... ok
+test_removed (test778.Test) ... ok
+test_windows (test778.Test) ... ok
+test_both (test779.Test) ... ERROR
+test_edge (test779.Test) ... ok
+
+======================================================================
+ERROR: test_both (test779.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test779.py", line 13, in test_both
+    g=np.array([agg([j-1,j-2],[j-3],z) for j in s])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test779.py", line 13, in <listcomp>
+    g=np.array([agg([j-1,j-2],[j-3],z) for j in s])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core778.py", line 38, in agg
+    ans[...,0]=w.sum(0);ans[...,1]=abs(w).sum(0)
+ValueError: could not broadcast input array from shape (2,6) into shape (17,6)
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.062s
+
+FAILED (errors=1)

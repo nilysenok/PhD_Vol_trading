@@ -1,0 +1,20 @@
+SYNTH779.txt: OK
+RUN779_0.txt: OK
+gate779.csv: OK
+gradient779.csv: OK
+G 0.0 0.0
+absx 0.0 0.0
+absa 0.0 0.0
+bound 0.0 0.0
+R_min 0.0 0.0
+R_max 0.0 0.0
+R_abs 0.0 0.0
+T_min 0.0 0.0
+T_max 0.0 0.0
+T_abs 0.0 0.0
+C_min 0.0 0.0
+C_max 0.0 0.0
+C_abs 0.0 0.0
+gradient 8748 PASS
+gate 162 PASS
+PASS
