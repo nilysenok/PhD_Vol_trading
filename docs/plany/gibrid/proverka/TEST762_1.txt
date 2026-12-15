@@ -1,0 +1,10 @@
+test_bad (__main__.Test) ... ok
+test_limit (__main__.Test) ... ok
+test_marks (__main__.Test) ... ok
+test_profile (__main__.Test) ... ok
+test_sessions (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK

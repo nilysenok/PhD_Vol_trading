@@ -1,0 +1,12 @@
+SYNTH762.txt: OK
+RUN762_0.txt: OK
+annual762.csv: OK
+files762.csv: OK
+gate762.csv: OK
+support762.csv: OK
+daily762_2016.gz: OK
+daily762_2018.gz: OK
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/calendar762.py", line 15, in <module>
+    assert (r.days,r.n,r.names,r.last,r.personal)==(len(t),len(vv),len(idx),str(max(vv)) if vv else '',(y>0).sum(0).min())
+AssertionError

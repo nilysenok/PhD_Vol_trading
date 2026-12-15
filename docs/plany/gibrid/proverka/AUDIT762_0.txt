@@ -1,0 +1,13 @@
+SYNTH762.txt: OK
+RUN762_0.txt: OK
+annual762.csv: OK
+files762.csv: OK
+gate762.csv: OK
+support762.csv: OK
+daily762_2016.gz: OK
+daily762_2018.gz: OK
+files 2 PASS
+annual 136 PASS
+support 162 PASS
+gate 18 PASS
+PASS

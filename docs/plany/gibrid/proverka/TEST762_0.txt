@@ -1,0 +1,19 @@
+test_bad (__main__.Test) ... ERROR
+test_limit (__main__.Test) ... ok
+test_marks (__main__.Test) ... ok
+test_profile (__main__.Test) ... ok
+test_sessions (__main__.Test) ... ok
+
+======================================================================
+ERROR: test_bad (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test762.py", line 42, in test_bad
+    d=BAD+np.arange(-30,25)
+  File "pandas/_libs/tslibs/timestamps.pyx", line 469, in pandas._libs.tslibs.timestamps._Timestamp.__add__
+TypeError: Addition/subtraction of integers and integer-arrays with Timestamp is no longer supported.  Instead of adding/subtracting `n`, use `n * obj.freq`
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+FAILED (errors=1)
