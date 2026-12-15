@@ -147,8 +147,8 @@ def test_unequal_packed_lengths():
     r[:,1:,49:]=np.nan
     days=np.arange('2016-01-01','2016-03-04',dtype='datetime64[D]')
     names=list(map(str,range(17)))
-    x,m=g.measure(r,days,names)
+    x,m=proj.measure(r,days,names)
     for j in (0,-1):
-     a,b=g.measure(r[[j]],days[[j]],names)
-     np.testing.assert_array_equal(x[j],a[0])
-     np.testing.assert_array_equal(m[j],b[0])
+        a,b=proj.measure(r[[j]],days[[j]],names)
+        np.testing.assert_array_equal(x[j],a[0])
+        np.testing.assert_array_equal(m[j],b[0])
