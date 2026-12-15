@@ -1,0 +1,50 @@
+prior primary SHA same 108 of 108
+prediction 1188 1694220 3.469446951953614e-17 7.06524880120382e-05 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'RW': np.float64(1.5612511283791264e-17), 'RP': np.float64(1.5612511283791264e-17), 'RZ': np.float64(1.5612511283791264e-17), 'RD': np.float64(1.5612511283791264e-17), 'RPE': np.float64(1.5612511283791264e-17), 'RZE': np.float64(1.5612511283791264e-17), 'RDE': np.float64(1.734723475976807e-17), 'RA': np.float64(1.5612511283791264e-17), 'RJ': np.float64(1.5612511283791264e-17), 'RK': np.float64(1.734723475976807e-17), 'YW': np.float64(3.122502256758253e-17), 'YP': np.float64(3.122502256758253e-17), 'YZ': np.float64(3.2959746043559335e-17), 'YD': np.float64(3.469446951953614e-17), 'YPE': np.float64(3.2959746043559335e-17), 'YZE': np.float64(2.949029909160572e-17), 'YDE': np.float64(2.949029909160572e-17), 'YA': np.float64(3.122502256758253e-17), 'YJ': np.float64(3.122502256758253e-17), 'YK': np.float64(3.2959746043559335e-17)}
+ledger loss 1188 max 5.551115123125783e-16 fail 0
+ledger rmse 1188 max 2.6020852139652106e-18 fail 0
+ledger mae 1188 max 3.0357660829594124e-18 fail 0
+ledger rows 1188 fields 7128 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 176
+groups dq 4048 max 9.020562075079397e-17 fail 0
+groups rows 4048 fields 8096 cumulative errors 0
+norm limits 9.916668477018012e-12 9.916392888365907e-12
+params b0 max 2.0712598303163077e-15 max utilization 0.00020337767221978337 fail 0
+params b1 max 1.4155343563970746e-15 max utilization 0.0001331429092854665 fail 0
+params b2 max 7.435024818036595e-15 max utilization 0.0007305381433113493 fail 0
+params b3 max 1.119764003743029e-15 max utilization 0.00011120409851693421 fail 0
+params b4 max 5.998673779927799e-15 max utilization 0.000576717109873072 fail 0
+params b5 max 5.218048215738236e-15 max utilization 0.00048437459239147066 fail 0
+params b6 max 1.7121720707891086e-15 max utilization 0.0001599988373803423 fail 0
+params b7 max 2.7755575615628914e-15 max utilization 0.00021239785028769623 fail 0
+params b8 max 3.1086244689504383e-15 max utilization 0.0002446198645096198 fail 0
+params b9 max 7.605027718682322e-15 max utilization 0.0006852230757287466 fail 0
+params b10 max 4.3576253716537394e-15 max utilization 0.0004102212274729392 fail 0
+params b11 max 6.8209327075408055e-15 max utilization 0.0006458252846226112 fail 0
+params rows 18360 fields 293760 cumulative errors 0
+gains gain 162 max 1.6784804882791216e-17 fail 0
+gains revision 162 max 5.569241628197025e-18 fail 0
+gains residual 162 max 1.8504281765717445e-17 fail 0
+gains missing 162 max 4.837574526999729e-19 fail 0
+gains best_s 162 max 4.3389262723101535e-18 fail 0
+gains best_v 162 max 4.3389262723101535e-18 fail 0
+gains rows 162 fields 1134 cumulative errors 0
+inputs x0 27846 max 0.0 fail 0
+inputs x1 27846 max 3.5171518475429764e-15 fail 0
+inputs x2 27846 max 5.190292640122607e-15 fail 0
+inputs x3 27846 max 3.5171518475429764e-15 fail 0
+inputs x4 27846 max 5.190292640122607e-15 fail 0
+inputs x5 27846 max 5.190292640122607e-15 fail 0
+inputs x6 27846 max 0.0 fail 0
+inputs x7 27846 max 0.0 fail 0
+inputs x8 27846 max 0.0 fail 0
+inputs x9 27846 max 1.7633464133304244e-15 fail 0
+inputs x10 27846 max 3.5431726996826285e-15 fail 0
+inputs x11 27846 max 4.263950303950992e-15 fail 0
+inputs x12 27846 max 1.7633464133304244e-15 fail 0
+inputs x13 27846 max 3.5431726996826285e-15 fail 0
+inputs x14 27846 max 4.263950303950992e-15 fail 0
+inputs x15 27846 max 4.017619570362285e-15 fail 0
+inputs rows 27846 fields 473382 cumulative errors 0
+counts rows 18360 fields 18360 cumulative errors 0
+PASS

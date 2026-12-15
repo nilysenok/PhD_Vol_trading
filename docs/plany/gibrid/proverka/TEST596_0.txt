@@ -1,0 +1,26 @@
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_before_query (__main__.Revision) ... ok
+test_eligibility (__main__.Revision) ... ok
+test_even_odd (__main__.Revision) ... ok
+test_gains (__main__.Revision) ... ok
+test_masks (__main__.Revision) ... ok
+test_missing_and_horizon (__main__.Revision) ... ok
+test_rank_and_support (__main__.Revision) ... ok
+test_transition (__main__.Revision) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.237s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16
