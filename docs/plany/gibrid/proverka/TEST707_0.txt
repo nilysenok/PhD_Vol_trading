@@ -1,0 +1,10 @@
+test_bound (__main__.Tests) ... ok
+test_branches (__main__.Tests) ... ok
+test_influence (__main__.Tests) ... ok
+test_shape (__main__.Tests) ... ok
+test_times (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.450s
+
+OK

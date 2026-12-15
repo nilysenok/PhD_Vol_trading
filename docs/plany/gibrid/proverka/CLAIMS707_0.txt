@@ -1,0 +1,123 @@
+             requests  S_ok  L_ok  days  complete
+branch year                                      
+T2019  2015      4250  1507   992  4240      3368
+       2016      4284  2365  2071  4284      3559
+       2017      4284  2151  1730  4284      3864
+       2018      4318  2783  2508  4318      3952
+full   2015      4250  1507   992  4240      3368
+       2016      4284  2365  2071  4284      3559
+            S_ok                 L_ok                 run                
+             min  max <lambda_0>  min  max <lambda_0> min  max <lambda_0>
+branch year                                                              
+T2019  2015    0  157         13    0  113         12   2  153         17
+       2016    0  252         14    0  252         14   3  252         17
+       2017    0  208         14    0  186         14   5  242         17
+       2018    0  254         14    0  254         14  18  254         17
+full   2015    0  157         13    0  113         12   2  153         17
+       2016    0  252         14    0  252         14   3  252         17
+        requests  S_ok  L_ok  days  complete
+ticker                                      
+AFLT        1008   542   414  1008       952
+ALRS        1008   772   662  1008      1002
+HYDR        1008   827   739  1008      1003
+IRAO        1008   354   255   998       869
+LKOH        1008   871   805  1008      1004
+LSRG        1008     0     0  1008       138
+MGNT        1008   772   666  1008      1002
+MOEX        1008   860   794  1008      1004
+MTLR        1008   195   104  1008       936
+MTSS        1008   719   631  1008       998
+NVTK        1008   288   130  1008       973
+OGKB        1008     0     0  1008       479
+PHOR        1008     0     0  1008       396
+RTKM        1008   449   254  1008       989
+SBER        1008   871   805  1008      1004
+TATN        1008   415   237  1008       990
+VTBR        1008   871   805  1008      1004
+ticker
+AFLT    254
+ALRS    251
+HYDR    252
+IRAO    160
+LKOH    254
+LSRG     19
+MGNT    254
+MOEX    254
+MTLR     99
+MTSS    254
+NVTK    144
+OGKB     26
+PHOR     19
+RTKM    160
+SBER    254
+TATN    144
+VTBR    254
+Name: run, dtype: int64
+miss0     142
+miss1     145
+miss2     210
+miss3     253
+miss4     276
+miss5     354
+miss6     357
+miss7     355
+miss8     385
+miss9     413
+miss10    438
+miss11    426
+miss12    438
+miss13    441
+miss14    462
+miss15    486
+miss16    526
+miss17    565
+miss18    567
+miss19    574
+miss20    614
+miss21    631
+miss22    618
+miss23    635
+miss24    639
+miss25    644
+miss26    632
+miss27    655
+miss28    673
+miss29    655
+miss30    642
+miss31    627
+miss32    654
+miss33    637
+miss34    616
+miss35    624
+miss36    617
+miss37    566
+miss38    582
+miss39    554
+miss40    507
+miss41    506
+miss42    472
+miss43    424
+miss44    409
+miss45    399
+miss46    402
+miss47    411
+miss48    420
+miss49    346
+miss50    283
+               pairs  pooled  active  usable
+block h  mode                               
+2016  1  L       984     112      12    2071
+         S      1499     156      13    2365
+      5  L       949     108      12    2071
+         S      1463     152      12    2365
+      22 L       859      99      12    2071
+         S      1285     135      12    2365
+2018  1  L      4783     550      14    2508
+         S      6013     616      14    2783
+      5  L      4738     546      14    2508
+         S      5968     612      14    2783
+      22 L      4541     529      14    2508
+         S      5764     595      14    2783
+PASS
+a3c40c27182706be0ff8de4eb044ae9861ecc349d55dd7ac88891aad0c307962
+PASS

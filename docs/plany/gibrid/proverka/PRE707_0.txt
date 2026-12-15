@@ -1,0 +1,39 @@
+TEST707_0.txt: OK
+THEORY707.md: OK
+core707.py: OK
+pre707.py: OK
+test707.py: OK
+full 2015Q1 physical OK
+full 2015Q2 physical OK
+full 2015Q3 physical OK
+full 2015Q4 physical OK
+full 2016 physical OK
+T2019 2015Q1 physical OK
+T2019 2015Q2 physical OK
+T2019 2015Q3 physical OK
+T2019 2015Q4 physical OK
+T2019 2016Q1 physical OK
+T2019 2016Q2 physical OK
+T2019 2016Q3 physical OK
+T2019 2016Q4 physical OK
+T2019 2017Q1 physical OK
+T2019 2017Q2 physical OK
+T2019 2017Q3 physical OK
+T2019 2017Q4 physical OK
+T2019 2018 physical OK
+PASS source 34
+PASS bars 34
+branch  h mode  n  wins  outer  passed
+  full  1    S  4     0      0       0
+  full  1    L  4     0      0       0
+  full  5    S  4     0      0       0
+  full  5    L  4     0      0       0
+  full 22    S  4     0      0       0
+  full 22    L  4     0      0       0
+ T2019  1    S 12     0      0       0
+ T2019  1    L 12     0      0       0
+ T2019  5    S 12     0      0       0
+ T2019  5    L 12     0      0       0
+ T2019 22    S 12     0      0       0
+ T2019 22    L 12     0      0       0
+STOP
