@@ -1,0 +1,10 @@
+test_cache_preserves_projection (__main__.HistoricalMath) ... ok
+test_compiled_coarse_matches_old_rn64 (__main__.HistoricalMath) ... ok
+test_compiled_coarse_zero_and_cold (__main__.HistoricalMath) ... ok
+test_deferred_loading_contains_exact (__main__.HistoricalMath) ... ok
+test_market_interval_contains_exact (__main__.HistoricalMath) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.136s
+
+OK

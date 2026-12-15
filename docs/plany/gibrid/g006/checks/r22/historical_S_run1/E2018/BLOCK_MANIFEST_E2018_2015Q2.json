@@ -1,0 +1,52 @@
+{
+  "cut": "2015-04-01",
+  "stop": "2015-07-01",
+  "counts": {
+    "issuance": 1547,
+    "labels": 1547,
+    "signal_updates": 663,
+    "training_labels": 986,
+    "fit_label_accesses": 969,
+    "loading_label_accesses": 969
+  },
+  "code_sha256": {
+    "history_engine.py": "276163fff6e5b65a25e0908d39c44f24f6360e415784d7cd830d99025641eaa3",
+    "history_streams.py": "1f3d159246f414fc20b1418e0a2e9dcd0736cf8f6359340414b4a9072801b89f",
+    "history_source.py": "80a8e270c283cd57f30ea15616ed2f4b1dd8f4d0b6bc24666d43ce63c6ab53c4",
+    "history_expressions.py": "f1947d70aecca3ad067b94720dfd885ecc010d6118eadc7d1947886b4962205a",
+    "history_menu.py": "935c49c00cd2728b070c9134b6a70aa2f80d508db5f0d8a3e92f8e59578d05c0",
+    "state.py": "eeba1a380af94e140870e884d9ffa7a19740a3c8a467cf6f086a0a4abe270a35",
+    "fit.py": "290407354a6688d064af78892e7388f4940c5b1dc1ab6600d7224eebeb416f34",
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "exact.py": "c0c2e9b9f721aa854254e0a261622f127ae2479f4f08e142cec68a8d49a8988b",
+    "intervals.py": "862d89e9778af3a964c4e927b3661bffedb858e087c328c468033e73fd32e896"
+  },
+  "evaluations": 0,
+  "files": {
+    "geometry_E2018_2015Q2.jsonl.gz": {
+      "rows": 1001,
+      "bytes": 30453,
+      "sha256": "e798ba2d9b9c8c56026d13a7db7fe338bd79dbce6cbf9f38b716a3beea017202"
+    },
+    "issuance_E2018_2015Q2.jsonl.gz": {
+      "rows": 1547,
+      "bytes": 177178,
+      "sha256": "32ae2b0b7f557ee1b7884ce6b7ec16fb777ded330ff8563ce211c3909cd88d69"
+    },
+    "labels_E2018_2015Q2.jsonl.gz": {
+      "rows": 1547,
+      "bytes": 14634,
+      "sha256": "888632f5a654653487be2e230432227bf715f119a29735af5b6a536c58cec1ab"
+    },
+    "parameters_E2018_2015Q2.jsonl.gz": {
+      "rows": 17,
+      "bytes": 28700,
+      "sha256": "033bc66a56d58d15e27c4529e1608065fd1a17e12ec659f9f86a8cea0ac0f287"
+    },
+    "residuals_E2018_2015Q2.jsonl.gz": {
+      "rows": 1001,
+      "bytes": 409667,
+      "sha256": "644d52b8793199df30c9f832c61108614bfaad261b54a37ad8a7a98e9cfa0368"
+    }
+  }
+}

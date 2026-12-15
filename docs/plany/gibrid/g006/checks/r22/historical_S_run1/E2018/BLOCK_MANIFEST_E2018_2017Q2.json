@@ -1,0 +1,52 @@
+{
+  "cut": "2017-04-01",
+  "stop": "2017-07-01",
+  "counts": {
+    "issuance": 1547,
+    "labels": 1547,
+    "signal_updates": 663,
+    "training_labels": 1020,
+    "fit_label_accesses": 9180,
+    "loading_label_accesses": 9180
+  },
+  "code_sha256": {
+    "history_engine.py": "276163fff6e5b65a25e0908d39c44f24f6360e415784d7cd830d99025641eaa3",
+    "history_streams.py": "1f3d159246f414fc20b1418e0a2e9dcd0736cf8f6359340414b4a9072801b89f",
+    "history_source.py": "80a8e270c283cd57f30ea15616ed2f4b1dd8f4d0b6bc24666d43ce63c6ab53c4",
+    "history_expressions.py": "f1947d70aecca3ad067b94720dfd885ecc010d6118eadc7d1947886b4962205a",
+    "history_menu.py": "935c49c00cd2728b070c9134b6a70aa2f80d508db5f0d8a3e92f8e59578d05c0",
+    "state.py": "eeba1a380af94e140870e884d9ffa7a19740a3c8a467cf6f086a0a4abe270a35",
+    "fit.py": "290407354a6688d064af78892e7388f4940c5b1dc1ab6600d7224eebeb416f34",
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "exact.py": "c0c2e9b9f721aa854254e0a261622f127ae2479f4f08e142cec68a8d49a8988b",
+    "intervals.py": "862d89e9778af3a964c4e927b3661bffedb858e087c328c468033e73fd32e896"
+  },
+  "evaluations": 0,
+  "files": {
+    "geometry_E2018_2017Q2.jsonl.gz": {
+      "rows": 1001,
+      "bytes": 30469,
+      "sha256": "24db6212b42a294a310fe2373bd65b02d6ae2b69ba8f3f177e64bdf3d6dfd7d2"
+    },
+    "issuance_E2018_2017Q2.jsonl.gz": {
+      "rows": 1547,
+      "bytes": 176247,
+      "sha256": "e2987fb3d82d1259d6609b7644793ac711fdb7a16765431a1c4be3c42e44f0e2"
+    },
+    "labels_E2018_2017Q2.jsonl.gz": {
+      "rows": 1547,
+      "bytes": 14730,
+      "sha256": "163b6f09c2a42b64549fb1dca25bb0a636ac817ab508d1b7a7a1b14388bd793d"
+    },
+    "parameters_E2018_2017Q2.jsonl.gz": {
+      "rows": 17,
+      "bytes": 28481,
+      "sha256": "9a9264bd940c3d218eb281c1a685fea8278a3029cdc60ea175d8eb9c103fdd37"
+    },
+    "residuals_E2018_2017Q2.jsonl.gz": {
+      "rows": 1001,
+      "bytes": 418252,
+      "sha256": "ed66ef45d3effa987d7b6c9eca672872a76bc11f4e19c78360301820d8e0ebe1"
+    }
+  }
+}

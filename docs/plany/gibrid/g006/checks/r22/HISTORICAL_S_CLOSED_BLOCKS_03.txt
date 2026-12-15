@@ -1,0 +1,188 @@
+{
+  "status": "PASS_S_FORMAT_ONLY",
+  "blocks": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "issuance": 1530,
+      "labels": 1530,
+      "statuses": {
+        "valid_positive": 969,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 561
+      },
+      "guarantee_rows": 0,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "issuance": 1547,
+      "labels": 1547,
+      "statuses": {
+        "valid_positive": 986,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 561
+      },
+      "guarantee_rows": 1001,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1054,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 510
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1037,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "issuance": 6222,
+      "labels": 6222,
+      "statuses": {
+        "valid_positive": 5695,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 4026,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "issuance": 1530,
+      "labels": 1530,
+      "statuses": {
+        "valid_positive": 969,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 561
+      },
+      "guarantee_rows": 0,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "issuance": 1547,
+      "labels": 1547,
+      "statuses": {
+        "valid_positive": 986,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 561
+      },
+      "guarantee_rows": 1001,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1054,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 510
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1037,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "issuance": 1547,
+      "labels": 1547,
+      "statuses": {
+        "valid_positive": 1020,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 1001,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "issuance": 1547,
+      "labels": 1547,
+      "statuses": {
+        "valid_positive": 1020,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 1001,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1054,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 510
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "issuance": 1564,
+      "labels": 1564,
+      "statuses": {
+        "valid_positive": 1037,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 527
+      },
+      "guarantee_rows": 1012,
+      "numerical_evaluation_profiles": 0
+    }
+  ],
+  "E_openings": 0
+}

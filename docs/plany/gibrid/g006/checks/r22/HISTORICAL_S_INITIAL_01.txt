@@ -1,0 +1,3 @@
+S complete: {'issuance': 12427, 'labels': 12427, 'signal_updates': 6654, 'training_labels': 9741, 'active_D': 641, 'active_U': 641, 'active_S': 641, 'valid_positive': 9741, 'valid_zero': 0, 'invalid': 0, 'unresolved': 2686}; seconds=1045.156
+S complete: {'issuance': 24837, 'labels': 24837, 'signal_updates': 12264, 'training_labels': 17918, 'active_D': 1371, 'active_U': 1371, 'active_S': 1371, 'valid_positive': 17918, 'valid_zero': 0, 'invalid': 0, 'unresolved': 6919}; seconds=2312.841
+OWN S COMPLETE AND SEALED: 18 early blocks. No evaluation E.

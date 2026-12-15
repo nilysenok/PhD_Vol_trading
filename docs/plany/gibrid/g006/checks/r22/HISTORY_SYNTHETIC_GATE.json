@@ -1,0 +1,41 @@
+{
+  "status": "PASS_INDEPENDENT_SYNTHETIC",
+  "adapter_tests": 6,
+  "mathematical_tests": 5,
+  "flow_runs": 3,
+  "future_truncation": "all 10 streams byte exact",
+  "future_mutation": "all 10 streams byte exact",
+  "real_history_opened_before_gate": false,
+  "code_sha256": {
+    "history_driver.py": "2737f8693dc2d65d094b3d7f4519451de59eb5f3d0ccd9b8521a28a0e23be30e",
+    "history_engine.py": "276163fff6e5b65a25e0908d39c44f24f6360e415784d7cd830d99025641eaa3",
+    "history_source.py": "80a8e270c283cd57f30ea15616ed2f4b1dd8f4d0b6bc24666d43ce63c6ab53c4",
+    "history_expressions.py": "f1947d70aecca3ad067b94720dfd885ecc010d6118eadc7d1947886b4962205a",
+    "history_menu.py": "935c49c00cd2728b070c9134b6a70aa2f80d508db5f0d8a3e92f8e59578d05c0",
+    "history_streams.py": "1f3d159246f414fc20b1418e0a2e9dcd0736cf8f6359340414b4a9072801b89f",
+    "state.py": "eeba1a380af94e140870e884d9ffa7a19740a3c8a467cf6f086a0a4abe270a35",
+    "fit.py": "290407354a6688d064af78892e7388f4940c5b1dc1ab6600d7224eebeb416f34",
+    "policies.py": "3877c7a18dbb8b173f6ee118006a31eeb9c270d4cf2b3c2257395165290b88ad",
+    "exact.py": "c0c2e9b9f721aa854254e0a261622f127ae2479f4f08e142cec68a8d49a8988b",
+    "intervals.py": "862d89e9778af3a964c4e927b3661bffedb858e087c328c468033e73fd32e896",
+    "contracts.py": "69195eddbc44e7834b731c2905d9f6008ab6bd58a503db6b1b9f376b66f861e4"
+  },
+  "document_sha256": {
+    "R22.md": "5419e64d151cac6025b87a79bce8bf2c4a737eeb600f08c87746cb92cd6cda46",
+    "R22_FINAL_DRAFT.md": "b4d1892d5be25cab2456297718277a2604bd5f61e2529b0619585d05cde59d05",
+    "R22_M1_NUM.md": "7e52db9d4e29206321e0ee2c6056ccd193353107478250f40459d6f00822b71d",
+    "R22_M1_AXIS.md": "a20c43b8f2e6b765b025288ab50b11b7e1eca32c127408e7dc0b8bce459ef483",
+    "R22_M1_BASE.md": "c9982568ad6094eb8cc544fca7be50271220f95c8d3a06c6ef4eaa6a02db7517",
+    "R22_M1_POST.md": "63c825b155f043a997c0e4b891b3c7c35ae048976ba79f47b70de92999cd77b9",
+    "R22_M1_ROTATION.md": "7665d131afc33ee33750efbcf5d9867693607cfad66d4183ff1def012f38d7ca",
+    "R22_S_FORMAT.md": "1b83d49eb258c228bde4596a85361bceae300af791f3760b61e64a039d502343",
+    "R22_S.md": "33f35c2fc3d73f3f929613d3f0181cd7f482605ee95de68b7ad46d5f24b2ed3e"
+  },
+  "logs": {
+    "HISTORY_ADAPTER_SYNTHETIC_01.txt": "039bb8ff32e2539c6ffe61ea8745141f6909d42f46c7563820a1c04a6d2b3781",
+    "HISTORY_MATH_SYNTHETIC_01.txt": "03e083273225459f3a369f10a6ef79ef613e5074eb17450d5b11fc9b5616382d",
+    "HISTORY_FLOW_BASE_FINAL.txt": "cbc26bc6dae207f4a55787052c89c89060cf21caa9a3ae6e892851fe973a1ab1",
+    "HISTORY_FLOW_PREFIX_01.txt": "e2082fe465fe52874ce943da4762076ff128a4ac7ac24ad534e4a8e8bae20643",
+    "HISTORY_FLOW_MUTATE_01.txt": "6976a45da17c720b58bcceaddc95bbc42163db106b01bc5001422684a3df4785"
+  }
+}

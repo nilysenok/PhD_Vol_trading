@@ -1,0 +1,13 @@
+{
+  "independent_input_helper_sha256": "c94157eb033a07302429ddf76372c760bcc613449061b3c0cc1692fddd11672d",
+  "matches_R22P_freeze": true,
+  "libraries": {
+    "python": "3.9.6",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "pyarrow": "21.0.0",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0"
+  },
+  "source_checks_only": "three fields, two approved early prefixes and34 individual signatures; no full file hash"
+}

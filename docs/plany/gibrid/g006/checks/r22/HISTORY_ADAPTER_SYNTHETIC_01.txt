@@ -1,0 +1,11 @@
+test_arrow_projection_boundaries (__main__.Adapter) ... ok
+test_current_or_stop_forbidden (__main__.Adapter) ... ok
+test_deterministic_receipts (__main__.Adapter) ... ok
+test_duplicate_rejected (__main__.Adapter) ... ok
+test_future_substitution (__main__.Adapter) ... ok
+test_physical_prefix (__main__.Adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK

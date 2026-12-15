@@ -1,0 +1,206 @@
+[
+  {
+    "end": "2016-12-31",
+    "ticker": "AFLT",
+    "rows": "646",
+    "sha256": "c577532377cf21e14dca0ef0e8eff7ab9e06ad50bb02f2b28af3e6ed2df0de3c"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "ALRS",
+    "rows": "646",
+    "sha256": "06246703fe3124ed019d7ecaa49f3bb4b0c06ce4eab0656bb9f0347f9ccff286"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "HYDR",
+    "rows": "646",
+    "sha256": "0b36fd15022f1e1cc181948ff721d8aaf6351c8efc59c2e7b83fce8ee3dd3ad4"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "IRAO",
+    "rows": "628",
+    "sha256": "9ffbf39e50a85e77c4104ec585e17a97bc20f0d78c621ce942f1bbff94bb917a"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "LKOH",
+    "rows": "646",
+    "sha256": "3d10678a7b8529de3f2d2705f8975fee8ea87e4687a1e1f29c8aa5e3296a277b"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "LSRG",
+    "rows": "646",
+    "sha256": "f24020e2575a8d21d0eecc9dbb503f5dd29161a025dc48f8bff58a0e5e66c6d7"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "MGNT",
+    "rows": "646",
+    "sha256": "615f111ed3afbe54b672e17419bb1b68af686699238cbf09462cc198164becb9"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "MOEX",
+    "rows": "646",
+    "sha256": "f21f9fb0e771c699e44415f1ffd17e613ee4e6dba622e33e1336d290759df8bb"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "MTLR",
+    "rows": "646",
+    "sha256": "8b7a8ef827ba83b34dce989903a8e42f9e33595e50e40b4e7aeb435c848b81ca"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "MTSS",
+    "rows": "637",
+    "sha256": "8eb4a4d0d2b6bf53cbf5dab019dbae69f7dae10802f5b9170c5cc773c51bd74c"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "NVTK",
+    "rows": "646",
+    "sha256": "4d59c22bf948e57effbde1851bd69907c4dbd84950ef4d6ac45e8612fa988865"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "OGKB",
+    "rows": "646",
+    "sha256": "50e69159065bf1154da5a661bfc4e5f8c7db515a77a75c5ed1deb31f799f962b"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "PHOR",
+    "rows": "646",
+    "sha256": "861ac01a922869a13c892b5688ac831a12d6b30d843985add6ffd8bac3808da0"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "RTKM",
+    "rows": "646",
+    "sha256": "fe9f1e0376963c716d29f4e8fed23044c11091662e6aa49aff178fbc17dc3ec9"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "SBER",
+    "rows": "646",
+    "sha256": "e96fa16dba33f80ab60f68e8e9b09991b9e112a2eb0331e7e23ff6ccb2193f5a"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "TATN",
+    "rows": "646",
+    "sha256": "a1cf9d0b274af9e17748456d33ea95b2c3c03b3d6dcffe259ff1fdd4df85a037"
+  },
+  {
+    "end": "2016-12-31",
+    "ticker": "VTBR",
+    "rows": "646",
+    "sha256": "31a9ea59f1a7a9c0714db7c62e4b044f98ee1817c0e6352901a4cdcbbd6b535e"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "AFLT",
+    "rows": "1152",
+    "sha256": "d909eee811a8e6e099aae3a22130a83d87604ede20f258149cc1b4f26669eb54"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "ALRS",
+    "rows": "1152",
+    "sha256": "dd39d797501f17b626ae95cbf179e25ff341c4d76c48fba86c6104dee88f1806"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "HYDR",
+    "rows": "1152",
+    "sha256": "eefe74514929c2eea9bee1d6b2e6fd13c35b0983ad2470ce48c3e6d8485b7ee3"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "IRAO",
+    "rows": "1134",
+    "sha256": "a304965b38a4eb4b54d5398a02ea29e1aa3726598ac92c687f43c1968d6f1700"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "LKOH",
+    "rows": "1152",
+    "sha256": "b4661a2b669217f0f69203313905a8bb7d1cdb0fae44b4b7b74052cc266c1ed4"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "LSRG",
+    "rows": "1152",
+    "sha256": "6128e82a3ad9e821a60e8e18bb31bd0fba5904dbb58f69266cb6b75c459e091a"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "MGNT",
+    "rows": "1152",
+    "sha256": "6d990ecfb82372c2c583c65c086f2c885f921194dab964a9a8143707b0625dc8"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "MOEX",
+    "rows": "1152",
+    "sha256": "3d59861b22289528990c21048c8a34e90f69f395d052e64075acedf1c08c5a29"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "MTLR",
+    "rows": "1152",
+    "sha256": "61d2eb0cbbd01690bb73c029ca9cb623c7a8aadbd9c97795ccaa6b3e7db9841b"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "MTSS",
+    "rows": "1143",
+    "sha256": "046b30cd33075ec959c7352b0ddeee5d21e2d4c7522225a18242c5d4b66874f9"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "NVTK",
+    "rows": "1152",
+    "sha256": "d891714a10024441bb5e8505eda3e79dca4bf3a0c49f141e2e3c1b0b52a012b6"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "OGKB",
+    "rows": "1152",
+    "sha256": "23af70057649d1a4555fdbc42f1d52fcf02426a9616bd8ef9e33c29c0cf1aa2b"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "PHOR",
+    "rows": "1152",
+    "sha256": "e30b0c72e86448bb9ac80859d619e93a1201e7c3c68a0bb2d490524b2209b5c3"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "RTKM",
+    "rows": "1152",
+    "sha256": "16a0dc6d07afc39968b0b863d40f2173bab0cc96b04465530d4ddda2a6ef7e69"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "SBER",
+    "rows": "1152",
+    "sha256": "5efa8d29e73ecf3ba086d3470c491948c9de5822181e9efa206b1f8a26248be7"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "TATN",
+    "rows": "1152",
+    "sha256": "8800d68c33a93a617d6c41e13085ec0ee96d96c0b93277afc765284d157ca145"
+  },
+  {
+    "end": "2018-12-31",
+    "ticker": "VTBR",
+    "rows": "1152",
+    "sha256": "5efcb7c055766dc59f4dfcd81be01ce9d539427db90f66128a65e7e2a0d353a3"
+  }
+]
