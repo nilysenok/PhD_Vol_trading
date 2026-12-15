@@ -94,13 +94,19 @@ def lag(x,daily):
 
 
 @lru_cache(None)
-def prepare(end):
+def daily(end):
     x,z,_ = mass.prepare(end)
     refs = pd.read_csv(audit.OUT/'sources.csv').set_index(['end','ticker'])
     bars = {t:audit.read(t,end) for t in x.ticker.unique()}
     if any(audit.digest(b)!=refs.loc[(end,t),'sha256'] for t,b in bars.items()):
         raise ValueError('A558 changed')
-    x = x.join(lag(x,grid(bars)),validate='one_to_one')
+    return grid(bars)
+
+
+@lru_cache(None)
+def prepare(end):
+    x,z,_ = mass.prepare(end)
+    x = x.join(lag(x,daily(end)),validate='one_to_one')
     z = z.merge(x[KEY+FIELDS],on=KEY,how='left',validate='many_to_one')
     return x,z,None
 

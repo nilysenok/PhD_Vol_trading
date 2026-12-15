@@ -66,12 +66,16 @@ def combine(q,h,model,extra=False):
         raise ValueError('duplicate')
     a,params,x = model
     panel = x[x.date.isin(q.date.unique())].sort_values(['date','ticker']).reset_index(drop=True)
+    return assemble(q,h,a,params,panel,extra,lambda g:base.adjust(g,h,(a,params))[0])
+
+
+def assemble(q,h,a,params,panel,extra,predict):
     idx = active_index(panel,h,params)
     out,info = base.adjust(q,h,(a,params),extra)
     columns = [*K,*TAGS['d'],*TAGS['u']]
     out.loc[:,columns] = np.repeat(out[['v0']].to_numpy(),len(columns),axis=1)
     if len(idx):
-        arms,_ = base.adjust(panel.loc[idx],h,(a,params))
+        arms = predict(panel.loc[idx])
         parent = arms[TAGS['d']].to_numpy()
         if not (parent==parent[:,:1]).all():
             raise ValueError('different parents')
@@ -115,14 +119,14 @@ def interaction(y,u,g,five,twenty):
     return cross,err
 
 
-def diagnostics():
+def diagnostics(build=combine,trainer=trained):
     rows = []
     for year in (2016,2018):
         end = f'{year}-12-31'
         start = pd.Timestamp(year,1,1)
         z = prepare(end)[1]
         q = z[z.date.ge(start)&z.tp.le(pd.Timestamp(end))&z.h.eq(22)&z.y.gt(0)]
-        a,_,on = combine(q,22,trained(end,start))
+        a,_,on = build(q,22,trainer(end,start))
         c,e = interaction(q.y,a.u5,a.d5,a[5],a[22])
         if not (c[~on]==0.).all():
             raise ValueError('inactive')
