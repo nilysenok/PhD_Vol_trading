@@ -1,0 +1,7 @@
+PASS own693090 frozen bytes restored; independent separate forward calculator in tolerance; no primary data read yet
+PASS all693090 primary predictions,486 immutable records; max 7.075069696771408e-15
+PASS486 separate metrics;54 annual metric records, uniform name weights; B/counts followK594
+MAX loss 2.0650148258027912e-14
+MAX rmse 3.3176586478056436e-17
+MAX mae 5.209591438792849e-17
+PASS27 replay attempts vs own confirmed final;513 total attempts,0 evaluation openings

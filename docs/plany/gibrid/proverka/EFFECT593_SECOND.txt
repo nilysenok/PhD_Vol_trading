@@ -1,0 +1,3 @@
+PASS own693090 frozen bytes restored; independent separate forward calculator in tolerance; no primary data read yet
+PASS324 conditional effect rows, absence ofC gives exact parent, exact changed counts
+PASS18 prespecified decisions,0 passed, all mechanisms fail adoption in both early branches

@@ -1,0 +1,23 @@
+PASS own693090 frozen bytes restored; independent separate forward calculator in tolerance; no primary data read yet
+PASS324 conditional effect rows, absence ofC gives exact parent, exact changed counts
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/effect593.py", line 25, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/effect593.py", line 24, in run
+    out=pd.DataFrame(decision).set_index(['branch','h','signal']).sort_index();ref=pd.read_csv(inp.ROOT/'early_593/decision.csv').set_index(out.index.names).sort_index();pd.testing.assert_frame_equal(out,ref);out.to_csv(P/'DECISION593.csv');assert not out.passed.any();print('PASS18 prespecified decisions,0 passed, all mechanisms fail adoption in both early branches',flush=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 1303, in assert_frame_equal
+    assert_series_equal(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 1021, in assert_series_equal
+    assert_numpy_array_equal(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 696, in assert_numpy_array_equal
+    _raise(left, right, err_msg)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 690, in _raise
+    raise_assert_detail(obj, msg, left, right, index_values=index_values)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 620, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame.iloc[:, 2] (column name="names") are different
+
+DataFrame.iloc[:, 2] (column name="names") values are different (100.0 %)
+[index]: [(T2019, 1, 1), (T2019, 1, 2), (T2019, 1, 3), (T2019, 5, 1), (T2019, 5, 2), (T2019, 5, 3), (T2019, 22, 1), (T2019, 22, 2), (T2019, 22, 3), (full, 1, 1), (full, 1, 2), (full, 1, 3), (full, 5, 1), (full, 5, 2), (full, 5, 3), (full, 22, 1), (full, 22, 2), (full, 22, 3)]
+[left]:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[right]: [12, 10, 6, 8, 7, 10, 10, 9, 8, 5, 7, 4, 11, 8, 5, 6, 8, 3]

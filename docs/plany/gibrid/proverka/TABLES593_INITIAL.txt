@@ -1,0 +1,5 @@
+PASS all32342 path dates, geometry reasons and exact contrast zeros/signs 30512
+PASS432 fitted solutions, source norms<=1e-9; strong-convex coordinate bound; maxdiff 4.240150223121242e-12 maxratio 0.2974358704676397
+PASS5508 support records including exact changed, training nz and hypothetical support
+PASS1656 registered annual groups; unregistered month_tp kept separately and unused
+PASS all54 B/count/metric records against591, no evaluation outcomes
