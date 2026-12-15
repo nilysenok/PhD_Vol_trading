@@ -1,0 +1,30 @@
+test_bad_date (test_krug585.Synthetic) ... ok
+test_brute (test_krug585.Synthetic) ... ok
+test_constant_volume (test_krug585.Synthetic) ... ok
+test_equal_rv (test_krug585.Synthetic) ... ok
+test_gap (test_krug585.Synthetic) ... ok
+test_interday_boundary (test_krug585.Synthetic) ... ok
+test_missing_volume (test_krug585.Synthetic) ... ok
+test_no_gap_motion (test_krug585.Synthetic) ... ok
+test_no_move (test_krug585.Synthetic) ... ok
+test_parent (test_krug585.Synthetic) ... ok
+test_revisit (test_krug585.Synthetic) ... ok
+test_scale (test_krug585.Synthetic) ... ok
+test_t_and_prefix (test_krug585.Synthetic) ... ok
+test_volume_permutation (test_krug585.Synthetic) ... ok
+test_brute (test_krug586.Cases) ... ok
+test_edge (test_krug586.Cases) ... ok
+test_flat (test_krug586.Cases) ... ok
+test_gap (test_krug586.Cases) ... ok
+test_integer (test_krug586.Cases) ... ok
+test_invalid (test_krug586.Cases) ... ok
+test_mask_roll (test_krug586.Cases) ... ok
+test_mutate (test_krug586.Cases) ... ok
+test_no_follow (test_krug586.Cases) ... ok
+test_parent (test_krug586.Cases) ... ok
+test_volume (test_krug586.Cases) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.104s
+
+OK

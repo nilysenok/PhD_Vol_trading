@@ -1,0 +1,8 @@
+2016 5 n 4912.0 empty 0 P-T -2.2e-05 P-V -0.005055
+2016 22 n 4912.0 empty 0 P-T 0.002823 P-V 0.00797
+2016 63 n 4912.0 empty 0 P-T 0.001693 P-V 0.005837
+2018 5 n 13478.0 empty 0 P-T -0.000925 P-V 0.002062
+2018 22 n 13478.0 empty 0 P-T 0.007024 P-V 0.006011
+2018 63 n 13478.0 empty 0 P-T 0.001861 P-V 0.002441
+PASS 0/9, no personal gain vs F, 0/4 and 1/12 maxima
+PASS 18 annual DECISION deltas; positive slopes and h5/h22 T controls

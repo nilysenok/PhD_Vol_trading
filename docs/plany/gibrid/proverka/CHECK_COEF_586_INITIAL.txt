@@ -1,0 +1,6 @@
+COEF 20655 45 max component 3.9968028886505635e-15 strict exceedances 0 own max residual 0.0
+invalid 0
+max_dx           6.938894e-17
+max_dB           1.001976e-14
+max_dforecast    4.163336e-17
+dtype: float64
