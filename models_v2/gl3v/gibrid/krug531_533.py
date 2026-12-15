@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==586:
+        from . import range586
+        return range586
     if n==585:
         from . import krug585_587
         return krug585_587
@@ -335,6 +338,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==586:
+        note = 'цена у края диапазона и продолжение при изменении участия'
     if n==585:
         note = 'возвраты к посещённым ценам закрытия и объём при возврате'
     if n==584:
