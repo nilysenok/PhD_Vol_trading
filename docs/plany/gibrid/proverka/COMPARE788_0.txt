@@ -1,0 +1,14 @@
+READY788C.txt: OK
+release788C.py: OK
+ISSUE788_2.txt: OK
+decision788.csv: OK
+effects788.csv: OK
+gate788.csv: OK
+groups788.csv: OK
+ledger788.csv: OK
+params788.csv: OK
+support788.csv: OK
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare788C.py", line 10, in <module>
+    assert ledger[rows].equals(own[rows])
+AssertionError

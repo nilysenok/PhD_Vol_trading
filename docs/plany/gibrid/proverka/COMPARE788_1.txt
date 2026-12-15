@@ -1,0 +1,56 @@
+READY788C.txt: OK
+release788C.py: OK
+ISSUE788_2.txt: OK
+decision788.csv: OK
+effects788.csv: OK
+gate788.csv: OK
+groups788.csv: OK
+ledger788.csv: OK
+params788.csv: OK
+support788.csv: OK
+status 0 18482400 854df5bc8a65d5894bdbc7112f02cdee58d94a4cddc15bed052b1aa3f0810527
+same order e8b751048205b7f460bda54ab3052c0bd4b742ebead65dec71c03cd3ae4c587b
+identical matrix SHA 420
+release788C.py: OK
+core788.py: OK
+PREFREEZE788.txt: OK
+AUDIT788_0.txt: OK
+STOP788.md: OK
+STOP788B.md: OK
+READY788.txt: OK
+ISSUE788_0.txt: OK
+SYNTH788.txt: OK
+PRE788_0.txt: OK
+support788.csv: OK
+gate788.csv: OK
+core788.py: OK
+pre788.py: OK
+THEORY788.md: OK
+test788.py: OK
+TEST788_0.txt: OK
+core787.py: OK
+test787.py: OK
+run787.py: OK
+pre728.py: OK
+../kartochki/K791_CLOCK.md: OK
+SYNTH787.txt: OK
+RUN787_0.txt: OK
+annual787.csv: OK
+files787.csv: OK
+gate787.csv: OK
+support787.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 2310300 max 7.806255641895632e-18 9.53888321718546e-15 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1620 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 5520 max 2.0816681711721685e-17 3.4050865900183084e-13 strict abs, rel each side [0 0 0]
+effects 1350 max 3.469446951953614e-17 5.602762005385336e-13 strict abs, rel each side [0 0 0]
+params 1134 max 1.1310397063368782e-15 4.951573836140883e-11 strict abs, rel each side [0 0 0]
+decision 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

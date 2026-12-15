@@ -1,0 +1,95 @@
+release788C.py: OK
+core788.py: OK
+PREFREEZE788.txt: OK
+AUDIT788_0.txt: OK
+STOP788.md: OK
+STOP788B.md: OK
+READY788.txt: OK
+ISSUE788_0.txt: OK
+SYNTH788.txt: OK
+PRE788_0.txt: OK
+support788.csv: OK
+gate788.csv: OK
+core788.py: OK
+pre788.py: OK
+THEORY788.md: OK
+test788.py: OK
+TEST788_0.txt: OK
+core787.py: OK
+test787.py: OK
+run787.py: OK
+pre728.py: OK
+../kartochki/K791_CLOCK.md: OK
+SYNTH787.txt: OK
+RUN787_0.txt: OK
+annual787.csv: OK
+files787.csv: OK
+gate787.csv: OK
+support787.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1620 c483ddd07c2ad59b6479d07b4072f3f2a97a9a96424cd27d2145a72099bd0453
+effects 1350 236df04db21424f649ce70c976326baa63a96171763943c7020d1409b424a9cb
+params 1134 cce236efff88bcb5daca2b831394bd7f963c1418a879e9a70b31cd169b27b03b
+groups 5520 eb003901dd13a515939ffbcf1d1d8bcd411b741cd9bb11609a683088acdc0715
+branch  h signal kind  wins  outer  names  passed
+ T2019  1      F    O     1      0      1       0
+ T2019  1      F    D     0      0      0       0
+ T2019  1      F    M     1      0      1       0
+ T2019  1      P    O     2      0      0       0
+ T2019  1      P    D     1      0      1       0
+ T2019  1      P    M     1      0      1       0
+ T2019  1      S    O     3      0      2       0
+ T2019  1      S    D     1      0      0       0
+ T2019  1      S    M     1      0      1       0
+ T2019  5      F    O     1      0      0       0
+ T2019  5      F    D     0      0      1       0
+ T2019  5      F    M     1      0      1       0
+ T2019  5      P    O     0      0      0       0
+ T2019  5      P    D     0      0      0       0
+ T2019  5      P    M     0      0      0       0
+ T2019  5      S    O     1      0      0       0
+ T2019  5      S    D     2      0      0       0
+ T2019  5      S    M     0      0      0       0
+ T2019 22      F    O     2      0      3       0
+ T2019 22      F    D     1      0      0       0
+ T2019 22      F    M     0      0      1       0
+ T2019 22      P    O     2      0      0       0
+ T2019 22      P    D     2      0      0       0
+ T2019 22      P    M     0      0      0       0
+ T2019 22      S    O     0      0      0       0
+ T2019 22      S    D     1      0      1       0
+ T2019 22      S    M     1      0      2       0
+  full  1      F    O     0      0      3       0
+  full  1      F    D     0      0      1       0
+  full  1      F    M     0      0      6       0
+  full  1      P    O     0      0      2       0
+  full  1      P    D     0      0      6       0
+  full  1      P    M     1      0      1       0
+  full  1      S    O     0      0      4       0
+  full  1      S    D     0      0      4       0
+  full  1      S    M     0      0      2       0
+  full  5      F    O     0      0      2       0
+  full  5      F    D     0      1      5       0
+  full  5      F    M     1      0      2       0
+  full  5      P    O     0      0      0       0
+  full  5      P    D     0      1      3       0
+  full  5      P    M     0      0      0       0
+  full  5      S    O     0      0      2       0
+  full  5      S    D     1      0      2       0
+  full  5      S    M     0      0      4       0
+  full 22      F    O     0      0      2       0
+  full 22      F    D     0      0      0       0
+  full 22      F    M     0      0      4       0
+  full 22      P    O     1      0      7       0
+  full 22      P    D     0      0      2       0
+  full 22      P    M     0      0      3       0
+  full 22      S    O     0      0      2       0
+  full 22      S    D     1      0      1       0
+  full 22      S    M     0      0      2       0
+decision 54 f61346a80efcff086f029a9b38be89a02cbc0d264560555abd0d83d7165f617b
+PASS 18482400 61b903f96c52404b8751d8a537e06e3082c7c88efee1164ef1fa7fb9258bae72

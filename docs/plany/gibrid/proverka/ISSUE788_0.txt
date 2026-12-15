@@ -1,0 +1,38 @@
+release788.py: OK
+core788.py: OK
+PREFREEZE788.txt: OK
+AUDIT788_0.txt: OK
+SYNTH788.txt: OK
+PRE788_0.txt: OK
+support788.csv: OK
+gate788.csv: OK
+core788.py: OK
+pre788.py: OK
+THEORY788.md: OK
+test788.py: OK
+TEST788_0.txt: OK
+core787.py: OK
+test787.py: OK
+run787.py: OK
+pre728.py: OK
+../kartochki/K791_CLOCK.md: OK
+SYNTH787.txt: OK
+RUN787_0.txt: OK
+annual787.csv: OK
+files787.csv: OK
+gate787.csv: OK
+support787.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release788.py", line 99, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release788.py", line 74, in run
+    for meta,s,f,bet,pars,t,y,v in generate():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release788.py", line 40, in generate
+    assert ref.loc[tuple(meta.values())].to_dict()=={k:r for k,r in row.items() if k not in meta}
+AssertionError
