@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_identical_gates_keep_identical_maps ___________________
+tests/gl3v_gibrid/test_queue694.py:151: in test_identical_gates_keep_identical_maps
+    np.testing.assert_array_equal(out[k+'R'][0],out[k+j][0])
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 204 / 204 (100%)
+E   Max absolute difference among violations: 2.23247846
+E   Max relative difference among violations: inf
+E    ACTUAL: array([[[ 1.088797e-01,  4.006894e-02,  1.318085e+00],
+E           [-3.320093e-01,  9.109721e-01,  4.185735e-01],
+E           [ 5.779444e-01,  1.532359e+00, -7.556689e-01],...
+E    DESIRED: array([[[0., 0., 0.],
+E           [0., 0., 0.],
+E           [0., 0., 0.],...
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue694.py::test_identical_gates_keep_identical_maps
+1 failed, 10 deselected in 0.77s

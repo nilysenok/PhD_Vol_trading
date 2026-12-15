@@ -134,3 +134,19 @@ def test_cold_exact():
     for y,c in proj.forecast(a,a,fits).values():
         np.testing.assert_array_equal(y,a)
         assert not c.any()
+
+def test_identical_gates_keep_identical_maps():
+    rng=np.random.default_rng(697)
+    xp=np.exp(rng.normal(size=(4,17,3)))
+    w=features(xp,np.ones_like(xp))
+    b=rng.normal(size=(17,3,4))
+    b[:,:,:2]=0.
+    single=([b],None,None)
+    double=([b,b*.5],np.full(3,.5),np.zeros((3,4)))
+    fits={k:(single if k in proj.DIRECT else double) for k in proj.MODELS}
+    out=proj.log_shapes(w,fits)
+    for k in proj.CHANNELS:
+        assert abs(out[k+'R'][0]).max()>.1
+        for j in ('E','L'):
+            np.testing.assert_array_equal(out[k+'R'][0],out[k+j][0])
+        np.testing.assert_array_equal(out[k+'C'][0],0.)

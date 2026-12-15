@@ -140,9 +140,25 @@ def run(check,release):
         files['storage.txt']=f'<f8 C {len(packet)} {sha256(packet).hexdigest()}\n'.encode()
         print(result['decision'])
     files.update({k+'.csv':v.to_csv(index=False).encode() for k,v in result.items()})
+    original=(DIR/'distance.csv').read_text().splitlines()
+    current=files.pop('distance.csv')
+    lines=current.decode().splitlines()
+    if not len(original)==len(lines)==385 or original[0]!=lines[0]:
+        raise ValueError('distance rows')
+    count=0
+    for old,new in zip(original[1:],lines[1:]):
+        if old.split(',')[:4]!=new.split(',')[:4]:
+            raise ValueError('distance keys')
+        e=old.split(',')[3].endswith('E')
+        if (old!=new)!=e:
+            raise ValueError('control E')
+        count+=int(e)
+    if count!=48:
+        raise ValueError('count E')
+    files['distance_B.csv']=current
     for name,payload in files.items():
         path=DIR/name
-        if check or release and name in ('coeff.csv','fit.csv','distance.csv','support.csv','gate.csv'):
+        if check or name in ('coeff.csv','fit.csv','support.csv','gate.csv') or release and name=='distance_B.csv':
             if path.read_bytes()!=payload:
                 raise ValueError(name)
         else:

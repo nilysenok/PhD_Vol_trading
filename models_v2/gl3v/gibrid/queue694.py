@@ -155,7 +155,7 @@ def log_shapes(w,fits):
     out={}
     for rule in MODELS:
         coefficients,rho,gamma=fits[rule]
-        x=base.prepare(w,rule)
+        x=base.prepare(w,rule) if rule.endswith('C') else w
         raw=[]
         for beta in coefficients:
             z=(x*beta).sum(-1)
