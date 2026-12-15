@@ -15,7 +15,8 @@ EXTRA = ('unbounded.csv','COEF.csv')
 
 
 def preflight():
-    paths = ['memory516','bv558','back558','compact519','event559','noise561','fit561','halves562','schur562','transfer562']
+    paths = ['memory516','bv558','back558','compact519','event559','noise561','fit561','halves562','schur562','transfer562',
+             'peer563','parts563']
     subprocess.run([sys.executable,'-m','pytest','-q',*[f'tests/gl3v_gibrid/test_{p}.py'
                                                      for p in paths]],check=True)
 
