@@ -1,0 +1,12 @@
+test_hull (__main__.Attribution) ... ok
+test_limit (__main__.Attribution) ... ok
+test_missing (__main__.Attribution) ... ok
+test_no_self (__main__.Attribution) ... ok
+test_odd_even (__main__.Attribution) ... ok
+test_prefix (__main__.Attribution) ... ok
+test_sign (__main__.Attribution) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
