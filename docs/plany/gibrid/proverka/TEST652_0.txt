@@ -1,0 +1,98 @@
+test_chain (test650.Flow) ... ok
+test_clocks (test650.Flow) ... ok
+test_direct (test650.Flow) ... ok
+test_integral (test650.Flow) ... ok
+test_swap (test650.Flow) ... ok
+test_two (test650.Flow) ... ok
+test_weak (test650.Flow) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_axis (test648.Tetrad) ... ok
+test_chain (test648.Tetrad) ... ok
+test_factor (test648.Tetrad) ... ok
+test_future (test648.Tetrad) ... ok
+test_loop (test648.Tetrad) ... ok
+test_profile (test648.Tetrad) ... ok
+test_proportional (test648.Tetrad) ... ok
+test_chain (__main__.Timed) ... FAIL
+test_direct (__main__.Timed) ... ok
+test_rename (__main__.Timed) ... ok
+test_return (__main__.Timed) ... ok
+test_timing (__main__.Timed) ... FAIL
+
+======================================================================
+FAIL: test_chain (__main__.Timed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test652.py", line 75, in test_chain
+    X,*_=check(days,self.u.ax,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core652.py", line 60, in check
+    for ix in [0,1,2]:np.testing.assert_array_equal(a[ix][:n],z[ix])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 242 / 425 (56.9%)
+Max absolute difference among violations: 2.77555756e-17
+Max relative difference among violations: 6.62064813e-15
+ ACTUAL: array([[[-2.332266e-04,  9.710915e-05,  9.863922e-03, -9.417528e-06,
+         -2.238091e-04, -8.773381e-02, -3.779801e-05, -1.541603e-03,
+         -9.675914e-03, -9.755125e-05,  5.975323e-05, -6.879826e-04,...
+ DESIRED: array([[[-2.332266e-04,  9.710915e-05,  9.863922e-03, -9.417528e-06,
+         -2.238091e-04, -8.773381e-02, -3.779801e-05, -1.541603e-03,
+         -9.675914e-03, -9.755125e-05,  5.975323e-05, -6.879826e-04,...
+
+======================================================================
+FAIL: test_timing (__main__.Timed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test652.py", line 61, in test_timing
+    X,e,v,m=check(d[120:180],self.u.ax,22)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core652.py", line 60, in check
+    for ix in [0,1,2]:np.testing.assert_array_equal(a[ix][:n],z[ix])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 209 / 425 (49.2%)
+Max absolute difference among violations: 1.73472348e-17
+Max relative difference among violations: 9.6743873e-15
+ ACTUAL: array([[[-4.351023e-05,  9.178724e-05, -9.815770e-03, -2.580104e-06,
+         -4.093012e-05, -3.322212e-03, -3.049446e-04, -1.510767e-03,
+         -7.423863e-04,  1.384418e-04, -4.433864e-04, -1.284282e-04,...
+ DESIRED: array([[[-4.351023e-05,  9.178724e-05, -9.815770e-03, -2.580104e-06,
+         -4.093012e-05, -3.322212e-03, -3.049446e-04, -1.510767e-03,
+         -7.423863e-04,  1.384418e-04, -4.433864e-04, -1.284282e-04,...
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.414s
+
+FAILED (failures=2)
