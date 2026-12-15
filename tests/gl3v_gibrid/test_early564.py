@@ -208,3 +208,19 @@ def test_decision577():
     v = h[h.cut.isin(['2016-01-01','2018-01-01'])]
     assert len(v)==102 and v.b16.ne(0.).all() and v.b13.eq(1.).all()
     assert v.groupby(['cut','k']).b16.sum().abs().max()<1.e-12
+
+
+def test_decision578():
+    result = admission(578)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    for table,field in [('validation','diagonal'),('unbounded','loss')]:
+        g = read(578,table).groupby(['branch','block','h'])[field].nunique()
+        assert len(g)==54 and g.eq(1).all()
+    p = read(578,'COEF')
+    a = p[p.active]
+    assert (a.b0+a.b1).eq(a.eligible).all()
+    assert a.b5.eq(a.b4-a.b3).all()
+    h = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
+    assert h.groupby(['cut','k']).b1.sum().tolist()==[1531,1214,1630,4506,4393,4775]
+    assert h.groupby(['cut','k']).b5.apply(lambda x:(x>0).sum()).tolist()==[0,1,2,4,4,4]
