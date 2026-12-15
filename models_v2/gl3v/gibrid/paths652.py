@@ -34,7 +34,7 @@ def build(a,x,y,mask):
     j,s,v,t=links(a)
     old,now,m=x[:,j],y[:,j],mask[:,j]
     def dot(l,r):
-        return np.einsum('ij,tij->ti',l,r)
+        return np.ascontiguousarray(r*l).sum(axis=2)
     out=np.zeros((*x.shape,62))
     out[:,:,:3]=np.stack((x,y,np.broadcast_to(y.mean(axis=1,keepdims=True),x.shape)),axis=2)
     for k,matrix in enumerate([s,v,None]):
