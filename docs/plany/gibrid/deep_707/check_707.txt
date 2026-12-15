@@ -1,0 +1,19 @@
+......                                                                   [100%]
+6 passed in 1.05s
+annual 24486 45acba9fc4aae1525a319f0008030207993c4192bc6befeb01d81ff2771e8b9c
+support 65960 edf880b89d4cdc42dee080ce89f6eda85523077d75b71904444dfd241e095096
+gate 254 dc0d0cfc06c559ecd413279074b7c4f1ba95f2ae732a35d30ab5f8e5774d72e4
+branch  h mode  n  wins  outer  passed
+ T2019  1    S 12     0      0       0
+ T2019  5    S 12     0      0       0
+ T2019 22    S 12     0      0       0
+  full  1    S  4     0      0       0
+  full  5    S  4     0      0       0
+  full 22    S  4     0      0       0
+ T2019  1    L 12     0      0       0
+ T2019  5    L 12     0      0       0
+ T2019 22    L 12     0      0       0
+  full  1    L  4     0      0       0
+  full  5    L  4     0      0       0
+  full 22    L  4     0      0       0
+STOP
