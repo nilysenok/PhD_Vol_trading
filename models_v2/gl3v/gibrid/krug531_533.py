@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==571:
+        from . import wait571
+        return wait571
     if n==570:
         from . import krug570_572
         return krug570_572
@@ -290,6 +293,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==571:
+        note = 'продолжительность наблюдаемого выхода цены из полосы'
     if n==570:
         note = 'штраф на функцию и передача очищенного отклика'
     if n==569:
