@@ -1,0 +1,38 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        grid=run.inputs.mask(d,names,panel,np.ones((len(d),17,51)))
+        a,q=run.branch('full',yr,panel,d,grid)
+        assert len(a)==17*(yr-2014)
+        assert len(q)==102*len(run.blocks(yr))
+        assert a[0]['complete']==a[0]['days']-1
+>       assert a[yr-2014]['complete']==a[yr-2014]['days']
+E       assert np.int64(260) == 261
+
+tests/gl3v_gibrid/test_queue707.py:98: AssertionError
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        grid=run.inputs.mask(d,names,panel,np.ones((len(d),17,51)))
+        a,q=run.branch('full',yr,panel,d,grid)
+        assert len(a)==17*(yr-2014)
+        assert len(q)==102*len(run.blocks(yr))
+        assert a[0]['complete']==a[0]['days']-1
+>       assert a[yr-2014]['complete']==a[yr-2014]['days']
+E       assert np.int64(260) == 261
+
+tests/gl3v_gibrid/test_queue707.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue707.py::test_flow[2016] - assert np.int64(...
+FAILED tests/gl3v_gibrid/test_queue707.py::test_flow[2018] - assert np.int64(...
+2 failed, 4 passed in 1.05s
