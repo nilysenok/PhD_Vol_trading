@@ -1,0 +1,71 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "R22": "excluded_by_instruction",
+  "minima": [
+    {
+      "year": "2016",
+      "h": "1",
+      "rule": "R",
+      "value": "0.2621555871307637"
+    },
+    {
+      "year": "2016",
+      "h": "5",
+      "rule": "R",
+      "value": "0.2885548377260453"
+    },
+    {
+      "year": "2016",
+      "h": "22",
+      "rule": "R",
+      "value": "0.31416957935838236"
+    },
+    {
+      "year": "2018",
+      "h": "1",
+      "rule": "R",
+      "value": "0.3784230190504534"
+    },
+    {
+      "year": "2018",
+      "h": "5",
+      "rule": "R",
+      "value": "0.41613703546581154"
+    },
+    {
+      "year": "2018",
+      "h": "22",
+      "rule": "R",
+      "value": "0.4258696905276153"
+    }
+  ],
+  "links": 12,
+  "widths": [
+    49,
+    40
+  ],
+  "early_added": 702,
+  "values": 2106,
+  "cumulative": 201704,
+  "sha256": {
+    "OTCHET_krugi_789_791.md": "f2f3cf42d240aee6b234e679c88d9a07523fb7b22f518ce80b57f6b6378d4971",
+    "OTCHET_krugi_792_794.md": "bb76c8de3392d4dd592bed6544b989f43416f607152ed77bb2cb91a49b28136e",
+    "deep_792/ANALIZ.md": "eb28031d8b042e2c3a202ce6a1a8f78be479d32412004fb38a73a5da89b981cf",
+    "deep_793/ANALIZ.md": "e2ddcbd4af8c5c3897c9a208607085e4d4c9d675433102e04d5ec6deaaaf7b5b",
+    "deep_794/ANALIZ.md": "01ec9ff60b88f61c218b346fcbe9d4f2ae0e62ec2f57c34b6bf27876cf628c8d",
+    "deep_794/TESTS.txt": "8967b10fc2de7ed5de09cc4ca6beb47dbf6e8e1c87c463090131f5e125f920fb",
+    "g006/knowledge/LITERATURE800_CHECK.md": "36f2922d296fcddab068a6ff4385f9b3937c71df5c1264e82efb90168955ef89",
+    "g006/knowledge/MAP.md": "65dc0a1a57f92c0b3ed995f7e5eb827bd8bf9f37551c6f96553b34c30c7f1229",
+    "g006/knowledge/MECHANISMS.csv": "e56653a48e41835391619a004c3fae8d8f43af7b36b9f413a9c05f63bfd3e2f9",
+    "g006/sources/S85_CHECK.md": "2aa303e47411978d9b137ea93ce5efad496ee9f6bb0a5bcee975fc678542fd1f",
+    "kartochki/K797_NAME.md": "fc09384d2193f41e225a18b0d6dc042ff092cee83edc789736a5c1c00baf952d",
+    "proverka/VERDIKT_792.md": "45272a06940045b0205d0458effe4b6a6e04ae35ab6478139c98c0f70d8474ba",
+    "proverka/VERDIKT_793.md": "51e2fc5e91cda4f9f06d464cddb84436235dd4ef374910e5a5da6a4dd7d412bd",
+    "proverka/VERDIKT_794.md": "6a6dd41357b1e96de675ba4a4afd1c8e34a339f8dfcffaaab15b94a3ee43469d",
+    "proverka/decision794.csv": "cf8273214953482fcd5b76d8112ac80e3b55dbaf51eeac6903a5a86aef8951bc",
+    "proverka/gate792.csv": "1124637c8246f11acd5e9aa2b7b16a1b2d0998aff2acf51329f2f33bdc43cbb9",
+    "proverka/gate793.csv": "ba89a6a4b2cb7b383ecbc3efe0945a554a09dadabcee403cd16b14514666f661",
+    "proverka/ledger794.csv": "cd173a452a609b1245867df14299a6e739a22487dd44d9c202ae8590ee1965f6",
+    "proverka/summary793.csv": "18324b086656d6976e699af2ca575d19fd58c496b4ae398f4fd54729b5817b26"
+  }
+}
