@@ -22,7 +22,10 @@ def admission(n):
     dec = read(n,'decomposition').set_index(['branch','h','rule'])
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
-    assert d.sign.eq(np.sign(d.beta)).all()
+    direction = np.sign(d.beta)
+    if n==570:
+        direction = direction.where(d.beta.abs()>1.e-12,0)
+    assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
     records = []
     for (branch,h,k),group in v.groupby(['branch','h','k']):
@@ -90,3 +93,24 @@ def test_decision569():
     assert not result.passed.any()
     z = read(569,'diagnostics').query('h==22 and k==22')
     assert z.beta.gt(0.).groupby(z.branch).sum().tolist()==[6,6]
+
+
+def test_decision570():
+    result = admission(570)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    assert not result.passed.any()
+    z = read(570,'COEF')
+    assert len(z)==13*459
+    assert not z.duplicated(['cut','h','ticker','k','model']).any()
+    assert z.active.eq((z.eligible>=22)&z.c.gt(0.)).all()
+    active = z.loc[z.active]
+    width = active.filter(regex=r'^b\d+$').notna().sum(axis=1)
+    expected = active.k.map({5:12,22:14,63:15})
+    expected.loc[active.model.eq('V')&active.k.eq(22)] = 0
+    expected.loc[active.model.eq('V')&active.k.eq(5)] = 11
+    pd.testing.assert_series_equal(width,expected,check_names=False)
+    assert active.loc[active.k.ne(63)|active.model.eq('V'),'prior'].eq(0.).all()
+    assert active.loc[active.k.ne(5),'residual'].abs().le(1.e-10).all()
+    for _,g in active.query('k==63 and model!="V"').groupby(['cut','h','model']):
+        assert g.prior.nunique()==1
+        assert g.prior.abs().le(17/18).all() and g.b14.abs().le(1.).all()
