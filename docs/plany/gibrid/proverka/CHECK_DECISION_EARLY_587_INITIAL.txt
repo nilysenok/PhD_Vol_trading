@@ -1,0 +1,7 @@
+{'branch': 'full', 'year': '2016', 'h': 22, 'k': 5, 'active_names': 15, 'inactive_names': 2, 'eligible': 3804, 'empty_active_cells': 0, 'P_minus_T': -7.05828597184488e-05, 'P_minus_V': 0.0005012988854671829}
+{'branch': 'full', 'year': '2016', 'h': 22, 'k': 22, 'active_names': 15, 'inactive_names': 2, 'eligible': 3804, 'empty_active_cells': 0, 'P_minus_T': -0.0002801170145953491, 'P_minus_V': 0.0015846568520517246}
+{'branch': 'full', 'year': '2016', 'h': 22, 'k': 63, 'active_names': 15, 'inactive_names': 2, 'eligible': 3804, 'empty_active_cells': 0, 'P_minus_T': 0.0019230037805577638, 'P_minus_V': 0.003505564208198364}
+{'branch': 'T2019', 'year': '2018', 'h': 22, 'k': 5, 'active_names': 17, 'inactive_names': 0, 'eligible': 10983, 'empty_active_cells': 0, 'P_minus_T': 0.0012620986023406111, 'P_minus_V': 0.003722498257326845}
+{'branch': 'T2019', 'year': '2018', 'h': 22, 'k': 22, 'active_names': 17, 'inactive_names': 0, 'eligible': 10983, 'empty_active_cells': 0, 'P_minus_T': 0.00429097318557059, 'P_minus_V': 0.002757533136357404}
+{'branch': 'T2019', 'year': '2018', 'h': 22, 'k': 63, 'active_names': 17, 'inactive_names': 0, 'eligible': 10983, 'empty_active_cells': 0, 'P_minus_T': 0.0009315870898859435, 'P_minus_V': -3.5866135908502184e-05}
+PASS0/9; no personal improvement over F; inactive jobs separately enumerated

@@ -1,0 +1,16 @@
+test_bad_mass (__main__.Cases) ... ok
+test_brute (__main__.Cases) ... ok
+test_duplicate_and_zero (__main__.Cases) ... ok
+test_flat (__main__.Cases) ... ok
+test_future_and_prefix (__main__.Cases) ... ok
+test_hierarchy (__main__.Cases) ... ok
+test_missing_and_bounds (__main__.Cases) ... ok
+test_positions (__main__.Cases) ... ok
+test_reverse (__main__.Cases) ... ok
+test_same_endpoints (__main__.Cases) ... ok
+test_uniform (__main__.Cases) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.083s
+
+OK

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet587.py", line 42, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet587.py", line 20, in run
+    assert '01.01.2016' in norm or '1 января 2016' in norm or '2016-01-01' in norm,'Specify cut2016: earliest internal cut2015 has0/0 eligible'
+AssertionError: Specify cut2016: earliest internal cut2015 has0/0 eligible

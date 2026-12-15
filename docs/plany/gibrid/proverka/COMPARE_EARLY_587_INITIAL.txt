@@ -1,0 +1,36 @@
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive
+ 1  5   False        False              0          False              15              15              7         False               0           False               17               17               8
+ 1 22   False        False              0          False              15              15              7         False               0           False               17               17               7
+ 1 63   False        False              0          False              15              15             12         False               0           False               17               17               9
+ 5  5   False        False              0          False              15              15              6         False               0           False               17               17               7
+ 5 22   False        False              0          False              15              15              9         False               0           False               17               17              10
+ 5 63   False        False              0          False              15              15              7         False               1           False               17               17              10
+22  5   False        False              0          False              15              15              9         False               0           False               17               17               9
+22 22   False        False              1          False              15              15              9         False               1           False               17               17               9
+22 63   False        False              0          False              15              15              5         False               0           False               17               17               7
+PASS validation 162 4.440892098500626e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare587.py", line 82, in <module>
+    compare('diagnostics',['branch','h','ticker','k'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare587.py", line 51, in compare
+    np.testing.assert_allclose(x,y,rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 776, in assert_array_compare
+    flagged = func_assert_same_pos(x, y, func=isnan, hasval='nan')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 745, in func_assert_same_pos
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+nan location mismatch:
+ ACTUAL: array([ 0.027477, -0.115737, -0.02449 , -0.165345, -0.071467,  0.052318,
+       -0.041334, -0.019129,  0.042133,  0.252011, -0.131462, -0.11231 ,
+       -0.055568,  0.049132, -0.001022,  0.471962,  0.510605, -0.426772,...
+ DESIRED: array([ 0.027477, -0.115737, -0.02449 , -0.165345, -0.071467,  0.052318,
+       -0.041334, -0.019129,  0.042133,  0.252011, -0.131462, -0.11231 ,
+       -0.055568,  0.049132, -0.001022,  0.471962,  0.510605, -0.426772,...
