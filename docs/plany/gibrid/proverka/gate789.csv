@@ -1,0 +1,17 @@
+branch,rule,ref,wins,outer,passed,eligible
+T2019,D,H,3,1,0,1
+T2019,D,V,2,0,0,1
+T2019,D,Z,0,0,0,1
+T2019,M,H,0,1,0,1
+T2019,M,V,0,0,0,1
+T2019,M,Z,2,1,0,1
+T2019,V,H,0,1,0,1
+T2019,V,Z,2,1,0,1
+full,D,H,1,1,0,1
+full,D,V,0,1,0,1
+full,D,Z,0,0,0,1
+full,M,H,0,0,0,1
+full,M,V,0,0,0,1
+full,M,Z,0,0,0,1
+full,V,H,0,0,0,1
+full,V,Z,0,0,0,1

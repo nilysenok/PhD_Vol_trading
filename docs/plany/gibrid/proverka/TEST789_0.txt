@@ -1,0 +1,11 @@
+test_fit (__main__.Bands) ... ok
+test_future (__main__.Bands) ... ok
+test_matrix (__main__.Bands) ... ok
+test_gaussian (test786.Test) ... ok
+test_mask (test786.Test) ... ok
+test_truncate (test786.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK
