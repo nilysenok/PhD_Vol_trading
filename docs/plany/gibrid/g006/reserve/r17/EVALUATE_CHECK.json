@@ -1,0 +1,16 @@
+{
+  "status": "PRIMARY_CALCULATION_COMPLETE_INDEPENDENT_PENDING",
+  "ledger_rows": 900,
+  "new_attempts": 108,
+  "full_openings": 0,
+  "test2019_openings": 0,
+  "interval_exports_checked": 4284,
+  "aggregate_identity_checks": 156,
+  "decisions": 18,
+  "scientific_status": "fail",
+  "exact_printed_point_outside_interval": 188,
+  "max_printed_point_distance": "1E-79",
+  "export_note": "Decimal80 double rounding; original check failure retained; K569 unchanged",
+  "manifest_files": 12,
+  "manifest_sha256": "0cbf4dce2e4e2b31e5c2325fd2b8057776cd9fad7e91e81fc36123e071682c5b"
+}

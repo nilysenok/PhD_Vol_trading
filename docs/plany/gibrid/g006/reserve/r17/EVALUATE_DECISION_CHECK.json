@@ -1,0 +1,207 @@
+{
+  "status": "ALL_16_FAIL_HAVE_CERTIFIED_REQUIRED_BARRIER",
+  "decisions": [
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/S0:within_gain",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:within_gain"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "proved_required_barrier_fail": [
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "proved_required_barrier_fail": [
+        "S1/S0:mean_gain_D",
+        "S1/SE:J",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "proved_required_barrier_fail": [
+        "S1/S0:J",
+        "S1/SE:J"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q1",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_Y",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_Y"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q2",
+      "proved_required_barrier_fail": [
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q3",
+      "proved_required_barrier_fail": [
+        "S1/S0:mean_gain_Y",
+        "S1/S0:mean_gain_D",
+        "S1/SE:mean_gain_Y",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q4",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:mean_gain_D",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2018",
+      "proved_required_barrier_fail": [
+        "S1/S0:D",
+        "S1/S0:J",
+        "S1/S0:eligible_gain",
+        "S1/S0:within_gain",
+        "S1/S0:without_max",
+        "S1/SE:D",
+        "S1/SE:J",
+        "S1/SE:eligible_gain",
+        "S1/SE:within_gain",
+        "S1/SE:without_max"
+      ]
+    }
+  ]
+}
