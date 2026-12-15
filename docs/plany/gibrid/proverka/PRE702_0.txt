@@ -1,0 +1,19 @@
+T2019 [False, True, True, True, True, True, True, True, True, True, True, True, True] 12
+full [False, True, True, True, True] 4
+{'branch': 'full', 'block': '2015Q2'}
+{'branch': 'full', 'block': '2015Q3'}
+{'branch': 'full', 'block': '2015Q4'}
+{'branch': 'full', 'block': '2016'}
+{'branch': 'T2019', 'block': '2015Q2'}
+{'branch': 'T2019', 'block': '2015Q3'}
+{'branch': 'T2019', 'block': '2015Q4'}
+{'branch': 'T2019', 'block': '2016Q1'}
+{'branch': 'T2019', 'block': '2016Q2'}
+{'branch': 'T2019', 'block': '2016Q3'}
+{'branch': 'T2019', 'block': '2016Q4'}
+{'branch': 'T2019', 'block': '2017Q1'}
+{'branch': 'T2019', 'block': '2017Q2'}
+{'branch': 'T2019', 'block': '2017Q3'}
+{'branch': 'T2019', 'block': '2017Q4'}
+{'branch': 'T2019', 'block': '2018'}
+PASS 1.8872858659851192e-07 2.013912047596701e-07

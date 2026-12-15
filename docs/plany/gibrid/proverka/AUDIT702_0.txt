@@ -1,0 +1,25 @@
+PRE702_0.txt: OK
+SYNTH702.txt: OK
+TEST702_0.txt: OK
+THEORY702.md: OK
+core702.py: OK
+coverage702.csv: OK
+directions702.csv: OK
+networks702.csv: OK
+params702.csv: OK
+pre702.py: OK
+support702.csv: OK
+test702.py: OK
+coverage 18
+train exact
+n exact
+last exact
+vmax exact
+networks 2176
+w 6.675215935558754e-15
+directions 41616
+u 1.196959198423997e-16
+support 144
+maximum 1.5264380742469746e-17
+difference 6.28921963336318e-18
+PASS
