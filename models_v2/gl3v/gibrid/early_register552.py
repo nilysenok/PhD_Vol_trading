@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555,558,561,564,567):
+    if first not in (552,555,558,561,564,567,570):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -25,6 +25,8 @@ def register(first=552):
         items.append((563,'extra'))
     if first==567:
         items.extend([(568,'brier'),(568,'brier_t')])
+    if first==570:
+        items.extend([(572,'brier'),(572,'brier_t')])
     for i, field in items:
         src = ROOT / f'early_{i}' / {'loss':'unbounded.csv','q_norm':'ray.csv',
                          'brier':'calibration.csv','brier_t':'calibration.csv'}.get(field,field+'.csv')
@@ -56,7 +58,7 @@ def register(first=552):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567,570))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
