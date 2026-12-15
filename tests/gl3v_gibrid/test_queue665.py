@@ -178,4 +178,11 @@ def test_persistent_panel():
     panel['rv']=np.exp(panel.date.map(lookup).to_numpy())*panel.rv
     raw=proj.History(panel,d,names)
     rows=run.timed_support('full',2016,panel,d,raw)
+    assert sum(r['active'] for r in rows)==24
+    assert {r['daysR'] for r in rows if r['block']=='2015Q2' and r['h']==22}=={14}
+    # Independent positive control without the synthetic break.
+    names=['A00']+names[1:]
+    panel.loc[panel.ticker=='IRAO','ticker']='A00'
+    raw=proj.History(panel,d,names)
+    rows=run.timed_support('full',2016,panel,d,raw)
     assert sum(r['active'] for r in rows)==27
