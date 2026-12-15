@@ -1,0 +1,39 @@
+F..F..                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________________ test_release _________________________________
+
+    def test_release():
+        names,panel,d,rv=build()
+        dates=d[160:190]
+        part=rv[160:190].copy()
+        part[6,1]=np.nan
+        picks,ends=paths.mature(dates,part,names)
+        for s,j in enumerate(picks):
+            past=paths.mature(dates[:s+1],part[:s],names)[0][-1]
+            assert past==j
+            if j>=0:
+                assert np.isfinite(part[j]).all() and (ends[j]<s).all()
+        assert picks[0]==picks[1]==-1
+        assert 6 not in picks and 8 not in picks
+>       assert picks[7]==4 and picks[8]==5
+E       assert (np.int64(4) == 4 and np.int64(4) == 5)
+
+tests/gl3v_gibrid/test_queue653.py:40: AssertionError
+__________________________________ test_solve __________________________________
+
+    def test_solve():
+        rng=np.random.default_rng(6)
+        w=rng.uniform(size=500)
+        p=rng.normal(size=(500,4))
+        r=np.exp(p[:,2])
+        mu,s,t,err=paths.fit(p,None,list(range(4)),r,w)
+        assert t[2]<0. and err<1.e-10
+        z=(p-mu)/s
+>       np.testing.assert_allclose((z.T@(w[:,None]*z)+22.*np.eye(4))@t,z.T@(w*(1.-r)),atol=1.e-10)
+E       RuntimeWarning: divide by zero encountered in matmul
+
+tests/gl3v_gibrid/test_queue653.py:97: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue653.py::test_release - assert (np.int64(4)...
+FAILED tests/gl3v_gibrid/test_queue653.py::test_solve - RuntimeWarning: divid...
+2 failed, 4 passed in 1.81s
