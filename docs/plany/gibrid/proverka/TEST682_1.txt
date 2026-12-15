@@ -1,0 +1,83 @@
+test_common (__main__.Cases) ... ok
+test_constant (__main__.Cases) ... ok
+test_cut (__main__.Cases) ... FAIL
+test_full (__main__.Cases) ... FAIL
+test_joint (__main__.Cases) ... ok
+test_linear (__main__.Cases) ... ok
+test_own (__main__.Cases) ... ok
+test_personal (__main__.Cases) ... ok
+test_calendar (test681.Trials) ... ok
+test_degenerate (test681.Trials) ... ok
+test_direct (test681.Trials) ... ok
+test_full (test681.Trials) ... ok
+test_future (test681.Trials) ... ok
+test_own (test681.Trials) ... ok
+test_partial (test681.Trials) ... ok
+test_windows (test681.Trials) ... ok
+
+======================================================================
+FAIL: test_cut (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 10, in test_cut
+    x,g,u=check(self.raw,self.a,self.ds,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core682.py", line 92, in check
+    np.testing.assert_equal(X[j],Y[0])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 333, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 3 / 323 (0.929%)
+Max absolute difference among violations: 2.77555756e-17
+Max relative difference among violations: 2.32040702e-16
+ ACTUAL: array([[ 7.260904e-05, -1.182375e-04,  7.339094e-05, -2.697835e-05,
+         8.117146e-05, -6.411277e-04,  6.436874e-05, -1.270038e-04,
+         6.265539e-05, -2.697835e-05,  7.239107e-05, -6.411277e-04,...
+ DESIRED: array([[ 7.260904e-05, -1.182375e-04,  7.339094e-05, -2.697835e-05,
+         8.117146e-05, -6.411277e-04,  6.436874e-05, -1.270038e-04,
+         6.265539e-05, -2.697835e-05,  7.239107e-05, -6.411277e-04,...
+
+======================================================================
+FAIL: test_full (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 77, in test_full
+    X,g,u=check(self.raw,self.a,days,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core682.py", line 92, in check
+    np.testing.assert_equal(X[j],Y[0])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 333, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 3 / 323 (0.929%)
+Max absolute difference among violations: 3.46944695e-18
+Max relative difference among violations: 1.99976594e-16
+ ACTUAL: array([[-1.653510e-05, -9.244473e-05, -1.266103e-05, -7.930261e-06,
+        -1.039828e-05, -3.348630e-04, -2.185028e-05, -9.787039e-05,
+        -1.726655e-05, -7.930261e-06, -1.447323e-05, -3.348630e-04,...
+ DESIRED: array([[-1.653510e-05, -9.244473e-05, -1.266103e-05, -7.930261e-06,
+        -1.039828e-05, -3.348630e-04, -2.185028e-05, -9.787039e-05,
+        -1.726655e-05, -7.930261e-06, -1.447323e-05, -3.348630e-04,...
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.435s
+
+FAILED (failures=2)

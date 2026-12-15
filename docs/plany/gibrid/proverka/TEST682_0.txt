@@ -1,0 +1,59 @@
+test_common (__main__.Cases) ... ok
+test_constant (__main__.Cases) ... ERROR
+test_cut (__main__.Cases) ... ERROR
+test_full (__main__.Cases) ... ERROR
+test_joint (__main__.Cases) ... ok
+test_linear (__main__.Cases) ... ok
+test_own (__main__.Cases) ... ok
+test_personal (__main__.Cases) ... ERROR
+test_calendar (test681.Trials) ... ok
+test_degenerate (test681.Trials) ... ok
+test_direct (test681.Trials) ... ok
+test_full (test681.Trials) ... ok
+test_future (test681.Trials) ... ok
+test_own (test681.Trials) ... ok
+test_partial (test681.Trials) ... ok
+test_windows (test681.Trials) ... ok
+
+======================================================================
+ERROR: test_constant (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 35, in test_constant
+    X,g,u=check(r,panel(r),self.ds,1)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core682.py", line 87, in check
+    sub=panel(raw[raw.date<pd.Timestamp(days[j])])
+NameError: name 'pd' is not defined
+
+======================================================================
+ERROR: test_cut (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 10, in test_cut
+    x,g,u=check(self.raw,self.a,self.ds,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core682.py", line 87, in check
+    sub=panel(raw[raw.date<pd.Timestamp(days[j])])
+NameError: name 'pd' is not defined
+
+======================================================================
+ERROR: test_full (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 77, in test_full
+    X,g,u=check(self.raw,self.a,days,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core682.py", line 87, in check
+    sub=panel(raw[raw.date<pd.Timestamp(days[j])])
+NameError: name 'pd' is not defined
+
+======================================================================
+ERROR: test_personal (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test682.py", line 27, in test_personal
+    r=self.raw[~((self.raw.ticker==NAMES[0])&(self.raw.date==pd.Timestamp(self.ds[0])))]
+NameError: name 'pd' is not defined
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.369s
+
+FAILED (errors=4)
