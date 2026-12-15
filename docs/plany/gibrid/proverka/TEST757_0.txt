@@ -1,0 +1,9 @@
+test_fit (__main__.Test) ... ok
+test_gain (__main__.Test) ... ok
+test_scale (__main__.Test) ... ok
+test_window (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

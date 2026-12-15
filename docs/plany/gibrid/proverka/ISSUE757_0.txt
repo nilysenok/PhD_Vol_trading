@@ -1,0 +1,39 @@
+SYNTH757.txt: OK
+PRE757_0.txt: OK
+gate757.csv: OK
+support757.csv: OK
+core757.py: OK
+test757.py: OK
+THEORY757.md: OK
+TEST757_0.txt: OK
+pre757.py: OK
+pre728.py: OK
+core746.py: OK
+core756.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 648 deb127017f2a14785fb6f7f2826bc6e06bf71c17f07e9baa59fb2206b93c8fca
+effects 378 90bd5f5ec9deed3eb4a5d0b2914e7d2ec137049f73b62f852aaf2002996e26f0
+params 54 56b1fca2d5079b38a2ecc95a1982fe1da7a2eac66999392f2ad06ef997d72b3a
+groups 2304 b92a0a8d3bb734dd2f57e8699ff7712a7a9b0d602c385663a680c758b6ea278e
+branch  h signal  wins  outer  names  passed
+ T2019  1      Z     3      0      2       0
+ T2019  1      C     0      0      0       0
+ T2019  1      R     5      0      2       0
+ T2019  5      Z     4      0      1       0
+ T2019  5      C     0      0      0       0
+ T2019  5      R     7      0      1       0
+ T2019 22      Z     3      0      2       0
+ T2019 22      C     1      0      1       0
+ T2019 22      R     5      0      3       0
+  full  1      Z     1      0      7       0
+  full  1      C     0      0      1       0
+  full  1      R     2      0      9       0
+  full  5      Z     2      1      7       0
+  full  5      C     0      0      1       0
+  full  5      R     3      1      8       0
+  full 22      Z     1      1      4       0
+  full 22      C     0      0      1       0
+  full 22      R     2      1     10       0
+decision 18 364b2948791681482a93261358a7fbe1e00074e8914a52dc824fa7b700ae282b
+PASS 7392960 8aae75f85b23899e076dcb72bf08c00a44141bccd5b3007f4a6f38635b554447

@@ -1,0 +1,22 @@
+READY757.txt: OK
+release757b.py: OK
+ISSUE757_0.txt: OK
+decision757.csv: OK
+effects757.csv: OK
+gate757.csv: OK
+groups757.csv: OK
+ledger757.csv: OK
+params757.csv: OK
+support757.csv: OK
+status 0 7392960 8aae75f85b23899e076dcb72bf08c00a44141bccd5b3007f4a6f38635b554447
+identical matrix SHA 648
+stream 924120 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 648 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+K749 empty groups only in independent serialization 96
+groups 2208 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+params 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 378 max 1.734723475976807e-18 4.3773423789363215e-14 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

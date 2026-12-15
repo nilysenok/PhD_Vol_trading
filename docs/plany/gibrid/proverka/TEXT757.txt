@@ -1,0 +1,7 @@
+d33513f4fa70d6df6c0d35f354872d5d99dd0c4f83060dd9ca580f5002faf6e1
+block  axis   key    
+2016   month  2016-12    12
+       t      -1         36
+2018   month  2018-12    12
+       t      -1         36
+dtype: int64
