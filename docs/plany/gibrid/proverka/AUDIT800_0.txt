@@ -1,0 +1,15 @@
+SYNTH800.txt: OK
+PRE800_0.txt: OK
+gate800.csv: OK
+personal800.csv: OK
+residual800.csv: OK
+support800.csv: OK
+support 54 PASS
+gate 6 PASS
+residual sigma 6.938893903907228e-16 ('T2019', '2015Q1', np.int64(1), 'ALRS', 'R') 0
+residual 5508 PASS
+personal cW 1.6753265441593612e-13 ('T2019', '2015Q3', np.int64(1), 'NVTK') 0
+personal cU 8.970602038971265e-14 ('T2019', '2015Q1', np.int64(1), 'AFLT') 0
+personal cS 1.5226708782734022e-13 ('T2019', '2015Q1', np.int64(5), 'AFLT') 0
+personal 918 PASS
+PASS
