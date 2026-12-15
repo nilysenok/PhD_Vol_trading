@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555,558,561,564):
+    if first not in (552,555,558,561,564,567):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -23,8 +23,11 @@ def register(first=552):
         items.extend([(559,'run'),(560,'extra')])
     if first==561:
         items.append((563,'extra'))
+    if first==567:
+        items.extend([(568,'brier'),(568,'brier_t')])
     for i, field in items:
-        src = ROOT / f'early_{i}' / {'loss':'unbounded.csv','q_norm':'ray.csv'}.get(field,field+'.csv')
+        src = ROOT / f'early_{i}' / {'loss':'unbounded.csv','q_norm':'ray.csv',
+                         'brier':'calibration.csv','brier_t':'calibration.csv'}.get(field,field+'.csv')
         raw = src.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         expected = set()
@@ -40,7 +43,8 @@ def register(first=552):
                 row[field]=row['loss']
             key = (branch, row.get('block', '2016' if branch == 'full' else '2018'),
                    int(row['h']), int(row.get('k', 63)))
-            if key not in expected or not math.isfinite(float(row[field])):
+            empty = field in ('brier','brier_t') and int(row['n'])==0 and row[field]==''
+            if key not in expected or not (empty or math.isfinite(float(row[field]))):
                 raise ValueError((src, key))
             expected.remove(key)
             writer.writerow([i, *key, field, row[field], 1, 0, src.relative_to(ROOT), digest])
@@ -52,7 +56,7 @@ def register(first=552):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
