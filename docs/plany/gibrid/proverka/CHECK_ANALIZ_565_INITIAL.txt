@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet565.py", line 30, in <module>
+    for period,token in [('full','-0.009023'),('full_bez2022','-0.003668'),('T2019','0.001077')]:check(scores[period,22,rule]-old[period,22,'H564_P22'],token)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet565.py", line 8, in check
+    assert token.replace('.',',') in text and f'{value:.{len(token.split(".")[1])}f}'==token,(value,token)
+AssertionError: (np.float64(-0.009022614090567371), '-0.009023')

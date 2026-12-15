@@ -1,0 +1,1 @@
+Initial synthetic run: 6 passed, 1 failed. The test incorrectly expected x63=0 from zero candle bodies despite varying turnover. K568 still permits slot-varying turnover deficits in that case. Production formulas unchanged; test now checks x=t when all energy ranks tie, and additionally checks zero signals with constant turnover.
