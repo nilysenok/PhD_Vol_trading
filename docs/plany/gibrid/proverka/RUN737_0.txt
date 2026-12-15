@@ -1,0 +1,42 @@
+core737.py: OK
+test737.py: OK
+TEST737_0.txt: OK
+run737.py: OK
+THEORY737.md: OK
+SYNTH735.txt: OK
+RUN735_0.txt: OK
+pairs735.csv: OK
+profile735.csv: OK
+summary735.csv: OK
+values735.csv: OK
+SYNTH736.txt: OK
+RUN736_0.txt: OK
+menus736.csv: OK
+signals736.csv: OK
+slopes736.csv: OK
+summary736.csv: OK
+archive full 75 15 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 39 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+decomp 216 ce1e564ecfd561ed5dc5f552509cbb128d49248d3d2fdbeac79028d8e46907eb
+summary 162 8e0eae3d01353518c44ff10b70660c8475bbdbaba9f69b52f945fa7c961a0c58
+                  support  passed
+branch h  signal                 
+T2019  1  B             1       0
+          C             1       0
+          I            12       4
+       5  B             1       1
+          C             1       0
+          I            12       5
+       22 B             1       0
+          C             1       1
+          I             8       3
+full   1  B             1       1
+          C             1       1
+          I             4       0
+       5  B             1       1
+          C             1       0
+          I             4       2
+       22 B             1       1
+          C             1       0
+          I             3       1
+PASS
