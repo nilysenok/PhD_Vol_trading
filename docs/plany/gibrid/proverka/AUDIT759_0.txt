@@ -1,0 +1,11 @@
+SYNTH759.txt: OK
+RUN759_0.txt: OK
+gate759.csv: OK
+geometry759.csv: OK
+means759.csv: OK
+support759.csv: OK
+gate 6 0.0 0.0 PASS
+support 54 0.0 0.0 PASS
+means 54 0.0 0.0 PASS
+geometry 216 0.0 0.0 PASS
+PASS

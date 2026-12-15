@@ -1,0 +1,12 @@
+test_exact (__main__.Test) ... ok
+test_filter (__main__.Test) ... ok
+test_geometry (__main__.Test) ... ok
+test_one (__main__.Test) ... ok
+test_opp (__main__.Test) ... ok
+test_tail (__main__.Test) ... ok
+test_time (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.260s
+
+OK

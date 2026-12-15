@@ -1,0 +1,15 @@
+from run759 import *
+s=load(D/'support759.csv')
+m=load(D/'means759.csv')
+z=load(D/'geometry759.csv')
+print(z.groupby(['h','signal']).rms.agg(['min','max']).to_string(float_format='%.10f'))
+print(z.groupby(['rank','without']).size())
+for block in ['2016','2018']:
+ a=s[s.block==block].drop(columns=['raw','sha256','branch'])
+ b=m[m.block==block].copy()
+ print(a.to_string(index=False))
+ b['N/S']=b.N/b.S;b['V/N']=b.V/b.N;b['V-N']=b.V-b.N;b['N-S']=b.N-b.S;b['bound']=1/(b.h+23)-1/(b.h+45)
+ print(b.to_string(index=False,float_format='%.9f'))
+ print(z[z.block==block].pivot(index='h',columns='signal',values='rms').to_string(float_format='%.10f'))
+print(s.groupby('h')[['n','full','partial','missing','same','opposite','greater','less']].sum())
+print(s[s.partial>0].drop(columns=['raw','sha256']).to_string(index=False))
