@@ -54,11 +54,17 @@ def histories(q,z,names):
 
 
 @lru_cache(maxsize=4)
+def archive_stop(end):
+    return {'2016-12-31':'2016-01-01','2018-12-31':'2018-01-01',
+            '2019-12-31':'2019-10-01','2025-12-31':'2025-10-01',
+            '2026-02-03':'2026-01-01'}[end]
+
+
+@lru_cache(maxsize=4)
 def build(end):
+    stop = archive_stop(end)
     x,z,_ = prepare(end)
     names = sorted(x.ticker.unique())
-    stop = {'2016-12-31':'2016-01-01','2018-12-31':'2018-01-01',
-            '2025-12-31':'2025-10-01','2026-02-03':'2026-01-01'}[end]
     want = x.loc[x.B.notna()&x.date.ge('2015-01-01')&x.date.lt(stop),KEY+FEATURES]
     chunks = {(h,k):[] for h in (1,5,22) for k in K}
     for block,q in want.groupby(want.date.dt.to_period('Q')):
@@ -73,6 +79,8 @@ def build(end):
 
 @lru_cache(maxsize=100)
 def trained(end,cut):
+    if cut>pd.Timestamp(archive_stop(end)):
+        raise ValueError('incomplete request prefix')
     early = end[:4] in ('2016','2018')
     book = {(h,k):kernel.panel(hist,np.datetime64(cut,'D'),MAIN[k],early)
             for (h,k),hist in build(end).items()}

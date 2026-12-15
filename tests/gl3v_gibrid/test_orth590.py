@@ -107,3 +107,13 @@ def test_long_dot_product():
             assert np.isfinite(k.checked(a,v)).all()
     with pytest.raises(ArithmeticError):
         k.checked(np.array([[np.inf]]),np.ones(1))
+
+
+def test_complete_archives():
+    from models_v2.gl3v.gibrid.krug588_590 import ENDS,boundary
+    for name,end in ENDS.items():
+        b = pd.Period(end,freq='Q')
+        assert boundary(name,b)==pd.Timestamp(research.archive_stop(end))
+    assert boundary('T2019',pd.Period('2019Q1'))==pd.Timestamp('2018-01-01')
+    with pytest.raises(ValueError):
+        research.trained(ENDS['T2019'],pd.Timestamp('2020-01-01'))
