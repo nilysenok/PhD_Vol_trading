@@ -37,7 +37,11 @@ def test_release():
             assert np.isfinite(part[j]).all() and (ends[j]<s).all()
     assert picks[0]==picks[1]==-1
     assert 6 not in picks and 8 not in picks
-    assert picks[7]==4 and picks[8]==5
+    assert dates[6]==paths.BREAK
+    assert picks[7]==4 and picks[8]==4 and picks[9]==4 and picks[10]==7
+    shifted=dates+np.timedelta64(365,'D')
+    ordinary=paths.mature(shifted,part,names)[0]
+    assert ordinary[7]==4 and ordinary[8]==5
     part[:]=0.
     assert (paths.mature(dates,part,names)[0]<0).all()
 
@@ -94,7 +98,9 @@ def test_solve():
     mu,s,t,err=paths.fit(p,None,list(range(4)),r,w)
     assert t[2]<0. and err<1.e-10
     z=(p-mu)/s
-    np.testing.assert_allclose((z.T@(w[:,None]*z)+22.*np.eye(4))@t,z.T@(w*(1.-r)),atol=1.e-10)
+    for k in range(4):
+        residual=sum(p0*row[k]*(sum(row*t)+y-1.) for p0,row,y in zip(w,z,r))+22.*t[k]
+        assert abs(residual)<1.e-10
 
 
 def test_branch():
