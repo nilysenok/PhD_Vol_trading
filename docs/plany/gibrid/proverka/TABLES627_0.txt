@@ -1,0 +1,50 @@
+counts rows 13770 fields 13770 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 160
+groups dq 3680 max 6.591949208711867e-17 fail 0
+groups rows 3680 fields 7360 cumulative errors 0
+gains gain 648 max 2.6020852139652106e-17 fail 0
+gains linear 648 max 3.9410748969848086e-17 fail 0
+gains logpart 648 max 4.466912950640278e-17 fail 0
+gains pos 648 max 1.4230153513872246e-17 fail 0
+gains neg 648 max 2.6020852139652106e-17 fail 0
+gains best_s 648 max 1.2885488710106044e-17 fail 0
+gains best_v 648 max 1.2886335743053298e-17 fail 0
+gains cost 648 max 1.9949319973733282e-17 fail 0
+gains rows 648 fields 6480 cumulative errors 0
+ledger loss 1080 max 4.440892098500626e-16 fail 0
+ledger rmse 1080 max 9.75781955236954e-19 fail 0
+ledger mae 1080 max 8.673617379884035e-19 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
+dates rows 4530 fields 13590 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params norm 486 max 2.6645352591003757e-15 fail 0
+params t0 486 max 1.1102230246251565e-16 fail 0
+params t1 486 max 5.204170427930421e-17 fail 0
+params gradient 486 max 8.881784197001252e-16 fail 0
+params d0 486 max 5.773159728050814e-15 fail 0
+params d1 486 max 8.659739592076221e-15 fail 0
+params d2 486 max 4.107825191113079e-15 fail 0
+params rows 486 fields 4374 cumulative errors 0
+B XP T P OR equal
+V {'B': 54, 'XP': 46, 'T': 54, 'P': 54, 'OR': 54, 'VM': 48, 'VC': 48} 46
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JM': 48, 'JC': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DM': 48, 'DC': 48} 48
+V {'B': 54, 'XP': 46, 'T': 54, 'P': 54, 'OR': 54, 'VM': 48, 'VC': 48} 46
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JM': 48, 'JC': 48} 48
+D {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'DM': 48, 'DC': 48} 48
+270 prior SHA PASS
+270 prior SHA PASS
+certificates v0 324 max 4.440892098500626e-15 fail 0
+certificates v1 324 max 1.7763568394002505e-15 fail 0
+certificates v2 324 max 3.552713678800501e-15 fail 0
+certificates v3 324 max 1.4988010832439613e-15 fail 0
+certificates v4 324 max 2.4424906541753444e-15 fail 0
+certificates v5 324 max 1.3322676295501878e-15 fail 0
+certificates v6 324 max 2.5396351688300456e-15 fail 0
+certificates v7 324 max 1.3322676295501878e-15 fail 0
+certificates v8 324 max 1.4210854715202004e-14 fail 0
+certificates rows 324 fields 3240 cumulative errors 0
+exact zero count 38 38
+cold records 54
+PASS

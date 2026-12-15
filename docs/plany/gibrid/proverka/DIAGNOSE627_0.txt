@@ -1,0 +1,86 @@
+counts 1367640 1540200
+branch  block  h rule   N       last  norm  t0  t1  res  l0  l1  l2
+  full   2016  5   VR 216 2015-12-30   0.0 0.0 0.0  0.0 0.0 0.0 0.0
+ T2019 2016Q1  5   VR 216 2015-12-30   0.0 0.0 0.0  0.0 0.0 0.0 0.0
+theta max and KKT 0.24255210794861118 4.440892098500626e-16
+in sample R 144 142 142 0
+in sample C 144 144 144 0
+in sample M 144 102 102 42
+True 144 win     73
+raw     73
+full     0
+dtype: int64
+             win  raw  full
+branch h  t                
+T2019  1  D    8    8     0
+          J    6    6     0
+          V    8    8     0
+       5  D    7    7     0
+          J    5    5     0
+          V    3    3     0
+       22 D    7    7     0
+          J    7    7     0
+          V    6    6     0
+full   1  D    2    2     0
+          J    2    2     0
+          V    2    2     0
+       5  D    1    1     0
+          J    1    1     0
+          V    0    0     0
+       22 D    3    3     0
+          J    3    3     0
+          V    2    2     0
+   win  raw  full
+t                
+D   28   28     0
+J   24   24     0
+V   21   21     0
+False 18 win     11
+raw     11
+full     3
+dtype: int64
+             win  raw  full
+branch h  t                
+T2019  1  D    1    1     1
+          J    1    1     1
+          V    1    1     0
+       5  D    1    1     1
+          J    0    0     0
+          V    0    0     0
+       22 D    0    0     0
+          J    1    1     0
+          V    1    1     0
+full   1  D    0    0     0
+          J    1    1     0
+          V    1    1     0
+       5  D    0    0     0
+          J    1    1     0
+          V    0    0     0
+       22 D    1    1     0
+          J    0    0     0
+          V    1    1     0
+   win  raw  full
+t                
+D    3    3     2
+J    4    4     1
+V    4    4     0
+branch block  h t     q             x             y             z        common   win   raw  full
+ T2019  2018  1 V False  9.263654e-05  9.463914e-05  9.631214e-05  9.263654e-05  True  True False
+ T2019  2018  1 J False  3.396965e-05  3.838348e-05  3.625406e-05  3.396965e-05  True  True  True
+ T2019  2018  1 D False  2.271088e-05  1.883991e-05  2.356213e-05  1.883991e-05  True  True  True
+ T2019  2018  5 V False -1.100353e-04 -1.586055e-04 -1.295716e-04 -1.586055e-04 False False False
+ T2019  2018  5 J False -2.533555e-04 -3.416748e-04 -3.038436e-04 -3.416748e-04 False False False
+ T2019  2018  5 D False  5.984819e-05  6.555808e-05  6.392713e-05  5.984819e-05  True  True  True
+ T2019  2018 22 V False  1.145769e-04  1.410747e-04  1.208031e-04  1.145769e-04  True  True False
+ T2019  2018 22 J False  2.190516e-05  3.070555e-05  2.421515e-05  2.190516e-05  True  True False
+ T2019  2018 22 D False -6.919305e-04 -9.110454e-05 -7.545021e-04 -7.545021e-04 False False False
+  full  2016  1 V False  2.565040e-05  2.643651e-05  2.940642e-05  2.565040e-05  True  True False
+  full  2016  1 J False  2.625657e-06  7.908639e-07  1.816188e-06  7.908639e-07  True  True False
+  full  2016  1 D False -7.622999e-07 -3.890531e-06 -1.604383e-06 -3.890531e-06 False False False
+  full  2016  5 V False  0.000000e+00  0.000000e+00  0.000000e+00  0.000000e+00 False False False
+  full  2016  5 J False  2.330087e-05  3.401389e-05  2.785031e-05  2.330087e-05  True  True False
+  full  2016  5 D False -4.121763e-06 -8.066751e-06 -6.005172e-06 -8.066751e-06 False False False
+  full  2016 22 V False  3.255514e-05  7.207992e-05  3.535444e-05  3.255514e-05  True  True False
+  full  2016 22 J False -3.472303e-07  2.482323e-06  1.717261e-07 -3.472303e-07 False False False
+  full  2016 22 D False  1.272959e-03  1.882657e-03  1.246762e-03  1.246762e-03  True  True False
+PASS
