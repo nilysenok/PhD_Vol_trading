@@ -1,0 +1,9 @@
+test_early (__main__.T) ... ok
+test_events (__main__.T) ... ok
+test_prefix (__main__.T) ... ok
+test_tree (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.047s
+
+OK

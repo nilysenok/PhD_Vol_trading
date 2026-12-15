@@ -1,0 +1,13 @@
+core744.py: OK
+test744.py: OK
+TEST744_0.txt: OK
+THEORY744.md: OK
+pre744.py: OK
+support 54 541b182ed61ed9e1d45a6f4674ad6a851daedc1f7d1eba615a90ac966d2e0d7f
+T2019 1 12 12 1 134 48
+T2019 5 12 12 1 130 44
+T2019 22 12 12 1 113 27
+full 1 4 4 1 134 48
+full 5 4 4 1 130 44
+full 22 4 4 1 113 27
+PASS

@@ -1,0 +1,33 @@
+ISSUED744.txt: OK
+release744.py: OK
+SCORE744_0.txt: OK
+decision744.csv: OK
+freeze744.csv: OK
+groups744.csv: OK
+ledger744.csv: OK
+support744.csv: OK
+SYNTH744.txt: OK
+PRE744_0.txt: OK
+support744.csv: OK
+core744.py: OK
+test744.py: OK
+TEST744_0.txt: OK
+THEORY744.md: OK
+pre744.py: OK
+status 0 36964800 6eefe1c4d2402bd3daf359349785052caf635d3f64663656f3bc37bdc086a109
+stream laws 1155150 max 1.2212453270876722e-15
+ledger 810
+brier max 4.440892098500626e-16
+err max 4.440892098500626e-16
+flat max 3.3306690738754696e-16
+wrong max 5.551115123125783e-17
+cost max 5.551115123125783e-17
+tail max 9.992007122420922e-16
+ledger PASS
+groups 2580
+brier max 3.3306690738754696e-16
+err max 2.220446049250313e-16
+groups PASS
+decision 18
+decision PASS
+PASS
