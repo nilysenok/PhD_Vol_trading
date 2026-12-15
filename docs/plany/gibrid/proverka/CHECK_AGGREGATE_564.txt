@@ -1,0 +1,2 @@
+{"round": 564, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 4.163336342344337e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+564 H563_P22 1668 rows 5004 cells max 0.0

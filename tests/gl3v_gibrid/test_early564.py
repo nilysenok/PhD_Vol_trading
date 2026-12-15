@@ -1,0 +1,61 @@
+"""Recompute the admission gates from published development rows only."""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]/'docs/plany/gibrid'
+KEYS = ['branch','block','h','k']
+
+
+def read(n,name):
+    return pd.read_csv(ROOT/f'early_{n}/{name}.csv',float_precision='round_trip')
+
+
+def admission(n):
+    v = read(n,'validation').merge(read(n,'unbounded'),on=KEYS,validate='1:1')
+    cols = KEYS+['n','zeros','names','control','v0']
+    prev = read(n-1,'validation')
+    pd.testing.assert_frame_equal(v[cols],prev[cols],check_exact=True)
+    v['old'] = prev.model
+    v['win'] = v.model.lt(v[['control','v0','diagonal','loss','old']].min(axis=1))
+    d = read(n,'diagnostics')
+    dec = read(n,'decomposition').set_index(['branch','h','rule'])
+    assert len(v)==162 and len(d)==306 and len(dec)==30
+    assert not d.duplicated(['branch','h','k','ticker']).any()
+    assert d.sign.eq(np.sign(d.beta)).all()
+    assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
+    records = []
+    for (branch,h,k),group in v.groupby(['branch','h','k']):
+        outer = '2016' if branch=='full' else '2018'
+        q = group[group.block.str.contains('Q')]
+        assert len(q)==(4 if branch=='full' else 12)
+        tick = d[(d.branch==branch)&(d.h==h)&(d.k==k)]
+        ok = (group.loc[group.block.eq(outer),'win'].item() and q.win.sum()*4>=3*len(q)
+              and dec.loc[(branch,h,f'P{k}'),'personal']<dec.loc[(branch,h,'I'),'personal']
+              and tick.sign.gt(0).sum()>=9 and tick.changed_v.gt(0).sum()>=9)
+        records.append((branch,h,k,q.win.sum(),ok))
+    return pd.DataFrame(records,columns=['branch','h','k','wins','passed'])
+
+
+def test_decision564():
+    result = admission(564)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':0}
+    assert not result.groupby(['h','k']).passed.all().any()
+
+
+def coefficients(n,widths):
+    full = pd.read_csv(ROOT/f'deep_{n}/COEF.csv',float_precision='round_trip')
+    early = read(n,'COEF')
+    assert len(full)==45*459 and len(early)==13*459
+    assert full.groupby('cut').size().eq(459).all()
+    pd.testing.assert_frame_equal(full.iloc[:len(early)],early,check_exact=True)
+    assert not full.duplicated(['cut','h','ticker','k','model']).any()
+    assert full.active.eq((full.eligible>=22)&full.c.gt(0.)).all()
+    z = full.loc[full.active]
+    assert z.prior.eq(0.).all()
+    width = z.filter(regex=r'^b\d+$').notna().sum(axis=1)
+    assert (width==(z.k.map(widths)-z.model.eq('V').astype(int))).all()
+
+
+def test_coefficient_prefix564():
+    coefficients(564,{5:16,22:16,63:17})

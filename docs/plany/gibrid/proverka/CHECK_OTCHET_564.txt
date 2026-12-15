@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet564.py", line 27, in <module>
+    check(a.personal-b.personal,'0.001662');check(b.market,'0.143965');check(a.market,'0.095544')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet564.py", line 9, in check
+    assert target in text and f"{v:.{len(s.split('.')[1])}f}"==s,(v,s)
+AssertionError: (np.float64(0.0016626580306238203), '0.001662')

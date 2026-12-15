@@ -1,0 +1,3 @@
+early PASS
+groups PASS
+summary DM targets PASS
