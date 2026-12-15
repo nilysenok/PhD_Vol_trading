@@ -1,0 +1,9 @@
+test_masks (__main__.T) ... ok
+test_noise (__main__.T) ... ok
+test_path (__main__.T) ... ok
+test_signs (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.030s
+
+OK

@@ -1,0 +1,52 @@
+core732.py: OK
+run732.py: OK
+test732.py: OK
+TEST732_0.txt: OK
+THEORY732.md: OK
+../kartochki/K735_SIGN.md: OK
+{'branch': 'full', 'block': '2015Q1'} 2c2a3700425d0fbfcde76c7c1a7d50651027783ac893100a572ffbc1842f65ed
+{'branch': 'full', 'block': '2015Q2'} 39213ff12c00136620734b7f0da0eb8ae38f436f92e29b8a82949643deeeb2b6
+{'branch': 'full', 'block': '2015Q3'} 9e45c3b6bc3651d1c04950b59b4052f6cc5b2cc3e7e2a7696b88002143332ede
+{'branch': 'full', 'block': '2015Q4'} be75ef0ceb19e95be0daa2a8de0327c6ecbd42b3fb8266fdd6f5c3984918e63c
+{'branch': 'full', 'block': '2016'} 34b101c1205fbdc12be353dd67a048b663eb694ff43b8c94aace1c208b73e226
+{'branch': 'T2019', 'block': '2015Q1'} 2c2a3700425d0fbfcde76c7c1a7d50651027783ac893100a572ffbc1842f65ed
+{'branch': 'T2019', 'block': '2015Q2'} 39213ff12c00136620734b7f0da0eb8ae38f436f92e29b8a82949643deeeb2b6
+{'branch': 'T2019', 'block': '2015Q3'} 9e45c3b6bc3651d1c04950b59b4052f6cc5b2cc3e7e2a7696b88002143332ede
+{'branch': 'T2019', 'block': '2015Q4'} be75ef0ceb19e95be0daa2a8de0327c6ecbd42b3fb8266fdd6f5c3984918e63c
+{'branch': 'T2019', 'block': '2016Q1'} 8fffb538ce5032aa87623c97fbd450614cb6a34e62cec5d81299258a9f827428
+{'branch': 'T2019', 'block': '2016Q2'} 1752183ec51f1496746e75008cbb15d2fdbfed4a9f3c27c48dbb57776bb681e4
+{'branch': 'T2019', 'block': '2016Q3'} 3b57acca3c5f27c785976f6cc334c333d76fb735a66d7beb6e03a438baf7cfb9
+{'branch': 'T2019', 'block': '2016Q4'} 62a18a506fbd5a64d5ab162a7cddcd31b1d6f5962d16e3ba0b40678557df66dd
+{'branch': 'T2019', 'block': '2017Q1'} 899e023349d9a8a6ba589f8b3739a973a20d86462d8096cc90c2ff5100e0a1a1
+{'branch': 'T2019', 'block': '2017Q2'} 81dd29b564b2b0a9d779f2afdbbb1a30b9c909e0e9837e4db0ae21ee814abd20
+{'branch': 'T2019', 'block': '2017Q3'} 076e0aa6a7b6aa8bda6305caa1fee6ae1b470d411b46240fa92a4dbfa4801ded
+{'branch': 'T2019', 'block': '2017Q4'} 9f07f3eaefbe136af19e1082c1a380d52abd42083c1489d08490531a6fbbc430
+{'branch': 'T2019', 'block': '2018'} 95059f2d4a10789a682aeca322723405f5de4513e7e474454fb8f3fa0751a520
+PASS source 34
+PASS bars 34
+   branch    part signal   n  wins  outer  passed
+0    full     all      N   4     4      1       1
+1    full     all      R   4     3      1       1
+2    full     all     Z+   4     1      1       0
+3    full     all     Z-   4     3      0       0
+4    full  common      N   4     4      1       1
+5    full  common      R   4     4      1       1
+6    full  common     Z+   4     1      1       0
+7    full  common     Z-   4     2      0       0
+8    full    four      N   4     4      1       1
+9    full    four      R   4     2      1       0
+10   full    four     Z+   4     2      1       0
+11   full    four     Z-   4     2      0       0
+12  T2019     all      N  12    12      1       1
+13  T2019     all      R  12    11      1       1
+14  T2019     all     Z+  12     8      1       0
+15  T2019     all     Z-  12     4      0       0
+16  T2019  common      N  12    12      1       1
+17  T2019  common      R  12    12      1       1
+18  T2019  common     Z+  12     8      1       0
+19  T2019  common     Z-  12     2      0       0
+20  T2019    four      N  12    12      1       1
+21  T2019    four      R  12     8      1       0
+22  T2019    four     Z+  12     7      1       0
+23  T2019    four     Z-  12     5      0       0
+PASS
