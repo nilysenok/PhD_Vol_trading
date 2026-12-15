@@ -1,0 +1,19 @@
+2016 1 R active pairs 3 no exact ties 1 need 3.0 possible False
+2016 1 D active pairs 3 no exact ties 3 need 3.0 possible True
+2016 1 S active pairs 3 no exact ties 0 need 3.0 possible False
+2016 5 R active pairs 3 no exact ties 1 need 3.0 possible False
+2016 5 D active pairs 3 no exact ties 3 need 3.0 possible True
+2016 5 S active pairs 3 no exact ties 0 need 3.0 possible False
+2016 22 R active pairs 3 no exact ties 1 need 3.0 possible False
+2016 22 D active pairs 3 no exact ties 3 need 3.0 possible True
+2016 22 S active pairs 3 no exact ties 2 need 3.0 possible False
+2018 1 R active pairs 11 no exact ties 3 need 9.0 possible False
+2018 1 D active pairs 11 no exact ties 11 need 9.0 possible True
+2018 1 S active pairs 11 no exact ties 5 need 9.0 possible False
+2018 5 R active pairs 11 no exact ties 4 need 9.0 possible False
+2018 5 D active pairs 11 no exact ties 11 need 9.0 possible True
+2018 5 S active pairs 11 no exact ties 3 need 9.0 possible False
+2018 22 R active pairs 11 no exact ties 2 need 9.0 possible False
+2018 22 D active pairs 11 no exact ties 11 need 9.0 possible True
+2018 22 S active pairs 11 no exact ties 7 need 9.0 possible False
+PASS 47124 zeros 0 retained IRAO 6 nonaligned 0

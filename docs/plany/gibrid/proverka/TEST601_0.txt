@@ -1,0 +1,25 @@
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_alignment (__main__.Repeat) ... ok
+test_half (__main__.Repeat) ... ok
+test_identity (__main__.Repeat) ... ok
+test_mirror (__main__.Repeat) ... ok
+test_prefix (__main__.Repeat) ... ok
+test_support (__main__.Repeat) ... ok
+test_zeros (__main__.Repeat) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.189s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16
