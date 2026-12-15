@@ -53,7 +53,7 @@ def test_weight():
     x-=x.mean(1,keepdims=True)
     for k in 'VA':
         np.testing.assert_allclose(proj.derivatives(x,r,k)[1].mean(0),0.,atol=1.e-12)
-    assert abs(proj.derivatives(x,r,'S')[1].mean(0)[0])>.01
+    assert proj.derivatives(x,r,'S')[1].mean(0)[0]==pytest.approx(1/17-(1/81+9/89)/2,abs=1.e-13)
     u=proj.derivatives(0.*r,r,'U')[1]@proj.CENTER
     for k in 'VAJ':
         np.testing.assert_allclose(proj.derivatives(0.*r,r,k)[1],u,atol=1.e-12)
