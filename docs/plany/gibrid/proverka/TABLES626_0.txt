@@ -1,0 +1,68 @@
+counts rows 11016 fields 11016 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 136
+groups dq 3128 max 6.245004513516506e-17 fail 0
+groups rows 3128 fields 6256 cumulative errors 0
+gains gain 162 max 1.2034644114589099e-17 fail 0
+gains linear 162 max 1.1722935989999517e-17 fail 0
+gains logpart 162 max 4.716279450311944e-18 fail 0
+gains pos 162 max 1.5612511283791264e-17 fail 0
+gains neg 162 max 1.8648277366750676e-17 fail 0
+gains best_s 162 max 5.4616684438957286e-18 fail 0
+gains best_v 162 max 5.4616684438957286e-18 fail 0
+gains cost 162 max 1.0408340855860843e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 918 max 5.551115123125783e-16 fail 0
+ledger rmse 918 max 7.589415207398531e-19 fail 0
+ledger mae 918 max 8.673617379884035e-19 fail 0
+ledger rows 918 fields 5508 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params beta 648 max 3.3306690738754696e-16 fail 0
+params gradient 648 max 7.216449660063518e-16 fail 0
+params total 648 max 1.2878587085651816e-14 fail 0
+params low 648 max 2.55351295663786e-15 fail 0
+params high 648 max 2.248201624865942e-15 fail 0
+params rows 648 fields 5184 cumulative errors 0
+B XP T P OR equal
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'LC': 48, 'LE': 48, 'LK': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JE': 48, 'JK': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'CC': 48, 'CE': 48, 'CK': 48} 48
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'LC': 48, 'LE': 48, 'LK': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'JC': 48, 'JE': 48, 'JK': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'CC': 48, 'CE': 48, 'CK': 48} 48
+prior SHA PASS dates
+prior SHA PASS graph
+prior SHA PASS original
+energy energy 54360 max 5.551115123125783e-15 fail 0
+energy rows 54360 fields 163080 cumulative errors 0
+sign checks 576 distance 0.0001275104803101021 unstable 158 absolute beta 0.08900511563403174 gradient 7.216449660063518e-16
+rule
+CC    40
+CE    39
+CK    42
+CR    48
+JC    31
+JE    28
+JK    30
+JR    22
+LC    34
+LE    32
+LK    27
+LR    45
+Name: stable, dtype: int64
+sign checks 576 distance 0.00012751048030938122 unstable 158 absolute beta 0.08900511563403175 gradient 7.771561172376096e-16
+rule
+CC    40
+CE    39
+CK    42
+CR    48
+JC    31
+JE    28
+JK    30
+JR    22
+LC    34
+LE    32
+LK    27
+LR    45
+Name: stable, dtype: int64
+PASS
