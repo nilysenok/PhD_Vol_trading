@@ -1,0 +1,7 @@
+test_exact_factored_market (__main__.SyntheticArithmetic) ... ok
+test_loading_interval_contains_exact (__main__.SyntheticArithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK

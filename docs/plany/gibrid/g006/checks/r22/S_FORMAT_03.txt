@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SYNTHETIC_FORMAT",
+  "blocks": {
+    "2015Q1": {
+      "issuance": 1530,
+      "labels": 1530,
+      "statuses": {
+        "valid_positive": 1153,
+        "valid_zero": 1,
+        "invalid": 1,
+        "unresolved": 375
+      },
+      "geometry": 0,
+      "residuals": 0
+    },
+    "2015Q2": {
+      "issuance": 17,
+      "labels": 17,
+      "statuses": {
+        "valid_positive": 0,
+        "valid_zero": 0,
+        "invalid": 0,
+        "unresolved": 17
+      },
+      "geometry": 11,
+      "residuals": 11
+    }
+  },
+  "real_evaluations": 0
+}

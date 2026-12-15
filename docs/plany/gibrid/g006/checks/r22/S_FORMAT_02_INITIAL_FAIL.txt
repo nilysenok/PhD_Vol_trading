@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/validate_s.py", line 103, in <module>
+    check(sys.argv[1])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/validate_s.py", line 30, in check
+    assert 'block_counts' in manifest, 'missing per-block counters'
+AssertionError: missing per-block counters

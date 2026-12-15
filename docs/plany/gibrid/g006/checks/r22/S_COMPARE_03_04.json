@@ -1,0 +1,31 @@
+{
+  "status": "PASS_EXACT_SYNTHETIC_REPEAT",
+  "files": 10,
+  "compressed_bytes": 75896,
+  "issuance": 1547,
+  "labels": 1547,
+  "counts": {
+    "issuance": 1547,
+    "labels": 1547,
+    "signal_updates": 1117,
+    "training_labels": 1154,
+    "active_D": 1,
+    "active_U": 1,
+    "active_S": 1,
+    "valid_positive": 1153,
+    "valid_zero": 1,
+    "invalid": 1,
+    "unresolved": 392
+  },
+  "seconds": [
+    47.564265083,
+    47.718434292
+  ],
+  "rss_bytes": [
+    124305408,
+    123912192
+  ],
+  "source_reopened": false,
+  "evaluations": 0,
+  "fixture": "E2016, full synthetic2015Q1 and first day2015Q2"
+}

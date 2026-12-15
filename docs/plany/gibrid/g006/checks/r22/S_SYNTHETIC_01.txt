@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_synthetic.py", line 205, in <module>
+    SyntheticS(destination).run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_synthetic.py", line 185, in run
+    self.issue(query, block, cut, stop)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_synthetic.py", line 130, in issue
+    center, beta = fit.loading(selected, 'T_' + c) if supported else (F(0), F(0))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/fit.py", line 117, in loading
+    beta /= 22 + sum(((a - tm) ** 2 for a in t), F(0))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 358, in forward
+    return monomorphic_operator(a, b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 386, in _add
+    return Fraction(a.numerator * db + b.numerator * da,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 162, in __new__
+    denominator //= g
+KeyboardInterrupt
+Exception ignored in: <_io.FileIO name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/parameters_E2016_2015Q1.jsonl.gz' mode='xb' closefd=True>
+ResourceWarning: unclosed file <_io.BufferedWriter name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/parameters_E2016_2015Q1.jsonl.gz'>
+Exception ignored in: <_io.FileIO name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/issuance_E2016_2015Q1.jsonl.gz' mode='xb' closefd=True>
+ResourceWarning: unclosed file <_io.BufferedWriter name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/issuance_E2016_2015Q1.jsonl.gz'>
+Exception ignored in: <_io.FileIO name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/labels_E2016_2015Q1.jsonl.gz' mode='xb' closefd=True>
+ResourceWarning: unclosed file <_io.BufferedWriter name='/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/s_run1/labels_E2016_2015Q1.jsonl.gz'>
