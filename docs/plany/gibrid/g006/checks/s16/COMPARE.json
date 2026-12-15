@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "rows": 15,
+    "columns": [
+      "raw_rows",
+      "sha256_normalized",
+      "slots",
+      "days",
+      "full_days",
+      "first_full",
+      "last_full",
+      "adjacent",
+      "equal",
+      "grid_sha256"
+    ],
+    "status": "PASS_EXACT"
+  },
+  "common": {
+    "rows": 5,
+    "columns": [
+      "days",
+      "full_days",
+      "first_full",
+      "last_full"
+    ],
+    "status": "PASS_EXACT"
+  },
+  "frequency": {
+    "rows": 255,
+    "columns": [
+      "days"
+    ],
+    "status": "PASS_EXACT"
+  },
+  "first_prefix_full_days": 0,
+  "full_grid_as_general_rule": "UNSUITABLE_BY_SECTION20",
+  "admission": "TECHNICAL_RESEARCH_ONLY_NO_POINT_IN_TIME_VERSION_AUDIT",
+  "forecasts": 0,
+  "loss_openings": 0
+}

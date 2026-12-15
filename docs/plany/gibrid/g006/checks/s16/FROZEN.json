@@ -1,0 +1,10 @@
+{
+  "sources.csv": "0f7799ec5bd666d3f0af3ff8451fb43574b59d2bad35f61245c27a3e98ce9882",
+  "common.csv": "406eaed09ed99906440669a7fbc74ee368fe32b8b38fbbb7fd35d27e737b88bb",
+  "frequency.csv": "514ec672674f9fc0420326d8a7265434b5a0b80f516fdbbc41bb1a0a02c47d87",
+  "nesting.csv": "e6cd4723485411f8270e333ad94e033d966687983e76c20b4e8fff7ed7a0558c",
+  "card_sha256": "ae8ddc21355ada35617707cd6220b88ce5f3650fc674b400466907c963ec85d0",
+  "code_sha256": "59b94a9b8d9f7942b88438c2185ea45e0f65db62ccb4fa3dace7a4ea4dfb83fd",
+  "forecast_openings": 0,
+  "status": "FROZEN_BEFORE_COMPARISON"
+}

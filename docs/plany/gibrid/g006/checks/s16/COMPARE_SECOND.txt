@@ -1,0 +1,4 @@
+PASS sources 15 all keys, counts, dates and hashes exactly
+PASS common 5 all keys, counts, dates and hashes exactly
+PASS frequency 255 all keys, counts, dates and hashes exactly
+PASS independent S16; §20 first prefix full days 0
