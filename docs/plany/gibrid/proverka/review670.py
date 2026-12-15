@@ -1,0 +1,20 @@
+from check670 import *
+a=csv(D/'attribution670.csv')
+x=a[~a.block.str.contains('Q')].set_index(['h','rule','block','axis'])
+u=x.xs('ALL',level='axis').sort_index().drop(columns=['branch','key'])
+for k in u.columns[4:]:u[k]=u[k]*1e6
+print(u.to_string(float_format='%.4f'))
+print('after cost')
+v=u[u.columns[4:]].sub(u.c,axis=0).drop(columns=['D','c'])
+print(v.to_string(float_format='%.4f'))
+print('positive each year')
+print(v.groupby(level=[0,1]).min().gt(1e-4).astype(int))
+for group in ('ticker','month'):
+ y=x.xs(group,level='axis')
+ if group=="month":y=y.assign(key=y.key.str.slice(-2))
+ data=y[v.columns].sub(y.c,axis=0).gt(1.e-10).groupby(level=[0,1,2]).sum()
+ print(group,data.to_string())
+ print('common',y.reset_index().set_index(['h','rule','key'])[v.columns].sub(y.reset_index().set_index(['h','rule','key']).c,axis=0).gt(1.e-10).groupby(level=[0,1,2]).all().groupby(level=[0,1]).sum())
+s=x.xs('t',level='axis').reset_index().set_index(['h','rule','block','key'])
+print('regimes',(s[v.columns].sub(s.c,axis=0)*1e6).loc[22].to_string())
+print('replaced',a.replace if False else a['replace'].sum())
