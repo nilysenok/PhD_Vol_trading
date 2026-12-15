@@ -36,6 +36,10 @@ def example_rows(equal=False):
 
 
 class Numerical(unittest.TestCase):
+    def test_exact_rational_midpoint_export(self):
+        self.assertEqual(E(Q(1)+Q(1,2**53)).number(),1.)
+        self.assertEqual(E(Q(1)+Q(3,2**53)).number(),math.nextafter(math.nextafter(1.,2.),2.))
+
     def test_log_brackets_decimal(self):
         with localcontext() as c:
             c.prec = 150

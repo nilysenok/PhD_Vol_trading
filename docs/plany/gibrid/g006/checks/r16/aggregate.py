@@ -104,15 +104,16 @@ def contrast(rows, menu, method, levels):
             if s < 0:
                 counts['false_decreases'] += 1
                 false_decrease_gain += delta
-    jacobian, price = Q(0), E()
+    jterms, price = [], E()
     for rr in by_group.values():
         mean_y = sum(r['y'] for r in rr) / len(rr)
         for r in rr:
             a = binary(r['pred'][menu][method])
             b = binary(r['pred'][menu]['W'])
-            jacobian += r['weight'] * (r['y'] - mean_y) * (1 / b - 1 / a)
+            jterms.append(r['weight'] * (r['y'] - mean_y) * (1 / b - 1 / a))
             price += difference(mean_y, a, b) * r['weight']
     d = sum(names.values(), E())
+    jacobian = E(parts=jterms)
     assert (d - price - jacobian).sign() == 0
     big_date, big_value = None, E()
     for date, value in sorted(by_date.items()):
@@ -120,7 +121,7 @@ def contrast(rows, menu, method, levels):
         if big_date is None or (absolute - big_value).sign() > 0:
             big_date, big_value = date, absolute
     absolute_sum = total(x if x.sign() >= 0 else -x for x in by_date.values())
-    result = dict(m17=d, P=price, J=E(jacobian), eligible_gain=eligible_gain,
+    result = dict(m17=d, P=price, J=jacobian, eligible_gain=eligible_gain,
                   eligible_names=len(eligible_names), wins=sum(positive(names[i]) for i in eligible_names),
                   gain=gain, harm=harm, largest_date=big_date,
                   without_largest=d - by_date[big_date] if big_date else E(),

@@ -7,13 +7,31 @@ from unittest import TestCase
 from unittest.mock import patch
 from aggregate import block
 from kernel import METHODS, MENUS, produce
-from numeric import binary
+from numeric import binary, Expression as E
 from reporting import assess, compare_old
 from storage import HERE, bounds, check_key, read_old, load_rows, dump_rows
 from test_synthetic import example_rows
 
 
 class Extended(TestCase):
+    def test_name_within_requires_rational_part(self):
+        rows=[]
+        for i in ('A','B'):
+            pred={menu:dict.fromkeys(METHODS,1.) for menu in MENUS}
+            for menu in MENUS:
+                pred[menu]['L']=2. if i=='A' else 1.
+            rows.append(dict(ticker=i,date='2015-01-02',tp='2015-02-02',
+                         y=Q(1),weight=Q(1,2),mu=dict.fromkeys(METHODS,1.),
+                         active=dict.fromkeys(METHODS,True),pred=pred))
+        _,_,_,names=block(rows)
+        first=names['M1','W']['A']['within']-names['M1','L']['A']['within']
+        second=names['M1','W']['B']['within']-names['M1','L']['B']['within']
+        expected_a=E.terms(Q(1,6),[(Q(2,3),Q(1,2))])
+        expected_b=E.terms(-Q(1,6),[(Q(4,3),Q(1,2))])
+        self.assertEqual((first-expected_a).sign(),0)
+        self.assertEqual((second-expected_b).sign(),0)
+        self.assertEqual((first-E(0,{Q(2,3):Q(1,2)})).value,Q(1,6))
+
     def test_common_scale_within_zero(self):
         rows=example_rows()
         for row in rows:

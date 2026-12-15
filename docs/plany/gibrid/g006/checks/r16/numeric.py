@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 from fractions import Fraction as Q
-from functools import lru_cache
+from functools import lru_cache, cached_property
 from math import gcd, isfinite
 
 
@@ -63,9 +63,31 @@ def log_zero(logs):
 
 
 class Expression:
-    def __init__(self, value=0, logs=None):
-        self.value = Q(value)
-        self.logs = {Q(k): Q(v) for k, v in (logs or {}).items() if v and k != 1}
+    def __init__(self, value=0, logs=None, parts=None, logparts=None):
+        self.parts = tuple(parts) if parts is not None else ((Q(value),) if value else ())
+        self._exact = None
+        self.logparts = tuple(logparts) if logparts is not None else tuple(
+            (Q(k), Q(v)) for k, v in (logs or {}).items() if v and k != 1)
+        self._logs = None
+        self._bounds = {}
+
+    @property
+    def logs(self):
+        if self._logs is None:
+            combined = defaultdict(Q)
+            for key, weight in self.logparts:
+                combined[key] += weight
+            self._logs = {k: v for k, v in combined.items() if v and k != 1}
+        return self._logs
+
+    @property
+    def value(self):
+        if self._exact is None:
+            data = list(self.parts)
+            while len(data) > 1:
+                data = [sum(data[k:k+2], Q(0)) for k in range(0, len(data), 2)]
+            self._exact = data[0] if data else Q(0)
+        return self._exact
 
     @classmethod
     def terms(cls, value, terms):
@@ -76,10 +98,7 @@ class Expression:
 
     def __add__(self, other):
         other = other if isinstance(other, Expression) else Expression(other)
-        terms = defaultdict(Q, self.logs)
-        for k, v in other.logs.items():
-            terms[k] += v
-        return Expression(self.value + other.value, terms)
+        return Expression(logparts=self.logparts + other.logparts, parts=self.parts + other.parts)
 
     __radd__ = __add__
 
@@ -91,19 +110,32 @@ class Expression:
 
     def __mul__(self, weight):
         weight = Q(weight)
-        return Expression(self.value * weight, {k: v * weight for k, v in self.logs.items()})
+        return Expression(logparts=tuple((k, v * weight) for k, v in self.logparts),
+                          parts=tuple(v * weight for v in self.parts))
 
     __rmul__ = __mul__
 
     def bounds(self, precision=48):
-        a = b = self.value
+        if precision in self._bounds:
+            return self._bounds[precision]
+        scale = 10 ** precision
+        a = b = 0
+        for value in self.parts:
+            scaled = value * scale
+            a += scaled.numerator // scaled.denominator
+            b += -((-scaled.numerator) // scaled.denominator)
         for x, w in self.logs.items():
-            lo, hi = logarithm(x, precision)
-            a += w * (lo if w > 0 else hi)
-            b += w * (hi if w > 0 else lo)
-        return a, b
+            lo, hi = logarithm(x, precision + 8)
+            low = scale * w * (lo if w > 0 else hi)
+            high = scale * w * (hi if w > 0 else lo)
+            a += low.numerator // low.denominator
+            b += -((-high.numerator) // high.denominator)
+        answer = Q(a, scale), Q(b, scale)
+        self._bounds[precision] = answer
+        return answer
 
-    def sign(self):
+    @cached_property
+    def _sign_value(self):
         if not self.logs:
             return (self.value > 0) - (self.value < 0)
         for p in (32, 64, 128, 256, 512, 1024, 2048):
@@ -116,7 +148,13 @@ class Expression:
                 return 0
         raise ArithmeticError('uncertified sign')
 
-    def number(self):
+    def sign(self):
+        return self._sign_value
+
+    @cached_property
+    def _number_value(self):
+        if not self.logs:
+            return float(self.value)
         if self.sign() == 0:
             return 0.0
         for p in (48, 96, 192, 384):
@@ -124,6 +162,9 @@ class Expression:
             if float(a) == float(b):
                 return float(a)
         raise ArithmeticError('uncertified export')
+
+    def number(self):
+        return self._number_value
 
 
 def loss(y, forecast):
