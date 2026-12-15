@@ -1,0 +1,19 @@
+test_figure (__main__.Signed) ... FAIL
+test_signed (__main__.Signed) ... ok
+test_calendar (test.Test) ... ok
+test_grid (test.Test) ... ok
+test_pin (test.Test) ... ok
+test_shapes (test.Test) ... ok
+
+======================================================================
+FAIL: test_figure (__main__.Signed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s51b/signed_test.py", line 37, in test_figure
+    self.assertRaises(ValueError,read,pg,'2015-09-17')
+AssertionError
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.019s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+test_figure (__main__.Signed) ... ok
+test_signed (__main__.Signed) ... ok
+test_calendar (test.Test) ... ok
+test_grid (test.Test) ... ok
+test_pin (test.Test) ... ok
+test_shapes (test.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.017s
+
+OK
+synthetic axis pass
