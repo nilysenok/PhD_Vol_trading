@@ -66,7 +66,7 @@ def branch(tag,yr,buffer,all_rows):
     names = sorted(panel.ticker.unique())
     axis = np.unique(panel.date.to_numpy('datetime64[D]'))
     axis = axis[axis>=np.datetime64('2014-10-01')]
-    raw,paths = candles(end,names,tag,all_rows['paths'])
+    candle_data,paths = candles(end,names,tag,all_rows['paths'])
     base,x,c,live = f.design(panel,axis,names,paths)
     blocks = list(pd.period_range('2015Q1',f'{yr-1}Q4',freq='Q'))+[pd.Period(str(yr),freq='Y')]
     for b in blocks:
@@ -76,7 +76,7 @@ def branch(tag,yr,buffer,all_rows):
         dates = axis[ids]
         for j in (ids[0],ids[-1]):
             partial = panel.loc[panel.date<pd.Timestamp(axis[j])]
-            table = truncated(raw,paths,axis[j])
+            table = truncated(candle_data,paths,axis[j])
             test = f.design(partial,axis[[j]],names,table)
             for k in ('B','t'):
                 np.testing.assert_array_equal(test[0][k][0],base[k][j])
