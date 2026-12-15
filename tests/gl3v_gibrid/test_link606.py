@@ -86,3 +86,16 @@ def test_coupling(n):
             assert f.learn(z,hit,x*0,x,c)[0]=='x'
             a = f.learn(z,x|hit,x,x,c)[1]
             assert abs(a[1,0]/a[0,0]*a[1,5]/a[0,5]-1.)<1.e-14
+
+
+def test_issue():
+    x = np.ones((3,1,2,3),int)
+    x[0,0,1] = 0
+    x[2] = -1
+    y = np.ones((3,1))
+    params = {(0,r):('ok',np.stack([np.full(6,.75),np.full(6,1.25)])) for r in 'FRL'}
+    pred,info = f.issue(x,y,y,params,['a'])
+    assert tuple(pred)==f.RULES
+    assert len(info)==21
+    assert pred['RR'][0,0]==.75 and pred['RE'][0,0]==1.25
+    assert all(v[2,0]==1. for v in pred.values())

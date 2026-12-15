@@ -1,6 +1,6 @@
 """K609. Marginal-preserving ablation on mature paths."""
 import numpy as np
-from .bridge605 import inputs,past,midpoint,ref,signal,transition,CHANNELS
+from .bridge605 import inputs,past,midpoint,ref,signal,transition,CHANNELS,state
 
 RULES = ('B','XP')+tuple(s+t for s in CHANNELS for t in 'RANCGZE')
 TYPES = ('A','N','C','G','B0','B1')
