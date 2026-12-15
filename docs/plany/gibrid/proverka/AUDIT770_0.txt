@@ -1,0 +1,7 @@
+SYNTH770.txt: OK
+PRE770_0.txt: OK
+gate770.csv: OK
+support770.csv: OK
+support 54 PASS
+gate 6 PASS
+PASS
