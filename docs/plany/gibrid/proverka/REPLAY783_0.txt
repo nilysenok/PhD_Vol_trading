@@ -1,0 +1,65 @@
+release783.py: OK
+core783.py: OK
+PREFREEZE783.txt: OK
+AUDIT783_0.txt: OK
+SYNTH783.txt: OK
+PRE783_0.txt: OK
+support783.csv: OK
+gate783.csv: OK
+core783.py: OK
+pre783.py: OK
+THEORY783.md: OK
+test783.py: OK
+TEST783_0.txt: OK
+core746.py: OK
+core780.py: OK
+run777.py: OK
+pre728.py: OK
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1188 ee589b5ca63b23a8f9d96c9d6e3a50598f2914181464cc8bd812571c10a8283f
+effects 216 85865e8750ca66b0d8c539a5b707851a43ea72b6665cebd084e0ccf7589f8164
+params 11016 36809c1e89bc25ed73d376ec3a69c5f984df27738fd85b3384cc48ff0509b0ea
+groups 4048 391869de1ccc9891961b1e115bc04751fa8488471cf673f1c3b80f6be93dee68
+branch  h signal  wins  outer  names  passed
+ T2019  1      U     1      0      0       0
+ T2019  1      V     0      0      0       0
+ T2019  1      W     0      0      0       0
+ T2019  5      U     2      0      0       0
+ T2019  5      V     0      0      0       0
+ T2019  5      W     0      0      0       0
+ T2019 22      U     2      0      1       0
+ T2019 22      V     0      0      0       0
+ T2019 22      W     0      0      0       0
+  full  1      U     0      0      0       0
+  full  1      V     0      0      0       0
+  full  1      W     0      0      0       0
+  full  5      U     0      0      3       0
+  full  5      V     0      0      1       0
+  full  5      W     0      0      0       0
+  full 22      U     0      0      0       0
+  full 22      V     0      0      0       0
+  full 22      W     0      0      0       0
+decision 18 bd50093752b5876b6e42ffa126ee30f2ed36e4085702bcff0193b155ffcafc2b
+PASS 13553760 e55f604f7c06225082144fc0a7392957efd2d7a361ac3e8c74faad151c2cfed0

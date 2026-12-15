@@ -1,0 +1,61 @@
+READY783.txt: OK
+release783.py: OK
+ISSUE783_0.txt: OK
+decision783.csv: OK
+effects783.csv: OK
+gate783.csv: OK
+groups783.csv: OK
+ledger783.csv: OK
+params783.csv: OK
+support783.csv: OK
+status 0 13553760 461a1d981e7dbffaaeb4d9d8c9691a925c763db78499e35c55716900fdba3ad5
+identical matrix SHA 588
+release783.py: OK
+core783.py: OK
+PREFREEZE783.txt: OK
+AUDIT783_0.txt: OK
+SYNTH783.txt: OK
+PRE783_0.txt: OK
+support783.csv: OK
+gate783.csv: OK
+core783.py: OK
+pre783.py: OK
+THEORY783.md: OK
+test783.py: OK
+TEST783_0.txt: OK
+core746.py: OK
+core780.py: OK
+run777.py: OK
+pre728.py: OK
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 1694220 max 8.673617379884035e-19 4.4217584532339967e-16 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1188 max 1.6653345369377348e-16 6.223347452727285e-16 strict abs, rel each side [0 0 0]
+groups 4048 max 2.0816681711721685e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+effects 216 max 1.1275702593849246e-16 9.097485725074241e-12 strict abs, rel each side [0 0 0]
+params 11016 max 3.552713678800501e-15 1.8167249121870434e-13 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

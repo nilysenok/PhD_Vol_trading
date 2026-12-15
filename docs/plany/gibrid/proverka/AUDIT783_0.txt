@@ -1,0 +1,7 @@
+SYNTH783.txt: OK
+PRE783_0.txt: OK
+support783.csv: OK
+gate783.csv: OK
+support 54 PASS
+gate 6 PASS
+PASS
