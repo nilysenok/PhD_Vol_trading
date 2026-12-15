@@ -1,0 +1,6 @@
+fixed input d5211f5987b91cfedb89241bea768ebfa32a365dd63a0a9ac097692cf803c256 rows 16
+cut, maximum possible first-digest overlap, SEP, attainable: 2016 5 8 False
+cut, maximum possible first-digest overlap, SEP, attainable: 2018 14 16 False
+cuts 18 4 exact
+stats 6 16 exact
+days 16 4 exact

@@ -1,0 +1,9 @@
+{
+  "card": "be986b02f6303a83126be65788056b3778728e968c3f9ce9ccb2739a63aa3240",
+  "program": "b96ceb97640e10215d778638fbd2099faf995669bdbf93b23b9421377ce5f251",
+  "paths": [
+    "/cdx/search/cdx?url=www.cmegroup.com%2Fdaily_bulletin%2Fcurrent%2FSection09_Interest_Rate_Futures.pdf&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest&limit=10000",
+    "/cdx/search/cdx?url=www.cmegroup.com%2Fdaily_bulletin%2Fcurrent%2FSection10_Interest_Rate_Futures_Continued.pdf&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest&limit=10000"
+  ],
+  "tested": true
+}

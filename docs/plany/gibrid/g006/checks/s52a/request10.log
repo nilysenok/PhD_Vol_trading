@@ -1,0 +1,2 @@
+10 GET /cdx/search/cdx?url=www.cmegroup.com%2Fdaily_bulletin%2Fcurrent%2FSection10_Interest_Rate_Futures_Continued.pdf&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest&limit=10000
+10 400 text/html
