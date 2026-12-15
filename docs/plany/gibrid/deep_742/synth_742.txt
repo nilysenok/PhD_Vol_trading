@@ -1,0 +1,50 @@
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________________ test_paths __________________________________
+
+    def test_paths():
+        names=['IRAO']+list('ABCDEFGHIJKLMNOP')
+        s=example().date.to_numpy('datetime64[D]')
+        a=pd.concat([example().assign(ticker=name) for name in names],ignore_index=True)
+        a=a[~((a.ticker=='A')&(a.date=='2014-12-17'))]
+        raw=np.stack([g.observe(a[a.ticker==n],s,n=='IRAO') for n in names],axis=1)
+        masks,packet=g.paths(a,names,s,22,raw)
+        assert masks['paths'].sum(0).tolist()==[138,137]+[138]*15
+        assert masks['broken'][:,0].sum()==23
+        assert masks['valid'].sum()+masks['missing'].sum()+masks['broken'].sum()==masks['paths'].sum()
+>       assert len(list(g.moments(names,s,packet,22,False)))==6
+
+tests/gl3v_gibrid/test_queue742.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue742.py:142: in moments
+    row=summarize(s,v,i,x,y,keep,h)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = array(['2014-11-14', '2014-11-14', '2014-11-14', ..., '2015-02-15',
+       '2015-02-15', '2015-02-15'], dtype='datetime64[D]')
+v = array(['2014-12-06', '2014-12-06', '2014-12-06', ..., '2015-03-09',
+       '2015-03-09', '2015-03-09'], dtype='datetime64[D]')
+i = array([ 0,  1,  2, ..., 14, 15, 16])
+x = array([0., 0., 0., ..., 0., 0., 0.])
+y = {'A': array([0., 0., 0., ..., 0., 0., 0.]), 'C': array([0., 0., 0., ..., 0., 0., 0.]), 'L': array([0., 0., 0., ..., 0., 0., 0.]), 'P': array([0., 0., 0., ..., 0., 0., 0.]), ...}
+keep = array([ True,  True,  True, ...,  True,  True,  True]), h = 22
+
+    def summarize(s,v,i,x,y,keep,h):
+        mask=keep&np.isfinite(x)
+        day,ix,n=np.unique(s[mask],return_inverse=True,return_counts=True)
+        date,iv=np.unique(v[mask],return_inverse=True)
+        a=x[mask]
+        z={k:b[mask] for k,b in y.items()}
+        row=dict(n=len(a),days=len(day),dates=len(date),names=len(np.unique(i[mask])),
+                 nonzero=(a!=0).sum(),daysC=len(np.unique(ix[abs(z['C'])>1.e-12])),
+                 daysP=len(np.unique(ix[z['P']!=0])),discord=(z['P']!=0).sum())
+        if not len(a):
+            return dict(**row,flag=0)
+        w=1./n[ix]/len(day)
+>       center=w@a
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue742.py:111: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue742.py::test_paths - RuntimeWarning: divid...
+1 failed, 5 passed in 0.59s
