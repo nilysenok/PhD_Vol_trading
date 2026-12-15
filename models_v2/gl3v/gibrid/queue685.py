@@ -84,7 +84,7 @@ def nearest(lo,hi):
 
 def project(f,choices):
     # Fixed order even for singleton physical prefixes.
-    z=np.einsum('ij,kj->ik',f,choices,optimize=False)
+    z=sum(f[:,k,None]*choices[None,:,k] for k in range(f.shape[1]))
     return nearest(z.min(1),z.max(1))
 
 
