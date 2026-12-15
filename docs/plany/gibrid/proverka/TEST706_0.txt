@@ -1,0 +1,19 @@
+test_algebra (__main__.Checks) ... ok
+test_decision (__main__.Checks) ... ok
+test_one_class (__main__.Checks) ... ok
+test_opponents (__main__.Checks) ... ok
+test_paths (__main__.Checks) ... ok
+test_shape (__main__.Checks) ... ok
+test_limit (test704.Extra) ... ok
+test_synthetic_branches (test704.Extra) ... ok
+test_toy (test704.Extra) ... ok
+test_alignment (test703.Test) ... ok
+test_bands (test703.Test) ... ok
+test_limits (test703.Test) ... ok
+test_whole (test703.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 30.772s
+
+OK
+[{'branch': 'full', 'h': 1, 'n': 4, 'wins': 3, 'outer': 1, 'passed': 1}, {'branch': 'full', 'h': 5, 'n': 4, 'wins': 3, 'outer': 1, 'passed': 1}, {'branch': 'full', 'h': 22, 'n': 4, 'wins': 3, 'outer': 1, 'passed': 1}, {'branch': 'T2019', 'h': 1, 'n': 12, 'wins': 11, 'outer': 1, 'passed': 1}, {'branch': 'T2019', 'h': 5, 'n': 12, 'wins': 11, 'outer': 1, 'passed': 1}, {'branch': 'T2019', 'h': 22, 'n': 12, 'wins': 11, 'outer': 1, 'passed': 1}]

@@ -1,0 +1,9 @@
+SYNTH706.txt: OK
+PRE706_0.txt: OK
+normalization706.csv: OK
+ready 918 0
+personal 918 1.3322676295501878e-15
+common 918 4.440892098500626e-16
+prepared 918 0
+error 918 6.661338147750939e-16
+PASS

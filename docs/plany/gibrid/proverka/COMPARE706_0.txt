@@ -1,0 +1,54 @@
+exit 0 length 32652240 digest 1081604853ff98d61d6f7a0cccb503ef97eadab96ed29d3105024419be2ac01e
+all SHA before comparison PASS 32652240
+SYNTH706.txt: OK
+PRE706_0.txt: OK
+normalization706.csv: OK
+release705.py: OK
+freeze705.csv: OK
+counts705.csv: OK
+RELEASE705_0.txt: OK
+SYNTH705b.txt: OK
+PRE705_1.txt: OK
+support705.csv: OK
+gate705.csv: OK
+cells705.csv: OK
+mass705.csv: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+logerr 2.1316282072803006e-14
+prediction 2862 4081530 3.621235256101585e-17 3.615286290644392e-08 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), '000': np.float64(1.5612511283791264e-17), 'C00': np.float64(1.5612511283791264e-17), '0P0': np.float64(1.5612511283791264e-17), '00M': np.float64(1.5612511283791264e-17), 'CP0': np.float64(1.5612511283791264e-17), 'C0M': np.float64(1.5612511283791264e-17), '0PM': np.float64(1.5612511283791264e-17), 'CPM': np.float64(1.5612511283791264e-17), 'B00': np.float64(1.5612511283791264e-17), 'CB0': np.float64(1.5612511283791264e-17), 'CBM': np.float64(1.5612511283791264e-17), 'CMM': np.float64(1.5612511283791264e-17), 'CPP': np.float64(1.5612511283791264e-17), 'CMP': np.float64(1.5612511283791264e-17), 'CPL': np.float64(1.5612511283791264e-17), 'CPD': np.float64(1.5612511283791264e-17), 'CCC': np.float64(1.5612511283791264e-17), 'PPP': np.float64(1.5612511283791264e-17), 'MMM': np.float64(1.5612511283791264e-17), 'BBB': np.float64(1.5612511283791264e-17), 'ZZZ': np.float64(1.5612511283791264e-17), 'JJJ': np.float64(1.5612511283791264e-17), 'NC00': np.float64(1.5612511283791264e-17), 'N0P0': np.float64(1.5612511283791264e-17), 'N00M': np.float64(1.5612511283791264e-17), 'NCP0': np.float64(1.5612511283791264e-17), 'NC0M': np.float64(1.5612511283791264e-17), 'N0PM': np.float64(1.5612511283791264e-17), 'NCPM': np.float64(1.5612511283791264e-17), 'NB00': np.float64(1.5612511283791264e-17), 'NCB0': np.float64(1.5612511283791264e-17), 'NCBM': np.float64(1.5612511283791264e-17), 'NCMM': np.float64(1.5612511283791264e-17), 'NCPP': np.float64(1.5612511283791264e-17), 'NCMP': np.float64(1.5612511283791264e-17), 'NCPL': np.float64(1.5612511283791264e-17), 'NCPD': np.float64(1.5612511283791264e-17), 'NCCC': np.float64(1.5612511283791264e-17), 'NPPP': np.float64(1.5612511283791264e-17), 'NMMM': np.float64(1.5612511283791264e-17), 'NBBB': np.float64(1.5612511283791264e-17), 'NZZZ': np.float64(1.5612511283791264e-17), 'NJJJ': np.float64(1.5612511283791264e-17), 'GC00': np.float64(2.0816681711721685e-17), 'GCP0': np.float64(1.734723475976807e-17), 'GCPM': np.float64(1.9081958235744878e-17), 'NI': np.float64(1.5612511283791264e-17), 'GI': np.float64(1.5612511283791264e-17)}
+ledger loss 2862 max 7.771561172376096e-16 fail 0
+ledger rmse 2862 max 7.589415207398531e-19 fail 0
+ledger mae 2862 max 8.673617379884035e-19 fail 0
+ledger rows 2862 fields 17172 cumulative errors 0
+interaction raw 324 max 2.7755575615628914e-16 fail 0
+interaction shift 324 max 2.1510571102112408e-16 fail 0
+interaction cross 324 max 2.220446049250313e-16 fail 0
+interaction total 324 max 5.898059818321144e-17 fail 0
+interaction rows 324 fields 1296 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 424
+groups dq 9752 max 6.245004513516506e-17 fail 0
+groups rows 9752 fields 19504 cumulative errors 0
+gains gain 324 max 1.942890293094024e-16 fail 0
+gains linear 324 max 3.608224830031759e-16 fail 0
+gains logpart 324 max 4.718447854656915e-16 fail 0
+gains pos 324 max 1.6653345369377348e-16 fail 0
+gains neg 324 max 2.0816681711721685e-16 fail 0
+gains best_s 324 max 2.2551405187698492e-17 fail 0
+gains best_v 324 max 2.2551405187698492e-17 fail 0
+gains cost 324 max 4.85722573273506e-17 fail 0
+gains rows 324 fields 3240 cumulative errors 0
+decomposition level 162 max 3.08455518072126e-17 fail 0
+decomposition sorting 162 max 4.0332320816460765e-17 fail 0
+decomposition cost 162 max 5.204170427930421e-18 fail 0
+decomposition between 162 max 3.0791341698588326e-17 fail 0
+decomposition within 162 max 2.0816681711721685e-17 fail 0
+decomposition gain 162 max 4.0766001685454967e-17 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 44064 fields 88128 cumulative errors 0
+PASS
