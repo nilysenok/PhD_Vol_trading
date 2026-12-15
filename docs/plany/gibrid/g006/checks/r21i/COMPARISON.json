@@ -1,0 +1,18 @@
+{
+  "status": "PASS_R21_I_STRUCTURAL_ONLY",
+  "lines_compared": 3789,
+  "elements_compared": 477,
+  "documents_compared": 122,
+  "R20_F_identifiers_compared": 1053,
+  "freeze_unchanged": true,
+  "discrepancies": [],
+  "text_reopened": false,
+  "author_code_read": false,
+  "format_differences": [
+    "own gzip CSV / author plain CSV",
+    "reference_id integers / d0001…; empty amendment / none",
+    "own line-level syntax types / author separate ELEMENTS; only headings and numbered points form the common elements",
+    "own section_whitelist=[] / author formula_reading=not_authorized and relationship_status=not_checked"
+  ],
+  "author_freeze_sha256": "f3d3846cbb25cd9a18446f2fc3ce90f7b8f6eb0b9908d3669a1b02d426e9a9d9"
+}

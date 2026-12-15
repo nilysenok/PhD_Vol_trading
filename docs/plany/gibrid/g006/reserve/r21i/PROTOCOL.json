@@ -1,0 +1,14 @@
+{
+  "status": "OWN_R21_I_FROZEN",
+  "documents_decoded": 122,
+  "lines": 3789,
+  "elements": 477,
+  "identifiers": 1053,
+  "text_exposed": false,
+  "source_bytes_saved": false,
+  "formula_mask": [],
+  "semantic_comparison": false,
+  "forecast_openings": 0,
+  "loss_openings": 0,
+  "element_rule": "lexical single-line heading/ordered-point prefix; no semantic Markdown claim"
+}

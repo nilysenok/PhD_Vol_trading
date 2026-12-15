@@ -1,0 +1,19 @@
+test_all_word_bits (test_structure.Tests) ... ok
+test_bad_utf8_sanitized (test_structure.Tests) ... ok
+test_case_and_sigma (test_structure.Tests) ... ok
+test_crlf_exact (test_structure.Tests) ... ok
+test_empty_and_blank (test_structure.Tests) ... ok
+test_markers_never_exported (test_structure.Tests) ... ok
+test_mask_mixed_results (test_structure.Tests) ... ok
+test_no_extra_trailing_line (test_structure.Tests) ... ok
+test_no_normalization (test_structure.Tests) ... ok
+test_only_lf_splits (test_structure.Tests) ... ok
+test_output_schema (test_structure.Tests) ... ok
+test_sha_before_decoding (test_structure.Tests) ... ok
+test_types_only (test_structure.Tests) ... ok
+test_unicode_boundaries (test_structure.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
