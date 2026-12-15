@@ -1,0 +1,19 @@
+test_diag (__main__.Test) ... ok
+test_gap (__main__.Test) ... FAIL
+test_mask (__main__.Test) ... ok
+test_orders (__main__.Test) ... ok
+test_prefix (__main__.Test) ... ok
+test_ties (__main__.Test) ... ok
+
+======================================================================
+FAIL: test_gap (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test774.py", line 35, in test_gap
+    assert x[:3]==[0,None,round(10**10*np.log(1.25))]
+AssertionError
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.015s
+
+FAILED (failures=1)

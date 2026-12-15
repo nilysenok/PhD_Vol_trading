@@ -1,0 +1,11 @@
+test_diag (__main__.Test) ... ok
+test_gap (__main__.Test) ... ok
+test_mask (__main__.Test) ... ok
+test_orders (__main__.Test) ... ok
+test_prefix (__main__.Test) ... ok
+test_ties (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.016s
+
+OK
