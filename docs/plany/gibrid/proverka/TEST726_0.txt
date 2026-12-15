@@ -1,0 +1,9 @@
+test_delete (__main__.Mellin) ... ok
+test_early (__main__.Mellin) ... ok
+test_scale (__main__.Mellin) ... ok
+test_theory (__main__.Mellin) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+OK

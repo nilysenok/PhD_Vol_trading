@@ -1,0 +1,79 @@
+SYNTH726.txt: OK
+RUN726_0.txt: OK
+calendar726.csv: OK
+gate726.csv: OK
+groups726.csv: OK
+summary726.csv: OK
+theory726.csv: OK
+span A 0.0005636398369264217
+span B 0.0008467477099184939
+span H 0.015722573648994098
+           change  Across  Bcross  Awide  Bwide  Hwide
+branch h                                              
+T2019  1        1       1       1     12     12      2
+       5        0       1       1     12     12      3
+       22       0       3       3     12     12      3
+full   1        0       1       1      4      4      0
+       5        0       1       1      4      4      1
+       22       0       1       1      5      5      1
+change     1
+Across     8
+Bcross     8
+Awide     49
+Bwide     49
+Hwide     10
+dtype: int64
+           change  Across  Bcross  Awide  Bwide  Hwide
+branch h                                              
+T2019  1       10      76      77    200    200     68
+       5       10      68      69    200    200     61
+       22       5      83      84    201    201     78
+full   1        3      23      23     75     75     19
+       5        0      28      28     76     76     14
+       22       0      29      29     76     76     27
+change     28
+Across    307
+Bcross    310
+Awide     828
+Bwide     828
+Hwide     267
+dtype: int64
+branch block  h ticker    n  zeros           d0           d1           d2           d3           A            B           H        Amin         Bmin        Hmin        Amax         Bmax        Hmax  change  Apos     Aspread  Awide  Across  Bpos     Bspread  Bwide  Bcross  Hpos     Hspread  Hwide  Hcross
+  full  2016  1    ALL 4267      0 -0.087822337 -0.093034224 -0.096749054 -0.098971322 0.005937099 -0.008926717 0.933425869 0.004573565 -0.009099593 0.933220346 0.006050523 -0.006889208 0.937634205   False  True 0.001476958   True   False False 0.002210385   True   False  True 0.004413859  False   False
+  full  2016  5    ALL 4199      0 -0.102654234 -0.107524148 -0.111020649 -0.113123536 0.005599388 -0.008366415 0.928063498 0.004390104 -0.008539658 0.927821502 0.005713562 -0.006568369 0.932009866   False  True 0.001323458   True   False False 0.001971289   True   False  True 0.004188365  False   False
+  full  2016 22    ALL 3910      0 -0.163437407 -0.167193729 -0.169893054 -0.171517708 0.004323979 -0.006455647 0.925387587 0.002740983 -0.006612860 0.925131877 0.004427794 -0.004092341 0.930409751   False  True 0.001686811   True   False False 0.002520519   True   False  True 0.005277874  False   False
+ T2019  2018  1    ALL 4301      0  0.042398839  0.022430635  0.008193065 -0.000306548 0.022737182 -0.034205773 0.894667193 0.011199244 -0.034563573 0.894305119 0.022971446 -0.016816248 0.918994280    True  True 0.011772202   True   False False 0.017747325   True   False  True 0.024689161   True   False
+ T2019  2018  5    ALL 4233      0  0.057093790  0.037353274  0.023117312  0.014565697 0.022787577 -0.033976478 0.887451665 0.010351299 -0.034518670 0.887043313 0.023132284 -0.015436414 0.912310301   False  True 0.012780985   True   False False 0.019082256   True   False  True 0.025266988   True   False
+ T2019  2018 22    ALL 3944      0  0.053645439  0.035964789  0.023174599  0.015472150 0.020492639 -0.030470840 0.887474262 0.009421229 -0.031026302 0.887029470 0.020849090 -0.014047665 0.910462797   False  True 0.011427860   True   False False 0.016978637   True   False  True 0.023433327   True   False
+          change  Apos  Bpos  Across  Bcross  Awide  Bwide  Hwide
+block h                                                          
+2016  1        0    15     2       1       1     17     17      2
+      5        0    14     3       1       1     16     16      2
+      22       0    15     2       3       3     17     17      3
+2018  1        5    17     0       0       0     17     17     12
+      5        5    17     0       0       0     17     17     11
+      22       2    17     0       0       0     17     17     11
+Series([], dtype: int64)
+month             n  change  Apos  Bpos
+block h                          
+2016  1   204       1   101   104
+      5   204       1    84   120
+      22  187       1    87   100
+2018  1   204       2   125    79
+      5   204       4   114    90
+      22  187       0   108    79
+t                n  change  Apos  Bpos
+block h  key                        
+2016  1  0    17       2    16     1
+         1    17       0    12     5
+      5  0    17       0    14     3
+         1    17       0    11     6
+      22 0    17       0    15     2
+         1    17       0    13     4
+2018  1  0    17       4    17     0
+         1    17       2    14     3
+      5  0    17       1    15     2
+         1    17       1    16     1
+      22 0    17       0    16     1
+         1    17       0    14     3
+PASS

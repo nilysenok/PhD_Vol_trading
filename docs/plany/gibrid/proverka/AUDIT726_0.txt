@@ -1,0 +1,14 @@
+SYNTH726.txt: OK
+RUN726_0.txt: OK
+calendar726.csv: OK
+gate726.csv: OK
+groups726.csv: OK
+summary726.csv: OK
+theory726.csv: OK
+calendar 918 exact
+gate 75 exact
+summary 972 max 8.631984016460592e-15
+groups 1394 max 0.0
+theory 5 max 6.568638862003429e-16
+threshold crossings 0
+PASS

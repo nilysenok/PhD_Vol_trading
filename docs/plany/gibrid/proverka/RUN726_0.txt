@@ -1,0 +1,45 @@
+core726.py: OK
+run726.py: OK
+test726.py: OK
+THEORY726.md: OK
+TEST726_0.txt: OK
+archive full 75 15 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+{'branch': 'full', 'block': '2015Q1', 'h': 1} IRAO 48 48 0 20 Jan []
+{'branch': 'full', 'block': '2015Q1', 'h': 5} IRAO 44 44 0 20 Jan []
+{'branch': 'full', 'block': '2015Q1', 'h': 22} IRAO 27 27 0 20 Jan []
+archive T2019 195 39 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+{'branch': 'T2019', 'block': '2015Q1', 'h': 1} IRAO 48 48 0 20 Jan []
+{'branch': 'T2019', 'block': '2015Q1', 'h': 5} IRAO 44 44 0 20 Jan []
+{'branch': 'T2019', 'block': '2015Q1', 'h': 22} IRAO 27 27 0 20 Jan []
+summary 972
+theory 5
+gate 75
+groups 1394
+calendar 918
+  law   d0        d1        d2        d3         A         B         H
+0   E  0.0  0.016467  0.027741  0.034325 -0.017857  0.027741  0.886227
+1   L  0.0  0.000000  0.000000  0.000000  0.000000  0.000000  0.907354
+2   M  0.0  0.000000  0.000000  0.000000  0.000000  0.000000  0.923077
+3   P  0.0 -0.000314 -0.000539 -0.000673  0.000359 -0.000539  0.906477
+4   N  0.0  0.000180  0.000308  0.000385 -0.000205  0.000308  0.907988
+branch
+T2019    0
+full     0
+Name: zeros, dtype: int64
+ h law field  direction  full_inner  full_outer  T2019_inner  T2019_outer  passed
+ 1   E     A          1           4           1           12            1       1
+ 1   E     B         -1           4           1           12            1       1
+ 1   E     H          1           4           1           12            1       1
+ 1   L     A          1           3           1           11            1       1
+ 1   L     B         -1           3           1           11            1       1
+ 1   M     A          1           3           1           11            1       1
+ 1   M     B         -1           3           1           11            1       1
+ 1   N     A          1           4           1           12            1       1
+ 1   N     B         -1           4           1           12            1       1
+ 5   E     A          1           4           1           12            1       1
+ 5   E     B         -1           4           1           12            1       1
+ 5   E     H          1           4           1           12            1       1
+22   E     A          1           4           1           12            1       1
+22   E     B         -1           4           1           12            1       1
+22   E     H          1           4           1           12            1       1
+PASS
