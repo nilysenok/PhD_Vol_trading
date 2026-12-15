@@ -1,0 +1,10 @@
+test_calendar (__main__.Verify) ... ok
+test_product (__main__.Verify) ... ok
+test_spectrum (__main__.Verify) ... ok
+test_trim (__main__.Verify) ... ok
+test_zero (__main__.Verify) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.057s
+
+OK

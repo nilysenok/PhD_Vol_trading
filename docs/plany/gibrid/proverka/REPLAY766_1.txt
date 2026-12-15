@@ -1,0 +1,56 @@
+SYNTH766.txt: OK
+RUN766_0.txt: OK
+run766B.py: OK
+TEST766_1.txt: OK
+SYNTH765.txt: OK
+RUN765_0.txt: OK
+annual765.csv: OK
+files765.csv: OK
+gate765.csv: OK
+support765.csv: OK
+daily765_2016.gz: OK
+daily765_2018.gz: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+done full 2015Q1
+done full 2015Q2
+done full 2015Q3
+done full 2015Q4
+done full 2016
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+done T2019 2015Q1
+done T2019 2015Q2
+done T2019 2015Q3
+done T2019 2015Q4
+done T2019 2016Q1
+done T2019 2016Q2
+done T2019 2016Q3
+done T2019 2016Q4
+done T2019 2017Q1
+done T2019 2017Q2
+done T2019 2017Q3
+done T2019 2017Q4
+done T2019 2018
+geometry 108 96d9a9f1a1ca26934c45672367604eff63a70051c9a3fd139e3c1e919b4a4bfc
+counts 5508 6abd32b0f453b3c4da5f8489359f52e5a2c820dafc8c8fab5c11369d56ca5c6c
+support 162 fb2e2d63080f3b8be1898c86bb38af19a8abe1154beac1d5527004b4d1ed8aa7
+branch  h signal  wins  outer  passed  fwins  fouter  fpassed
+ T2019  1      l    11      1       1     11       1        1
+ T2019  1      s    11      1       1      0       0        0
+ T2019  1      w    11      1       1     11       1        1
+ T2019  5      l    11      1       1     11       1        1
+ T2019  5      s    11      1       1      0       0        0
+ T2019  5      w    11      1       1     11       1        1
+ T2019 22      l    11      1       1      9       1        1
+ T2019 22      s    11      1       1      0       0        0
+ T2019 22      w    11      1       1      9       1        1
+  full  1      l     3      1       1      3       1        1
+  full  1      s     3      1       1      0       0        0
+  full  1      w     3      1       1      3       1        1
+  full  5      l     3      1       1      3       1        1
+  full  5      s     3      1       1      0       0        0
+  full  5      w     3      1       1      3       1        1
+  full 22      l     3      1       1      2       1        0
+  full 22      s     3      1       1      0       0        0
+  full 22      w     3      1       1      2       1        0
+gate 18 eed4e75c5387189f1ded81d069eaea2d6ab26186c98173b223977029fdac4e97
+PASS
