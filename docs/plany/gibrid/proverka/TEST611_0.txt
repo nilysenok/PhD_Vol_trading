@@ -1,0 +1,27 @@
+test_cut (test597.Options) ... ok
+test_exact_grid (test597.Options) ... ok
+test_gain (test597.Options) ... ok
+test_group (test597.Options) ... ok
+test_horizon (test597.Options) ... ok
+test_quarter (test597.Options) ... ok
+test_shape (test597.Options) ... ok
+test_zero_and_gap (test597.Options) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_control (__main__.Relative) ... ok
+test_profiles (__main__.Relative) ... ok
+test_trajectory (__main__.Relative) ... ok
+test_truncate (__main__.Relative) ... ok
+test_branch (test608.Strip) ... ok
+test_k (test608.Strip) ... ok
+test_mask (test608.Strip) ... ok
+test_own_gap (test608.Strip) ... ok
+test_truncate (test608.Strip) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.127s
+
+OK

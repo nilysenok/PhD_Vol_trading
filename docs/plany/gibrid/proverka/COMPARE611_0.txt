@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/base611.py", line 45, in compare
+    assert hashlib.sha256((P/"early_608/inputs.csv.gz").read_bytes()).hexdigest() in s
+AssertionError
+prior primary SHA same 108 of 108
