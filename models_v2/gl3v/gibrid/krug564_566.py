@@ -14,19 +14,21 @@ from .krug558_560 import warmup, execute
 
 EXTRA = ('unbounded.csv','COEF.csv')
 FEATURES = [*mass.FEATURES,*paths.COLUMNS]
+
+
 def preflight():
     checks = ('memory516','bv558','back558','compact519','event559','schur562',
-              'transfer562','path564','fit564')
+              'transfer562','path564','fit564','match565','fit565')
     subprocess.run([sys.executable,'-m','pytest','-q',*[f'tests/gl3v_gibrid/test_{name}.py'
                                                       for name in checks]],check=True)
 
 
-def fields(k,label):
-    return mass.BASE+paths.W[k]+{'V':[], 'T':[paths.T[k]], 'P':[paths.X[k]]}[label]
+def fields(k,label,spec=paths):
+    return mass.BASE+spec.W[k]+{'V':[], 'T':[spec.T[k]], 'P':[spec.X[k]]}[label]
 
 
-def lag(raw,bars):
-    value = paths.features(raw,bars)
+def lag(raw,bars,spec=paths):
+    value = spec.features(raw,bars)
     for _,g in raw.groupby('ticker'):
         if not g.date.is_monotonic_increasing:
             raise ValueError('order')
@@ -48,7 +50,7 @@ def prepare(end):
     return x,z,None
 
 
-def sample(block):
+def sample(block,spec=paths):
     g = block.loc[block.date.ge(START)].sort_values('date')
     n = len(g)
     if n<22:
@@ -65,7 +67,7 @@ def sample(block):
     w,z = .5*(1.+r),(r-1.)/(r+1.)
     counts,fits = {},{}
     for k in K:
-        ready = g[paths.OK[k]].to_numpy()
+        ready = g[spec.OK[k]].to_numpy()
         if not np.isin(ready,[0.,1.]).all():
             raise ValueError('support')
         use = ready.astype(bool)
@@ -73,7 +75,7 @@ def sample(block):
         if counts[k]<22 or c==0.:
             continue
         for label in ('P','V','T'):
-            x,pars = normalize(g.loc[use,fields(k,label)].to_numpy())
+            x,pars = normalize(g.loc[use,fields(k,label,spec)].to_numpy())
             lhs = schur.gram(x,w[use])+22.*np.eye(x.shape[1])
             rhs = np.einsum('ij,i->j',x,w[use]*z[use])
             beta = np.linalg.solve(lhs,rhs)
@@ -84,16 +86,16 @@ def sample(block):
     return n,(c,d,counts,fits)
 
 
-def panel(frame):
-    return {t:sample(g) for t,g in frame.groupby('ticker')}
+def panel(frame,spec=paths):
+    return {t:sample(g,spec) for t,g in frame.groupby('ticker')}
 
 
-def fit(data,cut):
+def fit(data,cut,spec=paths):
     if cut<=START:
         raise ValueError('cut')
     stat,result = day.fit(data,cut),{}
     for h,frame in mem.mature(data,cut).groupby('h'):
-        params = panel(frame)
+        params = panel(frame,spec)
         for t,block in frame.groupby('ticker'):
             p,width,_ = order.controls(block,h,stat[h].loc[t,22])
             result[h,t] = p,width,params[t]
@@ -105,9 +107,9 @@ def trained(end,cut):
     return fit(prepare(end),cut)
 
 
-def predict(g,s,k,label):
+def predict(g,s,k,label,spec=paths):
     pars,beta,_,_ = s[3][k,label]
-    names = fields(k,label)
+    names = fields(k,label,spec)
     z = normalize(g[names].to_numpy(),pars)[0]
     t = np.einsum('ij,j->i',z,beta)
     with np.errstate(over='raise',invalid='raise'):
@@ -115,7 +117,7 @@ def predict(g,s,k,label):
     return f,int((abs(t)>=1.).sum()),float(max(abs(t)))
 
 
-def adjust(q,h,model,extra=False):
+def adjust(q,h,model,extra=False,spec=paths):
     stat,result = model
     out = mem.frame(q)
     for k in K:
@@ -131,14 +133,14 @@ def adjust(q,h,model,extra=False):
         for k in K:
             valid = s is not None and (k,'P') in s[3]
             active = g.loc[ix] if valid else g.iloc[:0]
-            active = active[active[paths.OK[k]].eq(1)]
+            active = active[active[spec.OK[k]].eq(1)]
             slope = s[3][k,'P'][1][-1] if valid else 0.
             info = dict(h=h,ticker=t,k=k,n=n,eligible=s[2][k] if s else 0,
                         available=len(active),changed=0,changed_v=0,changed_t=0,
                         beta=slope,sign=int(np.sign(slope)))
             preds = []
             for label in ('p','v','t'):
-                f,m,a = predict(active,s,k,label.upper()) if len(active) else (None,0,0.)
+                f,m,a = predict(active,s,k,label.upper(),spec) if len(active) else (None,0,0.)
                 info['outer_'+label],info['max_'+label] = m,a
                 preds.append(f)
             if len(active):
@@ -153,9 +155,9 @@ def adjust(q,h,model,extra=False):
     return out,rows
 
 
-def parameters(end,cut):
+def parameters(end,cut,trainer=trained):
     rows = []
-    for (h,t),(_,_,(n,s)) in trained(end,cut)[1].items():
+    for (h,t),(_,_,(n,s)) in trainer(end,cut)[1].items():
         for k in K:
             for label in ('P','V','T'):
                 row = dict(cut=str(cut.date()),h=h,ticker=t,k=k,model=label,n=n,active=False)
@@ -171,7 +173,7 @@ def parameters(end,cut):
     return rows
 
 
-def coefficients(all_cuts):
+def coefficients(all_cuts,number=564,trainer=trained):
     periods = [('2016-12-31','2015Q1','2016Q1'),('2018-12-31','2015Q1','2018Q1')]
     if all_cuts:
         periods += [('2025-12-31','2017Q2','2025Q4'),('2026-02-03','2017Q2','2026Q1')]
@@ -179,31 +181,31 @@ def coefficients(all_cuts):
     for end,start,stop in periods:
         for period in pd.period_range(start,stop,freq='Q'):
             cut = period.start_time
-            rows = parameters(end,cut)
+            rows = parameters(end,cut,trainer)
             if unique.setdefault(cut,rows)!=rows:
                 raise ValueError('prefix')
     cols = 'cut h ticker k model n c d eligible active prior residual'.split()+[f'b{i}' for i in range(17)]
     table = pd.DataFrame([r for cut in sorted(unique) for r in unique[cut]],columns=cols)
-    if all_cuts and table.iloc[:5967].to_csv(index=False)!=(ROOT/'early_564/COEF.csv').read_text():
+    if all_cuts and table.iloc[:5967].to_csv(index=False)!=(ROOT/f'early_{number}/COEF.csv').read_text():
         raise ValueError('prefix mismatch')
     return table
 
 
-def early(check):
-    path = ROOT/'early_564'
+def early(check,number=564,trainer=trained,source=prepare,spec=paths):
+    path = ROOT/f'early_{number}'
     path.mkdir(exist_ok=True,parents=True)
     scores,detail,parts = [],[],[]
     for b in ('full','T2019'):
         year = day.VAL[b]
-        data = prepare(f'{year}-12-31')
+        data = source(f'{year}-12-31')
         pairs = data[1]
         blocks = list(pd.period_range('2015Q1',f'{year-1}Q4',freq='Q'))+[pd.Period(str(year),freq='Y')]
         for block in blocks:
-            model = trained(f'{year}-12-31',block.start_time)
+            model = trainer(f'{year}-12-31',block.start_time)
             sample = pairs[pairs.date.ge(block.start_time)&pairs.tp.le(block.end_time)]
             for h,g in sample.groupby('h'):
                 z = g[g.y.gt(0)]
-                v,rows = adjust(z,h,model,True)
+                v,rows = adjust(z,h,model,True,spec)
                 def loss(col):
                     ratio = z.y/v[col]
                     return (ratio-np.log(ratio)-1).groupby(z.ticker).mean().mean()
@@ -222,7 +224,7 @@ def early(check):
     cols = ['branch','block','h','k','n','zeros','names','control','v0']
     pd.testing.assert_frame_equal(val[cols],ref[cols],check_exact=True)
     unbounded = val[['branch','block','h','k']].assign(loss=val.pop('unbounded'))
-    for name,value in [('COEF',coefficients(False)),('validation',val),('diagnostics',detail),
+    for name,value in [('COEF',coefficients(False,number,trainer)),('validation',val),('diagnostics',detail),
                        ('unbounded',unbounded),('decomposition',parts)]:
         day.save(path/f'{name}.csv',pd.DataFrame(value).to_csv(index=False),check)
 
