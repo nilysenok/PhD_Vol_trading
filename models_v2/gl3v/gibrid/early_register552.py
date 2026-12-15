@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555,558,561,564,567,570,573,576):
+    if first not in (552,555,558,561,564,567,570,573,576,579):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -54,13 +54,25 @@ def register(first=552):
             writer.writerow([i, *key, field, row[field], 1, 0, src.relative_to(ROOT), digest])
         if expected:
             raise ValueError((src, expected))
+    if first==579:
+        src = ROOT/'early_580/interaction.csv'
+        raw = src.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        rows = list(csv.DictReader(io.StringIO(raw.decode())))
+        if [r['year'] for r in rows]!=['2016','2018']:
+            raise ValueError('interaction years')
+        for r,branch in zip(rows,['full','T2019']):
+            if not math.isfinite(float(r['cross'])):
+                raise ValueError('interaction term')
+            writer.writerow([580,branch,r['year'],22,'','cross',r['cross'],1,0,
+                             src.relative_to(ROOT),digest])
     return out.getvalue()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567,570,573,576))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567,570,573,576,579))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
