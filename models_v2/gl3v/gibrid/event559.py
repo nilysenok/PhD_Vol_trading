@@ -8,7 +8,7 @@ from . import bv558 as audit, krug549_551 as mem
 from .krug513_515 import KEY, BREAK
 
 BASE = ['log_scale','relative_day','on','fraction','count5','count22']
-EXTRA = {5:['negative','first'],22:['crossings'],
+EXTRA = {5:['residual_neg559','residual_first559'],22:['crossings'],
          63:['donors','thin','before','after','interaction','turn']}
 X = {5:'impulse',22:'duration',63:'entry'}
 FIELDS = BASE+[s for group in EXTRA.values() for s in group]+list(X.values())+['length']

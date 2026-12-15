@@ -113,3 +113,10 @@ def test_false_counts_and_bins():
     row,bins = model.evaluate(g,.1,p,p,np.array([-.1,.2,.4,.6,1.1]),1.+p,np.ones(5))
     assert [b['n'] for b in bins]==[1]*5
     assert row['raised']==4 and row['false']==row['false_n']==row['clipped']==2
+
+
+def test_sign_features_preserve_existing_negative():
+    x = panel().assign(negative=7.)
+    result = x.join(e.features(x,np.zeros((len(x),3))))
+    assert result.negative.eq(7.).all()
+    assert result.loc[x.B.notna(),e.EXTRA[5]].eq(0.).all().all()
