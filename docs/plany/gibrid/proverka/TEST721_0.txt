@@ -1,0 +1,40 @@
+test_full (__main__.Influence) ... FAIL
+test_inverse (__main__.Influence) ... ok
+test_sign (__main__.Influence) ... ok
+test_single (__main__.Influence) ... ok
+
+======================================================================
+FAIL: test_full (__main__.Influence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test721.py", line 57, in test_full
+    out=summarize(ax,data,'synthetic')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run721.py", line 17, in summarize
+    np.testing.assert_equal(v,flags[q]);np.testing.assert_equal(w,scores[q])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 333, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 42 / 306 (13.7%)
+Max absolute difference among violations: 3.46944695e-18
+Max relative difference among violations: 3.09053293e-16
+ ACTUAL: array([[[-7.232111e+00, -1.198304e-02, -1.040090e-03, -5.991446e-03,
+         -5.200448e-04,  1.307828e-02,  3.714388e-03,  5.889991e-02,
+          9.048314e-02,  3.175245e-02, -1.199138e-02, -1.270109e-02,...
+ DESIRED: array([[[-7.232111e+00, -1.198304e-02, -1.040090e-03, -5.991446e-03,
+         -5.200448e-04,  1.307828e-02,  3.714388e-03,  5.889991e-02,
+          9.048314e-02,  3.175245e-02, -1.199138e-02, -1.270109e-02,...
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.117s
+
+FAILED (failures=1)

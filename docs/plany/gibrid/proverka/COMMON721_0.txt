@@ -1,0 +1,55 @@
+RUN720_0.txt: OK
+SYNTH720.txt: OK
+archive720.csv: OK
+gate720.csv: OK
+stats720.csv: OK
+summary720.csv: OK
+panel720.csv.gz: OK
+FREEZE720.txt: OK
+common720.py: OK
+bridge720.py: OK
+BRIDGE720_0.txt: OK
+COMMON720_0.txt: OK
+gatecommon720.csv: OK
+panelcommon720.csv.gz: OK
+statscommon720.csv: OK
+summarycommon720.csv: OK
+common721.py: OK
+core721.py: OK
+core721_initial.py: OK
+run721.py: OK
+run721_initial.py: OK
+test721.py: OK
+test721_initial.py: OK
+GUARD721.txt: OK
+THEORY721.md: OK
+STOP721.md: OK
+TEST721_0.txt: OK
+TEST721_1.txt: OK
+SYNTH721.txt: OK
+RUN721_0.txt: OK
+gate721.csv: OK
+panel721.csv.gz: OK
+stats721.csv: OK
+summary721.csv: OK
+RUN720_0.txt: OK
+SYNTH720.txt: OK
+archive720.csv: OK
+gate720.csv: OK
+stats720.csv: OK
+summary720.csv: OK
+panel720.csv.gz: OK
+XP differing SHA 54
+XP max 1.5612511283791264e-17 8.992806499463809e-15
+panel 25670
+summary 306
+stats 54
+gate 6
+branch signal  n  wins  outer  passed
+  full      A  4     3      1       1
+  full      B  4     3      1       1
+  full      C  4     3      1       1
+ T2019      A 12    11      1       1
+ T2019      B 12    11      1       1
+ T2019      C 12    11      1       1
+PASS

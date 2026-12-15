@@ -1,0 +1,9 @@
+test_full (__main__.Influence) ... ok
+test_inverse (__main__.Influence) ... ok
+test_sign (__main__.Influence) ... ok
+test_single (__main__.Influence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.603s
+
+OK
