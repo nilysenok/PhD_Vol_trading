@@ -1,0 +1,15 @@
+test_both (__main__.End) ... ok
+test_direct (__main__.End) ... ok
+test_intervals (__main__.End) ... ok
+test_states (__main__.End) ... ok
+test_both (test711.K714) ... ok
+test_calendar (test711.K714) ... ok
+test_enumerate (test711.K714) ... ok
+test_equal (test711.K714) ... ok
+test_fraction (test711.K714) ... ok
+test_no_self (test711.K714) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.609s
+
+OK

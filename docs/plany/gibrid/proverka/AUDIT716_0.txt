@@ -1,0 +1,16 @@
+SYNTH716.txt: OK
+RUN716_0.txt: OK
+decisions716.csv: OK
+gate716.csv: OK
+masks716.csv: OK
+rows716.csv: OK
+support716.csv: OK
+masks 1224 10
+dlo 0.0
+dhi 0.0
+elo 0.0
+ehi 0.0
+rows 3672 52
+support 2754 9
+gate 18 4
+PASS
