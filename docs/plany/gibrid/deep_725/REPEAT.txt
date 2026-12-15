@@ -1,0 +1,7 @@
+.......                                                                  [100%]
+7 passed in 0.87s
+  branch   n  wins  outer  passed
+0  T2019  12    12      1       1
+1   full   4     4      1       1
+support.csv 15889 9105a41288c6eef0406da20a538b1ff383983faaa484739da861ea41f2941dc0
+gate.csv 56 84862bea053b3404d2de6ff4c9f8b6832ee923734f1b29a40018123e8e5f8b64
