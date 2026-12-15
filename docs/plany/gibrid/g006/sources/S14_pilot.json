@@ -1,0 +1,8 @@
+[
+  {
+    "expiry_candidate": "2019-01-16",
+    "url": "https://cdn.cboe.com/api/global/us_futures/market_statistics/historical_data/VX/VX_2019-01-16.csv",
+    "http": 403,
+    "status": "stop_http"
+  }
+]
