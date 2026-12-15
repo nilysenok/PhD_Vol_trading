@@ -138,7 +138,7 @@ def run(check,export=False,features=False):
         raise ValueError('requires --check')
     guard(630,check,631)
     subprocess.run([sys.executable,'-m','pytest','-q','-W','error',
-                    'tests/gl3v_gibrid/test_hull631.py'],check=True)
+                    'tests/gl3v_gibrid/test_queue631.py'],check=True)
     data = {k:[] for k in ('ledger','params','coverage','dates','features','counts','gains','groups')}
     data['support'] = support()
     previous = []
