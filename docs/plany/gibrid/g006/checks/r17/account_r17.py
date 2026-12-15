@@ -39,12 +39,16 @@ def score_contrast(rows,new,base):
     return result,details,dates
 
 def mean_diagnostics(rows,i):
-    ans={k:Q(0)for k in ('MSE_Y','MSE_q','MSE_D','bias_Y','bias_q','bias_D')}
+    ans={k:[]for k in ('MSE_Y','MSE_q','MSE_D','bias_Y','bias_q','bias_D')}
     for r in rows:
         b,xp,y,m=map(binary,(r['B'],r['XP'],r['Y'],r['answer']['mu'][i]))
         e=m-y;q=e/b;a=1-b/xp;w=r['weight']
-        for k,v in [('MSE_Y',e*e),('MSE_q',q*q),('MSE_D',a*a*q*q),('bias_Y',e),('bias_q',q),('bias_D',a*q)]:ans[k]+=w*v
-    return ans
+        for k,v in [('MSE_Y',e*e),('MSE_q',q*q),('MSE_D',a*a*q*q),('bias_Y',e),('bias_q',q),('bias_D',a*q)]:ans[k].append(w*v)
+    def exact_sum(values):
+        while len(values)>1:
+            values=[sum(values[j:j+2],Q(0))for j in range(0,len(values),2)]
+        return values[0]if values else Q(0)
+    return {k:exact_sum(v)for k,v in ans.items()}
 
 def feature_diagnostics(rows,models):
     valid=[r for r in rows if r['ready_T']and r['answer']['ready_meta']]
