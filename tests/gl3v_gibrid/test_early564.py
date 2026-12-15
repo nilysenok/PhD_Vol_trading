@@ -179,3 +179,17 @@ def test_decision575():
     assert a.b5.eq(a.b4-a.b3).all()
     d = read(575,'diagnostics').query('h==22 and k==5')
     assert len(d)==34 and d.sign.eq(-1).all()
+
+
+def test_decision576():
+    result = admission(576)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    p = read(576,'COEF')
+    a = p[p.active]
+    assert (a.b0+a.b1).eq(a.eligible).all()
+    np.testing.assert_allclose(a.b5+a.b6+a.b7,a.b8,atol=1.e-11,rtol=0.)
+    assert a.b14.gt(0.).all() and a.b15.gt(0.).all()
+    h = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
+    assert len(h)==102 and h.b13.eq(1.).all() and h.b5.lt(0.).all()
+    assert h.b8.lt(0.).all()
