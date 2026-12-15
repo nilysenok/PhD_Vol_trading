@@ -1,0 +1,39 @@
+.................F..                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_maturity_and_shared_controls _______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111f5f040>
+
+    def test_maturity_and_shared_controls(monkeypatch):
+     monkeypatch.setattr(m,'H',(1,));monkeypatch.setattr(m,'TICKERS',('a',))
+     monkeypatch.setattr(m.origin.earlier,'legacy_fit',lambda p,c:{})
+     monkeypatch.setattr(m.origin.earlier,'controls',lambda q,model:(None,np.ones(len(q))))
+     d=pd.date_range('2015-02-01',periods=60);y=np.resize([0.,.5,2.,4.],60)
+     p=pd.DataFrame(dict(ticker='a',date=d,tp=d+pd.Timedelta(days=1),h=1,B=1.,rv=y,target_jump=np.minimum(.3,y),x5=np.arange(60)%2,x22=np.arange(60)%3==0,x63=np.arange(60)%5==0,t5=np.arange(60)%2,t22=np.arange(60)%2,t63=np.arange(60)%2,N=4,e=2))
+>    cut=d[35];query=p[p.date>=cut].copy().reset_index(drop=True);model=m.fit(p,cut);expected=m.predict(query,model,True)
+
+docs/plany/gibrid/proverka/test_krug578.py:94:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+q =    ticker       date         tp  h    B   rv  ...    x63  t5  t22  t63  N  e
+0       a 2015-03-08 2015-03-09  1  1.0  ... 0    0    0  4  2
+24      a 2015-04-01 2015-04-02  1  1.0  4.0  ...  False   1    1    1  4  2
+
+[25 rows x 15 columns]
+model = ({}, {(1, 'a'): {'c': 1.1403061224489797, 'co': {(5, 'P'): {'beta': array([17.        , 17.        ,  1.16067904,  1.0...rray([22, 12]), 'mean': 1.1606790367153572, ...}, ...}, 'd': 0.1900510204081633, 'eligible': 34, ...}}, {(1, 'a'): 34})
+details = True
+
+    def predict(q,model,details=False):
+        legacy,jobs,counts=model;D0=origin.earlier.controls(q,legacy)[1]
+        P=np.repeat(D0[:,None],3,1);T=P.copy();V=P.copy();I0=D0.copy();ready=np.zeros_like(P,dtype=bool);arg=np.zeros((len(q),3,3))
+        for key,ids in q.groupby(['h','ticker']).indices.items():
+            if key not in jobs:continue
+            ids=ids[q.B.to_numpy()[ids]>0];job=jobs[key]
+            F=q.B.to_numpy()[ids]*job['level'];I0[ids]=F;P[ids]=T[ids]=V[ids]=F[:,None]
+>           good=np.isfinite(q[list(FIELDS[:6])].to_numpy()[ids]).all(1)&(q.e.to_numpy()[ids]>=1)
+E           TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+
+docs/plany/gibrid/proverka/krug578.py:176: TypeError
+=========================== short test summary info ============================
+FAILED docs/plany/gibrid/proverka/test_krug578.py::test_maturity_and_shared_controls
+1 failed, 19 passed in 0.99s

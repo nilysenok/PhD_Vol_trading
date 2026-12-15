@@ -1,0 +1,3 @@
+PASS early numerical claims, signs, support and personal loss
+PASS evaluation numerical claims, groups, DM and rounding
+JOINT PENDING: no JOINT data opened

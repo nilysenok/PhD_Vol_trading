@@ -1,0 +1,10 @@
+PASS early numerical claims, signs, support and personal loss
+PASS evaluation numerical claims, groups, DM and rounding
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet578.py", line 55, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--archive577-approved',action='store_true');main(p.parse_args().archive577_approved)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet578.py", line 51, in main
+    for col,s in [('c12','0.9966'),('c13','0.9454'),('c23','0.9441'),('oracle','0.368836')]:token(j[col],s)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet578.py", line 11, in token
+    assert f'{v:.{len(s.split(".")[1])}f}'==s,(v,s)
+AssertionError: (np.float64(0.022615450109513005), '0.368836')
