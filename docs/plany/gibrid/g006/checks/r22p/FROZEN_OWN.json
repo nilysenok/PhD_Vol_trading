@@ -1,0 +1,10 @@
+{
+  "status": "SEALED_BEFORE_AUTHOR_READ",
+  "files": {
+    "audit.py": "c94157eb033a07302429ddf76372c760bcc613449061b3c0cc1692fddd11672d",
+    "test_audit.py": "e576ccfd108b9486c21a4c79ea9940cf6b15d0140fd1c5328c1e8af61d90782e",
+    "PREFREEZE.json": "2ed2f54724536639510bfbdb8e2d28c87b3c8d5b2595fa91a0825aeb80fed74e",
+    "signatures.csv": "cb95db5f9e89c2f5dafc9e7596606827de40e2b63fa2c7e1994493d5d61e5bd4",
+    "CHECK.json": "545fff233290d7532e068ee85e2b18f99681816cf159a6561afb8ac95368ddc9"
+  }
+}

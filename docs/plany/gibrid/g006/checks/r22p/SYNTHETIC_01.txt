@@ -1,0 +1,13 @@
+test_bad_expected (__main__.Synthetic) ... ok
+test_duplicate (__main__.Synthetic) ... ok
+test_inclusive_boundaries (__main__.Synthetic) ... ok
+test_input_order (__main__.Synthetic) ... ok
+test_nesting (__main__.Synthetic) ... ok
+test_normalization (__main__.Synthetic) ... ok
+test_one_bit (__main__.Synthetic) ... ok
+test_serialization (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+OK

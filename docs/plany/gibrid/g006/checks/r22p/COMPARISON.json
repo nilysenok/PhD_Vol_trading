@@ -1,0 +1,13 @@
+{
+  "status": "PASS_EXACT",
+  "records": 34,
+  "fields": 4,
+  "value_comparisons": 136,
+  "byte_equal": true,
+  "signatures_sha256": "cb95db5f9e89c2f5dafc9e7596606827de40e2b63fa2c7e1994493d5d61e5bd4",
+  "author_freeze_sha256": "85717b4525e89d7dbd13587b98fb66d7556ee56420f1d5e9f19d1f34b8c973a5",
+  "own_seal_sha256": "bccd2db7dcea2c647a098391039d29b4eb578a184e18046760f4d30c05474a1a",
+  "evaluations": 0,
+  "forecasts": 0,
+  "source_reopened": false
+}

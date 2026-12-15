@@ -1,0 +1,17 @@
+{
+  "time_utc": "2026-12-15T13:38:05.620345+00:00",
+  "synthetic_pass": true,
+  "tests": 8,
+  "files": {
+    "audit.py": "c94157eb033a07302429ddf76372c760bcc613449061b3c0cc1692fddd11672d",
+    "test_audit.py": "e576ccfd108b9486c21a4c79ea9940cf6b15d0140fd1c5328c1e8af61d90782e",
+    "SYNTHETIC_01.txt": "b4cbe4e82ecb621f9dc77b3ffc3487bdb6bb5dfc7b4d4f8c965a41e7b0be0115"
+  },
+  "card_sha256": "5b6365a606cb28e42b79aca70869ca6906fd1772e1d894f477aabc2b1152b5ad",
+  "versions": {
+    "python": "3.9.6",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "pyarrow": "21.0.0"
+  }
+}
