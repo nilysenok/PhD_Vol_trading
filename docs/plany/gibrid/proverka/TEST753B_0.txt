@@ -1,0 +1,39 @@
+test_events (test753.Check) ... ok
+test_prefix (test753.Check) ... ok
+test_small (test753.Check) ... ok
+test_projection (__main__.Exact) ... FAIL
+test_tree_exact (__main__.Exact) ... ok
+test_early (test744.T) ... ok
+test_events (test744.T) ... ok
+test_prefix (test744.T) ... ok
+test_tree (test744.T) ... ok
+
+======================================================================
+FAIL: test_projection (__main__.Exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test753B.py", line 27, in test_projection
+    np.testing.assert_allclose(values[:,[2,0,1]],b[h],atol=1.e-13)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-13
+
+Mismatched elements: 1374 / 3240 (42.4%)
+Max absolute difference among violations: 0.17310556
+Max relative difference among violations: 8019422.54985612
+ ACTUAL: array([[[3.441091e-02, 1.767871e-02, 8.616789e-03, ..., 2.520832e-01,
+         0.000000e+00, 4.345050e-19],
+        [6.755752e-02, 4.444037e-02, 2.783868e-02, ..., 2.306365e-01,...
+ DESIRED: array([[[3.441091e-02, 1.767871e-02, 8.616789e-03, ..., 2.520832e-01,
+         0.000000e+00, 4.345050e-19],
+        [3.441091e-02, 1.767871e-02, 8.616789e-03, ..., 2.520832e-01,...
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.182s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+test_events (__main__.Check) ... ok
+test_prefix (__main__.Check) ... ok
+test_small (__main__.Check) ... ok
+test_early (test744.T) ... ok
+test_events (test744.T) ... ok
+test_prefix (test744.T) ... ok
+test_tree (test744.T) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.089s
+
+OK

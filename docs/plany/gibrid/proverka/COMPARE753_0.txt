@@ -1,0 +1,22 @@
+SYNTH753.txt: OK
+RUN753_0.txt: OK
+gate753.csv: OK
+support753.csv: OK
+rms max abs 5.1076642915148796e-12 rel 7.256912115570273e-11 exceeded 8
+('T2019', '2015Q3', np.int64(22), 'H') rms 0.05788672692906698 0.057886726930108025
+('T2019', '2015Q3', np.int64(22), 'P') rms 0.07348808003538577 0.07348808004049344
+('T2019', '2016Q1', np.int64(5), 'P') rms 0.12539249847657552 0.12539249847339687
+('T2019', '2016Q1', np.int64(22), 'H') rms 0.056461576497305266 0.056461576495229614
+('T2019', '2016Q1', np.int64(22), 'N') rms 0.062129717129353695 0.062129717133862394
+('T2019', '2016Q1', np.int64(22), 'P') rms 0.06508026200728138 0.06508026201020038
+('full', '2015Q3', np.int64(22), 'H') rms 0.05788672692906698 0.057886726930108025
+('full', '2015Q3', np.int64(22), 'P') rms 0.07348808003538577 0.07348808004049344
+mean max abs 0.0 rel 0.0 exceeded 0
+square max abs 0.0 rel 0.0 exceeded 0
+tail max abs 0.0 rel 0.0 exceeded 0
+support 162 shape confirmed
+gate 18 shape confirmed
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare753.py", line 21, in <module>
+    assert not issues,issues
+AssertionError: 8
