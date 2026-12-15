@@ -1,0 +1,45 @@
+prior primary SHA same 108 of 108
+prediction 756 1078140 2.2854981795994433e-16 0.0013599088751371946 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'M': np.float64(2.0903417885520525e-16), 'E': np.float64(2.2854981795994433e-16), 'R': np.float64(1.6479873021779667e-17), 'U': np.float64(1.3400738851920835e-16), 'S': np.float64(1.9081958235744878e-17), 'P': np.float64(1.5612511283791264e-17), 'C': np.float64(1.7433970933566911e-16), 'H': np.float64(6.158268339717665e-17), 'T': np.float64(1.5612511283791264e-17), 'O': np.float64(1.1579279202145187e-16), 'MS': np.float64(2.1076890233118206e-16), 'MC': np.float64(2.1423834928313568e-16)}
+ledger loss 756 max 5.773159728050814e-15 fail 0
+ledger rmse 756 max 4.0115480381963664e-18 fail 0
+ledger mae 756 max 4.0115480381963664e-18 fail 0
+ledger rows 756 fields 4536 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 112
+groups dq 2576 max 9.783840404509192e-16 fail 0
+groups rows 2576 fields 5152 cumulative errors 0
+params beta max 3.2460145682478014e-13 max utilization 0.029892788845003914 fail 0
+norm limits 7.993605777301127e-15 9.903189379656396e-12
+params rows 3060 fields 15300 cumulative errors 0
+gains gain 162 max 5.781833345430698e-15 fail 0
+gains linear 162 max 1.3246348462558899e-14 fail 0
+gains logpart 162 max 1.1234069230425803e-14 fail 0
+gains pos 162 max 4.100886297209172e-15 fail 0
+gains neg 162 max 6.7307270867900115e-15 fail 0
+gains best_s 162 max 8.925152283900673e-16 fail 0
+gains best_v 162 max 8.925152283900673e-16 fail 0
+gains cost 162 max 1.970645868709653e-15 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+inputs x0 27846 max 0.0 fail 0
+inputs x1 27846 max 0.0 fail 0
+inputs x2 27846 max 3.3306690738754696e-16 fail 0
+inputs x3 27846 max 8.795048023202412e-16 fail 0
+inputs x4 27846 max 4.017619570362285e-15 fail 0
+inputs x5 27846 max 5.190292640122607e-15 fail 0
+inputs x6 27846 max 7.254613576535007e-15 fail 0
+inputs x7 27846 max 0.0 fail 0
+inputs x8 27846 max 0.0 fail 0
+inputs x9 27846 max 8.638922910364499e-16 fail 0
+inputs x10 27846 max 8.465450562766819e-16 fail 0
+inputs x11 27846 max 8.878802641026917e-16 fail 0
+inputs x12 27846 max 0.0 fail 0
+inputs x13 27846 max 0.0 fail 0
+inputs x14 27846 max 0.0 fail 0
+inputs x15 27846 max 0.0 fail 0
+inputs rows 27846 fields 473382 cumulative errors 0
+counts rows 11016 fields 11016 cumulative errors 0
+effect interaction 108 max 7.678319785542342e-16 fail 0
+effect joint 108 max 5.7696902810988604e-15 fail 0
+effect rows 108 fields 216 cumulative errors 0
+SHA matched all 180 profiles
+PASS

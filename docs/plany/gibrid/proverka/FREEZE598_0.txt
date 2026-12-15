@@ -1,0 +1,14 @@
+block {'branch': 'full', 'block': '2014Q4'}
+block {'branch': 'full', 'block': '2015Q1'}
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run598.py", line 94, in <module>
+    for _ in generate(True):pass
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run598.py", line 68, in generate
+    paths0=paths(X,xp,coef)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core598.py", line 113, in paths
+    val=apply(xp,np.nan_to_num(X[:,:,j]),coef[k],TILT.get(k))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core598.py", line 105, in apply
+    pi=probabilities(f,x,b,a)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core598.py", line 71, in probabilities
+    z=np.log(f)+x[...,None]*b*a
+ValueError: operands could not be broadcast together with shapes (59,17,17) (23,) 
