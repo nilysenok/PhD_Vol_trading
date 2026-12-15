@@ -1,0 +1,9 @@
+test_calendar (__main__.Test) ... ok
+test_labels (__main__.Test) ... ok
+test_roots (__main__.Test) ... ok
+test_unequal (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.235s
+
+OK
