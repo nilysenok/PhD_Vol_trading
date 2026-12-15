@@ -1,0 +1,10 @@
+test_axis (__main__.Verify) ... ok
+test_complex (__main__.Verify) ... ok
+test_skew (__main__.Verify) ... ok
+test_spurious (__main__.Verify) ... ok
+test_stats (__main__.Verify) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
