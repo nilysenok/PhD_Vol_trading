@@ -1,0 +1,1 @@
+PASS572 COEF 27540 rows,45cuts,finite components 440208 maxdiff 4.884981308350689e-15
