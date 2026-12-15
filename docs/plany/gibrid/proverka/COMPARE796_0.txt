@@ -1,0 +1,57 @@
+READY796.txt: OK
+release796.py: OK
+ISSUE796_0.txt: OK
+contrasts796.csv: OK
+decision796.csv: OK
+effects796.csv: OK
+gate796.csv: OK
+groups796.csv: OK
+ledger796.csv: OK
+params796.csv: OK
+support796.csv: OK
+status 0 17866320 d85461d5d1b956e1f45f2c6f011d5da0bb3222d0f426bfdcab06ade2d02c7fa9
+same order d85461d5d1b956e1f45f2c6f011d5da0bb3222d0f426bfdcab06ade2d02c7fa9
+identical matrix SHA 424
+release796.py: OK
+core796.py: OK
+PREFREEZE796.txt: OK
+AUDIT796_0.txt: OK
+SYNTH796.txt: OK
+PRE796_0.txt: OK
+support796.csv: OK
+gate796.csv: OK
+core796.py: OK
+pre796.py: OK
+THEORY796.md: OK
+test796.py: OK
+TEST796_0.txt: OK
+core795.py: OK
+run795.py: OK
+core746.py: OK
+pre728.py: OK
+SYNTH795.txt: OK
+RUN795_0.txt: OK
+blocks795.csv: OK
+dates795.csv: OK
+detail795.csv: OK
+gate795.csv: OK
+core795.py: OK
+run795.py: OK
+THEORY795.md: OK
+test795.py: OK
+TEST795_0.txt: OK
+core592.py: OK
+run592.py: OK
+source636.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 2233290 max 2.0383000842727483e-16 2.546852603168224e-13 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1566 max 1.7763568394002505e-15 6.483343177483686e-15 strict abs, rel each side [0 0 0]
+groups 5336 max 1.0711917464156784e-16 4.50121611739214e-12 strict abs, rel each side [0 0 0]
+effects 1296 max 1.9309640691966834e-15 4.4714014283471384e-12 strict abs, rel each side [0 0 0]
+params 22032 max 9.672376981637168e-12 1025.6800057513233 strict abs, rel each side [0 0 0]
+contrasts 162 max 7.771561172376096e-16 2.5262005722842906e-10 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS
