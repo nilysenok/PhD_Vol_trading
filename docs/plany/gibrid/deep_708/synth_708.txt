@@ -1,0 +1,235 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________________ test_pairs __________________________________
+
+    def test_pairs():
+        d,x=small()
+        x[22,45]=1.
+        x[0,45]=1.
+>       s,y=proj.features(d,x,d[22:24])
+
+tests/gl3v_gibrid/test_queue708.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True, False, False, False, False, False, False, False, False,
+       False,  True, False, False, False, False,...       False, False, False, False, False, False,  True, False, False,
+        True, False, False, False, False, False])
+n = array([0, 0, 0, ..., 0, 0, 0]), tot = array([0., 0., 0., ..., 0., 0., 0.])
+visible = array([22,  0,  0,  0,  0,  0,  0,  0,  0,  0, 22,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0, 22,  0,  0,  1,  0,  0,  0,  0,  0])
+d = array([0., 0., 0., ..., 0., 0., 0.])
+r = array([0., 0., 0., ..., 0., 0., 0.])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+_______________________________ test_visibility ________________________________
+
+    def test_visibility():
+        d,x=small()
+        x[:11,42]=np.nan
+>       s,y=proj.features(d,x,d[23:24])
+
+tests/gl3v_gibrid/test_queue708.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True, False, False, False, False, False, False, False, False,
+       False,  True, False, False, False, False,...       False, False, False, False, False, False,  True, False, False,
+       False, False, False, False, False, False])
+n = array([0, 0, 0, ..., 0, 0, 0]), tot = array([0., 0., 0., ..., 0., 0., 0.])
+visible = array([22,  0,  0,  0,  0,  0,  0,  0,  0,  0, 22,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0, 11,  0,  0,  0,  0,  0,  0,  0,  0])
+d = array([0., 0., 0., ..., 0., 0., 0.])
+r = array([0., 0., 0., ..., 0., 0., 0.])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+__________________________________ test_zero ___________________________________
+
+    def test_zero():
+        d,x=small()
+        x*=0.
+>       s,y=proj.features(d,x,d)
+
+tests/gl3v_gibrid/test_queue708.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True, False, False, False, False, False, False, False, False,
+       False,  True, False, False, False, False,...       False, False, False, False, False, False,  True, False, False,
+       False, False, False, False, False, False])
+n = array([0, 0, 0, ..., 0, 0, 0]), tot = array([0., 0., 0., ..., 0., 0., 0.])
+visible = array([22,  0,  0,  0,  0,  0,  0,  0,  0,  0, 22,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+        0,  0,  0,  0,  0,  0,  0,  0, 22,  0,  0,  0,  0,  0,  0,  0,  0])
+d = array([0., 0., 0., ..., 0., 0., 0.])
+r = array([0., 0., 0., ..., 0., 0., 0.])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+___________________________________ test_cut ___________________________________
+
+    def test_cut():
+        _,p,d=fixture()
+        names=sorted(p.ticker.unique())
+        v,y=calendar(p,names,d[200:253],d[253],False)
+        assert y is None and np.isnat(v[-22:,0,2]).all()
+        assert v[-23,0,2]==d[252]
+        x=np.random.default_rng(42).normal(size=(len(d),51))
+        x[12::3,12]=np.nan
+        t=250
+        q=np.delete(d,242)
+        a=np.delete(x,242,axis=0)
+>       expected=proj.features(q,a,d[:t+1])
+
+tests/gl3v_gibrid/test_queue708.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,...        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True])
+n = array([22, 22, 22, ..., 22, 22, 22])
+tot = array([ 1.54743551, -0.40682218, -1.6676944 , ...,  5.3134947 ,
+        5.84332628, -0.43845438])
+visible = array([22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 18, 22, 22, 22, 22,
+       22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22,
+       22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22])
+d = array([ 0.81996669,  0.886199  ,  0.77020355, ..., -0.46764695,
+        0.97952385,  0.992524  ])
+r = array([-0.95255625, -0.60560985, -0.42578837, ..., -0.81802435,
+       -0.92992982, -0.46764695])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture()
+        r=np.random.default_rng(708)
+        arr=r.normal(size=(len(d),17,51))
+        arr[r.random(arr.shape)<.1]=np.nan
+        grid=run.inputs.mask(d,names,panel,arr)
+        assert np.isnan(grid[d==np.datetime64('2015-01-20')]).all()
+>       a,q,c=run.branch('full',yr,panel,d,grid)
+
+tests/gl3v_gibrid/test_queue708.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen708.py:23: in branch
+    c,y=g.features(d,x,days)
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True, False,  True,  True,  True,...        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True])
+n = array([17, 17, 17, ..., 17, 16, 16])
+tot = array([ 1.88657808,  1.04992059,  0.22968763, ...,  1.54062832,
+       -0.17321682,  1.59126004])
+visible = array([20, 19, 19, 18, 18, 21, 21, 20, 20, 20, 19, 21, 21, 18, 22, 19, 21,
+       21, 18, 20, 20, 19, 21, 21, 20, 18, 21, 21, 18, 20, 21, 20, 19, 19,
+       19, 18, 21, 22, 20, 20, 18, 19, 18, 20, 19, 22, 22, 21, 19, 19, 19])
+d = array([ 0.        ,  0.99596765, -0.56742677, ..., -0.99862711,
+       -0.88125614,  0.97846873])
+r = array([ 0.        , -0.45210857,  0.98934828, ...,  0.99121109,
+       -0.73066175, -0.99862711])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture()
+        r=np.random.default_rng(708)
+        arr=r.normal(size=(len(d),17,51))
+        arr[r.random(arr.shape)<.1]=np.nan
+        grid=run.inputs.mask(d,names,panel,arr)
+        assert np.isnan(grid[d==np.datetime64('2015-01-20')]).all()
+>       a,q,c=run.branch('full',yr,panel,d,grid)
+
+tests/gl3v_gibrid/test_queue708.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen708.py:23: in branch
+    c,y=g.features(d,x,days)
+models_v2/gl3v/gibrid/queue708.py:62: in features
+    stats[i],vals[i]=calculate(observed[t],valid[sl].sum(0),body[sl].sum(0),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mask = array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True, False,  True,  True,  True,...        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True])
+n = array([17, 17, 17, ..., 17, 16, 16])
+tot = array([ 1.88657808,  1.04992059,  0.22968763, ...,  1.54062832,
+       -0.17321682,  1.59126004])
+visible = array([20, 19, 19, 18, 18, 21, 21, 20, 20, 20, 19, 21, 21, 18, 22, 19, 21,
+       21, 18, 20, 20, 19, 21, 21, 20, 18, 21, 21, 18, 20, 21, 20, 19, 19,
+       19, 18, 21, 22, 20, 20, 18, 19, 18, 20, 19, 22, 22, 21, 19, 19, 19])
+d = array([ 0.        ,  0.99596765, -0.56742677, ..., -0.99862711,
+       -0.88125614,  0.97846873])
+r = array([ 0.        , -0.45210857,  0.98934828, ...,  0.99121109,
+       -0.73066175, -0.99862711])
+
+    def calculate(mask,n,tot,visible,d,r):
+        g=np.zeros((51,51))
+        g[AA,BB]=(n>=2)
+        g+=g.T.copy()
+>       w=g@g
+E       RuntimeWarning: divide by zero encountered in matmul
+
+models_v2/gl3v/gibrid/queue708.py:22: RuntimeWarning
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue708.py::test_pairs - RuntimeWarning: divid...
+FAILED tests/gl3v_gibrid/test_queue708.py::test_visibility - RuntimeWarning: ...
+FAILED tests/gl3v_gibrid/test_queue708.py::test_zero - RuntimeWarning: divide...
+FAILED tests/gl3v_gibrid/test_queue708.py::test_cut - RuntimeWarning: divide ...
+FAILED tests/gl3v_gibrid/test_queue708.py::test_flow[2016] - RuntimeWarning: ...
+FAILED tests/gl3v_gibrid/test_queue708.py::test_flow[2018] - RuntimeWarning: ...
+6 failed in 0.93s
