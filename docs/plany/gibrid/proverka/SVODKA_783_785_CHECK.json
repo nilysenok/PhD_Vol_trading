@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "minima": [
+    {
+      "round": 783,
+      "year": "2016",
+      "h": "1",
+      "rule": "W_F",
+      "value": "0.2591342237606635",
+      "candidates": 3
+    },
+    {
+      "round": 783,
+      "year": "2016",
+      "h": "5",
+      "rule": "W_F",
+      "value": "0.285772812085146",
+      "candidates": 3
+    },
+    {
+      "round": 783,
+      "year": "2016",
+      "h": "22",
+      "rule": "U_F",
+      "value": "0.3048206845302354",
+      "candidates": 3
+    },
+    {
+      "round": 783,
+      "year": "2018",
+      "h": "1",
+      "rule": "U_F",
+      "value": "0.3886659213750659",
+      "candidates": 3
+    },
+    {
+      "round": 783,
+      "year": "2018",
+      "h": "5",
+      "rule": "W_F",
+      "value": "0.42917321552339566",
+      "candidates": 3
+    },
+    {
+      "round": 783,
+      "year": "2018",
+      "h": "22",
+      "rule": "W_F",
+      "value": "0.44113436844538817",
+      "candidates": 3
+    },
+    {
+      "round": 784,
+      "year": "2016",
+      "h": "1",
+      "rule": "W_Z",
+      "value": "0.25806868717850284",
+      "candidates": 9
+    },
+    {
+      "round": 784,
+      "year": "2016",
+      "h": "5",
+      "rule": "W_Z",
+      "value": "0.2835955772653369",
+      "candidates": 9
+    },
+    {
+      "round": 784,
+      "year": "2016",
+      "h": "22",
+      "rule": "W_Z",
+      "value": "0.30295523176737293",
+      "candidates": 9
+    },
+    {
+      "round": 784,
+      "year": "2018",
+      "h": "1",
+      "rule": "U_Z",
+      "value": "0.38589897735840273",
+      "candidates": 9
+    },
+    {
+      "round": 784,
+      "year": "2018",
+      "h": "5",
+      "rule": "U_Z",
+      "value": "0.4243374514491241",
+      "candidates": 9
+    },
+    {
+      "round": 784,
+      "year": "2018",
+      "h": "22",
+      "rule": "W_Z",
+      "value": "0.4305476061096786",
+      "candidates": 9
+    }
+  ],
+  "level_checks": [
+    [
+      "2016",
+      "1",
+      "pass"
+    ],
+    [
+      "2016",
+      "5",
+      "pass"
+    ],
+    [
+      "2016",
+      "22",
+      "pass"
+    ],
+    [
+      "2018",
+      "1",
+      "pass"
+    ],
+    [
+      "2018",
+      "5",
+      "pass"
+    ],
+    [
+      "2018",
+      "22",
+      "pass"
+    ]
+  ],
+  "links": 10,
+  "table_widths": [
+    49,
+    50
+  ],
+  "early_added": 3078,
+  "numbers_added": 9234,
+  "cumulative": 198518,
+  "sha256": {
+    "OTCHET_krugi_780_782.md": "684c6d410a7c8f8fb67fa33e307db46407f653f1f9431c288bd5ec6cb985c388",
+    "OTCHET_krugi_783_785.md": "9c82b5e47aeeeb4fe844740fb7bccd915b48f01eea2d86a04c131df67b500eb8",
+    "SVODKA_588_590.md": "102bc60d16c5191680791868629ae565d3fe649df86bbc08ff6a37a98100d1b3",
+    "deep_785/TESTS.txt": "2081c900c2e4859301f2b088b4f077899ac07ac889b57fd28b5808eda466e97b",
+    "g006/knowledge/MAP.md": "6d6cbeed1127fdf48a927c867ea3ef33f7867e12e5b8a72f23f2104592313b93",
+    "g006/knowledge/MECHANISMS.csv": "69b281bc01b2a64c1a9377db47734685c767acd2fdadf4651405cee120ec8bb8",
+    "proverka/VERDIKT_783.md": "a183bd17f569edc3ebd52700a254437e09baf7f8704e9ad1ed1cc5fd14abe1d4",
+    "proverka/VERDIKT_784.md": "f39ca7fa9fefbba899e3ce8b39b148027c8eacd2c588b752d0a449dab04dc38f",
+    "proverka/VERDIKT_785.md": "7971a46ba821e96cedb2f19e803c3b372d6ca3b5b36566c8eb684f0eedffc60c",
+    "proverka/decision783.csv": "bd50093752b5876b6e42ffa126ee30f2ed36e4085702bcff0193b155ffcafc2b",
+    "proverka/decision784.csv": "eabcd7411d1e9bb8e8998a1e63a9d0f4f252aa9e469f1b61840786395aabda84",
+    "proverka/gate785.csv": "11d23acb6ba837a3780ff6228ab23e750a999009b44b9b86d8b6a4334db4b6c2",
+    "proverka/ledger783.csv": "ee589b5ca63b23a8f9d96c9d6e3a50598f2914181464cc8bd812571c10a8283f",
+    "proverka/ledger784.csv": "010293de4039fca1eb4f7d4417a00c0dacc397cdbb30cefdb1c513efbd328744",
+    "proverka/summary785.csv": "b1982a3b21103c2fb7302e459c6168cf7dc9dabb2c8048edd6a1893dc6b0fc02"
+  }
+}
