@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-15T06:50:54.125+00:00",
+  "volume": 80,
+  "first": 1,
+  "last": 251,
+  "sha256": {
+    "plan.tsv": "2682bebbf36cb62aa6474bc7fd7a685813e45baaa4ab39febd96a4b1b2ec8572",
+    "pilot.py": "4f434eba5b541a7177ec125235e4550d14eb7de952ab3e23a5466b3571ea6d43",
+    "tests.py": "26d45b526fb61ef7e97941aeb009cecc0c9b739b490c6852f5d6b092be6be9a4",
+    "tests.log": "d0f496863ae6ae02b28c830b1508ed60dddf5b9f5a14b27e491206eb3c0c60b2",
+    "../S30_A_CARD.md": "12b6c020a9ff4454779d6057fd2850c7afcd8261de074da579bae7fb6cbf2f81",
+    "../S30_PILOT_PRE.md": "6c22f20cfeec002f15793028d0c6eb8c92fefc7aaa917eb40f398f17a679e324"
+  }
+}

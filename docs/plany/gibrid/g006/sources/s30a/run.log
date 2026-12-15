@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a/pilot.py", line 265, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a/pilot.py", line 236, in main
+    b=fetch(i,d,k,path)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a/pilot.py", line 74, in fetch
+    accepted(r.status,mime,k)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/sources/s30a/pilot.py", line 62, in accepted
+    raise ValueError(f'STOP status={code} MIME={mime}')
+ValueError: STOP status=302 MIME=
