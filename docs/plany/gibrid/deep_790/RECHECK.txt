@@ -1,0 +1,5 @@
+........                                                                 [100%]
+8 passed in 1.78s
+detail 4590 dffee8b3a98431e7bec8db6877c1b0c44e1aa8d9bfc467c3c558344eb3cded2a
+summary 270 ab2300ad9800d909581bbaced73f42bdb4dc5342ca57d4086e4c8ef1ead015bd
+gate 30 d4f8ae4b15aff3d41a1659f01231a88ce5a269783b6f0c4c2750ea0f5ceaec5b

@@ -1,0 +1,13 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_normalization ______________________________
+
+    def test_normalization():
+        rows=[r.target((1,0,10,1,1),2.,2.,3),r.target((2,0,2,2,10),3.,2.,4)]
+>       assert r.pairs(rows,0)[1]>0>r.pairs(rows,1)[1]
+E       assert 0 > 29920000000000000000000000000000
+
+tests/gl3v_gibrid/test_queue790.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue790.py::test_normalization - assert 0 > 29...
+1 failed, 3 passed in 1.59s
