@@ -1,0 +1,68 @@
+TEST705_0.txt: OK
+THEORY705.md: OK
+audit705.py: OK
+core705.py: OK
+pre705.py: OK
+test705.py: OK
+SYNTH704.txt: OK
+PRE704_0.txt: OK
+support704.csv: OK
+gate704.csv: OK
+STOP704.md: OK
+TEST704_0.txt: OK
+TEST704_1.txt: OK
+THEORY704.md: OK
+WHY704.txt: OK
+core704.py: OK
+pre704.initial: OK
+pre704.py: OK
+test704.initial: OK
+test704.py: OK
+PASS XP 54 codes 306
+PASS 918+6 K707 STOP
+STOP704.md: OK
+TEST704_0.txt: OK
+TEST704_1.txt: OK
+THEORY704.md: OK
+WHY704.txt: OK
+core704.py: OK
+pre704.initial: OK
+pre704.py: OK
+test704.initial: OK
+test704.py: OK
+{'branch': 'full', 'block': '2015Q1'} 0
+{'branch': 'full', 'block': '2015Q2'} 1173
+{'branch': 'full', 'block': '2015Q3'} 1173
+{'branch': 'full', 'block': '2015Q4'} 1173
+{'branch': 'full', 'block': '2016'} 1173
+{'branch': 'T2019', 'block': '2015Q1'} 0
+{'branch': 'T2019', 'block': '2015Q2'} 1173
+{'branch': 'T2019', 'block': '2015Q3'} 1173
+{'branch': 'T2019', 'block': '2015Q4'} 1173
+{'branch': 'T2019', 'block': '2016Q1'} 1173
+{'branch': 'T2019', 'block': '2016Q2'} 1173
+{'branch': 'T2019', 'block': '2016Q3'} 1173
+{'branch': 'T2019', 'block': '2016Q4'} 1173
+{'branch': 'T2019', 'block': '2017Q1'} 1173
+{'branch': 'T2019', 'block': '2017Q2'} 1173
+{'branch': 'T2019', 'block': '2017Q3'} 1173
+{'branch': 'T2019', 'block': '2017Q4'} 1173
+{'branch': 'T2019', 'block': '2018'} 1173
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre705.py", line 54, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre705.py", line 43, in main
+    for meta,days,ax,cut,snap,xp,x in slices():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre705.py", line 8, in slices
+    for branch,y,end,ax,days,xp,snap in old.restore():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre704.py", line 35, in restore
+    pd.testing.assert_frame_equal(pd.DataFrame(INPUT),frame('source'))
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 1242, in assert_frame_equal
+    raise_assert_detail(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 620, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame are different
+
+DataFrame shape mismatch
+[left]:  (68, 4)
+[right]: (34, 4)
