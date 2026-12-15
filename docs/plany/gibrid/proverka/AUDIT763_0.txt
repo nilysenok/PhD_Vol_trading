@@ -1,0 +1,17 @@
+SYNTH763.txt: OK
+RUN763_0.txt: OK
+annual763.csv: OK
+files763.csv: OK
+gate763.csv: OK
+geometry763.csv: OK
+support763.csv: OK
+daily763_2016.gz: OK
+daily763_2018.gz: OK
+files 2 PASS
+annual 136 PASS
+support 324 PASS
+geometry raw 0.0 0
+geometry rms 0.0 0
+geometry 216 PASS
+gate 18 PASS
+PASS
