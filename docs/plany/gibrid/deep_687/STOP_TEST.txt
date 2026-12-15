@@ -1,0 +1,50 @@
+.FFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+______________________________ test_projection[S] ______________________________
+tests/gl3v_gibrid/test_queue687.py:46: in test_projection
+    m.geometry({},r,w,list(range(17)),out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+______________________________ test_projection[V] ______________________________
+tests/gl3v_gibrid/test_queue687.py:46: in test_projection
+    m.geometry({},r,w,list(range(17)),out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+______________________________ test_projection[A] ______________________________
+tests/gl3v_gibrid/test_queue687.py:46: in test_projection
+    m.geometry({},r,w,list(range(17)),out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+______________________________ test_projection[K] ______________________________
+tests/gl3v_gibrid/test_queue687.py:46: in test_projection
+    m.geometry({},r,w,list(range(17)),out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+________________________________ test_constant _________________________________
+tests/gl3v_gibrid/test_queue687.py:61: in test_constant
+    m.geometry({},r,m.features(r,r),list(range(17)),out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+_________________________________ test_branch __________________________________
+tests/gl3v_gibrid/test_queue687.py:80: in test_branch
+    extra=execute(True)
+tests/gl3v_gibrid/test_queue687.py:76: in execute
+    m.branch('full',2016,panel if full else panel.drop(columns='rv'),archive,full,a)
+models_v2/gl3v/gibrid/queue687.py:160: in branch
+    geometry(key,rv[keep]/xp[keep],w[keep],names,out)
+models_v2/gl3v/gibrid/queue687.py:95: in geometry
+    value=r.reshape(-1,51)@L
+E   RuntimeWarning: divide by zero encountered in matmul
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue687.py::test_projection[S] - RuntimeWarnin...
+FAILED tests/gl3v_gibrid/test_queue687.py::test_projection[V] - RuntimeWarnin...
+FAILED tests/gl3v_gibrid/test_queue687.py::test_projection[A] - RuntimeWarnin...
+FAILED tests/gl3v_gibrid/test_queue687.py::test_projection[K] - RuntimeWarnin...
+FAILED tests/gl3v_gibrid/test_queue687.py::test_constant - RuntimeWarning: di...
+FAILED tests/gl3v_gibrid/test_queue687.py::test_branch - RuntimeWarning: divi...
+6 failed, 2 passed in 0.84s
