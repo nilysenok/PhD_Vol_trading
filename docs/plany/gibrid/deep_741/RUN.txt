@@ -1,0 +1,7 @@
+...........                                                              [100%]
+11 passed in 0.91s
+summary 54 63323aae1eeaebc2fe148afbea65a66fb5515a72aa01a0fc0b94f9e7e70d00ac
+spectrum 2436 e4feb8a3207e27c3dcf5fe7ed42f8b5d2f5a78fae6c854ceacdbf5d591c6ea4c
+special 2 24aaa311e26b4043bb4cb5621047357a3667ae356fbe1480a1923b13b2aa1e16
+axes 192 131a6b67906886f7e1a5b22546788366074ae54877d6eaedea7baa4b7eefca4b
+pairs 288 dc93ae39f8c1daf0d6c97e95eb1f12d9aedb5d8d57612ba48c6c770db0f55c6e
