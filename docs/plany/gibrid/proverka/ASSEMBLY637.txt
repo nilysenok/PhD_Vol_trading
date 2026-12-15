@@ -1,0 +1,1 @@
+Сборка заключения через python3 stdin. SyntaxError: Non-UTF-8 code starting with 0xd0 in file <stdin> on line 10, but no encoding declared. Опись до создания файла заключения сохранена как SHA637.initial.
