@@ -1,0 +1,35 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________________ test_mass ___________________________________
+
+    def test_mass():
+        y=np.array([0.,1.,4.,12.,1.e5])
+        x=proj.pieces(y,np.ones(5),np.ones(5))
+>       np.testing.assert_array_equal(x.sum(1)[:4],y[:4])
+
+tests/gl3v_gibrid/test_queue705.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([ 0.,  1.,  4., 12.]), array([ 0.,  1.,  4., 12.]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 1 / 4 (25%)
+E           Max absolute difference among violations: 2.22044605e-16
+E           Max relative difference among violations: 2.22044605e-16
+E            ACTUAL: array([ 0.,  1.,  4., 12.])
+E            DESIRED: array([ 0.,  1.,  4., 12.])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue705.py::test_mass - AssertionError: 
+1 failed, 6 passed in 4.65s
