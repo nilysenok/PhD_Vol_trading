@@ -1,0 +1,1 @@
+PASS /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka 378 8.996614932919381e-11 3.0839191695745006e-15
