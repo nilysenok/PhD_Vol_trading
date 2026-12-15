@@ -1,0 +1,5 @@
+......                                                                   [100%]
+6 passed in 1.05s
+full
+T2019
+K786 54 95cf760f62ca48379f1abdf8c8134fcf8e50fa7c7e6fa1ab9fa1231e19bed378
