@@ -1,0 +1,7 @@
+{
+  "tests": 20,
+  "status": "PASS",
+  "real_inventory_read": false,
+  "first_failure": "SYNTHETIC_01.txt",
+  "final_log": "SYNTHETIC_02.txt"
+}

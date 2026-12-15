@@ -1,0 +1,28 @@
+{
+  "status": "PASS_D_METADATA",
+  "own_freeze_verified": true,
+  "author_result_hashes_verified": [
+    "R20_D_SIX_FIELDS.csv",
+    "R20_D_IDENTIFIERS.csv",
+    "R20_D_REFERENCES.csv",
+    "R20_D_UNKNOWN.csv",
+    "R20_D_PROTOCOL.json",
+    "INITIAL_PROTOCOL.json"
+  ],
+  "projection_bytes_equal": true,
+  "identifiers_checked": 1053,
+  "references_checked": 122,
+  "unknown_references": 0,
+  "format_differences": [
+    "reference_id: own zero-based integers / author d0001…",
+    "absent amendment: own null / author none",
+    "success label: own confirmed_metadata / author metadata_only; both metadata only, actual SHA not_read",
+    "author separately exports git_mode and provenance_status; own verifies ordinary-file predicate"
+  ],
+  "discrepancies": [],
+  "author_code_read": false,
+  "document_contents_read": false,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "author_freeze_sha256": "d13f82600102a627ecf55fdd376dfb413e2d1d4b7dd7f0c43123226f4f87fc50"
+}

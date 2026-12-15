@@ -1,0 +1,17 @@
+{
+  "status": "FROZEN_BEFORE_COMPARISON",
+  "files": {
+    "R20_D_SIX_FIELDS.csv": "6355d7514cfc597290c6939da2e25e54e0a4a3b5a4eaa19a8fd508b48d88a8ab",
+    "R20_D_IDENTIFIERS.csv": "0a8c47a81327c8632d4afff1a26cf0456fa423d952892f79364eaee46585272c",
+    "R20_D_REFERENCES.csv": "1546237baf39bdcb0c5f051b1d9d0e9825a63c413dec1061125648a67710bb83",
+    "R20_D_UNKNOWN.csv": "411b1ea1e90df10fde17db9598d3bb92c23cf6e1c2865e1d5f86d0e6793036e1",
+    "R20_D_PROTOCOL.json": "873f41df46c43149b12b292b8d10a83879c6069b4eebc7483475dfcbe762f5a2",
+    "INITIAL_PROTOCOL.json": "ea436a3ad7ad2663b08603c168b33265319341fcc606c5efc5b5e3b85c07dead",
+    "SYNTHETIC_PASS.json": "0c1695daea2dbaaf5f6b675def9caf3a566bac9b1f28e1f469c5d31be5843351",
+    "projector.py": "c1e0bba416d75993b78636a6107cef33cef31273801a717c905fe1386c8581e9",
+    "metadata.py": "e92fbaeb389493a951421910b6bb30ec96dfeb0facea1dea8ed0c989df7b92f0",
+    "run.py": "3cf9aa5afe721ac5ccb35817b84cdf2053d3945bf3d9f2b856a7e4de4bbc60d5",
+    "test_projection.py": "d16eabac6f2a4d1b61e5c332783a9b91218d7da47722621b955fc09db76d5fa8",
+    "test_references.py": "d7de85136dce17152a6434071c39e63aac1df92b644a15745a75273aad9a2bea"
+  }
+}

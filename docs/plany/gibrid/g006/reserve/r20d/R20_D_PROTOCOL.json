@@ -1,0 +1,35 @@
+{
+  "status": "OWN_D_METADATA_FROZEN",
+  "commit_R0": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+  "path": "docs/plany/gibrid/g006/reserve/inventory.csv",
+  "whitelist": [
+    "n",
+    "pravilo",
+    "card",
+    "card_sha256",
+    "amendment",
+    "amendment_sha256"
+  ],
+  "roster_sha256": "3b3c79e8725cc5d755aa3e378917217aa6c78c07cc5c47d6d8a648bd4b73d3a7",
+  "six_field_projection_sha256": "6355d7514cfc597290c6939da2e25e54e0a4a3b5a4eaa19a8fd508b48d88a8ab",
+  "identifiers": 1053,
+  "duplicate_pairs": 0,
+  "references": 122,
+  "unknown_references": 0,
+  "reference_statuses": {
+    "metadata_only": 122
+  },
+  "git_presence": {
+    "ordinary_file": 122
+  },
+  "conflicting_references": 0,
+  "document_blobs_read": 0,
+  "actual_document_sha256_computed": 0,
+  "actual_sha256_status": "not_read",
+  "section_whitelist": [],
+  "section_status": "not_authorized",
+  "forecast_openings": 0,
+  "loss_openings": 0,
+  "relationship_search": false,
+  "scope": "metadata only; not a document-content SHA check or semantic audit"
+}

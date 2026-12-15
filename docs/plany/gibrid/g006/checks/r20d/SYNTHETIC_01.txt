@@ -1,0 +1,40 @@
+test_absence_preserves_identifier (test_d.Tests) ... ok
+test_all_roster_and_order (test_d.Tests) ... ok
+test_bad_integer (test_d.Tests) ... ok
+test_bad_names_not_normalized (test_d.Tests) ... ok
+test_conflict_and_stable_id (test_d.Tests) ... ok
+test_conflicting_duplicate_stop (test_d.Tests) ... ok
+test_coverage (test_d.Tests) ... ok
+test_empty_and_bad_sha (test_d.Tests) ... FAIL
+test_header_stop (test_d.Tests) ... ok
+test_identical_duplicate (test_d.Tests) ... ok
+test_metadata_only (test_d.Tests) ... ok
+test_paths (test_d.Tests) ... ok
+test_presence (test_d.Tests) ... ok
+test_quoted_unicode_newline (test_d.Tests) ... ok
+test_six_fields_only (test_d.Tests) ... ok
+test_synthetic_future_mask (test_d.Tests) ... ok
+test_unknowns_not_opened (test_d.Tests) ... ok
+
+======================================================================
+FAIL: test_empty_and_bad_sha (test_d.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r20d/test_d.py", line 66, in test_empty_and_bad_sha
+    self.assertEqual([r['reference_status'] for r in refs],['missing_card_reference','incomplete_amendment_reference','unknown_expected_sha'])
+AssertionError: Lists differ: ['mis[18 chars]e', 'conflicting_declared_version', 'conflicti[16 chars]ion'] != ['mis[18 chars]e', 'incomplete_amendment_reference', 'unknown_expected_sha']
+
+First differing element 1:
+'conflicting_declared_version'
+'incomplete_amendment_reference'
+
+  ['missing_card_reference',
+-  'conflicting_declared_version',
+-  'conflicting_declared_version']
++  'incomplete_amendment_reference',
++  'unknown_expected_sha']
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.070s
+
+FAILED (failures=1)

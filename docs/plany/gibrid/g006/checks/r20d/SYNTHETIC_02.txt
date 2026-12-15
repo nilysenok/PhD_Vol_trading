@@ -1,0 +1,25 @@
+test_absence_preserves_identifier (test_d.Tests) ... ok
+test_all_roster_and_order (test_d.Tests) ... ok
+test_bad_integer (test_d.Tests) ... ok
+test_bad_names_not_normalized (test_d.Tests) ... ok
+test_conflict_and_stable_id (test_d.Tests) ... ok
+test_conflicting_duplicate_stop (test_d.Tests) ... ok
+test_coverage (test_d.Tests) ... ok
+test_discarded_multiline (test_d.Tests) ... ok
+test_empty_and_bad_sha (test_d.Tests) ... ok
+test_header_stop (test_d.Tests) ... ok
+test_identical_duplicate (test_d.Tests) ... ok
+test_malformed_csv (test_d.Tests) ... ok
+test_metadata_only (test_d.Tests) ... ok
+test_other_commit_is_not_resolved (test_d.Tests) ... ok
+test_paths (test_d.Tests) ... ok
+test_presence (test_d.Tests) ... ok
+test_quoted_unicode_newline (test_d.Tests) ... ok
+test_six_fields_only (test_d.Tests) ... ok
+test_synthetic_future_mask (test_d.Tests) ... ok
+test_unknowns_not_opened (test_d.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.072s
+
+OK
