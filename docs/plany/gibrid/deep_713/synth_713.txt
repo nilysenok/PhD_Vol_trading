@@ -1,0 +1,110 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue713.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen713.py:96: in branch
+    scores(dict(branch=tag,block=str(b)),str(b)==str(yr),names,s,sub,side,h,base,prices,buffer,out)
+models_v2/gl3v/gibrid/screen713.py:35: in scores
+    stats['decomposition']=list(g.split(y,forecasts))
+models_v2/gl3v/gibrid/queue713.py:19: in split
+    for row in reciprocal(y,dict(XP=pred['XP'],**{s:pred[r] for s,r in keys.items()})):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = array([[0.7628347 , 1.29089341, 1.17176989, ..., 0.59688771, 1.33806807,
+        0.93680414],
+       [1.16205432, 0.82...27,
+        1.22583675],
+       [       nan,        nan,        nan, ...,        nan,        nan,
+               nan]])
+pred = {'AR': array([[1.19911607, 1.44510139, 0.99236876, ..., 1.17205232, 0.81884748,
+        0.79219611],
+       [0.7772006...9,
+        1.3410963 ],
+       [1.07379045, 0.71989029, 1.02201525, ..., 0.96954015, 1.11874043,
+        0.89648496]])}
+
+    def split(y,pred):
+        ok = y>0.
+        r = np.where(ok,y/pred['XP'],0.)
+        def average(z):
+            return np.sum(np.where(ok,z,0.),axis=0)/ok.sum(axis=0)
+        ri = average(r)
+        for k in CHANNELS:
+            rule = k+'R'
+>           b = pred['XP']/pred[rule]-1.
+E           KeyError: 'HR'
+
+models_v2/gl3v/gibrid/queue639.py:141: KeyError
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue713.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen713.py:96: in branch
+    scores(dict(branch=tag,block=str(b)),str(b)==str(yr),names,s,sub,side,h,base,prices,buffer,out)
+models_v2/gl3v/gibrid/screen713.py:35: in scores
+    stats['decomposition']=list(g.split(y,forecasts))
+models_v2/gl3v/gibrid/queue713.py:19: in split
+    for row in reciprocal(y,dict(XP=pred['XP'],**{s:pred[r] for s,r in keys.items()})):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = array([[0.7628347 , 1.27088184, 1.43862539, ..., 1.23618952, 1.16774151,
+        1.12976716],
+       [1.16205432, 1.36...62,
+        0.64897585],
+       [       nan,        nan,        nan, ...,        nan,        nan,
+               nan]])
+pred = {'AR': array([[1.19911607, 1.44510139, 0.99236876, ..., 1.17205232, 0.81884748,
+        0.79219611],
+       [0.7772006...9,
+        1.3410963 ],
+       [1.07379045, 0.71989029, 1.02201525, ..., 0.96954015, 1.11874043,
+        0.89648496]])}
+
+    def split(y,pred):
+        ok = y>0.
+        r = np.where(ok,y/pred['XP'],0.)
+        def average(z):
+            return np.sum(np.where(ok,z,0.),axis=0)/ok.sum(axis=0)
+        ri = average(r)
+        for k in CHANNELS:
+            rule = k+'R'
+>           b = pred['XP']/pred[rule]-1.
+E           KeyError: 'HR'
+
+models_v2/gl3v/gibrid/queue639.py:141: KeyError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue713.py::test_flow[2016] - KeyError: 'HR'
+FAILED tests/gl3v_gibrid/test_queue713.py::test_flow[2018] - KeyError: 'HR'
+2 failed, 4 passed in 1.06s
