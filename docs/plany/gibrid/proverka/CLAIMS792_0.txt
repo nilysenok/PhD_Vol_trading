@@ -1,0 +1,93 @@
+SYNTH792.txt: OK
+RUN792_0.txt: OK
+detail792.csv: OK
+gate792.csv: OK
+summary792.csv: OK
+918 605 605
+162 50 50
+branch block  h channel    n  vertices  possible  strict  pos  neg  ready  personal  certified      distance           gap
+  full  2016  1       S 4133        13         1       1    5   12     17        14         14 3.33640909216 24.9117571496
+  full  2016  1       I 4133       188         0       0    0    0     17        14         14             0             0
+  full  2016  1       P 4165        13         0       0    0    0     17        14         14             0             0
+  full  2016  5       S 3861        10         1       1    2   15     17        14         14 1.79082892918 21.0976483829
+  full  2016  5       I 3861       184         0       0    0    0     17        14         14             0             0
+  full  2016  5       P 3893        15         0       0    0    0     17        14         14             0             0
+  full  2016 22       S 2705        11         0       0    0    0     17        15         15             0             0
+  full  2016 22       I 2705       182         0       0    0    0     17        15         15             0             0
+  full  2016 22       P 2737        15         0       0    0    0     17        15         15             0             0
+            possible  strict  pos  neg  personal        gap
+channel h                                                  
+I       1          0       0    0    0        14   0.000000
+        5          0       0    0    0        14   0.000000
+        22         0       0    0    0        15   0.000000
+P       1          0       0    0    0        14   0.000000
+        5          0       0    0    0        14   0.000000
+        22         0       0    0    0        15   0.000000
+S       1          4       4    6   16        14  24.911757
+        5          4       4    6   15        14  21.097648
+        22         3       3    5   13        15  22.549576
+ticker
+AFLT     6
+ALRS     5
+HYDR     9
+IRAO     6
+LKOH     9
+LSRG     9
+MGNT     9
+MOEX     9
+MTLR     8
+MTSS     7
+NVTK    10
+OGKB    11
+PHOR     5
+RTKM     7
+SBER     7
+TATN     8
+VTBR     9
+Name: strict, dtype: int64
+branch  block  h ticker  n  vertices num den  possible  strict  distance
+  full 2015Q2  5   IRAO  0         1   0   1         0       0       0.0
+  full 2015Q2 22   IRAO  0         1   0   1         0       0       0.0
+branch block  h channel     n  vertices  possible  strict  pos  neg  ready  personal  certified      distance           gap
+ T2019  2018  1       S 12565        13         1       1   11    6     17        16         16 61.8931634821 2165.87577619
+ T2019  2018  1       I 12565       191         1       1   13    4     17        16         16 30.1411794308  846.47642092
+ T2019  2018  1       P 12597        16         0       0    0    0     17        16         16             0             0
+ T2019  2018  5       S 11749        13         1       1    6   11     17        15         15 5.93392162906 184.449907275
+ T2019  2018  5       I 11749       202         0       0    0    0     17        15         15             0             0
+ T2019  2018  5       P 11781        19         0       0    0    0     17        15         15             0             0
+ T2019  2018 22       S  8281        11         1       1   10    7     17        15         15  15.648766191 360.646871746
+ T2019  2018 22       I  8281       199         0       0    0    0     17        15         15             0             0
+ T2019  2018 22       P  8313        15         0       0    0    0     17        15         15             0             0
+            possible  strict  pos  neg  personal          gap
+channel h                                                    
+I       1          5       5   13    8        16   846.476421
+        5          0       0    0    0        16     0.000000
+        22         0       0    0    0        15     0.000000
+P       1          0       0    0    0        16     0.000000
+        5          0       0    0    0        16     0.000000
+        22         0       0    0    0        15     0.000000
+S       1         12      12   11   16        16  2165.875776
+        5         12      12    7   15        16   393.897011
+        22        10      10   10   13        15   360.646872
+ticker
+AFLT    25
+ALRS    26
+HYDR    27
+IRAO    29
+LKOH    25
+LSRG    26
+MGNT    33
+MOEX    25
+MTLR    30
+MTSS    24
+NVTK    30
+OGKB    35
+PHOR    20
+RTKM    28
+SBER    31
+TATN    27
+VTBR    30
+Name: strict, dtype: int64
+branch  block  h ticker  n  vertices num den  possible  strict  distance
+ T2019 2015Q2  5   IRAO  0         1   0   1         0       0       0.0
+ T2019 2015Q2 22   IRAO  0         1   0   1         0       0       0.0
