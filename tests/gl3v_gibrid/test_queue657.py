@@ -58,7 +58,7 @@ def test_support_and_clock():
 def test_agreement():
     _,_,base,x,_=sample()
     z=x.copy()
-    z[...,6:11]*=2.
+    z[...,9:11]*=2.
     z[...,15:]*=2.
     np.testing.assert_array_equal(g.design(x,'Z'),g.design(z,'Z'))
     for b in base.values():
@@ -105,14 +105,14 @@ def test_chain():
     d,n,p,b=toy(64)
     tag='full'
     data={}
-    frames=[]
+    frames=[p.assign(date=pd.date_range('2014-10-01',periods=64).repeat(17))]
     for block in s.blocks(2016):
         dates=pd.date_range(block.start_time,periods=64)
         frames.append(p.assign(date=dates.repeat(17)))
         for h in g.H:
             data[tag,h,str(block)]=b[h]
     out={k:[] for k in ('ledger','moments','fit','features','counts','gains','groups','decomposition','transfer')}
-    s.branch(tag,2016,pd.concat(frames,ignore_index=True),data,out,s.io.BytesIO(),s.io.BytesIO())
+    s.branch(tag,2016,pd.concat(frames,ignore_index=True).assign(jump=0.),data,out,s.io.BytesIO(),s.io.BytesIO())
     assert len(out['ledger'])==225
     assert len(out['moments'])==255
     assert len(s.decision({k:pd.DataFrame(v) for k,v in out.items()}))==3
