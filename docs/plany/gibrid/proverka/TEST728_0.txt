@@ -1,0 +1,19 @@
+test_empty (__main__.Fresh) ... FAIL
+test_gamma (__main__.Fresh) ... ok
+test_moments (__main__.Fresh) ... ok
+test_zero (__main__.Fresh) ... ok
+
+======================================================================
+FAIL: test_empty (__main__.Fresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test728.py", line 53, in test_empty
+    alt=prior(sub,days[[t]],q,v,init)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core728.py", line 20, in prior
+    assert start[i]==j
+AssertionError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.043s
+
+FAILED (failures=1)

@@ -1,0 +1,9 @@
+test_empty (__main__.Fresh) ... ok
+test_gamma (__main__.Fresh) ... ok
+test_moments (__main__.Fresh) ... ok
+test_zero (__main__.Fresh) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.816s
+
+OK

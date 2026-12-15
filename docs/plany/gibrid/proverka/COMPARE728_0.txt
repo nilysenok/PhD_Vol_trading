@@ -1,0 +1,62 @@
+exit 0 length 8625120 digest 7db8eaf870d83e820634165c42f7e3e3f1e6ef94d3f201b9d45f63bbad24bd0f
+all SHA before comparison PASS 8625120
+SYNTH728.txt: OK
+PRE728_0.txt: OK
+gate728.csv: OK
+replay728.csv: OK
+support728.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+gamma 1.7260755062241915 error -2.220446049250313e-16
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+logerr 1.509903313490213e-14
+prediction 756 1078140 3.8163916471489756e-17 3.7844405951062686e-08 errors 0 {'B': 0.0, 'XP': 0.0, 'T': 0.0, 'P': 0.0, 'OR': 0.0, 'L1': np.float64(1.0408340855860843e-17), 'M1': np.float64(1.734723475976807e-17), 'P1': np.float64(1.1275702593849246e-17), 'N1': np.float64(1.474514954580286e-17), 'E1': np.float64(2.6020852139652106e-17), 'G1': np.float64(3.8163916471489756e-17), 'M2': np.float64(1.0408340855860843e-17), 'P2': np.float64(1.3010426069826053e-17), 'Z0': np.float64(1.0408340855860843e-17)}
+ledger loss 756 max 3.3306690738754696e-16 fail 0
+ledger rmse 756 max 4.336808689942018e-19 fail 0
+ledger mae 756 max 3.2526065174565133e-19 fail 0
+ledger rows 756 fields 4536 cumulative errors 0
+dates maximum 162 max 6.808789643208968e-17 fail 0
+dates minimum 162 max 5.854691731421724e-17 fail 0
+dates without 162 max 3.3480163086352377e-16 fail 0
+dates rows 162 fields 1296 cumulative errors 0
+params C 918 max 1.3877787807814457e-16 fail 0
+params V 918 max 1.6653345369377348e-16 fail 0
+params res 918 max 2.9698465908722937e-15 fail 0
+params post 918 max 9.71445146547012e-17 fail 0
+params peak 918 max 6.661338147750939e-16 fail 0
+params L1 918 max 1.942890293094024e-16 fail 0
+params L1max 918 max 7.771561172376096e-16 fail 0
+params M1 918 max 2.7755575615628914e-16 fail 0
+params M1max 918 max 1.7763568394002505e-15 fail 0
+params P1 918 max 1.8041124150158794e-16 fail 0
+params P1max 918 max 7.105427357601002e-15 fail 0
+params Mdiff 918 max 1.7989624546965732e-16 fail 0
+params Pdiff 918 max 5.1159942981212486e-17 fail 0
+params rows 918 fields 13770 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 112
+groups dq 2576 max 1.0408340855860843e-16 fail 0
+groups rows 2576 fields 5152 cumulative errors 0
+gains gain 756 max 3.3219954564955856e-16 fail 0
+gains linear 756 max 9.853229343548264e-16 fail 0
+gains logpart 756 max 6.522560269672795e-16 fail 0
+gains pos 756 max 3.5561831257524545e-16 fail 0
+gains neg 756 max 2.5847379792054426e-16 fail 0
+gains best_s 756 max 7.112366251504909e-17 fail 0
+gains best_v 756 max 7.112366251504909e-17 fail 0
+gains cost 756 max 1.1882855810441129e-16 fail 0
+gains rows 756 fields 7560 cumulative errors 0
+decomposition level 162 max 2.1423834928313568e-16 fail 0
+decomposition sorting 162 max 1.251169307048272e-16 fail 0
+decomposition cost 162 max 1.431146867680866e-17 fail 0
+decomposition between 162 max 1.716563089587675e-16 fail 0
+decomposition within 162 max 9.86623976961809e-17 fail 0
+decomposition gain 162 max 3.2786273695961654e-16 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 8262 fields 16524 cumulative errors 0
+PASS

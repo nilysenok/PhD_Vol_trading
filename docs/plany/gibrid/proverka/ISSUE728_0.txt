@@ -1,0 +1,18 @@
+SYNTH728.txt: OK
+PRE728_0.txt: OK
+gate728.csv: OK
+replay728.csv: OK
+support728.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+gamma 1.7260755062241915 error -2.220446049250313e-16
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+E    1.776357e-15
+G    3.552714e-15
+dtype: float64
+PASS 756 918 8262
