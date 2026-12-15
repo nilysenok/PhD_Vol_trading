@@ -1,0 +1,9 @@
+SYNTH782B.txt: OK
+RUN782_1.txt: OK
+gate782.csv: OK
+main782.csv: OK
+names782.csv: OK
+main 540 PASS
+names 4590 PASS
+gate 60 PASS
+PASS

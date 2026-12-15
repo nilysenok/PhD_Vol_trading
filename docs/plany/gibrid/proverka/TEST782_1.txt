@@ -1,0 +1,15 @@
+test_clock (test780.Test) ... ok
+test_parts (test780.Test) ... ok
+test_ties (test780.Test) ... ok
+test_both (test781.Test) ... ok
+test_delete (test781.Test) ... ok
+test_short (test781.Test) ... ok
+test_time (test781.Test) ... ok
+test_enumerate (test782.Test) ... ok
+test_expectation (test782.Test) ... ok
+test_values (test782.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.034s
+
+OK

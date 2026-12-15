@@ -1,0 +1,54 @@
+core782.py: OK
+run782.py: OK
+test782.py: OK
+TEST782_0.txt: OK
+THEORY782.md: OK
+core780.py: OK
+run780.py: OK
+core781.py: OK
+../kartochki/K785_krug782.md: OK
+SYNTH780.txt: OK
+RUN780_0.txt: OK
+clock780.csv: OK
+gate780.csv: OK
+moment780.csv: OK
+SYNTH781.txt: OK
+RUN781_0.txt: OK
+gate781.csv: OK
+main781.csv: OK
+names781.csv: OK
+core780.py: OK
+run780.py: OK
+test780.py: OK
+TEST780_0.txt: OK
+THEORY780.md: OK
+core777.py: OK
+run777.py: OK
+../kartochki/K783_krug780.md: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run782.py", line 61, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run782.py", line 50, in run
+    for tag,a,e,d,t,sums in inputs():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run782.py", line 46, in inputs
+    e[j]=response(x[u[j],np.arange(17)],x[d[j]+1],Y[v],z[j])
+TypeError: unhashable type: 'numpy.ndarray'
