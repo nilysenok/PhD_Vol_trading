@@ -1,0 +1,16 @@
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+________________________________ test_rotation _________________________________
+
+    def test_rotation():
+>       assert list(r.overlaps([1]))==[(0,0,2)]
+E       assert [(0, 0, 1), (0, 0, 1)] == [(0, 0, 2)]
+E         
+E         At index 0 diff: (0, 0, 1) != (0, 0, 2)
+E         Left contains one more item: (0, 0, 1)
+E         Use -v to get more diff
+
+tests/gl3v_gibrid/test_queue776.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue776.py::test_rotation - assert [(0, 0, 1),...
+1 failed, 4 passed in 1.06s
