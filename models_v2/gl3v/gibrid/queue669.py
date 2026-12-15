@@ -116,7 +116,7 @@ class Filter:
         if not (w>0.).all() or not (abs(w.sum(axis=1)-1.)<1.e-12).all():
             raise ValueError('weights')
         delta=((1.+self.k)/(2.+self.n))*((1.+self.t)/(1.+self.k))-.5
-        raw=((w[:4]*delta)[None,:,:]*survival(age,H[:,None])[:,None,:]).sum(axis=2)
+        raw=((w[None,:4,:]*survival(age,H[:,None])[:,None,:])*delta).sum(axis=2)
         R=raw[:,1:]
         L=np.broadcast_to(raw[:,:1],R.shape)
         E=exposure*(L+.5)-.5
