@@ -1,0 +1,20 @@
+('T2019', '2015Q1') session ages {2: 47}
+('T2019', '2015Q2') session ages {2: 59}
+('T2019', '2015Q3') session ages {2: 64}
+('T2019', '2015Q4') session ages {2: 62}
+('T2019', '2016Q1') session ages {2: 59}
+('T2019', '2016Q2') session ages {2: 59}
+('T2019', '2016Q3') session ages {2: 64}
+('T2019', '2016Q4') session ages {2: 62}
+('T2019', '2017Q1') session ages {2: 60}
+('T2019', '2017Q2') session ages {2: 59}
+('T2019', '2017Q3') session ages {2: 63}
+('T2019', '2017Q4') session ages {2: 62}
+('T2019', '2018') session ages {2: 252}
+('full', '2015Q1') session ages {2: 47}
+('full', '2015Q2') session ages {2: 59}
+('full', '2015Q3') session ages {2: 64}
+('full', '2015Q4') session ages {2: 62}
+('full', '2016') session ages {2: 250}
+varied v 0
+PASS

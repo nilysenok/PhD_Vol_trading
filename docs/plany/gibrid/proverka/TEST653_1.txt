@@ -1,0 +1,46 @@
+test_chain (__main__.Cohorts) ... ok
+test_future (__main__.Cohorts) ... ok
+test_gap (__main__.Cohorts) ... ok
+test_names (__main__.Cohorts) ... ok
+test_ratio (__main__.Cohorts) ... ok
+test_zero (__main__.Cohorts) ... ok
+test_chain (test650.Flow) ... ok
+test_clocks (test650.Flow) ... ok
+test_direct (test650.Flow) ... ok
+test_integral (test650.Flow) ... ok
+test_swap (test650.Flow) ... ok
+test_two (test650.Flow) ... ok
+test_weak (test650.Flow) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_axis (test648.Tetrad) ... ok
+test_chain (test648.Tetrad) ... ok
+test_factor (test648.Tetrad) ... ok
+test_future (test648.Tetrad) ... ok
+test_loop (test648.Tetrad) ... ok
+test_profile (test648.Tetrad) ... ok
+test_proportional (test648.Tetrad) ... ok
+test_chain (test652.Timed) ... ok
+test_direct (test652.Timed) ... ok
+test_rename (test652.Timed) ... ok
+test_return (test652.Timed) ... ok
+test_timing (test652.Timed) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 3.315s
+
+OK
