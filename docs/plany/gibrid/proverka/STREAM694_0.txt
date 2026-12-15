@@ -1,0 +1,33 @@
+...........                                                              [100%]
+11 passed in 7.65s
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      S     0  False     10   False
+1   T2019   1      V     0  False      9   False
+2   T2019   1      A     1  False     10   False
+3   T2019   5      S     0  False     11   False
+4   T2019   5      V     0  False     11   False
+5   T2019   5      A     0   True     11   False
+6   T2019  22      S     0  False     10   False
+7   T2019  22      V     0  False     11   False
+8   T2019  22      A     0  False     11   False
+9    full   1      S     0  False     11   False
+10   full   1      V     0  False     11   False
+11   full   1      A     0  False     11   False
+12   full   5      S     0  False     10   False
+13   full   5      V     0  False      9   False
+14   full   5      A     0  False      9   False
+15   full  22      S     0  False     10   False
+16   full  22      V     0  False     10   False
+17   full  22      A     0  False     10   False
+storage.txt 80 e753431e75ba2899dfbc611385ce7c6f88e808c77bd287c900f7b548b5c74982
+support.csv 457213 a2a4a91440fa460accbc5820a46ee74196ad4f9e5e7ebb3f38749e6212c453a4
+gate.csv 38055 5d6864eb7d2d85c0d392b992ad0b742aab5257076343e2411428c25713729ac5
+coeff.csv 5412981 3ff38674339c27b79534576d93a5d5bf7512c39d998b3bc2940589ebc9a71c2f
+fit.csv 91926 4b96c3dc49ff1d6c13cfa0bec24f7d74cd1db6f969b0c68369a5de6634240411
+ledger.csv 219355 f5968f116a1a0dd7cd8a9ef5815c5f85d14a138c4e032215dff87e961a8eba4c
+groups.csv 256026 e876d989ec32f16a2993ed02d4e1ec498a472153b2b5bab68b36ddbe3e4dbb53
+counts.csv 593846 7984fa1c875784ab3a5e8b07ebc99b5aa703079cfd4540936ddf16ef744d7a8b
+gains.csv 30995 b20f3e4fdc06032babe2b2eb423d6175554264dd94e91ef8fbeaa68640565567
+decomposition.csv 32973 5b9e6422cbd9282029c9d1f976063a58d0e95f593eb9172770a73e6ac6e9a5ad
+decision.csv 519 29e0432e136ba1ac5269ccb659eff53108b8c1096eefc06c2db76b7d2850b6a6
+distance_B.csv 22543 a869ed9fcae6cadcee2e1c131240f97d1281bd5f11b551f1ff15e5cf2528f20e

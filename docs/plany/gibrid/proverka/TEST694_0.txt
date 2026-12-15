@@ -1,0 +1,23 @@
+test_both (__main__.Synthetic) ... FAIL
+test_caps (__main__.Synthetic) ... ok
+test_gate (__main__.Synthetic) ... ok
+test_parts (__main__.Synthetic) ... ok
+test_robust (__main__.Synthetic) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+======================================================================
+FAIL: test_both (__main__.Synthetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test694.py", line 97, in test_both
+    if not ok.any():assert (f[:,:,j]==base[:,:,:1]).all()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.722s
+
+FAILED (failures=1)

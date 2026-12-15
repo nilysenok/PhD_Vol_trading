@@ -1,0 +1,1 @@
+PASS R=E=L full inputs, different E after omission

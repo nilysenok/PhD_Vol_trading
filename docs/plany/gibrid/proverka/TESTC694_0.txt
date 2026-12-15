@@ -1,0 +1,28 @@
+test_archive (__main__.Fortran) ... ERROR
+test_both (testA694.Synthetic) ... ok
+test_caps (testA694.Synthetic) ... ok
+test_cold_group (testA694.Synthetic) ... ok
+test_e_inputs (testA694.Synthetic) ... ok
+test_gate (testA694.Synthetic) ... ok
+test_parts (testA694.Synthetic) ... ok
+test_robust (testA694.Synthetic) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+======================================================================
+ERROR: test_archive (__main__.Fortran)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/testC694.py", line 12, in test_archive
+    y,c=issue(u,t,x)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/releaseC694.py", line 11, in issue
+    caps[:,:,:,k]=flags[:,:,:,k]
+ValueError: assignment destination is read-only
+
+----------------------------------------------------------------------
+Ran 13 tests in 10.991s
+
+FAILED (errors=1)

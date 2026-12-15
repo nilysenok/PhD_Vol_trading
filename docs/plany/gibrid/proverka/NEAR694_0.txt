@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/near694.py", line 8, in <module>
+    x=aggregate(W[ok,:,:,2])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 17, in aggregate
+    return np.stack([np.ones(w.shape[0]),w[:,:,1].mean(1),w[:,:,3].mean(1),(w[:,:,2]**2).mean(1)],axis=1)
+IndexError: index 3 is out of bounds for axis 2 with size 3

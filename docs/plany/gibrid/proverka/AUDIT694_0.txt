@@ -1,0 +1,76 @@
+PRE694_0.txt: OK
+STOP694.md: OK
+SYNTH694.txt: OK
+TEST694_0.txt: OK
+TEST694_1.txt: OK
+TEST694_2.txt: OK
+THEORY694.md: OK
+audit694.py: OK
+base694.py: OK
+coeff694.csv: OK
+compare694.py: OK
+core694.initial: OK
+core694.py: OK
+core694.second: OK
+coverage694.csv: OK
+dist694.csv: OK
+fit694.csv: OK
+gate694.csv: OK
+metrics694.py: OK
+release694.py: OK
+repeats694.py: OK
+review694.py: OK
+run694.initial: OK
+run694.py: OK
+run694.second: OK
+score694.py: OK
+source694.csv: OK
+support694.csv: OK
+test694.py: OK
+core694.py: OK
+test694.py: OK
+THEORY694.md: OK
+TEST694_2.txt: OK
+fit complete 2106 0 0 0
+fit residual 2106 1.4371086370889385e-14 0 0
+coeff b0 35802 1.0158540675320182e-14 0 0
+coeff bx 35802 2.3314683517128287e-15 0 0
+coeff bz 35802 1.609823385706477e-15 0 0
+coeff bu 35802 2.525757381022231e-15 0 0
+coeff t0 35802 8.9388373246556e-15 0 0
+coeff tx 35802 1.7208456881689926e-15 0 0
+coeff tz 35802 1.2212453270876722e-15 0 0
+coeff tu 35802 2.0816681711721685e-15 0 0
+gate g0 324 8.881784197001252e-16 0 0
+gate g1 324 2.0816681711721685e-16 0 0
+gate g2 324 1.5612511283791264e-16 0 0
+gate g3 324 8.348356728138384e-18 0 0
+gate residual 324 1.5710625397276333e-14 0 0
+support npositive 5508 0 0 0
+support ndates 5508 0 0 0
+support peak 5508 2.7755575615628914e-16 612 612
+support effective 5508 3.410605131648481e-13 612 612
+support rho 5508 2.1094237467877974e-15 0 0
+PASS
+distance 384 0.04568130451208585 min db 1.0925250103266393e-05
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit694.py", line 24, in <module>
+    np.testing.assert_allclose(a.maximum,b.maximum,atol=1.e-9,rtol=1.e-9)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-09, atol=1e-09
+
+Mismatched elements: 48 / 384 (12.5%)
+Max absolute difference among violations: 0.0456813
+Max relative difference among violations: 0.90904487
+ ACTUAL: array([2.986589e-02, 1.764277e-02, 6.791503e-03, 8.455923e-02,
+       5.565041e-05, 1.297291e-02, 1.035469e-02, 4.922645e-03,
+       9.882490e-03, 6.136911e-03, 2.792653e-02, 1.645796e-02,...
+ DESIRED: array([2.986589e-02, 1.764277e-02, 3.018423e-02, 8.455923e-02,
+       5.565041e-05, 1.297291e-02, 1.035469e-02, 4.922645e-03,
+       9.882490e-03, 6.136911e-03, 2.792653e-02, 1.645796e-02,...

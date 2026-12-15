@@ -1,0 +1,57 @@
+PRE694_0.txt: OK
+STOP694.md: OK
+SYNTH694.txt: OK
+TEST694_0.txt: OK
+TEST694_1.txt: OK
+TEST694_2.txt: OK
+THEORY694.md: OK
+audit694.py: OK
+base694.py: OK
+coeff694.csv: OK
+compare694.py: OK
+core694.initial: OK
+core694.py: OK
+core694.second: OK
+coverage694.csv: OK
+dist694.csv: OK
+fit694.csv: OK
+gate694.csv: OK
+metrics694.py: OK
+release694.py: OK
+repeats694.py: OK
+review694.py: OK
+run694.initial: OK
+run694.py: OK
+run694.second: OK
+score694.py: OK
+source694.csv: OK
+support694.csv: OK
+test694.py: OK
+SHA equal to K595 108
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+B and XP worst vs K595 0.0
+branch  h signal  wins  outer  names  passed
+ T2019  1      S     0  False     10   False
+ T2019  1      V     0  False      9   False
+ T2019  1      A     1  False     10   False
+ T2019  5      S     0  False     11   False
+ T2019  5      V     0  False     11   False
+ T2019  5      A     0   True     11   False
+ T2019 22      S     0  False     10   False
+ T2019 22      V     0  False     11   False
+ T2019 22      A     0  False     11   False
+  full  1      S     0  False     11   False
+  full  1      V     0  False     11   False
+  full  1      A     0  False     11   False
+  full  5      S     0  False     10   False
+  full  5      V     0  False      9   False
+  full  5      A     0  False      9   False
+  full 22      S     0  False     10   False
+  full 22      V     0  False     10   False
+  full 22      A     0  False     10   False
+PASS 1404 SHA, metrics and K595 controls

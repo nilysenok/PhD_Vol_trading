@@ -1,0 +1,28 @@
+T2019 [False, True, True, True, True, True, True, True, True, True, True, True, True] 12
+full [False, True, True, True, True] 4
+coverage byte-for-byte PASS 918
+{'branch': 'full', 'block': '2015Q1'} 0
+{'branch': 'full', 'block': '2015Q2'} 27
+{'branch': 'full', 'block': '2015Q3'} 88
+{'branch': 'full', 'block': '2015Q4'} 154
+{'branch': 'full', 'block': '2016'} 218
+{'branch': 'T2019', 'block': '2015Q1'} 0
+{'branch': 'T2019', 'block': '2015Q2'} 27
+{'branch': 'T2019', 'block': '2015Q3'} 88
+{'branch': 'T2019', 'block': '2015Q4'} 154
+{'branch': 'T2019', 'block': '2016Q1'} 218
+{'branch': 'T2019', 'block': '2016Q2'} 279
+{'branch': 'T2019', 'block': '2016Q3'} 340
+{'branch': 'T2019', 'block': '2016Q4'} 406
+{'branch': 'T2019', 'block': '2017Q1'} 470
+{'branch': 'T2019', 'block': '2017Q2'} 532
+{'branch': 'T2019', 'block': '2017Q3'} 593
+{'branch': 'T2019', 'block': '2017Q4'} 658
+{'branch': 'T2019', 'block': '2018'} 722
+coeff byte-for-byte PASS 35802
+fit byte-for-byte PASS 2106
+dist byte-for-byte PASS 384
+gate byte-for-byte PASS 324
+support byte-for-byte PASS 5508
+source byte-for-byte PASS 34
+PASS 2106 1.0925250103266393e-05 9.849341801272282e-11 9.999480090158548e-11

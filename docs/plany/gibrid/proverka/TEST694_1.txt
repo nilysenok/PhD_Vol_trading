@@ -1,0 +1,35 @@
+test_both (__main__.Synthetic) ... FAIL
+test_caps (__main__.Synthetic) ... ok
+test_gate (__main__.Synthetic) ... ok
+test_parts (__main__.Synthetic) ... ok
+test_robust (__main__.Synthetic) ... ok
+test_branch (test687.Trials) ... ok
+test_calendar (test687.Trials) ... ok
+test_components (test687.Trials) ... ok
+test_mix (test687.Trials) ... ok
+test_pair (test687.Trials) ... ok
+
+======================================================================
+FAIL: test_both (__main__.Synthetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test694.py", line 80, in test_both
+    sol=fit(r,w[:len(v)][ok])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 84, in fit
+    for h,c,sol in collect(r,w):store(params,h,c,sol)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 66, in collect
+    yield h,c,single(c,x,v)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 59, in single
+    maps[m]=[solve_part('V'+m,x,part/q) for part,q in zip(parts,rho)]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 59, in <listcomp>
+    maps[m]=[solve_part('V'+m,x,part/q) for part,q in zip(parts,rho)]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core694.py", line 51, in solve_part
+    return solve_one(k,x,r)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core693.py", line 80, in solve_one
+    assert it<(1 if k.endswith('L') else 80),(k,it,res)
+AssertionError: ('VC', 80, np.float64(6.229912838403757e-08))
+
+----------------------------------------------------------------------
+Ran 10 tests in 14.931s
+
+FAILED (failures=1)

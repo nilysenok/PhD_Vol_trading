@@ -1,0 +1,3 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/gate694.csv 9.99927135307504635775469174869401608254164827497598301086423E-11
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_694/gate.csv 9.99926933242241433202264778877709702553840865210442167092368E-11
+PASS
