@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==567:
+        from . import krug567_569
+        return krug567_569
     if n==566:
         from . import episodes566
         return episodes566
@@ -278,6 +281,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==567:
+        note = 'влияние квартала, переносимость и прямой отклик QLIKE'
     if n==566:
         note = 'продолжение, повторный вход и затухание'
     if n==565:

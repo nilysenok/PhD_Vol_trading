@@ -74,6 +74,9 @@ def sample(block,spec=paths):
         counts[k] = int(use.sum())
         if counts[k]<22 or c==0.:
             continue
+        if hasattr(spec,'profile'):
+            fits.update(spec.profile(g.loc[use],k,w[use],z[use],c+d))
+            continue
         for label in ('P','V','T'):
             x,pars = normalize(g.loc[use,fields(k,label,spec)].to_numpy())
             lhs = schur.gram(x,w[use])+22.*np.eye(x.shape[1])
@@ -108,6 +111,8 @@ def trained(end,cut):
 
 
 def predict(g,s,k,label,spec=paths):
+    if label!='V' and hasattr(spec,'forecast'):
+        return spec.forecast(g,s,k,label)
     pars,beta,_,_ = s[3][k,label]
     names = fields(k,label,spec)
     z = normalize(g[names].to_numpy(),pars)[0]
