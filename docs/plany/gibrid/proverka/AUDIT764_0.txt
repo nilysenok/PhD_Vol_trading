@@ -1,0 +1,7 @@
+SYNTH764.txt: OK
+PRE764_0.txt: OK
+gate764.csv: OK
+support764.csv: OK
+support 324 PASS
+gate 6 PASS
+PASS

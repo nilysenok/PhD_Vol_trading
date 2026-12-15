@@ -1,0 +1,51 @@
+SYNTH764.txt: OK
+PRE764_0.txt: OK
+gate764.csv: OK
+support764.csv: OK
+core764.py: OK
+pre764.py: OK
+THEORY764.md: OK
+test764.py: OK
+TEST764_0.txt: OK
+core746.py: OK
+core763.py: OK
+pre728.py: OK
+SYNTH762.txt: OK
+RUN762_0.txt: OK
+annual762.csv: OK
+files762.csv: OK
+gate762.csv: OK
+support762.csv: OK
+daily762_2016.gz: OK
+daily762_2018.gz: OK
+SYNTH763.txt: OK
+RUN763_0.txt: OK
+annual763.csv: OK
+files763.csv: OK
+gate763.csv: OK
+geometry763.csv: OK
+support763.csv: OK
+daily763_2016.gz: OK
+daily763_2018.gz: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release764.py", line 103, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release764.py", line 101, in run
+    for tag,rec in [('ledger',L),('effects',E),('params',A),('groups',G),('decision',decide(L,G))]:output(tag,rec)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release764.py", line 39, in decide
+    tab=pd.DataFrame(G);tab=tab[(tab.branch==br)&(tab.h==h)&(tab.axis=='ticker')].pivot(index='key',columns='rule',values='dq')
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 9366, in pivot
+    return pivot(self, index=index, columns=columns, values=values)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/pivot.py", line 570, in pivot
+    result = indexed.unstack(columns_listlike)  # type: ignore[arg-type]
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 4634, in unstack
+    return unstack(self, level, fill_value, sort)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/reshape.py", line 517, in unstack
+    unstacker = _Unstacker(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/reshape.py", line 154, in __init__
+    self._make_selectors()
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/reshape.py", line 210, in _make_selectors
+    raise ValueError("Index contains duplicate entries, cannot reshape")
+ValueError: Index contains duplicate entries, cannot reshape

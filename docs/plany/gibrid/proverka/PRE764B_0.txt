@@ -1,0 +1,59 @@
+AUDIT764_0.txt: OK
+ISSUE764_0.txt: OK
+PRE764_0.txt: OK
+PREFREEZE764.txt: OK
+READY764.txt: OK
+STOP764.md: OK
+SYNTH764.txt: OK
+TEST764_0.txt: OK
+THEORY764.md: OK
+audit764.py: OK
+compare764.py: OK
+core764.py: OK
+gate764.csv: OK
+pre764.py: OK
+release764.py: OK
+support764.csv: OK
+test764.py: OK
+SYNTH764.txt: OK
+PRE764_0.txt: OK
+gate764.csv: OK
+support764.csv: OK
+core764B.py: OK
+pre764B.py: OK
+THEORY764.md: OK
+test764B.py: OK
+TEST764B_0.txt: OK
+core746.py: OK
+core763.py: OK
+pre728.py: OK
+ORIGINAL764.txt: OK
+SYNTH762.txt: OK
+RUN762_0.txt: OK
+annual762.csv: OK
+files762.csv: OK
+gate762.csv: OK
+support762.csv: OK
+daily762_2016.gz: OK
+daily762_2018.gz: OK
+SYNTH763.txt: OK
+RUN763_0.txt: OK
+annual763.csv: OK
+files763.csv: OK
+gate763.csv: OK
+geometry763.csv: OK
+support763.csv: OK
+daily763_2016.gz: OK
+daily763_2018.gz: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+support 324 74cc5632f7c485649eef999cb88755ad9f81a0c03f53b9a32c0be721d7e2770e
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS

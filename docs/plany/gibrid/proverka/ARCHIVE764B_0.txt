@@ -1,0 +1,28 @@
+READY764B.txt: OK
+release764B.py: OK
+ISSUE764B_0.txt: OK
+decision764B.csv: OK
+effects764B.csv: OK
+gate764B.csv: OK
+groups764B.csv: OK
+ledger764B.csv: OK
+params764B.csv: OK
+support764B.csv: OK
+A reconstruction 100 100
+loss 1.1102230246251565e-16 3.372736479535585e-16
+mae 2.168404344971009e-19 3.776097039105474e-16
+rmse 0.0 0.0
+days exact
+zeros exact
+n exact
+sha256 exact
+block   h 
+2015Q1  1     25
+        5     25
+        22    25
+2015Q2  1     25
+dtype: int64
+rule                                                           sha256     loss
+  XP b7398ddec31aed2f9baddbb08552abd8b595ddf9411a4be3d8156a89f973af16 0.272525
+ X_P 4fec9df40cf3fa15ce23327c35c70dfff7e7c237ef5ceb51100a8c684274c857 0.272759
+PASS

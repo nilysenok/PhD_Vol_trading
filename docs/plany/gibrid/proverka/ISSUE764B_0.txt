@@ -1,0 +1,78 @@
+SYNTH764B.txt: OK
+PRE764B_0.txt: OK
+gate764B.csv: OK
+support764B.csv: OK
+AUDIT764_0.txt: OK
+ISSUE764_0.txt: OK
+PRE764_0.txt: OK
+PREFREEZE764.txt: OK
+READY764.txt: OK
+STOP764.md: OK
+SYNTH764.txt: OK
+TEST764_0.txt: OK
+THEORY764.md: OK
+audit764.py: OK
+compare764.py: OK
+core764.py: OK
+gate764.csv: OK
+pre764.py: OK
+release764.py: OK
+support764.csv: OK
+test764.py: OK
+SYNTH764.txt: OK
+PRE764_0.txt: OK
+gate764.csv: OK
+support764.csv: OK
+core764B.py: OK
+pre764B.py: OK
+THEORY764.md: OK
+test764B.py: OK
+TEST764B_0.txt: OK
+core746.py: OK
+core763.py: OK
+pre728.py: OK
+ORIGINAL764.txt: OK
+SYNTH762.txt: OK
+RUN762_0.txt: OK
+annual762.csv: OK
+files762.csv: OK
+gate762.csv: OK
+support762.csv: OK
+daily762_2016.gz: OK
+daily762_2018.gz: OK
+SYNTH763.txt: OK
+RUN763_0.txt: OK
+annual763.csv: OK
+files763.csv: OK
+gate763.csv: OK
+geometry763.csv: OK
+support763.csv: OK
+daily763_2016.gz: OK
+daily763_2018.gz: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1404 561adc3c9e0b36166222f5665cb85fa417fbf49aa224e0dd98cf4ed427727a14
+effects 1134 d1415ced68d1417c1b15816bdea19bad85a1cf02f16721bab3966a533ffe5e6d
+params 2754 697d8863101a442b3f1cc2dfa7e86fca69d8dc1d3dcf8dbb721d69f06d01e046
+groups 4784 494396f14b8e98b5e2c319213379bb08e9aa180813df3e39ca1df3750fc9ee80
+branch  h signal  wins  outer  names  passed
+ T2019  1      X     0      0      1       0
+ T2019  1      V     0      0      0       0
+ T2019  1      R     0      0      0       0
+ T2019  5      X     2      0      1       0
+ T2019  5      V     1      0      0       0
+ T2019  5      R     2      0      3       0
+ T2019 22      X     0      0      1       0
+ T2019 22      V     0      0      1       0
+ T2019 22      R     0      0      0       0
+  full  1      X     0      0      2       0
+  full  1      V     0      0      2       0
+  full  1      R     0      0      3       0
+  full  5      X     1      0      2       0
+  full  5      V     1      0      1       0
+  full  5      R     0      0      3       0
+  full 22      X     0      0      2       0
+  full 22      V     0      0      1       0
+  full 22      R     0      1      0       0
+decision 18 5de35600276f663733935a1f4ea233b39e60cce94bad8ba091a8a7bedb357ea2
+PASS 16018080 a1159ec64f69891fe4461b3c64db7a359ef42999e0de576ccf310d06ead0a108

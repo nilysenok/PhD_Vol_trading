@@ -1,0 +1,21 @@
+READY764B.txt: OK
+release764B.py: OK
+ISSUE764B_0.txt: OK
+decision764B.csv: OK
+effects764B.csv: OK
+gate764B.csv: OK
+groups764B.csv: OK
+ledger764B.csv: OK
+params764B.csv: OK
+support764B.csv: OK
+status 0 16018080 a1159ec64f69891fe4461b3c64db7a359ef42999e0de576ccf310d06ead0a108
+identical matrix SHA 1404
+stream 2002260 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 324 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1404 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 4784 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+params 2754 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 1134 max 1.3010426069826053e-18 2.1511295773793711e-13 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

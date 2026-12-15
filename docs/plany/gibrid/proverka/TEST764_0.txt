@@ -1,0 +1,10 @@
+test_days (__main__.Test) ... ok
+test_inversion (__main__.Test) ... ok
+test_matrix (__main__.Test) ... ok
+test_transfer (__main__.Test) ... ok
+test_weights (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.366s
+
+OK
