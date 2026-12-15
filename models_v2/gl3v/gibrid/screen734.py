@@ -140,7 +140,7 @@ def decision(results):
 
 
 def run(check,release):
-    guard(733,check,734)
+    guard(732,check,734)
     subprocess.run([sys.executable,'-W','error','-m','pytest','-q','tests/gl3v_gibrid/test_queue732.py','tests/gl3v_gibrid/test_queue733.py','tests/gl3v_gibrid/test_queue734.py'],check=True)
     if release:
         prior_gate=pd.read_csv(DIR/'gate.csv')
