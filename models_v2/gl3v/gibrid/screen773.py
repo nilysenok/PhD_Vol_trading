@@ -10,7 +10,7 @@ from .screen591 import ROOT,guard,source
 from .screen614 import evaluate
 from .screen686 import blocks,pack
 from .screen768 import sha
-from . import pair591 as p,cache621,queue771 as features,queue773 as r,queue772 as data
+from . import pair591 as p,cache621,queue771 as features,queue773 as r,queue772 as response
 from . import queue746 as prev,screen772 as before,screen769
 
 DIR=ROOT/'early_773'
@@ -83,7 +83,7 @@ def branch(tag,yr,ref,parent,out,buffer,release):
             if release:
                 score(key,out,issued,buffer,names,s,y,v,panel,base,str(b)==str(yr))
             if str(b)!=str(yr):
-                old.append(data.sample(names,s,y,v,z,xp,end+np.timedelta64(1,'D'),True))
+                old.append(response.sample(names,s,y,v,z,xp,end+np.timedelta64(1,'D'),True))
         print(tag,b,flush=True)
 
 
@@ -112,7 +112,7 @@ def decision(support,result):
 
 def run(check,release):
     guard(771,check,773)
-    data.mp.dps=65
+    response.mp.dps=65
     subprocess.run([sys.executable,'-W','error','-m','pytest','-q','tests/gl3v_gibrid/test_queue771.py','tests/gl3v_gibrid/test_queue772.py','tests/gl3v_gibrid/test_queue773.py'],check=True)
     ref,_=before.inputs()
     parent=controls()
