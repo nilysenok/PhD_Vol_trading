@@ -1,0 +1,9 @@
+{
+  "stage": "evaluate",
+  "authorization_commit": "11de10ab5",
+  "common_freeze_commit": "c7781247e",
+  "forecast_seal_sha256": "ed8c8ca49d8ccb6dce68101455537369bdc3c3115786b8a3e8eee568605c908a",
+  "source_lock_sha256": "dbe2dc85df1204e603215526fa42e6094eff556eabd152fdb3baceefba126a88",
+  "author_comparison": false,
+  "scope": "Only own18 frozen R18/R18_A early evaluation; no author outputs until another signal."
+}
