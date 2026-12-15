@@ -1,0 +1,22 @@
+test_age (__main__.Environments) ... ok
+test_enum (__main__.Environments) ... ok
+test_omit (__main__.Environments) ... ok
+test_prefix (__main__.Environments) ... ok
+test_rules (__main__.Environments) ... ok
+test_telescoping (__main__.Environments) ... ok
+test_full_design (test666.Masks) ... ok
+test_future (test666.Masks) ... ok
+test_prior (test666.Masks) ... ok
+test_vertices (test666.Masks) ... ok
+test_complete (test664.Wait) ... ok
+test_final (test664.Wait) ... ok
+test_hazards (test664.Wait) ... ok
+test_intervals (test664.Wait) ... ok
+test_lag (test664.Wait) ... ok
+test_renew (test664.Wait) ... ok
+test_trigger (test664.Wait) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.452s
+
+OK
