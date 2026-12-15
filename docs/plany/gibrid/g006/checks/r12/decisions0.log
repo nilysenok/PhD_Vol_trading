@@ -1,0 +1,5 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+Non-code manifest PASS 16
+source keys, counts, metadata PASS 1068
+identity zero proofs PASS 1364
+all decision fields PASS 387

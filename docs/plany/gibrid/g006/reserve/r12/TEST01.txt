@@ -1,0 +1,35 @@
+....F.....                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_held_query_before_current_and_all_future _________________
+
+    def test_held_query_before_current_and_all_future():
+        data=synthetic(240)
+        t=data[208][0]
+        levels=experts(data,'A')
+        truncated=experts(data[:208]+[(t,208,0.)],'A')
+        changed=[(d,i,10+i if d>=t else val) for d,i,val in data]
+        assert levels[t]==truncated[t]==experts(changed,'A')[t]
+        assert levels[t][0]=={j:math.fsum(item[2] for item in data[208-j:208])/j for j in MEM}
+        cut=date(2015,1,1)
+        old=[(d,i,val) for d,i,val in data if d<cut]
+        for sequence in [data,changed,old]:
+            x={'AA':sequence}
+            l={'AA':experts(sequence,'AA')}
+>           result=cli.calc_block(x,l,['AA'],cut,t)[1:]
+
+test_r12.py:92:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+experiment.py:103: in calc_block
+    exported.append(dict(ticker=i,date=t,**{p:values[codes[i][p]] for p in POLICIES},
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_iterator object at 0x10f64aca0>
+
+>   exported.append(dict(ticker=i,date=t,**{p:values[codes[i][p]] for p in POLICIES},
+                         **{'fb'+str(j):fb[j] for j in MEM}))
+E   KeyError: 'B01'
+
+experiment.py:103: KeyError
+=========================== short test summary info ============================
+FAILED test_r12.py::test_held_query_before_current_and_all_future - KeyError:...
+1 failed, 9 passed in 0.34s

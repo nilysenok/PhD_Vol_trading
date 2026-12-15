@@ -1,0 +1,40 @@
+freeze 2016 2015Q1
+freeze 2016 2015Q2
+freeze 2016 2015Q3
+freeze 2016 2015Q4
+freeze 2016 2016
+freeze 2018 2015Q1
+freeze 2018 2015Q2
+freeze 2018 2015Q3
+freeze 2018 2015Q4
+freeze 2018 2016Q1
+freeze 2018 2016Q2
+freeze 2018 2016Q3
+freeze 2018 2016Q4
+freeze 2018 2017Q1
+freeze 2018 2017Q2
+freeze 2018 2017Q3
+freeze 2018 2017Q4
+freeze 2018 2018
+score 2016 2015Q1
+score 2016 2015Q2
+score 2016 2015Q3
+score 2016 2015Q4
+score 2016 2016
+score 2018 2015Q1
+score 2018 2015Q2
+score 2018 2015Q3
+score 2018 2015Q4
+score 2018 2016Q1
+score 2018 2016Q2
+score 2018 2016Q3
+score 2018 2016Q4
+score 2018 2017Q1
+score 2018 2017Q2
+score 2018 2017Q3
+score 2018 2017Q4
+score 2018 2018
+{'branch': 'both', 'block': 'all', 'h': 22, 'mechanism': 'A', 'test': 'admission', 'value': 0, 'status': 'fail'}
+{'branch': 'both', 'block': 'all', 'h': 22, 'mechanism': 'B', 'test': 'admission', 'value': 0, 'status': 'fail'}
+{'branch': 'both', 'block': 'all', 'h': 22, 'mechanism': 'C', 'test': 'admission', 'value': 0, 'status': 'fail'}
+PASS R12 internal checks, pending independent verification.

@@ -1,0 +1,1365 @@
+branch,block,h,label,proof,nonzero_log_coefficients
+E2016,2015Q1,22,A/U AFLT m17,exact_cancellation,0
+E2016,2015Q1,22,A/U HYDR m17,exact_cancellation,0
+E2016,2015Q1,22,A/U IRAO m17,exact_cancellation,0
+E2016,2015Q1,22,A/U LKOH m17,exact_cancellation,0
+E2016,2015Q1,22,A/U MGNT m17,exact_cancellation,0
+E2016,2015Q1,22,A/U MOEX m17,exact_cancellation,0
+E2016,2015Q1,22,A/U OGKB m17,exact_cancellation,0
+E2016,2015Q1,22,A/U RTKM m17,exact_cancellation,0
+E2016,2015Q1,22,A/U SBER m17,exact_cancellation,0
+E2016,2015Q1,22,A/U TATN m17,exact_cancellation,0
+E2016,2015Q1,22,C/R  m17,exact_cancellation,0
+E2016,2015Q1,22,C/R AFLT m17,exact_cancellation,0
+E2016,2015Q1,22,C/R ALRS m17,exact_cancellation,0
+E2016,2015Q1,22,C/R HYDR m17,exact_cancellation,0
+E2016,2015Q1,22,C/R IRAO m17,exact_cancellation,0
+E2016,2015Q1,22,C/R LKOH m17,exact_cancellation,0
+E2016,2015Q1,22,C/R LSRG m17,exact_cancellation,0
+E2016,2015Q1,22,C/R MGNT m17,exact_cancellation,0
+E2016,2015Q1,22,C/R MOEX m17,exact_cancellation,0
+E2016,2015Q1,22,C/R MTLR m17,exact_cancellation,0
+E2016,2015Q1,22,C/R MTSS m17,exact_cancellation,0
+E2016,2015Q1,22,C/R NVTK m17,exact_cancellation,0
+E2016,2015Q1,22,C/R OGKB m17,exact_cancellation,0
+E2016,2015Q1,22,C/R PHOR m17,exact_cancellation,0
+E2016,2015Q1,22,C/R RTKM m17,exact_cancellation,0
+E2016,2015Q1,22,C/R SBER m17,exact_cancellation,0
+E2016,2015Q1,22,C/R TATN m17,exact_cancellation,0
+E2016,2015Q1,22,C/R VTBR m17,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-05,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-06,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-09,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-10,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-11,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-12,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-13,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-16,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-17,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-18,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-19,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-20,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-24,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-25,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-26,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-02-27,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-02,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-03,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-04,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-05,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-06,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-10,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-11,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-12,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-13,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-16,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-17,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-18,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-19,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-20,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-23,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-24,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-25,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-26,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-27,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-30,exact_cancellation,0
+E2016,2015Q1,22,C/R 2015-03-31,exact_cancellation,0
+E2016,2015Q1,22,C/A AFLT m17,exact_cancellation,0
+E2016,2015Q1,22,C/A HYDR m17,exact_cancellation,0
+E2016,2015Q1,22,C/A IRAO m17,exact_cancellation,0
+E2016,2015Q1,22,C/A LKOH m17,exact_cancellation,0
+E2016,2015Q1,22,C/A MGNT m17,exact_cancellation,0
+E2016,2015Q1,22,C/A MOEX m17,exact_cancellation,0
+E2016,2015Q1,22,C/A OGKB m17,exact_cancellation,0
+E2016,2015Q1,22,C/A RTKM m17,exact_cancellation,0
+E2016,2015Q1,22,C/A SBER m17,exact_cancellation,0
+E2016,2015Q1,22,C/A TATN m17,exact_cancellation,0
+E2016,2015Q1,22,C/U  m17,exact_cancellation,0
+E2016,2015Q1,22,C/U  day,exact_cancellation,0
+E2016,2015Q1,22,C/U  within,exact_cancellation,0
+E2016,2015Q1,22,C/U AFLT m17,exact_cancellation,0
+E2016,2015Q1,22,C/U AFLT day,exact_cancellation,0
+E2016,2015Q1,22,C/U AFLT within,exact_cancellation,0
+E2016,2015Q1,22,C/U ALRS m17,exact_cancellation,0
+E2016,2015Q1,22,C/U ALRS day,exact_cancellation,0
+E2016,2015Q1,22,C/U ALRS within,exact_cancellation,0
+E2016,2015Q1,22,C/U HYDR m17,exact_cancellation,0
+E2016,2015Q1,22,C/U HYDR day,exact_cancellation,0
+E2016,2015Q1,22,C/U HYDR within,exact_cancellation,0
+E2016,2015Q1,22,C/U IRAO m17,exact_cancellation,0
+E2016,2015Q1,22,C/U IRAO day,exact_cancellation,0
+E2016,2015Q1,22,C/U IRAO within,exact_cancellation,0
+E2016,2015Q1,22,C/U LKOH m17,exact_cancellation,0
+E2016,2015Q1,22,C/U LKOH day,exact_cancellation,0
+E2016,2015Q1,22,C/U LKOH within,exact_cancellation,0
+E2016,2015Q1,22,C/U LSRG m17,exact_cancellation,0
+E2016,2015Q1,22,C/U LSRG day,exact_cancellation,0
+E2016,2015Q1,22,C/U LSRG within,exact_cancellation,0
+E2016,2015Q1,22,C/U MGNT m17,exact_cancellation,0
+E2016,2015Q1,22,C/U MGNT day,exact_cancellation,0
+E2016,2015Q1,22,C/U MGNT within,exact_cancellation,0
+E2016,2015Q1,22,C/U MOEX m17,exact_cancellation,0
+E2016,2015Q1,22,C/U MOEX day,exact_cancellation,0
+E2016,2015Q1,22,C/U MOEX within,exact_cancellation,0
+E2016,2015Q1,22,C/U MTLR m17,exact_cancellation,0
+E2016,2015Q1,22,C/U MTLR day,exact_cancellation,0
+E2016,2015Q1,22,C/U MTLR within,exact_cancellation,0
+E2016,2015Q1,22,C/U MTSS m17,exact_cancellation,0
+E2016,2015Q1,22,C/U MTSS day,exact_cancellation,0
+E2016,2015Q1,22,C/U MTSS within,exact_cancellation,0
+E2016,2015Q1,22,C/U NVTK m17,exact_cancellation,0
+E2016,2015Q1,22,C/U NVTK day,exact_cancellation,0
+E2016,2015Q1,22,C/U NVTK within,exact_cancellation,0
+E2016,2015Q1,22,C/U OGKB m17,exact_cancellation,0
+E2016,2015Q1,22,C/U OGKB day,exact_cancellation,0
+E2016,2015Q1,22,C/U OGKB within,exact_cancellation,0
+E2016,2015Q1,22,C/U PHOR m17,exact_cancellation,0
+E2016,2015Q1,22,C/U PHOR day,exact_cancellation,0
+E2016,2015Q1,22,C/U PHOR within,exact_cancellation,0
+E2016,2015Q1,22,C/U RTKM m17,exact_cancellation,0
+E2016,2015Q1,22,C/U RTKM day,exact_cancellation,0
+E2016,2015Q1,22,C/U RTKM within,exact_cancellation,0
+E2016,2015Q1,22,C/U SBER m17,exact_cancellation,0
+E2016,2015Q1,22,C/U SBER day,exact_cancellation,0
+E2016,2015Q1,22,C/U SBER within,exact_cancellation,0
+E2016,2015Q1,22,C/U TATN m17,exact_cancellation,0
+E2016,2015Q1,22,C/U TATN day,exact_cancellation,0
+E2016,2015Q1,22,C/U TATN within,exact_cancellation,0
+E2016,2015Q1,22,C/U VTBR m17,exact_cancellation,0
+E2016,2015Q1,22,C/U VTBR day,exact_cancellation,0
+E2016,2015Q1,22,C/U VTBR within,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-05,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-06,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-09,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-10,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-11,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-12,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-13,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-16,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-17,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-18,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-19,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-20,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-24,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-25,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-26,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-02-27,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-02,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-03,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-04,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-05,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-06,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-10,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-11,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-12,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-13,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-16,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-17,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-18,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-19,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-20,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-23,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-24,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-25,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-26,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-27,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-30,exact_cancellation,0
+E2016,2015Q1,22,C/U 2015-03-31,exact_cancellation,0
+E2016,2015Q2,22,A/U AFLT m17,exact_cancellation,0
+E2016,2015Q2,22,A/U HYDR m17,exact_cancellation,0
+E2016,2015Q2,22,A/U IRAO m17,exact_cancellation,0
+E2016,2015Q2,22,A/U LSRG m17,exact_cancellation,0
+E2016,2015Q2,22,A/U MGNT m17,exact_cancellation,0
+E2016,2015Q2,22,A/U MOEX m17,exact_cancellation,0
+E2016,2015Q2,22,A/U NVTK m17,exact_cancellation,0
+E2016,2015Q2,22,A/U OGKB m17,exact_cancellation,0
+E2016,2015Q2,22,A/U RTKM m17,exact_cancellation,0
+E2016,2015Q2,22,A/U SBER m17,exact_cancellation,0
+E2016,2015Q2,22,A/U TATN m17,exact_cancellation,0
+E2016,2015Q2,22,C/R  m17,exact_cancellation,0
+E2016,2015Q2,22,C/R AFLT m17,exact_cancellation,0
+E2016,2015Q2,22,C/R ALRS m17,exact_cancellation,0
+E2016,2015Q2,22,C/R HYDR m17,exact_cancellation,0
+E2016,2015Q2,22,C/R IRAO m17,exact_cancellation,0
+E2016,2015Q2,22,C/R LKOH m17,exact_cancellation,0
+E2016,2015Q2,22,C/R LSRG m17,exact_cancellation,0
+E2016,2015Q2,22,C/R MGNT m17,exact_cancellation,0
+E2016,2015Q2,22,C/R MOEX m17,exact_cancellation,0
+E2016,2015Q2,22,C/R MTLR m17,exact_cancellation,0
+E2016,2015Q2,22,C/R MTSS m17,exact_cancellation,0
+E2016,2015Q2,22,C/R NVTK m17,exact_cancellation,0
+E2016,2015Q2,22,C/R OGKB m17,exact_cancellation,0
+E2016,2015Q2,22,C/R PHOR m17,exact_cancellation,0
+E2016,2015Q2,22,C/R RTKM m17,exact_cancellation,0
+E2016,2015Q2,22,C/R SBER m17,exact_cancellation,0
+E2016,2015Q2,22,C/R TATN m17,exact_cancellation,0
+E2016,2015Q2,22,C/R VTBR m17,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-05,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-06,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-07,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-08,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-12,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-13,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-14,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-15,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-18,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-19,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-20,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-21,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-22,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-25,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-26,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-27,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-28,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-05-29,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-01,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-02,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-03,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-04,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-05,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-08,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-09,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-10,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-11,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-15,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-16,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-17,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-18,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-19,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-22,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-23,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-24,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-25,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-26,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-29,exact_cancellation,0
+E2016,2015Q2,22,C/R 2015-06-30,exact_cancellation,0
+E2016,2015Q2,22,C/A AFLT m17,exact_cancellation,0
+E2016,2015Q2,22,C/A HYDR m17,exact_cancellation,0
+E2016,2015Q2,22,C/A IRAO m17,exact_cancellation,0
+E2016,2015Q2,22,C/A LSRG m17,exact_cancellation,0
+E2016,2015Q2,22,C/A MGNT m17,exact_cancellation,0
+E2016,2015Q2,22,C/A MOEX m17,exact_cancellation,0
+E2016,2015Q2,22,C/A NVTK m17,exact_cancellation,0
+E2016,2015Q2,22,C/A OGKB m17,exact_cancellation,0
+E2016,2015Q2,22,C/A RTKM m17,exact_cancellation,0
+E2016,2015Q2,22,C/A SBER m17,exact_cancellation,0
+E2016,2015Q2,22,C/A TATN m17,exact_cancellation,0
+E2016,2015Q2,22,C/U  m17,exact_cancellation,0
+E2016,2015Q2,22,C/U  day,exact_cancellation,0
+E2016,2015Q2,22,C/U  within,exact_cancellation,0
+E2016,2015Q2,22,C/U AFLT m17,exact_cancellation,0
+E2016,2015Q2,22,C/U AFLT day,exact_cancellation,0
+E2016,2015Q2,22,C/U AFLT within,exact_cancellation,0
+E2016,2015Q2,22,C/U ALRS m17,exact_cancellation,0
+E2016,2015Q2,22,C/U ALRS day,exact_cancellation,0
+E2016,2015Q2,22,C/U ALRS within,exact_cancellation,0
+E2016,2015Q2,22,C/U HYDR m17,exact_cancellation,0
+E2016,2015Q2,22,C/U HYDR day,exact_cancellation,0
+E2016,2015Q2,22,C/U HYDR within,exact_cancellation,0
+E2016,2015Q2,22,C/U IRAO m17,exact_cancellation,0
+E2016,2015Q2,22,C/U IRAO day,exact_cancellation,0
+E2016,2015Q2,22,C/U IRAO within,exact_cancellation,0
+E2016,2015Q2,22,C/U LKOH m17,exact_cancellation,0
+E2016,2015Q2,22,C/U LKOH day,exact_cancellation,0
+E2016,2015Q2,22,C/U LKOH within,exact_cancellation,0
+E2016,2015Q2,22,C/U LSRG m17,exact_cancellation,0
+E2016,2015Q2,22,C/U LSRG day,exact_cancellation,0
+E2016,2015Q2,22,C/U LSRG within,exact_cancellation,0
+E2016,2015Q2,22,C/U MGNT m17,exact_cancellation,0
+E2016,2015Q2,22,C/U MGNT day,exact_cancellation,0
+E2016,2015Q2,22,C/U MGNT within,exact_cancellation,0
+E2016,2015Q2,22,C/U MOEX m17,exact_cancellation,0
+E2016,2015Q2,22,C/U MOEX day,exact_cancellation,0
+E2016,2015Q2,22,C/U MOEX within,exact_cancellation,0
+E2016,2015Q2,22,C/U MTLR m17,exact_cancellation,0
+E2016,2015Q2,22,C/U MTLR day,exact_cancellation,0
+E2016,2015Q2,22,C/U MTLR within,exact_cancellation,0
+E2016,2015Q2,22,C/U MTSS m17,exact_cancellation,0
+E2016,2015Q2,22,C/U MTSS day,exact_cancellation,0
+E2016,2015Q2,22,C/U MTSS within,exact_cancellation,0
+E2016,2015Q2,22,C/U NVTK m17,exact_cancellation,0
+E2016,2015Q2,22,C/U NVTK day,exact_cancellation,0
+E2016,2015Q2,22,C/U NVTK within,exact_cancellation,0
+E2016,2015Q2,22,C/U OGKB m17,exact_cancellation,0
+E2016,2015Q2,22,C/U OGKB day,exact_cancellation,0
+E2016,2015Q2,22,C/U OGKB within,exact_cancellation,0
+E2016,2015Q2,22,C/U PHOR m17,exact_cancellation,0
+E2016,2015Q2,22,C/U PHOR day,exact_cancellation,0
+E2016,2015Q2,22,C/U PHOR within,exact_cancellation,0
+E2016,2015Q2,22,C/U RTKM m17,exact_cancellation,0
+E2016,2015Q2,22,C/U RTKM day,exact_cancellation,0
+E2016,2015Q2,22,C/U RTKM within,exact_cancellation,0
+E2016,2015Q2,22,C/U SBER m17,exact_cancellation,0
+E2016,2015Q2,22,C/U SBER day,exact_cancellation,0
+E2016,2015Q2,22,C/U SBER within,exact_cancellation,0
+E2016,2015Q2,22,C/U TATN m17,exact_cancellation,0
+E2016,2015Q2,22,C/U TATN day,exact_cancellation,0
+E2016,2015Q2,22,C/U TATN within,exact_cancellation,0
+E2016,2015Q2,22,C/U VTBR m17,exact_cancellation,0
+E2016,2015Q2,22,C/U VTBR day,exact_cancellation,0
+E2016,2015Q2,22,C/U VTBR within,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-05,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-06,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-07,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-08,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-12,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-13,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-14,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-15,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-18,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-19,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-20,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-21,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-22,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-25,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-26,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-27,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-28,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-05-29,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-01,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-02,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-03,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-04,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-05,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-08,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-09,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-10,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-11,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-15,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-16,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-17,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-18,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-19,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-22,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-23,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-24,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-25,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-26,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-29,exact_cancellation,0
+E2016,2015Q2,22,C/U 2015-06-30,exact_cancellation,0
+E2016,2015Q3,22,A/U AFLT m17,exact_cancellation,0
+E2016,2015Q3,22,A/U IRAO m17,exact_cancellation,0
+E2016,2015Q3,22,A/U LSRG m17,exact_cancellation,0
+E2016,2015Q3,22,A/U MGNT m17,exact_cancellation,0
+E2016,2015Q3,22,A/U MOEX m17,exact_cancellation,0
+E2016,2015Q3,22,A/U NVTK m17,exact_cancellation,0
+E2016,2015Q3,22,A/U OGKB m17,exact_cancellation,0
+E2016,2015Q3,22,A/U RTKM m17,exact_cancellation,0
+E2016,2015Q3,22,A/U SBER m17,exact_cancellation,0
+E2016,2015Q3,22,A/U VTBR m17,exact_cancellation,0
+E2016,2015Q3,22,C/R AFLT m17,exact_cancellation,0
+E2016,2015Q3,22,C/R IRAO m17,exact_cancellation,0
+E2016,2015Q3,22,C/R LSRG m17,exact_cancellation,0
+E2016,2015Q3,22,C/R MGNT m17,exact_cancellation,0
+E2016,2015Q3,22,C/R MOEX m17,exact_cancellation,0
+E2016,2015Q3,22,C/R NVTK m17,exact_cancellation,0
+E2016,2015Q3,22,C/R OGKB m17,exact_cancellation,0
+E2016,2015Q3,22,C/R RTKM m17,exact_cancellation,0
+E2016,2015Q3,22,C/R SBER m17,exact_cancellation,0
+E2016,2015Q3,22,C/R VTBR m17,exact_cancellation,0
+E2016,2015Q3,22,C/A AFLT m17,exact_cancellation,0
+E2016,2015Q3,22,C/A HYDR m17,exact_cancellation,0
+E2016,2015Q3,22,C/A IRAO m17,exact_cancellation,0
+E2016,2015Q3,22,C/A LSRG m17,exact_cancellation,0
+E2016,2015Q3,22,C/A MGNT m17,exact_cancellation,0
+E2016,2015Q3,22,C/A MOEX m17,exact_cancellation,0
+E2016,2015Q3,22,C/A NVTK m17,exact_cancellation,0
+E2016,2015Q3,22,C/A OGKB m17,exact_cancellation,0
+E2016,2015Q3,22,C/A RTKM m17,exact_cancellation,0
+E2016,2015Q3,22,C/A SBER m17,exact_cancellation,0
+E2016,2015Q3,22,C/A VTBR m17,exact_cancellation,0
+E2016,2015Q3,22,C/U AFLT m17,exact_cancellation,0
+E2016,2015Q3,22,C/U ALRS m17,exact_cancellation,0
+E2016,2015Q3,22,C/U IRAO m17,exact_cancellation,0
+E2016,2015Q3,22,C/U LKOH m17,exact_cancellation,0
+E2016,2015Q3,22,C/U LSRG m17,exact_cancellation,0
+E2016,2015Q3,22,C/U MGNT m17,exact_cancellation,0
+E2016,2015Q3,22,C/U MOEX m17,exact_cancellation,0
+E2016,2015Q3,22,C/U MTLR m17,exact_cancellation,0
+E2016,2015Q3,22,C/U MTSS m17,exact_cancellation,0
+E2016,2015Q3,22,C/U NVTK m17,exact_cancellation,0
+E2016,2015Q3,22,C/U OGKB m17,exact_cancellation,0
+E2016,2015Q3,22,C/U PHOR m17,exact_cancellation,0
+E2016,2015Q3,22,C/U RTKM m17,exact_cancellation,0
+E2016,2015Q3,22,C/U SBER m17,exact_cancellation,0
+E2016,2015Q3,22,C/U TATN m17,exact_cancellation,0
+E2016,2015Q3,22,C/U VTBR m17,exact_cancellation,0
+E2016,2015Q4,22,A/U IRAO m17,exact_cancellation,0
+E2016,2015Q4,22,A/U LSRG m17,exact_cancellation,0
+E2016,2015Q4,22,A/U MGNT m17,exact_cancellation,0
+E2016,2015Q4,22,A/U MOEX m17,exact_cancellation,0
+E2016,2015Q4,22,A/U NVTK m17,exact_cancellation,0
+E2016,2015Q4,22,A/U OGKB m17,exact_cancellation,0
+E2016,2015Q4,22,A/U SBER m17,exact_cancellation,0
+E2016,2015Q4,22,A/U TATN m17,exact_cancellation,0
+E2016,2015Q4,22,A/Bbar IRAO m17,exact_cancellation,0
+E2016,2015Q4,22,C/R IRAO m17,exact_cancellation,0
+E2016,2015Q4,22,C/R LSRG m17,exact_cancellation,0
+E2016,2015Q4,22,C/R MGNT m17,exact_cancellation,0
+E2016,2015Q4,22,C/R MOEX m17,exact_cancellation,0
+E2016,2015Q4,22,C/R NVTK m17,exact_cancellation,0
+E2016,2015Q4,22,C/R OGKB m17,exact_cancellation,0
+E2016,2015Q4,22,C/R SBER m17,exact_cancellation,0
+E2016,2015Q4,22,C/R TATN m17,exact_cancellation,0
+E2016,2015Q4,22,C/A HYDR m17,exact_cancellation,0
+E2016,2015Q4,22,C/A IRAO m17,exact_cancellation,0
+E2016,2015Q4,22,C/A LKOH m17,exact_cancellation,0
+E2016,2015Q4,22,C/A LSRG m17,exact_cancellation,0
+E2016,2015Q4,22,C/A MGNT m17,exact_cancellation,0
+E2016,2015Q4,22,C/A MOEX m17,exact_cancellation,0
+E2016,2015Q4,22,C/A NVTK m17,exact_cancellation,0
+E2016,2015Q4,22,C/A OGKB m17,exact_cancellation,0
+E2016,2015Q4,22,C/A SBER m17,exact_cancellation,0
+E2016,2015Q4,22,C/A TATN m17,exact_cancellation,0
+E2016,2015Q4,22,C/U AFLT m17,exact_cancellation,0
+E2016,2015Q4,22,C/U ALRS m17,exact_cancellation,0
+E2016,2015Q4,22,C/U IRAO m17,exact_cancellation,0
+E2016,2015Q4,22,C/U LSRG m17,exact_cancellation,0
+E2016,2015Q4,22,C/U MGNT m17,exact_cancellation,0
+E2016,2015Q4,22,C/U MOEX m17,exact_cancellation,0
+E2016,2015Q4,22,C/U MTLR m17,exact_cancellation,0
+E2016,2015Q4,22,C/U MTSS m17,exact_cancellation,0
+E2016,2015Q4,22,C/U NVTK m17,exact_cancellation,0
+E2016,2015Q4,22,C/U OGKB m17,exact_cancellation,0
+E2016,2015Q4,22,C/U PHOR m17,exact_cancellation,0
+E2016,2015Q4,22,C/U RTKM m17,exact_cancellation,0
+E2016,2015Q4,22,C/U SBER m17,exact_cancellation,0
+E2016,2015Q4,22,C/U TATN m17,exact_cancellation,0
+E2016,2015Q4,22,C/U VTBR m17,exact_cancellation,0
+E2016,2016,22,A/U IRAO m17,exact_cancellation,0
+E2016,2016,22,A/U LKOH m17,exact_cancellation,0
+E2016,2016,22,A/U LSRG m17,exact_cancellation,0
+E2016,2016,22,A/U MGNT m17,exact_cancellation,0
+E2016,2016,22,A/U MOEX m17,exact_cancellation,0
+E2016,2016,22,A/U NVTK m17,exact_cancellation,0
+E2016,2016,22,A/U OGKB m17,exact_cancellation,0
+E2016,2016,22,A/U SBER m17,exact_cancellation,0
+E2016,2016,22,A/U TATN m17,exact_cancellation,0
+E2016,2016,22,A/Bbar IRAO m17,exact_cancellation,0
+E2016,2016,22,C/R IRAO m17,exact_cancellation,0
+E2016,2016,22,C/R LKOH m17,exact_cancellation,0
+E2016,2016,22,C/R LSRG m17,exact_cancellation,0
+E2016,2016,22,C/R MGNT m17,exact_cancellation,0
+E2016,2016,22,C/R MOEX m17,exact_cancellation,0
+E2016,2016,22,C/R NVTK m17,exact_cancellation,0
+E2016,2016,22,C/R OGKB m17,exact_cancellation,0
+E2016,2016,22,C/R SBER m17,exact_cancellation,0
+E2016,2016,22,C/R TATN m17,exact_cancellation,0
+E2016,2016,22,C/A HYDR m17,exact_cancellation,0
+E2016,2016,22,C/A IRAO m17,exact_cancellation,0
+E2016,2016,22,C/A LKOH m17,exact_cancellation,0
+E2016,2016,22,C/A LSRG m17,exact_cancellation,0
+E2016,2016,22,C/A MGNT m17,exact_cancellation,0
+E2016,2016,22,C/A MOEX m17,exact_cancellation,0
+E2016,2016,22,C/A NVTK m17,exact_cancellation,0
+E2016,2016,22,C/A OGKB m17,exact_cancellation,0
+E2016,2016,22,C/A SBER m17,exact_cancellation,0
+E2016,2016,22,C/A TATN m17,exact_cancellation,0
+E2016,2016,22,C/U AFLT m17,exact_cancellation,0
+E2016,2016,22,C/U ALRS m17,exact_cancellation,0
+E2016,2016,22,C/U IRAO m17,exact_cancellation,0
+E2016,2016,22,C/U LKOH m17,exact_cancellation,0
+E2016,2016,22,C/U LSRG m17,exact_cancellation,0
+E2016,2016,22,C/U MGNT m17,exact_cancellation,0
+E2016,2016,22,C/U MOEX m17,exact_cancellation,0
+E2016,2016,22,C/U MTLR m17,exact_cancellation,0
+E2016,2016,22,C/U MTSS m17,exact_cancellation,0
+E2016,2016,22,C/U NVTK m17,exact_cancellation,0
+E2016,2016,22,C/U OGKB m17,exact_cancellation,0
+E2016,2016,22,C/U PHOR m17,exact_cancellation,0
+E2016,2016,22,C/U RTKM m17,exact_cancellation,0
+E2016,2016,22,C/U SBER m17,exact_cancellation,0
+E2016,2016,22,C/U TATN m17,exact_cancellation,0
+E2016,2016,22,C/U VTBR m17,exact_cancellation,0
+E2018,2015Q1,22,A/U AFLT m17,exact_cancellation,0
+E2018,2015Q1,22,A/U HYDR m17,exact_cancellation,0
+E2018,2015Q1,22,A/U IRAO m17,exact_cancellation,0
+E2018,2015Q1,22,A/U LKOH m17,exact_cancellation,0
+E2018,2015Q1,22,A/U MGNT m17,exact_cancellation,0
+E2018,2015Q1,22,A/U MOEX m17,exact_cancellation,0
+E2018,2015Q1,22,A/U OGKB m17,exact_cancellation,0
+E2018,2015Q1,22,A/U RTKM m17,exact_cancellation,0
+E2018,2015Q1,22,A/U SBER m17,exact_cancellation,0
+E2018,2015Q1,22,A/U TATN m17,exact_cancellation,0
+E2018,2015Q1,22,C/R  m17,exact_cancellation,0
+E2018,2015Q1,22,C/R AFLT m17,exact_cancellation,0
+E2018,2015Q1,22,C/R ALRS m17,exact_cancellation,0
+E2018,2015Q1,22,C/R HYDR m17,exact_cancellation,0
+E2018,2015Q1,22,C/R IRAO m17,exact_cancellation,0
+E2018,2015Q1,22,C/R LKOH m17,exact_cancellation,0
+E2018,2015Q1,22,C/R LSRG m17,exact_cancellation,0
+E2018,2015Q1,22,C/R MGNT m17,exact_cancellation,0
+E2018,2015Q1,22,C/R MOEX m17,exact_cancellation,0
+E2018,2015Q1,22,C/R MTLR m17,exact_cancellation,0
+E2018,2015Q1,22,C/R MTSS m17,exact_cancellation,0
+E2018,2015Q1,22,C/R NVTK m17,exact_cancellation,0
+E2018,2015Q1,22,C/R OGKB m17,exact_cancellation,0
+E2018,2015Q1,22,C/R PHOR m17,exact_cancellation,0
+E2018,2015Q1,22,C/R RTKM m17,exact_cancellation,0
+E2018,2015Q1,22,C/R SBER m17,exact_cancellation,0
+E2018,2015Q1,22,C/R TATN m17,exact_cancellation,0
+E2018,2015Q1,22,C/R VTBR m17,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-05,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-06,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-09,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-10,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-11,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-12,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-13,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-16,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-17,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-18,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-19,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-20,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-24,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-25,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-26,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-02-27,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-02,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-03,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-04,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-05,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-06,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-10,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-11,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-12,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-13,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-16,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-17,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-18,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-19,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-20,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-23,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-24,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-25,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-26,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-27,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-30,exact_cancellation,0
+E2018,2015Q1,22,C/R 2015-03-31,exact_cancellation,0
+E2018,2015Q1,22,C/A AFLT m17,exact_cancellation,0
+E2018,2015Q1,22,C/A HYDR m17,exact_cancellation,0
+E2018,2015Q1,22,C/A IRAO m17,exact_cancellation,0
+E2018,2015Q1,22,C/A LKOH m17,exact_cancellation,0
+E2018,2015Q1,22,C/A MGNT m17,exact_cancellation,0
+E2018,2015Q1,22,C/A MOEX m17,exact_cancellation,0
+E2018,2015Q1,22,C/A OGKB m17,exact_cancellation,0
+E2018,2015Q1,22,C/A RTKM m17,exact_cancellation,0
+E2018,2015Q1,22,C/A SBER m17,exact_cancellation,0
+E2018,2015Q1,22,C/A TATN m17,exact_cancellation,0
+E2018,2015Q1,22,C/U  m17,exact_cancellation,0
+E2018,2015Q1,22,C/U  day,exact_cancellation,0
+E2018,2015Q1,22,C/U  within,exact_cancellation,0
+E2018,2015Q1,22,C/U AFLT m17,exact_cancellation,0
+E2018,2015Q1,22,C/U AFLT day,exact_cancellation,0
+E2018,2015Q1,22,C/U AFLT within,exact_cancellation,0
+E2018,2015Q1,22,C/U ALRS m17,exact_cancellation,0
+E2018,2015Q1,22,C/U ALRS day,exact_cancellation,0
+E2018,2015Q1,22,C/U ALRS within,exact_cancellation,0
+E2018,2015Q1,22,C/U HYDR m17,exact_cancellation,0
+E2018,2015Q1,22,C/U HYDR day,exact_cancellation,0
+E2018,2015Q1,22,C/U HYDR within,exact_cancellation,0
+E2018,2015Q1,22,C/U IRAO m17,exact_cancellation,0
+E2018,2015Q1,22,C/U IRAO day,exact_cancellation,0
+E2018,2015Q1,22,C/U IRAO within,exact_cancellation,0
+E2018,2015Q1,22,C/U LKOH m17,exact_cancellation,0
+E2018,2015Q1,22,C/U LKOH day,exact_cancellation,0
+E2018,2015Q1,22,C/U LKOH within,exact_cancellation,0
+E2018,2015Q1,22,C/U LSRG m17,exact_cancellation,0
+E2018,2015Q1,22,C/U LSRG day,exact_cancellation,0
+E2018,2015Q1,22,C/U LSRG within,exact_cancellation,0
+E2018,2015Q1,22,C/U MGNT m17,exact_cancellation,0
+E2018,2015Q1,22,C/U MGNT day,exact_cancellation,0
+E2018,2015Q1,22,C/U MGNT within,exact_cancellation,0
+E2018,2015Q1,22,C/U MOEX m17,exact_cancellation,0
+E2018,2015Q1,22,C/U MOEX day,exact_cancellation,0
+E2018,2015Q1,22,C/U MOEX within,exact_cancellation,0
+E2018,2015Q1,22,C/U MTLR m17,exact_cancellation,0
+E2018,2015Q1,22,C/U MTLR day,exact_cancellation,0
+E2018,2015Q1,22,C/U MTLR within,exact_cancellation,0
+E2018,2015Q1,22,C/U MTSS m17,exact_cancellation,0
+E2018,2015Q1,22,C/U MTSS day,exact_cancellation,0
+E2018,2015Q1,22,C/U MTSS within,exact_cancellation,0
+E2018,2015Q1,22,C/U NVTK m17,exact_cancellation,0
+E2018,2015Q1,22,C/U NVTK day,exact_cancellation,0
+E2018,2015Q1,22,C/U NVTK within,exact_cancellation,0
+E2018,2015Q1,22,C/U OGKB m17,exact_cancellation,0
+E2018,2015Q1,22,C/U OGKB day,exact_cancellation,0
+E2018,2015Q1,22,C/U OGKB within,exact_cancellation,0
+E2018,2015Q1,22,C/U PHOR m17,exact_cancellation,0
+E2018,2015Q1,22,C/U PHOR day,exact_cancellation,0
+E2018,2015Q1,22,C/U PHOR within,exact_cancellation,0
+E2018,2015Q1,22,C/U RTKM m17,exact_cancellation,0
+E2018,2015Q1,22,C/U RTKM day,exact_cancellation,0
+E2018,2015Q1,22,C/U RTKM within,exact_cancellation,0
+E2018,2015Q1,22,C/U SBER m17,exact_cancellation,0
+E2018,2015Q1,22,C/U SBER day,exact_cancellation,0
+E2018,2015Q1,22,C/U SBER within,exact_cancellation,0
+E2018,2015Q1,22,C/U TATN m17,exact_cancellation,0
+E2018,2015Q1,22,C/U TATN day,exact_cancellation,0
+E2018,2015Q1,22,C/U TATN within,exact_cancellation,0
+E2018,2015Q1,22,C/U VTBR m17,exact_cancellation,0
+E2018,2015Q1,22,C/U VTBR day,exact_cancellation,0
+E2018,2015Q1,22,C/U VTBR within,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-05,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-06,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-09,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-10,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-11,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-12,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-13,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-16,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-17,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-18,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-19,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-20,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-24,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-25,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-26,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-02-27,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-02,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-03,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-04,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-05,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-06,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-10,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-11,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-12,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-13,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-16,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-17,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-18,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-19,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-20,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-23,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-24,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-25,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-26,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-27,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-30,exact_cancellation,0
+E2018,2015Q1,22,C/U 2015-03-31,exact_cancellation,0
+E2018,2015Q2,22,A/U AFLT m17,exact_cancellation,0
+E2018,2015Q2,22,A/U HYDR m17,exact_cancellation,0
+E2018,2015Q2,22,A/U IRAO m17,exact_cancellation,0
+E2018,2015Q2,22,A/U LSRG m17,exact_cancellation,0
+E2018,2015Q2,22,A/U MGNT m17,exact_cancellation,0
+E2018,2015Q2,22,A/U MOEX m17,exact_cancellation,0
+E2018,2015Q2,22,A/U NVTK m17,exact_cancellation,0
+E2018,2015Q2,22,A/U OGKB m17,exact_cancellation,0
+E2018,2015Q2,22,A/U RTKM m17,exact_cancellation,0
+E2018,2015Q2,22,A/U SBER m17,exact_cancellation,0
+E2018,2015Q2,22,A/U TATN m17,exact_cancellation,0
+E2018,2015Q2,22,C/R  m17,exact_cancellation,0
+E2018,2015Q2,22,C/R AFLT m17,exact_cancellation,0
+E2018,2015Q2,22,C/R ALRS m17,exact_cancellation,0
+E2018,2015Q2,22,C/R HYDR m17,exact_cancellation,0
+E2018,2015Q2,22,C/R IRAO m17,exact_cancellation,0
+E2018,2015Q2,22,C/R LKOH m17,exact_cancellation,0
+E2018,2015Q2,22,C/R LSRG m17,exact_cancellation,0
+E2018,2015Q2,22,C/R MGNT m17,exact_cancellation,0
+E2018,2015Q2,22,C/R MOEX m17,exact_cancellation,0
+E2018,2015Q2,22,C/R MTLR m17,exact_cancellation,0
+E2018,2015Q2,22,C/R MTSS m17,exact_cancellation,0
+E2018,2015Q2,22,C/R NVTK m17,exact_cancellation,0
+E2018,2015Q2,22,C/R OGKB m17,exact_cancellation,0
+E2018,2015Q2,22,C/R PHOR m17,exact_cancellation,0
+E2018,2015Q2,22,C/R RTKM m17,exact_cancellation,0
+E2018,2015Q2,22,C/R SBER m17,exact_cancellation,0
+E2018,2015Q2,22,C/R TATN m17,exact_cancellation,0
+E2018,2015Q2,22,C/R VTBR m17,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-05,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-06,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-07,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-08,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-12,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-13,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-14,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-15,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-18,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-19,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-20,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-21,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-22,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-25,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-26,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-27,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-28,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-05-29,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-01,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-02,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-03,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-04,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-05,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-08,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-09,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-10,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-11,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-15,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-16,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-17,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-18,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-19,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-22,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-23,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-24,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-25,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-26,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-29,exact_cancellation,0
+E2018,2015Q2,22,C/R 2015-06-30,exact_cancellation,0
+E2018,2015Q2,22,C/A AFLT m17,exact_cancellation,0
+E2018,2015Q2,22,C/A HYDR m17,exact_cancellation,0
+E2018,2015Q2,22,C/A IRAO m17,exact_cancellation,0
+E2018,2015Q2,22,C/A LSRG m17,exact_cancellation,0
+E2018,2015Q2,22,C/A MGNT m17,exact_cancellation,0
+E2018,2015Q2,22,C/A MOEX m17,exact_cancellation,0
+E2018,2015Q2,22,C/A NVTK m17,exact_cancellation,0
+E2018,2015Q2,22,C/A OGKB m17,exact_cancellation,0
+E2018,2015Q2,22,C/A RTKM m17,exact_cancellation,0
+E2018,2015Q2,22,C/A SBER m17,exact_cancellation,0
+E2018,2015Q2,22,C/A TATN m17,exact_cancellation,0
+E2018,2015Q2,22,C/U  m17,exact_cancellation,0
+E2018,2015Q2,22,C/U  day,exact_cancellation,0
+E2018,2015Q2,22,C/U  within,exact_cancellation,0
+E2018,2015Q2,22,C/U AFLT m17,exact_cancellation,0
+E2018,2015Q2,22,C/U AFLT day,exact_cancellation,0
+E2018,2015Q2,22,C/U AFLT within,exact_cancellation,0
+E2018,2015Q2,22,C/U ALRS m17,exact_cancellation,0
+E2018,2015Q2,22,C/U ALRS day,exact_cancellation,0
+E2018,2015Q2,22,C/U ALRS within,exact_cancellation,0
+E2018,2015Q2,22,C/U HYDR m17,exact_cancellation,0
+E2018,2015Q2,22,C/U HYDR day,exact_cancellation,0
+E2018,2015Q2,22,C/U HYDR within,exact_cancellation,0
+E2018,2015Q2,22,C/U IRAO m17,exact_cancellation,0
+E2018,2015Q2,22,C/U IRAO day,exact_cancellation,0
+E2018,2015Q2,22,C/U IRAO within,exact_cancellation,0
+E2018,2015Q2,22,C/U LKOH m17,exact_cancellation,0
+E2018,2015Q2,22,C/U LKOH day,exact_cancellation,0
+E2018,2015Q2,22,C/U LKOH within,exact_cancellation,0
+E2018,2015Q2,22,C/U LSRG m17,exact_cancellation,0
+E2018,2015Q2,22,C/U LSRG day,exact_cancellation,0
+E2018,2015Q2,22,C/U LSRG within,exact_cancellation,0
+E2018,2015Q2,22,C/U MGNT m17,exact_cancellation,0
+E2018,2015Q2,22,C/U MGNT day,exact_cancellation,0
+E2018,2015Q2,22,C/U MGNT within,exact_cancellation,0
+E2018,2015Q2,22,C/U MOEX m17,exact_cancellation,0
+E2018,2015Q2,22,C/U MOEX day,exact_cancellation,0
+E2018,2015Q2,22,C/U MOEX within,exact_cancellation,0
+E2018,2015Q2,22,C/U MTLR m17,exact_cancellation,0
+E2018,2015Q2,22,C/U MTLR day,exact_cancellation,0
+E2018,2015Q2,22,C/U MTLR within,exact_cancellation,0
+E2018,2015Q2,22,C/U MTSS m17,exact_cancellation,0
+E2018,2015Q2,22,C/U MTSS day,exact_cancellation,0
+E2018,2015Q2,22,C/U MTSS within,exact_cancellation,0
+E2018,2015Q2,22,C/U NVTK m17,exact_cancellation,0
+E2018,2015Q2,22,C/U NVTK day,exact_cancellation,0
+E2018,2015Q2,22,C/U NVTK within,exact_cancellation,0
+E2018,2015Q2,22,C/U OGKB m17,exact_cancellation,0
+E2018,2015Q2,22,C/U OGKB day,exact_cancellation,0
+E2018,2015Q2,22,C/U OGKB within,exact_cancellation,0
+E2018,2015Q2,22,C/U PHOR m17,exact_cancellation,0
+E2018,2015Q2,22,C/U PHOR day,exact_cancellation,0
+E2018,2015Q2,22,C/U PHOR within,exact_cancellation,0
+E2018,2015Q2,22,C/U RTKM m17,exact_cancellation,0
+E2018,2015Q2,22,C/U RTKM day,exact_cancellation,0
+E2018,2015Q2,22,C/U RTKM within,exact_cancellation,0
+E2018,2015Q2,22,C/U SBER m17,exact_cancellation,0
+E2018,2015Q2,22,C/U SBER day,exact_cancellation,0
+E2018,2015Q2,22,C/U SBER within,exact_cancellation,0
+E2018,2015Q2,22,C/U TATN m17,exact_cancellation,0
+E2018,2015Q2,22,C/U TATN day,exact_cancellation,0
+E2018,2015Q2,22,C/U TATN within,exact_cancellation,0
+E2018,2015Q2,22,C/U VTBR m17,exact_cancellation,0
+E2018,2015Q2,22,C/U VTBR day,exact_cancellation,0
+E2018,2015Q2,22,C/U VTBR within,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-05,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-06,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-07,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-08,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-12,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-13,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-14,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-15,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-18,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-19,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-20,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-21,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-22,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-25,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-26,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-27,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-28,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-05-29,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-01,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-02,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-03,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-04,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-05,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-08,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-09,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-10,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-11,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-15,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-16,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-17,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-18,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-19,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-22,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-23,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-24,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-25,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-26,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-29,exact_cancellation,0
+E2018,2015Q2,22,C/U 2015-06-30,exact_cancellation,0
+E2018,2015Q3,22,A/U AFLT m17,exact_cancellation,0
+E2018,2015Q3,22,A/U IRAO m17,exact_cancellation,0
+E2018,2015Q3,22,A/U LSRG m17,exact_cancellation,0
+E2018,2015Q3,22,A/U MGNT m17,exact_cancellation,0
+E2018,2015Q3,22,A/U MOEX m17,exact_cancellation,0
+E2018,2015Q3,22,A/U NVTK m17,exact_cancellation,0
+E2018,2015Q3,22,A/U OGKB m17,exact_cancellation,0
+E2018,2015Q3,22,A/U RTKM m17,exact_cancellation,0
+E2018,2015Q3,22,A/U SBER m17,exact_cancellation,0
+E2018,2015Q3,22,A/U VTBR m17,exact_cancellation,0
+E2018,2015Q3,22,C/R AFLT m17,exact_cancellation,0
+E2018,2015Q3,22,C/R IRAO m17,exact_cancellation,0
+E2018,2015Q3,22,C/R LSRG m17,exact_cancellation,0
+E2018,2015Q3,22,C/R MGNT m17,exact_cancellation,0
+E2018,2015Q3,22,C/R MOEX m17,exact_cancellation,0
+E2018,2015Q3,22,C/R NVTK m17,exact_cancellation,0
+E2018,2015Q3,22,C/R OGKB m17,exact_cancellation,0
+E2018,2015Q3,22,C/R RTKM m17,exact_cancellation,0
+E2018,2015Q3,22,C/R SBER m17,exact_cancellation,0
+E2018,2015Q3,22,C/R VTBR m17,exact_cancellation,0
+E2018,2015Q3,22,C/A AFLT m17,exact_cancellation,0
+E2018,2015Q3,22,C/A HYDR m17,exact_cancellation,0
+E2018,2015Q3,22,C/A IRAO m17,exact_cancellation,0
+E2018,2015Q3,22,C/A LSRG m17,exact_cancellation,0
+E2018,2015Q3,22,C/A MGNT m17,exact_cancellation,0
+E2018,2015Q3,22,C/A MOEX m17,exact_cancellation,0
+E2018,2015Q3,22,C/A NVTK m17,exact_cancellation,0
+E2018,2015Q3,22,C/A OGKB m17,exact_cancellation,0
+E2018,2015Q3,22,C/A RTKM m17,exact_cancellation,0
+E2018,2015Q3,22,C/A SBER m17,exact_cancellation,0
+E2018,2015Q3,22,C/A VTBR m17,exact_cancellation,0
+E2018,2015Q3,22,C/U AFLT m17,exact_cancellation,0
+E2018,2015Q3,22,C/U ALRS m17,exact_cancellation,0
+E2018,2015Q3,22,C/U IRAO m17,exact_cancellation,0
+E2018,2015Q3,22,C/U LKOH m17,exact_cancellation,0
+E2018,2015Q3,22,C/U LSRG m17,exact_cancellation,0
+E2018,2015Q3,22,C/U MGNT m17,exact_cancellation,0
+E2018,2015Q3,22,C/U MOEX m17,exact_cancellation,0
+E2018,2015Q3,22,C/U MTLR m17,exact_cancellation,0
+E2018,2015Q3,22,C/U MTSS m17,exact_cancellation,0
+E2018,2015Q3,22,C/U NVTK m17,exact_cancellation,0
+E2018,2015Q3,22,C/U OGKB m17,exact_cancellation,0
+E2018,2015Q3,22,C/U PHOR m17,exact_cancellation,0
+E2018,2015Q3,22,C/U RTKM m17,exact_cancellation,0
+E2018,2015Q3,22,C/U SBER m17,exact_cancellation,0
+E2018,2015Q3,22,C/U TATN m17,exact_cancellation,0
+E2018,2015Q3,22,C/U VTBR m17,exact_cancellation,0
+E2018,2015Q4,22,A/U IRAO m17,exact_cancellation,0
+E2018,2015Q4,22,A/U LSRG m17,exact_cancellation,0
+E2018,2015Q4,22,A/U MGNT m17,exact_cancellation,0
+E2018,2015Q4,22,A/U MOEX m17,exact_cancellation,0
+E2018,2015Q4,22,A/U NVTK m17,exact_cancellation,0
+E2018,2015Q4,22,A/U OGKB m17,exact_cancellation,0
+E2018,2015Q4,22,A/U SBER m17,exact_cancellation,0
+E2018,2015Q4,22,A/U TATN m17,exact_cancellation,0
+E2018,2015Q4,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2015Q4,22,C/R IRAO m17,exact_cancellation,0
+E2018,2015Q4,22,C/R LSRG m17,exact_cancellation,0
+E2018,2015Q4,22,C/R MGNT m17,exact_cancellation,0
+E2018,2015Q4,22,C/R MOEX m17,exact_cancellation,0
+E2018,2015Q4,22,C/R NVTK m17,exact_cancellation,0
+E2018,2015Q4,22,C/R OGKB m17,exact_cancellation,0
+E2018,2015Q4,22,C/R SBER m17,exact_cancellation,0
+E2018,2015Q4,22,C/R TATN m17,exact_cancellation,0
+E2018,2015Q4,22,C/A HYDR m17,exact_cancellation,0
+E2018,2015Q4,22,C/A IRAO m17,exact_cancellation,0
+E2018,2015Q4,22,C/A LKOH m17,exact_cancellation,0
+E2018,2015Q4,22,C/A LSRG m17,exact_cancellation,0
+E2018,2015Q4,22,C/A MGNT m17,exact_cancellation,0
+E2018,2015Q4,22,C/A MOEX m17,exact_cancellation,0
+E2018,2015Q4,22,C/A NVTK m17,exact_cancellation,0
+E2018,2015Q4,22,C/A OGKB m17,exact_cancellation,0
+E2018,2015Q4,22,C/A SBER m17,exact_cancellation,0
+E2018,2015Q4,22,C/A TATN m17,exact_cancellation,0
+E2018,2015Q4,22,C/U AFLT m17,exact_cancellation,0
+E2018,2015Q4,22,C/U ALRS m17,exact_cancellation,0
+E2018,2015Q4,22,C/U IRAO m17,exact_cancellation,0
+E2018,2015Q4,22,C/U LSRG m17,exact_cancellation,0
+E2018,2015Q4,22,C/U MGNT m17,exact_cancellation,0
+E2018,2015Q4,22,C/U MOEX m17,exact_cancellation,0
+E2018,2015Q4,22,C/U MTLR m17,exact_cancellation,0
+E2018,2015Q4,22,C/U MTSS m17,exact_cancellation,0
+E2018,2015Q4,22,C/U NVTK m17,exact_cancellation,0
+E2018,2015Q4,22,C/U OGKB m17,exact_cancellation,0
+E2018,2015Q4,22,C/U PHOR m17,exact_cancellation,0
+E2018,2015Q4,22,C/U RTKM m17,exact_cancellation,0
+E2018,2015Q4,22,C/U SBER m17,exact_cancellation,0
+E2018,2015Q4,22,C/U TATN m17,exact_cancellation,0
+E2018,2015Q4,22,C/U VTBR m17,exact_cancellation,0
+E2018,2016Q1,22,A/U IRAO m17,exact_cancellation,0
+E2018,2016Q1,22,A/U LKOH m17,exact_cancellation,0
+E2018,2016Q1,22,A/U LSRG m17,exact_cancellation,0
+E2018,2016Q1,22,A/U MGNT m17,exact_cancellation,0
+E2018,2016Q1,22,A/U MOEX m17,exact_cancellation,0
+E2018,2016Q1,22,A/U NVTK m17,exact_cancellation,0
+E2018,2016Q1,22,A/U OGKB m17,exact_cancellation,0
+E2018,2016Q1,22,A/U SBER m17,exact_cancellation,0
+E2018,2016Q1,22,A/U TATN m17,exact_cancellation,0
+E2018,2016Q1,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2016Q1,22,C/R IRAO m17,exact_cancellation,0
+E2018,2016Q1,22,C/R LKOH m17,exact_cancellation,0
+E2018,2016Q1,22,C/R LSRG m17,exact_cancellation,0
+E2018,2016Q1,22,C/R MGNT m17,exact_cancellation,0
+E2018,2016Q1,22,C/R MOEX m17,exact_cancellation,0
+E2018,2016Q1,22,C/R NVTK m17,exact_cancellation,0
+E2018,2016Q1,22,C/R OGKB m17,exact_cancellation,0
+E2018,2016Q1,22,C/R SBER m17,exact_cancellation,0
+E2018,2016Q1,22,C/R TATN m17,exact_cancellation,0
+E2018,2016Q1,22,C/A HYDR m17,exact_cancellation,0
+E2018,2016Q1,22,C/A IRAO m17,exact_cancellation,0
+E2018,2016Q1,22,C/A LKOH m17,exact_cancellation,0
+E2018,2016Q1,22,C/A LSRG m17,exact_cancellation,0
+E2018,2016Q1,22,C/A MGNT m17,exact_cancellation,0
+E2018,2016Q1,22,C/A MOEX m17,exact_cancellation,0
+E2018,2016Q1,22,C/A NVTK m17,exact_cancellation,0
+E2018,2016Q1,22,C/A OGKB m17,exact_cancellation,0
+E2018,2016Q1,22,C/A SBER m17,exact_cancellation,0
+E2018,2016Q1,22,C/A TATN m17,exact_cancellation,0
+E2018,2016Q1,22,C/U AFLT m17,exact_cancellation,0
+E2018,2016Q1,22,C/U ALRS m17,exact_cancellation,0
+E2018,2016Q1,22,C/U IRAO m17,exact_cancellation,0
+E2018,2016Q1,22,C/U LKOH m17,exact_cancellation,0
+E2018,2016Q1,22,C/U LSRG m17,exact_cancellation,0
+E2018,2016Q1,22,C/U MGNT m17,exact_cancellation,0
+E2018,2016Q1,22,C/U MOEX m17,exact_cancellation,0
+E2018,2016Q1,22,C/U MTLR m17,exact_cancellation,0
+E2018,2016Q1,22,C/U MTSS m17,exact_cancellation,0
+E2018,2016Q1,22,C/U NVTK m17,exact_cancellation,0
+E2018,2016Q1,22,C/U OGKB m17,exact_cancellation,0
+E2018,2016Q1,22,C/U PHOR m17,exact_cancellation,0
+E2018,2016Q1,22,C/U RTKM m17,exact_cancellation,0
+E2018,2016Q1,22,C/U SBER m17,exact_cancellation,0
+E2018,2016Q1,22,C/U TATN m17,exact_cancellation,0
+E2018,2016Q1,22,C/U VTBR m17,exact_cancellation,0
+E2018,2016Q2,22,A/U IRAO m17,exact_cancellation,0
+E2018,2016Q2,22,A/U LKOH m17,exact_cancellation,0
+E2018,2016Q2,22,A/U LSRG m17,exact_cancellation,0
+E2018,2016Q2,22,A/U MGNT m17,exact_cancellation,0
+E2018,2016Q2,22,A/U MOEX m17,exact_cancellation,0
+E2018,2016Q2,22,A/U NVTK m17,exact_cancellation,0
+E2018,2016Q2,22,A/U OGKB m17,exact_cancellation,0
+E2018,2016Q2,22,A/U SBER m17,exact_cancellation,0
+E2018,2016Q2,22,A/U TATN m17,exact_cancellation,0
+E2018,2016Q2,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2016Q2,22,C/R IRAO m17,exact_cancellation,0
+E2018,2016Q2,22,C/R LKOH m17,exact_cancellation,0
+E2018,2016Q2,22,C/R LSRG m17,exact_cancellation,0
+E2018,2016Q2,22,C/R MGNT m17,exact_cancellation,0
+E2018,2016Q2,22,C/R MOEX m17,exact_cancellation,0
+E2018,2016Q2,22,C/R NVTK m17,exact_cancellation,0
+E2018,2016Q2,22,C/R OGKB m17,exact_cancellation,0
+E2018,2016Q2,22,C/R SBER m17,exact_cancellation,0
+E2018,2016Q2,22,C/R TATN m17,exact_cancellation,0
+E2018,2016Q2,22,C/A HYDR m17,exact_cancellation,0
+E2018,2016Q2,22,C/A IRAO m17,exact_cancellation,0
+E2018,2016Q2,22,C/A LKOH m17,exact_cancellation,0
+E2018,2016Q2,22,C/A LSRG m17,exact_cancellation,0
+E2018,2016Q2,22,C/A MGNT m17,exact_cancellation,0
+E2018,2016Q2,22,C/A MOEX m17,exact_cancellation,0
+E2018,2016Q2,22,C/A NVTK m17,exact_cancellation,0
+E2018,2016Q2,22,C/A OGKB m17,exact_cancellation,0
+E2018,2016Q2,22,C/A SBER m17,exact_cancellation,0
+E2018,2016Q2,22,C/A TATN m17,exact_cancellation,0
+E2018,2016Q2,22,C/U AFLT m17,exact_cancellation,0
+E2018,2016Q2,22,C/U ALRS m17,exact_cancellation,0
+E2018,2016Q2,22,C/U IRAO m17,exact_cancellation,0
+E2018,2016Q2,22,C/U LKOH m17,exact_cancellation,0
+E2018,2016Q2,22,C/U LSRG m17,exact_cancellation,0
+E2018,2016Q2,22,C/U MGNT m17,exact_cancellation,0
+E2018,2016Q2,22,C/U MOEX m17,exact_cancellation,0
+E2018,2016Q2,22,C/U MTLR m17,exact_cancellation,0
+E2018,2016Q2,22,C/U MTSS m17,exact_cancellation,0
+E2018,2016Q2,22,C/U NVTK m17,exact_cancellation,0
+E2018,2016Q2,22,C/U OGKB m17,exact_cancellation,0
+E2018,2016Q2,22,C/U PHOR m17,exact_cancellation,0
+E2018,2016Q2,22,C/U RTKM m17,exact_cancellation,0
+E2018,2016Q2,22,C/U SBER m17,exact_cancellation,0
+E2018,2016Q2,22,C/U TATN m17,exact_cancellation,0
+E2018,2016Q2,22,C/U VTBR m17,exact_cancellation,0
+E2018,2016Q3,22,A/U ALRS m17,exact_cancellation,0
+E2018,2016Q3,22,A/U IRAO m17,exact_cancellation,0
+E2018,2016Q3,22,A/U LKOH m17,exact_cancellation,0
+E2018,2016Q3,22,A/U MGNT m17,exact_cancellation,0
+E2018,2016Q3,22,A/U MOEX m17,exact_cancellation,0
+E2018,2016Q3,22,A/U NVTK m17,exact_cancellation,0
+E2018,2016Q3,22,A/U OGKB m17,exact_cancellation,0
+E2018,2016Q3,22,A/U RTKM m17,exact_cancellation,0
+E2018,2016Q3,22,A/U SBER m17,exact_cancellation,0
+E2018,2016Q3,22,A/U TATN m17,exact_cancellation,0
+E2018,2016Q3,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2016Q3,22,C/R ALRS m17,exact_cancellation,0
+E2018,2016Q3,22,C/R IRAO m17,exact_cancellation,0
+E2018,2016Q3,22,C/R LKOH m17,exact_cancellation,0
+E2018,2016Q3,22,C/R MGNT m17,exact_cancellation,0
+E2018,2016Q3,22,C/R MOEX m17,exact_cancellation,0
+E2018,2016Q3,22,C/R NVTK m17,exact_cancellation,0
+E2018,2016Q3,22,C/R OGKB m17,exact_cancellation,0
+E2018,2016Q3,22,C/R RTKM m17,exact_cancellation,0
+E2018,2016Q3,22,C/R SBER m17,exact_cancellation,0
+E2018,2016Q3,22,C/R TATN m17,exact_cancellation,0
+E2018,2016Q3,22,C/A ALRS m17,exact_cancellation,0
+E2018,2016Q3,22,C/A HYDR m17,exact_cancellation,0
+E2018,2016Q3,22,C/A IRAO m17,exact_cancellation,0
+E2018,2016Q3,22,C/A LKOH m17,exact_cancellation,0
+E2018,2016Q3,22,C/A MGNT m17,exact_cancellation,0
+E2018,2016Q3,22,C/A MOEX m17,exact_cancellation,0
+E2018,2016Q3,22,C/A NVTK m17,exact_cancellation,0
+E2018,2016Q3,22,C/A OGKB m17,exact_cancellation,0
+E2018,2016Q3,22,C/A RTKM m17,exact_cancellation,0
+E2018,2016Q3,22,C/A SBER m17,exact_cancellation,0
+E2018,2016Q3,22,C/A TATN m17,exact_cancellation,0
+E2018,2016Q3,22,C/U AFLT m17,exact_cancellation,0
+E2018,2016Q3,22,C/U ALRS m17,exact_cancellation,0
+E2018,2016Q3,22,C/U IRAO m17,exact_cancellation,0
+E2018,2016Q3,22,C/U LKOH m17,exact_cancellation,0
+E2018,2016Q3,22,C/U LSRG m17,exact_cancellation,0
+E2018,2016Q3,22,C/U MGNT m17,exact_cancellation,0
+E2018,2016Q3,22,C/U MOEX m17,exact_cancellation,0
+E2018,2016Q3,22,C/U MTLR m17,exact_cancellation,0
+E2018,2016Q3,22,C/U MTSS m17,exact_cancellation,0
+E2018,2016Q3,22,C/U NVTK m17,exact_cancellation,0
+E2018,2016Q3,22,C/U OGKB m17,exact_cancellation,0
+E2018,2016Q3,22,C/U PHOR m17,exact_cancellation,0
+E2018,2016Q3,22,C/U RTKM m17,exact_cancellation,0
+E2018,2016Q3,22,C/U SBER m17,exact_cancellation,0
+E2018,2016Q3,22,C/U TATN m17,exact_cancellation,0
+E2018,2016Q3,22,C/U VTBR m17,exact_cancellation,0
+E2018,2016Q4,22,A/U ALRS m17,exact_cancellation,0
+E2018,2016Q4,22,A/U IRAO m17,exact_cancellation,0
+E2018,2016Q4,22,A/U LKOH m17,exact_cancellation,0
+E2018,2016Q4,22,A/U LSRG m17,exact_cancellation,0
+E2018,2016Q4,22,A/U MGNT m17,exact_cancellation,0
+E2018,2016Q4,22,A/U MOEX m17,exact_cancellation,0
+E2018,2016Q4,22,A/U NVTK m17,exact_cancellation,0
+E2018,2016Q4,22,A/U OGKB m17,exact_cancellation,0
+E2018,2016Q4,22,A/U RTKM m17,exact_cancellation,0
+E2018,2016Q4,22,A/U SBER m17,exact_cancellation,0
+E2018,2016Q4,22,A/U TATN m17,exact_cancellation,0
+E2018,2016Q4,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2016Q4,22,C/R ALRS m17,exact_cancellation,0
+E2018,2016Q4,22,C/R IRAO m17,exact_cancellation,0
+E2018,2016Q4,22,C/R LKOH m17,exact_cancellation,0
+E2018,2016Q4,22,C/R LSRG m17,exact_cancellation,0
+E2018,2016Q4,22,C/R MGNT m17,exact_cancellation,0
+E2018,2016Q4,22,C/R MOEX m17,exact_cancellation,0
+E2018,2016Q4,22,C/R NVTK m17,exact_cancellation,0
+E2018,2016Q4,22,C/R OGKB m17,exact_cancellation,0
+E2018,2016Q4,22,C/R RTKM m17,exact_cancellation,0
+E2018,2016Q4,22,C/R SBER m17,exact_cancellation,0
+E2018,2016Q4,22,C/R TATN m17,exact_cancellation,0
+E2018,2016Q4,22,C/A ALRS m17,exact_cancellation,0
+E2018,2016Q4,22,C/A HYDR m17,exact_cancellation,0
+E2018,2016Q4,22,C/A IRAO m17,exact_cancellation,0
+E2018,2016Q4,22,C/A LKOH m17,exact_cancellation,0
+E2018,2016Q4,22,C/A LSRG m17,exact_cancellation,0
+E2018,2016Q4,22,C/A MGNT m17,exact_cancellation,0
+E2018,2016Q4,22,C/A MOEX m17,exact_cancellation,0
+E2018,2016Q4,22,C/A NVTK m17,exact_cancellation,0
+E2018,2016Q4,22,C/A OGKB m17,exact_cancellation,0
+E2018,2016Q4,22,C/A RTKM m17,exact_cancellation,0
+E2018,2016Q4,22,C/A SBER m17,exact_cancellation,0
+E2018,2016Q4,22,C/A TATN m17,exact_cancellation,0
+E2018,2016Q4,22,C/U AFLT m17,exact_cancellation,0
+E2018,2016Q4,22,C/U ALRS m17,exact_cancellation,0
+E2018,2016Q4,22,C/U IRAO m17,exact_cancellation,0
+E2018,2016Q4,22,C/U LKOH m17,exact_cancellation,0
+E2018,2016Q4,22,C/U LSRG m17,exact_cancellation,0
+E2018,2016Q4,22,C/U MGNT m17,exact_cancellation,0
+E2018,2016Q4,22,C/U MOEX m17,exact_cancellation,0
+E2018,2016Q4,22,C/U MTLR m17,exact_cancellation,0
+E2018,2016Q4,22,C/U MTSS m17,exact_cancellation,0
+E2018,2016Q4,22,C/U NVTK m17,exact_cancellation,0
+E2018,2016Q4,22,C/U OGKB m17,exact_cancellation,0
+E2018,2016Q4,22,C/U PHOR m17,exact_cancellation,0
+E2018,2016Q4,22,C/U RTKM m17,exact_cancellation,0
+E2018,2016Q4,22,C/U SBER m17,exact_cancellation,0
+E2018,2016Q4,22,C/U TATN m17,exact_cancellation,0
+E2018,2016Q4,22,C/U VTBR m17,exact_cancellation,0
+E2018,2017Q1,22,A/U ALRS m17,exact_cancellation,0
+E2018,2017Q1,22,A/U IRAO m17,exact_cancellation,0
+E2018,2017Q1,22,A/U LKOH m17,exact_cancellation,0
+E2018,2017Q1,22,A/U LSRG m17,exact_cancellation,0
+E2018,2017Q1,22,A/U MGNT m17,exact_cancellation,0
+E2018,2017Q1,22,A/U MOEX m17,exact_cancellation,0
+E2018,2017Q1,22,A/U NVTK m17,exact_cancellation,0
+E2018,2017Q1,22,A/U OGKB m17,exact_cancellation,0
+E2018,2017Q1,22,A/U RTKM m17,exact_cancellation,0
+E2018,2017Q1,22,A/U SBER m17,exact_cancellation,0
+E2018,2017Q1,22,A/U TATN m17,exact_cancellation,0
+E2018,2017Q1,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2017Q1,22,C/R ALRS m17,exact_cancellation,0
+E2018,2017Q1,22,C/R IRAO m17,exact_cancellation,0
+E2018,2017Q1,22,C/R LKOH m17,exact_cancellation,0
+E2018,2017Q1,22,C/R LSRG m17,exact_cancellation,0
+E2018,2017Q1,22,C/R MGNT m17,exact_cancellation,0
+E2018,2017Q1,22,C/R MOEX m17,exact_cancellation,0
+E2018,2017Q1,22,C/R NVTK m17,exact_cancellation,0
+E2018,2017Q1,22,C/R OGKB m17,exact_cancellation,0
+E2018,2017Q1,22,C/R RTKM m17,exact_cancellation,0
+E2018,2017Q1,22,C/R SBER m17,exact_cancellation,0
+E2018,2017Q1,22,C/R TATN m17,exact_cancellation,0
+E2018,2017Q1,22,C/A ALRS m17,exact_cancellation,0
+E2018,2017Q1,22,C/A HYDR m17,exact_cancellation,0
+E2018,2017Q1,22,C/A IRAO m17,exact_cancellation,0
+E2018,2017Q1,22,C/A LKOH m17,exact_cancellation,0
+E2018,2017Q1,22,C/A LSRG m17,exact_cancellation,0
+E2018,2017Q1,22,C/A MGNT m17,exact_cancellation,0
+E2018,2017Q1,22,C/A MOEX m17,exact_cancellation,0
+E2018,2017Q1,22,C/A NVTK m17,exact_cancellation,0
+E2018,2017Q1,22,C/A OGKB m17,exact_cancellation,0
+E2018,2017Q1,22,C/A RTKM m17,exact_cancellation,0
+E2018,2017Q1,22,C/A SBER m17,exact_cancellation,0
+E2018,2017Q1,22,C/A TATN m17,exact_cancellation,0
+E2018,2017Q1,22,C/U AFLT m17,exact_cancellation,0
+E2018,2017Q1,22,C/U ALRS m17,exact_cancellation,0
+E2018,2017Q1,22,C/U IRAO m17,exact_cancellation,0
+E2018,2017Q1,22,C/U LKOH m17,exact_cancellation,0
+E2018,2017Q1,22,C/U LSRG m17,exact_cancellation,0
+E2018,2017Q1,22,C/U MGNT m17,exact_cancellation,0
+E2018,2017Q1,22,C/U MOEX m17,exact_cancellation,0
+E2018,2017Q1,22,C/U MTLR m17,exact_cancellation,0
+E2018,2017Q1,22,C/U MTSS m17,exact_cancellation,0
+E2018,2017Q1,22,C/U NVTK m17,exact_cancellation,0
+E2018,2017Q1,22,C/U OGKB m17,exact_cancellation,0
+E2018,2017Q1,22,C/U PHOR m17,exact_cancellation,0
+E2018,2017Q1,22,C/U RTKM m17,exact_cancellation,0
+E2018,2017Q1,22,C/U SBER m17,exact_cancellation,0
+E2018,2017Q1,22,C/U TATN m17,exact_cancellation,0
+E2018,2017Q1,22,C/U VTBR m17,exact_cancellation,0
+E2018,2017Q2,22,A/U ALRS m17,exact_cancellation,0
+E2018,2017Q2,22,A/U IRAO m17,exact_cancellation,0
+E2018,2017Q2,22,A/U LKOH m17,exact_cancellation,0
+E2018,2017Q2,22,A/U LSRG m17,exact_cancellation,0
+E2018,2017Q2,22,A/U MGNT m17,exact_cancellation,0
+E2018,2017Q2,22,A/U MOEX m17,exact_cancellation,0
+E2018,2017Q2,22,A/U NVTK m17,exact_cancellation,0
+E2018,2017Q2,22,A/U OGKB m17,exact_cancellation,0
+E2018,2017Q2,22,A/U PHOR m17,exact_cancellation,0
+E2018,2017Q2,22,A/U RTKM m17,exact_cancellation,0
+E2018,2017Q2,22,A/U SBER m17,exact_cancellation,0
+E2018,2017Q2,22,A/U TATN m17,exact_cancellation,0
+E2018,2017Q2,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2017Q2,22,C/R ALRS m17,exact_cancellation,0
+E2018,2017Q2,22,C/R IRAO m17,exact_cancellation,0
+E2018,2017Q2,22,C/R LKOH m17,exact_cancellation,0
+E2018,2017Q2,22,C/R LSRG m17,exact_cancellation,0
+E2018,2017Q2,22,C/R MGNT m17,exact_cancellation,0
+E2018,2017Q2,22,C/R MOEX m17,exact_cancellation,0
+E2018,2017Q2,22,C/R NVTK m17,exact_cancellation,0
+E2018,2017Q2,22,C/R OGKB m17,exact_cancellation,0
+E2018,2017Q2,22,C/R PHOR m17,exact_cancellation,0
+E2018,2017Q2,22,C/R RTKM m17,exact_cancellation,0
+E2018,2017Q2,22,C/R SBER m17,exact_cancellation,0
+E2018,2017Q2,22,C/R TATN m17,exact_cancellation,0
+E2018,2017Q2,22,C/A ALRS m17,exact_cancellation,0
+E2018,2017Q2,22,C/A HYDR m17,exact_cancellation,0
+E2018,2017Q2,22,C/A IRAO m17,exact_cancellation,0
+E2018,2017Q2,22,C/A LKOH m17,exact_cancellation,0
+E2018,2017Q2,22,C/A LSRG m17,exact_cancellation,0
+E2018,2017Q2,22,C/A MGNT m17,exact_cancellation,0
+E2018,2017Q2,22,C/A MOEX m17,exact_cancellation,0
+E2018,2017Q2,22,C/A MTLR m17,exact_cancellation,0
+E2018,2017Q2,22,C/A NVTK m17,exact_cancellation,0
+E2018,2017Q2,22,C/A OGKB m17,exact_cancellation,0
+E2018,2017Q2,22,C/A PHOR m17,exact_cancellation,0
+E2018,2017Q2,22,C/A RTKM m17,exact_cancellation,0
+E2018,2017Q2,22,C/A SBER m17,exact_cancellation,0
+E2018,2017Q2,22,C/A TATN m17,exact_cancellation,0
+E2018,2017Q2,22,C/U AFLT m17,exact_cancellation,0
+E2018,2017Q2,22,C/U ALRS m17,exact_cancellation,0
+E2018,2017Q2,22,C/U IRAO m17,exact_cancellation,0
+E2018,2017Q2,22,C/U LKOH m17,exact_cancellation,0
+E2018,2017Q2,22,C/U LSRG m17,exact_cancellation,0
+E2018,2017Q2,22,C/U MGNT m17,exact_cancellation,0
+E2018,2017Q2,22,C/U MOEX m17,exact_cancellation,0
+E2018,2017Q2,22,C/U MTSS m17,exact_cancellation,0
+E2018,2017Q2,22,C/U NVTK m17,exact_cancellation,0
+E2018,2017Q2,22,C/U OGKB m17,exact_cancellation,0
+E2018,2017Q2,22,C/U PHOR m17,exact_cancellation,0
+E2018,2017Q2,22,C/U RTKM m17,exact_cancellation,0
+E2018,2017Q2,22,C/U SBER m17,exact_cancellation,0
+E2018,2017Q2,22,C/U TATN m17,exact_cancellation,0
+E2018,2017Q2,22,C/U VTBR m17,exact_cancellation,0
+E2018,2017Q3,22,A/U AFLT m17,exact_cancellation,0
+E2018,2017Q3,22,A/U ALRS m17,exact_cancellation,0
+E2018,2017Q3,22,A/U IRAO m17,exact_cancellation,0
+E2018,2017Q3,22,A/U LKOH m17,exact_cancellation,0
+E2018,2017Q3,22,A/U LSRG m17,exact_cancellation,0
+E2018,2017Q3,22,A/U MGNT m17,exact_cancellation,0
+E2018,2017Q3,22,A/U MOEX m17,exact_cancellation,0
+E2018,2017Q3,22,A/U NVTK m17,exact_cancellation,0
+E2018,2017Q3,22,A/U OGKB m17,exact_cancellation,0
+E2018,2017Q3,22,A/U PHOR m17,exact_cancellation,0
+E2018,2017Q3,22,A/U RTKM m17,exact_cancellation,0
+E2018,2017Q3,22,A/U SBER m17,exact_cancellation,0
+E2018,2017Q3,22,A/U TATN m17,exact_cancellation,0
+E2018,2017Q3,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2017Q3,22,C/R AFLT m17,exact_cancellation,0
+E2018,2017Q3,22,C/R ALRS m17,exact_cancellation,0
+E2018,2017Q3,22,C/R IRAO m17,exact_cancellation,0
+E2018,2017Q3,22,C/R LKOH m17,exact_cancellation,0
+E2018,2017Q3,22,C/R LSRG m17,exact_cancellation,0
+E2018,2017Q3,22,C/R MGNT m17,exact_cancellation,0
+E2018,2017Q3,22,C/R MOEX m17,exact_cancellation,0
+E2018,2017Q3,22,C/R NVTK m17,exact_cancellation,0
+E2018,2017Q3,22,C/R OGKB m17,exact_cancellation,0
+E2018,2017Q3,22,C/R PHOR m17,exact_cancellation,0
+E2018,2017Q3,22,C/R RTKM m17,exact_cancellation,0
+E2018,2017Q3,22,C/R SBER m17,exact_cancellation,0
+E2018,2017Q3,22,C/R TATN m17,exact_cancellation,0
+E2018,2017Q3,22,C/A AFLT m17,exact_cancellation,0
+E2018,2017Q3,22,C/A ALRS m17,exact_cancellation,0
+E2018,2017Q3,22,C/A HYDR m17,exact_cancellation,0
+E2018,2017Q3,22,C/A IRAO m17,exact_cancellation,0
+E2018,2017Q3,22,C/A LKOH m17,exact_cancellation,0
+E2018,2017Q3,22,C/A LSRG m17,exact_cancellation,0
+E2018,2017Q3,22,C/A MGNT m17,exact_cancellation,0
+E2018,2017Q3,22,C/A MOEX m17,exact_cancellation,0
+E2018,2017Q3,22,C/A MTLR m17,exact_cancellation,0
+E2018,2017Q3,22,C/A NVTK m17,exact_cancellation,0
+E2018,2017Q3,22,C/A OGKB m17,exact_cancellation,0
+E2018,2017Q3,22,C/A PHOR m17,exact_cancellation,0
+E2018,2017Q3,22,C/A RTKM m17,exact_cancellation,0
+E2018,2017Q3,22,C/A SBER m17,exact_cancellation,0
+E2018,2017Q3,22,C/A TATN m17,exact_cancellation,0
+E2018,2017Q3,22,C/U AFLT m17,exact_cancellation,0
+E2018,2017Q3,22,C/U ALRS m17,exact_cancellation,0
+E2018,2017Q3,22,C/U IRAO m17,exact_cancellation,0
+E2018,2017Q3,22,C/U LKOH m17,exact_cancellation,0
+E2018,2017Q3,22,C/U LSRG m17,exact_cancellation,0
+E2018,2017Q3,22,C/U MGNT m17,exact_cancellation,0
+E2018,2017Q3,22,C/U MOEX m17,exact_cancellation,0
+E2018,2017Q3,22,C/U MTSS m17,exact_cancellation,0
+E2018,2017Q3,22,C/U NVTK m17,exact_cancellation,0
+E2018,2017Q3,22,C/U OGKB m17,exact_cancellation,0
+E2018,2017Q3,22,C/U PHOR m17,exact_cancellation,0
+E2018,2017Q3,22,C/U RTKM m17,exact_cancellation,0
+E2018,2017Q3,22,C/U SBER m17,exact_cancellation,0
+E2018,2017Q3,22,C/U TATN m17,exact_cancellation,0
+E2018,2017Q3,22,C/U VTBR m17,exact_cancellation,0
+E2018,2017Q4,22,A/U AFLT m17,exact_cancellation,0
+E2018,2017Q4,22,A/U ALRS m17,exact_cancellation,0
+E2018,2017Q4,22,A/U IRAO m17,exact_cancellation,0
+E2018,2017Q4,22,A/U LKOH m17,exact_cancellation,0
+E2018,2017Q4,22,A/U LSRG m17,exact_cancellation,0
+E2018,2017Q4,22,A/U MGNT m17,exact_cancellation,0
+E2018,2017Q4,22,A/U MOEX m17,exact_cancellation,0
+E2018,2017Q4,22,A/U NVTK m17,exact_cancellation,0
+E2018,2017Q4,22,A/U OGKB m17,exact_cancellation,0
+E2018,2017Q4,22,A/U RTKM m17,exact_cancellation,0
+E2018,2017Q4,22,A/U SBER m17,exact_cancellation,0
+E2018,2017Q4,22,A/U TATN m17,exact_cancellation,0
+E2018,2017Q4,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2017Q4,22,C/R AFLT m17,exact_cancellation,0
+E2018,2017Q4,22,C/R ALRS m17,exact_cancellation,0
+E2018,2017Q4,22,C/R IRAO m17,exact_cancellation,0
+E2018,2017Q4,22,C/R LKOH m17,exact_cancellation,0
+E2018,2017Q4,22,C/R LSRG m17,exact_cancellation,0
+E2018,2017Q4,22,C/R MGNT m17,exact_cancellation,0
+E2018,2017Q4,22,C/R MOEX m17,exact_cancellation,0
+E2018,2017Q4,22,C/R NVTK m17,exact_cancellation,0
+E2018,2017Q4,22,C/R OGKB m17,exact_cancellation,0
+E2018,2017Q4,22,C/R RTKM m17,exact_cancellation,0
+E2018,2017Q4,22,C/R SBER m17,exact_cancellation,0
+E2018,2017Q4,22,C/R TATN m17,exact_cancellation,0
+E2018,2017Q4,22,C/A AFLT m17,exact_cancellation,0
+E2018,2017Q4,22,C/A ALRS m17,exact_cancellation,0
+E2018,2017Q4,22,C/A HYDR m17,exact_cancellation,0
+E2018,2017Q4,22,C/A IRAO m17,exact_cancellation,0
+E2018,2017Q4,22,C/A LKOH m17,exact_cancellation,0
+E2018,2017Q4,22,C/A LSRG m17,exact_cancellation,0
+E2018,2017Q4,22,C/A MGNT m17,exact_cancellation,0
+E2018,2017Q4,22,C/A MOEX m17,exact_cancellation,0
+E2018,2017Q4,22,C/A MTLR m17,exact_cancellation,0
+E2018,2017Q4,22,C/A NVTK m17,exact_cancellation,0
+E2018,2017Q4,22,C/A OGKB m17,exact_cancellation,0
+E2018,2017Q4,22,C/A RTKM m17,exact_cancellation,0
+E2018,2017Q4,22,C/A SBER m17,exact_cancellation,0
+E2018,2017Q4,22,C/A TATN m17,exact_cancellation,0
+E2018,2017Q4,22,C/U AFLT m17,exact_cancellation,0
+E2018,2017Q4,22,C/U ALRS m17,exact_cancellation,0
+E2018,2017Q4,22,C/U IRAO m17,exact_cancellation,0
+E2018,2017Q4,22,C/U LKOH m17,exact_cancellation,0
+E2018,2017Q4,22,C/U LSRG m17,exact_cancellation,0
+E2018,2017Q4,22,C/U MGNT m17,exact_cancellation,0
+E2018,2017Q4,22,C/U MOEX m17,exact_cancellation,0
+E2018,2017Q4,22,C/U MTSS m17,exact_cancellation,0
+E2018,2017Q4,22,C/U NVTK m17,exact_cancellation,0
+E2018,2017Q4,22,C/U OGKB m17,exact_cancellation,0
+E2018,2017Q4,22,C/U PHOR m17,exact_cancellation,0
+E2018,2017Q4,22,C/U RTKM m17,exact_cancellation,0
+E2018,2017Q4,22,C/U SBER m17,exact_cancellation,0
+E2018,2017Q4,22,C/U TATN m17,exact_cancellation,0
+E2018,2017Q4,22,C/U VTBR m17,exact_cancellation,0
+E2018,2018,22,A/U AFLT m17,exact_cancellation,0
+E2018,2018,22,A/U ALRS m17,exact_cancellation,0
+E2018,2018,22,A/U IRAO m17,exact_cancellation,0
+E2018,2018,22,A/U LKOH m17,exact_cancellation,0
+E2018,2018,22,A/U LSRG m17,exact_cancellation,0
+E2018,2018,22,A/U MGNT m17,exact_cancellation,0
+E2018,2018,22,A/U MOEX m17,exact_cancellation,0
+E2018,2018,22,A/U NVTK m17,exact_cancellation,0
+E2018,2018,22,A/U OGKB m17,exact_cancellation,0
+E2018,2018,22,A/U PHOR m17,exact_cancellation,0
+E2018,2018,22,A/U RTKM m17,exact_cancellation,0
+E2018,2018,22,A/U SBER m17,exact_cancellation,0
+E2018,2018,22,A/U TATN m17,exact_cancellation,0
+E2018,2018,22,A/U VTBR m17,exact_cancellation,0
+E2018,2018,22,A/Bbar IRAO m17,exact_cancellation,0
+E2018,2018,22,C/R AFLT m17,exact_cancellation,0
+E2018,2018,22,C/R ALRS m17,exact_cancellation,0
+E2018,2018,22,C/R IRAO m17,exact_cancellation,0
+E2018,2018,22,C/R LKOH m17,exact_cancellation,0
+E2018,2018,22,C/R LSRG m17,exact_cancellation,0
+E2018,2018,22,C/R MGNT m17,exact_cancellation,0
+E2018,2018,22,C/R MOEX m17,exact_cancellation,0
+E2018,2018,22,C/R NVTK m17,exact_cancellation,0
+E2018,2018,22,C/R OGKB m17,exact_cancellation,0
+E2018,2018,22,C/R PHOR m17,exact_cancellation,0
+E2018,2018,22,C/R RTKM m17,exact_cancellation,0
+E2018,2018,22,C/R SBER m17,exact_cancellation,0
+E2018,2018,22,C/R TATN m17,exact_cancellation,0
+E2018,2018,22,C/R VTBR m17,exact_cancellation,0
+E2018,2018,22,C/A AFLT m17,exact_cancellation,0
+E2018,2018,22,C/A ALRS m17,exact_cancellation,0
+E2018,2018,22,C/A HYDR m17,exact_cancellation,0
+E2018,2018,22,C/A IRAO m17,exact_cancellation,0
+E2018,2018,22,C/A LKOH m17,exact_cancellation,0
+E2018,2018,22,C/A LSRG m17,exact_cancellation,0
+E2018,2018,22,C/A MGNT m17,exact_cancellation,0
+E2018,2018,22,C/A MOEX m17,exact_cancellation,0
+E2018,2018,22,C/A MTLR m17,exact_cancellation,0
+E2018,2018,22,C/A NVTK m17,exact_cancellation,0
+E2018,2018,22,C/A OGKB m17,exact_cancellation,0
+E2018,2018,22,C/A PHOR m17,exact_cancellation,0
+E2018,2018,22,C/A RTKM m17,exact_cancellation,0
+E2018,2018,22,C/A SBER m17,exact_cancellation,0
+E2018,2018,22,C/A TATN m17,exact_cancellation,0
+E2018,2018,22,C/A VTBR m17,exact_cancellation,0
+E2018,2018,22,C/U AFLT m17,exact_cancellation,0
+E2018,2018,22,C/U ALRS m17,exact_cancellation,0
+E2018,2018,22,C/U IRAO m17,exact_cancellation,0
+E2018,2018,22,C/U LKOH m17,exact_cancellation,0
+E2018,2018,22,C/U LSRG m17,exact_cancellation,0
+E2018,2018,22,C/U MGNT m17,exact_cancellation,0
+E2018,2018,22,C/U MOEX m17,exact_cancellation,0
+E2018,2018,22,C/U MTSS m17,exact_cancellation,0
+E2018,2018,22,C/U NVTK m17,exact_cancellation,0
+E2018,2018,22,C/U OGKB m17,exact_cancellation,0
+E2018,2018,22,C/U PHOR m17,exact_cancellation,0
+E2018,2018,22,C/U RTKM m17,exact_cancellation,0
+E2018,2018,22,C/U SBER m17,exact_cancellation,0
+E2018,2018,22,C/U TATN m17,exact_cancellation,0
+E2018,2018,22,C/U VTBR m17,exact_cancellation,0

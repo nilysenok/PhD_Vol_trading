@@ -1,0 +1,9 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+codes 306 extra [] own only []
+forecasts 25650 extra [] own only []
+labels 25650 extra [] own only []
+params 9078 extra [] own only []
+ledger 1068 extra ['N', 'alpha', 'cold', 'k', 'loss_keys', 'n_ok', 'n_outside', 'n_unavailable', 'n_zero', 'q_count', 'routing', 'status'] own only []
+ledger concentration difference 66 max 1.942890293094024e-16 over threshold/sign 0
+dates 6684 extra [] own only []
+MATCH ['codes', 'forecasts', 'labels', 'params', 'ledger', 'dates']

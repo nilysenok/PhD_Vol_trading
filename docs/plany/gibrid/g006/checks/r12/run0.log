@@ -1,0 +1,57 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+PASS personal clocks, fallback, missing, IRAO, physical truncation, tp=cut and future
+PASS exact zeros, strict signs, permutations, denominator and both decompositions
+PASS split/cold/full/empty, all permutations, subsets, nonlinear within, C 17 wins
+PASS common quarter, annual gate, labels truncation, all donor pairs
+SHA 2016 10955 48325848f8399749a098964691f3421272fc8c29a538f0cc36ec734f0b33349b
+SHA 2018 19557 71bbd0acf16fd2126d45a5dc49c3e55e82143ac5e2a34c8a935e045fbf8e1ebc
+locked 2016 2015Q1
+locked 2016 2015Q2
+locked 2016 2015Q3
+locked 2016 2015Q4
+locked 2016 2016
+locked 2018 2015Q1
+locked 2018 2015Q2
+locked 2018 2015Q3
+locked 2018 2015Q4
+locked 2018 2016Q1
+locked 2018 2016Q2
+locked 2018 2016Q3
+locked 2018 2016Q4
+locked 2018 2017Q1
+locked 2018 2017Q2
+locked 2018 2017Q3
+locked 2018 2017Q4
+locked 2018 2018
+assess {'branch': 'E2016', 'block': '2015Q1', 'h': 22}
+assess {'branch': 'E2016', 'block': '2015Q2', 'h': 22}
+assess {'branch': 'E2016', 'block': '2015Q3', 'h': 22}
+assess {'branch': 'E2016', 'block': '2015Q4', 'h': 22}
+assess {'branch': 'E2016', 'block': '2016', 'h': 22}
+assess {'branch': 'E2018', 'block': '2015Q1', 'h': 22}
+assess {'branch': 'E2018', 'block': '2015Q2', 'h': 22}
+assess {'branch': 'E2018', 'block': '2015Q3', 'h': 22}
+assess {'branch': 'E2018', 'block': '2015Q4', 'h': 22}
+assess {'branch': 'E2018', 'block': '2016Q1', 'h': 22}
+assess {'branch': 'E2018', 'block': '2016Q2', 'h': 22}
+assess {'branch': 'E2018', 'block': '2016Q3', 'h': 22}
+assess {'branch': 'E2018', 'block': '2016Q4', 'h': 22}
+assess {'branch': 'E2018', 'block': '2017Q1', 'h': 22}
+assess {'branch': 'E2018', 'block': '2017Q2', 'h': 22}
+assess {'branch': 'E2018', 'block': '2017Q3', 'h': 22}
+assess {'branch': 'E2018', 'block': '2017Q4', 'h': 22}
+assess {'branch': 'E2018', 'block': '2018', 'h': 22}
+branch  external  hyp
+E2016   False     A      0
+                  B      2
+                  C      2
+        True      A      0
+                  B      0
+                  C      0
+E2018   False     A      2
+                  B      4
+                  C      5
+        True      A      0
+                  B      0
+                  C      0
+Name: passed, dtype: int64

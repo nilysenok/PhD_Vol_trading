@@ -1,0 +1,12 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+2015 prefix recurrence PASS
+codes, donor permutations and ties PASS 306 25650 9078
+external    False  True
+branch hyp
+E2016  A        0      0
+       B        2      0
+       C        2      0
+E2018  A        2      0
+       B        4      0
+       C        5      0
+ledger PASS 1068 25650 6684

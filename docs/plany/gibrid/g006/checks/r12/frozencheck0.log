@@ -1,0 +1,13 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+PASS personal clocks, fallback, missing, IRAO, physical truncation, tp=cut and future
+PASS exact zeros, strict signs, permutations, denominator and both decompositions
+PASS split/cold/full/empty, all permutations, subsets, nonlinear within, C 17 wins
+PASS common quarter, annual gate, labels truncation, all donor pairs
+SHA 2016 10955 48325848f8399749a098964691f3421272fc8c29a538f0cc36ec734f0b33349b
+SHA 2018 19557 71bbd0acf16fd2126d45a5dc49c3e55e82143ac5e2a34c8a935e045fbf8e1ebc
+inputs 2 extra [] own only []
+history 30512 extra [] own only []
+support 2720 extra [] own only []
+overlap 21760 extra [] own only []
+frozen supplemental and SHA PASS

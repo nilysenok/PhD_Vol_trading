@@ -1,0 +1,4 @@
+R12 42f9f7652 b15fc493f3674d8b624c405556e16004f126cbf5f887112715ddeac836925c7b PASS
+PASS personal clocks, fallback, missing, IRAO, physical truncation, tp=cut and future
+PASS exact zeros, strict signs, permutations, denominator and both decompositions
+PASS split/cold/full/empty, all permutations, subsets, nonlinear within, C 17 wins
