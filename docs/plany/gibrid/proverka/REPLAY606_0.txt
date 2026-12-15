@@ -1,0 +1,2 @@
+frozen frames exact
+PASS own K608 A 231030 162 0.0

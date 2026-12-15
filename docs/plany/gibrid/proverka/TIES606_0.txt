@@ -1,0 +1,58 @@
+freeze606.csv F
+rule       FA  FN  FC  FG  FZ  FE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+freeze606.csv R
+rule       RA  RN  RC  RG  RZ  RE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+freeze606.csv L
+rule       LA  LN  LC  LG  LZ  LE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+ledger.csv F
+rule       FA  FN  FC  FG  FZ  FE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+ledger.csv R
+rule       RA  RN  RC  RG  RZ  RE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+ledger.csv L
+rule       LA  LN  LC  LG  LZ  LE  B  XP  A=N
+branch h                                     
+T2019  1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+full   1    0   0   0   1   0   0  0   0    0
+       5    0   0   0   1   0   0  0   0    0
+       22   0   0   0   1   0   0  0   0    0
+F 918 A-N zero 0 A-C zero 0
+R 918 A-N zero 0 A-C zero 2
+L 918 A-N zero 0 A-C zero 2
+PASS

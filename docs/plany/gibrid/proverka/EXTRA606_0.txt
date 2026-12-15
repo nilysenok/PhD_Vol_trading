@@ -1,0 +1,106 @@
+inputs_K606 rows 27846 fields 194922 cumulative errors 0
+inputs rows 27846 fields 194922 cumulative errors 0
+past_early_603 z 48906 max 1.1368683772161603e-13 fail 0
+past_early_603 rows 48906 fields 97812 cumulative errors 0
+past_early_606 z 48906 max 1.1368683772161603e-13 fail 0
+past_early_606 rows 48906 fields 97812 cumulative errors 0
+middle y 48906 max 0.0 fail 0
+middle f 48906 max 1.3877787807814457e-17 fail 0
+middle rows 48906 fields 293436 cumulative errors 0
+T accuracy 2.220446049250313e-16
+counts rows 19278 fields 77112 cumulative errors 0
+params a 5508 max 1.4432899320127035e-15 fail 0
+params b 5508 max 1.687538997430238e-14 fail 0
+params R 5508 max 6.661338147750939e-16 fail 0
+params A 5508 max 4.440892098500626e-16 fail 0
+params N 5508 max 4.440892098500626e-16 fail 0
+params C 5508 max 5.551115123125783e-16 fail 0
+params G 5508 max 6.661338147750939e-16 fail 0
+params Z 5508 max 6.661338147750939e-16 fail 0
+params A_n00 5508 max 0.0 fail 0
+params B0_n00 5508 max 0.0 fail 0
+params B1_n00 5508 max 0.0 fail 0
+params C_n00 5508 max 5.684341886080802e-14 fail 0
+params G_n00 5508 max 5.684341886080802e-14 fail 0
+params N_n00 5508 max 5.684341886080802e-14 fail 0
+params A_n01 5508 max 0.0 fail 0
+params B0_n01 5508 max 0.0 fail 0
+params B1_n01 5508 max 0.0 fail 0
+params C_n01 5508 max 2.842170943040401e-14 fail 0
+params G_n01 5508 max 1.4210854715202004e-14 fail 0
+params N_n01 5508 max 1.4210854715202004e-14 fail 0
+params A_n10 5508 max 0.0 fail 0
+params B0_n10 5508 max 0.0 fail 0
+params B1_n10 5508 max 0.0 fail 0
+params C_n10 5508 max 2.842170943040401e-14 fail 0
+params G_n10 5508 max 1.4210854715202004e-14 fail 0
+params N_n10 5508 max 1.4210854715202004e-14 fail 0
+params A_n11 5508 max 0.0 fail 0
+params B0_n11 5508 max 0.0 fail 0
+params B1_n11 5508 max 0.0 fail 0
+params C_n11 5508 max 2.842170943040401e-14 fail 0
+params G_n11 5508 max 0.0 fail 0
+params N_n11 5508 max 1.4210854715202004e-14 fail 0
+params A_q 5508 max 0.0 fail 0
+params B0_q 5508 max 0.0 fail 0
+params B1_q 5508 max 0.0 fail 0
+params C_q 5508 max 1.1102230246251565e-16 fail 0
+params G_q 5508 max 1.1102230246251565e-16 fail 0
+params N_q 5508 max 1.1102230246251565e-16 fail 0
+params A_r 5508 max 0.0 fail 0
+params B0_r 5508 max 0.0 fail 0
+params B1_r 5508 max 0.0 fail 0
+params C_r 5508 max 2.220446049250313e-16 fail 0
+params G_r 5508 max 1.6653345369377348e-16 fail 0
+params N_r 5508 max 2.220446049250313e-16 fail 0
+params A_l 5508 max 0.0 fail 0
+params B0_l 5508 max 0.0 fail 0
+params B1_l 5508 max 0.0 fail 0
+params C_l 5508 max 2.220446049250313e-16 fail 0
+params G_l 5508 max 2.220446049250313e-16 fail 0
+params N_l 5508 max 2.220446049250313e-16 fail 0
+params A_qx 5508 max 0.0 fail 0
+params B0_qx 5508 max 0.0 fail 0
+params B1_qx 5508 max 0.0 fail 0
+params C_qx 5508 max 1.1102230246251565e-16 fail 0
+params G_qx 5508 max 1.1102230246251565e-16 fail 0
+params N_qx 5508 max 1.1102230246251565e-16 fail 0
+params A_rx 5508 max 0.0 fail 0
+params B0_rx 5508 max 0.0 fail 0
+params B1_rx 5508 max 0.0 fail 0
+params C_rx 5508 max 2.220446049250313e-16 fail 0
+params G_rx 5508 max 2.220446049250313e-16 fail 0
+params N_rx 5508 max 2.220446049250313e-16 fail 0
+params A_lx 5508 max 0.0 fail 0
+params B0_lx 5508 max 0.0 fail 0
+params B1_lx 5508 max 0.0 fail 0
+params C_lx 5508 max 3.3306690738754696e-16 fail 0
+params G_lx 5508 max 3.3306690738754696e-16 fail 0
+params N_lx 5508 max 3.885780586188048e-16 fail 0
+params A_f 5508 max 1.509903313490213e-14 fail 0
+params B0_f 5508 max 1.509903313490213e-14 fail 0
+params B1_f 5508 max 1.509903313490213e-14 fail 0
+params C_f 5508 max 1.509903313490213e-14 fail 0
+params G_f 5508 max 1.509903313490213e-14 fail 0
+params N_f 5508 max 1.509903313490213e-14 fail 0
+params A_contrast 5508 max 5.967448757360216e-16 fail 0
+params B0_contrast 5508 max 4.649058915617843e-16 fail 0
+params B1_contrast 5508 max 4.579669976578771e-16 fail 0
+params C_contrast 5508 max 5.828670879282072e-16 fail 0
+params G_contrast 5508 max 4.718447854656915e-16 fail 0
+params N_contrast 5508 max 5.828670879282072e-16 fail 0
+params rows 5508 fields 462672 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 4.85722573273506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 162 max 2.0274580625478933e-17 fail 0
+gains linear 162 max 5.46979996018937e-17 fail 0
+gains logpart 162 max 6.678685382510707e-17 fail 0
+gains pos 162 max 2.5153490401663703e-17 fail 0
+gains neg 162 max 2.0816681711721685e-17 fail 0
+gains best_s 162 max 9.324138683375338e-18 fail 0
+gains best_v 162 max 9.107298248878237e-18 fail 0
+gains cost 162 max 1.5612511283791264e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+PASS
