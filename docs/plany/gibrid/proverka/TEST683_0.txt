@@ -1,0 +1,34 @@
+test_common (__main__.Cases) ... ok
+test_constant (__main__.Cases) ... ok
+test_cut (__main__.Cases) ... ok
+test_full (__main__.Cases) ... ok
+test_joint (__main__.Cases) ... ok
+test_linear (__main__.Cases) ... ok
+test_own (__main__.Cases) ... ok
+test_peers (__main__.Cases) ... ok
+test_personal (__main__.Cases) ... ok
+test_span (__main__.Cases) ... ok
+test_time (__main__.Cases) ... FAIL
+test_calendar (test681.Trials) ... ok
+test_degenerate (test681.Trials) ... ok
+test_direct (test681.Trials) ... ok
+test_full (test681.Trials) ... ok
+test_future (test681.Trials) ... ok
+test_own (test681.Trials) ... ok
+test_partial (test681.Trials) ... ok
+test_windows (test681.Trials) ... ok
+
+======================================================================
+FAIL: test_time (__main__.Cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test683.py", line 87, in test_time
+    np.testing.assert_allclose(f,features(self.a,245,self.ds,22,-1)[0],atol=1.e-12)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core683.py", line 64, in features
+    assert (abs(main-fixed-sens*(tau-F)/t.base)<=1.e-9).all()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.062s
+
+FAILED (failures=1)

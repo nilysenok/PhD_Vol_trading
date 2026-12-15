@@ -1,0 +1,24 @@
+test_common (__main__.Cases) ... ok
+test_constant (__main__.Cases) ... ok
+test_cut (__main__.Cases) ... ok
+test_full (__main__.Cases) ... ok
+test_joint (__main__.Cases) ... ok
+test_linear (__main__.Cases) ... ok
+test_own (__main__.Cases) ... ok
+test_peers (__main__.Cases) ... ok
+test_personal (__main__.Cases) ... ok
+test_span (__main__.Cases) ... ok
+test_time (__main__.Cases) ... ok
+test_calendar (test681.Trials) ... ok
+test_degenerate (test681.Trials) ... ok
+test_direct (test681.Trials) ... ok
+test_full (test681.Trials) ... ok
+test_future (test681.Trials) ... ok
+test_own (test681.Trials) ... ok
+test_partial (test681.Trials) ... ok
+test_windows (test681.Trials) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.080s
+
+OK

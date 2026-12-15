@@ -1,0 +1,51 @@
+rule                SE            SC            SR            VR             AR       E_over_C
+block h                                                                                       
+2016  1   310.41448326  407.69031808  191.39005261  595.39542516   554.41131831   -97.27583481
+      5    17.14156466  299.33986101  139.27388276  -88.41801436 -1019.49755581  -282.19829635
+      22 -159.08326326 -252.15118037  151.03389624  -63.74451907  1119.26205197    93.06791711
+2018  1  2460.49373217 4475.08606686 4034.75794266 4146.63527409  3593.57061552 -2014.59233470
+      5   101.56080202 1382.31694796 1124.34906569 1036.31427110   643.56934737 -1280.75614595
+      22  -45.37605694   10.91902914   16.29839980    2.20417346   -20.76455794   -56.29508609
+signal              AR           SR           VR
+block h                                         
+2016  1   194.15021469  18.14898722  88.69908709
+      5   727.21559462  60.99009553 303.08805751
+      22 1643.90614861   6.76498089   0.83828188
+2018  1  1657.63125223 823.20232456 891.95874443
+      5   497.23875305 357.12783238 408.15946899
+      22   30.05187117   6.04433964   2.17400375
+branch  h signal  wins  outer  names  passed
+ T2019  1      S     0  False      9   False
+ T2019  1      V     0  False     10   False
+ T2019  1      A     2  False      8   False
+ T2019  5      S     0  False     10   False
+ T2019  5      V     0  False      8   False
+ T2019  5      A     0  False      8   False
+ T2019 22      S     0  False     12   False
+ T2019 22      V     0  False     12   False
+ T2019 22      A     0  False      6   False
+  full  1      S     0  False     10   False
+  full  1      V     0  False     14   False
+  full  1      A     0  False     11   False
+  full  5      S     0  False      9   False
+  full  5      V     0  False      6   False
+  full  5      A     0  False      6   False
+  full 22      S     0  False     13   False
+  full 22      V     0  False      2   False
+  full 22      A     0   True     13   False
+rule      AC  AE  AG  AL  AR  AU  SC  SE  SG  SL  SR  SU  VC  VE  VG  VL  VR  VU
+block h                                                                         
+2016  1    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+      5    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+      22   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+2018  1    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+      5    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+      22   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+PASS
+f09f2175a9c463d79632aa11efedba1f04fecaca77d8492c09a6bf2fe66b9fe9
+all PASS
+Calculated direct from own ledger -1019.4975558080466
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/text683.py", line 14, in <module>
+    assert '−1019 (6)' in txt and '−1020 (6)' not in txt
+AssertionError
