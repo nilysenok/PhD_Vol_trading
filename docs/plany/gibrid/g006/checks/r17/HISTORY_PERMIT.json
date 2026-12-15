@@ -1,0 +1,6 @@
+{
+  "permission": "R17_SOURCE_AND_EARLY",
+  "card_commit": "6db18cab5",
+  "parent_signal": "cc3521f51 and 2c9ef5fd7; preparation only",
+  "evaluation_permitted": false
+}

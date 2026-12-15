@@ -1,0 +1,21 @@
+{
+  "source_lock_sha256": "08d7f0b3e495d9aaaaf4a009c7a0e4ed007ad8f83e1a7fd4a0957efc3100ca6d",
+  "metadata": [
+    {
+      "end": 2016,
+      "path": "g006/cache/K621_S01_2016_29989b4404d294aeac5952d90bf528e9a2a3a05c6963538fec526ed7500f6fd7.gz",
+      "uncompressed_sha256": "be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f",
+      "compressed_sha256": "e16da42d5aae8506450b951524aa8721b0a93775e5a4f1b86ad55c87e5b2673c",
+      "reason": "published owner verification of Git blob and diff c27a7c799; no cache read here"
+    },
+    {
+      "end": 2018,
+      "path": "g006/cache/K621_S01_2018_29989b4404d294aeac5952d90bf528e9a2a3a05c6963538fec526ed7500f6fd7.gz",
+      "uncompressed_sha256": "424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9",
+      "compressed_sha256": "af541c2081d8442b91881db3299019f4767d49a7470d73801be4da3a91d25c46",
+      "reason": "published owner verification of Git blob and diff c27a7c799; no cache read here"
+    }
+  ],
+  "note": "Published lock read; no canonical arrays used by independent chain",
+  "preparation_runner_sha256": "3cc3dd6f52d3ce00db1a8274f1b429382ea675dea17f8b329b8ccaf3969aee07"
+}
