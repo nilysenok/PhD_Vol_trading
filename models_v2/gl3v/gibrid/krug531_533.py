@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==578:
+        from . import phase578
+        return phase578
     if n==577:
         from . import load577
         return load577
@@ -311,6 +314,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==578:
+        note = 'время совпадения и обновление цен облигаций'
     if n==577:
         note = 'индивидуальная экспозиция и эффект общей даты'
     if n==576:
