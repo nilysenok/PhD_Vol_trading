@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/analiz573_audit.py", line 57, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/analiz573_audit.py", line 15, in main
+    q=v.loc[(branch,year,22,5)];token(q.model-q.v0)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/analiz573_audit.py", line 10, in token
+    x=f'{abs(v):.{d}f}'.replace('.',',');assert x in text,x
+AssertionError: 0,014337
