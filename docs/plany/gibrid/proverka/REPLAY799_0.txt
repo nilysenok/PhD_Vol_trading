@@ -1,0 +1,43 @@
+core799.py: OK
+run799.py: OK
+THEORY799.md: OK
+test799.py: OK
+TEST799_0.txt: OK
+core798.py: OK
+run798.py: OK
+run789.py: OK
+core592.py: OK
+run592.py: OK
+source636.csv: OK
+SYNTH798.txt: OK
+RUN798_0.txt: OK
+blocks798.csv: OK
+detail798.csv: OK
+gate798.csv: OK
+PASS inputs 2016 10955 555557
+PASS inputs 2018 19557 1013491
+PASS K801 18
+detail 306 f313e22429dcc0b9f0e4dc516ebb99826a3f5b29617a10475256beee22317e0d
+moments 918 265ac5c7861e69bd15e1dc4a76391dbb5d4eecb5a99c473041267d0357be8781
+blocks 54 c29efc09a0f5e7682ab1cdb0020a6046ac894cd69e63776d970a1e66e14c8547
+branch  h channel  wins  outer  passed
+ T2019  1       N    12      1       1
+ T2019  1       W    12      1       1
+ T2019  1       U    12      1       1
+ T2019  5       N    12      1       1
+ T2019  5       W    12      1       1
+ T2019  5       U    12      1       1
+ T2019 22       N    12      1       1
+ T2019 22       W    12      1       1
+ T2019 22       U    12      1       1
+  full  1       N     4      1       1
+  full  1       W     4      1       1
+  full  1       U     4      1       1
+  full  5       N     4      1       1
+  full  5       W     4      1       1
+  full  5       U     4      1       1
+  full 22       N     4      1       1
+  full 22       W     4      1       1
+  full 22       U     4      1       1
+gate 18 f36d5c865bc5df7de7240553678022ae8d79289f6948025b07e87a0421783a8b
+PASS

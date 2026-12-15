@@ -1,0 +1,11 @@
+test_levels (test798.Sign) ... ok
+test_peer (test798.Sign) ... ok
+test_time (test798.Sign) ... ok
+test_gap (test799.Track) ... ok
+test_shape (test799.Track) ... ok
+test_zero (test799.Track) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

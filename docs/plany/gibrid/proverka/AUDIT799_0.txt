@@ -1,0 +1,15 @@
+SYNTH799.txt: OK
+RUN799_0.txt: OK
+blocks799.csv: OK
+detail799.csv: OK
+gate799.csv: OK
+moments799.csv: OK
+detail 306 PASS
+moments U 0.0
+moments D 0.0
+moments absU 0.0
+moments absD 0.0
+moments 918 PASS
+blocks 54 PASS
+gate 18 PASS
+PASS
