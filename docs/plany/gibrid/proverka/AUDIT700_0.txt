@@ -1,0 +1,14 @@
+PRE700_0.txt: OK
+PRE700_1.txt: OK
+PREFREEZE700.txt: OK
+STOP700.md: OK
+SYNTH700.txt: OK
+SYNTH700a.txt: OK
+TEST700_0.txt: OK
+THEORY700.md: OK
+core700.py: OK
+coverage700.csv: OK
+pre700.py: OK
+pre700a.py: OK
+test700.py: OK
+PASS 72 exact keys and values
