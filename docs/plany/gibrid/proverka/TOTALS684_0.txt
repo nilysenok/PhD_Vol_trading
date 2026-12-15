@@ -1,0 +1,54 @@
+n 918 0
+high 918 0
+M 918 6.661338147750939e-16
+W 918 4.440892098500626e-16
+z 918 0.0
+Y 918 0.0
+Al 918 2.68965405503252e-13
+Au 918 2.884498195854235e-13
+Aa 918 3.1682989565240405e-14
+blocks 54 days 22542 ticker-days 383214 coef-days 1149642 diagnostics 3448926 records 2754
+Sflip    796
+Vflip    220
+Aflip    911
+dtype: int64
+      Sflip  Vflip  Aflip
+coef                     
+Aa      250     95    304
+Al      251     60    279
+Au      295     65    328
+A absolute median 0.11568442557944855 interaction 0.02464558046092713 centre 0.30259853295677774
+blocks 42 days 20095 ticker-days 341615 coef-days 1024845 diagnostics 3074535 records 2142
+Sflip    651
+Vflip    144
+Aflip    720
+dtype: int64
+      Sflip  Vflip  Aflip
+coef                     
+Aa      204     69    238
+Al      200     38    216
+Au      247     37    266
+A absolute median 0.11499750268412227 interaction 0.02464558046092713 centre 0.30259853295677774
+2016 ['VTBR'] Sflip    11
+Vflip     1
+Aflip    11
+dtype: int64
+2018 ['PHOR'] Sflip     9
+Vflip     1
+Aflip    11
+dtype: int64
+T2019 Sflip    46
+Vflip    29
+Aflip    47
+dtype: int64 Sflip    0
+Vflip    0
+Aflip    1
+dtype: int64
+full Sflip    36
+Vflip    25
+Aflip    38
+dtype: int64 Sflip    1
+Vflip    0
+Aflip    1
+dtype: int64
+PASS

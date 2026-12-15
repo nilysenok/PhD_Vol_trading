@@ -1,0 +1,11 @@
+f72652bcacdf0420f4e14963f62bb1a3c81f43230f84fbd7a056dee82789ab87
+             Sflip  Vflip  Aflip
+branch coef                     
+T2019  Aa       12      7     12
+       Al       12      6     12
+       Au       11      6     12
+full   Aa        4      3      4
+       Al        4      3      4
+       Au        3      4      4
+100 875 22542 0.097201305747408
+PASS

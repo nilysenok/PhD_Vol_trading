@@ -1,0 +1,9 @@
+test_boundary (__main__.Check) ... ok
+test_cuts (__main__.Check) ... ok
+test_direct (__main__.Check) ... ok
+test_null (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.120s
+
+OK
