@@ -99,3 +99,20 @@ def test_identity(n):
     params = {(0,r):('ok',np.stack([np.full(7,.75),np.full(7,1.25)])) for r in 'IMB'}
     out,_ = f.issue(np.ones((3,1,2,3),int),z,z,params,['a'])
     assert tuple(out)==f.RULES
+
+
+def test_full_branch_synthetic(monkeypatch):
+    from io import BytesIO
+    from collections import defaultdict
+    from models_v2.gl3v.gibrid import screen607
+    dates = pd.bdate_range('2014-06-02','2015-12-31')
+    names = [f'T{j:02}' for j in range(17)]
+    rng = np.random.default_rng(607)
+    values = np.exp(rng.normal(size=len(dates)*17))
+    panel = pd.DataFrame(dict(ticker=np.repeat(names,len(dates)),date=list(dates)*17,
+                              rv=values,jump=.2*values))
+    monkeypatch.setattr(screen607,'source',lambda end:panel)
+    out = defaultdict(list)
+    screen607.branch('fake',2015,BytesIO(),out)
+    assert len(out['ledger'])==26*3
+    assert len(out['peers'])==len(out['past'])>0

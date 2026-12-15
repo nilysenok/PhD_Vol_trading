@@ -84,9 +84,9 @@ def branch(tag,yr,buffer,all_rows):
                 study = g.midpoint(a,path,sub,names,h)
                 donors = g.peers(study)
                 archive[h].append((*study,donors))
-                for i,v,(mask,num,a,d,c) in zip(study[0],study[1],donors):
+                for i,v,(mask,num,hits,d,c) in zip(study[0],study[1],donors):
                     all_rows['peers'].append(dict(**key,h=h,v=str(v),ticker=names[i],mask=mask,
-                                                   peers=num,hits=a,ends=d,both=c))
+                                                   peers=num,hits=hits,ends=d,both=c))
                 who,tp,r,code = a
                 if (tp>end_day).any() or (tp<=cut).any():
                     raise ValueError('calendar')
