@@ -1,0 +1,17 @@
+test_cals (__main__.Triple) ... ERROR
+test_shape (__main__.Triple) ... ok
+
+======================================================================
+ERROR: test_cals (__main__.Triple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test724.py", line 43, in test_cals
+    coverage('fake',ax,days,year,h,data,ok,z)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run724.py", line 44, in coverage
+    row=dict(branch=br,block=str(period),h=h,signal=key,ticker=name,requests=now.sum(),ready=n,active=(sign(x)!=0).sum(),positive=(sign(x)>0).sum(),stable=int(val[:,4].sum()),opposite=int(val[:,5].sum()),degenerate=int(val[:,6].sum()),impact=val[:,3].max() if n else None,mean=fsum(x)/n if n else None,absolute=fsum(abs(x))/n if n else None,async_u=int(asyncs[use,i].sum()) if k==2 else 0,composition=int(change[use,i].sum()) if k==2 else 0,distinct=int((abs(x-V[use,i,0,0])>EPS).sum()) if k==2 else 0,training=hist,origins=nu,targets=nv)
+NameError: name 'fsum' is not defined
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.046s
+
+FAILED (errors=1)

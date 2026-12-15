@@ -1,0 +1,18 @@
+core724.py: OK
+run724.py: OK
+test724.py: OK
+THEORY724.md: OK
+TEST724_0.txt: OK
+TEST724_1.txt: OK
+TEST724_2.txt: OK
+archive full 75 15 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run724.py", line 111, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run724.py", line 97, in run
+    F,rows,gates,aux=build(br,y)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run724.py", line 69, in build
+    ax,days,F=source(y,br)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run724.py", line 23, in source
+    a=axis(read(y));days=np.unique(np.concatenate([t[t>=np.datetime64('2015-01-01')] for t,v in a]))
+NameError: name 'axis' is not defined
