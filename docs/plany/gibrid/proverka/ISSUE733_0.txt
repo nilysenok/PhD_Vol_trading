@@ -1,0 +1,49 @@
+SYNTH733.txt: OK
+PRE733_0.txt: OK
+coverage733.csv: OK
+gate733.csv: OK
+support733.csv: OK
+core733.py: OK
+template733.py: OK
+score733.py: OK
+test733.py: OK
+TEST733_1.txt: OK
+THEORY733.md: OK
+STOP733.md: OK
+pre733.py: OK
+core733.py: OK
+template733.py: OK
+score733.py: OK
+test733.py: OK
+TEST733_1.txt: OK
+THEORY733.md: OK
+STOP733.md: OK
+pre733.py: OK
+SYNTH732.txt: OK
+RUN732_0.txt: OK
+coverage732.csv: OK
+gate732.csv: OK
+masks732.csv: OK
+slots732.csv: OK
+summary732.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+      rank           kkt  clipped  identified
+rule                                         
+DC       0  1.609823e-15        0          48
+DL      11  1.609823e-15        0          48
+DR      11  2.775558e-15        0          48
+RC       0  3.413936e-15        0          48
+RL      11  1.276756e-15        4          48
+RR      11  3.497203e-15        0          48
+U        0  3.719247e-15        2          48
+ZC       0  9.992007e-16        0          48
+ZL      11  3.441691e-15        2          48
+ZR      11  8.777701e-16        0          48
+PASS 810 540 9180

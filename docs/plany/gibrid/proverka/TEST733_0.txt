@@ -1,0 +1,20 @@
+test_derive (__main__.End) ... FAIL
+test_names (__main__.End) ... ok
+test_rank (__main__.End) ... ok
+test_masks (test732.T) ... ok
+test_noise (test732.T) ... ok
+test_path (test732.T) ... ok
+test_signs (test732.T) ... ok
+
+======================================================================
+FAIL: test_derive (__main__.End)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test733.py", line 36, in test_derive
+    assert set(a['rank'] for a in sol[-1])=={0,11}
+AssertionError
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.132s
+
+FAILED (failures=1)

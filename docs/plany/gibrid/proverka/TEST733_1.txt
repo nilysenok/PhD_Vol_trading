@@ -1,0 +1,12 @@
+test_derive (__main__.End) ... ok
+test_names (__main__.End) ... ok
+test_rank (__main__.End) ... ok
+test_masks (test732.T) ... ok
+test_noise (test732.T) ... ok
+test_path (test732.T) ... ok
+test_signs (test732.T) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.219s
+
+OK

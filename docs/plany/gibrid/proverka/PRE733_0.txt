@@ -1,0 +1,50 @@
+core733.py: OK
+template733.py: OK
+score733.py: OK
+test733.py: OK
+TEST733_1.txt: OK
+THEORY733.md: OK
+STOP733.md: OK
+pre733.py: OK
+SYNTH728.txt: OK
+PRE728_0.txt: OK
+gate728.csv: OK
+replay728.csv: OK
+support728.csv: OK
+core733.py: OK
+template733.py: OK
+score733.py: OK
+test733.py: OK
+TEST733_1.txt: OK
+THEORY733.md: OK
+STOP733.md: OK
+pre733.py: OK
+SYNTH732.txt: OK
+RUN732_0.txt: OK
+coverage732.csv: OK
+gate732.csv: OK
+masks732.csv: OK
+slots732.csv: OK
+summary732.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+T2019 1 {'active': 11.0, 'available': 12.0, 'eligible': 12.0} 11
+T2019 5 {'active': 11.0, 'available': 12.0, 'eligible': 12.0} 11
+T2019 22 {'active': 11.0, 'available': 12.0, 'eligible': 12.0} 11
+full 1 {'active': 3.0, 'available': 4.0, 'eligible': 4.0} 3
+full 5 {'active': 3.0, 'available': 4.0, 'eligible': 4.0} 3
+full 22 {'active': 3.0, 'available': 4.0, 'eligible': 4.0} 3
+  branch   h   n  wins  outer  passed
+0  T2019   1  12    11      1       1
+1  T2019   5  12    11      1       1
+2  T2019  22  12    11      1       1
+3   full   1   4     3      1       1
+4   full   5   4     3      1       1
+5   full  22   4     3      1       1
+PASS
