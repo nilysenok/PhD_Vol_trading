@@ -84,7 +84,8 @@ def family(r,q,bv):
     i=np.r_[np.arange(0,x.shape[1],2),np.arange(1,x.shape[1],2)]
     e=np.stack((c*adj(x,x),c*first*x[:,0],c*adj(x,y)),axis=1)
     u=np.stack((c*perm(x,x),c*first*x.mean(axis=1),c*perm(x,y)),axis=1)
-    l=np.stack((c*adj(x[:,i],x[:,i]),c*first*x[:,1],c*adj(x[:,i],y[:,i])),axis=1)-u
+    xp,yp=np.ascontiguousarray(x[:,i]),np.ascontiguousarray(y[:,i])
+    l=np.stack((c*adj(xp,xp),c*first*x[:,1],c*adj(xp,yp)),axis=1)-u
     g=np.broadcast_to(np.maximum(q-bv,0.)[:,None]/q[:,None],e.shape)
     z=np.stack((first**2/q,e[:,0],np.sum(np.minimum(r,0.)**2,axis=1)/q),axis=1)
     result=np.stack((e-u,l,e,g,u,z),axis=-1)

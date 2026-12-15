@@ -139,3 +139,16 @@ def test_stream():
     for data in [v[:-1],v+b'A',v[:-1]+b'A']:
         with pytest.raises(ValueError):
             run.validate(data,f,3)
+
+
+def test_unequal_packed_lengths():
+    rng=np.random.default_rng(660)
+    r=rng.normal(size=(63,17,51))
+    r[:,1:,49:]=np.nan
+    days=np.arange('2016-01-01','2016-03-04',dtype='datetime64[D]')
+    names=list(map(str,range(17)))
+    x,m=g.measure(r,days,names)
+    for j in (0,-1):
+     a,b=g.measure(r[[j]],days[[j]],names)
+     np.testing.assert_array_equal(x[j],a[0])
+     np.testing.assert_array_equal(m[j],b[0])
