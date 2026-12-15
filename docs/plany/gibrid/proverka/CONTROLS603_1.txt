@@ -1,0 +1,11 @@
+PASS states 27846 unavailable 46 eligible 48906 params 918
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/controls603.py", line 43, in <module>
+    print(c.groupby('rule')[['changed','active','missing','no_table']].sum())
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'rule'

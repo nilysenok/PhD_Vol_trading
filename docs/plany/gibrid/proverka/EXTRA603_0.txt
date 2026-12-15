@@ -1,0 +1,52 @@
+inputs_K605 rows 27846 fields 194922 cumulative errors 0
+inputs rows 27846 fields 194922 cumulative errors 0
+past z 48906 max 1.1368683772161603e-13 fail 0
+past rows 48906 fields 97812 cumulative errors 0
+counts rows 11016 fields 44064 cumulative errors 0
+params p 7344 max 0.0 fail 0
+params u 7344 max 1.5987211554602254e-14 fail 0
+params d 7344 max 1.4710455076283324e-15 fail 0
+params C 7344 max 1.4210854715202004e-14 fail 0
+params nk 7344 max 0.0 fail 0
+params hk 7344 max 0.0 fail 0
+params tk 7344 max 2.4158453015843406e-13 fail 0
+params lk 7344 max 8.526512829121202e-14 fail 0
+params wk 7344 max 0.0 fail 0
+params pk 7344 max 0.0 fail 0
+params uk 7344 max 3.019806626980426e-14 fail 0
+params dk 7344 max 2.0261570199409107e-15 fail 0
+params A 7344 max 2.4868995751603507e-14 fail 0
+params P 7344 max 6.661338147750939e-16 fail 0
+params U 7344 max 2.220446049250313e-15 fail 0
+params D 7344 max 6.661338147750939e-16 fail 0
+params PU 7344 max 2.6645352591003757e-15 fail 0
+params PD 7344 max 8.881784197001252e-16 fail 0
+params UD 7344 max 2.6645352591003757e-15 fail 0
+params PUD 7344 max 2.220446049250313e-15 fail 0
+params rows 7344 fields 176256 cumulative errors 0
+own additional empty groups 112
+groups dq 2576 max 7.632783294297951e-17 fail 0
+groups rows 2576 fields 5152 cumulative errors 0
+gains gain 216 max 6.245004513516506e-17 fail 0
+gains linear 216 max 1.3877787807814457e-16 fail 0
+gains logpart 216 max 1.1102230246251565e-16 fail 0
+gains pos 216 max 7.632783294297951e-17 fail 0
+gains neg 216 max 9.71445146547012e-17 fail 0
+gains best_s 216 max 1.214306433183765e-17 fail 0
+gains best_v 216 max 1.1709383462843448e-17 fail 0
+gains cost 216 max 3.469446951953614e-17 fail 0
+gains rows 216 fields 2160 cumulative errors 0
+transfer P 54 max 1.1102230246251565e-16 fail 0
+transfer U 54 max 1.1102230246251565e-16 fail 0
+transfer D 54 max 2.220446049250313e-16 fail 0
+transfer PU 54 max 1.6653345369377348e-16 fail 0
+transfer PD 54 max 2.220446049250313e-16 fail 0
+transfer UD 54 max 2.7755575615628914e-16 fail 0
+transfer PUD 54 max 2.7755575615628914e-16 fail 0
+transfer outP 54 max 1.6653345369377348e-16 fail 0
+transfer outU 54 max 1.6653345369377348e-16 fail 0
+transfer outD 54 max 1.1102230246251565e-16 fail 0
+transfer total 54 max 1.1102230246251565e-16 fail 0
+transfer rows 54 fields 594 cumulative errors 0
+decision rows 18 fields 108 cumulative errors 0
+PASS
