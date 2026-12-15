@@ -18,7 +18,7 @@ FEATURES = [*mass.FEATURES,*paths.COLUMNS]
 
 def preflight():
     checks = ('memory516','bv558','back558','compact519','event559','schur562',
-              'transfer562','path564','fit564','match565','fit565')
+              'transfer562','path564','fit564','match565','fit565','spell566')
     subprocess.run([sys.executable,'-m','pytest','-q',*[f'tests/gl3v_gibrid/test_{name}.py'
                                                       for name in checks]],check=True)
 
