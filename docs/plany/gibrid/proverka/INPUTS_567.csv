@@ -1,0 +1,10 @@
+round,rule,h,n,exact_keys_facts_benchmark
+567,P5,1,39488,True
+567,P22,1,39488,True
+567,P63,1,39488,True
+567,P5,5,39488,True
+567,P22,5,39488,True
+567,P63,5,39488,True
+567,P5,22,39488,True
+567,P22,22,39488,True
+567,P63,22,39488,True

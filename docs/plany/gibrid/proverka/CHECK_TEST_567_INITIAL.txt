@@ -1,0 +1,72 @@
+..........F                                                              [100%]
+=================================== FAILURES ===================================
+_______________________________ test_regression ________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1271644c0>
+
+    def test_regression(monkeypatch):
+        import krug566 as prev
+        rng=np.random.default_rng(57)
+        v=pd.DataFrame(rng.normal(size=(309,len(m.COLS))),columns=m.COLS)
+        v['date']=pd.date_range('2014-11-01',periods=len(v))
+        v['tp']=v.date+pd.Timedelta(days=1)
+        v['h']=1;v['ticker']='a';v['rv']=rng.uniform(1,3,len(v));v['B']=1.;v['target_jump']=.1
+        v.loc[1,['rv','target_jump']]=0
+        v['x5']=2.
+        monkeypatch.setattr(m.old.prev.earlier,'legacy_fit',lambda p,c:None)
+        monkeypatch.setattr(m.old.prev.earlier,'controls',lambda p,c:(0,np.full(len(p),1.)))
+        model=m.fit(v,v.tp.iloc[-2])
+        z=m.fit(v.iloc[:-2],v.tp.iloc[-2])
+        baseline=prev.fit(v,v.tp.iloc[-2])
+        j=model[1][1,'a']
+        assert j['n']==307
+        for k in m.K:
+            np.testing.assert_array_equal(j['co'][k,'V'][1],baseline[1][1,'a']['co'][k,'V'][1])
+            for name in 'PVT':
+                p,beta,err,_=j['co'][k,name]
+                np.testing.assert_array_equal(beta,z[1][1,'a']['co'][k,name][1])
+                r=j['data'][k]
+                X=m.old.prev.design(v[list(m.WK[k])].to_numpy()[:-2],j['co'][k,'V'][0])[0]
+                block=np.vstack([X*np.sqrt(r['w'])[:,None],np.sqrt(22)*np.eye(X.shape[1])])
+                if name=='V':target=r['z']
+                else:target=m.old.prev.design(v[[f'{"x" if name=="P" else "t"}{k}']].to_numpy()[:-2],p)[0][:,0]
+                answer=np.r_[target*np.sqrt(r['w']),np.zeros(X.shape[1])]
+                np.testing.assert_allclose(beta[:X.shape[1]],np.linalg.lstsq(block,answer,rcond=None)[0],atol=1e-14)
+        assert j['co'][5,'P'][1][-1]==0
+        x=m.predict(v,model)
+>       np.testing.assert_array_equal(x[4],prev.predict(v,baseline)[4])
+
+test_krug567.py:153:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([[1.93063023, 2.01097623, 2.04819802],
+       [1.76195618, 1.71798279, 1.69852266],
+   ... , 1.92548456, 1.82740581],
+       [2.05339553, 2.06248072, 2.15029833],
+       [1.84738248, 1.82299534, 1.87252833]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 35 / 927 (3.78%)
+E           Max absolute difference among violations: 4.4408921e-16
+E           Max relative difference among violations: 2.30331269e-16
+E            ACTUAL: array([[1.93063 , 2.010976, 2.048198],
+E                  [1.761956, 1.717983, 1.698523],
+E                  [1.836954, 1.935865, 1.804436],...
+E            DESIRED: array([[1.93063 , 2.010976, 2.048198],
+E                  [1.761956, 1.717983, 1.698523],
+E                  [1.836954, 1.935865, 1.804436],...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED test_krug567.py::test_regression - AssertionError:
+1 failed, 10 passed in 0.62s

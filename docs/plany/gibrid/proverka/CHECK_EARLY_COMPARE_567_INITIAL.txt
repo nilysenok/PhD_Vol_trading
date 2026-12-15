@@ -1,0 +1,16 @@
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive
+ 1  5   False        False              0          False              17              17              8          True               0            True               17               17              10
+ 1 22   False        False              0          False               3               3              0         False               0            True                0                0               0
+ 1 63   False        False              0          False              17              17              8         False               0           False               17               17               9
+ 5  5   False        False              0          False              17              17             13          True               0            True               17               17              12
+ 5 22   False        False              0          False               1               2              1         False               0           False                0                0               0
+ 5 63   False        False              0          False              17              17              9         False               1           False               17               17               8
+22  5   False        False              0          False              17              17             10         False               0           False               17               17               8
+22 22   False        False              0          False               2               5              1         False               0           False                0                0               0
+22 63   False        False              0          False              17              17              5         False               0           False               17               17               9
+PASS validation 162 2.220446049250313e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 306 9.992007221626409e-16
+PASS criteria 0 of 9
+COEF 5895 13 max component 1.2212453270876722e-15 strict exceedances 0 own max residual 1.1368683772161603e-13

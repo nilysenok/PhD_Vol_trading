@@ -1,0 +1,20 @@
+PASS 1989 support sets 5967 models 72 inactive
+               min  max  count
+cut        k
+2015-01-01 22   10   18     21
+           63    7   21     51
+V exact 162
+                     active  zero  plus  minus
+cut        k  model
+2016-01-01 5  P          51     0    31     20
+              T          51     0    26     25
+           22 P          51    45     2      4
+              T          51    46     4      1
+           63 P          51     0    22     29
+              T          51     0    15     36
+2018-01-01 5  P          51     0    30     21
+              T          51     0    32     19
+           22 P          51    51     0      0
+              T          51    51     0      0
+           63 P          51     0    26     25
+              T          51     0    25     26

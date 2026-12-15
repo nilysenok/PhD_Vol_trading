@@ -1,0 +1,3 @@
+k 5 count 4590 zero 108 stable sign 4590
+k 22 count 4576 zero 4403 stable sign 4576
+k 63 count 4556 zero 0 stable sign 4556
