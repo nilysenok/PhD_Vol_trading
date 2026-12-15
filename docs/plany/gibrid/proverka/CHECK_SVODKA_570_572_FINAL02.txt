@@ -1,0 +1,8 @@
+PASS EARLY: 810 exact values = 486 loss + 162 Brier + 162 Brier control; 4 source SHAs; no outcome openings.
+PASS cumulative additional early attempts: 4716 (390 preceding entries anchored in preceding audit).
+PASS main23499; pairs2045/1984,numbers6155/5973; extra4716+163+432+1+3+702; all29516,pairs2045/1994,numbers6155/6036.
+PASS baseline12M17/6goals/deltas/statuses/12p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima;stage counts1/1/0/0
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+PASS R12:1068 aligned ledger records,387 criteria;702 attempts;0 openings;0/3 admission;K2016/J2016/AU2018/3 changed names.
+PASS narrative:27 no admissions; all nine goal patterns; two P22/F failures; month11/name14;572 QLIKE/Brier;gain signs;JOINT3/c13;scenario;counter statements.

@@ -1,0 +1,10 @@
+PASS EARLY: 810 exact values = 486 loss + 162 Brier + 162 Brier control; 4 source SHAs; no outcome openings.
+PASS cumulative additional early attempts: 4716 (390 preceding entries anchored in preceding audit).
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka570_572_audit.py", line 223, in <module>
+    if __name__ == '__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka570_572_audit.py", line 165, in main
+    check_ledgers(early)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka570_572_audit.py", line 51, in check_ledgers
+    assert len(a) == 23499 and a.nomer.tolist() == list(range(1,23392))
+AssertionError

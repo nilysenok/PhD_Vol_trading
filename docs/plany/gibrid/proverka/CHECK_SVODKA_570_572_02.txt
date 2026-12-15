@@ -1,0 +1,22 @@
+PASS EARLY: 810 exact values = 486 loss + 162 Brier + 162 Brier control; 4 source SHAs; no outcome openings.
+PASS cumulative additional early attempts: 4716 (390 preceding entries anchored in preceding audit).
+PASS main23499; pairs2045/1984,numbers6155/5973; reserve163+432+1+3; all29516,pairs2045/1994,numbers6155/6036.
+PASS baseline12M17/6goals/deltas/statuses/12p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima;stage counts1/1/0/0
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+R12 schema {('contrast', 'A/Bbar'): 18, ('contrast', 'A/U'): 18, ('contrast', 'C/A'): 18, ('contrast', 'C/R'): 18, ('contrast', 'C/U'): 18, ('contrast', 'I/Ibar'): 18, ('expectation', 'Bbar'): 18, ('expectation', 'Ibar'): 18, ('expectation', 'R'): 18, ('loss', 'A'): 18, ('loss', 'B01'): 18, ('loss', 'B02'): 18, ('loss', 'B03'): 18, ('loss', 'B04'): 18, ('loss', 'B05'): 18, ('loss', 'B06'): 18, ('loss', 'B07'): 18, ('loss', 'B08'): 18, ('loss', 'B09'): 18, ('loss', 'B10'): 18, ('loss', 'B11'): 18, ('loss', 'B12'): 18, ('loss', 'B13'): 18, ('loss', 'B14'): 18, ('loss', 'B15'): 18, ('loss', 'B16'): 18, ('loss', 'C'): 18, ('loss', 'E22'): 18, ('loss', 'E5'): 18, ('loss', 'E63'): 18, ('loss', 'I'): 18, ('loss', 'I01'): 18, ('loss', 'I02'): 18, ('loss', 'I03'): 18, ('loss', 'I04'): 18, ('loss', 'I05'): 18, ('loss', 'I06'): 18, ('loss', 'I07'): 18, ('loss', 'I08'): 18, ('loss', 'I09'): 18, ('loss', 'I10'): 18, ('loss', 'I11'): 18, ('loss', 'I12'): 18, ('loss', 'I13'): 18, ('loss', 'I14'): 18, ('loss', 'I15'): 18, ('loss', 'I16'): 18, ('loss', 'U'): 18, ('name', 'A/Bbar'): 34, ('name', 'A/U'): 34, ('name', 'C/A'): 34, ('name', 'C/R'): 34, ('name', 'C/U'): 34, ('name', 'I/Ibar'): 34}
+R12 decision tests ['change_A/U', 'gain_A/U', 'part_K', 'part_J', 'block', 'change_A/Bbar', 'gain_A/Bbar', 'change_I/Ibar', 'gain_I/Ibar', 'split', 'change_C/R', 'gain_C/R', 'change_C/A', 'gain_C/A', 'affected_wins_C/A', 'change_C/U', 'gain_C/U', 'affected_wins_C/U', 'within_A/U', 'names', 'within_A/Bbar', 'within_I/Ibar', 'wins', 'available', 'admission']
+branch block   rule       m17        K         J  changed
+ E2016  2016    A/U -0.012622 0.019109 -0.004466      8.0
+ E2016  2016 A/Bbar -0.002661      NaN       NaN     16.0
+ E2016  2016 I/Ibar  0.005676      NaN       NaN     17.0
+ E2016  2016    C/R  0.000828      NaN       NaN      8.0
+ E2016  2016    C/A  0.011872      NaN       NaN      7.0
+ E2016  2016    C/U -0.000749      NaN       NaN      1.0
+ E2018  2018    A/U  0.005244 0.025888  0.003110      3.0
+ E2018  2018 A/Bbar  0.015280      NaN       NaN     16.0
+ E2018  2018 I/Ibar -0.029464      NaN       NaN     17.0
+ E2018  2018    C/R -0.006099      NaN       NaN      3.0
+ E2018  2018    C/A -0.007847      NaN       NaN      1.0
+ E2018  2018    C/U -0.002603      NaN       NaN      2.0
+PASS narrative:27 no admissions; all nine goal patterns; two P22/F failures; month11/name14;572 QLIKE/Brier;gain signs;JOINT3/c13;scenario;counter statements.
