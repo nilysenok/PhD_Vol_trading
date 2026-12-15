@@ -1,0 +1,20 @@
+release751.py: OK
+ISSUE751_0.txt: OK
+decision751.csv: OK
+effects751.csv: OK
+gate751.csv: OK
+groups751.csv: OK
+ledger751.csv: OK
+prices751.csv: OK
+support751.csv: OK
+status 0 32652240 f498970557466b902db182615e83a296368bdf0b35518ec39fceab49c5376eb0
+identical matrix SHA 2862
+stream 4081530 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 108 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 12 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 2862 max 2.220446049250313e-16 6.094007613956706e-16 strict abs, rel each side [0 0 0]
+groups 9752 max 2.7755575615628914e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+prices 108 max 8.881784197001252e-16 2.3753356430505716e-16 strict abs, rel each side [0 0 0]
+effects 2592 max 2.168404344971009e-19 3.0404700800254544e-13 strict abs, rel each side [0 0 0]
+decision 108 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

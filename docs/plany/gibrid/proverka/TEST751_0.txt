@@ -1,0 +1,15 @@
+test_boundary (test750.T) ... ok
+test_median (test750.T) ... ok
+test_oracle (test750.T) ... ok
+test_prefix (test750.T) ... ok
+test_swap (test750.T) ... ok
+test_den (__main__.Test) ... ok
+test_derived (__main__.Test) ... ok
+test_math (__main__.Test) ... ok
+test_round (__main__.Test) ... ok
+test_target (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.053s
+
+OK

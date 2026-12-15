@@ -1,0 +1,37 @@
+core751.py: OK
+pre751.py: OK
+test751.py: OK
+TEST751_0.txt: OK
+THEORY751.md: OK
+core750.py: OK
+test750.py: OK
+release743.py: OK
+core746.py: OK
+core742.py: OK
+pre728.py: OK
+SYNTH750.txt: OK
+RUN750_0.txt: OK
+gate750.csv: OK
+market750.csv: OK
+signatures750.csv: OK
+support750.csv: OK
+order750.py: OK
+../kartochki/K753_ORDER.md: OK
+STOP750.txt: OK
+ORDER750_0.txt: OK
+signatures_order750.csv: OK
+SYNTH742.txt: OK
+RUN742_0.txt: OK
+coverage742.csv: OK
+decision742.csv: OK
+masks742.csv: OK
+moments742.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre751.py", line 102, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre751.py", line 86, in run
+    for meta,s,F,cfg,ax,raw in stream():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/pre751.py", line 72, in stream
+    assert hashlib.sha256(tags.tobytes()).hexdigest()==ref.at[(br,b,h,code),'sha256']
+AssertionError
