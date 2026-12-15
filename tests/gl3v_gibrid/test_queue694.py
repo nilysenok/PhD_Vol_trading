@@ -121,3 +121,16 @@ def test_decision(channel):
         inputs['ledger'].loc[ix,'loss']=.7
         assert not positive()
         inputs['ledger'].loc[ix,'loss']=1.
+
+
+
+
+def test_cold_exact():
+    a=np.ones((7,17,3))
+    zeros=np.zeros((17,3,4))
+    single=([zeros],None,None)
+    double=([zeros,zeros],np.full(3,.5),np.zeros((3,4)))
+    fits={k:(single if k in proj.DIRECT else double) for k in proj.MODELS}
+    for y,c in proj.forecast(a,a,fits).values():
+        np.testing.assert_array_equal(y,a)
+        assert not c.any()

@@ -165,6 +165,8 @@ def log_shapes(w,fits):
             p,q=[np.exp(v)/np.exp(v).sum(1,keepdims=True) for v in raw]
             b=np.log((1.-fraction)*p+fraction*q)
             b-=b.mean(1,keepdims=True)
+            cold=(raw[0]==0.).all(1,keepdims=True)&(raw[1]==0.).all(1,keepdims=True)
+            b=np.where(cold,0.,b)
         else:
             b=raw[0]
         peak=abs(b).max((1,2),keepdims=True)
