@@ -1,0 +1,9 @@
+test_incomplete (__main__.Test) ... ok
+test_signs (__main__.Test) ... ok
+test_sphere (__main__.Test) ... ok
+test_truncate (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK
