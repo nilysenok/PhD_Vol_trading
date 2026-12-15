@@ -1,0 +1,1 @@
+same beta, sizes, support K682 25670 25594 PASS

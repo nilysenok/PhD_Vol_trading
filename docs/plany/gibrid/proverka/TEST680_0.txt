@@ -1,0 +1,118 @@
+test_chain (test650.Flow) ... ok
+test_clocks (test650.Flow) ... ok
+test_direct (test650.Flow) ... ok
+test_integral (test650.Flow) ... ok
+test_swap (test650.Flow) ... ok
+test_two (test650.Flow) ... ok
+test_weak (test650.Flow) ... ok
+test_bad (test654.Interpolate) ... ok
+test_chain (test654.Interpolate) ... ok
+test_exclusion (test654.Interpolate) ... ok
+test_future (test654.Interpolate) ... ok
+test_linear (test654.Interpolate) ... ok
+test_near (test654.Interpolate) ... ok
+test_paths (test654.Interpolate) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_axis (test648.Tetrad) ... ok
+test_chain (test648.Tetrad) ... ok
+test_factor (test648.Tetrad) ... ok
+test_future (test648.Tetrad) ... ok
+test_loop (test648.Tetrad) ... ok
+test_profile (test648.Tetrad) ... ok
+test_proportional (test648.Tetrad) ... ok
+test_address (__main__.Timing) ... ERROR
+test_break (__main__.Timing) ... ok
+test_chain (__main__.Timing) ... ERROR
+test_days (__main__.Timing) ... ERROR
+test_direct (__main__.Timing) ... ERROR
+test_exact (__main__.Timing) ... ERROR
+test_future (__main__.Timing) ... ERROR
+test_response (__main__.Timing) ... ok
+
+======================================================================
+ERROR: test_address (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 31, in test_address
+    t,z=estimate(*(s[:,0][None] for s in market(r)))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_chain (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 80, in test_chain
+    X=check(days,(d,self.raw))[0]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 78, in check
+    out=query(days,panel)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 73, in query
+    x,z=estimate(*(pack(t) for t in src))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_days (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 36, in test_days
+    t,z=estimate(*(s[:,0][None] for s in market(r)))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_direct (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 47, in test_direct
+    t,z=estimate(*(s[:,0][None] for s in (w,y,x,j)))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_exact (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 14, in test_exact
+    t,z=estimate(*(s[:,0][None] for s in market(r)))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_future (__main__.Timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test680.py", line 68, in test_future
+    a=check(dates,(self.days,self.raw))[0]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 78, in check
+    out=query(days,panel)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 73, in query
+    x,z=estimate(*(pack(t) for t in src))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core680.py", line 45, in estimate
+    uf,df,vf=center(u,mask);uq,dq,vq=center(q,mask)
+TypeError: center() takes 1 positional argument but 2 were given
+
+----------------------------------------------------------------------
+Ran 45 tests in 2.951s
+
+FAILED (errors=6)
