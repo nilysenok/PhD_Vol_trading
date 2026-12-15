@@ -1,0 +1,26 @@
+from base650 import *
+def load(filename):return pd.read_csv(filename,keep_default_na=False,float_precision='round_trip',dtype={'block':str,'key':str})
+k=['branch','block','h']
+for tag,ids in [('decision',['branch','h','signal']),('groups',rows+['axis','key']),('gains',k+['signal','parent']),('ledger',rows),('decomposition',k+['signal'])]:
+ a=load(D/(tag+'650.csv'))
+ b=load(A/(tag+'.csv'))
+ if tag in ('ledger','probability'):b=b.drop(columns='sha256')
+ table(tag,a,b,ids)
+counts=load(D/'counts650.csv')
+table('counts',counts,load(A/'counts.csv'),rows+['ticker'])
+s=load(D/'support618.csv').drop(columns=['rows','transitions','history','names','local']).rename(columns={'dates':'training','active':'available','pairs':'transitions','second':'eligible'})
+s=s.merge(load(D/'support650.csv').rename(columns={'current':'personal',**{'diff'+r:'different'+r for r in 'LEGUC'}}),on=k)
+s=s.merge(load(D/'coverage650.csv')[k+['n']].rename(columns={'n':'map_n','other':'shift'}),on=k)
+table('support',s,load(A/'support.csv'),k+['signal'])
+cal=load(D/'opened650.csv').drop(columns=['h','ready','m','above','res','s0','s1']).drop_duplicates()
+assert (cal.d<cal.s).all()
+table('dates',cal,load(A/'dates.csv'),['branch','block','s'])
+p=load(D/'params650.csv').drop(columns='alllast').rename(columns={'ready':'observed'})
+a=load(A/'params.csv')
+assert max(a.kkt.max(),p.kkt.max())<=1.e-9
+table('params',p,a,rows+['ticker'])
+g=load(D/'graph650.csv')
+table('graph',g,load(A/'graph.csv'),['branch','block','h','model','left','right'])
+assert (A/'source.txt').read_bytes()==(P/'early_618/storage.txt').read_bytes()
+assert not fail,len(fail)
+print('PASS')
