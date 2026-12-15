@@ -1,0 +1,18 @@
+{
+  "author_E2016.jsonl.gz": {
+    "sha256": "61edd2a8a0ef3ad8e4beb72fb7e15225efec1535ac15af55b6c6b892f8a9a5bc",
+    "rows": 12427
+  },
+  "author_E2018.jsonl.gz": {
+    "sha256": "7ad5f21c14b989cd953d5399b812d79e5eb0c1d2bd635361a622619bc9b0437c",
+    "rows": 24837
+  },
+  "independent_E2016.jsonl.gz": {
+    "sha256": "7872ed3ad1c95d88827763cee528fca75931e65a86d707ae7cff62a38b05223d",
+    "rows": 12427
+  },
+  "independent_E2018.jsonl.gz": {
+    "sha256": "748f01c13fd09b758b06ea8e0b94f1fa30c32ca0c4c0614d2178661faa020c27",
+    "rows": 24837
+  }
+}
