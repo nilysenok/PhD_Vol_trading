@@ -61,8 +61,10 @@ class CertificateTests(unittest.TestCase):
         a=mean_diag(rr,'R');self.assertEqual(a['mu_zero'],17);self.assertEqual(a['clip_low'],17)
     def test_closed_all_source_entrypoints(self):
         import source18
-        for fn,arg in ((source18.read_before,'2017-01-01'),(source18.scan_prefix,2016),(source18.independent_teacher,'2016-01-01')):
-            with self.assertRaises(PermissionError):fn(arg)
+        from unittest.mock import patch
+        with patch('source18.Path.exists',return_value=False):
+            for fn,arg in ((source18.read_before,'2017-01-01'),(source18.scan_prefix,2016),(source18.independent_teacher,'2016-01-01')):
+                with self.assertRaises(PermissionError):fn(arg)
 
     def test_no_float_certificate(self):
         with self.assertRaises(TypeError):flatten(dict(uncertified=.1))

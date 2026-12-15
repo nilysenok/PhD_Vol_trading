@@ -1,0 +1,7 @@
+{
+  "card_commit": "4cb8c60a4",
+  "prepare": true,
+  "evaluate": false,
+  "source_lock_sha256": "dbe2dc85df1204e603215526fa42e6094eff556eabd152fdb3baceefba126a88",
+  "reason": "Explicit root SOURCE/PREPARE signal after ec9f713a3,4c155c3b8. No new losses or author R18 outputs."
+}

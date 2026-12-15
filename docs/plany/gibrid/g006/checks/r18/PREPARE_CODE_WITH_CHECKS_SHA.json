@@ -1,0 +1,114 @@
+{
+  "stage": "source_prepare_only",
+  "notes": "Added orchestration/closed readers and post-own-freeze comparison, no numerical model changes; historical run currently active.",
+  "files": [
+    {
+      "file": "account18.py",
+      "sha256": "ca2ea69ba406bd171a7f121d4c4599a52be381975ea92fba5362db3977b48bf9"
+    },
+    {
+      "file": "check_anchors18.py",
+      "sha256": "11a065db77e36e073ad93e491cd6544e7eb817254682d9b96fee6798d26329fb"
+    },
+    {
+      "file": "coeff18.py",
+      "sha256": "e79286995b1f8e103b38dfec302d5c77e50fe8f92ba8fb2ec3d24932c5b5d6bb"
+    },
+    {
+      "file": "composition.py",
+      "sha256": "a6f61d5dd4a026977dc406137fac563f8af4143396a2ec4c39c5f2ee41830e02"
+    },
+    {
+      "file": "decision18.py",
+      "sha256": "67e92f1e8f1b719380e46189da8f6aceae3a7cd0eee848a392f0067823d85558"
+    },
+    {
+      "file": "export18.py",
+      "sha256": "9647ff292377df8d3fea3cf854eacc722d71aecad1eccedcc4b05ef0876c2b15"
+    },
+    {
+      "file": "ledger18.py",
+      "sha256": "775eed243a6c146e72cf73d9a66340fe8e5525e36761359738531e3cf72f796b"
+    },
+    {
+      "file": "math18.py",
+      "sha256": "96c9081bf8b7ee9b042380d977b41a58f7d87f6f7300ceac03dc768122146d87"
+    },
+    {
+      "file": "model.py",
+      "sha256": "66a797d82c0aa37ce2c667ac56657a227e073fbdfd393e59bcee7ad6dc7e45cd"
+    },
+    {
+      "file": "numeric.py",
+      "sha256": "c57f499ed43e4e6635e1d440e74a196689c33876062893aa51aa2c79e5fed908"
+    },
+    {
+      "file": "pipeline18.py",
+      "sha256": "b49e1aa584ed4bb816f29c7e758a60ad4f08e5f33d45bed81f8147e8dd37e9c7"
+    },
+    {
+      "file": "prepare18.py",
+      "sha256": "374f05f8df8998756877e646ca5c87cdbe9bae7fe34f3957ef1ab20635956e9f"
+    },
+    {
+      "file": "prepare_launch.py",
+      "sha256": "f871709c2a512aa764a9c96b77b81c8cc30ed77b70874b5fc1a9d696dafba81c"
+    },
+    {
+      "file": "ratio18.py",
+      "sha256": "baedc2a020697b5f6dc3bd3f2c6e825ff86713749afcb118aa7a2f207a1aee85"
+    },
+    {
+      "file": "registry.py",
+      "sha256": "68312410195b51547bfc80aeff169b1397aa91a23fb38453a4092155a0f3cd9a"
+    },
+    {
+      "file": "replay18.py",
+      "sha256": "c897e646ea41a5cc9f774f31e421fb4dac6ba863b6c1f051b9e4b4afd1e2d961"
+    },
+    {
+      "file": "serialize18.py",
+      "sha256": "f0785dfc0fd71cf6554247493b3c780c0ef6fd82e01c9062c70348621d7ea1d9"
+    },
+    {
+      "file": "source18.py",
+      "sha256": "110761b117d864843e3c47c1541ab792b9908f491569baf496c89bc33ca72277"
+    },
+    {
+      "file": "sqrt18.py",
+      "sha256": "18657f003196a335a57f70d89a1ca3dac6335a57d714a6fd89fdbf211d6b98e9"
+    },
+    {
+      "file": "stats18.py",
+      "sha256": "95577309678aa757b04b3a27e37be2ba771385a94a660279aca8086c28d796e6"
+    },
+    {
+      "file": "storage18.py",
+      "sha256": "32beb58412e20941c9ab4650bdc0694057610ced6f39244de4311ec9a3cd252d"
+    },
+    {
+      "file": "test_certificates.py",
+      "sha256": "e4375f06566fb15bc10307e4eee282b93721e1a4e92e38487085984ec9603848"
+    },
+    {
+      "file": "test_core.py",
+      "sha256": "b0efc5a35af21512f1ee0fa68d25d5a469c9d35decf902c4ec708672148c3209"
+    },
+    {
+      "file": "test_export_stats.py",
+      "sha256": "ba396862ce5503d247a3f0376c3957fab0890a6367e646e57c4a5ef02285a8e7"
+    },
+    {
+      "file": "test_pipeline.py",
+      "sha256": "c7050bdb9303be9410ea62fc5a117b79fd3b8b9b9868a5df581b4db1820449c0"
+    },
+    {
+      "file": "test_replay_integration.py",
+      "sha256": "d474cd3af023a5051817988cbcdb074492c6bd47ffa0ef90ee99f1b95c035f8f"
+    },
+    {
+      "file": "timeline.py",
+      "sha256": "bd67fe92153fa212c99e7b3737fc5c0acb7436e3208638b9b0d2158d6af3976d"
+    }
+  ]
+}

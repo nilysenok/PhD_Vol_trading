@@ -1,6 +1,6 @@
 """Closed early reader. Import and synthetic work never invoke historical inputs."""
 from pathlib import Path
-import json
+import json,hashlib
 from composition import NAMES
 
 HERE=Path(__file__).resolve().parent
@@ -13,6 +13,8 @@ def permit():
     if not p.exists():raise PermissionError('R18 separate historical signal required')
     v=json.loads(p.read_text())
     if v.get('card_commit')!='4cb8c60a4'or not v.get('prepare'):raise PermissionError('R18 source permission')
+    expected='dbe2dc85df1204e603215526fa42e6094eff556eabd152fdb3baceefba126a88'
+    if v.get('source_lock_sha256')!=expected or hashlib.sha256((HERE/'R18_SOURCE_LOCK.json').read_bytes()).hexdigest()!=expected:raise PermissionError('R18 source lock SHA')
 
 def read_before(c):
     permit()
