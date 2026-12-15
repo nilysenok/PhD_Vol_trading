@@ -1,0 +1,65 @@
+release791.py: OK
+core791.py: OK
+PREFREEZE791.txt: OK
+AUDIT791_0.txt: OK
+SYNTH791.txt: OK
+PRE791_0.txt: OK
+support791.csv: OK
+gate791.csv: OK
+core791.py: OK
+pre791.py: OK
+THEORY791.md: OK
+test791.py: OK
+TEST791_0.txt: OK
+core789.py: OK
+run789.py: OK
+core746.py: OK
+pre728.py: OK
+SYNTH789.txt: OK
+RUN789_0.txt: OK
+annual789.csv: OK
+decision789.csv: OK
+detail789.csv: OK
+files789.csv: OK
+gate789.csv: OK
+SYNTH790.txt: OK
+RUN790_0.txt: OK
+detail790.csv: OK
+gate790.csv: OK
+summary790.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 864 2390e4a4dd3569aab236a1d3e99ca16090efb425f95e643dc6a32c2a5b24e7d8
+effects 594 926b6696dcb8ab7cce6a8f0e13c3a6071c580de99eedf98a4159b3300734daa5
+params 10098 e40f75f55006a661c2cb9f648ed2f9e298c33ddf9d0411cff07a55d467f8f194
+activity 216 f949f569189caae5339de37b69da3f1c54028fab0e1bb9d3b198c5a9e3981633
+groups 2944 dabb37313df70ff5fc254d1c5a7708d000935d388ad5f4c50dacdbea355865a9
+branch  h rule  wins  outer  names  passed
+ T2019  1    V     0      0      0       0
+ T2019  1    D     0      0      0       0
+ T2019  1    M     0      0      0       0
+ T2019  1    U     0      0      0       0
+ T2019  5    V     1      0      0       0
+ T2019  5    D     1      0      0       0
+ T2019  5    M     1      0      0       0
+ T2019  5    U     1      0      1       0
+ T2019 22    V     1      0      0       0
+ T2019 22    D     0      0      0       0
+ T2019 22    M     1      0      0       0
+ T2019 22    U     0      0      1       0
+  full  1    V     0      0      0       0
+  full  1    D     0      0      0       0
+  full  1    M     0      0      0       0
+  full  1    U     0      0      1       0
+  full  5    V     0      0      0       0
+  full  5    D     0      0      0       0
+  full  5    M     0      0      0       0
+  full  5    U     0      0      1       0
+  full 22    V     0      0      0       0
+  full 22    D     0      0      0       0
+  full 22    M     0      0      0       0
+  full 22    U     0      0      0       0
+decision 24 28407845f31a020e9aab1e48ea95622045189f98b228212a953801cfed8f1671
+PASS 9857280 d285f88ab07e7709fac613367160200685bfe799b118cd57d7f04f47b11b4c73

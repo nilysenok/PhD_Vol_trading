@@ -1,0 +1,35 @@
+core791.py: OK
+pre791.py: OK
+THEORY791.md: OK
+test791.py: OK
+TEST791_0.txt: OK
+core789.py: OK
+run789.py: OK
+core746.py: OK
+pre728.py: OK
+SYNTH789.txt: OK
+RUN789_0.txt: OK
+annual789.csv: OK
+decision789.csv: OK
+detail789.csv: OK
+files789.csv: OK
+gate789.csv: OK
+SYNTH790.txt: OK
+RUN790_0.txt: OK
+detail790.csv: OK
+gate790.csv: OK
+summary790.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+support 54 70746ce4025aba85cc842e2a18d80d3d4f419727578bfe9f12f03c328d4c6080
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS
