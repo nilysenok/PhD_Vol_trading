@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run630.py", line 38, in precheck
+    np.testing.assert_array_equal(a,want)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 771, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+(shapes (43, 3), (42, 3) mismatch)
+ ACTUAL: array([['2015-01-20', '2015-01-21', '2015-01-27'],
+       ['2015-01-21', '2015-01-22', '2015-01-28'],
+       ['2015-01-22', '2015-01-23', '2015-01-29'],...
+ DESIRED: array([['2015-01-20', '2015-01-21', '2015-01-27'],
+       ['2015-01-21', '2015-01-22', '2015-01-28'],
+       ['2015-01-22', '2015-01-23', '2015-01-29'],...

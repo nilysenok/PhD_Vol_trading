@@ -1,0 +1,11 @@
+../early_630/support.csv 9d03abf93cbeab54e1f621d9d7c256d77a87ef019ff404f58c662bfd314796a0
+../deep_630/ANALIZ.md 18713ede14c4d9ec036427a78a7877272f67d493f672ad84b073cb3c18023282
+PASS 48 9 432 fields
+           count  sum
+branch h             
+T2019  1      12   11
+       5      12   11
+       22     12   10
+full   1       4    3
+       5       4    3
+       22      4    2
