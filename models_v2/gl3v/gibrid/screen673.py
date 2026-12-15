@@ -223,8 +223,8 @@ def run(check,export=False,features=False):
             if path.read_bytes()!=payload:
                 raise ValueError(path)
         else:
-            with path.open('xb') as f:
-                f.write(payload)
+            with path.open('xb') as dstfile:
+                dstfile.write(payload)
     if export:
         return feat if features else stream
 

@@ -182,3 +182,9 @@ def test_stream():
     for data in [v[:-1],v+b'A',v[:-1]+b'A']:
         with pytest.raises(ValueError):
             run.validate(data,f,3)
+
+
+def test_driver_horizons():
+    import inspect
+    assert inspect.getclosurevars(run.run).globals['f'].H==run.f.H
+    assert tuple(run.f.H)==(1,5,22)
