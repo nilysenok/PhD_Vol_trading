@@ -1,0 +1,9 @@
+SYNTH793.txt: OK
+RUN793_0.txt: OK
+detail793.csv: OK
+gate793.csv: OK
+summary793.csv: OK
+detail 3672 PASS
+summary 216 PASS
+gate 24 PASS
+PASS
