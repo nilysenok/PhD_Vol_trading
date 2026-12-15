@@ -1,0 +1,10 @@
+270 B XP T P OR equal
+V {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'VC': 48, 'VL': 48, 'VK': 48} 48
+D {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'DC': 48, 'DL': 48, 'DK': 48} 48
+R {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'RC': 48, 'RL': 48, 'RK': 48} 48
+max grad 9.252774264387448e-13
+all 54 VK=DK and previous features, calendars and support identical
+scenario 0.005004168055803504 -0.01506258756327239 0.00019816338639766506 -0.00020317172598385282
+full 2016 252 250 146
+T2019 2018 254 252 150
+all 4530 calendars recomputed by direct search PASS

@@ -1,0 +1,32 @@
+counts rows 13770 fields 13770 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 160
+groups dq 3680 max 3.469446951953614e-16 fail 0
+groups rows 3680 fields 7360 cumulative errors 0
+gains gain 324 max 4.649058915617843e-15 fail 0
+gains linear 324 max 1.3239409568654992e-14 fail 0
+gains logpart 324 max 9.870576578308032e-15 fail 0
+gains pos 324 max 4.621303340002214e-15 fail 0
+gains neg 324 max 5.190292640122607e-15 fail 0
+gains best_s 324 max 1.7477339020466331e-15 fail 0
+gains best_v 324 max 1.7459991785706563e-15 fail 0
+gains cost 324 max 1.1527237497865883e-15 fail 0
+gains rows 324 fields 3240 cumulative errors 0
+ledger loss 1080 max 4.6629367034256575e-15 fail 0
+ledger rmse 1080 max 7.589415207398531e-19 fail 0
+ledger mae 1080 max 9.215718466126788e-19 fail 0
+ledger rows 1080 fields 6480 cumulative errors 0
+dates rows 4530 fields 18120 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare622.py", line 20, in <module>
+    p=load(D/'params622.csv').drop(columns=['n','dates']).rename(columns={'active':'active_days','grad':'gradient'})
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py", line 5603, in drop
+    return super().drop(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4810, in drop
+    obj = obj._drop_axis(labels, axis, level=level, errors=errors)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4852, in _drop_axis
+    new_axis = axis.drop(labels, errors=errors)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py", line 7136, in drop
+    raise KeyError(f"{labels[mask].tolist()} not found in axis")
+KeyError: "['dates'] not found in axis"
