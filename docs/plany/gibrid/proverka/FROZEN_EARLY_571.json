@@ -1,0 +1,11 @@
+{
+  "docs/plany/gibrid/proverka/early_571/validation.csv": "3c68118642630aa2374591e662e7200ade24fcc44f3af7d4406d79076ce058df",
+  "docs/plany/gibrid/proverka/early_571/diagnostics.csv": "8bed1e0408c2b15946c0176604e61a1f4b8215490dce7c1edfd47c45cc6a690d",
+  "docs/plany/gibrid/proverka/early_571/decomposition.csv": "872c1a9cee5aa5442ce2ffa7dc44c0be9f57d7ee77fe558413174bf7599b50e3",
+  "docs/plany/gibrid/proverka/early_571/coef.csv": "c80fa4a72f46efd935b54ec594afa7d1dd644812e41721161adc447e42982de9",
+  "docs/plany/gibrid/proverka/early_571/unbounded.csv": "b87b8cb0f717365cbc44896ff9ef6d9a2cf6c9647073b79476e0f7f8437a796f",
+  "docs/plany/gibrid/proverka/early_571/sources.csv": "86beb6d51f618ccaab7e3f5ac86f2f484403849de684c4a790912ed622cfd68a",
+  "docs/plany/gibrid/proverka/krug571.py": "7ce598fccc4ba66e11d3f84de0d0724f46c4092d379b12b9ed2754bded6669c1",
+  "docs/plany/gibrid/proverka/test_krug571.py": "66bf56aa6cb0ffd39bfd23f6f917ca823fcd2290aef5bafb02add11efc2d51a5",
+  "docs/plany/gibrid/proverka/compare571.py": "357808df1a4d7252ad48b5e8e5c38466900d2d0b275cc7fb4c127b44c78f43a8"
+}

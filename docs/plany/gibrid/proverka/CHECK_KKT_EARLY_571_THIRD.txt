@@ -1,0 +1,16 @@
+PHYSICAL prefix PASS 43344 17 stocks
+FUTURE target mutation/physical maturity PASS
+KKT/support 2015-01-01 459
+KKT/support 2015-04-01 918
+KKT/support 2015-07-01 1377
+KKT/support 2015-10-01 1836
+KKT/support 2016-01-01 2295
+KKT/support 2016-04-01 2754
+KKT/support 2016-07-01 3213
+KKT/support 2016-10-01 3672
+KKT/support 2017-01-01 4131
+KKT/support 2017-04-01 4590
+KKT/support 2017-07-01 5049
+KKT/support 2017-10-01 5508
+KKT/support 2018-01-01 5967
+PASS 5967 models 5946 active maxKKT 2.942091015256665e-15 maxorth 1.292979900136229e-12

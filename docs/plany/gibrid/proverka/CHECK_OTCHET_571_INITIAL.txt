@@ -1,0 +1,8 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet571.py:20: PerformanceWarning: indexing past lexsort depth may impact performance.
+  for k in (5,63):assert d.xs((branch,22,k)).available.sum()==expected
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet571.py:21: PerformanceWarning: indexing past lexsort depth may impact performance.
+  assert d.xs(('full',22,22)).available.sum()==3175
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet571.py:22: PerformanceWarning: indexing past lexsort depth may impact performance.
+  assert d.xs(('T2019',22,22)).available.sum()==3423
+PASS published early claims
+PASS published evaluation claims and rounding

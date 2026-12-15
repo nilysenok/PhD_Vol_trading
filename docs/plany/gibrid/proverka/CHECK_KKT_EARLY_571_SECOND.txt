@@ -1,0 +1,9 @@
+PHYSICAL prefix PASS 43344 17 stocks
+FUTURE target mutation/physical maturity PASS
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 79, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 69, in inspect_early
+    else:assert np.isnan([getattr(row,'b'+str(j)) for j in range(17)]).all()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 22, in kkt
+    if c['live']:
+AttributeError: 'Pandas' object has no attribute 'live'

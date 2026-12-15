@@ -1,0 +1,10 @@
+PHYSICAL prefix PASS 43344 17 stocks
+FUTURE target mutation/physical maturity PASS
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 79, in <module>
+    if __name__=='__main__':inspect_early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 69, in inspect_early
+    if active:rec.update(kkt(job['co'][k,row.model],row.model,row))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/checks571.py", line 22, in kkt
+    assert row.rank==len(c['V']) and row.live==c['live']
+AttributeError: 'Pandas' object has no attribute 'rank'
