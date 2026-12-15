@@ -1,0 +1,6 @@
+.........                                                                [100%]
+9 passed in 0.72s
+menus 17 4886f8b96ed0463e8867f9e80a28796b82c997c58c50717f316b79fa1b416ebc
+signals 1510 1f8f6e5712fdb24f5831e32cf1618ba9ecf00e6951ee6acbfc51752d95bb4e86
+slopes 918 d0dab94ff5caf992bbc2950d83c23cdb5a16f9fd8fb953fa70cc565ff7951148
+summary 54 77ccecd3f8422f25cb32019755aef1ec6784bbf37029cd3e742c1567e0a5dd50
