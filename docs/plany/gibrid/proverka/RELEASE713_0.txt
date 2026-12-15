@@ -1,0 +1,12 @@
+SYNTH713.txt: OK
+PRE713_0.txt: OK
+gate713.csv: OK
+old713.csv: OK
+support713.csv: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+PASS 1242 16524 4896

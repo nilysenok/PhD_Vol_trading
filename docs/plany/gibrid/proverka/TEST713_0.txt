@@ -1,0 +1,15 @@
+test_both (test711.K714) ... ok
+test_calendar (test711.K714) ... ok
+test_enumerate (test711.K714) ... ok
+test_equal (test711.K714) ... ok
+test_fraction (test711.K714) ... ok
+test_no_self (test711.K714) ... ok
+test_both (__main__.K716) ... ok
+test_cells (__main__.K716) ... ok
+test_limits (__main__.K716) ... ok
+test_pure (__main__.K716) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.301s
+
+OK

@@ -1,0 +1,50 @@
+......                                                                   [100%]
+6 passed in 3.89s
+   channel branch   h   n  wins  outer  passed
+0        S  T2019   1  12    11      1       1
+1        S  T2019   5  12    11      1       1
+2        S  T2019  22  12    11      1       1
+3        S   full   1   4     3      1       1
+4        S   full   5   4     3      1       1
+5        S   full  22   4     3      1       1
+6        V  T2019   1  12    11      1       1
+7        V  T2019   5  12    11      1       1
+8        V  T2019  22  12    11      1       1
+9        V   full   1   4     3      1       1
+10       V   full   5   4     3      1       1
+11       V   full  22   4     3      1       1
+12       A  T2019   1  12    11      1       1
+13       A  T2019   5  12    11      1       1
+14       A  T2019  22  12    11      1       1
+15       A   full   1   4     3      1       1
+16       A   full   5   4     3      1       1
+17       A   full  22   4     3      1       1
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      S     0  False      7   False
+1   T2019   1      V     0  False     13   False
+2   T2019   1      A     0  False      4   False
+3   T2019   5      S     1  False      2   False
+4   T2019   5      V     0  False      3   False
+5   T2019   5      A     4  False      8   False
+6   T2019  22      S     0  False      3   False
+7   T2019  22      V     0  False      3   False
+8   T2019  22      A     2  False      8   False
+9    full   1      S     0  False      8   False
+10   full   1      V     0  False      7   False
+11   full   1      A     0  False      7   False
+12   full   5      S     1  False     12   False
+13   full   5      V     0  False     10   False
+14   full   5      A     1  False     11   False
+15   full  22      S     0  False      3   False
+16   full  22      V     0  False      7   False
+17   full  22      A     1  False      6   False
+storage.txt 80 ec469ce88c7088f234534da0cd0fe883974ee55fa1641540b1a7dad61a42d7ac
+support.csv 240086 9832f24b5d5ad07f6b169e808f7d541e1a5e62c10265d3805b94fc24d4db0629
+params.csv 1416046 bbb94a4d055618abe293692fa38001dba2b2adc7fd69e90f9001ea64659e1990
+ledger.csv 194128 ea4610ef6f13cd1b217c8b0c80bb3cb2816c247e87b2ebfc6789f37081ea97cb
+groups.csv 226608 d50a20f3549483cd98c941b56e5c08c9c8e94faeb6494bd7dfcb1b426dcf85a9
+counts.csv 477763 27ff8d4560b01ecaa001724848836b36a6b165c71b0a9055468bc9c4b6795b74
+gains.csv 61763 b862f261d925ac4169224ff04a086b4a7657ba34469458141b6dcfae75bcf32a
+decomposition.csv 22925 5908468fb632ad8b702243ae7b6a33972836a8e1598097f5bffd784416520309
+gate.csv 376 750da514a9182c16a6f6c57d5845d56371876c6c1417660ca27ed503aa6e1e25
+decision.csv 509 8d064b0b24fc23a6f03ca43725b5fd02efa2420d45e623b522b6d9ff73a3e74a
