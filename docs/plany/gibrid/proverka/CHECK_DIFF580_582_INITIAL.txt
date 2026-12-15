@@ -1,0 +1,2 @@
+K585 paired 459 752043 different 2202 max_abs 0.0006375186957245493
+PASS independent DIFF580

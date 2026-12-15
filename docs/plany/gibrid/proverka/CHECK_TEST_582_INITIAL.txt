@@ -1,0 +1,23 @@
+test_omit_replace (__main__.PreOpen) ... ok
+test_personal_missing (__main__.PreOpen) ... ok
+test_const_and_zero (test_krug579.Synthetic579) ... ok
+test_contrarian (test_krug579.Synthetic579) ... ok
+test_half_and_permutation_mean (test_krug579.Synthetic579) ... ok
+test_hierarchy_and_empty (test_krug579.Synthetic579) ... ok
+test_invalid_prices (test_krug579.Synthetic579) ... ok
+test_maturity_and_zero (test_krug579.Synthetic579) ... ok
+test_no_x_variation (test_krug579.Synthetic579) ... ok
+test_ranks_and_ties (test_krug579.Synthetic579) ... ok
+test_scale_names (test_krug579.Synthetic579) ... ok
+test_self_excluded (test_krug579.Synthetic579) ... ok
+test_strict_query_and_future (test_krug579.Synthetic579) ... ok
+test_two_pairs_and_gaps (test_krug579.Synthetic579) ... ok
+test_constant_neutral_permutation (__main__.TestComposition) ... ok
+test_extreme (__main__.TestComposition) ... ok
+test_group_source (__main__.TestComposition) ... ok
+test_scenario (__main__.TestComposition) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.310s
+
+OK
