@@ -1,0 +1,60 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 2.8102520310824275e-16 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 3.703634621210483e-16 fail 0
+gains linear 972 max 1.8006429680639258e-15 fail 0
+gains logpart 972 max 1.4259426972529354e-15 fail 0
+gains pos 972 max 7.359564346831604e-16 fail 0
+gains neg 972 max 6.557254739192331e-16 fail 0
+gains best_s 972 max 1.7240169795235127e-16 fail 0
+gains best_v 972 max 1.7241525047950734e-16 fail 0
+gains cost 972 max 3.191891195797325e-16 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 5.551115123125783e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 5.551115123125783e-17 fail 0
+decomposition within_date 162 max 1.5964876989849053e-17 fail 0
+decomposition between_date 162 max 1.3877787807814457e-17 fail 0
+decomposition level 162 max 1.474514954580286e-17 fail 0
+decomposition sorting 162 max 3.122502256758253e-17 fail 0
+decomposition cost 162 max 6.288372600415926e-18 fail 0
+decomposition between 162 max 7.882488607148519e-18 fail 0
+decomposition within 162 max 1.9081958235744878e-17 fail 0
+decomposition gain 162 max 2.233456475320139e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+support peakR 144 max 5.551115123125783e-17 fail 0
+support peakU 144 max 0.0 fail 0
+support peakC 144 max 0.0 fail 0
+support distanceL 144 max 0.0 fail 0
+support cosineL 144 max 4.163336342344337e-17 fail 0
+support distanceE 144 max 0.0 fail 0
+support cosineE 144 max 3.3306690738754696e-16 fail 0
+support distanceG 144 max 1.3877787807814457e-17 fail 0
+support cosineG 144 max 5.551115123125783e-16 fail 0
+support distanceU 144 max 0.0 fail 0
+support cosineU 144 max 8.326672684688674e-17 fail 0
+support distanceC 144 max 1.1102230246251565e-16 fail 0
+support cosineC 144 max 5.551115123125783e-17 fail 0
+support rows 144 fields 5472 cumulative errors 0
+dates rows 1510 fields 1510 cumulative errors 0
+DIFF ('params', 'changed', ('T2019', '2015Q3', np.int64(1), 'SC', 'MGNT'), np.int64(59), np.int64(66))
+DIFF ('params', 'changed', ('T2019', '2015Q3', np.int64(22), 'AC', 'LKOH'), np.int64(59), np.int64(66))
+DIFF ('params', 'changed', ('T2019', '2015Q4', np.int64(22), 'SE', 'MOEX'), np.int64(52), np.int64(64))
+DIFF ('params', 'changed', ('T2019', '2016Q3', np.int64(22), 'AC', 'MOEX'), np.int64(57), np.int64(66))
+DIFF ('params', 'changed', ('full', '2015Q3', np.int64(1), 'SC', 'MGNT'), np.int64(59), np.int64(66))
+DIFF ('params', 'changed', ('full', '2015Q3', np.int64(22), 'AC', 'LKOH'), np.int64(59), np.int64(66))
+DIFF ('params', 'changed', ('full', '2015Q4', np.int64(22), 'SE', 'MOEX'), np.int64(52), np.int64(64))
+params center 16524 max 1.6653345369377348e-15 fail 0
+params scale 16524 max 1.3877787807814457e-17 fail 0
+params theta 16524 max 2.8657631823136853e-15 fail 0
+params kkt 16524 max 6.8833827526759706e-15 fail 0
+params rows 16524 fields 181764 cumulative errors 7
+graph rows 25670 fields 282370 cumulative errors 7
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare678.py", line 24, in <module>
+    assert not fail,len(fail)
+AssertionError: 7
