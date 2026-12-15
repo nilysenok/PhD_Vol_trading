@@ -1,0 +1,2 @@
+{"round": 580, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 4.3021142204224816e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+580 H579_P22 1668 rows 5004 cells max 0.0

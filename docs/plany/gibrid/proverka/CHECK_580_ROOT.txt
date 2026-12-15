@@ -1,0 +1,35 @@
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent580 full 1 0 excesses
+independent580 full 5 0 excesses
+independent580 full 22 0 excesses
+independent580 T2019 1 0 excesses
+independent580 T2019 5 0 excesses
+independent580 T2019 22 0 excesses
+independent580 extended 1 0 excesses
+independent580 extended 5 0 excesses
+independent580 extended 22 0 excesses
+PASS 580 full 1
+PASS 580 T2019 1
+PASS 580 extended 1
+PASS 580 full 5
+PASS 580 T2019 5
+PASS 580 extended 5
+PASS 580 full 22
+PASS 580 T2019 22
+PASS 580 extended 22
+580 36 registered metrics; 18 opening rows: PASS
+580 12784731 comparisons; max 8.243405957841787e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+580 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+580 h1 RMSE compared with all3 original108 rows on identical keys PASS
+580 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+580 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+580 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS independent580 all forecasts/statistics/CHANNELS

@@ -1,0 +1,3 @@
+PASS 2016 final s 2016-12-30 00:00:00 1 independent of suffix and all 17 single omissions
+PASS 2016 final s 2016-12-30 00:00:00 5 independent of suffix and all 17 single omissions
+PASS 2016 final s 2016-12-30 00:00:00 22 independent of suffix and all 17 single omissions
