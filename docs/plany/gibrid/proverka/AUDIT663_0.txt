@@ -1,0 +1,39 @@
+VL-VE 1.1102230246251565e-16
+params center 2.7755575615628914e-17
+params scale 1.3877787807814457e-17
+params theta 1.3877787807814457e-17
+params kkt 2.9976021664879227e-15
+ledger loss 2.7755575615628914e-17
+ledger rmse 0.0
+ledger mae 0.0
+groups dq 6.938893903907228e-18
+exacts rule             VL    VE
+branch block             
+T2019  2015Q1   932   932
+       2015Q2   923   923
+       2015Q3   850   850
+       2015Q4   886   886
+       2016Q1   888   888
+       2016Q2   896   896
+       2016Q3   911   911
+       2016Q4   921   921
+       2017Q1   939   939
+       2017Q2   942   942
+       2017Q3   998   998
+       2017Q4   958   958
+       2018    3865  3865
+full   2015Q1   932   932
+       2015Q2   923   923
+       2015Q3   850   850
+       2015Q4   886   886
+       2016    3616  3616
+capped      branch   block   h rule ticker  capped
+2477   full  2015Q3  22   SL   PHOR       1
+2545   full  2015Q3  22   SC   PHOR       1
+3713   full    2016   1   SE   MOEX       1
+4325   full    2016  22   SE   MOEX       1
+7067  T2019  2015Q3  22   SL   PHOR       1
+7135  T2019  2015Q3  22   SC   PHOR       1
+8303  T2019  2016Q1   1   SE   MOEX       1
+8915  T2019  2016Q1  22   SE   MOEX       1
+PASS

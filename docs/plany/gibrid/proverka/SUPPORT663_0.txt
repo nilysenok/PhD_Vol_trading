@@ -1,0 +1,43 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+graph662 matched full 2015Q1 1003
+graph662 matched full 2015Q2 1037
+graph662 matched full 2015Q3 1122
+graph662 matched full 2015Q4 1088
+graph662 matched full 2016 4284
+graph662 matched T2019 2015Q1 1003
+graph662 matched T2019 2015Q2 1037
+graph662 matched T2019 2015Q3 1122
+graph662 matched T2019 2015Q4 1088
+graph662 matched T2019 2016Q1 1037
+graph662 matched T2019 2016Q2 1037
+graph662 matched T2019 2016Q3 1122
+graph662 matched T2019 2016Q4 1088
+graph662 matched T2019 2017Q1 1054
+graph662 matched T2019 2017Q2 1037
+graph662 matched T2019 2017Q3 1105
+graph662 matched T2019 2017Q4 1088
+graph662 matched T2019 2018 4318
+new ('T2019', np.int64(1), 'A') 11 12
+new ('T2019', np.int64(1), 'S') 11 12
+new ('T2019', np.int64(1), 'V') 11 12
+new ('T2019', np.int64(5), 'A') 11 12
+new ('T2019', np.int64(5), 'S') 11 12
+new ('T2019', np.int64(5), 'V') 11 12
+new ('T2019', np.int64(22), 'A') 11 12
+new ('T2019', np.int64(22), 'S') 11 12
+new ('T2019', np.int64(22), 'V') 11 12
+new ('full', np.int64(1), 'A') 3 4
+new ('full', np.int64(1), 'S') 3 4
+new ('full', np.int64(1), 'V') 3 4
+new ('full', np.int64(5), 'A') 3 4
+new ('full', np.int64(5), 'S') 3 4
+new ('full', np.int64(5), 'V') 3 4
+new ('full', np.int64(22), 'A') 3 4
+new ('full', np.int64(22), 'S') 3 4
+new ('full', np.int64(22), 'V') 3 4
+failures []
