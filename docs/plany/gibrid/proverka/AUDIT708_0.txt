@@ -1,0 +1,64 @@
+SYNTH708.txt: OK
+RUN708_0.txt: OK
+annual708.csv: OK
+support708.csv: OK
+contrast708.csv: OK
+gate708.csv: OK
+annual 102 102
+requests exact
+length exact
+recorded exact
+M exact
+N exact
+R exact
+L exact
+U exact
+T exact
+Z exact
+sha256 exact
+S_sum 1.7763568394002505e-15
+S_sq 1.1102230246251565e-16
+S_nz exact
+V_sum 8.881784197001252e-16
+V_sq 8.326672684688674e-17
+V_nz exact
+A_sum 4.440892098500626e-16
+A_sq 2.7755575615628914e-17
+A_nz exact
+SR_sum 8.881784197001252e-16
+SR_sq 1.1102230246251565e-16
+SR_nz exact
+VR_sum 8.881784197001252e-16
+VR_sq 5.551115123125783e-17
+VR_nz exact
+AR_sum 4.440892098500626e-16
+AR_sq 2.7755575615628914e-17
+AR_nz exact
+E_sum 2.842170943040401e-14
+E_sq 2.842170943040401e-14
+E_nz exact
+F_sum 2.842170943040401e-14
+F_sq 2.842170943040401e-14
+F_nz exact
+support 918 918
+pairs exact
+dates exact
+pooled exact
+usable exact
+active exact
+S exact
+V exact
+A exact
+contrast 576 576
+norm 3.83026943495679e-14
+other 4.085620730620576e-13
+cosine 4.0745185003743245e-14
+remainder 5.517808432387028e-14
+names exact
+passed exact
+gate 24 24
+n exact
+wins exact
+outer exact
+passed exact
+PASS

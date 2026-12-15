@@ -1,0 +1,10 @@
+test_calendar (__main__.Tests) ... ok
+test_gate (__main__.Tests) ... ok
+test_limit (__main__.Tests) ... ok
+test_path (__main__.Tests) ... ok
+test_visibility (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.217s
+
+OK
