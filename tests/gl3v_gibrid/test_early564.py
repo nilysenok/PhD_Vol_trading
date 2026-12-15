@@ -133,3 +133,16 @@ def test_decision571():
     np.testing.assert_array_equal(v.v0,read(571,'unbounded').loss)
     d = read(571,'diagnostics')
     assert d.query('h==22').groupby(['branch','k']).available.sum().tolist()==[3807,3423,3807,3664,3175,3664]
+
+
+def test_decision573():
+    result = admission(573)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':1}
+    c = read(573,'COEF')
+    active = c[c.active]
+    assert len(c)==13*459
+    assert (active[['b1','b2','b3','b4']].sum(axis=1)==active.eligible).all()
+    assert active[['b5','b6','b7','b8']].gt(0).all(axis=None)
+    v = active[active.model=='V']
+    assert v.b5.eq(v.b6).all() and v.b7.eq(v.b8).all() and v.b9.eq(0.).all()
