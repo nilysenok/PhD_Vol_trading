@@ -1,0 +1,74 @@
+exit 0 length 9241200 digest df40ea99624552c3c602a15767b5850c4b4f5491c22ec0e2847c6a8545af032c
+all SHA before comparison PASS 9241200
+SYNTH734.txt: OK
+PRE734_0.txt: OK
+coverage734.csv: OK
+gate734.csv: OK
+masks734.csv: OK
+support734.csv: OK
+core734.py: OK
+test734.py: OK
+TEST734_0.txt: OK
+template734.py: OK
+score734.py: OK
+THEORY734.md: OK
+pre734.py: OK
+core734.py: OK
+test734.py: OK
+TEST734_0.txt: OK
+template734.py: OK
+score734.py: OK
+THEORY734.md: OK
+pre734.py: OK
+SYNTH732.txt: OK
+RUN732_0.txt: OK
+coverage732.csv: OK
+gate732.csv: OK
+masks732.csv: OK
+slots732.csv: OK
+summary732.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+logerr 1.687538997430238e-14
+prediction 810 1155150 4.163336342344337e-17 4.130282624116934e-08 errors 0 {'B': 0.0, 'XP': 0.0, 'T': 0.0, 'P': 0.0, 'OR': 0.0, 'U': np.float64(4.163336342344337e-17), 'DR': np.float64(1.214306433183765e-17), 'DL': np.float64(6.938893903907228e-18), 'DC': np.float64(2.1250362580715887e-17), 'PR': np.float64(2.6020852139652106e-18), 'PL': np.float64(2.168404344971009e-18), 'PC': np.float64(8.673617379884035e-19), 'MR': np.float64(2.6020852139652106e-18), 'ML': np.float64(1.734723475976807e-18), 'MC': np.float64(8.673617379884035e-19)}
+ledger loss 810 max 1.6653345369377348e-16 fail 0
+ledger rmse 810 max 4.336808689942018e-19 fail 0
+ledger mae 810 max 3.2526065174565133e-19 fail 0
+ledger rows 810 fields 4860 cumulative errors 0
+dates maximum 162 max 1.2258260812664235e-17 fail 0
+dates minimum 162 max 2.0166160408230382e-17 fail 0
+dates without 162 max 1.954824987320837e-17 fail 0
+dates rows 162 fields 1296 cumulative errors 0
+params theta 540 max 1.0044048925905713e-15 fail 0
+params rms 540 max 1.3877787807814457e-17 fail 0
+params bound 540 max 4.440892098500626e-16 fail 0
+params kkt 540 max 3.4416913763379853e-15 fail 0
+params rows 540 fields 5400 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 120
+groups dq 2760 max 2.7755575615628914e-17 fail 0
+groups rows 2760 fields 5520 cumulative errors 0
+gains gain 648 max 1.0755285551056204e-16 fail 0
+gains linear 648 max 2.109925190292572e-16 fail 0
+gains logpart 648 max 2.250803710079907e-16 fail 0
+gains pos 648 max 2.875304161431558e-16 fail 0
+gains neg 648 max 2.489328188026718e-16 fail 0
+gains best_s 648 max 3.529078071440317e-17 fail 0
+gains best_v 648 max 3.529078071440317e-17 fail 0
+gains cost 648 max 1.214306433183765e-16 fail 0
+gains rows 648 fields 6480 cumulative errors 0
+decomposition level 162 max 1.22514845490862e-17 fail 0
+decomposition sorting 162 max 1.8865117801247777e-17 fail 0
+decomposition cost 162 max 9.540979117872439e-18 fail 0
+decomposition between 162 max 7.14218181124826e-18 fail 0
+decomposition within 162 max 1.7780915628762273e-17 fail 0
+decomposition gain 162 max 2.2822455730819868e-17 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 9180 fields 18360 cumulative errors 0
+PASS

@@ -1,0 +1,41 @@
+...............                                                          [100%]
+15 passed in 1.21s
+  branch   h   n  wins  outer  passed
+0  T2019   1  12    11      1       1
+1  T2019   5  12    11      1       1
+2  T2019  22  12    11      1       1
+3   full   1   4     3      1       1
+4   full   5   4     3      1       1
+5   full  22   4     3      1       1
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      D     1  False     12   False
+1   T2019   1      P     1  False      7   False
+2   T2019   1      M     0  False      7   False
+3   T2019   5      D     0  False     11   False
+4   T2019   5      P     0  False      5   False
+5   T2019   5      M     1  False     10   False
+6   T2019  22      D     0  False      8   False
+7   T2019  22      P     0  False     10   False
+8   T2019  22      M     0  False      8   False
+9    full   1      D     0  False     12   False
+10   full   1      P     0  False      6   False
+11   full   1      M     0  False      7   False
+12   full   5      D     0  False      6   False
+13   full   5      P     0  False      7   False
+14   full   5      M     0  False      3   False
+15   full  22      D     0  False      8   False
+16   full  22      P     0  False      8   False
+17   full  22      M     0  False      8   False
+storage.txt 79 b3d5a71d9bcc5a6dd6e54f5ee1a50c5501c302f430084dc7f94de05d1ce9d4c6
+support.csv 1872 7e52ec843d5cf187674ed1410c93e6380139507d58eb8046f32c6e04c06bafd6
+coverage.csv 10640 913b3c131fb6cc68fbb209232c14548e000ae5ddee784e223f596191441e9f27
+masks.csv 1415 e91d277c494ad98780b8fa882cfe5df9f8d309c40eec86485ba6dae4c59f10d4
+params.csv 63207 ea750acd4655fb5a40191414557410dbb1efe88022fe95b5b7803bdf4327b2d0
+ledger.csv 126506 e7b3f506fbb9b7bd5c2dfdade045b1bc54e1c2d69a7d6903d00a23b06261f978
+groups.csv 146187 85cfb621a180b9919850a5c1d5e6a723964e716134e885c1ae2decb70719a22a
+counts.csv 264628 c1156b8d115041ffd80e15ea36035b3a70bdc5247d0768979c70240a2420230d
+gains.csv 124549 87f3cedc33de4d4ee65dcdbbcd6936a67719b436c8a5e3a278e4635997166326
+decomposition.csv 23139 728f0f914084365dbeaac357da0108ceb471bedf1ef05bf50c963414187bb7e8
+dates.csv 17887 d837fe69f7be1196ed5a5c5f90c0499b4ad329c2a792ed25dbbdd1b4dd65ceb2
+gate.csv 130 ba0f5353d196267810ce047bf64ec4956eb43895a7a8f5c48e55c7e0204e3b63
+decision.csv 510 aa4027ca1f2c79cabfada9f9bcf56054fe8609a82b5bc526e5cd50b607ff15a8
