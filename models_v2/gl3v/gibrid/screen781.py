@@ -67,7 +67,7 @@ def gates(table):
 
 
 def run(check):
-    guard(781,check,780)
+    guard(780,check,781)
     subprocess.run([sys.executable,'-W','error','-m','pytest','-q',
         'tests/gl3v_gibrid/test_queue780.py','tests/gl3v_gibrid/test_queue781.py'],check=True)
     out=dict(main=[],names=[])
