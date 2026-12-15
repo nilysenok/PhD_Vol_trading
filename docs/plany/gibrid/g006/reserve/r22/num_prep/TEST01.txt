@@ -1,0 +1,76 @@
+test_date (__main__.Tests) ... ok
+test_duplicate (__main__.Tests) ... ok
+test_foreign_branch (__main__.Tests) ... ok
+test_hardlink (__main__.Tests) ... ERROR
+test_missing (__main__.Tests) ... ok
+test_projection_no_extra_values (__main__.Tests) ... ok
+test_resume_code_changed (__main__.Tests) ... ok
+test_resume_exact (__main__.Tests) ... ERROR
+test_resume_tamper (__main__.Tests) ... ERROR
+test_safe_path (__main__.Tests) ... ERROR
+test_sha (__main__.Tests) ... ok
+test_wrong_block (__main__.Tests) ... ok
+test_wrong_type (__main__.Tests) ... ok
+
+======================================================================
+ERROR: test_hardlink (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/test_prep.py", line 73, in test_hardlink
+    with self.assertRaises(AssertionError):read(p,root)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 10, in read
+    for part in [root]+list(reversed(p.parents[:len(p.parts)-len(root.parts)]))+[p]:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 634, in __getitem__
+    if idx < 0 or idx >= len(self):
+TypeError: '<' not supported between instances of 'slice' and 'int'
+
+======================================================================
+ERROR: test_resume_exact (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/test_prep.py", line 38, in test_resume_exact
+    b=Adapter(root,p,sha(b'code'));self.assertEqual(b.done,['A']);b.consume('B',r[1]);self.assertEqual(b.done,['A','B'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/adapter.py", line 38, in __init__
+    manifest=json.loads(verify(self.path/f'{block}.json',checkpoint['blocks'][block],self.path))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 18, in verify
+    data=read(path,root);assert sha(data)==digest,str(path);return data
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 10, in read
+    for part in [root]+list(reversed(p.parents[:len(p.parts)-len(root.parts)]))+[p]:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 634, in __getitem__
+    if idx < 0 or idx >= len(self):
+TypeError: '<' not supported between instances of 'slice' and 'int'
+
+======================================================================
+ERROR: test_resume_tamper (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/test_prep.py", line 64, in test_resume_tamper
+    with self.assertRaises(AssertionError):Adapter(root,p,sha(b'code'))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/adapter.py", line 38, in __init__
+    manifest=json.loads(verify(self.path/f'{block}.json',checkpoint['blocks'][block],self.path))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 18, in verify
+    data=read(path,root);assert sha(data)==digest,str(path);return data
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 10, in read
+    for part in [root]+list(reversed(p.parents[:len(p.parts)-len(root.parts)]))+[p]:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 634, in __getitem__
+    if idx < 0 or idx >= len(self):
+TypeError: '<' not supported between instances of 'slice' and 'int'
+
+======================================================================
+ERROR: test_safe_path (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/test_prep.py", line 67, in test_safe_path
+    root=Path(tmp);p=root/'good';p.write_bytes(b'good');verify(p,sha(b'good'),root)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 18, in verify
+    data=read(path,root);assert sha(data)==digest,str(path);return data
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_prep/safeio.py", line 10, in read
+    for part in [root]+list(reversed(p.parents[:len(p.parts)-len(root.parts)]))+[p]:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 634, in __getitem__
+    if idx < 0 or idx >= len(self):
+TypeError: '<' not supported between instances of 'slice' and 'int'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.008s
+
+FAILED (errors=4)

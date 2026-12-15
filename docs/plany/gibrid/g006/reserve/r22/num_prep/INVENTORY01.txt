@@ -1,0 +1,110 @@
+{
+  "status": "PASS_OWN_METADATA_INVENTORY",
+  "streams": 88,
+  "projected_keys": 99158,
+  "objects": 44570,
+  "saved_objects": 44536,
+  "cold_not_saved": 34,
+  "cold_stream_omissions": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "residuals",
+      "reason": "cold_no_saved_object"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "residuals",
+      "reason": "cold_no_saved_object"
+    }
+  ],
+  "unavailable": [
+    {
+      "purpose": "loading_coefficients",
+      "reason": "not_exported_individually_in_original_parameters"
+    },
+    {
+      "purpose": "mu_ideal_intervals",
+      "reason": "not_saved_as_old_numerical_objects"
+    },
+    {
+      "purpose": "projector_full_intervals",
+      "reason": "only_hash_recipe_saved_in_original_residuals"
+    }
+  ],
+  "schema_names": {
+    "issuance": [
+      "B",
+      "X",
+      "block",
+      "branch",
+      "mu_old",
+      "pi",
+      "ready_D",
+      "ready_S",
+      "ready_U",
+      "s",
+      "source_cut",
+      "target_idx",
+      "ticker",
+      "u"
+    ],
+    "labels": [
+      "P",
+      "R",
+      "Y",
+      "block",
+      "branch",
+      "reason",
+      "received",
+      "s",
+      "status",
+      "target_idx",
+      "ticker",
+      "v"
+    ],
+    "parameters": [
+      "block",
+      "branch",
+      "coefficient_sha256",
+      "cut",
+      "distinct",
+      "equation_certificate",
+      "last_tp",
+      "ready",
+      "recipe",
+      "stop",
+      "ticker",
+      "training_rows"
+    ],
+    "geometry": [
+      "block",
+      "branch",
+      "cosine",
+      "norm_D_squared",
+      "norm_U_squared",
+      "reason",
+      "s",
+      "sign_flips",
+      "unresolved_signs",
+      "zero_D",
+      "zero_U"
+    ],
+    "residuals": [
+      "block",
+      "branch",
+      "certificate_sha256",
+      "digits",
+      "rank",
+      "recipe",
+      "rule",
+      "s",
+      "score_sha256"
+    ]
+  },
+  "historical_replay": 0,
+  "E_opened": 0,
+  "row_keys_have_new_hashes": false,
+  "new_controlled_output_hashes_are_not_old_object_hashes": true
+}

@@ -1,0 +1,75 @@
+{
+  "E_opened": 0,
+  "code": {
+    "adapter.py": "d9a35021636829c12a2417aa49cf654a550eea08eb4481803a3584ce353d4ffb",
+    "inspect_own.py": "61072db67c4fbce2f6d2571abbff9d01000a616ad4eee2688b26c0db19038779",
+    "plan.py": "c917a2f4e62ccfc79c3cabce1eb615aad7f8b3d37301ff818cced3e6ac6bcaa7",
+    "safeio.py": "50744a1b25eb4e522cea743c2fdb5c75105c04f6f3c625fa3a5baca1d0851f32",
+    "test_prep.py": "91f8231879823fd578bfbdf0faff2b4462dca4cf82e1914c6b8ce6b271ab24d5"
+  },
+  "historical_replay": 0,
+  "old_object_rules": {
+    "geometry": [],
+    "issuance": [],
+    "labels": [],
+    "parameters": [
+      "coarse_coefficients"
+    ],
+    "residuals": [
+      "score",
+      "certificate"
+    ]
+  },
+  "projected_fields": {
+    "geometry": [
+      "branch",
+      "block",
+      "s"
+    ],
+    "issuance": [
+      "branch",
+      "block",
+      "s",
+      "ticker",
+      "source_cut"
+    ],
+    "labels": [
+      "branch",
+      "block",
+      "s",
+      "ticker",
+      "target_idx"
+    ],
+    "parameters": [
+      "branch",
+      "block",
+      "cut",
+      "ticker",
+      "ready",
+      "coefficient_sha256"
+    ],
+    "residuals": [
+      "branch",
+      "block",
+      "s",
+      "rule",
+      "rank",
+      "digits",
+      "score_sha256",
+      "certificate_sha256"
+    ]
+  },
+  "source_freezes": [
+    [
+      "E2016",
+      "own_S_E2016_04",
+      "3d33e0db1e58d9bb37c65a4506076160ca993449d9bc1c3819912e075f1d81ee"
+    ],
+    [
+      "E2018",
+      "own_S_E2018_03",
+      "a8cf30eb7609236756ac6ee02320c8c5f26f79b2cbb405cbc4e11aec0b76015b"
+    ]
+  ],
+  "status": "SYNTHETIC_13_PASS_BEFORE_OWN_INVENTORY"
+}

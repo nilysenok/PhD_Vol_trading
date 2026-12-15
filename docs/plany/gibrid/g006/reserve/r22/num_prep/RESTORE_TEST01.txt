@@ -1,0 +1,11 @@
+test_exact_restore (__main__.Tests) ... ok
+test_recipe_sha (__main__.Tests) ... ok
+test_resigned_input (__main__.Tests) ... ok
+test_wrong_code (__main__.Tests) ... ok
+test_wrong_day_role (__main__.Tests) ... ok
+test_wrong_name_order (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.058s
+
+OK

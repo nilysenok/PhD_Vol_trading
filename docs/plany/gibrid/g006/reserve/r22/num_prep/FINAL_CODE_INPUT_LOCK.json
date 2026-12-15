@@ -1,0 +1,35 @@
+{
+  "E_opened": 0,
+  "code": {
+    "adapter.py": "77a700fc38e7a318b807d7cfad38f7f8f8182f58bd6ccd51d6f472666cb3483f",
+    "inspect_own.py": "61072db67c4fbce2f6d2571abbff9d01000a616ad4eee2688b26c0db19038779",
+    "plan.py": "c917a2f4e62ccfc79c3cabce1eb615aad7f8b3d37301ff818cced3e6ac6bcaa7",
+    "restore.py": "ce35b6c78b131979367556f5878cd488f10ce590fcc37abc5de8e53978011924",
+    "safeio.py": "50744a1b25eb4e522cea743c2fdb5c75105c04f6f3c625fa3a5baca1d0851f32",
+    "synthetic_resume.py": "32d25ba28ea7ebc7dc4552aa03f0b8c12a043daec951fb0af7f67d7700a0d49c",
+    "test_prep.py": "45e88fca4dc6e87d3b261168eccca070a9b596601ff4c9bec9be18f94f54f617",
+    "test_restore.py": "bcdc6e374c8e503a3b4a52f1a6f2f015d050d77c3b109909c74fcdb24d5414ff",
+    "unique_a.py": "49328db14f9cd08a57480fc4e9457c51e98bd626aaf6ce718251ec6afd6bf4e9"
+  },
+  "historical_permission": false,
+  "historical_replay": 0,
+  "num_frozen_sha256": "333863a81b672d481972e9daba853b732b73cd3e006d38d5261d0c154789d886",
+  "old_input_objects_sha256": "d65c293538c4c598a078e53073a29d0d46c77800955b43c1831167b76bc14389",
+  "old_streams_sha256": "d7ef41d9708a90dab0695416e57559e2fa1874209d6b35aa2f2435afc7eeb9c0",
+  "own_inventory_freeze_sha256": "74b28918e7ba31beb1cdf3b3e25ece04f71077d83b111a31c3c61620ba8956bd",
+  "own_original_freezes": [
+    {
+      "branch": "E2016",
+      "sha256": "3d33e0db1e58d9bb37c65a4506076160ca993449d9bc1c3819912e075f1d81ee"
+    },
+    {
+      "branch": "E2018",
+      "sha256": "a8cf30eb7609236756ac6ee02320c8c5f26f79b2cbb405cbc4e11aec0b76015b"
+    }
+  ],
+  "status": "PREPARATION_ONLY_FROZEN",
+  "tests": {
+    "adapter": 15,
+    "restore": 6
+  }
+}

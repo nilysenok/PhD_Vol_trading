@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SYNTHETIC_DISTINCT_A_RESTORATION",
+  "days": 2,
+  "unique_A": 2,
+  "samples": [
+    {
+      "day_key": [
+        "SYNTHETIC",
+        "UNIQUE_A",
+        "2015-04-02"
+      ],
+      "proof_sha256": "813b5e90fa1f656e5d94eef5d586e8404475a614b307a7d3be6edf78aff11306",
+      "portable_A_sha": "60565b918fef41bfd7e571bcee2d339809adfc009fa49b6512b3c86c1a51a444",
+      "proof_bytes": 131440,
+      "recipe_bytes": 888,
+      "certificate_bytes": 100884,
+      "restore_cpu_seconds": 1.8123140000000006,
+      "total_day_cpu_seconds": 22.332922,
+      "certificates": 11
+    },
+    {
+      "day_key": [
+        "SYNTHETIC",
+        "UNIQUE_A",
+        "2015-04-03"
+      ],
+      "proof_sha256": "a3c8b4449d58ec6cef4a6a8c3e37b90cde83c2da6b1adbeba1bf61b53061715a",
+      "portable_A_sha": "8465d5e0a7f93940a44000885a7d663dbdd04c9342bc24faf754ef4665e2b684",
+      "proof_bytes": 150192,
+      "recipe_bytes": 893,
+      "certificate_bytes": 100709,
+      "restore_cpu_seconds": 2.1622249999999994,
+      "total_day_cpu_seconds": 26.439728,
+      "certificates": 11
+    }
+  ],
+  "compressed_full_proofs_bytes": 281632,
+  "compressed_recipe_bytes": 1781,
+  "compressed_certificate_bytes": 201593,
+  "streaming_candidate_peak_compressed_day_bytes": 251794,
+  "cpu_seconds": 48.772867,
+  "wall_seconds": 48.858465125,
+  "rss_peak_bytes": 39878656,
+  "working_disk_free_before_bytes": 3507884032,
+  "E_opened": 0,
+  "historical_replay": 0,
+  "candidate_not_historical_contract_change": true,
+  "num_code_sha256": "333863a81b672d481972e9daba853b732b73cd3e006d38d5261d0c154789d886"
+}

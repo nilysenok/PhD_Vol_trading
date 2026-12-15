@@ -1,0 +1,20 @@
+test_date (__main__.Tests) ... ok
+test_duplicate (__main__.Tests) ... ok
+test_foreign_branch (__main__.Tests) ... ok
+test_hardlink (__main__.Tests) ... ok
+test_missing (__main__.Tests) ... ok
+test_projection_no_extra_values (__main__.Tests) ... ok
+test_resume_code_changed (__main__.Tests) ... ok
+test_resume_exact (__main__.Tests) ... ok
+test_resume_tamper (__main__.Tests) ... ok
+test_safe_path (__main__.Tests) ... ok
+test_sha (__main__.Tests) ... ok
+test_stop_during_record_generation (__main__.Tests) ... ok
+test_valid_hex_object_substitution (__main__.Tests) ... ok
+test_wrong_block (__main__.Tests) ... ok
+test_wrong_type (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.009s
+
+OK
