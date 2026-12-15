@@ -165,3 +165,17 @@ def test_decision574():
     assert a.b14.gt(0.).all() and a.b15.gt(0.).all()
     assert a.b0.eq(0.).eq(a.model.eq('T')).all()
     assert a.b16.eq(a.b15-a.b14).all()
+
+
+def test_decision575():
+    result = admission(575)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':3,'full':0}
+    p = read(575,'COEF')
+    a = p[p.active]
+    assert len(p)==13*459
+    assert (a.b0+a.b1).eq(a.eligible).all()
+    assert a.b3.gt(0.).all() and a.b4.gt(0.).all()
+    assert a.b5.eq(a.b4-a.b3).all()
+    d = read(575,'diagnostics').query('h==22 and k==5')
+    assert len(d)==34 and d.sign.eq(-1).all()
