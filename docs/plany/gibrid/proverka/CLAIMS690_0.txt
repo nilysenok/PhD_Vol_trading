@@ -1,0 +1,17 @@
+full S passing []
+days before 569
+signal 1568/289 431/16 5.42560553633218 26.9375
+upper 2656/289 1558/17 9.190311418685122 91.6470588235294
+full V passing []
+days before 467
+full A passing []
+days before 650
+T2019 S passing ['2018']
+days before 1097
+signal 552/289 431/16 1.9100346020761245 26.9375
+upper 2656/289 1558/17 9.190311418685122 91.6470588235294
+T2019 V passing []
+days before 995
+T2019 A passing ['2016Q3', '2016Q4', '2017Q1', '2017Q2', '2017Q3', '2017Q4', '2018']
+days before 1381
+PASS

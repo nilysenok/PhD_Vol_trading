@@ -1,0 +1,11 @@
+test_calendar (__main__.Checks) ... ok
+test_complete (__main__.Checks) ... ok
+test_exact (__main__.Checks) ... ok
+test_gap (__main__.Checks) ... ok
+test_late (__main__.Checks) ... ok
+test_rank (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.041s
+
+OK

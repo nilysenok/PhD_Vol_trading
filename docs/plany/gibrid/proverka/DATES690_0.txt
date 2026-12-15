@@ -1,0 +1,14 @@
+full S total 10 846 used 7
+full V total 9 744 used 6
+cross 2014-12-17 2015-03-18 2015-03-21
+cross 2015-12-16 2016-03-16 2016-03-29
+full A total 12 1016 used 8
+sign change {'branch': 'full', 'channel': 'A', 'release': '2015-03-18', 'previous': '', 'first': '2015-03-21', 'last': '2015-07-15', 'days': '117', 'signal': '1', 'low': '2', 'high': '0', 'upper': ''}
+T2019 S total 18 1380 used 14
+T2019 V total 17 1278 used 13
+cross 2014-12-17 2015-03-18 2015-03-21
+cross 2015-12-16 2016-03-16 2016-03-29
+cross 2016-12-14 2017-03-15 2017-04-24
+cross 2017-12-13 2018-03-21 2018-03-23
+T2019 A total 20 1746 used 16
+sign change {'branch': 'T2019', 'channel': 'A', 'release': '2015-03-18', 'previous': '', 'first': '2015-03-21', 'last': '2015-07-15', 'days': '117', 'signal': '1', 'low': '2', 'high': '0', 'upper': ''}

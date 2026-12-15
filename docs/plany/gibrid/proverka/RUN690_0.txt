@@ -1,0 +1,10 @@
+input aa5c48038a4e9ac9fd9a90719356ddf7a36dc5b08c1d7da932d00589ea48abcf
+source (20, 20, 40, 215, 660, 2)
+events 86
+support 54
+full S 0 {'branch': 'full', 'block': '2016', 'channel': 'S', 'n': 7, 'p': 7, 'q': 7, 'distinct': 7, 'deleted': 7, 'fail': 7, 'cross': 0, 'active': False, 'low_changes': 0, 'low_distinct': 7, 'high_changes': 0, 'high_distinct': 7}
+full V 0 {'branch': 'full', 'block': '2016', 'channel': 'V', 'n': 6, 'p': 6, 'q': 6, 'distinct': 4, 'deleted': 8, 'fail': 8, 'cross': 1, 'active': False, 'low_changes': 0, 'low_distinct': 4, 'high_changes': 0, 'high_distinct': 4}
+full A 0 {'branch': 'full', 'block': '2016', 'channel': 'A', 'n': 8, 'p': 8, 'q': 8, 'distinct': 5, 'deleted': 8, 'fail': 8, 'cross': 0, 'active': False, 'low_changes': 0, 'low_distinct': 4, 'high_changes': 1, 'high_distinct': 3}
+T2019 S 0 {'branch': 'T2019', 'block': '2018', 'channel': 'S', 'n': 14, 'p': 10, 'q': 11, 'distinct': 14, 'deleted': 14, 'fail': 0, 'cross': 0, 'active': True, 'low_changes': 0, 'low_distinct': 14, 'high_changes': 0, 'high_distinct': 14}
+T2019 V 0 {'branch': 'T2019', 'block': '2018', 'channel': 'V', 'n': 13, 'p': 8, 'q': 9, 'distinct': 4, 'deleted': 16, 'fail': 2, 'cross': 3, 'active': False, 'low_changes': 0, 'low_distinct': 4, 'high_changes': 0, 'high_distinct': 4}
+T2019 A 6 {'branch': 'T2019', 'block': '2018', 'channel': 'A', 'n': 16, 'p': 8, 'q': 9, 'distinct': 6, 'deleted': 16, 'fail': 0, 'cross': 0, 'active': True, 'low_changes': 0, 'low_distinct': 4, 'high_changes': 1, 'high_distinct': 4}
