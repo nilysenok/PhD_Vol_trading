@@ -39,13 +39,20 @@ def tables(rows):
 
 def run(n,check,rules,calculate,note,selected=None):
     doc,data = ROOT/f'krug_{n}',DATA/f'krug_{n}'
-    doc.mkdir(exist_ok=True)
-    data.mkdir(exist_ok=True)
-    if n>=519:
+    if n>=588:
+        from . import compact588
+        if DATA!=compact588.DATA or ROOT!=compact588.DOCS:
+            raise ValueError('Storage roots')
+        compact588.guard(n,check,create=True)
+        tokens = compact588.registry(n) if check else {}
+    else:
+        doc.mkdir(exist_ok=True)
+        data.mkdir(exist_ok=True)
+    if 519<=n<588:
         from . import compact519
         if not check and any(data.iterdir()):
             raise FileExistsError(data)
-    if not check and ((doc/'REZ.csv').exists() or any(data.glob('*.parquet'))):
+    if n<588 and not check and ((doc/'REZ.csv').exists() or any(data.glob('*.parquet'))):
         raise FileExistsError('Уже есть результаты, повторять с --check')
     rows = {k:[] for k in ('REZ','ZNACH','RMSE_MAE','PO_GODAM','PO_BUMAGAM','COVERAGE')}
     for period in ('full','T2019','extended'):
@@ -54,6 +61,17 @@ def run(n,check,rules,calculate,note,selected=None):
             produced = calculate(base.copy(),period,h,n)
             if set(produced)!=set(rules):
                 raise ValueError('Нарушена карточка')
+            if n>=588:
+                tag = f'{period}_h{h}'
+                if not check:
+                    for p in produced.values():
+                        pd.testing.assert_frame_equal(base,p[base.columns],check_exact=True)
+                    tokens[tag] = compact588.write_group(n,period,h,produced)
+                restored = compact588.read_group(n,period,h,tokens[tag])
+                for key in produced:
+                    if compact588.logical(restored[key]) != compact588.logical(produced[key]):
+                        raise ValueError('Round-trip mismatch')
+                del restored
             for rule,p in produced.items():
                 name = f'H{n}_{rule}'
                 pd.testing.assert_frame_equal(base,p[base.columns],check_exact=True)
@@ -63,6 +81,9 @@ def run(n,check,rules,calculate,note,selected=None):
                         changed=int(p[name].ne(p.baseline_reference).sum()),
                         source_hash=hashlib.sha256(path.read_bytes()).hexdigest()))
                 dest = data/f'{name}_{period}_h{h}.parquet'
+                if n>=588:
+                    evaluate(p,name,h,period,rows)
+                    continue
                 if n>=519 and not check:
                     compact519.write(dest,p)
                 elif check:
@@ -71,6 +92,9 @@ def run(n,check,rules,calculate,note,selected=None):
                 else:
                     p.to_parquet(dest,index=False,compression='zstd' if n>=438 else 'snappy')
                 evaluate(p,name,h,period,rows)
+    if n>=588 and not check:
+        compact588.publish(n,tokens)
+        compact588.guard(n,True)
     result = tables(rows)
     result.update(register(n,result["REZ"],note) if selected is None else registry(n,selected,result["REZ"]))
     for k,t in result.items():

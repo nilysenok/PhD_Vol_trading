@@ -11,7 +11,11 @@ def calculate(n):
     for rec in rez.itertuples():
         period='full' if rec.period=='full_bez2022' else rec.period
         path=root/f'krug_{n}/{rec.pravilo}_{period}_h{rec.h}.parquet'
-        p=compact519.read(path) if n>=519 else pd.read_parquet(path)
+        if n>=588:
+            from .compact588 import read_registered
+            p=read_registered(path)
+        else:
+            p=compact519.read(path) if n>=519 else pd.read_parquet(path)
         base=pd.read_parquet(root/f'krug_44/H44_W75_{period}_h{rec.h}.parquet')
         pd.testing.assert_frame_equal(p[['ticker','date','tp','rv']],base[['ticker','date','tp','rv']])
         p['with_dividend']=base.H44_W75
@@ -33,9 +37,12 @@ def calculate(n):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('round',type=int,choices=(*range(45,54),55,56,*range(60,90),*range(93,588)))
+    parser.add_argument('round',type=int)
     parser.add_argument('--check',action='store_true')
-    args=parser.parse_args();doc,tables=calculate(args.round)
+    args=parser.parse_args()
+    if args.round<588 and args.round not in (*range(45,54),55,56,*range(60,90),*range(93,588)):
+        parser.error('Unsupported round')
+    doc,tables=calculate(args.round)
     for name,t in tables.items():
         path=doc/f'{name}.csv'
         if args.check:pd.testing.assert_frame_equal(pd.read_csv(path),t,check_dtype=False,rtol=1e-10,atol=1e-12)

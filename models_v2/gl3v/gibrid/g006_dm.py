@@ -64,7 +64,12 @@ def analyze(n,check):
     summaries,lags,groups = [],[],[]
     for name in rules:
         for h in (1,5,22):
-            p = pd.read_parquet(DATA/f'krug_{n}/{name}_full_h{h}.parquet')
+            path = DATA/f'krug_{n}/{name}_full_h{h}.parquet'
+            if n>=588:
+                from .compact588 import read_registered
+                p = read_registered(path)
+            else:
+                p = pd.read_parquet(path)
             keys = ['ticker','date','tp','rv','f_harj']
             pd.testing.assert_frame_equal(p[keys],source('full',h)[keys],check_exact=True)
             for period,q in [('full',p),('full_bez2022',p[p.date.dt.year!=2022])]:

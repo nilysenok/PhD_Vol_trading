@@ -65,7 +65,12 @@ if __name__=='__main__':
     n = int(sys.argv[1])
     rows = []
     for h in (1,5,22):
-        p = pd.read_parquet(DATA/f'krug_{n}/H{n}_P22_T2019_h{h}.parquet')
+        path = DATA/f'krug_{n}/H{n}_P22_T2019_h{h}.parquet'
+        if n>=588:
+            from .compact588 import read_registered
+            p = read_registered(path)
+        else:
+            p = pd.read_parquet(path)
         for i in (1,2,3):
             x = p[f'x{i}']
             rows.append(dict(h=h,channel=f'x{i}',mean_x=x.abs().mean(),

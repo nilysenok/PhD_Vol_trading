@@ -36,7 +36,10 @@ def guard(n,check,only=None):
         f = ROOT/f'deep_{only-1}/ANALIZ.md'
         if not f.is_file() or not f.read_bytes().strip() or git('show','HEAD:'+str(f.relative_to(repo)))!=f.read_bytes().strip():
             raise ValueError('Закрепить анализ предыдущего круга')
-    if not check:
+    if not check and only is not None and only>=588:
+        from . import compact588
+        compact588.guard(only,False)
+    elif not check:
         for i in ([only] if only is not None else range(n,n+3)):
             if i>=519 and any((DATA/f'krug_{i}').glob('*')):
                 raise FileExistsError(i)
@@ -46,14 +49,20 @@ def guard(n,check,only=None):
 
 def batch(n,check,only=None):
     guard(n,check,only)
+    # Early validation also uses guard(..., True) before any evaluated panels exist.
+    if check and only is not None and only>=588:
+        from . import compact588
+        compact588.guard(only,True)
     module = importlib.import_module(f'.krug{n}_{n+2}',__package__)
     start = monotonic()
     if n>=366:
         # Любой ненулевой код прекращает запуск до чтения оценочных прогнозов.
         module.preflight()
     if only is not None and only>=519:
-        subprocess.run([sys.executable,'-m','pytest','-q',
-                        'tests/gl3v_gibrid/test_compact519.py'],check=True)
+        files = ['tests/gl3v_gibrid/test_compact519.py']
+        if only>=588:
+            files.append('tests/gl3v_gibrid/test_compact588.py')
+        subprocess.run([sys.executable,'-m','pytest','-q',*files],check=True)
     module.warmup()
     print('cache',round(monotonic()-start,2),flush=True)
 

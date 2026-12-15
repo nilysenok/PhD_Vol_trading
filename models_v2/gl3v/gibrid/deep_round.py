@@ -52,7 +52,12 @@ def dm(n,rule,h):
 def forecast(n,k,period,h,p):
     rule = f'H{n}_P{k}'
     keys = ['ticker','date','tp','rv','state',BASE]
-    q = pd.read_parquet(DATA/f'krug_{n}/{rule}_{period}_h{h}.parquet',columns=keys+[rule])
+    path = DATA/f'krug_{n}/{rule}_{period}_h{h}.parquet'
+    if n>=588:
+        from .compact588 import read_registered
+        q = read_registered(path,columns=keys+[rule])
+    else:
+        q = pd.read_parquet(path,columns=keys+[rule])
     pd.testing.assert_frame_equal(p[keys],q[keys],check_exact=True)
     return q[rule]
 

@@ -58,7 +58,11 @@ def review(n,check):
     stats,parts = [],[]
     for row in rows.loc[rows.period=='T2019'].itertuples():
         path = DATA/f'krug_{i}/{row.pravilo}_T2019_h{row.h}.parquet'
-        p = pd.read_parquet(path)
+        if i>=588:
+            from .compact588 import read_registered
+            p = read_registered(path)
+        else:
+            p = pd.read_parquet(path)
         v,t = summarize(p,row.pravilo)
         np.testing.assert_allclose(v['qlike'],row.m17,atol=1e-12,rtol=0)
         stats.append(dict(round=n,source=i,rule=row.pravilo,h=row.h,**v))

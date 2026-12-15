@@ -90,7 +90,12 @@ def build(check,doc,out,names,parts_for):
             facts = p[KEY].copy()
             for rule in names:
                 i = rule.partition('_')[0][1:]
-                d = pd.read_parquet(DATA/f'krug_{i}/{rule}_{period}_h{h}.parquet')
+                path = DATA/f'krug_{i}/{rule}_{period}_h{h}.parquet'
+                if int(i)>=588:
+                    from .compact588 import read_registered
+                    d = read_registered(path)
+                else:
+                    d = pd.read_parquet(path)
                 g = parts_for(p,d,rule,period,h)
                 strategy[rule] = pred[rule] = d[rule].to_numpy()
                 for col in g:

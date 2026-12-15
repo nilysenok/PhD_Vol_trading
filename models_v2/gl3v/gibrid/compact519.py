@@ -44,6 +44,8 @@ def validate(frame,ref):
 
 def write(path,frame):
     anchor,meta = paths(path)
+    if int(meta['name'][1:].split('_')[0])>=588:
+        raise ValueError('Use compact588.write_group for complete rounds')
     ref,digest = unpack(anchor)
     validate(frame,ref)
     if meta['name'] not in frame or path.with_suffix('.json').exists():
@@ -60,6 +62,9 @@ def write(path,frame):
 
 def read(path):
     anchor,identity = paths(path)
+    if int(identity['name'][1:].split('_')[0])>=588:
+        from .compact588 import read_registered
+        return read_registered(path)
     meta = json.loads(path.with_suffix('.json').read_text(),object_pairs_hook=unique)
     if type(meta['version']) is not int or type(meta['h']) is not int:
         raise ValueError('manifest integer fields')

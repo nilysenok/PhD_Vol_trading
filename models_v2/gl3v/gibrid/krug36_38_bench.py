@@ -6,15 +6,22 @@ from . import chtenie,metr,puti,znach
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('round',type=int,choices=(*range(36,54),55,56,*range(60,90),*range(93,588)))
+    parser.add_argument('round',type=int)
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
+    if args.round<588 and args.round not in (*range(36,54),55,56,*range(60,90),*range(93,588)):
+        parser.error('Unsupported round')
     root=puti.REPO/'data/regen/gl3v_gibrid'/f'krug_{args.round}'
     rows=[]
     for h in (1,5,22):
-        paths=sorted(root.glob(f'H{args.round}*_full_h{h}.parquet'))
-        for path in paths:
-            p=pd.read_parquet(path)
+        if args.round>=588:
+            from . import compact588
+            token=compact588.registry(args.round)[f'full_h{h}']
+            frames=compact588.read_group(args.round,'full',h,token).values()
+        else:
+            paths=sorted(root.glob(f'H{args.round}*_full_h{h}.parquet'))
+            frames=(pd.read_parquet(path) for path in paths)
+        for p in frames:
             cols=[s for s in p.columns if s.startswith(f'H{args.round}') and not s.endswith('_k')]
             if len(cols)!=1:raise ValueError('Неоднозначный прогноз')
             name=cols[0]
