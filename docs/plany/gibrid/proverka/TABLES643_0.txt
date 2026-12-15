@@ -1,0 +1,55 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 6.245004513516506e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 3.3393426912553537e-17 fail 0
+gains linear 972 max 7.806255641895632e-17 fail 0
+gains logpart 972 max 6.852157730108388e-17 fail 0
+gains pos 972 max 2.6454533008646308e-17 fail 0
+gains neg 972 max 2.42861286636753e-17 fail 0
+gains best_s 972 max 2.688821387764051e-17 fail 0
+gains best_v 972 max 2.6020852139652106e-17 fail 0
+gains cost 972 max 1.5612511283791264e-17 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.996003610813204e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 6.765421556309548e-17 fail 0
+decomposition within_date 162 max 2.233456475320139e-17 fail 0
+decomposition between_date 162 max 1.3796472644878044e-17 fail 0
+decomposition level 162 max 2.0166160408230382e-17 fail 0
+decomposition sorting 162 max 2.233456475320139e-17 fail 0
+decomposition cost 162 max 2.3852447794681098e-18 fail 0
+decomposition between 162 max 1.2793585635328952e-17 fail 0
+decomposition within 162 max 2.1412992906588713e-17 fail 0
+decomposition gain 162 max 2.42861286636753e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare643.py", line 13, in <module>
+    table('effect',effect.drop(columns='gain').rename(columns={'event':'hit','conditional':'size','signal':'rule'}),load(A/'effects.csv'),rows)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/base643.py", line 15, in table
+    assert x.index.equals(y.index),(label,x.index.difference(y.index),y.index.difference(x.index))
+AssertionError: ('effect', MultiIndex([], names=['branch', 'block', 'h', 'rule']), MultiIndex([('T2019', '2015Q1',  1, 'FC'),
+            ('T2019', '2015Q1',  1, 'FE'),
+            ('T2019', '2015Q1',  1, 'FG'),
+            ('T2019', '2015Q1',  1, 'FL'),
+            ('T2019', '2015Q1',  1, 'FU'),
+            ('T2019', '2015Q1',  1, 'PC'),
+            ('T2019', '2015Q1',  1, 'PE'),
+            ('T2019', '2015Q1',  1, 'PG'),
+            ('T2019', '2015Q1',  1, 'PL'),
+            ('T2019', '2015Q1',  1, 'PU'),
+            ...
+            ( 'full',   '2016', 22, 'PC'),
+            ( 'full',   '2016', 22, 'PE'),
+            ( 'full',   '2016', 22, 'PG'),
+            ( 'full',   '2016', 22, 'PL'),
+            ( 'full',   '2016', 22, 'PU'),
+            ( 'full',   '2016', 22, 'RC'),
+            ( 'full',   '2016', 22, 'RE'),
+            ( 'full',   '2016', 22, 'RG'),
+            ( 'full',   '2016', 22, 'RL'),
+            ( 'full',   '2016', 22, 'RU')],
+           names=['branch', 'block', 'h', 'rule'], length=810))

@@ -1,0 +1,7 @@
+opened PASS
+input PASS
+bars PASS
+p PASS 162
+parent R/C PASS 162
+kkt 5.551115123125783e-15 1.8207657603852567e-14
+caps 247

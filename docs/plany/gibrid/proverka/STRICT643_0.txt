@@ -1,0 +1,33 @@
+support full 1 4 4 3 3 3 4
+support full 5 4 4 3 3 3 4
+support full 22 4 4 3 3 3 4
+support T2019 1 12 12 11 11 11 12
+support T2019 5 12 12 11 11 11 12
+support T2019 22 12 12 11 11 11 12
+insufficient []
+new ('T2019', np.int64(1), 'F') 11 12
+new ('T2019', np.int64(1), 'P') 11 12
+new ('T2019', np.int64(1), 'R') 11 12
+new ('T2019', np.int64(5), 'F') 11 12
+new ('T2019', np.int64(5), 'P') 11 12
+new ('T2019', np.int64(5), 'R') 11 12
+new ('T2019', np.int64(22), 'F') 11 12
+new ('T2019', np.int64(22), 'P') 11 12
+new ('T2019', np.int64(22), 'R') 11 12
+new ('full', np.int64(1), 'F') 3 4
+new ('full', np.int64(1), 'P') 3 4
+new ('full', np.int64(1), 'R') 3 4
+new ('full', np.int64(5), 'F') 3 4
+new ('full', np.int64(5), 'P') 3 4
+new ('full', np.int64(5), 'R') 3 4
+new ('full', np.int64(22), 'F') 3 4
+new ('full', np.int64(22), 'P') 3 4
+new ('full', np.int64(22), 'R') 3 4
+failures []
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+PASS 16524

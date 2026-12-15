@@ -1,0 +1,37 @@
+test_all (test642.Clocks) ... ok
+test_cold (test642.Clocks) ... ok
+test_detect (test642.Clocks) ... ok
+test_future (test642.Clocks) ... ok
+test_gaps (test642.Clocks) ... ok
+test_loop (test642.Clocks) ... ok
+test_markov (test642.Clocks) ... ok
+test_renew (test642.Clocks) ... ok
+test_states (test642.Clocks) ... ok
+test_unknown (test642.Clocks) ... ok
+test_blind (__main__.Distinct) ... ok
+test_end_to_end (__main__.Distinct) ... ok
+test_flat (__main__.Distinct) ... ok
+test_quartet (__main__.Distinct) ... ok
+test_sparse (__main__.Distinct) ... ok
+test_units (__main__.Distinct) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.160s
+
+OK
