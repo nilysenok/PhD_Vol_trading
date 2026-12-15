@@ -1,0 +1,74 @@
+        spec part   n        b       l status     j     k     h            w1            w2            w3           den           num                          K  inside
+ticker                                                                                                                                                                  
+AFLT    main  all  81   773784  307904     OK  ALRS  LSRG  PHOR   11720896564   45105871589    9337953113   66164721266   66164721266                          1    True
+ALRS    main  all  81   915287  419377     OK  AFLT  HYDR  VTBR   22036560816   31021136216   32505766138   85563463170   85563463170                          1    True
+HYDR    main  all  81  1091085  328149     OK  AFLT  ALRS  SBER   12461369090    8882217132   32505766138   53849352360   53849352360                          1    True
+IRAO    main  all  81   939752  426972     OK  AFLT  HYDR  MTSS   49745780431     196055224   34420373308   84362208963   84362208963                          1    True
+LKOH    main  all  81  1081068  196271     OK  MOEX  PHOR  SBER  108785453370  -22945988151  122575527230  208414992449  254306968751  254306968751/208414992449   False
+LSRG    main  all  81   766338  236047     OK  AFLT  MOEX  PHOR    8757912190   11720896564    2020036977   22498845731   22498845731                          1    True
+MGNT    main  all  81   864334  379161     OK  AFLT  ALRS  HYDR   11718232652   20776732607      10800879   32505766138   32505766138                          1    True
+MOEX    main  all  81   783903  134265     OK  LKOH  LSRG  MTSS   48362632362  113803195974  -31335183420  130830644916  193501011756    16125084313/10902553743   False
+MTLR    main  all  81   863555  350781     OK  AFLT  ALRS  HYDR   16778446504   11787501082    3939818552   32505766138   32505766138                          1    True
+MTSS    main  all  81  1178754  599617     OK  MOEX  SBER  VTBR  -98225332809  149083246656  152130405201  202988319048  399438984666    66573164111/33831386508   False
+NVTK    main  all  81  1090487  340199     OK  AFLT  ALRS  SBER    8363215550   14752142676   30733994134   53849352360   53849352360                          1    True
+OGKB    main  all  81   831118  451885     OK  AFLT  ALRS  VTBR   11353198088    5685387667   13982550461   31021136216   31021136216                          1    True
+PHOR    main  all  81   632138  515081     OK  AFLT  SBER  VTBR   85200502663  -53258448181  101326627494  133268681976  239785578338   119892789169/66634340988   False
+RTKM    main  all  81   940047  431795     OK  AFLT  ALRS  MTSS    1191009194    1671059751    1002887226    3864956171    3864956171                          1    True
+SBER    main  all  81  1260762  310982     OK  LKOH  MTSS  PHOR  164705137448  108785453370  -61273197378  212217393440  334763788196    83690947049/53054348360   False
+TATN    main  all  81   960429  411287     OK  AFLT  HYDR  IRAO     330294934    5065177116   29024901258   34420373308   34420373308                          1    True
+VTBR    main  all  81   843447  582009     OK  MOEX  MTSS  PHOR  -18720698024   90627176064  149083246656  220989724696  258431120744    32303890093/27623715587   False
+maximum 1.967792957443753 MTSS
+disjoint all 81 inside 10 changes ['IRAO', 'LKOH', 'MTLR', 'NVTK', 'VTBR'] max PHOR 1.6421589436621018
+b sign [] maxdiff 0 AFLT
+l sign [] maxdiff 312537 NVTK
+main all 81 inside 11 changes [] max MTSS 1.967792957443753
+b sign [] maxdiff 0 AFLT
+l sign [] maxdiff 0 AFLT
+main first 40 inside 10 changes ['ALRS', 'LKOH', 'MTLR', 'OGKB', 'PHOR', 'RTKM', 'SBER'] max MOEX 2.1811123668025365
+b sign [] maxdiff 724417 MTLR
+l sign ['MOEX'] maxdiff 189891 RTKM
+main last 40 inside 11 changes ['AFLT', 'PHOR'] max MTSS 2.1858180858470977
+b sign [] maxdiff 429177 MTSS
+l sign [] maxdiff 236345 RTKM
+rolling all 81 inside 11 changes [] max MTSS 1.8201413687689705
+b sign [] maxdiff 0 AFLT
+l sign [] maxdiff 90433 MTSS
+split0 all 81 inside 11 changes [] max PHOR 1.878256298267187
+b sign [] maxdiff 111271 MOEX
+l sign [] maxdiff 0 AFLT
+split1 all 81 inside 11 changes [] max MTSS 2.12353149927579
+b sign [] maxdiff 102822 OGKB
+l sign [] maxdiff 0 AFLT
+       flip bsign lsign        b                l                 K          
+        sum   sum   sum      min      max     min     max       min       max
+ticker                                                                       
+AFLT      1     0     0   706399   892611  274240  353098  1.000000  1.016734
+ALRS      0     0     0   863720  1000281  365807  483921  1.000000  1.000000
+HYDR      0     0     0  1043726  1137944  238675  448285  1.000000  1.000000
+IRAO      0     0     0   874240   984922  379537  479148  1.000000  1.000000
+LKOH      1     0     0  1061881  1156809  143512  234372  1.000000  1.492000
+LSRG     13     0     0   686166   843143  185025  303907  1.000000  1.319666
+MGNT      0     0     0   778506   923283  341547  431911  1.000000  1.000000
+MOEX      0     0     0   721891   837842   71213  162610  1.236762  1.919099
+MTLR      0     0     0   766699   986340  279724  401686  1.000000  1.000000
+MTSS      0     0     0  1106223  1227609  542696  649864  1.574321  2.544798
+NVTK      0     0     0  1061994  1140774  298525  376423  1.000000  1.000000
+OGKB      0     0     0   726068   921875  395744  480676  1.000000  1.000000
+PHOR      0     0     0   485698   708524  430337  553003  1.270741  2.010104
+RTKM      0     0     0   893425   981614  379348  476176  1.000000  1.000000
+SBER      0     0     0  1224702  1299764  258562  366642  1.347831  1.687060
+TATN      0     0     0   923599   989422  332686  458918  1.000000  1.000000
+VTBR      5     0     0   780381   957004  515543  626773  1.000000  1.577415
+days flip     19
+bsign     0
+lsign     0
+dtype: int64
+peak {'spec': 'main', 'part': '2014-08-20', 'n': 79, 'ticker': 'MTSS', 'b': 1227609, 'l': 601737, 'status': 'OK', 'j': 'MOEX', 'k': 'NVTK', 'h': 'VTBR', 'w1': -106849703440, 'w2': 205339515792, 'w3': 39845051920, 'den': 138334864272, 'num': 352034271152, 'K': 2.5447978931747457, 'inside': False, 'flip': False, 'bsign': False, 'lsign': False}
+worst part
+2014-11-12    1
+2014-08-27    1
+2014-11-19    1
+2014-12-02    1
+2014-08-20    2
+Name: flip, dtype: int64
+PASS

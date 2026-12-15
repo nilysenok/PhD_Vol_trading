@@ -1,0 +1,10 @@
+test_calendar (__main__.T) ... ok
+test_fiber (__main__.T) ... ok
+test_hull (__main__.T) ... ok
+test_invariance (__main__.T) ... ok
+test_round (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.054s
+
+OK

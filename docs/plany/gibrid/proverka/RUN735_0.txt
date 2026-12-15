@@ -1,0 +1,13 @@
+core735.py: OK
+test735.py: OK
+TEST735_0.txt: OK
+run735.py: OK
+THEORY735.md: OK
+signed cuts 34 2014 2431
+pairs 81 6d1208c040d2269a3dae8468d9707ee10809fdf995fd1d075d38c34fee7070ca
+values 1377 2f1405a3b3faa4e5e2231859baad7bc73056ab61891fb563d7ea95cce2891895
+profile 1530 fa6fd0af6a31b68091bc10d6dc8a302ca7761da2abcf69e61ae80b23d9d40b2e
+summary 1 56787675f6350cbea6370a9102e489af15dc29bba0f8faf42753b175a648a118
+[{'n': 81, 'variable': 75, 'changed': 54, 'groups': 12, 'rows': 28}]
+Counter({('main', 'all', True): 11, ('split0', 'all', True): 11, ('split1', 'all', True): 11, ('rolling', 'all', True): 11, ('main', 'last', True): 11, ('disjoint', 'all', True): 10, ('main', 'first', True): 10, ('disjoint', 'all', False): 7, ('main', 'first', False): 7, ('main', 'all', False): 6, ('split0', 'all', False): 6, ('split1', 'all', False): 6, ('rolling', 'all', False): 6, ('main', 'last', False): 6})
+PASS
