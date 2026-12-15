@@ -152,7 +152,11 @@ def run(check,release):
         assert len(result['slopes'])==3672 and len(result['decision'])==54
         old=pd.read_csv(ROOT/'early_783'/'ledger.csv')
         keys=['branch','block','h','rule']
-        comp=old.merge(result['ledger'],on=keys)
+        # K786 P and D denote different interventions from K787 P and D.
+        retained=cache621.PARENTS+('F0',)+tuple(k+'_F' for k in r.KEYS)
+        assert len(set(retained))==10
+        comp=old[old.rule.isin(retained)].merge(result['ledger'],on=keys,validate='one_to_one')
+        assert comp.groupby('rule').size().to_dict()==dict.fromkeys(retained,54)
         assert len(comp)==540 and comp.sha256_x.eq(comp.sha256_y).all()
         files['storage.txt']=f'<f8 C {len(stream)} {sha256(stream).hexdigest()}\n'.encode()
     files.update({k+'.csv':a.to_csv(index=False).encode() for k,a in result.items()})

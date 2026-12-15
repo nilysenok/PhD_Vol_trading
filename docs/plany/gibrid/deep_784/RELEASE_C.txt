@@ -1,0 +1,18 @@
+..........                                                               [100%]
+10 passed in 1.23s
+full 1
+full 5
+full 22
+T2019 1
+T2019 5
+T2019 22
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen784.py", line 180, in <module>
+    run('--check' in sys.argv,'--release' in sys.argv)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen784.py", line 156, in run
+    assert len(comp)==540 and comp.sha256_x.eq(comp.sha256_y).all()
+AssertionError
