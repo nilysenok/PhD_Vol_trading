@@ -1,0 +1,18 @@
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_impulse _________________________________
+
+    def test_impulse():
+        d,y,f=sample()
+        y[45]=2.
+        w,x,z=calc(d,y,f,range(46,88))
+        assert np.array_equal(x[:21,...,0],-x[21:,...,0])
+>       assert not x[:,:,1:].any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x11b71ec30>()
+E        +    where <built-in method any of numpy.ndarray object at 0x11b71ec30> = array([[[[               0,                0,                0,\n                         0,                0],\n       ...  0],\n         [               0,                0,                0,\n                         0,                0]]]]).any
+
+tests/gl3v_gibrid/test_queue778.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue778.py::test_impulse - assert not np.True_
+1 failed, 3 passed in 0.53s
