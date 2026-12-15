@@ -139,7 +139,17 @@ def test_branch():
         assert (ledger[k+'R']!=ledger['XP']).any()
     assert len(out['graph'])==len(out['dates'])*17
     rows = run.timed_support('full',2016,panel,axis,raw)
-    assert len(rows)==36 and sum(r['active'] for r in rows)==27
+    assert len(rows)==36
+    assert sum(r['active'] for r in rows if r['h']!=22)==18
+    assert not any(r['active'] for r in rows if r['h']==22)
+    with pytest.raises(ValueError):
+        run.viable(rows)
+    # A persistent process must retain distinct entry risks after 23 steps.
+    p=np.array([[.91,.05,.02,.02],[.2,.72,.01,.07],[.01,.01,.88,.1],[.02,.02,.3,.66]])
+    k=proj.kernels(p)
+    v=proj.levels(p,np.ones((4,4)),p,k,k,23)
+    assert np.ptp(v[:,12])>1.e-5
+    assert np.max(abs(v[:,12]-v[:,16]))>1.e-6
     assert len(out['transitions'])==5*17*16
     assert len(out['levels'])==5*17*4*3
     arc=proj.sample(names,dates,np.zeros((len(dates),17,62)),np.ones((len(dates),17)),
@@ -157,3 +167,15 @@ def test_stream():
     for data in [v[:-1],v+b'A',v[:-1]+b'A']:
         with pytest.raises(ValueError):
             run.validate(data,f,3)
+
+
+def test_persistent_panel():
+    names,panel,d,history=build()
+    rng=np.random.default_rng(855)
+    # Correlated blocks create persistent high and low breadth.
+    f=np.repeat(rng.normal(size=len(d)//7+1),7)[:len(d)]
+    lookup=pd.Series(f,index=d)
+    panel['rv']=np.exp(panel.date.map(lookup).to_numpy())*panel.rv
+    raw=proj.History(panel,d,names)
+    rows=run.timed_support('full',2016,panel,d,raw)
+    assert sum(r['active'] for r in rows)==27
