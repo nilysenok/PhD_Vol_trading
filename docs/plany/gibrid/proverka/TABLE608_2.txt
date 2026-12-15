@@ -1,0 +1,53 @@
+inputs branch block day ticker mask d e u ready r o m lag tu te W Dx Dy De Dr Do Ax Ay Ae Ar Ao Tx Ty Te Tr To 
+inputs r 27846 max 0.0 fail 0
+inputs o 27846 max 1.1015494072452725e-15 fail 0
+inputs m 27846 max 1.0894063429134349e-15 fail 0
+inputs lag 27846 max 1.1102230246251565e-15 fail 0
+inputs tu 27846 max 5.537237335317968e-15 fail 0
+inputs te 27846 max 5.537237335317968e-15 fail 0
+inputs W 27846 max 5.259681579161679e-15 fail 0
+inputs Dx 27846 max 1.0755285551056204e-15 fail 0
+inputs Dy 27846 max 9.575673587391975e-16 fail 0
+inputs De 27846 max 9.367506770274758e-16 fail 0
+inputs Dr 27846 max 0.0 fail 0
+inputs Do 27846 max 1.0842021724855044e-15 fail 0
+inputs Ax 27846 max 1.0755285551056204e-15 fail 0
+inputs Ay 27846 max 9.575673587391975e-16 fail 0
+inputs Ae 27846 max 9.367506770274758e-16 fail 0
+inputs Ar 27846 max 0.0 fail 0
+inputs Ao 27846 max 1.0842021724855044e-15 fail 0
+inputs Tx 27846 max 1.429412144204889e-15 fail 0
+inputs Ty 27846 max 1.4363510381087963e-15 fail 0
+inputs Te 27846 max 9.308959852960541e-16 fail 0
+inputs Tr 27846 max 1.4432899320127035e-15 fail 0
+inputs To 27846 max 3.720981855970251e-16 fail 0
+inputs rows 27846 fields 751842 cumulative errors 0
+past branch block h v ticker s z 
+past z 31433 max 1.1368683772161603e-13 fail 0
+past rows 31433 fields 62866 cumulative errors 0
+params branch block h ticker rule n last rank grad b0 b1 b2 b3 
+norm limits 9.989385804031623e-12 9.989944618974628e-12
+params b0 19278 max 6.994405055138486e-15 fail 0
+params b1 19278 max 2.835405521484091e-15 fail 0
+params b2 19278 max 2.63504496000877e-15 fail 0
+params b3 19278 max 3.608224830031759e-16 fail 0
+params rows 19278 fields 154224 cumulative errors 0
+counts branch block h ticker rule active different 
+counts rows 19278 fields 38556 cumulative errors 0
+groups branch block h rule axis key n dq 
+own additional empty groups 184
+groups dq 4232 max 6.938893903907228e-17 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains branch block h signal gain linear logpart pos neg best_s best_v up false_up cost 
+gains gain 162 max 9.77950359581925e-17 fail 0
+gains linear 162 max 1.5439038936193583e-16 fail 0
+gains logpart 162 max 1.8821749714348357e-16 fail 0
+gains pos 162 max 5.898059818321144e-17 fail 0
+gains neg 162 max 6.418476861114186e-17 fail 0
+gains best_s 162 max 4.5211230592645535e-17 fail 0
+gains best_v 162 max 4.5536491244391186e-17 fail 0
+gains cost 162 max 2.7755575615628914e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+decision branch h signal wins outer names passed 
+decision rows 18 fields 72 cumulative errors 0
+PASS

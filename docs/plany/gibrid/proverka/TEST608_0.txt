@@ -1,0 +1,39 @@
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_cut (test597.Options) ... ok
+test_exact_grid (test597.Options) ... ok
+test_gain (test597.Options) ... ok
+test_group (test597.Options) ... ok
+test_horizon (test597.Options) ... ok
+test_quarter (test597.Options) ... ok
+test_shape (test597.Options) ... ok
+test_zero_and_gap (test597.Options) ... ok
+test_before_query (test596.Revision) ... ok
+test_eligibility (test596.Revision) ... ok
+test_even_odd (test596.Revision) ... ok
+test_gains (test596.Revision) ... ok
+test_masks (test596.Revision) ... ok
+test_missing_and_horizon (test596.Revision) ... ok
+test_rank_and_support (test596.Revision) ... ok
+test_transition (test596.Revision) ... ok
+test_branch (__main__.Strip) ... ok
+test_k (__main__.Strip) ... ok
+test_mask (__main__.Strip) ... ok
+test_own_gap (__main__.Strip) ... ok
+test_truncate (__main__.Strip) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.973s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16
