@@ -1,0 +1,20 @@
+prior primary SHA same 108 of 108
+exit 0 length 12937680 digest 80d4a59ce2cf80cc4ad0e79fdbc8562e51dbe23d7cd6ffa54a6007e8a764dc42
+all SHA before comparison PASS 12937680
+support full 1 4 4 3 4
+support full 5 4 4 3 4
+support full 22 4 4 3 4
+support T2019 1 12 12 11 12
+support T2019 5 12 12 11 12
+support T2019 22 12 12 11 12
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+prediction 1134 1617210 1.448494102440634e-16 0.00034413231966016474 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'A': np.float64(1.448494102440634e-16), 'G': np.float64(3.621235256101585e-17), 'F': np.float64(3.621235256101585e-17), 'U': np.float64(3.621235256101585e-17), 'TR': np.float64(3.621235256101585e-17), 'TC': np.float64(3.621235256101585e-17), 'TL': np.float64(3.621235256101585e-17), 'TK': np.float64(3.621235256101585e-17), 'JR': np.float64(3.621235256101585e-17), 'JC': np.float64(3.621235256101585e-17), 'JL': np.float64(3.621235256101585e-17), 'JK': np.float64(3.621235256101585e-17), 'ER': np.float64(3.621235256101585e-17), 'EC': np.float64(3.621235256101585e-17), 'EL': np.float64(3.621235256101585e-17), 'EK': np.float64(3.621235256101585e-17)}
+ledger loss 1134 max 4.6629367034256575e-15 fail 0
+ledger rmse 1134 max 7.589415207398531e-19 fail 0
+ledger mae 1134 max 9.215718466126788e-19 fail 0
+ledger rows 1134 fields 6804 cumulative errors 0

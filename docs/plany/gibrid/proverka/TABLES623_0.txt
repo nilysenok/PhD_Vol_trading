@@ -1,0 +1,52 @@
+counts rows 14688 fields 14688 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 168
+groups dq 3864 max 3.469446951953614e-16 fail 0
+groups rows 3864 fields 7728 cumulative errors 0
+gains gain 216 max 2.5221253037444047e-17 fail 0
+gains linear 216 max 3.518236049715462e-17 fail 0
+gains logpart 216 max 1.2506084124185122e-17 fail 0
+gains pos 216 max 2.688821387764051e-17 fail 0
+gains neg 216 max 2.0816681711721685e-17 fail 0
+gains best_s 216 max 1.1275702593849246e-17 fail 0
+gains best_v 216 max 1.1275702593849246e-17 fail 0
+gains cost 216 max 9.75781955236954e-18 fail 0
+gains rows 216 fields 2160 cumulative errors 0
+ledger loss 1134 max 4.6629367034256575e-15 fail 0
+ledger rmse 1134 max 7.589415207398531e-19 fail 0
+ledger mae 1134 max 9.215718466126788e-19 fail 0
+ledger rows 1134 fields 6804 cumulative errors 0
+dates rows 4530 fields 18120 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params gradient 108 max 5.477872734308061e-12 fail 0
+params b0 108 max 1.6653345369377348e-14 fail 0
+params b1 108 max 1.589700593385146e-14 fail 0
+params b2 108 max 4.413136522884997e-15 fail 0
+params b3 108 max 5.1833537462186996e-15 fail 0
+params b4 108 max 2.0816681711721685e-16 fail 0
+params rows 108 fields 864 cumulative errors 0
+B XP T P OR equal
+all 432 SHA PASS
+T {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 48, 'TC': 48, 'TL': 48, 'TK': 48} 48
+J {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 48, 'JC': 48, 'JL': 48, 'JK': 48} 48
+E {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 15, 'EC': 48, 'EL': 48, 'EK': 15} 15
+all 432 SHA PASS
+T {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 48, 'TC': 48, 'TL': 48, 'TK': 48} 48
+J {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 48, 'JC': 48, 'JL': 48, 'JK': 48} 48
+E {'B': 54, 'XP': 54, 'T': 54, 'P': 54, 'OR': 48, 'A': 48, 'G': 48, 'F': 48, 'U': 15, 'EC': 48, 'EL': 48, 'EK': 15} 15
+matrices V 4590 max 1.2351231148954867e-15 fail 0
+matrices D 4590 max 1.0894063429134349e-15 fail 0
+matrices R 4590 max 1.8596235662471372e-15 fail 0
+matrices rows 4590 fields 13770 cumulative errors 0
+envelope V 54 max 1.7763568394002505e-15 fail 0
+envelope D 54 max 8.881784197001252e-16 fail 0
+envelope R 54 max 2.6645352591003757e-15 fail 0
+envelope rows 54 fields 270 cumulative errors 0
+personal score 9180 max 9.805489753489383e-13 fail 0
+personal info 9180 max 6.480149750132114e-12 fail 0
+personal a 9180 max 1.8735013540549517e-15 fail 0
+personal rows 9180 fields 27540 cumulative errors 0
+scale mu 378 max 2.7755575615628914e-16 fail 0
+scale sd 378 max 1.6653345369377348e-16 fail 0
+scale rows 378 fields 756 cumulative errors 0
+PASS

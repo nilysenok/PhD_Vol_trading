@@ -1,0 +1,7 @@
+params own identical to 622
+personal own identical to 622
+scale own identical to 622
+support own identical to 622
+features own identical to 622
+main params identical to 622
+scenario 0.0005635554788335218 0.00011271109576670435

@@ -1,0 +1,39 @@
+test_branch (test621.Fix) ... ok
+test_future (test621.Fix) ... ok
+test_scale (test621.Fix) ... ok
+test_timing (test621.Fix) ... ok
+test_zero (test621.Fix) ... ok
+test_branch (test622.Load) ... ok
+test_cold (test622.Load) ... ok
+test_formula (test622.Load) ... ok
+test_identical (test622.Load) ... ok
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_contrasts (test619.Open) ... ok
+test_future (test619.Open) ... ok
+test_index (test619.Open) ... ok
+test_label (test619.Open) ... ok
+test_linear (test619.Open) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_branch (__main__.Stress) ... ok
+test_clip (__main__.Stress) ... ok
+test_delete (__main__.Stress) ... ok
+test_groups (__main__.Stress) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 4.389s
+
+OK
