@@ -1,4 +1,3 @@
-from pathlib import Path
 import numpy as np
 import pandas as pd
 from test_early564 import admission,read,KEYS
@@ -19,7 +18,15 @@ def gate(n):
         assert (diff<v.worst+1.e-11).all()
         v['robust'] &= (diff<0)&v['p'+k].lt(v['t'+k])
     v['joint'] = v.use&v.robust
+    if n==589:
+        prev_transfer = read(588,'transfer')
+        pd.testing.assert_frame_equal(prev_transfer[KEYS],v[KEYS],check_exact=True)
+        for k in ('5','22'):
+            v['robust'] &= v['new'+k].lt(prev_transfer['new'+k])
+        v['use'] &= v.model.lt(read(587,'validation').model)
+        v['joint'] = v.use&v.robust
     old = admission(n)
+    support = read(n,'support')
     out = []
     for (branch,h,k),group in v.groupby(['branch','h','k']):
         outer = '2016' if branch=='full' else '2018'
@@ -27,6 +34,9 @@ def gate(n):
         wins = q.joint.sum()
         keep = old.loc[old.branch.eq(branch)&old.h.eq(h)&old.k.eq(k),'passed'].item()
         ok = keep and group.loc[group.block.eq(outer),'joint'].item() and wins*4>=3*len(q)
+        active = support.loc[support.branch.eq(branch)&support.h.eq(h)&support.k.eq(k)]
+        assert len(active)==17
+        ok = ok and active.changed_r.gt(0).sum()>=9
         out.append(dict(branch=branch,h=h,k=k,wins=wins,passed=ok))
     return v,pd.DataFrame(out)
 
@@ -44,3 +54,15 @@ def test_gate588():
     d = read(588,'BITS')
     assert len(d)==34 and not d.duplicated(['end','ticker']).any()
     assert d.sha256.str.fullmatch('[a-f0-9]{64}').all()
+
+
+def test_gate589():
+    v,rows = gate(589)
+    assert len(v)==162 and not rows.passed.any() and rows.wins.eq(0).all()
+    from models_v2.gl3v.gibrid.transfer_register588 import cross
+    assert len(cross(589).splitlines())==649
+    s = read(589,'support')
+    assert len(s)==306 and not s.duplicated(['branch','h','k','ticker']).any()
+    assert s[s.h.eq(22)&s.k.eq(63)].changed_r.eq(0).all()
+    a = v[v.block.isin(['2016','2018'])&v.h.eq(22)&v.k.eq(5)]
+    assert list(a.worst.lt(0))==[False,True]

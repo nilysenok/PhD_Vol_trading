@@ -36,6 +36,33 @@ def inventory(n):
     return out.getvalue()
 
 
+def cross(n):
+    path = ROOT/f'early_{n}/CROSS.csv'
+    raw = path.read_bytes()
+    digest = sha256(raw).hexdigest()
+    out = StringIO()
+    writer = csv.writer(out,lineterminator='\n')
+    writer.writerow('round branch block h k method anchor value attempts openings source sha256'.split())
+    key = lambda row: tuple(row[x] for x in ('branch','block','h','k'))
+    with (path.parent/'transfer.csv').open() as f:
+        diag = {key(r):r for r in csv.DictReader(f)}
+    expected = set(product(diag, 'IGD', ('5','22')))
+    for row in csv.DictReader(StringIO(raw.decode())):
+        i,method,anchor = key(row),row['method'],row['anchor']
+        expected.remove((i,method,anchor))
+        value = row['loss']
+        if not isfinite(float(value)) or float(value)<0:
+            raise ValueError(row)
+        if method=={'5':'I','22':'G','63':'D'}[i[-1]]:
+            if float(value)!=float(diag[i]['new'+anchor]):
+                raise ValueError(row)
+            continue
+        writer.writerow([n,*i,method,anchor,value,1,0,path.relative_to(ROOT),digest])
+    if expected or len(diag)!=162:
+        raise ValueError(expected)
+    return out.getvalue()
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('n',type=int)
@@ -50,3 +77,14 @@ if __name__=='__main__':
         with target.open('x') as out:
             out.write(data)
     print(len(data.splitlines())-1,'early transfer controls')
+
+    if args.n==589:
+        target = ROOT/f'g006/knowledge/CROSS_{args.n}.csv'
+        data = cross(args.n)
+        if args.check:
+            if data.encode()!=target.read_bytes():
+                raise ValueError(target)
+        else:
+            with target.open('x') as out:
+                out.write(data)
+        print(len(data.splitlines())-1,'early off-diagonal controls')
