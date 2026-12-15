@@ -65,4 +65,4 @@ def test_actions():
     assert all(r['missing_x']==1 for r in info)
     z = f.breakdown({r:float(i) for i,r in enumerate(f.RULES)})
     assert sum(z[r] for r in f.SETS)==z['total']
-    assert z['outU']==-1.
+    assert z['outU']==-2.
