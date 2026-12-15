@@ -1,0 +1,49 @@
+counts rows 16524 fields 16524 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 2.225997164373439e-14 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 2.9086108521703125e-14 fail 0
+gains linear 972 max 2.1908863612196683e-13 fail 0
+gains logpart 972 max 1.8998691508897991e-13 fail 0
+gains pos 972 max 8.151118668919821e-14 fail 0
+gains neg 972 max 5.243028233792302e-14 fail 0
+gains best_s 972 max 1.8179902028236938e-14 fail 0
+gains best_v 972 max 1.8179902028236938e-14 fail 0
+gains cost 972 max 5.2534365746481626e-14 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 2.9032332093947844e-14 fail 0
+ledger rmse 1242 max 1.2630955309456127e-17 fail 0
+ledger mae 1242 max 2.3906657903305373e-17 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+support rows 48 fields 480 cumulative errors 0
+dates rows 25670 fields 154020 cumulative errors 0
+coverage P 54 max 0.0 fail 0
+coverage I 54 max 0.0 fail 0
+coverage B 54 max 0.0 fail 0
+coverage rows 54 fields 324 cumulative errors 0
+params pi 11934 max 1.3877787807814457e-17 fail 0
+params wG 11934 max 2.2737367544323206e-13 fail 0
+params wU 11934 max 5.115907697472721e-13 fail 0
+params pG 11934 max 1.1796119636642288e-16 fail 0
+params m0G 11934 max 1.7819079545233762e-13 fail 0
+params m1G 11934 max 6.661338147750939e-15 fail 0
+params directG 11934 max 5.10702591327572e-15 fail 0
+params gapG 11934 max 1.7352785874891197e-13 fail 0
+params pU 11934 max 8.187894806610529e-16 fail 0
+params m0U 11934 max 6.017408793468348e-14 fail 0
+params m1U 11934 max 7.327471962526033e-15 fail 0
+params directU 11934 max 8.215650382226158e-15 fail 0
+params gapU 11934 max 6.161737786669619e-14 fail 0
+params rows 11934 fields 202878 cumulative errors 0
+gaps G 6.661338147750939e-16
+gaps U 7.771561172376096e-16
+gaps G 1.7352785874891197e-13
+gaps U 6.17284001691587e-14
+events z1 612 max 7.815970093361102e-14 fail 0
+events z0 612 max 5.115907697472721e-13 fail 0
+events rows 612 fields 2448 cumulative errors 0
+calibration brier 72 max 9.367506770274758e-17 fail 0
+calibration severity 72 max 2.4424906541753444e-15 fail 0
+calibration rows 72 fields 144 cumulative errors 0
+PASS
