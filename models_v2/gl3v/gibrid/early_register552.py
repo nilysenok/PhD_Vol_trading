@@ -10,11 +10,16 @@ from itertools import product
 ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
-def register():
+def register(first=552):
+    if first not in (552,555):
+        raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
     writer.writerow('round branch block h k field value attempts openings source sha256'.split())
-    for i, field in [(i, 'loss') for i in range(552, 555)] + [(552, 'q_norm')]:
+    items = [(i, 'loss') for i in range(first, first+3)]
+    if first==552:
+        items.append((552, 'q_norm'))
+    for i, field in items:
         src = ROOT / f'early_{i}' / ('ray.csv' if field == 'q_norm' else 'unbounded.csv')
         raw = src.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
@@ -41,9 +46,11 @@ def register():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    target = ROOT / 'g006/knowledge/EARLY_552_554.csv'
-    content = register()
-    if parser.parse_args().check:
+    parser.add_argument('--first',type=int,default=552,choices=(552,555))
+    args = parser.parse_args()
+    target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
+    content = register(args.first)
+    if args.check:
         if target.read_bytes() != content.encode():
             raise ValueError(target)
     else:
