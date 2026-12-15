@@ -1,0 +1,33 @@
+SYNTH715b.txt: OK
+STOP715b.md: OK
+PATCH715c.txt: OK
+PRE715_1.txt: OK
+test715c.py: OK
+pre715c.py: OK
+TEST715_2.txt: OK
+SYNTH711.txt: OK
+RUN711_0.txt: OK
+annual711.csv: OK
+gate711.csv: OK
+rows711.csv: OK
+support711.csv: OK
+branch  h channel  n  wins  outer  names  passed
+ T2019  1       A 12    11      1     17       1
+ T2019  1       S 12    11      1     17       1
+ T2019  1       V 12    11      1     17       1
+ T2019  5       A 12    11      1     17       1
+ T2019  5       S 12    11      1     17       1
+ T2019  5       V 12    11      1     17       1
+ T2019 22       A 12    10      1     17       1
+ T2019 22       S 12    10      1     17       1
+ T2019 22       V 12    10      1     17       1
+  full  1       A  4     3      1     17       1
+  full  1       S  4     3      1     17       1
+  full  1       V  4     3      1     17       1
+  full  5       A  4     3      1     17       1
+  full  5       S  4     3      1     17       1
+  full  5       V  4     3      1     17       1
+  full 22       A  4     2      1     17       0
+  full 22       S  4     2      1     17       0
+  full 22       V  4     2      1     17       0
+STOP

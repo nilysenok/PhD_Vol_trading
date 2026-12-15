@@ -1,0 +1,13 @@
+--- pre715.py	2026-12-15 19:21:42
++++ pre715b.py	2026-12-15 19:22:14
+@@ -36,8 +36,8 @@
+  assert hashlib.sha256((D/'freeze618.csv').read_bytes()).hexdigest()+'  freeze618.csv' in (D/'SHA618.txt').read_text()
+  return load(D/'freeze618.csv').set_index(['branch','block','h','rule']).sha256
+ def pre():
+- frozen('SYNTH715.txt')
+- assert '\nOK\n' in (D/'TEST715_0.txt').read_text()
++ frozen('SYNTH715b.txt')
++ assert '\nOK\n' in (D/'TEST715_1.txt').read_text()
+  og=guard()
+  rows=[];stamps=[]
+  for br,y in (('full',2016),('T2019',2018)):

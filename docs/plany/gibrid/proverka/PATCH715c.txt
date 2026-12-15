@@ -1,0 +1,32 @@
+--- pre715.py	2026-12-15 19:21:42
++++ pre715c.py	2026-12-15 19:22:28
+@@ -36,8 +36,8 @@
+  assert hashlib.sha256((D/'freeze618.csv').read_bytes()).hexdigest()+'  freeze618.csv' in (D/'SHA618.txt').read_text()
+  return load(D/'freeze618.csv').set_index(['branch','block','h','rule']).sha256
+ def pre():
+- frozen('SYNTH715.txt')
+- assert '\nOK\n' in (D/'TEST715_0.txt').read_text()
++ frozen('SYNTH715c.txt')
++ assert '\nOK\n' in (D/'TEST715_2.txt').read_text()
+  og=guard()
+  rows=[];stamps=[]
+  for br,y in (('full',2016),('T2019',2018)):
+@@ -55,14 +55,14 @@
+    rows.extend(count_rows(br,str(period),bank))
+    if period.freqstr.startswith('Q'):
+     small=[(d[d<=end],y0[d<=end]) for d,y0 in ax]
+-    X=core618.signals(small,c,now)[1]
++    anchors=core618.signals(small,c,now)[1]
+     for j in (0,-1):
+      t=now[j];sub=[(d[d<t],y0[d<t]) for d,y0 in small]
+-     np.testing.assert_equal(core618.signals(sub,c,now[now<=t])[1][-1],X[j])
++     np.testing.assert_equal(core618.signals(sub,c,now[now<=t])[1][-1],anchors[j])
+     for m,h in enumerate(H):
+-     sig=sha(X[:,:,m]);assert sig==og[br,str(period),h,'XP']
++     sig=sha(anchors[:,:,m]);assert sig==og[br,str(period),h,'XP']
+      stamps.append(dict(branch=br,block=str(period),h=h,sha256=sig))
+-     hist[h]=np.concatenate([hist[h],X[:,:,m]])
++     hist[h]=np.concatenate([hist[h],anchors[:,:,m]])
+  pd.testing.assert_frame_equal(pd.DataFrame(INPUT),load(D/'source636.csv'),check_exact=True)
+  tests=gate(rows)
+  print(pd.DataFrame(tests).to_string(index=False))
