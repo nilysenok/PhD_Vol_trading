@@ -65,14 +65,15 @@ def test_calendar():
     names,panel,d=fixture()
     X,N,I,J,has,ok,z=proj.compute(panel,d,names)
     i=names.index('T08')
-    assert z[168,i,6]==16 and z[169,i,6]==15
-    assert z[175,i,6]==14
-    assert z[175,names.index('T01'),6]==15
+    assert J[168,i]==-1 and not ok[168,i] and z[168,i,6]==0
+    assert z[170,i,6]==14
+    assert z[174,i,6]==13
+    assert z[174,names.index('T01'),6]==14
     j=d.searchsorted(proj.BREAK)
     assert z[j+1,i,6]==15
-    before=z[175,i,[0,5,6]]
+    before=z[174,i,[0,5,6]]
     panel.loc[panel.ticker==names[i],'rv']*=1.33
-    np.testing.assert_array_equal(proj.compute(panel,d,names)[-1][175,i,[0,5,6]],before)
+    np.testing.assert_array_equal(proj.compute(panel,d,names)[-1][174,i,[0,5,6]],before)
 
 
 def test_scale_and_missing():
