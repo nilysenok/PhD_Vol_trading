@@ -1,0 +1,120 @@
+{
+  "stage": "PREPARATION_ONLY",
+  "blocks": 18,
+  "queries": 25670,
+  "forecasts": 154020,
+  "mu_values": 77010,
+  "frozen_vectors": 216,
+  "anchors": 54,
+  "canonical_bitwise_equal": 0,
+  "max_anchor_abs": 1.3877787807814457e-17,
+  "support": {
+    "E2016": {
+      "inner_ready": 3,
+      "inner_total": 4,
+      "outer_ready": true
+    },
+    "E2018": {
+      "inner_ready": 11,
+      "inner_total": 12,
+      "outer_ready": true
+    }
+  },
+  "prospective_attempts": 108,
+  "attempts_performed": 0,
+  "new_losses": 0,
+  "full_openings": 0,
+  "test2019_openings": 0,
+  "fit_support": {
+    "E2016_2015Q1": {
+      "names": 17,
+      "ready_names": 0,
+      "min_dates": 0
+    },
+    "E2016_2015Q2": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 25
+    },
+    "E2016_2015Q3": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 63
+    },
+    "E2016_2015Q4": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 106
+    },
+    "E2016_2016": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 147
+    },
+    "E2018_2015Q1": {
+      "names": 17,
+      "ready_names": 0,
+      "min_dates": 0
+    },
+    "E2018_2015Q2": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 25
+    },
+    "E2018_2015Q3": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 63
+    },
+    "E2018_2015Q4": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 106
+    },
+    "E2018_2016Q1": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 147
+    },
+    "E2018_2016Q2": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 185
+    },
+    "E2018_2016Q3": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 223
+    },
+    "E2018_2016Q4": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 266
+    },
+    "E2018_2017Q1": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 307
+    },
+    "E2018_2017Q2": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 346
+    },
+    "E2018_2017Q3": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 384
+    },
+    "E2018_2017Q4": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 426
+    },
+    "E2018_2018": {
+      "names": 17,
+      "ready_names": 17,
+      "min_dates": 467
+    }
+  }
+}
