@@ -57,6 +57,9 @@ def test_queue():
     assert p[23,0]==0 and p[23,1]==1
     d = np.arange(60)+np.datetime64('2015-01-15')
     a,b,c,*_ = g.align(d,rv,names,d)
+    assert 5 in c
+    names[0] = "IRAO"
+    a,b,c,*_ = g.align(d,rv,names,d)
     assert 5 not in b and 5 not in c
 
 
