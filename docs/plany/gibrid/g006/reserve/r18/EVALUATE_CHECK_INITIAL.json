@@ -1,0 +1,361 @@
+{
+  "status": "FAIL_EXPLICIT_NA_SCHEMA",
+  "loss_attempts": 144,
+  "new_losses": 108,
+  "repeat_losses": 36,
+  "ledger_rows": 1728,
+  "full_openings": 0,
+  "test2019_openings": 0,
+  "certificate_points_checked": 9666,
+  "registered_identity_checks": 360,
+  "scientific_status": "fail",
+  "proved_fail_blocks": [
+    {
+      "branch": "E2016",
+      "block": "2015Q2",
+      "barriers": [
+        "S:J/R:mean_gain_D",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q3",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/E:mean_gain_D",
+        "S:J/L:D",
+        "S:J/L:J_cov",
+        "S:J/L:eligible_gain"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q4",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/R:mean_gain_D",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2016",
+      "block": "2016",
+      "barriers": [
+        "S:J/R:mean_gain_Y",
+        "S:J/R:mean_gain_D",
+        "S:J/R:without_max",
+        "S:J/E:mean_gain_Y",
+        "S:J/E:without_max",
+        "S:J/L:D",
+        "S:J/L:J_cov",
+        "S:J/L:eligible_gain",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D",
+        "S:J/L:within_gain"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q2",
+      "barriers": [
+        "S:J/R:mean_gain_D",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q3",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/E:mean_gain_D",
+        "S:J/L:D",
+        "S:J/L:J_cov",
+        "S:J/L:eligible_gain"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q4",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/R:mean_gain_D",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q1",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/R:mean_gain_Y",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/E:mean_gain_Y",
+        "S:J/L:D",
+        "S:J/L:J_cov",
+        "S:J/L:eligible_gain",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q2",
+      "barriers": [
+        "S:J/R:mean_gain_Y",
+        "S:J/R:mean_gain_D",
+        "S:J/E:mean_gain_Y",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q3",
+      "barriers": [
+        "S:J/R:J_cov",
+        "S:J/E:J_cov",
+        "S:J/L:J_cov",
+        "S:J/L:mean_gain_Y"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2016Q4",
+      "barriers": [
+        "S:J/R:mean_gain_Y",
+        "S:J/R:mean_gain_D",
+        "S:J/E:mean_gain_Y",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q1",
+      "barriers": [
+        "S:J/R:J_cov",
+        "S:J/R:mean_gain_Y",
+        "S:J/E:J_cov",
+        "S:J/E:mean_gain_Y",
+        "S:J/L:D",
+        "S:J/L:J_cov",
+        "S:J/L:eligible_gain"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q2",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/E:D",
+        "S:J/E:J_cov",
+        "S:J/E:eligible_gain",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q3",
+      "barriers": [
+        "S:J/R:D",
+        "S:J/R:J_cov",
+        "S:J/R:eligible_gain",
+        "S:J/R:mean_gain_D",
+        "S:J/E:J_cov",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2017Q4",
+      "barriers": [
+        "S:J/R:mean_gain_Y",
+        "S:J/R:mean_gain_D",
+        "S:J/E:mean_gain_Y",
+        "S:J/E:mean_gain_D",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D"
+      ]
+    },
+    {
+      "branch": "E2018",
+      "block": "2018",
+      "barriers": [
+        "S:J/R:mean_gain_Y",
+        "S:J/R:mean_gain_D",
+        "S:J/E:mean_gain_Y",
+        "S:J/E:mean_gain_D",
+        "S:J/L:D",
+        "S:J/L:eligible_gain",
+        "S:J/L:mean_gain_Y",
+        "S:J/L:mean_gain_D",
+        "S:J/L:without_max"
+      ]
+    }
+  ],
+  "schema_issues": [
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "mse_pred",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "mse_constant",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "gain",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "residual_mse",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "zero_fraction",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "R2",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "n",
+      "issue": "missing_feature_counter",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2016",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "zero_residual",
+      "issue": "missing_feature_counter",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "mse_pred",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "mse_constant",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "gain",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "residual_mse",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "zero_fraction",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "R2",
+      "issue": "missing_explicit_NA_status_reason",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "n",
+      "issue": "missing_feature_counter",
+      "row_reason": "missing_feature_name"
+    },
+    {
+      "branch": "E2018",
+      "block": "2015Q1",
+      "kind": "feature_diag",
+      "field": "zero_residual",
+      "issue": "missing_feature_counter",
+      "row_reason": "missing_feature_name"
+    }
+  ],
+  "primary_manifest_sha256": "2f01477bab162ebd4f70eb30da677cee3945490c73ff3ce2e4d22c1a55c1c05f"
+}
