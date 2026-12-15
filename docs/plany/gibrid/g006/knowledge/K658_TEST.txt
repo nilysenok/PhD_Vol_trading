@@ -1,0 +1,38 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________________ test_branch __________________________________
+
+    def test_branch():
+        names,panel,axis,raw = build()
+        symbols = {}
+        rng = np.random.default_rng(621)
+        for block in run.blocks(2016):
+            cut,end = np.datetime64(block.start_time,'D'),np.datetime64(block.end_time,'D')
+            dates = axis[(axis>=cut)&(axis<=end)]
+            for h in run.f.H:
+                xp = np.exp(rng.normal(0.,.1,(len(dates),17)))
+                b = rng.normal(0.,.2,xp.shape)
+                symbols['full',h,str(block)] = dict(B=xp*.94,XP=xp,T=xp*np.exp(b),
+                    P=xp*np.exp(.5*b),OR=xp*np.exp(.4*b))
+        out,buf = defaultdict(list),io.BytesIO()
+        run.branch('full',2016,panel,axis,raw,symbols,out,buf,io.BytesIO())
+        assert len(out['ledger'])==345
+        data = {k:pd.DataFrame(v) for k,v in out.items()}
+        assert len(run.decision(data))==9
+        ledger = data['ledger'].pivot(index=['block','h'],columns='rule',values='sha256')
+        for k in proj.CHANNELS:
+>           assert (ledger[k+'R']!=ledger['XP']).any()
+E           assert np.False_
+E            +  where np.False_ = any()
+E            +    where any = block   h \n2015Q1  1     29e85ca670d23c4cd29d4263edcc50845b3c99469a01f8...\n        5     af9f10ffa41c9f7332a03c35fc458...3d4f0e703588ad3d7e543e3bdafa...\n        22    54d708219e16bf40806404848f637157375e79da4241de...\nName: SR, dtype: object != block   h \n2015Q1  1     29e85ca670d23c4cd29d4263edcc50845b3c99469a01f8...\n        5     af9f10ffa41c9f7332a03c35fc458...3d4f0e703588ad3d7e543e3bdafa...\n        22    54d708219e16bf40806404848f637157375e79da4241de...\nName: XP, dtype: object.any
+
+tests/gl3v_gibrid/test_queue655.py:103: AssertionError
+----------------------------- Captured stdout call -----------------------------
+full 2015Q1 frozen
+full 2015Q2 frozen
+full 2015Q3 frozen
+full 2015Q4 frozen
+full 2016 frozen
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue655.py::test_branch - assert np.False_
+1 failed, 4 passed in 1.06s
