@@ -1,0 +1,42 @@
+release748.py: OK
+ISSUE748_0.txt: OK
+decision748.csv: OK
+effects748.csv: OK
+gate748.csv: OK
+groups748.csv: OK
+ledger748.csv: OK
+paired748.csv: OK
+params748.csv: OK
+support748.csv: OK
+status 0 11089440 311381c3907cf096bb771dcbd305654811ee10234e522d3f5b07e5b1168dfaff
+SYNTH748.txt: OK
+PRE748_0.txt: OK
+support748.csv: OK
+gate748.csv: OK
+core748.py: OK
+test748.py: OK
+TEST748_0.txt: OK
+THEORY748.md: OK
+pre748.py: OK
+core747.py: OK
+test747.py: OK
+core746.py: OK
+core591.py: OK
+pre728.py: OK
+SYNTH747.txt: OK
+RUN747_0.txt: OK
+decision747.csv: OK
+geometry747.csv: OK
+names747.csv: OK
+pairs747.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+stream 1386180 max 3.469446951953614e-18 1.1102230246251565e-15
+ledger 972 2.220446049250313e-16
+empty 0
+groups 3312 1.3877787807814457e-17
+paired 162 2.473336205982557e-19
+params 378 1.0581813203458523e-15
+effects 864 1.734723475976807e-17
+decision 18 0.0
+PASS
