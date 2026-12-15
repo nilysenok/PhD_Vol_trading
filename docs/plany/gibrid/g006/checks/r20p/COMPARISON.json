@@ -1,0 +1,15 @@
+{
+  "status": "PASS_IDENTICAL_CANONICAL_PROJECTION",
+  "own_projection": "checks/r20p/PROJECTION.csv",
+  "author_projection": "reserve/r20p/ROSTER.csv",
+  "own_projection_sha256": "3b3c79e8725cc5d755aa3e378917217aa6c78c07cc5c47d6d8a648bd4b73d3a7",
+  "author_projection_sha256": "3b3c79e8725cc5d755aa3e378917217aa6c78c07cc5c47d6d8a648bd4b73d3a7",
+  "byte_equal": true,
+  "source_commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+  "compared_after_own_freeze": true,
+  "author_code_read": false,
+  "unselected_inventory_fields_read_semantically": false,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "relationship_search": false
+}

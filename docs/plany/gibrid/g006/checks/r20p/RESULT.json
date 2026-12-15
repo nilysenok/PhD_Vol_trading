@@ -1,0 +1,33 @@
+{
+  "status": "PASS_P_ROSTER_ONLY",
+  "commit_R0": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+  "path": "docs/plany/gibrid/g006/reserve/inventory.csv",
+  "commit_type": "commit",
+  "git_mode": "100644",
+  "git_object_type": "blob",
+  "header_matches_H": true,
+  "whitelist": [
+    "n",
+    "pravilo"
+  ],
+  "positions_zero_based": [
+    0,
+    1
+  ],
+  "source_records": 1053,
+  "unique_pairs": 1053,
+  "duplicate_pairs": 0,
+  "all_n_150_500": true,
+  "three_names_each": true,
+  "order": "stable first occurrence of exact pair; ordinal from0",
+  "name_normalization": "none",
+  "encoding": "UTF-8 LF minimal CSV quoting",
+  "projection_sha256": "3b3c79e8725cc5d755aa3e378917217aa6c78c07cc5c47d6d8a648bd4b73d3a7",
+  "projection": "PROJECTION.csv",
+  "unselected_semantic_fields": 0,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "relationship_search": false,
+  "document_audit": false,
+  "author_outputs_read_before_freeze": false
+}

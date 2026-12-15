@@ -1,0 +1,23 @@
+{
+  "status": "OWN_PROJECTION_FROZEN",
+  "commit_R0": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+  "path": "docs/plany/gibrid/g006/reserve/inventory.csv",
+  "source_object_type": "ordinary Git blob",
+  "git_mode": "100644",
+  "whitelist": [
+    "n",
+    "pravilo"
+  ],
+  "header_exact_match": true,
+  "projection_file": "ROSTER.csv",
+  "projection_sha256": "3b3c79e8725cc5d755aa3e378917217aa6c78c07cc5c47d6d8a648bd4b73d3a7",
+  "source_records": 1053,
+  "unique_pairs": 1053,
+  "duplicate_pairs": 0,
+  "order": "stable first occurrence; ordinal from zero",
+  "archive_content_hashes_computed": 0,
+  "forecast_openings": 0,
+  "loss_openings": 0,
+  "other_fields": "structural CSV handling only; not decoded,logged,stored or forwarded",
+  "scope": "P only; document graphs and relationship search remain closed"
+}

@@ -1,0 +1,30 @@
+test_broken_quotes (test_projector.ProjectorTests) ... ok
+test_canonical_minimal_output (test_projector.ProjectorTests) ... ok
+test_complete_artificial_universe (test_projector.ProjectorTests) ... ok
+test_coverage_fails_without_subset_escape (test_projector.ProjectorTests) ... ok
+test_empty_name (test_projector.ProjectorTests) ... ok
+test_header_stops_before_body_when_mismatch (test_projector.ProjectorTests) ... ok
+test_ignored_non_utf8_not_interpreted (test_projector.ProjectorTests) ... ok
+test_ignored_quoted_newlines (test_projector.ProjectorTests) ... ok
+test_invalid_selected_encoding (test_projector.ProjectorTests) ... ok
+test_lf_crlf_and_eof (test_projector.ProjectorTests) ... ok
+test_no_normalization_of_name (test_projector.ProjectorTests) ... ok
+test_out_of_range (test_projector.ProjectorTests) ... ok
+test_permuted_header_rejected_before_body (test_projector.ProjectorTests) ... ok
+test_record_error_sanitized (test_projector.ProjectorTests) ... ok
+test_selected_quotes_comma_newline_unicode (test_projector.ProjectorTests) ... ok
+test_stable_first_occurrence (test_projector.ProjectorTests) ... ok
+test_wrong_column_count (test_projector.ProjectorTests) ... ok
+test_commit_mismatch (test_runner.MetadataTests) ... ok
+test_extra_entry_rejected (test_runner.MetadataTests) ... ok
+test_not_commit (test_runner.MetadataTests) ... ok
+test_ordinary_file (test_runner.MetadataTests) ... ok
+test_other_path_rejected (test_runner.MetadataTests) ... ok
+test_symlink_tree_rejected (test_runner.MetadataTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.030s
+
+OK
+
+RETURN_CODE 0
