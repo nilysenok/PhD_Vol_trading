@@ -83,6 +83,9 @@ def test_same_prefix():
 
 def test_branch():
     names,panel,axis,raw = build()
+    raw[::3,:,1]=np.where(np.isfinite(raw[::3,:,0]),0.,np.nan)
+    panel=panel.copy()
+    panel.loc[panel.date.isin(axis[::3]),'jump']=0.
     symbols = {}
     rng = np.random.default_rng(621)
     for block in run.blocks(2016):
