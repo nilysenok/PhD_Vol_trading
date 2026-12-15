@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555,558):
+    if first not in (552,555,558,561):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -21,6 +21,8 @@ def register(first=552):
         items.append((552, 'q_norm'))
     if first==558:
         items.extend([(559,'run'),(560,'extra')])
+    if first==561:
+        items.append((563,'extra'))
     for i, field in items:
         src = ROOT / f'early_{i}' / {'loss':'unbounded.csv','q_norm':'ray.csv'}.get(field,field+'.csv')
         raw = src.read_bytes()
@@ -31,7 +33,7 @@ def register(first=552):
             if field != 'q_norm':
                 blocks += [f'{a}Q{q}' for a in range(2015, y) for q in range(1, 5)]
             expected.update(product([branch], blocks, [1, 5, 22],
-                                    {'q_norm':[63],'run':[22],'extra':[22,63]}.get(field,[5,22,63])))
+                                    {'q_norm':[63],'run':[22],'extra':[5,63] if i==563 else [22,63]}.get(field,[5,22,63])))
         for row in csv.DictReader(io.StringIO(raw.decode())):
             branch = row['branch']
             if field in ('run','extra'):
@@ -50,7 +52,7 @@ def register(first=552):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555,558))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
