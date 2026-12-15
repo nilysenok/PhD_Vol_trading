@@ -1,0 +1,11 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2018] ________________________________
+tests/gl3v_gibrid/test_queue708.py:92: in test_flow
+    a,q,c=run.branch('full',yr,panel,d,grid)
+models_v2/gl3v/gibrid/screen708.py:38: in branch
+    for j in [ix[0],ix[-1]]:
+E   IndexError: index 0 is out of bounds for axis 0 with size 0
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue708.py::test_flow[2018] - IndexError: inde...
+1 failed, 5 passed in 2.76s

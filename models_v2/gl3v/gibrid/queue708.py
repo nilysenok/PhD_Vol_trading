@@ -19,7 +19,7 @@ def calculate(mask,n,tot,visible,d,r):
     g=np.zeros((51,51))
     g[AA,BB]=(n>=2)
     g+=g.T.copy()
-    w=g@g
+    w=np.einsum('ij,jk->ik',g,g)
     edges=mask[AA]&mask[BB]
     robust=edges&(n>=2)
     use=robust&(w[AA,BB]>0)
@@ -33,10 +33,11 @@ def calculate(mask,n,tot,visible,d,r):
     h=np.zeros_like(g)
     h[AA,BB]=np.divide(tot,n,out=np.zeros_like(tot),where=n>=2)
     h-=h.T.copy()
-    p=(h@g+g@h)[a,b]/(2*w[a,b])
+    hg=np.einsum('ij,jk->ik',h,g)
+    p=(hg-hg.T)[a,b]/(2*w[a,b])
     terms=np.array([h[a,b],(visible[a]-visible[b])/22.,p])
     xy=np.stack((d[use],r[use]))
-    return stats,np.r_[(xy@terms.T/len(a)).ravel(),np.abs(xy[0]).mean(),mask.mean()]
+    return stats,np.r_[(np.einsum('aj,bj->ab',xy,terms)/len(a)).ravel(),np.abs(xy[0]).mean(),mask.mean()]
 
 
 def features(dates,x,query):
