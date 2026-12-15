@@ -5,6 +5,19 @@ import numpy as np
 L = np.log(2.)
 
 
+def checked(a,b):
+    # NUM590. Compare every output to a separately accumulated dot product.
+    expr = 'ij,j->i' if b.ndim==1 else 'ij,jk->ik'
+    with np.errstate(divide='ignore',invalid='ignore',over='ignore'):
+        v = a@b
+    u = np.einsum(expr,a,b,optimize=False)
+    m = np.einsum(expr,abs(a),abs(b),optimize=False)
+    if (not (np.isfinite(v)&np.isfinite(u)&np.isfinite(m)).all() or
+            (abs(v-u)>8*a.shape[1]*np.finfo(float).eps*m).any()):
+        raise ArithmeticError('matrix product')
+    return v
+
+
 def rank_ok(a):
     if len(a)<a.shape[1]:
         return False
@@ -30,7 +43,7 @@ def projection(w,x):
         return mask,False,gamma
     a = w[:,take]
     gamma[take] = np.linalg.lstsq(a,x,rcond=None)[0]
-    if np.max(abs(a.T@(x-a@gamma[take])))>1.e-10*max(1.,np.linalg.norm(a)*np.linalg.norm(x)):
+    if np.max(abs(checked(a.T,x-checked(a,gamma[take]))))>1.e-10*max(1.,np.linalg.norm(a)*np.linalg.norm(x)):
         raise ArithmeticError('projection')
     return mask,rank_ok(np.column_stack((a,x))),gamma
 
@@ -85,10 +98,10 @@ def solve(u,z,weights=1.,prior=0.):
 def regress(w,e,z):
     if not len(z):
         return np.zeros(4),0.
-    delta = np.linalg.solve(w.T@w+22*np.eye(4),w.T@(z-1.))
+    delta = np.linalg.solve(checked(w.T,w)+22*np.eye(4),checked(w.T,z-1.))
     if not rank_ok(np.column_stack((w[:,select(w)],e))):
         return delta,0.
-    a = np.clip(w@delta,-L,L)
+    a = np.clip(checked(w,delta),-L,L)
     return delta,solve(e,z*np.exp(-a))
 
 
@@ -154,7 +167,7 @@ def actions(w,x,stats,method,extras):
     e = x-d
     raw = {name:e*stats[name] for name in 'IGD'}
     if extras:
-        a = np.clip(w@stats['delta'],-L,L)
+        a = np.clip(checked(w,stats['delta']),-L,L)
         raw.update(X=x*stats['X'],R=d*stats['R'],W=a,WE=a+e*stats['eta'])
     out = {m:np.exp(np.clip(v,-L,L)) if ready else np.ones(len(x)) for m,v in raw.items()}
     flips = ready&(x*np.log(out[method])<0)

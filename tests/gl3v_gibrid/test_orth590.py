@@ -96,3 +96,14 @@ def test_mask():
                           B=[1.,np.nan,1.],total_up=0,early5=1.,early22=1.))
     z = research.inputs(q,pd.DataFrame({5:[1.,2.,3.],'d5':[1.,1.,1.]}),5)
     assert z.index.tolist()==[2]
+
+
+def test_long_dot_product():
+    rng = np.random.default_rng(590)
+    for n in (33,64,100,777,2000):
+        w = rng.standard_normal((n,4))
+        b = rng.standard_normal(4)
+        for a,v in ((w,b),(w.T,np.ones(n)),(w.T,w)):
+            assert np.isfinite(k.checked(a,v)).all()
+    with pytest.raises(ArithmeticError):
+        k.checked(np.array([[np.inf]]),np.ones(1))
