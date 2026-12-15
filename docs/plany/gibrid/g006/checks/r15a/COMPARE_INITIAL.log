@@ -1,0 +1,11 @@
+PASS forecasts 25650
+BITWISE forecasts 333450
+PASS mu 25650
+BITWISE mu 128250
+PASS codes 25650
+PASS params 1530
+PASS matrix 420750
+PASS support 1530
+PASS weights 109900
+PASS858ledger/234attempts
+PASS primary R15A comparison

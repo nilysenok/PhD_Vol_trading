@@ -1,0 +1,46 @@
+test_21_22_and_missing (__main__.Tests) ... ok
+test_all_prices_equal_nonzero_g_after_rounding (__main__.Tests) ... ok
+test_dependent (__main__.Tests) ... ok
+test_equal_and_zero_kappa (__main__.Tests) ... ok
+test_equal_weights_same_model (__main__.Tests) ... ok
+test_factors_and_units (__main__.Tests) ... ok
+test_future_prefix (__main__.Tests) ... Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/synthetic.py", line 75, in <module>
+    if __name__=='__main__':unittest.main(verbosity=2)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 101, in __init__
+    self.runTests()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 271, in runTests
+    self.result = testRunner.run(self.test)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/runner.py", line 176, in run
+    test(result)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/suite.py", line 122, in run
+    test(result)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/suite.py", line 122, in run
+    test(result)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py", line 653, in __call__
+    return self.run(*args, **kwds)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py", line 593, in run
+    self._callTestMethod(testMethod)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py", line 550, in _callTestMethod
+    method()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/synthetic.py", line 67, in test_future_prefix
+    model=a.fit([r[i] for i in ix],[Y[i+22] for i in ix]);later=Y[:120]+[Q(999)]*(len(Y)-120);r2=[a.at(d,later,'AFLT',s) for s in d];other=a.fit([r2[i] for i in ix],[later[i+22] for i in ix])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 75, in fit
+    models[rule]=models[equal] if equal else solve(system(X,Y,w[rule]))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 53, in system
+    A=[[sum((wi*z[i]*z[j] for wi,z in zip(w,Z)),Q())+(22*variance[keep[i]] if i==j else 0) for j in range(len(keep))] for i in range(len(keep))]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 53, in <listcomp>
+    A=[[sum((wi*z[i]*z[j] for wi,z in zip(w,Z)),Q())+(22*variance[keep[i]] if i==j else 0) for j in range(len(keep))] for i in range(len(keep))]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 53, in <listcomp>
+    A=[[sum((wi*z[i]*z[j] for wi,z in zip(w,Z)),Q())+(22*variance[keep[i]] if i==j else 0) for j in range(len(keep))] for i in range(len(keep))]
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 358, in forward
+    return monomorphic_operator(a, b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 386, in _add
+    return Fraction(a.numerator * db + b.numerator * da,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 158, in __new__
+    g = math.gcd(numerator, denominator)
+KeyboardInterrupt

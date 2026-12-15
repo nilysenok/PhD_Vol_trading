@@ -1,0 +1,21 @@
+EXACT interval/exact replay 2015Q1 forecasts 993
+EXACT interval/exact replay 2015Q1 codes 993
+EXACT interval/exact replay 2015Q1 mu 993
+EXACT interval/exact replay 2015Q1 labels 993
+EXACT interval/exact replay 2015Q1 ledger 25
+EXACT interval/exact replay 2015Q2 forecasts 1037
+EXACT interval/exact replay 2015Q2 codes 1037
+EXACT interval/exact replay 2015Q2 mu 1037
+EXACT interval/exact replay 2015Q2 labels 1037
+EXACT interval/exact replay 2015Q2 ledger 25
+EXACT interval/exact replay 2015Q3 forecasts 1122
+EXACT interval/exact replay 2015Q3 codes 1122
+EXACT interval/exact replay 2015Q3 mu 1122
+EXACT interval/exact replay 2015Q3 labels 1122
+EXACT interval/exact replay 2015Q3 ledger 25
+EXACT interval/exact replay 2015Q4 forecasts 1088
+EXACT interval/exact replay 2015Q4 codes 1088
+EXACT interval/exact replay 2015Q4 mu 1088
+EXACT interval/exact replay 2015Q4 labels 1088
+EXACT interval/exact replay 2015Q4 ledger 25
+PASS all four complete quarterly blocks unchanged, including strict statuses/metrics and signed-zero CSV representation

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 68, in <module>
+    try:main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 60, in main
+    write(out/f'{stem}_labels.csv.gz',labels);ll,dd,mm=assess(rows,block in ('2016','2018'));marks[branch][block]=mm
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/scoring.py", line 58, in assess
+    ledger.append(dict(kind='contrast',rule=contrast,ticker='ALL',m17=D.val(),day=(metrics[G][1]-metrics[F][1]).val(),within=within.val(),mse=float(metrics[G][3]-metrics[F][3]),mae=float(metrics[G][4]-metrics[F][4]),mse_mu=float(msegain),J=float(JJ),P=PP.val(),eligible_gain=E.val(),eligible_rows=sum(erows.values()),eligible_changed_rows=sum(echange.values()),eligible_names=cn,wins=wins,changed_rows=sum(changed.values()),concentration=con,gain=ex.join(gains).val(),harm=ex.join(harms).val(),without_date=removed,without_gain=without.val(),attempts=0,status=status))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/exact.py", line 87, in val
+    a,b=self.bound()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/exact.py", line 67, in bound
+    u,v=encl(a,p)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r13/exact.py", line 9, in encl
+    n=x.numerator*10**p
+KeyboardInterrupt

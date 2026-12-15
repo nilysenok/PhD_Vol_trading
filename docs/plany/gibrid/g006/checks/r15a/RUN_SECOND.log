@@ -1,0 +1,16 @@
+POLICY E2016 2015Q1
+FROZEN E2016_2015Q1 993
+SCORED E2016_2015Q1 25
+POLICY E2016 2015Q2
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 68, in <module>
+    try:main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 44, in main
+    d=diagnostics(fitmodel['weights'][rule],[rr[i]['g'] for i in ix]);support.append(dict(base,rule=rule,**{k:float(v) if isinstance(v,Q) else v for k,v in d.items()},reason=fitmodel['reasons'][rule]))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 161, in diagnostics
+    
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 612, in __gt__
+    return a._richcmp(b, operator.gt)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 597, in _richcmp
+    self._denominator * other.numerator)
+KeyboardInterrupt

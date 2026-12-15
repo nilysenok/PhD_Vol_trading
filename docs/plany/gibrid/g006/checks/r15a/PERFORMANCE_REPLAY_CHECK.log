@@ -1,0 +1,19 @@
+EXACT replay own0 forecasts 993
+EXACT replay own0 codes 993
+EXACT replay own0 mu 993
+EXACT replay own0 labels 993
+EXACT replay own0 ledger 25
+EXACT replay own0 params 85
+EXACT replay own0 matrix 23375
+EXACT replay own0 support 85
+EXACT replay own0 weights 986
+EXACT replay own1 forecasts 993
+EXACT replay own1 codes 993
+EXACT replay own1 mu 993
+EXACT replay own1 labels 993
+EXACT replay own1 ledger 25
+EXACT replay own1 params 85
+EXACT replay own1 matrix 23375
+EXACT replay own1 support 85
+EXACT replay own1 weights 986
+PASS first complete block unchanged across both performance rewrites; no author result opened

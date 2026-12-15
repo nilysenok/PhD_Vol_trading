@@ -1,0 +1,21 @@
+test_21_22_and_missing (__main__.Tests) ... ok
+test_all_prices_equal_nonzero_g_after_rounding (__main__.Tests) ... ok
+test_dependent (__main__.Tests) ... ok
+test_equal_and_zero_kappa (__main__.Tests) ... ok
+test_equal_weights_same_model (__main__.Tests) ... ok
+test_factors_and_units (__main__.Tests) ... ok
+test_future_prefix (__main__.Tests) ... ok
+test_gradient_and_intercept (__main__.Tests) ... ok
+test_mean_midpoint (__main__.Tests) ... ok
+test_pair_identity (__main__.Tests) ... ok
+test_rank_double (__main__.Tests) ... ok
+test_risk_bound (__main__.Tests) ... ok
+test_single_positive_mass (__main__.Tests) ... ok
+test_stacked (__main__.Tests) ... ok
+test_weights (__main__.Tests) ... ok
+test_zero_columns (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.344s
+
+OK

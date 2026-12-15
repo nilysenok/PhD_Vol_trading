@@ -1,0 +1,23 @@
+test_21_22_and_missing (synthetic.Tests) ... ok
+test_all_prices_equal_nonzero_g_after_rounding (synthetic.Tests) ... ok
+test_dependent (synthetic.Tests) ... ok
+test_equal_and_zero_kappa (synthetic.Tests) ... ok
+test_equal_weights_same_model (synthetic.Tests) ... ok
+test_factors_and_units (synthetic.Tests) ... ok
+test_future_prefix (synthetic.Tests) ... ok
+test_gradient_and_intercept (synthetic.Tests) ... ok
+test_mean_midpoint (synthetic.Tests) ... ok
+test_pair_identity (synthetic.Tests) ... ok
+test_rank_double (synthetic.Tests) ... ok
+test_risk_bound (synthetic.Tests) ... ok
+test_single_positive_mass (synthetic.Tests) ... ok
+test_stacked (synthetic.Tests) ... ok
+test_weights (synthetic.Tests) ... ok
+test_zero_columns (synthetic.Tests) ... ok
+test_interval_matrices (__main__.Additional) ... ok
+test_models_and_queries (__main__.Additional) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.486s
+
+OK

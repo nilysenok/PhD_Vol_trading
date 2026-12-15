@@ -1,0 +1,17 @@
+CERTIFIED exact/interval export match 2015Q1 params 85 0.0
+CERTIFIED exact/interval export match 2015Q1 matrix 23375 0.0
+CERTIFIED exact/interval export match 2015Q1 support 85 0.0
+CERTIFIED exact/interval export match 2015Q1 weights 986 0.0
+CERTIFIED exact/interval export match 2015Q2 params 85 0.0
+CERTIFIED exact/interval export match 2015Q2 matrix 23375 0.0
+CERTIFIED exact/interval export match 2015Q2 support 85 0.0
+CERTIFIED exact/interval export match 2015Q2 weights 1952 0.0
+CERTIFIED exact/interval export match 2015Q3 params 85 0.0
+CERTIFIED exact/interval export match 2015Q3 matrix 23375 0.0
+CERTIFIED exact/interval export match 2015Q3 support 85 0.0
+CERTIFIED exact/interval export match 2015Q3 weights 2952 0.0
+CERTIFIED exact/interval export match 2015Q4 params 85 0.0
+CERTIFIED exact/interval export match 2015Q4 matrix 23375 0.0
+CERTIFIED exact/interval export match 2015Q4 support 85 0.0
+CERTIFIED exact/interval export match 2015Q4 weights 4074 0.0
+PASS all available exact reference matrices/coefficients/centres/variances/weights/diagnostics without author reads

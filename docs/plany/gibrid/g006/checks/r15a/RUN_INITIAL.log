@@ -1,0 +1,20 @@
+POLICY E2016 2015Q1
+FROZEN E2016_2015Q1 993
+SCORED E2016_2015Q1 25
+POLICY E2016 2015Q2
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 68, in <module>
+    try:main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/run.py", line 37, in main
+    dates,Y=axes[name];rr=hist[name];ix=[i for i,r in enumerate(rr) if r['ok'] and i+22<len(dates) and dates[i+22]<cut and not(name=='IRAO' and dates[i+22]==BREAK)];fitmodel=fit([rr[i] for i in ix],[Y[i+22] for i in ix]);base=dict(branch=branch,block=block,h=22,ticker=name)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 93, in fit
+    models[rule]=models[equal] if equal else solve(system(X,Y,w[rule]))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r15a/kernel.py", line 80, in solve
+    raw_res=sum((Q(abs(r),scale*sys['n']**2*sys['dw']**2*sys['den'][j]*sys['dy']) for j,r in zip(keep,res)),Q())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 358, in forward
+    return monomorphic_operator(a, b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 386, in _add
+    return Fraction(a.numerator * db + b.numerator * da,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/fractions.py", line 162, in __new__
+    denominator //= g
+KeyboardInterrupt
