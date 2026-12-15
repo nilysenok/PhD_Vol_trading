@@ -1,0 +1,1 @@
+Initial sed wrapper for compare651 failed at insertion (command i expects backslash followed by text), no calculations. Prepared file by python replacement.

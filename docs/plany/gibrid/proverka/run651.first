@@ -1,0 +1,66 @@
+from run592 import D,P,repo,read,sha,INPUT
+from core651 import *
+import pandas as pd
+import subprocess,hashlib
+card='docs/plany/gibrid/kartochki/K654_krug651.md'
+assert (repo/card).read_bytes()==subprocess.check_output(['git','show','5fc27b25b:'+card],cwd=D)
+def write(tag,entries):
+ pd.DataFrame(entries).to_csv(D/(tag+'651.csv'),mode='x',index=False)
+def blocks(y):
+ return [*pd.period_range('2014Q4',f'{y-1}Q4',freq='Q'),pd.Period(y,freq='Y')]
+def precheck(save=False):
+ assert 'Ran 35 tests' in (D/'TEST651_1.txt').read_text() and '\nOK\n' in (D/'TEST651_1.txt').read_text()
+ import run618
+ run618.precheck()
+ old=pd.read_csv(D/'support618.csv').set_index(['branch','block','h'])
+ entries=[];history=[];failure=[];personal=[];prior={}
+ for br,y in [('full',2016),('T2019',2018)]:
+  raw=read(y);dates=np.unique(raw.date.to_numpy(dtype="datetime64[D]"))
+  data=axis(raw.loc[raw.date.dt.year<y])
+  mem={h:[] for h in H}
+  for period in blocks(y)[1:-1]:
+   blk=str(period)
+   days=dates[(dates>=period.start_time.to_datetime64())&(dates<=period.end_time.to_datetime64())]
+   xpall=run618.signals(data,np.datetime64(period.start_time,'D'),days)[1]
+   for hx,h in enumerate(H):
+    xp=xpall[:,:,hx]
+    X,u,g,(v0,m,A,C,q,ok,sigma,res),flags=check(days,data,h)
+    U,dm=setup(X,xp)
+    assert prior.setdefault((blk,h),sha(U))==sha(U)
+    history.append(dict(branch=br,block=blk,h=h,n=len(v0),q=q,control=ok,activations=flags.sum()))
+    valid=pack_rows(days,data,h,U,dm,positive=True)
+    for j,t in enumerate('SVA'):
+     current=np.bincount(valid[2][valid[4][:,j]],minlength=17)
+     s,v,i,r,B=select(mem[h],days[0],j)
+     assert not r.any()
+     var=variability(i,B)
+     vary=var[:,[2,6,5]].all()
+     key=dict(branch=br,block=blk,h=h,signal=t,varyX=vary,minV=dm[2].min(),degenerate=((X[:,0,18]>0)&~dm[3][:,j,0]).sum())
+     ok=old.loc[(br,blk,h),'second'] and min(current)>0 and vary
+     for k,mode in enumerate('RLEGUC'):
+      count=np.bincount(i,minlength=17)*var[:,k]
+      ds=np.unique(s[var[i,k]])
+      key['days'+mode]=len(ds);key['min'+mode]=int(min(count))
+      for ii,name in enumerate(NAMES):
+       personal.append(dict(branch=br,block=blk,h=h,signal=t,rule=mode,ticker=name,n=(i==ii).sum(),active=count[ii],current=current[ii]))
+      ok=ok and len(ds)>=22 and min(count)>0
+      if k:
+       diff=(abs(B[:,0]-B[:,k])>1.e-12).any()
+       key['diff'+mode]=diff
+       norm=np.sqrt((B[:,[0,k]]**2).sum(0))
+       rho=abs(fsum(B[:,0]*B[:,k]))/norm.prod() if min(norm)>1.e-12 else 1.
+       key['cosine'+mode]=rho
+       ok=ok and diff and rho<1.-1.e-12
+     entries.append(dict(**key,current=min(current),active=bool(ok)))
+    mem[h].append(pack_rows(days,data,h,U,dm))
+ tab=pd.DataFrame(entries)
+ if save:
+  write('support',entries);write('personal',personal);write('input',INPUT);write('coverage',history)
+ assert (D/'support651.csv').read_text()==tab.to_csv(index=False)
+ INPUT.clear()
+ for key,g in tab.groupby(['branch','h','signal']):
+  print('new',key,g.active.sum(),len(g),flush=True)
+  try:gate(g.active.tolist())
+  except ValueError:failure.append(key)
+ print('failures',failure)
+ if failure:raise ValueError('unsupported')
