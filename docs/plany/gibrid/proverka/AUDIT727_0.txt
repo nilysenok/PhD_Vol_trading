@@ -1,0 +1,19 @@
+SYNTH727.txt: OK
+RUN727_0.txt: OK
+end727.csv: OK
+gate727.csv: OK
+path727.csv: OK
+sums727.csv: OK
+sums 36960 log    3.286260e-14
+dtype: float64
+path 35808 log    1.101341e-13
+dtype: float64
+end 48 log         1.101341e-13
+maximum     5.684342e-14
+drawdown    4.796163e-14
+low         1.092459e-13
+high        1.101341e-13
+share       8.215650e-15
+dtype: float64
+gate 3 exact
+PASS

@@ -1,0 +1,9 @@
+test_bump (__main__.Sequential) ... ok
+test_cals (__main__.Sequential) ... ok
+test_log (__main__.Sequential) ... ok
+test_path (__main__.Sequential) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.181s
+
+OK
