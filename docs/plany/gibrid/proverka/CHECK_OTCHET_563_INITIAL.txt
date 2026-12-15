@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet563.py", line 53, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet563.py", line 51, in main
+    assert not ISSUES,ISSUES
+AssertionError: ['0,001819', '-0,002431']

@@ -1,0 +1,17 @@
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed  full_weighted_ok  T2019_annual  T2019_quarters  T2019_personal  T2019_changed  T2019_weighted_ok
+ 1  5   False        False              0           True             1              True         False               0            True              0               True
+ 1 22   False        False              0          False            17             False         False               0           False             17              False
+ 1 63   False        False              2           True            17              True         False               2            True             17               True
+ 5  5   False        False              0           True             0              True         False               0            True              0               True
+ 5 22   False        False              1          False            17             False         False               1           False             17              False
+ 5 63   False        False              1           True            17              True         False               2            True             17               True
+22  5   False        False              0           True             0              True         False               0            True              0               True
+22 22   False        False              0          False            17             False         False               0            True             17              False
+22 63   False        False              0          False            17              True         False               2            True             17               True
+PASS validation 162 3.3306690738754696e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS extra 108 4.440892098500626e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 102 1.1368683772161603e-13
+PASS criteria 0 of 9
+COEF 9282 13 max component 2.4202861936828413e-14 strict exceedances 0 own max residual 1.5631940186722204e-13

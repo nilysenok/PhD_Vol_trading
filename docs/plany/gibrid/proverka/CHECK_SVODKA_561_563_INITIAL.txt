@@ -1,0 +1,4 @@
+PASS baseline12M17/6goals/deltas/statuses/15p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+Additional narrative and cumulative-counter checks are separate and will bind the finalized text.

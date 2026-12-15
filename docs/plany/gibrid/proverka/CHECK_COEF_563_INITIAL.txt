@@ -1,0 +1,6 @@
+COEF 32130 45 max component 1.2745360322696797e-13 strict exceedances 6 own max residual 5.684341886080801e-13
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare563.py", line 83, in coef
+    raise AssertionError('component tolerance')
+AssertionError: component tolerance

@@ -1,0 +1,1 @@
+PASS563 registered early projection/weighted SSE/support/n_eff,matched groups,baseline metrics,DM/Holm,goals and JOINT scalar-selection bound; all numeric narrative tokens checked

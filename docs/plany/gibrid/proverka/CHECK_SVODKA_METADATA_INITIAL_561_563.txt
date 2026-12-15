@@ -1,0 +1,11 @@
+PASS baseline12M17/6goals/deltas/statuses/15p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka561_563_audit.py", line 174, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka561_563_audit.py", line 93, in main
+    narrative_and_ledgers(t,score)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka561_563_audit.py", line 150, in narrative_and_ledgers
+    assert early.attempts.eq(1).all() and early.openings.eq(0).all() and early.field.eq('loss').all()
+AssertionError

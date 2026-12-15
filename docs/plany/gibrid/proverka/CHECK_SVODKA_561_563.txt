@@ -1,0 +1,4 @@
+PASS baseline12M17/6goals/deltas/statuses/15p-Holm
+PASS 81 goal/fact/delta/status rows,135 p/Holm cells,9 stage rows,6 minima
+PASS published baseline,81 candidate rows,135 p/Holm cells,9 stages,6 minima; width 50
+PASS 594 exact early values/SHA/no openings;main23175/2018/1957/6074/5892;reserve163,early2610,total25948/2018/1963/6074/5919;R10Aexcluded;registered narrative bound
