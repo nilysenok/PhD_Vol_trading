@@ -1,0 +1,10 @@
+test_calendar (__main__.Verify) ... ok
+test_donors (__main__.Verify) ... ok
+test_pair (__main__.Verify) ... ok
+test_time (__main__.Verify) ... ok
+test_weights (__main__.Verify) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
