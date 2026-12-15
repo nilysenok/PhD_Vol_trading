@@ -1,0 +1,52 @@
+{"period": "Feb14", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb14_STPublicList.pdf", "status": "cover_check", "checked_utc": "2026-12-15T03:19:00.302178+00:00", "http": 200, "size": 10404, "sha256": "13494e4ade974026b1b42eee4061df947f616a4f6703f5f27b865ef82e01d14d", "pages": 2, "created": "D:20140204113211+01'00'", "modified": ""}
+{"period": "Feb14", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb14_SCPublicList.pdf", "status": "cover_check", "checked_utc": "2026-12-15T03:19:02.035017+00:00", "http": 200, "size": 11350, "sha256": "713ff6078d62c282b8d784a1b97e5a05ed13637f2bdcf6ac7504258f660cd2f9", "pages": 3, "created": "D:20140205120313+01'00'", "modified": ""}
+{"period": "May14", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May14_STPublicList.pdf", "status": "pdf", "checked_utc": "2026-12-15T03:19:03.518192+00:00", "http": 200, "size": 14801, "sha256": "4da58c28db8e52a86974df75d9d1925fc9b1bd4d53222a62cd7e5814727a2a86", "pages": 5, "created": "D:20140509183215+02'00'", "modified": "", "date": "2014-05-14", "close": "May 30, 2014", "summary": [[1, "RUSSIA 1 1"]], "russia": [[3, [[532, [[28.35, "Additions"], [220.35, "Deletions"]]], [541, [[28.35, "ALROSA"], [220.35, "FEDERAL"], [258.75, "GRID"], [282.75, "UES"], [301.95, "(RUB)"]]]]]]}
+{"period": "May14", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May14_SCPublicList.pdf", "status": "pdf", "checked_utc": "2026-12-15T03:19:04.938193+00:00", "http": 200, "size": 28773, "sha256": "6e171b4067b30eab13943e5b9ec3db97a0052b49548c2287350d3a960aa11376", "pages": 11, "created": "D:20140509183440+02'00'", "modified": "", "date": "2014-05-14", "close": "May 30, 2014", "summary": [[1, "RUSSIA 2 5"]], "russia": [[8, [[148, [[28.35, "Additions"], [220.35, "Deletions"]]], [157, [[28.35, "INTER"], [57.15, "RAO"], [76.35, "EES(RUB)"], [220.35, "AVTOVAZ"], [258.75, "COMMON(RUB)"]]], [167, [[28.35, "TMK"], [47.55, "GDR"], [220.35, "MECHEL"], [253.95, "PREF"], [277.95, "(RUB)"]]], [176, [[220.35, "PROTEK"]]], [186, [[220.35, "RASPADSKAYA"], [277.95, "MINE"], [301.95, "(RUB)"]]], [196, [[220.35, "SOLLERS"]]]]]]}
+{"period": "Aug14", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug14_STPublicList.pdf", "status": "pdf", "checked_utc": "2026-12-15T03:19:06.395766+00:00", "http": 200, "size": 10315, "sha256": "1a842ea60a4f8b216e6ebd2119bd16cae9d2a8c59ada9a47230bbcdcf8f5a94b", "pages": 2, "created": "D:20140807161810+02'00'", "modified": "", "date": "2014-08-13", "close": "August 29, 2014"}
+{"period": "Aug14", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug14_SCPublicList.pdf", "status": "pdf", "checked_utc": "2026-12-15T03:19:07.819782+00:00", "http": 200, "size": 11193, "sha256": "779b5297b9c0ceaad6f4019c3f8965ed89a7fcd20e245034e35e475a231bc1b6", "pages": 3, "created": "D:20140807161947+02'00'", "modified": "", "date": "2014-08-13", "close": "August 29, 2014", "summary": [[1, "RUSSIA 0 1"]], "russia": [[2, [[186, [[28.35, "Additions"], [220.35, "Deletions"]]], [196, [[28.35, "None"], [220.35, "PIK"], [239.55, "GROUP"], [268.35, "(RUB)"]]], [224, [[28.35, "AMERICAS"]]]]]]}
+{"period": "Nov14", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov14_STPublicList.pdf", "status": "pdf", "checked_utc": "2026-12-15T03:19:09.213296+00:00", "http": 200, "size": 14458, "sha256": "66442b650c730c0127e93e4255810e785a79247ca159b80f3cba9582faa794ac", "pages": 5, "created": "D:20141105114802+01'00'", "modified": "", "date": "2014-11-06", "close": "November 25, 2014"}
+{"period": "Nov14", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov14_SCPublicList.pdf", "status": "network_error", "checked_utc": "2026-12-15T03:19:10.650429+00:00", "http": 200, "error": "timeout('The read operation timed out')"}
+{"period": "Feb15", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb15_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb15", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb15_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May15", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May15_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May15", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May15_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug15", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug15_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug15", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug15_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov15", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov15_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov15", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov15_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb16", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb16_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb16", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb16_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May16", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May16_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May16", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May16_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug16", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug16_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug16", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug16_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov16", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov16_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov16", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov16_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb17", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb17_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb17", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb17_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May17", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May17_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May17", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May17_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug17", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug17_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug17", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug17_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov17", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov17_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov17", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov17_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb18", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb18_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb18", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb18_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May18", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May18_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May18", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May18_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug18", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug18_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug18", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug18_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov18", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov18_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov18", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov18_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb19", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Feb19_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Feb19", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Feb19_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May19", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_May19_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May19", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_May19_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug19", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Aug19_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Aug19", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Aug19_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov19", "kind": "ST", "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov19_STPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "Nov19", "kind": "SC", "url": "https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov19_SCPublicList.pdf", "status": "not_checked_after_stop"}
+{"period": "May19", "kind": "release", "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=8zgn0CWKFwg%3D", "status": "not_checked_after_stop"}
+{"period": "Nov19", "kind": "plan", "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=oJmlGwMoIsM%3D", "status": "not_checked_after_stop"}
+{"period": "Nov19", "kind": "release", "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=r9EduRI%2B4uM%3D", "status": "not_checked_after_stop"}
+{"period": "Nov19", "kind": "withdrawal_CN", "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=nhh9dmgwGz4%3D", "status": "not_checked_after_stop"}

@@ -1,0 +1,5 @@
+period,kind,url,status,checked_utc,http,location,error,size,sha256,notice_stamp,posted,withdrawal
+May19,release,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=8zgn0CWKFwg%3D,notice,2026-12-15T03:24:51.719609+00:00,200,,,9366,fbf786e19f2ab5cac02a955cc29ddddbceb43661ce50faa496de4b0c82898543,"May 13, 2019 at 09:08 PM UTC",True,False
+Nov19,plan,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=oJmlGwMoIsM%3D,notice,2026-12-15T03:24:53.536092+00:00,200,,,3173,28ad1e8ec08a4a166b50b759a9b992b38e07deda58c238dfc9961c4bd8fc7970,"October 31, 2019 at 09:05 PM UTC",False,False
+Nov19,release,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=r9EduRI%2B4uM%3D,notice,2026-12-15T03:24:55.262774+00:00,200,,,7340,d3e5c0c4f3ec588d243caede135e33ce159852503038da1bd2df5fb7a61ba679,"November 07, 2019 at 10:21 PM UTC",True,False
+Nov19,withdrawal_CN,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=nhh9dmgwGz4%3D,notice,2026-12-15T03:24:56.665426+00:00,200,,,2076,88f4a964fa1185e15825ab79e00776972bd29ae36ab5b27e2336313d5f05f3d3,"November 20, 2019 at 04:07 PM GMT",False,True

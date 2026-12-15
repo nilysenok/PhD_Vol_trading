@@ -1,0 +1,8 @@
+scan.jsonl 52
+second.jsonl 47
+covers.jsonl 2
+status {'pdf': 44, 'network_error': 4, 'notice': 4}
+ru_status {'not_found_in_text': 26, 'text_and_totals': 18, 'unknown': 4}
+explicit_class {'not_explicit': 28, 'COMMON': 3, 'GDR': 6, 'PREF': 2}
+coverage {'no_bound_in_primary_scan': 44, 'confirmed_posting_not_original_pdf': 4}
+PASS inventory consistency only

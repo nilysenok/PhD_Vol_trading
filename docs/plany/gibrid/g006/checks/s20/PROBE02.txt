@@ -1,0 +1,9 @@
+{'id': '2014-05-SC', 'url': 'https://www.msci.com/eqb/gimi/smallcap/MSCI_May14_SCPublicList.pdf', 'access': '2026-12-15T03:25:20.377904+00:00', 'status': 200, 'mime': 'application/pdf', 'url2': 'https://www.msci.com/eqb/gimi/smallcap/MSCI_May14_SCPublicList.pdf', 'sha': '6e171b4067b30eab13943e5b9ec3db97a0052b49548c2287350d3a960aa11376', 'size': 28773}
+0.0 640.288025 'CUSTOMERS BANCORP INC                   MCG CAPITAL CORP\n' /Courier 8.0
+0.0 649.888 'CVENT                                   MEDLEY CAPITAL\n' /Courier 8.0
+0.0 659.487976 'EAGLE BANCORP                           MERGE HEALTHCARE\n' /Courier 8.0
+0.0 669.088013 'EMPIRE STATE RTY TRUST A                MITCHAM INDUSTRIES\n' /Courier 8.0
+0.0 678.687988 'ENDURANCE INTERNATIONAL                 MVC CAPITAL INC\n' /Courier 8.0
+0.0 688.288025 'ENTRAVISION COMMUNI. A                  NEW MOUNTAIN FIN CORP\n' /Courier 8.0
+0.0 697.888 'EP ENERGY CORP                          NII HOLDINGS B\n' /Courier 8.0
+0.0 707.487976 'EPLUS                                   PARAMOUNT GOLD & SILVER\n' /Courier 8.0

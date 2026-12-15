@@ -1,0 +1,49 @@
+period,kind,plan_document,results_document,as_reported,coverage,cancellation_history,admitted
+Feb14,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb14,SC,,,,no_bound_in_primary_scan,not_established,no
+May14,ST,,,,no_bound_in_primary_scan,not_established,no
+May14,SC,,,,no_bound_in_primary_scan,not_established,no
+Aug14,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug14,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov14,ST,,,,no_bound_in_primary_scan,not_established,no
+Nov14,SC,,,,no_bound_in_primary_scan,not_established,no
+Feb15,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb15,SC,,,,no_bound_in_primary_scan,not_established,no
+May15,ST,,,,no_bound_in_primary_scan,not_established,no
+May15,SC,,,,no_bound_in_primary_scan,not_established,no
+Aug15,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug15,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov15,ST,,,,no_bound_in_primary_scan,not_established,no
+Nov15,SC,,,,no_bound_in_primary_scan,not_established,no
+Feb16,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb16,SC,,,,no_bound_in_primary_scan,not_established,no
+May16,ST,,,,no_bound_in_primary_scan,not_established,no
+May16,SC,,,,no_bound_in_primary_scan,not_established,no
+Aug16,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug16,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov16,ST,,,,no_bound_in_primary_scan,not_established,no
+Nov16,SC,,,,no_bound_in_primary_scan,not_established,no
+Feb17,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb17,SC,,,,no_bound_in_primary_scan,not_established,no
+May17,ST,,,,no_bound_in_primary_scan,not_established,no
+May17,SC,,,,no_bound_in_primary_scan,not_established,no
+Aug17,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug17,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov17,ST,,,,no_bound_in_primary_scan,not_established,no
+Nov17,SC,,,,no_bound_in_primary_scan,not_established,no
+Feb18,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb18,SC,,,,no_bound_in_primary_scan,not_established,no
+May18,ST,,,,no_bound_in_primary_scan,not_established,no
+May18,SC,,,,no_bound_in_primary_scan,not_established,no
+Aug18,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug18,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov18,ST,,,,no_bound_in_primary_scan,not_established,no
+Nov18,SC,,,,no_bound_in_primary_scan,not_established,no
+Feb19,ST,,,,no_bound_in_primary_scan,not_established,no
+Feb19,SC,,,,no_bound_in_primary_scan,not_established,no
+May19,ST,,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=8zgn0CWKFwg%3D,"May 13, 2019 at 09:08 PM UTC",confirmed_posting_not_original_pdf,not_established,no
+May19,SC,,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=8zgn0CWKFwg%3D,"May 13, 2019 at 09:08 PM UTC",confirmed_posting_not_original_pdf,not_established,no
+Aug19,ST,,,,no_bound_in_primary_scan,not_established,no
+Aug19,SC,,,,no_bound_in_primary_scan,not_established,no
+Nov19,ST,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=oJmlGwMoIsM%3D,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=r9EduRI%2B4uM%3D,"November 07, 2019 at 10:21 PM UTC",confirmed_posting_not_original_pdf,not_established,no
+Nov19,SC,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=oJmlGwMoIsM%3D,https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=r9EduRI%2B4uM%3D,"November 07, 2019 at 10:21 PM UTC",confirmed_posting_not_original_pdf,not_established,no

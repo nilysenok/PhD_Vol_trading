@@ -1,0 +1,10 @@
+2014-02-ST PASS 0
+2014-02-SC PASS 0
+2014-05-ST PASS 2
+2014-05-SC PASS 7
+2014-08-ST PASS 0
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/s20/validate.py", line 33, in check
+    assert [1,counts['ADD'],counts['DELETE']]==m['summary'][0],(k,counts,s)
+AssertionError: ('2014-08-SC', Counter({'DELETE': 1, 'ADD': 1}), {'page': 2, 'header': 'MSCI RUSSIA INDEX', 'rows': [[643.9, 'None', 'PIK GROUP (RUB)'], [615.1, 'AMERICAS', '']], 'columns': [0, 40]})

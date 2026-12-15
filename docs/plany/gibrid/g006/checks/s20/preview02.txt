@@ -1,0 +1,33 @@
+2014-02-ST PASS 0
+2014-02-SC PASS 0
+2014-05-ST PASS 2
+2014-05-SC PASS 7
+2014-08-ST PASS 0
+ERROR 2014-08-SC AssertionError(('2014-08-SC', Counter({'DELETE': 1, 'ADD': 1}), {'page': 2, 'header': 'MSCI RUSSIA INDEX', 'rows': [[643.9, 'None', 'PIK GROUP (RUB)'], [615.1, 'AMERICAS', '']], 'columns': [0, 40]}))
+2014-11-ST PASS 0
+2014-11-SC PASS 2
+2015-02-ST PASS 0
+2015-02-SC PASS 0
+2015-05-ST PASS 1
+2015-05-SC PASS 3
+2015-08-ST PASS 0
+2015-08-SC PASS 0
+2015-11-ST PASS 0
+2015-11-SC PASS 2
+2016-02-ST PASS 0
+ERROR 2016-02-SC AssertionError(('2016-02-SC', Counter({'DELETE': 1, 'ADD': 1}), {'page': 2, 'header': 'MSCI RUSSIA INDEX', 'rows': [[269.5, 'None', 'CREDIT BANK OF MOSCOW'], [240.7, 'AMERICAS', '']], 'columns': [0, 40]}))
+ERROR 2016-05-ST AssertionError(('2016-05-ST', Counter({'ADD': 2}), {'page': 3, 'header': 'MSCI RUSSIA INDEX', 'rows': [[403.9, 'PHOSAGRO GDR', 'None'], [375.1, 'AMERICAS', '']], 'columns': [0, 40]}))
+2016-05-SC PASS 1
+2016-08-ST PASS 0
+2016-08-SC PASS 0
+ERROR 2016-11-ST AssertionError(('2016-11-ST', Counter({'ADD': 2, 'DELETE': 1}), {'page': 3, 'header': 'MSCI RUSSIA INDEX', 'rows': [[375.1, 'INTER RAO EES(RUB)', 'MEGAFON GDR'], [346.3, 'AMERICAS', '']], 'columns': [0, 40]}))
+2016-11-SC PASS 1
+2017-02-ST PASS 0
+2017-02-SC PASS 0
+2017-05-ST PASS 1
+2017-05-SC PASS 4
+2017-08-ST PASS 0
+2017-08-SC PASS 0
+ERROR 2017-11-ST AssertionError(('2017-11-ST', Counter({'ADD': 3, 'DELETE': 2}), {'page': 4, 'header': 'MSCI RUSSIA INDEX', 'rows': [[682.3, 'MAGNITOGORSK IRON (RUB)', 'AFK SISTEMA GDR'], [672.7, 'POLYUS (RUB)', 'ROSTELECOM COMMON (RUB)'], [643.9, 'AMERICAS', '']], 'columns': [0, 40]}))
+2017-11-SC PASS 3
+2018-02-ST PASS 0

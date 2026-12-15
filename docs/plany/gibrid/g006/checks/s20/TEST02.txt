@@ -1,0 +1,1 @@
+url/template, synthetic geometry, no redirect, pub_key timestamp PASS

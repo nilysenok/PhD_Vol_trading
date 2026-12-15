@@ -1,0 +1,5 @@
+PASS 52 URL, 48 titles, paired dates, sections, geometry and counts
+pages 252
+sections Counter({'SC': 14, 'ST': 8})
+actions Counter({('SC', 'DELETE'): 18, ('SC', 'ADD'): 17, ('ST', 'ADD'): 8, ('ST', 'DELETE'): 6})
+class marks Counter({'unspecified': 37, 'GDR': 7, 'COMMON': 3, 'PREF': 2})

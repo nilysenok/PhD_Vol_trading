@@ -1,0 +1,40 @@
+period,kind,page,y,direction,name,explicit_class
+May14,ST,3,541,add,ALROSA,not_explicit
+May14,ST,3,541,remove,FEDERAL GRID UES (RUB),not_explicit
+May14,SC,8,157,add,INTER RAO EES(RUB),not_explicit
+May14,SC,8,157,remove,AVTOVAZ COMMON(RUB),COMMON
+May14,SC,8,167,add,TMK GDR,GDR
+May14,SC,8,167,remove,MECHEL PREF (RUB),PREF
+May14,SC,8,176,remove,PROTEK,not_explicit
+May14,SC,8,186,remove,RASPADSKAYA MINE (RUB),not_explicit
+May14,SC,8,196,remove,SOLLERS,not_explicit
+Aug14,SC,2,196,remove,PIK GROUP (RUB),not_explicit
+May15,ST,3,349,remove,SBERBANK RUSSIA PREF(RUB,PREF
+Feb16,SC,2,570,remove,CREDIT BANK OF MOSCOW,not_explicit
+May16,ST,3,436,add,PHOSAGRO GDR,GDR
+May16,SC,7,522,add,MOSENERGO (RUB),not_explicit
+Nov16,ST,3,464,add,INTER RAO EES(RUB),not_explicit
+Nov16,ST,3,464,remove,MEGAFON GDR,GDR
+Nov16,SC,7,397,remove,INTER RAO EES(RUB),not_explicit
+May17,ST,3,224,add,NOVOLIPETSK STEEL (RUB),not_explicit
+May17,SC,6,637,add,DETSKY MIR,not_explicit
+May17,SC,6,637,remove,ACRON (RUB),not_explicit
+May17,SC,6,647,add,RASPADSKAYA (RUB),not_explicit
+May17,SC,6,647,remove,FEDERAL GRID UES (RUB),not_explicit
+Nov17,ST,4,157,add,MAGNITOGORSK IRON (RUB),not_explicit
+Nov17,ST,4,157,remove,AFK SISTEMA GDR,GDR
+Nov17,ST,4,167,add,POLYUS (RUB),not_explicit
+Nov17,ST,4,167,remove,ROSTELECOM COMMON (RUB),COMMON
+Nov17,SC,7,618,add,AFK SISTEMA GDR,GDR
+Nov17,SC,7,627,add,OGK-2 (RUB),not_explicit
+Nov17,SC,7,637,add,ROS AGRO (RUB),not_explicit
+May18,ST,7,752,add,X5 RETAIL GROUP GDR (RU),GDR
+May18,SC,9,147,add,CREDIT BANK OF MOSCOW,not_explicit
+May18,SC,9,147,remove,DIXY GROUP(RUB),not_explicit
+May18,SC,9,157,add,ENEL RUSSIA (RUB),not_explicit
+May18,SC,9,167,add,EUROPLAN,not_explicit
+May18,SC,9,176,add,UNIPRO (RUB),not_explicit
+Nov18,ST,3,762,add,POLYMETAL INTL (RUB),not_explicit
+Nov18,ST,3,762,remove,RUSHYDRO (RUB),not_explicit
+Nov18,SC,8,522,remove,OGK-2 (RUB),not_explicit
+May19,SC,7,90,add,ROSTELECOM COMMON (RUB),COMMON
