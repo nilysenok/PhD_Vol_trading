@@ -72,3 +72,18 @@ def test_freeze():
                 out = runner.predict(test,fit,k,tag,b)[0]
                 np.testing.assert_array_equal(out,runner.predict(test,ref,k,tag,b)[0])
                 assert (abs(np.log(out/v))<=1.+1.e-14).all()
+
+
+def test_long_quarters(monkeypatch):
+    rng = np.random.default_rng(567)
+    for n in range(1,43):
+        v = rng.normal(size=n)
+        mask = np.ones((n,n))-np.eye(n)
+        with np.errstate(all='raise'):
+            a = b.checked_sum(mask,v)
+        np.testing.assert_allclose(a,[sum(np.delete(v,i)) for i in range(n)],atol=1.e-13)
+    with pytest.raises(ArithmeticError):
+        b.checked_sum(mask,v*np.nan)
+    monkeypatch.setattr(np,'einsum',lambda *args:np.zeros(n))
+    with pytest.raises(ArithmeticError):
+        b.checked_sum(mask,v)

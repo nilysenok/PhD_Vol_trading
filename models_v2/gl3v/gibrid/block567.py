@@ -33,13 +33,27 @@ def worst(g,h):
     return root(derivative)
 
 
+def checked_sum(mask,x):
+    """Keep the original BLAS values and check each using scalar accumulation."""
+    if not np.isfinite(x).all():
+        raise ArithmeticError('input to block sums')
+    # Some BLAS kernels raise FP flags on even a finite masked sum (NUM567).
+    with np.errstate(divide='ignore',invalid='ignore',over='ignore',under='ignore'):
+        value = mask@x
+    ref = np.einsum('ij,j->i',mask,x)
+    bound = 8.*len(x)*np.finfo(float).eps*np.einsum('ij,j->i',mask,abs(x))
+    if (not np.isfinite([value,ref,bound]).all() or (abs(value-ref)>bound).any()):
+        raise ArithmeticError('block sums')
+    return value
+
+
 def remove(n,g,h):
     if n.sum()-max(n)<22:
         return 0.
     full = np.clip(g.sum()/(22.+h.sum()),-1.,1.)
     # Sum retained blocks directly. A large omitted outlier must cancel exactly.
     others = np.ones((len(n),len(n)))-np.eye(len(n))
-    action = np.clip((others@g)/(22.+others@h),-1.,1.)
+    action = np.clip(checked_sum(others,g)/(22.+checked_sum(others,h)),-1.,1.)
     impact = abs(action-full)
     return action[np.flatnonzero(impact>=impact.max()-1.e-12)[0]]
 
