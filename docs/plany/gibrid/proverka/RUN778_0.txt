@@ -1,0 +1,48 @@
+core778.py: OK
+run778.py: OK
+test778.py: OK
+TEST778_0.txt: OK
+TEST778_1.txt: OK
+THEORY778.md: OK
+run777.py: OK
+core777.py: OK
+../kartochki/K781_krug778.md: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+core777.py: OK
+run777.py: OK
+test777.py: OK
+TEST777_0.txt: OK
+TEST777_1.txt: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+THEORY777.md: OK
+../kartochki/K780_krug777.md: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+branch  days                                                           sha256
+  full   502 672f743bfcef02eb4328a16a3a18d5948be29b33ff7ce9bf103bcae1a2b9be3b
+ T2019  1008 db241a8e7478c7e5d6787f83b2e42477af04d3671aea8c2969d43afc81eb9be3
+files 2 0b24cb0f6ccb00d664d97bb8d40673e45964a92e6e2d7eabe2cc0d782fa3094a
+blocks 18 89037f99c18a676f5a228630638d98cf97757e67387e2e091e59346e639ecfed
+profiles 1836 ea1dc1dd4962bb5f838afb20c04a0c080dc43f4e3ebc2271eee6679fbe9013e3
+branch signal  names  passed
+  full      M     17       1
+  full      I     16       0
+  full      L     16       0
+  full     WM     17       1
+  full     WI     16       0
+  full      Q     16       0
+ T2019      M     17       1
+ T2019      I     15       0
+ T2019      L     17       1
+ T2019     WM     17       1
+ T2019     WI     16       0
+ T2019      Q     17       1
+gate 12 0951303b9ed3734af64ee89460b824f7fa976858984d16e4d6f34ba59687c9b8
+PASS

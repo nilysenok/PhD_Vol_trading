@@ -1,0 +1,14 @@
+SYNTH778.txt: OK
+RUN778_0.txt: OK
+blocks778.csv: OK
+files778.csv: OK
+gate778.csv: OK
+profiles778.csv: OK
+files 2 PASS
+net 0.0 0.0
+blocks 18 PASS
+absolute 1.4210854715202004e-14 2.148381991472134e-16
+peak 5.684341886080802e-14 2.2192750392568817e-16
+profiles 1836 PASS
+gate 12 PASS
+PASS

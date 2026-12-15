@@ -1,0 +1,25 @@
+test_half (__main__.Test) ... ERROR
+test_prefix (__main__.Test) ... ok
+test_removed (__main__.Test) ... ok
+test_windows (__main__.Test) ... FAIL
+
+======================================================================
+ERROR: test_half (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test778.py", line 12, in test_half
+    r=sample(2)[2][1];r[:,2]=2;r[:,5]=(U//2)*(U+1);r[:,3:5]=[1,-1]
+OverflowError: Python int too large to convert to C long
+
+======================================================================
+FAIL: test_windows (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test778.py", line 20, in test_windows
+    assert not gg.any()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+
+FAILED (failures=1, errors=1)

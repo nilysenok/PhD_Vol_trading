@@ -1,0 +1,9 @@
+test_half (__main__.Test) ... ok
+test_prefix (__main__.Test) ... ok
+test_removed (__main__.Test) ... ok
+test_windows (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.046s
+
+OK
