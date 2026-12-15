@@ -193,3 +193,18 @@ def test_decision576():
     h = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
     assert len(h)==102 and h.b13.eq(1.).all() and h.b5.lt(0.).all()
     assert h.b8.lt(0.).all()
+
+
+def test_decision577():
+    result = admission(577)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':1}
+    p = read(577,'COEF')
+    assert len(p)==13*459 and p.active.all()
+    assert (p.b3+p.b4).eq(p.b2).all()
+    assert p.b14.gt(0.).all() and p.b15.gt(0.).all()
+    h = p.query("model=='P' and h==22")
+    assert h[h.cut<'2015-07-01'].b16.eq(0.).all()
+    v = h[h.cut.isin(['2016-01-01','2018-01-01'])]
+    assert len(v)==102 and v.b16.ne(0.).all() and v.b13.eq(1.).all()
+    assert v.groupby(['cut','k']).b16.sum().abs().max()<1.e-12
