@@ -51,6 +51,8 @@ def window(panel,names,days,asks,xp=None):
     ok=np.zeros(shape,bool)
     stamps=np.full((*shape,34+68+17),np.datetime64('NaT','D'))
     data=np.full((*shape,34,4),np.nan)
+    if not len(days):
+        return ok,stamps,data
     for i,name in enumerate(names):
         d=panel.loc[panel.ticker==name,'date'].to_numpy('datetime64[D]')
         pos=d.searchsorted(asks)[:,None]+np.arange(-39,-5)

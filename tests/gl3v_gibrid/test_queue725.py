@@ -86,3 +86,13 @@ def test_positive():
     rates,_,_=g.price(a,w)
     assert all(np.isfinite(v).all() and (v>0).all() for v in rates.values())
     assert len(g.MODELS)==14 and len(set(g.MODELS))==14
+
+
+def test_before_first_issuance():
+    names,p,s,x=setup_history()
+    prefix=p[p.date<pd.Timestamp(s[0])]
+    for prices in (None,x[:0]):
+        cut=g.window(prefix,names,s[:0],s[:1],prices)
+        full=g.window(p,names,s,s[:1],None if prices is None else x)
+        for a,b in zip(cut,full):
+            np.testing.assert_array_equal(a,b)
