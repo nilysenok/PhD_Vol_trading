@@ -1,0 +1,49 @@
+release729.py: OK
+ISSUE729_0.txt: OK
+freeze729.csv: OK
+omega729.csv: OK
+counts729.csv: OK
+params729.csv: OK
+SYNTH729.txt: OK
+PRE729_0.txt: OK
+gate729.csv: OK
+support729.csv: OK
+core729.py: OK
+test729.py: OK
+TEST729_0.txt: OK
+THEORY729.md: OK
+pre729.py: OK
+release728.py: OK
+ISSUE728_0.txt: OK
+freeze728.csv: OK
+quad728.csv: OK
+counts728.csv: OK
+params728.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+branch  h signal  wins  outer  names  passed
+ T2019  1      A     0  False      2   False
+ T2019  1      D     1  False      4   False
+ T2019  1      W     1  False      6   False
+ T2019  5      A     0  False      0   False
+ T2019  5      D     3  False      0   False
+ T2019  5      W     0   True     11   False
+ T2019 22      A     0  False      1   False
+ T2019 22      D     0  False     12   False
+ T2019 22      W     2  False     11   False
+  full  1      A     0  False      0   False
+  full  1      D     0  False      0   False
+  full  1      W     0  False      6   False
+  full  5      A     0  False      0   False
+  full  5      D     0  False      2   False
+  full  5      W     0  False      3   False
+  full 22      A     0  False      0   False
+  full 22      D     0  False      3   False
+  full 22      W     1  False      4   False
+PASS 486 SHA and metrics

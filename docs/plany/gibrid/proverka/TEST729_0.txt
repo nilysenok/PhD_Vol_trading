@@ -1,0 +1,8 @@
+test_calendar (__main__.Donors) ... ok
+test_omega (__main__.Donors) ... ok
+test_schur (__main__.Donors) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.133s
+
+OK

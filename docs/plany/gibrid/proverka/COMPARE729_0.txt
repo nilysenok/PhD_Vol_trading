@@ -1,0 +1,66 @@
+exit 0 length 5544720 digest 1062e15406e120c401027599f40d624c0eb44c022c74948630cf889d6f0841e5
+all SHA before comparison PASS 5544720
+SYNTH729.txt: OK
+PRE729_0.txt: OK
+gate729.csv: OK
+support729.csv: OK
+core729.py: OK
+test729.py: OK
+TEST729_0.txt: OK
+THEORY729.md: OK
+pre729.py: OK
+release728.py: OK
+ISSUE728_0.txt: OK
+freeze728.csv: OK
+quad728.csv: OK
+counts728.csv: OK
+params728.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+logerr 8.881784197001252e-15
+prediction 486 693090 1.734723475976807e-17 1.7108354366599463e-08 errors 0 {'B': 0.0, 'XP': 0.0, 'T': 0.0, 'P': 0.0, 'OR': 0.0, 'L1': np.float64(1.0408340855860843e-17), 'CA': np.float64(1.734723475976807e-17), 'CD': np.float64(1.0408340855860843e-17), 'CW': np.float64(1.214306433183765e-17)}
+ledger loss 486 max 3.885780586188048e-16 fail 0
+ledger rmse 486 max 4.336808689942018e-19 fail 0
+ledger mae 486 max 3.2526065174565133e-19 fail 0
+ledger rows 486 fields 2916 cumulative errors 0
+dates maximum 486 max 6.873841773558098e-17 fail 0
+dates minimum 486 max 5.637851296924623e-17 fail 0
+dates without 486 max 3.3263322651855276e-16 fail 0
+dates rows 486 fields 3888 cumulative errors 0
+params lam2 2754 max 8.326672684688674e-17 fail 0
+params P 2754 max 2.220446049250313e-16 fail 0
+params gain 2754 max 2.0816681711721685e-17 fail 0
+params move 2754 max 1.942890293094024e-16 fail 0
+params maximum 2754 max 8.881784197001252e-16 fail 0
+params CA 2754 max 4.163336342344337e-17 fail 0
+params CD 2754 max 3.469446951953614e-17 fail 0
+params CW 2754 max 2.7755575615628914e-17 fail 0
+params rows 2754 fields 27540 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 72
+groups dq 1656 max 5.898059818321144e-17 fail 0
+groups rows 1656 fields 3312 cumulative errors 0
+gains gain 648 max 3.473783760643556e-16 fail 0
+gains linear 648 max 1.0148132334464322e-15 fail 0
+gains logpart 648 max 6.709043043340301e-16 fail 0
+gains pos 648 max 3.217912047936977e-16 fail 0
+gains neg 648 max 1.3877787807814457e-16 fail 0
+gains best_s 648 max 6.873841773558098e-17 fail 0
+gains best_v 648 max 6.895525817007808e-17 fail 0
+gains cost 648 max 1.1796119636642288e-16 fail 0
+gains rows 648 fields 6480 cumulative errors 0
+decomposition level 162 max 2.2302038688026826e-16 fail 0
+decomposition sorting 162 max 1.457167719820518e-16 fail 0
+decomposition cost 162 max 4.5102810375396984e-17 fail 0
+decomposition between 162 max 1.7293024651143796e-16 fail 0
+decomposition within 162 max 9.324138683375338e-17 fail 0
+decomposition gain 162 max 3.408731630294426e-16 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 2754 fields 5508 cumulative errors 0
+PASS
