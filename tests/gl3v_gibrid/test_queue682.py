@@ -65,10 +65,10 @@ def test_pool():
 def test_eligibility():
     names,panel,d,(q,has)=build()
     assert np.isnan(q[d==proj.BREAK,0]).all() and has[d==proj.BREAK,0].all()
-    assert not has[168,1]
+    assert not has[168,names.index('T01')]
     index=np.arange(172,187)
     r,net,ok=proj.raw_features(q,has,160,index,5)
-    assert ok and not r[:,1].any()
+    assert ok and not r[:,names.index('T01')].any()
     assert np.isnan(proj.prior.states(q)[1][:,2,2]).all()
     x,_,flag=proj.raw_features(np.ones_like(q),has,160,index,5)
     assert not flag and not x.any()
