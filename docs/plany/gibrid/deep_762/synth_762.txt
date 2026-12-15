@@ -1,0 +1,33 @@
+.FF..                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________________ test_time ___________________________________
+
+    def test_time():
+        for m in (2,3,4,8):
+            v=list(range(1,m+1))
+            assert not r.peer_time(v,v)
+            g=[1]+[0]*(m-1)
+>           assert bool(r.peer_time(v,g))==(m>=4)
+E           assert False == (4 >= 4)
+E            +  where False = bool(Fraction(0, 1))
+E            +    where Fraction(0, 1) = <function peer_time at 0x122b6d820>([1, 2, 3, 4], [1, 0, 0, 0])
+E            +      where <function peer_time at 0x122b6d820> = r.peer_time
+
+tests/gl3v_gibrid/test_queue762.py:22: AssertionError
+_________________________________ test_measure _________________________________
+
+    def test_measure():
+        grid=[0,1,2,3,4,0]
+        donors=[([0,1,2,1,2,0],22)]*9
+        x=r.measure(grid,30,donors)
+        z=r.measure(grid[::-1],30,donors)
+>       assert x[:12]==z[:12] and x[7]==1 and x[14]!=0
+E       assert ([6, 2, 0, 0, 1, 0, ...] == [6, 2, 0, 0, 1, 0, ...]
+E         
+E         Use -v to get more diff and 1 == 1 and 0 != 0)
+
+tests/gl3v_gibrid/test_queue762.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue762.py::test_time - assert False == (4 >= 4)
+FAILED tests/gl3v_gibrid/test_queue762.py::test_measure - assert ([6, 2, 0, 0...
+2 failed, 3 passed in 0.80s
