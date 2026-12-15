@@ -1,0 +1,16 @@
+{
+  "scope": "R22_NUM_S",
+  "history_allowed": true,
+  "E_allowed": false,
+  "driver_freeze_sha256": "f77c743710033c7b95321d62436043c3f353533fe7300339076d7b9ba11bd351",
+  "source_lock_sha256": "518fbae549c73df4a6f3bc8a6ac9b4274f1dfb330406542a639415938f9d14db",
+  "input_plan_sha256": "f823b56026de72e2e8688495da950c533c48f361e7fe2d598f1e44f7d4daceb2",
+  "run_id": "OWN_NUM_S_01",
+  "min_free_bytes": 2147483648,
+  "side": "checks/r22/num_driver",
+  "branches": [
+    "E2016",
+    "E2018"
+  ],
+  "blocks": 18
+}
