@@ -1,0 +1,37 @@
+test_branch (__main__.Continuation) ... ok
+test_future (__main__.Continuation) ... ok
+test_lag (__main__.Continuation) ... ok
+test_loss (__main__.Continuation) ... ok
+test_algebra (__main__.Marginals) ... ok
+test_cold (__main__.Marginals) ... ok
+test_coupled (__main__.Marginals) ... ok
+test_equal (__main__.Marginals) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_boundary (__main__.Shock) ... ok
+test_depth (__main__.Shock) ... ok
+test_duality (__main__.Shock) ... ok
+test_joint_support (__main__.Shock) ... ERROR
+test_unequal_calendar (__main__.Shock) ... ok
+
+======================================================================
+ERROR: test_joint_support (__main__.Shock)
+----------------------------------------------------------------------
+numpy.exceptions.DTypePromotionError: The DType <class 'numpy.dtypes.Int64DType'> could not be promoted by <class 'numpy.dtypes.DateTime64DType'>. This means that no common DType exists for the given inputs. For example they cannot be stored in a single array unless the dtype is `object`. The full list of DTypes is: (<class 'numpy.dtypes.Int64DType'>, <class 'numpy.dtypes.DateTime64DType'>)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test617.py", line 148, in test_joint_support
+    mem=mature(ax,days,1,X,f,{},[])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core616.py", line 55, in mature
+    assert days[k]<v<=days[-1]
+numpy._core._exceptions._UFuncNoLoopError: ufunc 'less' did not contain a loop with signature matching types (<class 'numpy.dtypes.Int64DType'>, <class 'numpy.dtypes.DateTime64DType'>) -> None
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.296s
+
+FAILED (errors=1)

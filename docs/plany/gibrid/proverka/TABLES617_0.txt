@@ -1,0 +1,66 @@
+dates rows 4914 fields 4914 cumulative errors 0
+counts rows 11934 fields 11934 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 120
+groups dq 2760 max 6.245004513516506e-17 fail 0
+groups rows 2760 fields 5520 cumulative errors 0
+gains gain 162 max 7.632783294297951e-17 fail 0
+gains linear 162 max 1.8041124150158794e-16 fail 0
+gains logpart 162 max 1.942890293094024e-16 fail 0
+gains pos 162 max 7.632783294297951e-17 fail 0
+gains neg 162 max 1.0408340855860843e-16 fail 0
+gains best_s 162 max 7.806255641895632e-18 fail 0
+gains best_v 162 max 7.806255641895632e-18 fail 0
+gains cost 162 max 2.862293735361732e-17 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+ledger loss 810 max 4.996003610813204e-16 fail 0
+ledger rmse 810 max 7.589415207398531e-19 fail 0
+ledger mae 810 max 8.673617379884035e-19 fail 0
+ledger rows 810 fields 4860 cumulative errors 0
+support rows 48 fields 288 cumulative errors 0
+weights market 540 max 8.881784197001252e-16 fail 0
+weights personal 540 max 7.771561172376096e-16 fail 0
+weights rows 540 fields 1080 cumulative errors 0
+support full 1 4 3 4
+support full 5 4 3 4
+support full 22 4 3 4
+support T2019 1 12 11 12
+support T2019 5 12 11 12
+support T2019 22 12 11 12
+norm limits 6.424742680027433e-13 6.502202537013269e-13
+params b0 54 max 1.1657341758564144e-15 fail 0
+params b1 54 max 6.661338147750939e-16 fail 0
+params b2 54 max 3.907464629637758e-16 fail 0
+params b3 54 max 1.7208456881689926e-15 fail 0
+params b4 54 max 1.8318679906315083e-15 fail 0
+params b5 54 max 1.4432899320127035e-15 fail 0
+params scale 54 max 7.105427357601002e-15 fail 0
+params delta 54 max 6.661338147750939e-16 fail 0
+params q0 54 max 0.0 fail 0
+params q1 54 max 2.3092638912203256e-14 fail 0
+params q2 54 max 3.941291737419306e-15 fail 0
+params q3 54 max 2.3092638912203256e-14 fail 0
+params prob0 54 max 4.440892098500626e-16 fail 0
+params prob1 54 max 9.992007221626409e-16 fail 0
+params prob2 54 max 6.661338147750939e-16 fail 0
+params prob3 54 max 7.771561172376096e-16 fail 0
+params d0 54 max 2.220446049250313e-14 fail 0
+params d1 54 max 2.1649348980190553e-15 fail 0
+params e0 54 max 2.042810365310288e-14 fail 0
+params e1 54 max 6.217248937900877e-15 fail 0
+params interaction_error 54 max 1.4210854715202004e-14 fail 0
+params Z0 54 max 2.886579864025407e-15 fail 0
+params Z1 54 max 2.275957200481571e-15 fail 0
+params C0 54 max 3.9968028886505635e-15 fail 0
+params C1 54 max 9.992007221626409e-16 fail 0
+params L0 54 max 1.27675647831893e-15 fail 0
+params L1 54 max 6.38378239159465e-16 fail 0
+params D0 54 max 7.494005416219807e-16 fail 0
+params D1 54 max 5.551115123125783e-16 fail 0
+params rows 54 fields 2052 cumulative errors 0
+absolute max gap interaction 2.886579864025407e-14 1.4654943925052066e-14
+identical dates.csv
+identical features.csv
+identical pairs.csv
+B XP M I T F P U equal
+PASS

@@ -1,0 +1,24 @@
+test_branch (__main__.Continuation) ... ok
+test_future (__main__.Continuation) ... ok
+test_lag (__main__.Continuation) ... ok
+test_loss (__main__.Continuation) ... ok
+test_algebra (__main__.Marginals) ... ok
+test_cold (__main__.Marginals) ... ok
+test_coupled (__main__.Marginals) ... ok
+test_equal (__main__.Marginals) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_boundary (__main__.Shock) ... ok
+test_depth (__main__.Shock) ... ok
+test_duality (__main__.Shock) ... ok
+test_joint_support (__main__.Shock) ... ok
+test_unequal_calendar (__main__.Shock) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.281s
+
+OK
+synthetic weights {'B': [0.1, 0.8], 'XP': [0, 0], 'M': [1, 0], 'I': [0, 1], 'T': [1, 1], 'F': [np.float64(0.516174770330561), np.float64(0.36640826106843316)], 'P': [np.float64(0.5), np.float64(0.5)], 'U': [np.float64(0.3997154775059823), np.float64(0.3997154775059823)], 'Z': [np.float64(0.47152697937201543), np.float64(0.383316745693552)], 'CR': [np.float64(0.5006380593671044), np.float64(0.34611667105194716)], 'CK': [np.float64(0.4940565964202762), np.float64(0.3520988795897129)], 'LR': [np.float64(0.49869526812208087), np.float64(0.33861441780368295)], 'LK': [np.float64(0.4857297104768396), np.float64(0.3503281217111202)], 'DR': [np.float64(0.5006380593671044), np.float64(0.34283155112743535)], 'DK': [np.float64(0.4904204556007555), np.float64(0.3520988795897129)]}
