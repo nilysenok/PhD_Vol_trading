@@ -1,0 +1,42 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        tag='full' if yr==2016 else 'T2019'
+        a,b,c=run.branch(tag,yr,panel)
+        assert len(b)==17*len(a)==153*len(run.blocks(yr))
+        assert len(c)==sum(r['dates'] for r in a)
+        assert all(r['win']==0 and r['qp_lo']==0 for r in a if r['block']=='2015Q1')
+        assert all(r['requests']==r['pairs']+r['absent'] and r['qp_lo']<=r['qp_hi'] for r in a)
+>       assert all(r['active'] for r in a if r['block']==str(yr))
+E       assert False
+E        +  where False = all(<generator object test_flow.<locals>.<genexpr> at 0x12aea5900>)
+
+tests/gl3v_gibrid/test_queue712.py:86: AssertionError
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        tag='full' if yr==2016 else 'T2019'
+        a,b,c=run.branch(tag,yr,panel)
+        assert len(b)==17*len(a)==153*len(run.blocks(yr))
+        assert len(c)==sum(r['dates'] for r in a)
+        assert all(r['win']==0 and r['qp_lo']==0 for r in a if r['block']=='2015Q1')
+        assert all(r['requests']==r['pairs']+r['absent'] and r['qp_lo']<=r['qp_hi'] for r in a)
+>       assert all(r['active'] for r in a if r['block']==str(yr))
+E       assert False
+E        +  where False = all(<generator object test_flow.<locals>.<genexpr> at 0x108e5d200>)
+
+tests/gl3v_gibrid/test_queue712.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue712.py::test_flow[2016] - assert False
+FAILED tests/gl3v_gibrid/test_queue712.py::test_flow[2018] - assert False
+2 failed, 4 passed in 2.72s
