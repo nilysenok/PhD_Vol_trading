@@ -9,7 +9,7 @@ def test_masks():
     raw[25,0,13,1] = 0.
     raw[:25,1,38,1] = 0.
     raw[25,2,13,0] = np.nan
-    raw[25,2,0,0] = 1.
+    raw[25,:,0,0] = 1.
     axis = np.arange(50).astype('datetime64[D]')
     z = study.stages(axis,raw,axis[26:27])[0]
     np.testing.assert_array_equal(z[:4],[[1,1,1,0,0,0],[1,1,1,1,0,0],[1,1,0,0,0,0],[1,1,1,1,1,1]])
