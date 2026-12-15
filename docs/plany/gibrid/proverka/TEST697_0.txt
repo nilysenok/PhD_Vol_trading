@@ -1,0 +1,11 @@
+test_bad (__main__.Test) ... ok
+test_interval (__main__.Test) ... ok
+test_profile (__main__.Test) ... ok
+test_shift (__main__.Test) ... ok
+test_whole (__main__.Test) ... ok
+test_zero (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.208s
+
+OK
