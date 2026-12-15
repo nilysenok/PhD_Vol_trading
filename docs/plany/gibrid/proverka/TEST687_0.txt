@@ -1,0 +1,10 @@
+test_branch (__main__.Trials) ... ok
+test_calendar (__main__.Trials) ... ok
+test_components (__main__.Trials) ... ok
+test_mix (__main__.Trials) ... ok
+test_pair (__main__.Trials) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.462s
+
+OK

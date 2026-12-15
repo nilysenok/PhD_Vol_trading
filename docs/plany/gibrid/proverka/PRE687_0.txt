@@ -1,0 +1,3 @@
+T2019 [False, True, True, True, True, True, True, True, True, True, True, True, True] 12
+full [False, True, True, True, True] 4
+PASS

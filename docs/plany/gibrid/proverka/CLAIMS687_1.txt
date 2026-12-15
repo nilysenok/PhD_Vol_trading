@@ -1,0 +1,13 @@
+signatures all 18 overlap 5 unique 13
+support all 18 overlap 5 unique 13
+repeat all 16 overlap 4 unique 12
+geometry all 64 overlap 16 unique 48
+gradient all 3264 overlap 816 unique 2448
+full_dates= 4974 nodes= 253674 cuts= 16 cuts_graphs_terms= 192
+maturity+calendar unavailable 432 1520 6144
+full_dates= 4487 nodes= 228837 cuts= 12 cuts_graphs_terms= 144
+maturity+calendar unavailable 324 1140 4608
+PASS
+b6ba73690d32fbd170d760cc522f201a1a9c30f5e8c8e9d90655df16cd77b1da
+0.9834553238472136 0.9935668903702025
+all PASS

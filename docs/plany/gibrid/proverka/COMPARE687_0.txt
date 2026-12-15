@@ -1,0 +1,26 @@
+AUDITSHA687.txt: OK
+run687.py: OK
+RUN687_0.txt: OK
+geometry687.csv: OK
+gradient687.csv: OK
+repeat687.csv: OK
+geometry energy 64 4.440892098500626e-16 0
+geometry term 64 6.494804694057166e-15 0
+geometry peak 64 1.6653345369377348e-16 0
+geometry norm 64 4.440892098500626e-16 0
+geometry cosS 64 5.551115123125783e-16 0
+geometry cosV 64 6.661338147750939e-16 0
+geometry cosA 64 6.661338147750939e-16 0
+geometry cosK 64 5.551115123125783e-16 0
+geometry identity 64 4.718447854656915e-15 0
+geometry interaction 64 6.661338147750939e-15 0
+geometry w0 64 0.0 0
+geometry wx 64 1.6653345369377348e-16 0
+geometry wz 64 2.42861286636753e-17 0
+geometry wu 64 3.469446951953614e-17 0
+geometry PASS 64
+gradient g0 3264 1.887379141862766e-15 0
+gradient gx 3264 4.440892098500626e-16 0
+gradient gz 3264 2.220446049250313e-16 0
+gradient gu 3264 6.661338147750939e-16 0
+gradient PASS 3264

@@ -1,0 +1,24 @@
+core687.py: OK
+test687.py: OK
+pre687.py: OK
+TEST687_0.txt: OK
+THEORY687.md: OK
+../kartochki/K690_krug687.md: OK
+signatures687.csv: OK
+source687.csv: OK
+support687.csv: OK
+SYNTH687.txt: OK
+PRE687_0.txt: OK
+support issued 18 0
+support h1 18 0
+support h5 18 0
+support h22 18 0
+support complete 18 0
+support first 18 2
+support last 18 2
+support mixed 18 0
+support minx 18 7.771561172376096e-16 0
+support minz 18 3.608224830031759e-16 0
+support minu 18 1.7763568394002505e-15 0
+support active 18 0
+support PASS 18

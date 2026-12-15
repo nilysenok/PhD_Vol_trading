@@ -1,0 +1,31 @@
+signatures all 18 overlap 5 unique 13
+support all 18 overlap 5 unique 13
+repeat all 16 overlap 4 unique 12
+geometry all 64 overlap 16 unique 48
+gradient all 3264 overlap 816 unique 2448
+full_dates= 4974 nodes= 253674 cuts= 16 cuts_graphs_terms= 192
+maturity+calendar unavailable 432 1520 6144
+full_dates= 4487 nodes= 228837 cuts= 12 cuts_graphs_terms= 144
+maturity+calendar unavailable 324 1140 4608
+PASS
+402ecd0fd9f083f485abce3053db80ddfc591e4f2049ff7002db10422409405b
+0.9834553238472136 0.9935668903702025
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims687.py", line 13, in <module>
+    eq(q[q.channel=='A'].cosK.agg(['min','max']).round(5),[.98345,.99357])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 2 (50%)
+Max absolute difference among violations: 1.e-05
+Max relative difference among violations: 1.01682851e-05
+ ACTUAL: array([0.98346, 0.99357])
+ DESIRED: array([0.98345, 0.99357])
