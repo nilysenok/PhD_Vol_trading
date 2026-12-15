@@ -1,0 +1,54 @@
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 1.1102230246251565e-16 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 1.0419182877585698e-16 fail 0
+gains linear 972 max 4.718447854656915e-16 fail 0
+gains logpart 972 max 4.0245584642661925e-16 fail 0
+gains pos 972 max 1.5265566588595902e-16 fail 0
+gains neg 972 max 1.927711462679227e-16 fail 0
+gains best_s 972 max 5.551115123125783e-17 fail 0
+gains best_v 972 max 5.551115123125783e-17 fail 0
+gains cost 972 max 1.0928757898653885e-16 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.996003610813204e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition mean_b 162 max 4.163336342344337e-16 fail 0
+decomposition within_date 162 max 8.61940727125976e-18 fail 0
+decomposition between_date 162 max 5.377642775528102e-17 fail 0
+decomposition level 162 max 5.898059818321144e-17 fail 0
+decomposition sorting 162 max 5.377642775528102e-17 fail 0
+decomposition cost 162 max 5.0306980803327406e-17 fail 0
+decomposition between 162 max 9.432558900623889e-18 fail 0
+decomposition within 162 max 4.683753385137379e-17 fail 0
+decomposition gain 162 max 8.066464163292153e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 0
+counts rows 16524 fields 16524 cumulative errors 0
+support cosineL 144 max 2.220446049250313e-16 fail 0
+support cosineU 144 max 5.551115123125783e-17 fail 0
+support cosineC 144 max 3.3306690738754696e-16 fail 0
+support rows 144 fields 3312 cumulative errors 0
+dates rows 1510 fields 1510 cumulative errors 0
+freeze646.csv DG SHA 54 of 54
+freeze646.csv QG SHA 54 of 54
+freeze646.csv FG SHA 54 of 54
+ledger.csv DG SHA 54 of 54
+ledger.csv QG SHA 54 of 54
+ledger.csv FG SHA 54 of 54
+params center 16524 max 1.249000902703301e-16 fail 0
+params scale 16524 max 3.469446951953614e-18 fail 0
+params theta 16524 max 5.412337245047638e-16 fail 0
+params kkt 16524 max 6.885117476151947e-15 fail 0
+params center2 16524 max 3.7947076036992655e-18 fail 0
+params size 16524 max 3.469446951953614e-18 fail 0
+params gamma 16524 max 9.020562075079397e-17 fail 0
+params kkt2 16524 max 5.329070518200751e-15 fail 0
+params rows 16524 fields 264384 cumulative errors 0
+graph S 4896 max 0.0 fail 0
+graph V 4896 max 0.0 fail 0
+graph A 4896 max 0.0 fail 0
+graph D 4896 max 0.0 fail 0
+graph rows 4896 fields 19584 cumulative errors 0
+PASS

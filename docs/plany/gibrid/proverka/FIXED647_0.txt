@@ -1,0 +1,2 @@
+params.csv E=R first stage 2754 ['n', 'varying', 'days', 'center', 'theta', 'scale', 'capped', 'kkt']
+params647.csv E=R first stage 2754 ['n', 'varying', 'days', 'center0', 'theta0', 'scale0', 'capped0', 'kkt0']
