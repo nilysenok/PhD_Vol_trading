@@ -1,0 +1,10 @@
+test_anchors (__main__.Shape) ... ok
+test_centres (__main__.Shape) ... ok
+test_full (__main__.Shape) ... ok
+test_limit (__main__.Shape) ... ok
+test_peer (__main__.Shape) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.595s
+
+OK
