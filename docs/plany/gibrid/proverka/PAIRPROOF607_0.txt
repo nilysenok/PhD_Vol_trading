@@ -1,0 +1,10 @@
+support 48904 bad H 2 too few 0
+h   peers
+1   15        1408
+    16       17442
+5   15        1376
+    16       16252
+22  15        1376
+    16       11050
+dtype: int64
+PASS ordered donors and identity 48904

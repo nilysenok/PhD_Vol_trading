@@ -1,0 +1,48 @@
+test_equal (test605.Bridge) ... ok
+test_margin (test605.Bridge) ... ok
+test_shape (test605.Bridge) ... ok
+test_w (test605.Bridge) ... ok
+test_break (test592.Check) ... ok
+test_empty (test592.Check) ... ok
+test_initial (test592.Check) ... ok
+test_moments (test592.Check) ... ok
+test_nnls (test592.Check) ... ok
+test_no_step_and_prefix (test592.Check) ... ok
+test_pool (test592.Check) ... ok
+test_quad (test592.Check) ... ok
+test_scale_and_mean (test592.Check) ... ok
+test_windows (test592.Check) ... ok
+test_cold_donors (__main__.Joint) ... ok
+test_identical (__main__.Joint) ... ok
+test_ordered (__main__.Joint) ... ok
+test_permutation (__main__.Joint) ... ok
+test_support (__main__.Joint) ... ok
+test_triple (__main__.Joint) ... ok
+test_break (test602.Odds) ... ok
+test_flags (test602.Odds) ... ok
+test_identity (test602.Odds) ... ok
+test_integer (test602.Odds) ... ok
+test_peers (test602.Odds) ... ok
+test_solve (test602.Odds) ... ok
+test_table (test602.Odds) ... ok
+test_transfer (test602.Odds) ... ok
+test_alignment (test601.Repeat) ... ok
+test_half (test601.Repeat) ... ok
+test_identity (test601.Repeat) ... ok
+test_mirror (test601.Repeat) ... ok
+test_prefix (test601.Repeat) ... ok
+test_support (test601.Repeat) ... ok
+test_zeros (test601.Repeat) ... ok
+test_actual_ratio (test603.Severity) ... ok
+test_bound (test603.Severity) ... ok
+test_inclusion (test603.Severity) ... ok
+test_severity (test603.Severity) ... ok
+test_unseen (test603.Severity) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.297s
+
+OK
+integral absolute errors 3.552713678800501e-15 5.570544026056723e-14
+integral absolute errors 8.326672684688674e-16 6.6058269965196814e-15
+integral absolute errors 2.220446049250313e-16 4.440892098500626e-16

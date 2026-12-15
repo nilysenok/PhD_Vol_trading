@@ -1,0 +1,6 @@
+4b6dff6df3cbfb91cfffc2399b1bcf2502b8a73030c69721e456e70deb55a255  ../early_605/inputs.csv.gz
+d21bf3999b3bf1016546dec6ff362bca6db54deb7c81788e40a68f74c92f47c7  ../early_605/past.csv.gz
+85ceac5818dedfb4b3c9a2bf2922ff871a8a7a20be35cfddcd2e40adbfca9cfd  ../early_605/middle.csv.gz
+4b6dff6df3cbfb91cfffc2399b1bcf2502b8a73030c69721e456e70deb55a255  ../early_607/inputs.csv.gz
+d21bf3999b3bf1016546dec6ff362bca6db54deb7c81788e40a68f74c92f47c7  ../early_607/past.csv.gz
+85ceac5818dedfb4b3c9a2bf2922ff871a8a7a20be35cfddcd2e40adbfca9cfd  ../early_607/middle.csv.gz

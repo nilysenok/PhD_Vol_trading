@@ -1,0 +1,55 @@
+freeze607.csv I
+rule       IA  IP  IQ  IC  ID  IZ  IE  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+freeze607.csv M
+rule       MA  MP  MQ  MC  MD  MZ  ME  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+freeze607.csv B
+rule       BA  BP  BQ  BC  BD  BZ  BE  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+ledger.csv I
+rule       IA  IP  IQ  IC  ID  IZ  IE  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+ledger.csv M
+rule       MA  MP  MQ  MC  MD  MZ  ME  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+ledger.csv B
+rule       BA  BP  BQ  BC  BD  BZ  BE  B  XP
+branch h                                    
+T2019  1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+full   1    0   0   0   0   0   0   0  0   0
+       5    0   0   0   0   0   0   0  0   0
+       22   0   0   0   0   0   0   0  0   0
+PASS
