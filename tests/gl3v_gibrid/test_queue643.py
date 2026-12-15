@@ -108,13 +108,16 @@ def test_constants():
 
 
 def test_size_identity():
-    y = np.array([[1.,2.,3.]])
-    j = np.array([[[1],[0],[2]]])
-    b = np.full_like(y,.25)
-    pred = dict(XP=np.ones_like(y),FC=np.ones_like(y),FR=np.ones_like(y)/1.25)
-    row = proj.diagnostic(j,y,pred,'FR',(0,b,np.ones(3)))
+    y = np.ones((1,17))
+    y[0,:3] = [1.,2.,3.]
+    j = np.zeros((1,17,1),int)
+    j[0,:3,0] = [1,0,2]
+    b = np.zeros_like(y)
+    b[0,:3] = .25
+    pred = dict(XP=np.ones_like(y),FC=np.ones_like(y),FR=np.ones_like(y)/(1.+b))
+    row = proj.diagnostic(j,y,pred,'FR',(0,b,np.ones(17)))
     assert row['size']==pytest.approx(row['hit'])
-    assert row['rest']==pytest.approx((2*np.log1p(.25)-1.25)/3.)
+    assert row['rest']==pytest.approx((2*np.log1p(.25)-1.25)/17.)
 
 
 def test_branch():

@@ -111,7 +111,7 @@ def branch(tag,yr,panel,axis,raw,data,out,buffer,extra):
         for h in f.H:
             key = dict(branch=tag,block=str(b),h=h)
             base = data[tag,h,str(b)]
-            forecasts,prob,params,changes = g.apply(train_clock,archive[h],cut,features,base,h)
+            forecasts,prob,params,updates = g.apply(train_clock,archive[h],cut,features,base,h)
             for item in params:
                 item['ticker'] = names[item.pop('index')]
             hashes = {r:pack(buffer,m) for r,m in forecasts.items()}
@@ -128,7 +128,7 @@ def branch(tag,yr,panel,axis,raw,data,out,buffer,extra):
             y,tp = p.labels(sub,days,names,h)
             events = g.outcomes(clock,days,tp,h)
             for rule in g.MODELS:
-                out['effects'].append(dict(**key,rule=rule,**g.diagnostic(events,y,forecasts,rule,changes[rule])))
+                out['effects'].append(dict(**key,rule=rule,**g.diagnostic(events,y,forecasts,rule,updates[rule])))
             evaluate(names,days,str(b)==str(yr),y,forecasts,side,hashes,points)
             points['gains'] = [dict(parent=b0,**row) for a,b0 in g.PAIRS
                                for row in f.gains(days,tp,y,forecasts,[(a,b0)])]
