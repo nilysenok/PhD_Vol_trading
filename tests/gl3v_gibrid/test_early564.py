@@ -23,7 +23,7 @@ def admission(n):
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n in (570,571,579):
+    if n in (570,571,579,580):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -242,3 +242,23 @@ def test_decision579():
     assert h.groupby(['cut','k']).eligible.sum().tolist()==[3347]*3+[11286]*3
     assert a[['b5','b6','b7','b8']].min().min()>0.
     assert (a.b9==.5*((a.b6-a.b5)+(a.b8-a.b7))).all()
+
+
+def test_decision580():
+    result = admission(580)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    d = read(580,'diagnostics')
+    g = d.sign.gt(0.).groupby([d.h,d.k,d.branch]).sum()
+    assert g.groupby(level=0).min().lt(9).all()
+    pd.testing.assert_frame_equal(read(580,'COEF'),read(579,'COEF'),check_exact=True)
+    t = read(580,'interaction')
+    assert list(t.active)==[3434,3927] and list(t.n)==[3910,3944]
+    assert t.identity_max.lt(1.e-13).all()
+    v = read(580,'validation').merge(read(580,'unbounded'),on=KEYS)
+    a = v[v.block.isin(['2016','2018'])&v.h.eq(22)]
+    for _,b in a.groupby('branch'):
+        assert b.diagonal.nunique()==b.loss.nunique()==1
+    w = a.pivot(index='block',columns='k',values='model')
+    delta = (a.diagonal+a.loss).groupby(a.block).first()-w[5]-w[22]
+    np.testing.assert_allclose(delta,t.cross,atol=1.e-13,rtol=0.)
