@@ -1,0 +1,104 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_flow[2016] ________________________________
+
+yr = 2016
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        panel.loc[panel.ticker.eq('T08')&panel.date.isin(d[191::9]),'rv']=50.
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue722.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen722.py:77: in branch
+    np.testing.assert_array_equal(check,current[[0,-1]])
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([[[-2.01441606e-02,  7.45993127e-01, -5.44264291e-01,
+          3.56609991e-01, -2.6560...     -1.00077457e-01, -1.00077457e-01,  0.00000000e+00,
+          0.00000000e+00,  0.00000000e+00,  0.00000000e+00]]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 39 / 612 (6.37%)
+E           Max absolute difference among violations: 3.33066907e-16
+E           Max relative difference among violations: 1.74428739e-14
+E            ACTUAL: array([[[-2.014416e-02,  7.459931e-01, -5.442643e-01,  3.566100e-01,
+E                    -2.656077e-01,  1.559531e-01,  1.179066e-02, -1.112052e-02,
+E                    -4.638864e-02, -3.528632e-02,  1.569518e-01,  1.140013e-01,...
+E            DESIRED: array([[[-2.014416e-02,  7.459931e-01, -5.442643e-01,  3.566100e-01,
+E                    -2.656077e-01,  1.559531e-01,  1.179066e-02, -1.112052e-02,
+E                    -4.638864e-02, -3.528632e-02,  1.569518e-01,  1.140013e-01,...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+_______________________________ test_flow[2018] ________________________________
+
+yr = 2018
+
+    @pytest.mark.parametrize('yr',[2016,2018])
+    def test_flow(yr):
+        names,panel,d=fixture(yr)
+        panel.loc[panel.ticker.eq('T08')&panel.date.isin(d[191::9]),'rv']=50.
+        rng=np.random.default_rng(23)
+        tag='full' if yr==2016 else 'T2019'
+        data={}
+        for b in run.blocks(yr):
+            days=(d>=np.datetime64(b.start_time,'D'))&(d<=np.datetime64(b.end_time,'D'))
+            for h in run.prev.H:
+                data[tag,h,str(b)]={r:np.exp(.2*rng.normal(size=(sum(days),17))) for r in proj.PARENTS}
+        out=run.outputs()
+>       run.branch(tag,yr,panel,data,out,io.BytesIO(),True)
+
+tests/gl3v_gibrid/test_queue722.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/gibrid/screen722.py:77: in branch
+    np.testing.assert_array_equal(check,current[[0,-1]])
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([[[-2.01441606e-02,  7.45993127e-01, -5.44264291e-01,
+          3.56609991e-01, -2.6560...     -1.00077457e-01, -1.00077457e-01,  0.00000000e+00,
+          0.00000000e+00,  0.00000000e+00,  0.00000000e+00]]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 39 / 612 (6.37%)
+E           Max absolute difference among violations: 3.33066907e-16
+E           Max relative difference among violations: 1.74428739e-14
+E            ACTUAL: array([[[-2.014416e-02,  7.459931e-01, -5.442643e-01,  3.566100e-01,
+E                    -2.656077e-01,  1.559531e-01,  1.179066e-02, -1.112052e-02,
+E                    -4.638864e-02, -3.528632e-02,  1.569518e-01,  1.140013e-01,...
+E            DESIRED: array([[[-2.014416e-02,  7.459931e-01, -5.442643e-01,  3.566100e-01,
+E                    -2.656077e-01,  1.559531e-01,  1.179066e-02, -1.112052e-02,
+E                    -4.638864e-02, -3.528632e-02,  1.569518e-01,  1.140013e-01,...
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue722.py::test_flow[2016] - AssertionError: 
+FAILED tests/gl3v_gibrid/test_queue722.py::test_flow[2018] - AssertionError: 
+2 failed, 4 passed in 1.07s
