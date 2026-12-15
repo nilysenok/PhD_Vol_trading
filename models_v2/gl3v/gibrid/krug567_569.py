@@ -16,7 +16,8 @@ adjust = partial(runner.adjust,spec=spec)
 
 
 def preflight():
-    runner.preflight()
+    from . import reentry568
+    reentry568.preflight()
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_block567.py'],check=True)
 
 
