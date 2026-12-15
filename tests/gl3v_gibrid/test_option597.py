@@ -110,3 +110,11 @@ def test_gain():
         assert row['gain']==pytest.approx((y*(1.-1./1.2)-np.log(1.2)).mean())
         assert row['gain']==pytest.approx(row['pos']+row['neg'])
         assert row['false_up']==34 and row['up']==51 and row['cost']<0
+
+
+def test_output_labels():
+    n = np.ones((5,17))
+    d = np.arange(5).astype('datetime64[D]')
+    out = dict(groups=[],ledger=[])
+    r.evaluate(list(range(17)),d,True,n,{k:n for k in f.RULES},n,dict.fromkeys(f.RULES,'sha'),out)
+    assert tuple(row['rule'] for row in out['ledger'])==f.RULES

@@ -6,9 +6,25 @@ import sys
 import numpy as np
 import pandas as pd
 from . import pair591 as p, option597 as f
-from .screen591 import evaluate,source,ROOT,N,guard
+from .screen591 import metrics,source,ROOT,N,guard
 
 DIR = ROOT/'early_597'
+
+
+def evaluate(names,axis,year,y,forecasts,t,hashes,out):
+    base = metrics(y,forecasts['B'])[0]
+    ok = y>0.
+    for rule,v in forecasts.items():
+        q,values = metrics(y,v)
+        out['ledger'].append(dict(rule=rule,**values,days=len(axis),sha256=hashes[rule]))
+        if year:
+            delta = (q-base)/(N*ok.sum(axis=0))
+            month = axis.astype('datetime64[M]').astype(str)
+            for label,keys in [('ticker',np.asarray(names)),('month',month[:,None]),('t',t)]:
+                for key in np.unique(keys):
+                    sel = ok&(keys==key)
+                    if sel.any():
+                        out['groups'].append(dict(rule=rule,axis=label,key=key,n=sel.sum(),dq=delta[sel].sum()))
 
 
 def branch(tag,yr,buffer,all_rows):
