@@ -1,0 +1,2 @@
+PASS all early DECISION589 values, 0/9 gate and1296+648 nonduplicated counter semantics
+PASS all numerical589 ANALIZ claims, initial/max distinction, exact positive counts, gates and source-invariant transfer limitations

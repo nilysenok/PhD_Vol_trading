@@ -1,0 +1,36 @@
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  full_active_m  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive  T2019_active_m
+ 1  5   False        False              0           True              17               2             13              2         False               0            True               17                0              11               0
+ 1 22   False        False              0           True              17               1              6              1         False               0            True               17                1               5               1
+ 1 63   False        False              0           True              17               0             17              0         False               0            True               17                0              17               0
+ 5  5   False        False              0          False              17               1              9              1         False               0           False               17                2              10               2
+ 5 22   False        False              0          False              17               2             12              2         False               0           False               17                4              13               4
+ 5 63   False        False              0          False              17               0             16              0         False               0           False               17                0              16               0
+22  5   False        False              0          False              17               4             13              4          True               0           False               17                3              10               3
+22 22   False        False              0          False              17               1              8              1         False               0           False               17                0               7               0
+22 63   False        False              0          False              17               0              5              0         False               0           False               17                0               8               0
+PASS validation 162 4.440892098500626e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare589.py", line 88, in <module>
+    compare('diagnostics',['branch','h','ticker','k'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare589.py", line 57, in compare
+    np.testing.assert_allclose(x,y,rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 306 / 306 (100%)
+Max absolute difference among violations: 0.66874447
+Max relative difference among violations: 0.93125725
+ ACTUAL: array([0.175329, 0.175329, 0.188147, 0.162447, 0.162447, 0.168638,
+       0.16043 , 0.16043 , 0.165237, 0.211039, 0.211039, 0.211039,
+       0.159082, 0.159082, 0.164279, 0.157844, 0.157844, 0.156459,...
+ DESIRED: array([0.374116, 0.332673, 0.438595, 0.212066, 0.228631, 0.261225,
+       0.181442, 0.218541, 0.321614, 0.260071, 0.381101, 0.575189,
+       0.206621, 0.220826, 0.358437, 0.270885, 0.229483, 0.17446 ,...

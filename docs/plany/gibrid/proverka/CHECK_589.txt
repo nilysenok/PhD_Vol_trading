@@ -1,0 +1,244 @@
+Independent K592 / 589. Initial diagnostic interpretation stop preserved. Final numerical PASS, scientific admission0/9.
+
+
+===== CHECK_TEST_589_INITIAL.txt =====
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.659s
+
+OK
+
+===== CHECK_SOURCE_TEST_589_INITIAL.txt =====
+.........................                                                [100%]
+25 passed in 0.84s
+
+===== CHECK_EARLY_589_INITIAL.txt =====
+EARLY589 full 2015Q1
+EARLY589 full 2015Q2
+EARLY589 full 2015Q3
+EARLY589 full 2015Q4
+EARLY589 full 2016
+EARLY589 T2019 2015Q1
+EARLY589 T2019 2015Q2
+EARLY589 T2019 2015Q3
+EARLY589 T2019 2015Q4
+EARLY589 T2019 2016Q1
+EARLY589 T2019 2016Q2
+EARLY589 T2019 2016Q3
+EARLY589 T2019 2016Q4
+EARLY589 T2019 2017Q1
+EARLY589 T2019 2017Q2
+EARLY589 T2019 2017Q3
+EARLY589 T2019 2017Q4
+EARLY589 T2019 2018
+PASS independent early589; two-prefix personal features exact; no evaluation reads
+
+===== CHECK_COMPARE_EARLY_589_INITIAL.txt =====
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  full_active_m  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive  T2019_active_m
+ 1  5   False        False              0           True              17               2             13              2         False               0            True               17                0              11               0
+ 1 22   False        False              0           True              17               1              6              1         False               0            True               17                1               5               1
+ 1 63   False        False              0           True              17               0             17              0         False               0            True               17                0              17               0
+ 5  5   False        False              0          False              17               1              9              1         False               0           False               17                2              10               2
+ 5 22   False        False              0          False              17               2             12              2         False               0           False               17                4              13               4
+ 5 63   False        False              0          False              17               0             16              0         False               0           False               17                0              16               0
+22  5   False        False              0          False              17               4             13              4          True               0           False               17                3              10               3
+22 22   False        False              0          False              17               1              8              1         False               0           False               17                0               7               0
+22 63   False        False              0          False              17               0              5              0         False               0           False               17                0               8               0
+PASS validation 162 4.440892098500626e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare589.py", line 88, in <module>
+    compare('diagnostics',['branch','h','ticker','k'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare589.py", line 57, in compare
+    np.testing.assert_allclose(x,y,rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 306 / 306 (100%)
+Max absolute difference among violations: 0.66874447
+Max relative difference among violations: 0.93125725
+ ACTUAL: array([0.175329, 0.175329, 0.188147, 0.162447, 0.162447, 0.168638,
+       0.16043 , 0.16043 , 0.165237, 0.211039, 0.211039, 0.211039,
+       0.159082, 0.159082, 0.164279, 0.157844, 0.157844, 0.156459,...
+ DESIRED: array([0.374116, 0.332673, 0.438595, 0.212066, 0.228631, 0.261225,
+       0.181442, 0.218541, 0.321614, 0.260071, 0.381101, 0.575189,
+       0.206621, 0.220826, 0.358437, 0.270885, 0.229483, 0.17446 ,...
+
+===== CHECK_MAXIMA_589_INITIAL.txt =====
+PASS source max_p reconstructed independently 306 rows; original post-trust max kept in own auxiliary column and initial file
+
+===== CHECK_COMPARE_EARLY_589_REPEAT.txt =====
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  full_active_m  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive  T2019_active_m
+ 1  5   False        False              0           True              17               2             13              2         False               0            True               17                0              11               0
+ 1 22   False        False              0           True              17               1              6              1         False               0            True               17                1               5               1
+ 1 63   False        False              0           True              17               0             17              0         False               0            True               17                0              17               0
+ 5  5   False        False              0          False              17               1              9              1         False               0           False               17                2              10               2
+ 5 22   False        False              0          False              17               2             12              2         False               0           False               17                4              13               4
+ 5 63   False        False              0          False              17               0             16              0         False               0           False               17                0              16               0
+22  5   False        False              0          False              17               4             13              4          True               0           False               17                3              10               3
+22 22   False        False              0          False              17               1              8              1         False               0           False               17                0               7               0
+22 63   False        False              0          False              17               0              5              0         False               0           False               17                0               8               0
+PASS validation 162 4.440892098500626e-16
+PASS unbounded 162 2.220446049250313e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 306 6.661338147750939e-16
+PASS transfer 162 1.1102230246251565e-16
+PASS support 306 0
+PASS CROSS972 inclusive diagonal324, only648 additional
+PASS BAND 3978 rows all counts/exact maturity and interval endpoints
+PASS BITS 34
+PASS criteria 0 of 9
+COEF 5967 13 max component 1.1102230246251565e-15 strict exceedances 0 own max residual 0.0
+
+===== CHECK_PREFIX_589_INITIAL.txt =====
+PREFIX589 2016 2016-01-04 51
+PREFIX589 2016 2016-11-30 68
+PREFIX589 2016 2016-12-23 85
+PREFIX589 2016 2016-12-29 102
+PREFIX589 2018 2018-01-03 153
+PREFIX589 2018 2018-11-29 170
+PREFIX589 2018 2018-12-24 187
+PREFIX589 2018 2018-12-28 204
+PASS all204 endpoints, S01 and17 A558 axes filtered physically before each query
+
+===== CHECK_CAUSALITY_589_INITIAL.txt =====
+PASS589 source and trust mature-only 2016-01-01 deletion and mutation exact
+PASS589 source and trust mature-only 2018-01-01 deletion and mutation exact
+
+===== CHECK_DECISION_589_INITIAL.txt =====
+PASS all early DECISION589 values, 0/9 gate and1296+648 nonduplicated counter semantics
+
+===== CHECK_589_INITIAL.txt =====
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent589 full 1 0 excesses
+independent589 full 5 0 excesses
+independent589 full 22 0 excesses
+independent589 T2019 1 0 excesses
+independent589 T2019 5 0 excesses
+independent589 T2019 22 0 excesses
+independent589 extended 1 0 excesses
+independent589 extended 5 0 excesses
+independent589 extended 22 0 excesses
+PASS 589 full 1
+PASS 589 T2019 1
+PASS 589 extended 1
+PASS 589 full 5
+PASS 589 T2019 5
+PASS 589 extended 5
+PASS 589 full 22
+PASS 589 T2019 22
+PASS 589 extended 22
+589 36 registered metrics; 18 opening rows: PASS
+589 12784731 comparisons; max 2.040034807748725e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+589 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+589 h1 RMSE compared with all3 original108 rows on identical keys PASS
+589 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+589 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+589 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS independent589 all forecasts/statistics/CHANNELS
+
+===== CHECK_PARAMETERS_589_INITIAL.txt =====
+PARAMETERS589 2015-01-01 459
+PARAMETERS589 2015-04-01 918
+PARAMETERS589 2015-07-01 1377
+PARAMETERS589 2015-10-01 1836
+PARAMETERS589 2016-01-01 2295
+PARAMETERS589 2016-04-01 2754
+PARAMETERS589 2016-07-01 3213
+PARAMETERS589 2016-10-01 3672
+PARAMETERS589 2017-01-01 4131
+PARAMETERS589 2017-04-01 4590
+PARAMETERS589 2017-07-01 5049
+PARAMETERS589 2017-10-01 5508
+PARAMETERS589 2018-01-01 5967
+PARAMETERS589 2018-04-01 6426
+PARAMETERS589 2018-07-01 6885
+PARAMETERS589 2018-10-01 7344
+PARAMETERS589 2019-01-01 7803
+PARAMETERS589 2019-04-01 8262
+PARAMETERS589 2019-07-01 8721
+PARAMETERS589 2019-10-01 9180
+PARAMETERS589 2020-01-01 9639
+PARAMETERS589 2020-04-01 10098
+PARAMETERS589 2020-07-01 10557
+PARAMETERS589 2020-10-01 11016
+PARAMETERS589 2021-01-01 11475
+PARAMETERS589 2021-04-01 11934
+PARAMETERS589 2021-07-01 12393
+PARAMETERS589 2021-10-01 12852
+PARAMETERS589 2022-01-01 13311
+PARAMETERS589 2022-04-01 13770
+PARAMETERS589 2022-07-01 14229
+PARAMETERS589 2022-10-01 14688
+PARAMETERS589 2023-01-01 15147
+PARAMETERS589 2023-04-01 15606
+PARAMETERS589 2023-07-01 16065
+PARAMETERS589 2023-10-01 16524
+PARAMETERS589 2024-01-01 16983
+PARAMETERS589 2024-04-01 17442
+PARAMETERS589 2024-07-01 17901
+PARAMETERS589 2024-10-01 18360
+PARAMETERS589 2025-01-01 18819
+PARAMETERS589 2025-04-01 19278
+PARAMETERS589 2025-07-01 19737
+PARAMETERS589 2025-10-01 20196
+PARAMETERS589 2026-01-01 20655
+PASS all support/counts/positive multipliers/shared V 20655 active 20655 maxdiff 4.440892098500626e-15
+PENDING final frozen COEF file; 45 independent model checks above completed
+
+===== CHECK_COEF_589_FINAL.txt =====
+COEF 20655 45 max component 4.440892098500626e-15 strict exceedances 0 own max residual 0.0
+
+===== CHECK_BAND_BITS_589_INITIAL.txt =====
+PASS BAND589 13770 rows45cuts, all counts exact, max 0.0 no exceedance
+PASS85 exact source bit SHA and personal query counts
+
+===== CHECK_DEEP_589_INITIAL.txt =====
+{"round": 589, "status": "PASS", "summaries": 18, "groups": 1704, "joint": 0, "scalar_comparisons": 13956, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+589 H588_P22 1668 rows 5004 cells max 0.0
+PASS54 dividendpartition rows and sums, fixed original weights; no new forecast
+
+===== CHECK_D0_589_INITIAL.txt =====
+DONE H589_P5 1 full 193 0.0194
+DONE H589_P5 1 full_bez2022 0 0.0001
+DONE H589_P5 5 full 806 0.0807
+DONE H589_P5 5 full_bez2022 0 0.0001
+DONE H589_P5 22 full 877 0.0878
+DONE H589_P5 22 full_bez2022 637 0.0638
+DONE H589_P22 1 full 193 0.0194
+DONE H589_P22 1 full_bez2022 0 0.0001
+DONE H589_P22 5 full 806 0.0807
+DONE H589_P22 5 full_bez2022 0 0.0001
+DONE H589_P22 22 full 884 0.0885
+DONE H589_P22 22 full_bez2022 682 0.0683
+DONE H589_P63 1 full 192 0.0193
+DONE H589_P63 1 full_bez2022 0 0.0001
+DONE H589_P63 5 full 806 0.0807
+DONE H589_P63 5 full_bez2022 0 0.0001
+DONE H589_P63 22 full 874 0.0875
+DONE H589_P63 22 full_bez2022 641 0.0642
+Independent D0 calculation complete
+PASS 589 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling
+
+===== CHECK_OTCHET_589_INITIAL.txt =====
+PASS all early DECISION589 values, 0/9 gate and1296+648 nonduplicated counter semantics
+PASS all numerical589 ANALIZ claims, initial/max distinction, exact positive counts, gates and source-invariant transfer limitations
+
+===== CHECK_OTCHET_589_TABLES_INITIAL.txt =====
+PASS589report27target/fact/delta/status rows, 45 p/Holm cells;central filtered36attempts/18openings identical to local;other-circle results not opened

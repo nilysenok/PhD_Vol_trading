@@ -1,0 +1,2 @@
+PASS BAND589 13770 rows45cuts, all counts exact, max 0.0 no exceedance
+PASS85 exact source bit SHA and personal query counts

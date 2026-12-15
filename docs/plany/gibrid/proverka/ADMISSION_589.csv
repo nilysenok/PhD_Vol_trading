@@ -1,0 +1,10 @@
+h,k,passed,full_annual,full_quarters,full_personal,full_changed_v,full_changed_t,full_positive,full_active_m,T2019_annual,T2019_quarters,T2019_personal,T2019_changed_v,T2019_changed_t,T2019_positive,T2019_active_m
+1,5,False,False,0,True,17,2,13,2,False,0,True,17,0,11,0
+1,22,False,False,0,True,17,1,6,1,False,0,True,17,1,5,1
+1,63,False,False,0,True,17,0,17,0,False,0,True,17,0,17,0
+5,5,False,False,0,False,17,1,9,1,False,0,False,17,2,10,2
+5,22,False,False,0,False,17,2,12,2,False,0,False,17,4,13,4
+5,63,False,False,0,False,17,0,16,0,False,0,False,17,0,16,0
+22,5,False,False,0,False,17,4,13,4,True,0,False,17,3,10,3
+22,22,False,False,0,False,17,1,8,1,False,0,False,17,0,7,0
+22,63,False,False,0,False,17,0,5,0,False,0,False,17,0,8,0
