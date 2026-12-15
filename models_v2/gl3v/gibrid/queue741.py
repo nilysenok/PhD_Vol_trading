@@ -82,7 +82,7 @@ def measure(hist,cut,x,ready,par,key,out):
     assert np.array_equal(a[:,6:46],a[first[ix],6:46])
     old,new,mass=g.project(w,i,a,x)
     last=str(v.max())
-    assert par.last.eq(last).all() and par.training_days.eq(t).all() and par.n.eq(len(w)).all()
+    assert par['last'].eq(last).all() and par.training_days.eq(t).all() and par.n.eq(len(w)).all()
     assert t>=22 and (mass>0).all()
     root=np.sqrt(w[:,None])
     C=old[:,:42]*root
@@ -126,7 +126,7 @@ def measure(hist,cut,x,ready,par,key,out):
         raise ArithmeticError('rank of common innovations')
     out['pairs'].extend(dict(**key,**p) for p in pairs(z,now,weights))
     summary.update(T=t,n=len(w),names=(mass>0).sum(),last=last,active=1,c=c,r=r,bound=bound,
-                   zero=zero,rcommon=shared,reconstruction=reconstruction,stable=stable(vals),
+                   zero=zero,rcommon=shared,reconstruction=reconstruction,stable=int(stable(vals)),
                    zrank=zrank,spread=np.ptp(abs(par.theta.to_numpy())))
     for kind,values in spec.items():
         out['spectrum'].extend(dict(**key,kind=kind,j=j,value=y) for j,y in enumerate(values,1))
