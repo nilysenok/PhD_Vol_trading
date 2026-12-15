@@ -1,0 +1,16 @@
+{
+  "status": "OWN_R21_II_FROZEN",
+  "documents": 122,
+  "calls": 289,
+  "matched_lines": 185,
+  "eligible_lines": 3157,
+  "nested": 53,
+  "source_text_exposed": false,
+  "argument_values_exposed": false,
+  "source_bytes_saved": false,
+  "method_comparison": false,
+  "identity_claims": false,
+  "R20_F_changed": false,
+  "forecast_openings": 0,
+  "loss_openings": 0
+}

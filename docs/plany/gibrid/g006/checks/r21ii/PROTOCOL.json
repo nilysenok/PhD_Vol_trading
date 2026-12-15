@@ -1,0 +1,36 @@
+{
+  "status": "PASS_R21_II_POSITIVE_PROJECTION_ONLY",
+  "documents": 122,
+  "indexed_lines": 3789,
+  "eligible_lines": 3157,
+  "matched_lines": 185,
+  "calls": 289,
+  "nested_calls": 53,
+  "profile": {
+    "group_document_counts": [
+      68,
+      44,
+      23
+    ],
+    "intersection_masks": {
+      "0": 42,
+      "1": 28,
+      "2": 3,
+      "3": 26,
+      "4": 3,
+      "5": 5,
+      "6": 6,
+      "7": 9
+    },
+    "other_operation_documents": 4
+  },
+  "text_exposed": false,
+  "source_bytes_saved": false,
+  "argument_values_exported": false,
+  "author_outputs_read_before_freeze": false,
+  "R20_F_identifiers_unchanged": 1053,
+  "semantic_equivalence_checked": false,
+  "new_forecasts": 0,
+  "new_losses": 0,
+  "first_stops": []
+}

@@ -1,0 +1,19 @@
+{
+  "r21i": {
+    "freeze_sha256": "00ca6ac8bad6c4f0c53f077c327d700e75fe81d9d1ee66be76efd813e2040ebd",
+    "files": {
+      "LINES.csv.gz": "53034dfc2a7e0afd9213a5a56645f51e961761d644f61e16552bdc7141d19843",
+      "DOCUMENTS.csv.gz": "1047519f168b977da8c3a059cc2cd61215e077c838a989e6ca61fab95b6a8915",
+      "R20_F_LIMITS.csv.gz": "7ca338a48d0742b236fb1d6e0598400a48f42c15d7c9cf1b80e78f18a340b5f9",
+      "PROTOCOL.json": "b1907e7877e067e1fa3b2d46b8407392827ce6effd044765eb83f1b62bdea574"
+    }
+  },
+  "r20e": {
+    "freeze_sha256": "1fe2ca47a051cd48b94668b3a1bce8f01819b1c59ffdaf85247b5fdaa3647016",
+    "files": {
+      "R20_E_REFERENCES.json": "c4d1d34880464a7e02712dc873c541d8d2c1980188420bd88959b790b82f9705",
+      "R20_E_IDENTIFIERS.json": "efb57b3fdd3833596518b8f0039c1e1e4a6672bec1e0c2913e6bfd4e39407302",
+      "R20_E_PROTOCOL.json": "f8d9892a49a2da8b0705c6c1e4bff6bcb29ceb424c2996c8e07f9bcad575b3c7"
+    }
+  }
+}

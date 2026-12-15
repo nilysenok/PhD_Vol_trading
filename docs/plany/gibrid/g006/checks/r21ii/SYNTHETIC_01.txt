@@ -1,0 +1,25 @@
+test_allowed_years_not_guessed (test_operations.Tests) ... ok
+test_argument_not_exported (test_operations.Tests) ... ok
+test_case_sensitive (test_operations.Tests) ... ok
+test_crlf (test_operations.Tests) ... ok
+test_denylist (test_operations.Tests) ... ok
+test_empty (test_operations.Tests) ... ok
+test_incomplete_coverage (test_operations.Tests) ... ok
+test_line_sha_mask_mismatch (test_operations.Tests) ... ok
+test_literal_names (test_operations.Tests) ... ok
+test_missing_closing (test_operations.Tests) ... ok
+test_nested (test_operations.Tests) ... ok
+test_nonaccepted_outer_not_counted (test_operations.Tests) ... ok
+test_one_line_only (test_operations.Tests) ... ok
+test_outcome_bits (test_operations.Tests) ... ok
+test_profile (test_operations.Tests) ... ok
+test_quotes_not_interpreted (test_operations.Tests) ... ok
+test_sha_and_coordinates_before_decode (test_operations.Tests) ... ok
+test_summary_unique_order (test_operations.Tests) ... ok
+test_unicode_bytes (test_operations.Tests) ... ok
+test_zero_document (test_operations.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK
