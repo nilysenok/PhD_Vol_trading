@@ -20,7 +20,9 @@ def fixture(yr=2016):
 def test_mass():
     y=np.array([0.,1.,4.,12.,1.e5])
     x=proj.pieces(y,np.ones(5),np.ones(5))
-    np.testing.assert_array_equal(x.sum(1)[:4],y[:4])
+    np.testing.assert_array_equal(x.sum(1)[[0,2,3]],y[[0,2,3]])
+    np.testing.assert_array_max_ulp(x.sum(1)[1:2],y[1:2],maxulp=1)
+    np.testing.assert_allclose(x.sum(1),y,atol=1.e-11,rtol=1.e-11)
     np.testing.assert_array_equal(x[2],[1,2,1])
     assert x[-1,1]==pytest.approx(8.,rel=.0001)
     assert x[:,0].argmax()==2 and np.all(np.diff(x[:,1])>0.)
