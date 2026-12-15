@@ -51,7 +51,7 @@ def votes(x):
 def synthetic():
     freq=Counter()
     for z in range(1<<16):
-        a,b=(z&255).bit_count(),(z>>8).bit_count()
+        a,b=bin(z&255).count('1'),bin(z>>8).count('1')
         freq[a,b]+=1
     summary,cells=[],[]
     for design in ('fixed','visible','hidden'):
