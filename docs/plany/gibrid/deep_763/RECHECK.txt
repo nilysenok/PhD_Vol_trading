@@ -1,0 +1,21 @@
+.....                                                                    [100%]
+5 passed in 0.80s
+full a6f1db1cf04341eac0da10ff2bdfe82c4fc651787a7864eb88075559b860c8e6
+T2019 740200a9a893a2c838cc9192b7039d63652dfc9c7777f27c92143fd5ade8e400
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/cache763.py", line 54, in <module>
+    freeze()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/cache763.py", line 49, in freeze
+    assert np.array_equal(load(tag),x)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/cache763.py", line 28, in load
+    return check(tag,np.frombuffer(payload,dtype='<i8').reshape(-1,21))
+ValueError: cannot reshape array of size 175280 into shape (21)
+files 2 185572a3784d2ae2e3405b3de357b4f9a6baf63c0d0042109e22cca219bba3f4
+annual 136 d80ba75b19150eaebc83345f5ff808e556dce7199eaea9b278774d8361a11eff
+geometry 216 920517884238f4732134d16b4080a9bbb07f804b523af426c0f106bc32a03298
+support 324 cb15ae32681fd5a8c4ccc208f16e7092550f31d85f3cd5518db718f518d36dcc
+gate 18 c693c49ba0169c437f26f0068b3a943f610f810609291fbbe020b096c399c210
