@@ -146,3 +146,22 @@ def test_decision573():
     assert active[['b5','b6','b7','b8']].gt(0).all(axis=None)
     v = active[active.model=='V']
     assert v.b5.eq(v.b6).all() and v.b7.eq(v.b8).all() and v.b9.eq(0.).all()
+
+
+def test_decision574():
+    result = admission(574)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    c = read(574,'calibration')
+    assert len(c)==162 and not c.duplicated(KEYS).any()
+    assert c.high.between(0,c.n).all()
+    z = c[c.k!=5]
+    assert z.brier.eq(z.brier_t).all() and z.p.eq(z.q).all()
+    out = c[(c.k==5)&c.block.isin(['2016','2018'])]
+    assert len(out)==6 and out.brier.gt(out.brier_t).all()
+    p = read(574,'COEF')
+    a = p[p.active]
+    assert (a.b1+a.b2).eq(a.n).all()
+    assert a.b14.gt(0.).all() and a.b15.gt(0.).all()
+    assert a.b0.eq(0.).eq(a.model.eq('T')).all()
+    assert a.b16.eq(a.b15-a.b14).all()
