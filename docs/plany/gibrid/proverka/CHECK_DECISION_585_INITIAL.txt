@@ -1,0 +1,7 @@
+PASS decision585 2016 5 4916 0
+PASS decision585 2016 22 4916 0
+PASS decision585 2016 63 4916 8
+PASS decision585 2018 5 13484 0
+PASS decision585 2018 22 13484 0
+PASS decision585 2018 63 13484 1
+PASS all early DECISION claims and 0/9 admission

@@ -1,0 +1,227 @@
+Independent K588 / 585. Final status PASS. Initial shape failure retained.
+
+
+===== CHECK_TEST_585_INITIAL.txt =====
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.024s
+
+OK
+
+===== CHECK_EARLY_585_INITIAL.txt =====
+EARLY585 full 2015Q1
+EARLY585 full 2015Q2
+EARLY585 full 2015Q3
+EARLY585 full 2015Q4
+EARLY585 full 2016
+EARLY585 T2019 2015Q1
+EARLY585 T2019 2015Q2
+EARLY585 T2019 2015Q3
+EARLY585 T2019 2015Q4
+EARLY585 T2019 2016Q1
+EARLY585 T2019 2016Q2
+EARLY585 T2019 2016Q3
+EARLY585 T2019 2016Q4
+EARLY585 T2019 2017Q1
+EARLY585 T2019 2017Q2
+EARLY585 T2019 2017Q3
+EARLY585 T2019 2017Q4
+EARLY585 T2019 2018
+PASS independent early585; two-prefix personal features exact; no evaluation reads
+
+===== CHECK_COMPARE_EARLY_585_INITIAL.txt =====
+ h  k  passed  full_annual  full_quarters  full_personal  full_changed_v  full_changed_t  full_positive  T2019_annual  T2019_quarters  T2019_personal  T2019_changed_v  T2019_changed_t  T2019_positive
+ 1  5   False        False              0          False              17              17              6          True               0            True               17               17               6
+ 1 22   False        False              0          False              17              17              9         False               0            True               17               17               8
+ 1 63   False        False              0           True              17              15             10          True               1            True               17               17              13
+ 5  5   False        False              0          False              17              17             11         False               0           False               17               17              10
+ 5 22   False        False              0          False              17              17             11         False               0           False               17               17               7
+ 5 63   False        False              0          False              17              15             11         False               1           False               17               17               9
+22  5   False        False              0          False              17              17              9         False               0           False               17               17               9
+22 22   False        False              0          False              17              17              9         False               0           False               17               17              11
+22 63   False        False              0          False              17              15              8          True               0           False               17               17              10
+PASS validation 162 4.440892098500626e-16
+PASS unbounded 162 1.1102230246251565e-16
+PASS decomposition 30 1.1102230246251565e-16
+PASS diagnostics 306 6.106226635438361e-16
+PASS criteria 0 of 9
+COEF 5967 13 max component 1.1102230246251565e-15 strict exceedances 0 own max residual 0.0
+
+===== CHECK_PARAMETERS_EARLY_585_INITIAL.txt =====
+PARAMETERS585 2015-01-01 459
+PARAMETERS585 2015-04-01 918
+PARAMETERS585 2015-07-01 1377
+PARAMETERS585 2015-10-01 1836
+PARAMETERS585 2016-01-01 2295
+PARAMETERS585 2016-04-01 2754
+PARAMETERS585 2016-07-01 3213
+PARAMETERS585 2016-10-01 3672
+PARAMETERS585 2017-01-01 4131
+PARAMETERS585 2017-04-01 4590
+PARAMETERS585 2017-07-01 5049
+PARAMETERS585 2017-10-01 5508
+PARAMETERS585 2018-01-01 5967
+PASS all support/counts/positive multipliers/shared T,V 5967 active 5967 maxdiff 1.1102230246251565e-15
+
+===== CHECK_BITS_EARLY_585_INITIAL.txt =====
+PASS exact bits585 34 stock-prefix hashes; n personal requests, int8 C order t,x5,x22,x63, all missing −1
+
+===== CHECK_PREFIX_585_INITIAL.txt =====
+PASS physical585 2016 102 endpoint cases 68 distinct stock prefixes
+PASS physical585 2018 102 endpoint cases 68 distinct stock prefixes
+PASS all204 name/h endpoint cases, both axes physically before query
+
+===== CHECK_DECISION_585_INITIAL.txt =====
+PASS decision585 2016 5 4916 0
+PASS decision585 2016 22 4916 0
+PASS decision585 2016 63 4916 8
+PASS decision585 2018 5 13484 0
+PASS decision585 2018 22 13484 0
+PASS decision585 2018 63 13484 1
+PASS all early DECISION claims and 0/9 admission
+
+===== CHECK_585_INITIAL.txt =====
+frozen full 1
+frozen full 5
+frozen full 22
+frozen T2019 1
+frozen T2019 5
+frozen T2019 22
+frozen extended 1
+frozen extended 5
+frozen extended 22
+independent585 full 1 0 excesses
+independent585 full 5 0 excesses
+independent585 full 22 0 excesses
+independent585 T2019 1 0 excesses
+independent585 T2019 5 0 excesses
+independent585 T2019 22 0 excesses
+independent585 extended 1 0 excesses
+independent585 extended 5 0 excesses
+independent585 extended 22 0 excesses
+PASS 585 full 1
+PASS 585 T2019 1
+PASS 585 extended 1
+PASS 585 full 5
+PASS 585 T2019 5
+PASS 585 extended 5
+PASS 585 full 22
+PASS 585 T2019 22
+PASS 585 extended 22
+585 36 registered metrics; 18 opening rows: PASS
+585 12784731 comparisons; max 9.603429163007604e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+585 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+585 h1 RMSE compared with all3 original108 rows on identical keys PASS
+585 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+585 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+585 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS independent585 all forecasts/statistics/CHANNELS
+
+===== CHECK_PARAMETERS_585_INITIAL.txt =====
+PARAMETERS585 2015-01-01 459
+PARAMETERS585 2015-04-01 918
+PARAMETERS585 2015-07-01 1377
+PARAMETERS585 2015-10-01 1836
+PARAMETERS585 2016-01-01 2295
+PARAMETERS585 2016-04-01 2754
+PARAMETERS585 2016-07-01 3213
+PARAMETERS585 2016-10-01 3672
+PARAMETERS585 2017-01-01 4131
+PARAMETERS585 2017-04-01 4590
+PARAMETERS585 2017-07-01 5049
+PARAMETERS585 2017-10-01 5508
+PARAMETERS585 2018-01-01 5967
+PARAMETERS585 2018-04-01 6426
+PARAMETERS585 2018-07-01 6885
+PARAMETERS585 2018-10-01 7344
+PARAMETERS585 2019-01-01 7803
+PARAMETERS585 2019-04-01 8262
+PARAMETERS585 2019-07-01 8721
+PARAMETERS585 2019-10-01 9180
+PARAMETERS585 2020-01-01 9639
+PARAMETERS585 2020-04-01 10098
+PARAMETERS585 2020-07-01 10557
+PARAMETERS585 2020-10-01 11016
+PARAMETERS585 2021-01-01 11475
+PARAMETERS585 2021-04-01 11934
+PARAMETERS585 2021-07-01 12393
+PARAMETERS585 2021-10-01 12852
+PARAMETERS585 2022-01-01 13311
+PARAMETERS585 2022-04-01 13770
+PARAMETERS585 2022-07-01 14229
+PARAMETERS585 2022-10-01 14688
+PARAMETERS585 2023-01-01 15147
+PARAMETERS585 2023-04-01 15606
+PARAMETERS585 2023-07-01 16065
+PARAMETERS585 2023-10-01 16524
+PARAMETERS585 2024-01-01 16983
+PARAMETERS585 2024-04-01 17442
+PARAMETERS585 2024-07-01 17901
+PARAMETERS585 2024-10-01 18360
+PARAMETERS585 2025-01-01 18819
+PARAMETERS585 2025-04-01 19278
+PARAMETERS585 2025-07-01 19737
+PARAMETERS585 2025-10-01 20196
+PARAMETERS585 2026-01-01 20655
+PASS all support/counts/positive multipliers/shared T,V 20655 active 20655 maxdiff 3.108624468950438e-14
+PENDING final frozen COEF file; 45 independent model checks above completed
+
+===== CHECK_COEF_585_FINAL.txt =====
+COEF 20655 45 max component 3.108624468950438e-14 strict exceedances 0 own max residual 0.0
+
+===== CHECK_BITS_585_INITIAL.txt =====
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/bits585.py", line 12, in <module>
+    pd.testing.assert_frame_equal(a,b,check_exact=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 1242, in assert_frame_equal
+    raise_assert_detail(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 620, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame are different
+
+DataFrame shape mismatch
+[left]:  (85, 2)
+[right]: (51, 2)
+
+===== CHECK_BITS_585_FINAL.txt =====
+PASS exact bits585 85 stock-prefix hashes; n personal requests, int8 C order t,x5,x22,x63, all missing −1
+
+===== CHECK_DEEP_585_INITIAL.txt =====
+{"round": 585, "status": "PASS", "summaries": 18, "groups": 1713, "joint": 0, "scalar_comparisons": 14028, "maximum_difference": 4.440892098500626e-16, "diagnostic_openings": 0, "new_forecasts": 0}
+585 H584_P22 1668 rows 5004 cells max 0.0
+
+===== CHECK_D0_585_INITIAL.txt =====
+DONE H585_P5 1 full 215 0.0216
+DONE H585_P5 1 full_bez2022 0 0.0001
+DONE H585_P5 5 full 805 0.0806
+DONE H585_P5 5 full_bez2022 0 0.0001
+DONE H585_P5 22 full 1041 0.1042
+DONE H585_P5 22 full_bez2022 554 0.0555
+DONE H585_P22 1 full 215 0.0216
+DONE H585_P22 1 full_bez2022 0 0.0001
+DONE H585_P22 5 full 805 0.0806
+DONE H585_P22 5 full_bez2022 0 0.0001
+DONE H585_P22 22 full 1037 0.1038
+DONE H585_P22 22 full_bez2022 523 0.0524
+DONE H585_P63 1 full 212 0.0213
+DONE H585_P63 1 full_bez2022 0 0.0001
+DONE H585_P63 5 full 805 0.0806
+DONE H585_P63 5 full_bez2022 0 0.0001
+DONE H585_P63 22 full 1037 0.1038
+DONE H585_P63 22 full_bez2022 514 0.0515
+Independent D0 calculation complete
+PASS 585 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling
+
+===== CHECK_OTCHET_585_TABLES_INITIAL.txt =====
+PASS585report27target/fact/delta/status rows, 45 p/Holm cells;central filtered36attempts/18openings identical to local;other-circle results not opened
+
+===== CHECK_OTCHET_585_INITIAL.txt =====
+PASS decision585 2016 5 4916 0
+PASS decision585 2016 22 4916 0
+PASS decision585 2016 63 4916 8
+PASS decision585 2018 5 13484 0
+PASS decision585 2018 22 13484 0
+PASS decision585 2018 63 13484 1
+PASS all early DECISION claims and 0/9 admission
+PASS all numerical ANALIZ585 statements; gates, source support, named/monthly/shock contributions and final uncertainty; only descriptive inference

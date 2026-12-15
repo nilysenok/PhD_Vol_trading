@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/bits585.py", line 12, in <module>
+    pd.testing.assert_frame_equal(a,b,check_exact=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 1242, in assert_frame_equal
+    raise_assert_detail(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/_testing/asserters.py", line 620, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame are different
+
+DataFrame shape mismatch
+[left]:  (85, 2)
+[right]: (51, 2)
