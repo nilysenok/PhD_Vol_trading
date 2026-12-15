@@ -1,0 +1,1 @@
+PASS all early T equal 575 P5 cell multipliers [{'k': 5, 'systems': 663, 'maxdiff': 4.440892098500626e-16}, {'k': 22, 'systems': 663, 'maxdiff': 4.440892098500626e-16}, {'k': 63, 'systems': 663, 'maxdiff': 4.440892098500626e-16}]
