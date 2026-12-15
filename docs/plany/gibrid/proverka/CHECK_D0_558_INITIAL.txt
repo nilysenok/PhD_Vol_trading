@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/d0_558.py", line 12, in <module>
+    assert (ROOT/'proverka/CHECK_EARLY_COMPARE_558.txt').read_text().find('PASS 162')>=0
+AssertionError

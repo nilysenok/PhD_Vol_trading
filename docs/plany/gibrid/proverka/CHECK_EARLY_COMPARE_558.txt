@@ -1,0 +1,19 @@
+PASS validation + unbounded 162 max 2.220446049250313e-16
+PASS diagnostics 306 max 2.7755575615628914e-17
+PASS decomposition 30 max 1.1102230246251565e-16
+PASS scales 51 max 0.0
+PASS calibration 3 max 0.0
+PASS coefficients 5967 max 1.7763568394002505e-14
+KKT 5967 max projection 1.9095836023552692e-14 max beta 1.2212453270876722e-15 limited 1823
+Training n 34 817
+Slope constraints by model model  h
+P      1     153
+       5     441
+       22      0
+T      1     120
+       5     439
+       22      0
+V      1     228
+       5     442
+       22      0
+Name: limited, dtype: int64

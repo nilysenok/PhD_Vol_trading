@@ -1,0 +1,29 @@
+PASS all 45 cuts 20655 max 4.831690603168681e-13
+KKT 20655 max projection 4.241051954068098e-13 max beta 1.3322676295501878e-14 limited 5708
+Training n 34 2890
+Slope constraints by model model  h
+P      1      328
+       5     1453
+       22       0
+T      1      323
+       5     1616
+       22       0
+V      1      555
+       5     1433
+       22       0
+Name: limited, dtype: int64
+Exact common solutions across independent reads 43605 5967
+PASS same history for MOM 3
+PASS same history for MEAS 51
+              rows  dates  names
+period   h
+T2019    1    4284    252     17
+         5    4284    252     17
+         22   4284    252     17
+extended 1   39842   2351     17
+         5   39774   2347     17
+         22  39485   2330     17
+full     1   39400   2325     17
+         5   39400   2325     17
+         22  39400   2325     17
+PASS coverage
