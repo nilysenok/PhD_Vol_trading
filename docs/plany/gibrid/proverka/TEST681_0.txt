@@ -1,0 +1,13 @@
+test_calendar (__main__.Trials) ... ok
+test_degenerate (__main__.Trials) ... ok
+test_direct (__main__.Trials) ... ok
+test_full (__main__.Trials) ... ok
+test_future (__main__.Trials) ... ok
+test_own (__main__.Trials) ... ok
+test_partial (__main__.Trials) ... ok
+test_windows (__main__.Trials) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.187s
+
+OK

@@ -1,0 +1,48 @@
+dates681.csv: OK
+decision681.csv: OK
+errors681.csv: OK
+geo681.csv: OK
+groups681.csv: OK
+input681.csv: OK
+ledger681.csv: OK
+status681.csv: OK
+support681.csv: OK
+core681.py: OK
+score681.py: OK
+run681.py: OK
+test681.py: OK
+SCORE681_0.txt: OK
+groups mu 15432 2.2737367544323206e-13 0
+groups tau 15432 4.547473508864641e-13 0
+groups F 15432 4.547473508864641e-13 0
+groups P 15432 2.2737367544323206e-13 0
+groups U 15432 3.410605131648481e-13 0
+groups m0 15432 3.410605131648481e-13 0
+groups linear 15432 2.4702462297909733e-15 0
+groups cost 15432 3.122502256758253e-17 0
+groups gain 15432 4.346870086102683e-14 0
+groups level 15432 2.3092638912203256e-14 0
+errors n 162 0.0 0
+errors missing 162 0.0 0
+errors days 162 0.0 0
+errors winners 162 0.0 0
+errors months 162 0.0 0
+errors peak 162 1.7457010229732228e-16 0
+errors win 162 0.0 0
+errors mu 162 1.7763568394002505e-15 0
+errors tau 162 1.7763568394002505e-15 0
+errors F 162 1.7763568394002505e-15 0
+errors P 162 1.7763568394002505e-15 0
+errors U 162 8.881784197001252e-16 0
+errors m0 162 1.7763568394002505e-15 0
+errors linear 162 1.8041124150158794e-16 0
+errors cost 162 3.469446951953614e-18 0
+errors gain 162 1.734723475976807e-16 0
+errors level 162 2.255140518769849e-16 0
+decision wins 18 0.0 0
+decision outer 18 0.0 0
+decision names 18 0.0 0
+decision passed 18 0.0 0
+identical U and m0 216
+identical U and m0 216
+PASS

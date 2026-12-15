@@ -1,0 +1,32 @@
+dates681.csv: OK
+geo681.csv: OK
+input681.csv: OK
+ledger681.csv: OK
+status681.csv: OK
+support681.csv: OK
+core681.py: OK
+run681.py: OK
+test681.py: OK
+TEST681_0.txt: OK
+SUPPORT681_0.txt: OK
+support first 2754 0
+support last 2754 0
+support n 2754 0
+support low 2754 0
+support high 2754 0
+support span 2754 1.1102230246251565e-16 0
+support ready 2754 0
+support m0 2754 6.661338147750939e-16 0
+support t0 2754 2.220446049250313e-16 0
+support deltaF 2754 8.881784197001252e-16 0
+support deltaP 2754 6.661338147750939e-16 0
+support valid 2754 0
+support labels 2754 0
+support active 2754 0
+dates d 1510 0
+ledger days 162 0
+rc 0 length 11089440 sha af1c1c5b46f95a343edd52b6b39adae0d60282624354c73af88f701d33ae8d8b
+author ledger SHA before comparison PASS
+verified 162 1386180 peak [1.33226763e-15 6.66133815e-16 1.55431223e-15 1.33226763e-15
+ 2.22044605e-16 6.66133815e-16]
+PASS

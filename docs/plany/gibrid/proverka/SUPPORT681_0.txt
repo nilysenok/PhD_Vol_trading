@@ -1,0 +1,40 @@
+{'branch': 'full', 'block': '2015Q1'} 59
+{'branch': 'full', 'block': '2015Q2'} 61
+{'branch': 'full', 'block': '2015Q3'} 66
+{'branch': 'full', 'block': '2015Q4'} 64
+{'branch': 'full', 'block': '2016'} 252
+{'branch': 'T2019', 'block': '2015Q1'} 59
+{'branch': 'T2019', 'block': '2015Q2'} 61
+{'branch': 'T2019', 'block': '2015Q3'} 66
+{'branch': 'T2019', 'block': '2015Q4'} 64
+{'branch': 'T2019', 'block': '2016Q1'} 61
+{'branch': 'T2019', 'block': '2016Q2'} 61
+{'branch': 'T2019', 'block': '2016Q3'} 66
+{'branch': 'T2019', 'block': '2016Q4'} 64
+{'branch': 'T2019', 'block': '2017Q1'} 62
+{'branch': 'T2019', 'block': '2017Q2'} 61
+{'branch': 'T2019', 'block': '2017Q3'} 65
+{'branch': 'T2019', 'block': '2017Q4'} 64
+{'branch': 'T2019', 'block': '2018'} 254
+branch  signal  h 
+T2019   A       1     13
+                5     13
+                22    13
+        S       1     13
+                5     13
+                22    13
+        V       1     13
+                5     13
+                22    13
+full    A       1      5
+                5      5
+                22     5
+        S       1      5
+                5      5
+                22     5
+        V       1      5
+                5      5
+                22     5
+Name: active, dtype: int64
+ready 162 of 162 barrier True
+physical cuts 36 exact, all calendar labels checked

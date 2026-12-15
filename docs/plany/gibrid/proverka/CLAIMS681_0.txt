@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims681.py", line 2, in <module>
+    print(hashlib.sha256((P/'deep_681/ANALIZ.md').read_bytes()).hexdigest())
+NameError: name 'hashlib' is not defined
