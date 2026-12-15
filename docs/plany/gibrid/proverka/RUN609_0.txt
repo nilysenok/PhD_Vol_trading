@@ -1,0 +1,7 @@
+block {'branch': 'full', 'block': '2014Q4'}
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run609.py", line 99, in <module>
+    for _ in generate(True):pass
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run609.py", line 57, in generate
+    inputs.append(dict(**meta,day=str(s),ticker=nm,mask=mask[j,i],**row,ready=use,**dict(zip(FIELDS,info[j,i])),**dict(zip(COL,X[j,i]))))
+NameError: name 'FIELDS' is not defined

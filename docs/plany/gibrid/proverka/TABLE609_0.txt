@@ -1,0 +1,36 @@
+profiles N 1020 max 5.329070518200751e-15 fail 0
+profiles S 1020 max 1.8318679906315083e-15 fail 0
+profiles J 1020 max 9.769962616701378e-15 fail 0
+profiles aN 1020 max 5.610095721308994e-15 fail 0
+profiles aS 1020 max 2.480654570646834e-15 fail 0
+profiles aJ 1020 max 4.801714581503802e-15 fail 0
+profiles rows 1020 fields 7140 cumulative errors 0
+lags rows 1188 fields 0 cumulative errors 0
+past z 49044 max 1.1368683772161603e-13 fail 0
+past rows 49044 fields 147132 cumulative errors 0
+residual maxima 9.45529021445021e-13 9.932955672958432e-12
+norm limits 9.45529021445021e-13 9.932955672958432e-12
+params b0 1134 max 3.2304367514335297e-13 fail 0
+params b1 1134 max 3.909095269705176e-13 fail 0
+params b2 1134 max 8.50500225801909e-14 fail 0
+params rows 1134 fields 9072 cumulative errors 0
+before coefficient support 985383 97524
+counts rows 19278 fields 38556 cumulative errors 0
+gains gain 162 max 3.5115139962460518e-15 fail 0
+gains linear 162 max 6.736690198738682e-15 fail 0
+gains logpart 162 max 9.271229617358046e-15 fail 0
+gains pos 162 max 6.658736062536974e-15 fail 0
+gains neg 162 max 5.885049392251318e-15 fail 0
+gains best_s 162 max 9.885484358179708e-16 fail 0
+gains best_v 162 max 9.88602645926595e-16 fail 0
+gains cost 162 max 2.953583558285011e-15 fail 0
+gains rows 162 fields 1620 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 9.367506770274758e-16 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+ledger loss 1242 max 3.552713678800501e-15 fail 0
+ledger rmse 1242 max 9.75781955236954e-18 fail 0
+ledger mae 1242 max 1.0408340855860843e-17 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+PASS
