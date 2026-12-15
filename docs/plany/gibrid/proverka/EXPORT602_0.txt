@@ -1,0 +1,8 @@
+inputs 27846 {'branch': 'full', 'block': '2014Q4', 'day': '2014-10-01', 'ticker': 'AFLT', 'mask': 130558, 'M': 0, 'J': 1, 'W': 1, 'eM': 0, 'eJ': 1, 'eW': 0}
+past 48906 {'branch': 'full', 'block': '2014Q4', 'h': 1, 'v': '2014-10-02', 'ticker': 'AFLT', 'r': 1.052094188905373, 'q': 1.3402580901761478, 'M': 0, 'J': 1, 'W': 1}
+params 5508 {'branch': 'full', 'block': '2015Q1', 'h': 1, 'ticker': 'AFLT', 'n': 63, 'last': '2014-12-30', 'a': 0.5601883744433801, 'b': 3.595347416846523, 'psi': 1.5115151515151515, 'ready': True, 'n00': 14, 'n01': 16, 'n10': 12, 'n11': 21, 'g00': 26, 'g01': 37, 'g10': 0, 'g11': 0, 'nu0': 0.5846153846153846, 'nu1': 0.5, 'rule': 'MBR'}
+counts 5508 {'branch': 'full', 'block': '2015Q1', 'h': 1, 'ticker': 'AFLT', 'different': 59, 'active': 59, 'missing_x': 0, 'no_table': 0, 'no_group': 0, 'outside': 0, 'rule': 'MBR'}
+gains 324 {'branch': 'full', 'block': '2015Q1', 'h': 1, 'signal': 'MB', 'gain': 0.00982589445110547, 'linear': -0.06301843724796242, 'logpart': 0.07284433169906789, 'pos': 0.0336270808188799, 'neg': -0.023801186367774427, 'best_s': 0.001311073771216683, 'best_v': 0.001311073771216683, 'up': 177, 'false_up': 139, 'cost': -0.005425751148150486}
+transfer 162 {'branch': 'full', 'block': '2015Q1', 'h': 1, 'signal': 'M', 'same': -0.006363291577412689, 'recalc': -0.0023706952345716736, 'difference': -0.008733986811984363}
+groups 4992 {'branch': 'full', 'block': '2016', 'h': 1, 'rule': 'B', 'axis': 'ticker', 'key': 'AFLT', 'n': 251, 'dq': 0.0}
+decision 18 {'branch': 'T2019', 'h': 1, 'signal': 'M', 'wins': 3, 'outer': False, 'b_names': 2, 'x_names': 0, 'passed': False, 'b_wins': 4, 'x_wins': 5}

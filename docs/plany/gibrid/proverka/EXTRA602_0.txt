@@ -1,0 +1,29 @@
+inputs rows 27846 fields 194922 cumulative errors 0
+past r 48906 max 1.4210854715202004e-14 fail 0
+past q 48906 max 9.325873406851315e-15 fail 0
+past rows 48906 fields 244530 cumulative errors 0
+params a 5508 max 2.220446049250313e-16 fail 0
+params b 5508 max 1.7763568394002505e-15 fail 0
+params psi 5508 max 0.0 fail 0
+params nu0 5508 max 0.0 fail 0
+params nu1 5508 max 0.0 fail 0
+params rows 5508 fields 88128 cumulative errors 0
+counts rows 5508 fields 33048 cumulative errors 0
+gains gain 324 max 4.5102810375396984e-17 fail 0
+gains linear 324 max 5.0306980803327406e-17 fail 0
+gains logpart 324 max 4.2934406030425976e-17 fail 0
+gains pos 324 max 3.122502256758253e-17 fail 0
+gains neg 324 max 3.469446951953614e-17 fail 0
+gains best_s 324 max 1.1058862159352145e-17 fail 0
+gains best_v 324 max 1.0842021724855044e-17 fail 0
+gains cost 324 max 1.3877787807814457e-17 fail 0
+gains rows 324 fields 3240 cumulative errors 0
+transfer same 162 max 3.2959746043559335e-17 fail 0
+transfer recalc 162 max 4.4072818311535755e-17 fail 0
+transfer difference 162 max 4.5319650809894085e-17 fail 0
+transfer rows 162 fields 486 cumulative errors 0
+own additional empty groups 208
+groups dq 4784 max 5.551115123125783e-17 fail 0
+groups rows 4784 fields 9568 cumulative errors 0
+decision rows 18 fields 126 cumulative errors 0
+PASS

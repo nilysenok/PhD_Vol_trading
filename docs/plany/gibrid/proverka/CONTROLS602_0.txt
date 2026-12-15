@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/controls602.py", line 28, in <module>
+    assert mask==row.mask and (row.M>=0)==(mask.bit_count()>=12)
+AttributeError: 'int' object has no attribute 'bit_count'

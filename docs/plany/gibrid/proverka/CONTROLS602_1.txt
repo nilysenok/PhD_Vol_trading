@@ -1,0 +1,9 @@
+PASS states 27846 unavailable 46 eligible 48906 params 5508
+            changed  active  missing  table  group  outside
+signal ref                                                 
+J      B      76612   76872      138      0      0        0
+       X      74070   74330      138      0    764     1778
+M      B      76754   76872      138      0      0        0
+       X      74148   74200      138      0    920     1752
+W      B      76808   76872      138      0      0        0
+       X      74242   74306      138      0    788     1778
