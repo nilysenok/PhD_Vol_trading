@@ -1,0 +1,32 @@
+.........                                                                [100%]
+9 passed in 2.13s
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      S     0  False     13   False
+1   T2019   1      V     0  False     13   False
+2   T2019   1      A     0  False     13   False
+3   T2019   5      S     0  False     15   False
+4   T2019   5      V     0  False     15   False
+5   T2019   5      A     0  False     15   False
+6   T2019  22      S     0  False     15   False
+7   T2019  22      V     0  False     15   False
+8   T2019  22      A     0  False     14   False
+9    full   1      S     0  False     13   False
+10   full   1      V     0  False     13   False
+11   full   1      A     0  False     13   False
+12   full   5      S     0  False     15   False
+13   full   5      V     0  False     15   False
+14   full   5      A     0  False     15   False
+15   full  22      S     0  False     13   False
+16   full  22      V     0  False     13   False
+17   full  22      A     0  False     13   False
+storage.txt 80 5a526221507c2b93518498ac7c8b6dd06a82d42eddeb2eb894eb6371c3a2f5c6
+audit.csv 31128 f433661230a69f105755708c03fe597c66082a5ce479652224df0d36b12f445b
+coeff.csv 2020599 4bfd2b2b25ac09c57f659a4d7524e5959a2ae686aff25f539dfb57c7ccc46a48
+fit.csv 13263 9f171b43d4df2ecb924728ec430e37d2bf8a87dbdcd81162861614319cc495f7
+distance.csv 16702 0f992d32391fb5109e80c9a5b94653b90736e315239dd7d63e8136ea909e48e1
+ledger.csv 219413 86f3954434a9dcc4c1cd5f97ecf85a4dc95272a8db064ccd353ca89c8188a9c2
+groups.csv 256024 82cf89240f68193a5434956c5fff97168ceb7e08795ae20fe3c03d93b5a49c8a
+counts.csv 593846 826625379dd785f7dbeff41934ae5bae4dd22ef5e916ad703cda12d2386bb768
+gains.csv 31423 f88c9eb28fa488a88be7cc4de1effcf9bfbd5716d95b93b4c20e9447c2a282db
+decomposition.csv 32947 9d6835e0bfb57d8062a3d4729f0b79f6d17e2ed16e17e6b42c6e6efba48784dd
+decision.csv 523 1faecb76e29428b1ad65a02659b07ee4d07cb4a91c9ca9efbb3d86242fd19e5b

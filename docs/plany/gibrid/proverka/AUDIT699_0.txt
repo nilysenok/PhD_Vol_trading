@@ -1,0 +1,65 @@
+PRE699_0.txt: OK
+STOP699.md: OK
+STOPSHA699.txt: OK
+SYNTH699.txt: OK
+TEST699_0.txt: OK
+TEST699_1.txt: OK
+THEORY699.md: OK
+audit699.csv: OK
+audit699.py: OK
+base699.py: OK
+coeff699.csv: OK
+compare699.py: OK
+core699.py: OK
+coverage699.csv: OK
+dist699.csv: OK
+fit699.csv: OK
+metrics699.py: OK
+release699.py: OK
+repeats699.py: OK
+review699.py: OK
+run699.py: OK
+score699.py: OK
+source699.csv: OK
+test699.initial: OK
+test699.py: OK
+STOP699.md: OK
+STOPSHA699.txt: OK
+TEST699_0.txt: OK
+TEST699_1.txt: OK
+THEORY699.md: OK
+audit699.py: OK
+base699.py: OK
+compare699.py: OK
+core699.py: OK
+metrics699.py: OK
+release699.py: OK
+repeats699.py: OK
+review699.py: OK
+run699.py: OK
+score699.py: OK
+test699.initial: OK
+test699.py: OK
+fit complete 378 0 0 0
+fit residual 378 4.904709059218779e-15 0 0
+coeff b0 19278 3.587408148320037e-15 0 0
+coeff bx 19278 6.106226635438361e-16 0 0
+coeff bz 19278 5.967448757360216e-16 0 0
+coeff bu 19278 9.957312752106873e-16 0 0
+coeff t0 19278 3.035669709432969e-15 0 0
+coeff tx 19278 4.579669976578771e-16 0 0
+coeff tz 19278 4.0245584642661925e-16 0 0
+coeff tu 19278 6.696032617270475e-16 0 0
+PASS
+distance 432 5.134781488891349e-16 min db 7.01191067104933e-07
+b 5.967448757360216e-16
+norm 6.245004513516506e-17
+loading 1.5612511283791264e-17
+residual 6.747753809332101e-16
+Q 8.049116928532385e-16
+b0 3.0531133177191805e-16
+bL 3.3306690738754696e-16
+unorm 2.7755575615628914e-16
+VA 5.204170427930421e-17
+PASS audit 162
+PASS distance
