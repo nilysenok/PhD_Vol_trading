@@ -1,0 +1,18 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/freeze672.csv 324 PASS
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/early_672/ledger.csv 324 PASS
+         shrink       rho        tv  variance      gap0      gap1           ell             L
+block                                                                                        
+2016   0.134073  0.789358  0.073343  0.037355  0.008033  0.017855  1.092479e+09  8.408825e+08
+2018   0.062283  0.778282  0.055283  0.039389  0.007337  0.017946  7.682083e+08  5.895113e+08
+bound shifts a_0     0
+a_1     0
+a_2     0
+a0_0    0
+a0_1    0
+a0_2    0
+a1_0    0
+a1_1    0
+a1_2    0
+dtype: int64
+prior 0.04077148794183768 variance 0.007165306543073332 0.04399869537078207
+1572786

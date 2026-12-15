@@ -1,0 +1,16 @@
+test_channels (__main__.Checks) ... ok
+test_donor (__main__.Checks) ... ok
+test_hold (__main__.Checks) ... ok
+test_ownaxis (__main__.Checks) ... ok
+test_paths (__main__.Checks) ... ok
+test_paths_a (__main__.Checks) ... ok
+test_profile (__main__.Checks) ... ok
+test_scale (__main__.Checks) ... ok
+test_synthetic (__main__.Checks) ... ok
+test_tied (__main__.Checks) ... ok
+test_unknown (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.085s
+
+OK
