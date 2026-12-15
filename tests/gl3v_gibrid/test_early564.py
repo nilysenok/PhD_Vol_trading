@@ -23,7 +23,7 @@ def admission(n):
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n in (570,571):
+    if n in (570,571,579):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -224,3 +224,21 @@ def test_decision578():
     h = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
     assert h.groupby(['cut','k']).b1.sum().tolist()==[1531,1214,1630,4506,4393,4775]
     assert h.groupby(['cut','k']).b5.apply(lambda x:(x>0).sum()).tolist()==[0,1,2,4,4,4]
+
+
+def test_decision579():
+    result = admission(579)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    for table,field in [('validation','diagonal'),('unbounded','loss')]:
+        g = read(579,table).groupby(['branch','block','h'])[field].nunique()
+        assert len(g)==54 and g.eq(1).all()
+    p = read(579,'COEF')
+    a = p[p.active]
+    counts = ['b0','b1','b2','b3']
+    assert a[counts].sum(axis=1).eq(a.eligible).all()
+    h = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
+    assert h[counts].size==408 and h[counts].min().min()==1
+    assert h.groupby(['cut','k']).eligible.sum().tolist()==[3347]*3+[11286]*3
+    assert a[['b5','b6','b7','b8']].min().min()>0.
+    assert (a.b9==.5*((a.b6-a.b5)+(a.b8-a.b7))).all()
