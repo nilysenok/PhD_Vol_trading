@@ -1,0 +1,15 @@
+test_bad (__main__.K660) ... ok
+test_cold (__main__.K660) ... ok
+test_cut (__main__.K660) ... ok
+test_gram (__main__.K660) ... ok
+test_h (__main__.K660) ... ok
+test_limit (__main__.K660) ... ok
+test_sign (__main__.K660) ... ok
+test_tied (__main__.K660) ... ok
+test_weights (__main__.K660) ... ok
+test_z (__main__.K660) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.014s
+
+OK

@@ -1,0 +1,113 @@
+decision rows 6 fields 24 cumulative errors 0
+own additional empty groups 120
+groups dq 2760 max 6.245004513516506e-17 fail 0
+groups rows 2760 fields 5520 cumulative errors 0
+gains gain 540 max 8.872248260376394e-18 fail 0
+gains linear 540 max 1.1700913133370905e-17 fail 0
+gains logpart 540 max 1.15916458831751e-17 fail 0
+gains pos 540 max 6.661067097207818e-18 fail 0
+gains neg 540 max 9.237529564518586e-18 fail 0
+gains best_s 540 max 5.041857739412816e-18 fail 0
+gains best_v 540 max 5.041857739412816e-18 fail 0
+gains cost 540 max 2.619872905857551e-18 fail 0
+gains rows 540 fields 5400 cumulative errors 0
+ledger loss 810 max 4.996003610813204e-16 fail 0
+ledger rmse 810 max 7.589415207398531e-19 fail 0
+ledger mae 810 max 8.673617379884035e-19 fail 0
+ledger rows 810 fields 4860 cumulative errors 0
+decomposition mean_b 54 max 7.589415207398531e-19 fail 0
+decomposition within_date 54 max 9.146897039162376e-19 fail 0
+decomposition between_date 54 max 1.4812488665109577e-19 fail 0
+decomposition level 54 max 5.421010862427522e-19 fail 0
+decomposition sorting 54 max 1.0564618434629261e-18 fail 0
+decomposition cost 54 max 5.823351512373315e-22 fail 0
+decomposition between 54 max 1.1376711272809321e-19 fail 0
+decomposition within 54 max 1.0632381070409605e-18 fail 0
+decomposition gain 54 max 1.168227840853131e-17 fail 0
+decomposition rows 54 fields 486 cumulative errors 0
+counts rows 9180 fields 9180 cumulative errors 0
+moments mass 918 max 2.0816681711721685e-16 fail 0
+moments x0 918 max 1.1085967213664283e-17 fail 0
+moments x1 918 max 1.4501204056993622e-18 fail 0
+moments x2 918 max 3.1509625637859973e-19 fail 0
+moments x3 918 max 3.3610267347050637e-18 fail 0
+moments x4 918 max 2.8189256484623115e-18 fail 0
+moments x5 918 max 1.6263032587282567e-18 fail 0
+moments x6 918 max 1.5449880957918438e-18 fail 0
+moments x7 918 max 1.026603932072212e-18 fail 0
+moments x8 918 max 7.995991022080595e-19 fail 0
+moments x9 918 max 2.846030702774449e-19 fail 0
+moments x10 918 max 2.0328790734103208e-19 fail 0
+moments x11 918 max 5.963111948670274e-19 fail 0
+moments x12 918 max 5.082197683525802e-19 fail 0
+moments x13 918 max 2.981555974335137e-19 fail 0
+moments x14 918 max 1.2366681029912785e-19 fail 0
+moments rows 918 fields 16524 cumulative errors 0
+transfer a 918 max 2.0328790734103208e-19 fail 0
+transfer b 918 max 1.7867101231145398e-22 fail 0
+transfer c 918 max 1.315217173959314e-22 fail 0
+transfer cost 918 max 2.2830184906463564e-22 fail 0
+transfer gain 918 max 2.0328790734103208e-19 fail 0
+transfer rows 918 fields 4590 cumulative errors 0
+fit t 18 max 2.7755575615628914e-17 fail 0
+fit abs_e 18 max 1.1102230246251565e-16 fail 0
+fit norm2 18 max 8.673617379884035e-19 fail 0
+fit price 18 max 3.705769144237564e-22 fail 0
+fit gain 18 max 1.0842021724855044e-19 fail 0
+fit step0 18 max 4.336808689942018e-19 fail 0
+fit step1 18 max 1.0587911840678754e-21 fail 0
+fit step2 18 max 1.2705494208814505e-21 fail 0
+fit rmsR 18 max 2.168404344971009e-18 fail 0
+fit cosR 18 max 3.3306690738754696e-16 fail 0
+fit rmsK 18 max 2.6020852139652106e-18 fail 0
+fit cosK 18 max 2.220446049250313e-16 fail 0
+fit rmsA 18 max 3.469446951953614e-18 fail 0
+fit cosA 18 max 4.440892098500626e-16 fail 0
+fit rmsV 18 max 2.6020852139652106e-18 fail 0
+fit cosV 18 max 2.220446049250313e-16 fail 0
+fit rmsC 18 max 2.6020852139652106e-18 fail 0
+fit cosC 18 max 4.440892098500626e-16 fail 0
+fit rmsD 18 max 2.168404344971009e-18 fail 0
+fit cosD 18 max 3.3306690738754696e-16 fail 0
+fit rmsZ 18 max 2.6020852139652106e-18 fail 0
+fit cosZ 18 max 4.440892098500626e-16 fail 0
+fit rmsH 18 max 1.0842021724855044e-18 fail 0
+fit cosH 18 max 2.220446049250313e-16 fail 0
+fit rmsI 18 max 2.710505431213761e-19 fail 0
+fit cosI 18 max 2.220446049250313e-16 fail 0
+fit rmsL 18 max 2.6020852139652106e-18 fail 0
+fit cosL 18 max 3.3306690738754696e-16 fail 0
+fit rows 18 fields 540 cumulative errors 0
+PASS
+support t 18 max 2.7755575615628914e-17 fail 0
+support abs_e 18 max 1.1102230246251565e-16 fail 0
+support norm2 18 max 0.0 fail 0
+support price 18 max 0.0 fail 0
+support gain 18 max 0.0 fail 0
+support step0 18 max 4.336808689942018e-19 fail 0
+support step1 18 max 1.0587911840678754e-21 fail 0
+support step2 18 max 1.2705494208814505e-21 fail 0
+support rmsR 18 max 2.168404344971009e-18 fail 0
+support cosR 18 max 3.3306690738754696e-16 fail 0
+support rmsK 18 max 2.6020852139652106e-18 fail 0
+support cosK 18 max 2.220446049250313e-16 fail 0
+support rmsA 18 max 3.469446951953614e-18 fail 0
+support cosA 18 max 4.440892098500626e-16 fail 0
+support rmsV 18 max 2.6020852139652106e-18 fail 0
+support cosV 18 max 2.220446049250313e-16 fail 0
+support rmsC 18 max 2.6020852139652106e-18 fail 0
+support cosC 18 max 4.440892098500626e-16 fail 0
+support rmsD 18 max 2.168404344971009e-18 fail 0
+support cosD 18 max 3.3306690738754696e-16 fail 0
+support rmsZ 18 max 2.6020852139652106e-18 fail 0
+support cosZ 18 max 4.440892098500626e-16 fail 0
+support rmsH 18 max 1.0842021724855044e-18 fail 0
+support cosH 18 max 2.220446049250313e-16 fail 0
+support rmsI 18 max 2.710505431213761e-19 fail 0
+support cosI 18 max 2.220446049250313e-16 fail 0
+support rmsL 18 max 2.6020852139652106e-18 fail 0
+support cosL 18 max 3.3306690738754696e-16 fail 0
+support available 18 max 0.0 fail 0
+support eligible 18 max 0.0 fail 0
+support rows 18 fields 612 cumulative errors 0
+support/source PASS
