@@ -1,0 +1,44 @@
+test_balance (__main__.Certificates) ... ok
+test_certificate_rank (__main__.Certificates) ... ok
+test_cold_geometry (__main__.Certificates) ... ok
+test_complement_exact (__main__.Certificates) ... ok
+test_constant_signal (__main__.Certificates) ... ok
+test_empty_certificate (__main__.Certificates) ... ok
+test_out_of_bounds_signal (__main__.Certificates) ... ok
+test_rotated_mutation (__main__.Certificates) ... ok
+test_rotation (__main__.Certificates) ... ok
+test_wrong_day_reference (__main__.Certificates) ... ok
+test_zero_geometry (__main__.Certificates) ... ok
+test_coarse_constant_coordinate (__main__.Models) ... ok
+test_cold (__main__.Models) ... ok
+test_empty_training (__main__.Models) ... ok
+test_loading_constant (__main__.Models) ... ok
+test_loading_empty (__main__.Models) ... ok
+test_loading_insufficient (__main__.Models) ... ok
+test_training_future (__main__.Models) ... ok
+test_exact_zero (__main__.Numbers) ... ok
+test_fit_future (__main__.Numbers) ... ok
+test_fraction_noncanonical (__main__.Numbers) ... ok
+test_interval_log (__main__.Numbers) ... ok
+test_nan (__main__.Numbers) ... ok
+test_reversed (__main__.Numbers) ... ok
+test_rn_even (__main__.Numbers) ... ok
+test_rn_uncertain (__main__.Numbers) ... ok
+test_time_mutation (__main__.Numbers) ... ok
+test_time_weekend (__main__.Numbers) ... ok
+test_wrong_saved (__main__.Numbers) ... ok
+test_bad_witness (__main__.Ranks) ... ok
+test_dependency (__main__.Ranks) ... ok
+test_empty (__main__.Ranks) ... ok
+test_gcd_dependency (__main__.Ranks) ... ok
+test_gcd_nonzero (__main__.Ranks) ... ok
+test_positive (__main__.Ranks) ... ok
+test_branch_guard (__main__.Storage) ... ok
+test_key_tamper (__main__.Storage) ... ok
+test_manifest_tamper (__main__.Storage) ... ok
+test_synthetic_guard (__main__.Storage) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 10.227s
+
+OK

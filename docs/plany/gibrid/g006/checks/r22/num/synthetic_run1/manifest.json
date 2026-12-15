@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SYNTHETIC_NUM_EXPORT",
+  "artificial_only": true,
+  "counts": {
+    "models": 34,
+    "training": 136,
+    "daily": 3,
+    "certificates": 22,
+    "geometry": 3,
+    "provenance": 22
+  },
+  "files": {
+    "models.jsonl.gz": "b638c0c2792f9ed26b740ad9aeb109939121a9c40af8294682c58a56cc17d7cc",
+    "training.jsonl.gz": "1663d3e80451c90b5b7bb9eb4d51734a8b7fd5975b304c251084efc3af4a31d5",
+    "daily.jsonl.gz": "1d7c2cea1678f85779e2c41689cf53e5f2b5288432c1b2a14305383a356c0f4f",
+    "certificates.jsonl.gz": "e0ecd0c83bc385d81c812e9ebd431f8ea793159717ba99c223e234da273ea9a2",
+    "geometry.jsonl.gz": "a874a7f9915d8f79ba5c8cb02d910bdb784767517400646c4d7ed41727c4269f",
+    "provenance.jsonl.gz": "b78489d36f131887e2c5f94438738fdcbff57a73ece748ef6893bfc02d71780d"
+  },
+  "E_openings": 0
+}

@@ -1,0 +1,39 @@
+BYTE_EXACT certificates.jsonl.gz 271081
+BYTE_EXACT daily.jsonl.gz 10697
+BYTE_EXACT geometry.jsonl.gz 235867
+BYTE_EXACT models.jsonl.gz 77770
+BYTE_EXACT provenance.jsonl.gz 1199
+BYTE_EXACT training.jsonl.gz 1784
+{
+  "wall_seconds": 1.46359575,
+  "cpu_seconds": 1.463521,
+  "rss_platform_raw": 68485120,
+  "compressed_bytes": 598398,
+  "counts": {
+    "models": 34,
+    "training": 136,
+    "daily": 3,
+    "certificates": 22,
+    "geometry": 3,
+    "provenance": 22
+  },
+  "refinements": [
+    {
+      "day": "2015-01-01",
+      "refinements": []
+    },
+    {
+      "day": "2015-04-04",
+      "refinements": []
+    },
+    {
+      "day": "2015-04-05",
+      "refinements": []
+    }
+  ],
+  "artificial_only": true,
+  "E_openings": 0
+}
+RSS_RAW_UNIT=bytes on Darwin; all six streams exact after numerical-stop adapter
+E_OPENINGS=0; ARTIFICIAL_ONLY=True
+CODE_LINES [('certificates.py', 83), ('exporter.py', 94), ('exporter_INITIAL_01.py', 89), ('fixture.py', 45), ('integrity.py', 14), ('models.py', 82), ('portable.py', 129), ('proof_codec.py', 24), ('rank.py', 125), ('run_synthetic.py', 75), ('signals.py', 47), ('test_num.py', 213), ('test_num_INITIAL_01.py', 161), ('training.py', 30), ('validate.py', 126), ('writer.py', 34)]

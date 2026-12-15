@@ -1,0 +1,9 @@
+BYTE_EXACT certificates.jsonl.gz 271081 fae8ab5487a1feb2a7c682b0f3a029aface4510aeabee51be5854ec1dc04dfb0
+BYTE_EXACT daily.jsonl.gz 10697 1d7c2cea1678f85779e2c41689cf53e5f2b5288432c1b2a14305383a356c0f4f
+BYTE_EXACT geometry.jsonl.gz 235867 1f2e475018d8e357384f246bcf6c6a0e99f9959e648153abb2ec501c8a6349ae
+BYTE_EXACT models.jsonl.gz 77770 b638c0c2792f9ed26b740ad9aeb109939121a9c40af8294682c58a56cc17d7cc
+BYTE_EXACT provenance.jsonl.gz 1199 1a77791b1a1c94cdfd99bb6a435fe4f97cafd6e6be6dca5a4a3e9c113b4ee2b5
+BYTE_EXACT training.jsonl.gz 1784 1663d3e80451c90b5b7bb9eb4d51734a8b7fd5975b304c251084efc3af4a31d5
+RESOURCE synthetic_run4 wall 1.4553355 CPU 1.453595 RSS_bytes 69402624 gzip_bytes 598398
+RESOURCE synthetic_run5 wall 1.4522435420000002 CPU 1.452197 RSS_bytes 70107136 gzip_bytes 598398
+PASS: all six streams byte-exact; artificial only; E=0

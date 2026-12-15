@@ -1,0 +1,13 @@
+{
+  "status": "SYNTHETIC_ONLY",
+  "files": {
+    "certificates.jsonl.gz": "e0ecd0c83bc385d81c812e9ebd431f8ea793159717ba99c223e234da273ea9a2",
+    "daily.jsonl.gz": "1d7c2cea1678f85779e2c41689cf53e5f2b5288432c1b2a14305383a356c0f4f",
+    "models.jsonl.gz": "b638c0c2792f9ed26b740ad9aeb109939121a9c40af8294682c58a56cc17d7cc",
+    "training.jsonl.gz": "1663d3e80451c90b5b7bb9eb4d51734a8b7fd5975b304c251084efc3af4a31d5",
+    "RESOURCE.json": "1d71a19290faaee2cf08abdd50b60b592ba36780460f7142e05a0d7cdf240a34",
+    "manifest.json": "1ad6f26422c7140fa42d6ea29fdfe73a0e93de1359c6176cf5f7ec42849efa8e",
+    "geometry.jsonl.gz": "a874a7f9915d8f79ba5c8cb02d910bdb784767517400646c4d7ed41727c4269f",
+    "provenance.jsonl.gz": "b78489d36f131887e2c5f94438738fdcbff57a73ece748ef6893bfc02d71780d"
+  }
+}

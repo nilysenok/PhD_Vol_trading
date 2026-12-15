@@ -1,0 +1,31 @@
+{
+  "E_opened": 0,
+  "files": {
+    "archive.py": "e6dd41525bfc76679fb8a60924ddcd62fba8974ad5303f47da5b8ea475541d41",
+    "certificates.py": "9b3209a4eb32b1b1bd99e7f37198ef47798e4c2c7c8a2a6197326f6215f5e1ac",
+    "compare_synthetic.py": "a6d8d55dc12d070a7eaea1100483c009c434188d5d2ee8aa2dafbbd7d8169ecf",
+    "freeze_code.py": "b3d6d71f5e13a15cd022c2ef42178c451096268b6a3f59517f0f0b4cbbc49560",
+    "models.py": "308f4aa520fbd629642b6a12438f1c832d838311636c36c2172b19556a3bccd8",
+    "numeric.py": "e85f95b7cdd84910bc423e1a0f6cddcf487ea7b730df03d2d2362e6788ed113d",
+    "provenance.py": "b1ea66e0990202339c81bf4138c3ca42abbd0e7e836bc357e0e899ddee4ccaec",
+    "rank.py": "f387a5228495a1b58cb045fa93a9a5b97e3a9823a1b99919d4aa5f5a4cee5ef3",
+    "synthetic_export.py": "27b9c354828f2fde9a652e2b0e9e2d9a7c350a303717727ec1ee36b6648c654e",
+    "test_barriers.py": "1f5ae08841e88a6ca77be21bc366dd3ab4cf60b25d59962769ef16fed4c76e31",
+    "test_num.py": "26482a4b0ef330c6f66ac10b27500e344ac98fc4f00bbf1ee310cb4130476d26",
+    "test_references.py": "3d893e970af8392f5af3addc1516d77d478078e605394c918569d4e6eb1dc1ed"
+  },
+  "historical_export_guard": "branch SYNTHETIC only; no source reader",
+  "history_opened": 0,
+  "own_parent_dependencies": {
+    "fast/_fraction_policy.py": "60a47a4b0045f2b4ea8caa0b3703c60bbeddb472b0455c92556de61063d37fa5",
+    "fast/model.py": "b0e702ba1fe2704e8bf576f1b29edee1fe5f765a619d391412756de90933963a",
+    "fast/real.py": "4b932ab94e668b4263ba32e82028a07940a551a4be645dc8e7a3cf0b21336ca8",
+    "projection.py": "52040f1b45f56912d2e6bba1869c8901c7630032e06bd102cbfcc495c420cf17",
+    "s_digest.py": "4747313798d2ca1e4c4a1637ffe04c5a49681a96d950f045460e53ae5ac5a961"
+  },
+  "registered_documents": {
+    "NUM_EXPORT_SPEC.md": "fa35e4fc24eddaaaab2437307ba996e8377f882103c87dc7a484c0cce03707d0",
+    "R22_NUM.md": "0f031be331313a53ea5b31d6ca48f259c69e190b91ff9963a3264fe662e92a4e"
+  },
+  "stage": "SYNTHETIC_ONLY"
+}

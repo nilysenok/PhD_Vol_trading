@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SYNTHETIC_DIRECT_READER",
+  "counts": {
+    "models": 34,
+    "training": 136,
+    "daily": 3,
+    "certificates": 22,
+    "geometry": 3,
+    "provenance": 22
+  },
+  "direct_balance_checks": 500,
+  "artificial_only": true,
+  "E_openings": 0
+}

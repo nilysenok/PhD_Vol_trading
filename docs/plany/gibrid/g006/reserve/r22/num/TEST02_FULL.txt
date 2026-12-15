@@ -1,0 +1,57 @@
+test_T_not_ready (test_barriers.Barriers) ... ok
+test_coarse_cold_exact_B (test_barriers.Barriers) ... ok
+test_future_receipt (test_barriers.Barriers) ... ok
+test_missing_object (test_barriers.Barriers) ... ok
+test_rank_proof_mutation (test_barriers.Barriers) ... ok
+test_receipt_equal_cut (test_barriers.Barriers) ... ok
+test_sha_mutation (test_barriers.Barriers) ... ok
+test_sha_reproduced (test_barriers.Barriers) ... ok
+test_target_equal_cut (test_barriers.Barriers) ... ok
+test_time_role_peer (test_barriers.Barriers) ... ok
+test_training_permutation (test_barriers.Barriers) ... ok
+test_training_repetitions_preserved (test_barriers.Barriers) ... ok
+test_unreproducible_is_not_pass (test_barriers.Barriers) ... ok
+test_balance (test_num.Certificates) ... ok
+test_certificate_rank (test_num.Certificates) ... ok
+test_cold_geometry (test_num.Certificates) ... ok
+test_complement_exact (test_num.Certificates) ... ok
+test_constant_signal (test_num.Certificates) ... ok
+test_empty_certificate (test_num.Certificates) ... ok
+test_out_of_bounds_signal (test_num.Certificates) ... ok
+test_rotated_mutation (test_num.Certificates) ... ok
+test_rotation (test_num.Certificates) ... ok
+test_wrong_day_reference (test_num.Certificates) ... ok
+test_zero_geometry (test_num.Certificates) ... ok
+test_coarse_constant_coordinate (test_num.Models) ... ok
+test_cold (test_num.Models) ... ok
+test_empty_training (test_num.Models) ... ok
+test_loading_constant (test_num.Models) ... ok
+test_loading_empty (test_num.Models) ... ok
+test_loading_insufficient (test_num.Models) ... ok
+test_training_future (test_num.Models) ... ok
+test_exact_zero (test_num.Numbers) ... ok
+test_fit_future (test_num.Numbers) ... ok
+test_fraction_noncanonical (test_num.Numbers) ... ok
+test_interval_log (test_num.Numbers) ... ok
+test_nan (test_num.Numbers) ... ok
+test_reversed (test_num.Numbers) ... ok
+test_rn_even (test_num.Numbers) ... ok
+test_rn_uncertain (test_num.Numbers) ... ok
+test_time_mutation (test_num.Numbers) ... ok
+test_time_weekend (test_num.Numbers) ... ok
+test_wrong_saved (test_num.Numbers) ... ok
+test_bad_witness (test_num.Ranks) ... ok
+test_dependency (test_num.Ranks) ... ok
+test_empty (test_num.Ranks) ... ok
+test_gcd_dependency (test_num.Ranks) ... ok
+test_gcd_nonzero (test_num.Ranks) ... ok
+test_positive (test_num.Ranks) ... ok
+test_branch_guard (test_num.Storage) ... ok
+test_key_tamper (test_num.Storage) ... ok
+test_manifest_tamper (test_num.Storage) ... ok
+test_synthetic_guard (test_num.Storage) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 13.351s
+
+OK

@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SYNTHETIC_EXPORT",
+  "history_opened": 0,
+  "E_opened": 0,
+  "cpu_seconds": 37.249601,
+  "wall_seconds": 37.325039167,
+  "peak_rss_bytes": 33390592,
+  "counts": {
+    "models": 17,
+    "training": 68,
+    "daily": 3,
+    "certificates": 22,
+    "geometry": 3,
+    "provenance": 22
+  },
+  "proofs_per_day": [
+    0,
+    1,
+    0
+  ],
+  "compressed_bytes": 353330,
+  "max_compressed_certificate_bytes_per_row": 9110.727272727272,
+  "forecast_historical_resources": "not measured; synthetic sample is not a bound",
+  "unique_proof_references": 1,
+  "certificate_references": 22,
+  "source": "artificial Python values only",
+  "initial_synthetic_seal_sha256": "816abb508eefa64a39f0c521fef883e0cfecb2d378aa999ce93bad561ff91b37",
+  "source_frozen_before_repeat": true,
+  "storage_rule": "one content-addressed proof per day and precision, SHA-checked"
+}

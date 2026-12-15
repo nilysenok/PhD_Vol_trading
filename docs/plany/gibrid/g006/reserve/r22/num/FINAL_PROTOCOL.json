@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "tests": 57,
+  "test_log": "TEST07_RELEASE.txt",
+  "code_freeze": "CODE_FREEZE_02.json",
+  "code_freeze_sha256": "333863a81b672d481972e9daba853b732b73cd3e006d38d5261d0c154789d886",
+  "post_run_code_hash_verification": "PASS",
+  "resource_report": "RESOURCE_SYNTHETIC_05.json",
+  "compact_comparison": "COMPACT_COMPARISON.json",
+  "E_opened": 0,
+  "history_opened": 0,
+  "historical_permission_required": true,
+  "code_files_unchanged_after_freeze": true
+}

@@ -1,0 +1,13 @@
+.............F.....
+======================================================================
+FAIL: test_rotation_and_complement_not_rounded_subtraction (__main__.NumTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r22/num/test_num.py", line 153, in test_rotation_and_complement_not_rounded_subtraction
+    self.assertNotEqual(complement,1-saved)
+AssertionError: 0.5 == 0.5
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.203s
+
+FAILED (failures=1)

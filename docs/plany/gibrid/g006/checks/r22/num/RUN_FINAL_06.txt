@@ -1,0 +1,30 @@
+{
+  "wall_seconds": 1.46359575,
+  "cpu_seconds": 1.463521,
+  "rss_platform_raw": 68485120,
+  "compressed_bytes": 598398,
+  "counts": {
+    "models": 34,
+    "training": 136,
+    "daily": 3,
+    "certificates": 22,
+    "geometry": 3,
+    "provenance": 22
+  },
+  "refinements": [
+    {
+      "day": "2015-01-01",
+      "refinements": []
+    },
+    {
+      "day": "2015-04-04",
+      "refinements": []
+    },
+    {
+      "day": "2015-04-05",
+      "refinements": []
+    }
+  ],
+  "artificial_only": true,
+  "E_openings": 0
+}

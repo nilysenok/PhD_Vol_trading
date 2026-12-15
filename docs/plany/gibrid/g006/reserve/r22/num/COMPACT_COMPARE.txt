@@ -1,0 +1,1 @@
+{'status': 'PASS_EXACT_NUMERIC_FIELDS', 'counts': {'models': 17, 'training': 68, 'daily': 3, 'certificates': 22, 'geometry': 3, 'provenance': 22}, 'allowed_differences': ['content-addressed proof metadata', 'explicit mu_precision'], 'history_opened': 0, 'E_opened': 0}
