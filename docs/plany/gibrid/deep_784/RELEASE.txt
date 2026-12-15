@@ -1,0 +1,20 @@
+..........                                                               [100%]
+10 passed in 1.09s
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen784.py", line 180, in <module>
+    run('--check' in sys.argv,'--release' in sys.argv)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen784.py", line 137, in run
+    branch(tag,yr,out,buf,release)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen784.py", line 72, in branch
+    issued=r.apply(names,state,z,xp[idx],t,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue784.py", line 135, in apply
+    info,d,v=coefficients(x,r0,m,a,b,t,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue784.py", line 95, in coefficients
+    H,g,d,eta,u=influence(x,r0,m,a,b)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue784.py", line 77, in influence
+    rhs=-np.column_stack((dg+dh@delta+dl*eta,(dl@delta)/h0))
+RuntimeWarning: divide by zero encountered in matmul
