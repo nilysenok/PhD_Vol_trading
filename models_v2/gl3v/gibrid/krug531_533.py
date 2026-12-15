@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==575:
+        from . import triad575
+        return triad575
     if n==574:
         from . import tail574
         return tail574
@@ -302,6 +305,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==575:
+        note = 'направление и время трёх внешних движений'
     if n==574:
         note = 'превышение и условный остаток при пороге среза'
     if n==573:
