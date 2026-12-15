@@ -1,0 +1,10 @@
+PASS forecasts 25650
+PASS mu 25650
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 44, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 33, in main
+    a=own_part(part);b=read(AUTHOR/f'{part}.csv.gz');res=compare(a,b,key,cols,strict);result += [dict(table=part,**r) for r in res];print('PASS',part,len(a),flush=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 18, in compare
+    x,y=left[col],right[col];assert x.isna().equals(y.isna()),('NA',col)
+AssertionError: ('NA', 'g')

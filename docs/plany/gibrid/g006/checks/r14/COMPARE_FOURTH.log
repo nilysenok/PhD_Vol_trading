@@ -1,0 +1,8 @@
+PASS forecasts 25650
+PASS mu 25650
+NA representation aligned on registered inactive break rows 126
+PASS codes 25650
+PASS params 3366
+PASS ledger1386, attempts450, zero full/test openings
+OWN decision [{'branch': 'E2016', 'k': 1, 'available': 4, 'passed': 0, 'required': 3, 'status': 'fail', 'accept': False}, {'branch': 'E2016', 'k': 2, 'available': 4, 'passed': 0, 'required': 3, 'status': 'fail', 'accept': False}, {'branch': 'E2016', 'k': 3, 'available': 4, 'passed': 0, 'required': 3, 'status': 'fail', 'accept': False}, {'branch': 'E2018', 'k': 1, 'available': 12, 'passed': 0, 'required': 9, 'status': 'fail', 'accept': False}, {'branch': 'E2018', 'k': 2, 'available': 12, 'passed': 0, 'required': 9, 'status': 'fail', 'accept': False}, {'branch': 'E2018', 'k': 3, 'available': 12, 'passed': 0, 'required': 9, 'status': 'fail', 'accept': False}]
+PASS primary comparison

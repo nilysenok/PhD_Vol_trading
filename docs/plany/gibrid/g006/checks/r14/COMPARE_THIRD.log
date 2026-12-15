@@ -1,0 +1,13 @@
+PASS forecasts 25650
+PASS mu 25650
+NA representation aligned on registered inactive break rows 126
+PASS codes 25650
+PASS params 3366
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 51, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 47, in main
+    result += [dict(table='ledger',**r) for r in compare(a,b,key,common)];print('PASS ledger1386, attempts450, zero full/test openings',flush=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 18, in compare
+    x,y=left[col],right[col];assert x.isna().equals(y.isna()),('NA',col)
+AssertionError: ('NA', 'mse_mu')

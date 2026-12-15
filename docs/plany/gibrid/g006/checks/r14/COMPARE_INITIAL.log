@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 44, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 33, in main
+    a=own_part(part);b=read(AUTHOR/f'{part}.csv.gz');res=compare(a,b,key,cols,strict);result += [dict(table=part,**r) for r in res];print('PASS',part,len(a),flush=True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 15, in compare
+    left=keyed(left,key);right=keyed(right,key);assert left.index.equals(right.index),(columns,'keys')
+AssertionError: (['E5', 'E22', 'E63', 'W', 'P1', 'P2', 'P3', 'T1', 'T2', 'T3', 'H', 'H1', 'H2', 'H3', 'LW', 'LP1', 'LP2', 'LP3', 'LT1', 'LT2', 'LT3', 'LH', 'LH1', 'LH2', 'LH3'], 'keys')

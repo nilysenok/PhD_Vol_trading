@@ -1,0 +1,1 @@
+PASS169464 lnE/tau rounded fields bit-exact; reconstructed outward interval rounding in kernel; author precision48 for all

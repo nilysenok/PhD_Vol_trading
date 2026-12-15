@@ -1,0 +1,20 @@
+test_21_and_empty_sign (__main__.Synthetic) ... ok
+test_blocks_intersection (__main__.Synthetic) ... ok
+test_break_and_no_compression (__main__.Synthetic) ... ok
+test_cold_zero_and_g (__main__.Synthetic) ... ok
+test_constant_additions (__main__.Synthetic) ... ok
+test_deletion_extrema (__main__.Synthetic) ... ok
+test_exact_boundary_and_lags (__main__.Synthetic) ... ok
+test_exact_gram_dependent (__main__.Synthetic) ... ok
+test_full_parent_distinguishing_examples (__main__.Synthetic) ... ok
+test_future_and_prefix (__main__.Synthetic) ... ok
+test_log_cancellation (__main__.Synthetic) ... ok
+test_no_current_value (__main__.Synthetic) ... ok
+test_rank_pairs_ties (__main__.Synthetic) ... ok
+test_ridge_forms_and_certificate (__main__.Synthetic) ... ok
+test_rounding (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.016s
+
+OK

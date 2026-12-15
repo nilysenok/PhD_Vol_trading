@@ -1,0 +1,9 @@
+test_exact_deletion_thresholds (__main__.Structural) ... ok
+test_maturity_and_fixed_query (__main__.Structural) ... ok
+test_no_calendar_fill_and_named_independence (__main__.Structural) ... ok
+test_zero_label_and_intercept_only (__main__.Structural) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.747s
+
+OK

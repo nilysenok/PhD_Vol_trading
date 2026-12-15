@@ -1,0 +1,26 @@
+EXTRA E2016_2015Q1
+EXTRA E2016_2015Q2
+EXTRA E2016_2015Q3
+EXTRA E2016_2015Q4
+EXTRA E2016_2016
+EXTRA E2018_2015Q1
+EXTRA E2018_2015Q2
+EXTRA E2018_2015Q3
+EXTRA E2018_2015Q4
+EXTRA E2018_2016Q1
+EXTRA E2018_2016Q2
+EXTRA E2018_2016Q3
+EXTRA E2018_2016Q4
+EXTRA E2018_2017Q1
+EXTRA E2018_2017Q2
+EXTRA E2018_2017Q3
+EXTRA E2018_2017Q4
+EXTRA E2018_2018
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/ledger_extra.py", line 43, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/ledger_extra.py", line 38, in main
+    cols=[c for c in a if c not in key];res=compare(a,b,key,cols)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r14/compare.py", line 18, in compare
+    x,y=left[col],right[col];assert x.isna().equals(y.isna()),('NA',col)
+AssertionError: ('NA', 'up')
