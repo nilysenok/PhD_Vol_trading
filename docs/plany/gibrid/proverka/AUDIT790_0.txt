@@ -1,0 +1,9 @@
+SYNTH790.txt: OK
+RUN790_0.txt: OK
+detail790.csv: OK
+gate790.csv: OK
+summary790.csv: OK
+detail 4590 PASS
+summary 270 PASS
+gate 30 PASS
+PASS

@@ -1,0 +1,8 @@
+test_exact (__main__.Testing) ... ok
+test_prefix (__main__.Testing) ... ok
+test_scaling (__main__.Testing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.029s
+
+OK
