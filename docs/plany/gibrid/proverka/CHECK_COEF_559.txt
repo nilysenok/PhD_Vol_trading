@@ -1,0 +1,16 @@
+max reported residual 8.526512829121202e-13 own 7.958078640513122e-13
+Unique fits 22950 22950
+Maximum beta gap 9.992007221626409e-15
+PASS allcoef 22950 max 9.992007221626409e-15
+              rows  dates  names
+period   h
+T2019    1    4284    252     17
+         5    4284    252     17
+         22   4284    252     17
+extended 1   39842   2351     17
+         5   39774   2347     17
+         22  39485   2330     17
+full     1   39400   2325     17
+         5   39400   2325     17
+         22  39400   2325     17
+PASS identical support

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet559.py", line 43, in <module>
+    token(1e4*(y.rmse-y.rmse0),3);token(1e4*(y.mae-y.mae0),3)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet559.py", line 13, in token
+    assert f'{value:.{precision}f}'.replace('.',',') in text,(value,precision)
+AssertionError: (np.float64(2.703497765643003), 3)
