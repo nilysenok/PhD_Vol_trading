@@ -1,0 +1,46 @@
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from test_early564 import admission,read,KEYS
+
+
+def gate(n):
+    v = read(n,'validation').merge(read(n,'unbounded'),on=KEYS,validate='1:1')
+    cols = KEYS+['n','zeros','names','control','v0']
+    prev = read(n-1,'validation')
+    pd.testing.assert_frame_equal(v[cols],prev[cols],check_exact=True)
+    v['old'] = prev.model
+    v = v.merge(read(n,'transfer'),on=KEYS,validate='1:1')
+    v['use'] = v.model.lt(v[['control','v0','diagonal','loss','old']].min(axis=1))
+    v['robust'] = v.worst.lt(0)
+    for k in ('5','22'):
+        diff = v['new'+k]-v['a'+k]
+        np.testing.assert_allclose(diff,v['K'+k]+v.H,rtol=0.,atol=1.e-11)
+        assert (diff<v.worst+1.e-11).all()
+        v['robust'] &= (diff<0)&v['p'+k].lt(v['t'+k])
+    v['joint'] = v.use&v.robust
+    old = admission(n)
+    out = []
+    for (branch,h,k),group in v.groupby(['branch','h','k']):
+        outer = '2016' if branch=='full' else '2018'
+        q = group[group.block.str.contains('Q')]
+        wins = q.joint.sum()
+        keep = old.loc[old.branch.eq(branch)&old.h.eq(h)&old.k.eq(k),'passed'].item()
+        ok = keep and group.loc[group.block.eq(outer),'joint'].item() and wins*4>=3*len(q)
+        out.append(dict(branch=branch,h=h,k=k,wins=wins,passed=ok))
+    return v,pd.DataFrame(out)
+
+
+def test_gate588():
+    v,rows = gate(588)
+    assert len(v)==162 and not rows.passed.any() and rows.wins.eq(0).all()
+    data = read(588,'support')
+    assert len(data)==306 and not data.duplicated(['branch','h','k','ticker']).any()
+    extra = data[data.distinct.gt(4)]
+    assert list(extra[['branch','h','k','ticker']].itertuples(index=False,name=None))==[('full',22,5,'TATN')]
+    h = v[v.block.isin(['2016','2018'])&v.h.eq(22)&v.k.eq(63)]
+    assert len(h)==2 and h.new5.lt(h.a5).all() and h.new22.gt(h.a22).all()
+    assert h[['moment5','moment22','worst']].gt(0).all(axis=None)
+    d = read(588,'BITS')
+    assert len(d)==34 and not d.duplicated(['end','ticker']).any()
+    assert d.sha256.str.fullmatch('[a-f0-9]{64}').all()
