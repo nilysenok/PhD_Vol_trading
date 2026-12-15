@@ -1,0 +1,11 @@
+SYNTH768B.txt: OK
+RUN768_1.txt: OK
+annual768.csv: OK
+files768.csv: OK
+gate768.csv: OK
+support768.csv: OK
+files 2 PASS
+annual 136 PASS
+support 162 PASS
+gate 18 PASS
+PASS

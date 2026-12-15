@@ -1,0 +1,11 @@
+test_equal (__main__.Verify) ... ok
+test_gap (__main__.Verify) ... ok
+test_market (__main__.Verify) ... ok
+test_odd (__main__.Verify) ... ok
+test_prefix (__main__.Verify) ... ok
+test_switch (__main__.Verify) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
