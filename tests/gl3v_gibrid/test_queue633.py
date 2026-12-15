@@ -127,7 +127,16 @@ def test_branch():
     for k in g.CHANNELS:
         assert (ledger.ne(ledger[k+'R'],axis=0).sum(axis=1)==22).any()
     rows = run.timed_support('full',2016,panel)
-    assert len(rows)==12 and sum(r['active'] for r in rows)==9
+    assert len(rows)==12 and sum(r['active'] for r in rows)==8
+    q = next(r for r in rows if r['block']=='2015Q2' and r['h']==22)
+    assert q['training_days']==39 and q['known']==0 and q['personal']>0
+    with pytest.raises(ValueError,match='support'):
+        run.sufficient([dict(r,available=r['active']) for r in rows])
+    calendar = pd.MultiIndex.from_product([names,pd.to_datetime(axis)],names=['ticker','date'])
+    full = panel.set_index(['ticker','date']).reindex(calendar).reset_index()
+    full.loc[~(full.rv>0.),['rv','jump']] = [1.,0.]
+    complete = run.timed_support('full',2016,full)
+    assert len(complete)==12 and sum(r['active'] for r in complete)==9
 
 
 def test_stream():
