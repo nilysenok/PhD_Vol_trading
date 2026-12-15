@@ -40,7 +40,9 @@ def test_axes():
             test,b = g.signals(axis,arr,days[:n])
             np.testing.assert_array_equal(test,x[:n])
             np.testing.assert_array_equal(b,stamp[:n])
-    assert not g.signals(d,raw,d[:1])[0].any()
+    missing = g.signals(d,raw,d[:1])[0]
+    assert (missing[:,:,1]==-1).all()
+    assert not np.delete(missing,1,axis=2).any()
 
 
 def test_bars():
