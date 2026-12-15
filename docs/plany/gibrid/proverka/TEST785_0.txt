@@ -1,0 +1,8 @@
+test_event (__main__.Test) ... ok
+test_polynomial (__main__.Test) ... ok
+test_trajectory (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK

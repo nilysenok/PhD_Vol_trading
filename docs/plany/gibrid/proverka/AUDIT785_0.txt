@@ -1,0 +1,11 @@
+SYNTH785.txt: OK
+RUN785_0.txt: OK
+detail785.csv: OK
+gate785.csv: OK
+summary785.csv: OK
+support785.csv: OK
+support 36 0
+detail 1836 8.881784197001252e-15
+summary 24 3.774758283725532e-15
+gate 12 0
+PASS
