@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==564:
+        from . import krug564_566
+        return krug564_566
     if n==563:
         from . import parts563
         return parts563
@@ -269,6 +272,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==564:
+        note = 'направление передачи внутри сессии'
     if n==563:
         note = 'согласованность моментов и разложение хвоста'
     if n==562:
