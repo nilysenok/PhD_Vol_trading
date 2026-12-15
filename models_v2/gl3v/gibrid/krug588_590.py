@@ -75,7 +75,7 @@ def transfer(y,r,a,b,p,t,ticker,missing):
 
 def controls(n,check,spec=SPEC):
     dst = ROOT/f'early_{n}'
-    results,support = [],[]
+    results,support,cross = [],[],[]
     for branch in ['full','T2019']:
         yr = day.VAL[branch]
         end = f'{yr}-12-31'
@@ -92,13 +92,22 @@ def controls(n,check,spec=SPEC):
                     raise ValueError('control support')
                 for k in K:
                     t,p = q[f'd{k}'],q[k]
-                    r = relative(p,t)
+                    r = q[f'm{k}'] if n==589 else relative(p,t)
+                    if n==589:
+                        for method in 'IGD':
+                            for size,anchor in ((5,a),(22,b)):
+                                ratio = g.y/(anchor*q[f'{method}{k}'])
+                                loss = (ratio-np.log(ratio)-1).groupby(g.ticker).mean().mean()
+                                cross.append(dict(branch=branch,block=str(block),h=h,k=k,
+                                                  method=method,anchor=size,loss=loss))
                     values = transfer(g.y,r,a,b,p,t,g.ticker,missing)
                     results.append(dict(branch=branch,block=str(block),h=h,k=k,**values))
                     if block==blocks[-1]:
                         for ticker,x in np.log(r).groupby(g.ticker):
                             support.append(dict(branch=branch,h=h,k=k,ticker=ticker,
                                            distinct=x.round(12).nunique(),changed_r=(x.abs()>1.e-12).sum()))
+    if cross:
+        day.save(dst/'CROSS.csv',pd.DataFrame(cross).to_csv(index=False),check)
     cols = 'branch block h k a5 new5 t5 p5 a22 new22 t22 p22 moment5 moment22 K5 K22 H worst'.split()
     for name,value in [('transfer',pd.DataFrame(results)[cols]),('support',pd.DataFrame(support))]:
         if not np.isfinite(value.select_dtypes('number')).all(axis=None):
@@ -121,7 +130,7 @@ def apply_ratio(p,v,n):
 
 
 def calculate(base_frame,period,h,n):
-    spec = SPEC
+    spec = engine(n)
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base_frame.columns],base_frame,check_exact=True)
     end = ENDS[period]
@@ -132,7 +141,8 @@ def calculate(base_frame,period,h,n):
     for b,g in q.groupby(q.date.dt.to_period('Q')):
         forecasts,_ = spec.adjust(g,h,spec.trained(end,boundary(period,b)))
         for k in K:
-            v.loc[g.index,k] = relative(forecasts[k],forecasts[f'd{k}'])
+            v.loc[g.index,k] = (forecasts[f'm{k}'] if n==589 else
+                                  relative(forecasts[k],forecasts[f'd{k}']))
     return apply_ratio(p,v,n)
 
 
@@ -143,11 +153,22 @@ def locked(n,filenames):
             raise ValueError('early validation')
 
 
+def engine(n):
+    if n==588:
+        return SPEC
+    if n==589:
+        from . import band589
+        return band589
+    raise ValueError('number')
+
+
 def execute(n,check):
+    spec = engine(n)
     if n!=588:
-        raise ValueError('number')
-    locked(n,('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md',*EXTRA))
-    run(n,check,[f'P{k}' for k in K],calculate,'перенос личного уточнения P/T, после full и 2019')
+        spec.preflight()
+    locked(n,('validation.csv','diagnostics.csv','decomposition.csv','DECISION.md',*spec.EXTRA))
+    note = 'перенос личного уточнения P/T' if n==588 else 'ограничение переноса на зрелой истории'
+    run(n,check,[f'P{k}' for k in K],calculate,note+', после full и 2019')
     (ROOT/f'deep_{n}').mkdir(exist_ok=True)
     div = []
     for period in ENDS:
