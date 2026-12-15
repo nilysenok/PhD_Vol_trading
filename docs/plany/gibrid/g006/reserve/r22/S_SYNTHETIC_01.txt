@@ -8,3 +8,106 @@ SYNTHETIC completed 2015-03-01 issued 1020
 SYNTHETIC completed 2015-03-14 issued 1241
 SYNTHETIC completed 2015-03-28 issued 1479
 SYNTHETIC completed 2015-04-01 issued 1547
+{
+  "artificial_only": true,
+  "seconds": 1285.4773333340001,
+  "python_peak_bytes": 57809858,
+  "output_bytes": 47230,
+  "seal": {
+    "synthetic_only": true,
+    "streams": [
+      {
+        "kind": "geometry",
+        "branch": "E2016",
+        "block": "2015Q1",
+        "rows": 90,
+        "logical_sha256": "e525e933513f5d79aaeb163d05afb60277c6d6ec14d69c86cb77fc1a9a358f8e",
+        "sha256": "c1ccdea9f39c2c653fa33d20ef6681294840b98da960ab6132b71df5380db048",
+        "bytes": 374
+      },
+      {
+        "kind": "geometry",
+        "branch": "E2016",
+        "block": "2015Q2",
+        "rows": 3,
+        "logical_sha256": "d0079eb6096ca51d81d139471d8c87d46698051fd4753a949a1db687ad8a121f",
+        "sha256": "27b61b574c95795df53b1002b20438c9d1ee2b65498814324e50656571261ba8",
+        "bytes": 796
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2016",
+        "block": "2015Q1",
+        "rows": 1530,
+        "logical_sha256": "196c15af0e84c0d731b7e8043fe55b57eccfe2c5f510bbbaf27bd9f9ab3d2efc",
+        "sha256": "2aa36c76eac69b367c5dbc6a4ec1694d4cbad9e17ed2b752a6d7e45309038981",
+        "bytes": 22316
+      },
+      {
+        "kind": "issuance",
+        "branch": "E2016",
+        "block": "2015Q2",
+        "rows": 51,
+        "logical_sha256": "ca6de04bae3fda12322506cfcbfb848c885460e77d965e3a66b5b0404bb9246c",
+        "sha256": "375c01f689fed69fe81ebe6d41994fe5a03039b06eedf4775373578438fee4d0",
+        "bytes": 6910
+      },
+      {
+        "kind": "labels",
+        "branch": "E2016",
+        "block": "2015Q1",
+        "rows": 1530,
+        "logical_sha256": "b60bf197ced5453984983a0d0e8be0321bb072cf48d80a2f4a76293471d89d4c",
+        "sha256": "ebe56d8396cedece19f08dc2a885dc14ec6acb0bc55f8d2ba17d9e25f345ba19",
+        "bytes": 8486
+      },
+      {
+        "kind": "labels",
+        "branch": "E2016",
+        "block": "2015Q2",
+        "rows": 51,
+        "logical_sha256": "aef7216f6fbd48e654402e52f4168b3d2e9c0ba79ce42ec89223bca7b3c3135a",
+        "sha256": "a9368a7dd889070f5590e7ee84284d9bf3caa960eddb90d10f33df37addff83a",
+        "bytes": 434
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2016",
+        "block": "2015Q1",
+        "rows": 17,
+        "logical_sha256": "1e422f1b4d0731cdbc133ddb7715cc34f8be23ab4e6b68a3dfece706a6bd6057",
+        "sha256": "3f7146af0f6c0ee364cfdee91d94dd8a3134dd20ef110454e243ce6102d3f83f",
+        "bytes": 287
+      },
+      {
+        "kind": "parameters",
+        "branch": "E2016",
+        "block": "2015Q2",
+        "rows": 17,
+        "logical_sha256": "cd6bc977ca32e9d59125fe80872d4a09d9d83d35881dabc7944bac9e9eb8d05a",
+        "sha256": "1ea4b65ae4fc5904c9d16d514b477c0bc83e436c1e74ccffe801af9f4ce27790",
+        "bytes": 5105
+      },
+      {
+        "kind": "residuals",
+        "branch": "E2016",
+        "block": "2015Q2",
+        "rows": 33,
+        "logical_sha256": "62935e477c0301885f2f1c245749a41d1970e7dbe227b568a839a91c997818db",
+        "sha256": "4dda6b4f55dbf2507f139f98076659261c7caac25fb11457e9856f203ee3d262",
+        "bytes": 2522
+      }
+    ],
+    "counters": {
+      "source_calls": 458,
+      "issued": 1581,
+      "target_label_receipts": 986,
+      "e_updates": 713,
+      "first_target_label_receipt": "2015-02-03"
+    },
+    "S_historical_opened": 0,
+    "E_opened": 0
+  },
+  "historical_S_opened": 0,
+  "E_opened": 0
+}

@@ -1,0 +1,30 @@
+{
+  "historical_source_opened": false,
+  "comparisons": {
+    "issuance": {
+      "rows": 1581,
+      "exact_all_fields": true
+    },
+    "labels": {
+      "rows": 1581,
+      "exact_all_fields": true
+    },
+    "parameters": {
+      "rows": 34,
+      "common_scalar_fields": 306,
+      "intersecting_intervals": 0,
+      "internal_recipe_and_DAG_hash_excluded": true
+    },
+    "geometry": {
+      "rows": 93,
+      "common_scalar_fields": 651,
+      "intersecting_intervals": 9,
+      "internal_recipe_and_DAG_hash_excluded": true
+    }
+  },
+  "issues": [],
+  "old_seconds": 1285.4773333340001,
+  "old_peak_tracemalloc_bytes": 57809858,
+  "old_output_bytes": 47230,
+  "status": "PASS_COMMON_NUMERICAL_FIELDS"
+}
