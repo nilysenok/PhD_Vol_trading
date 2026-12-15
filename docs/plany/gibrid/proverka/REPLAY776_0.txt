@@ -1,0 +1,75 @@
+release776.py: OK
+core776.py: OK
+PREFREEZE776.txt: OK
+AUDIT776_0.txt: OK
+SYNTH776.txt: OK
+PRE776_0.txt: OK
+support776.csv: OK
+gate776.csv: OK
+core776.py: OK
+pre776.py: OK
+test776.py: OK
+TEST776_0.txt: OK
+THEORY776.md: OK
+run775.py: OK
+core775.py: OK
+../kartochki/K779_krug776.md: OK
+SYNTH775.txt: OK
+RUN775_0.txt: OK
+counts775.csv: OK
+gate775.csv: OK
+geometry775.csv: OK
+support775.csv: OK
+core774.py: OK
+run774.py: OK
+test774.py: OK
+TEST774_0.txt: OK
+TEST774_1.txt: OK
+THEORY774.md: OK
+run765.py: OK
+math762.py: OK
+pre728.py: OK
+../kartochki/K777_krug774.md: OK
+SYNTH774.txt: OK
+RUN774_0.txt: OK
+annual774.csv: OK
+files774.csv: OK
+gate774.csv: OK
+support774.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+ledger 1458 9425beeea351f04256ae12e8386584e34797d64fb37b51601fe53dbc53d2d3cd
+effects 216 c61467d8a6abb944003ac30162cc3279c0d9ec3352995f9535e31bb0095e66db
+params 1080 09507a94a6a530361d2f4327cb4ce8232dab98d2e19e7aa6a63f3110b92ce264
+groups 4968 468f6f739ebb137207c969bc19b08237cc742548d5e6e81d5e55f48e2ced6337
+branch  h signal  wins  outer  names  passed
+ T2019  1      A     0      0      0       0
+ T2019  1      B     1      0      0       0
+ T2019  1      C     1      0      1       0
+ T2019  1      I     0      0      0       0
+ T2019  5      A     0      0      1       0
+ T2019  5      B     0      0      0       0
+ T2019  5      C     2      0      0       0
+ T2019  5      I     0      0      0       0
+ T2019 22      A     0      0      0       0
+ T2019 22      B     0      0      0       0
+ T2019 22      C     0      0      0       0
+ T2019 22      I     0      0      0       0
+  full  1      A     0      0      0       0
+  full  1      B     1      0      0       0
+  full  1      C     0      0      0       0
+  full  1      I     0      0      0       0
+  full  5      A     0      0      0       0
+  full  5      B     0      0      0       0
+  full  5      C     0      1     10       0
+  full  5      I     0      0      0       0
+  full 22      A     0      0      0       0
+  full 22      B     0      0      0       0
+  full 22      C     0      0      0       0
+  full 22      I     0      0      0       0
+decision 24 2f40cea92ebf77b66ac26058e924e99d3d68507d8899fa4c60ec4069ae7f56d8
+PASS 16634160 f3a5046c7a3148adce7a8c1e4a7bf3ce9b026e00293a3d2fc81e6fcf0de6b4d1

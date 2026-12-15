@@ -1,0 +1,20 @@
+test_diag (test774.Test) ... ok
+test_gap (test774.Test) ... ok
+test_mask (test774.Test) ... ok
+test_orders (test774.Test) ... ok
+test_prefix (test774.Test) ... ok
+test_ties (test774.Test) ... ok
+test_dates (test775.Test) ... ok
+test_empty (test775.Test) ... ok
+test_rank (test775.Test) ... ok
+test_swap (test775.Test) ... ok
+test_dates (test776.Test) ... ok
+test_fit (test776.Test) ... ok
+test_half (test776.Test) ... ok
+test_prices (test776.Test) ... ok
+test_round (test776.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.558s
+
+OK
