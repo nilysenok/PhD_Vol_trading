@@ -35,7 +35,8 @@ REF = {522:'H517_P22',523:'H522_P5',524:'H522_P5',
        557:'H556_P22',
        558:'H557_P22',
        559:'H558_P22',
-       560:'H559_P22'}
+       560:'H559_P22',
+       561:'H560_P22'}
 AXES = {'year','month','ticker','shock','state'}
 KEYS = ['period','h','axis','key']
 VALUES = ['dq','dmse','dmae']
