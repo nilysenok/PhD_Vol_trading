@@ -1,0 +1,38 @@
+counts rows 16524 fields 16524 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 2.3828161666017422e-14 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 2.6492805345335046e-14 fail 0
+gains linear 972 max 2.0172231940396301e-13 fail 0
+gains logpart 972 max 1.7522918879797622e-13 fail 0
+gains pos 972 max 4.330563685428501e-14 fail 0
+gains neg 972 max 6.701583732393601e-14 fail 0
+gains best_s 972 max 1.0579699009222177e-14 fail 0
+gains best_v 972 max 1.0579699009222177e-14 fail 0
+gains cost 972 max 2.7957237219711217e-14 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 2.936539900133539e-14 fail 0
+ledger rmse 1242 max 1.2522535092207576e-17 fail 0
+ledger mae 1242 max 2.5126385347351565e-17 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+support rows 48 fields 480 cumulative errors 0
+params pi 13770 max 5.551115123125783e-17 fail 0
+params rate 13770 max 0.0 fail 0
+params wG 13770 max 1.701891960692592e-10 fail 0
+params wH 13770 max 2.0122570276726037e-11 fail 0
+params wU 13770 max 5.115907697472721e-13 fail 0
+params cG 13770 max 1.6653345369377348e-13 fail 0
+params dG 13770 max 4.066191827689636e-14 fail 0
+params cH 13770 max 3.752553823233029e-14 fail 0
+params dH 13770 max 9.409140133698202e-15 fail 0
+params cU 13770 max 2.1538326677728037e-14 fail 0
+params dU 13770 max 5.3013149425851225e-15 fail 0
+params gap 13770 max 6.106226635438361e-15 fail 0
+params rows 13770 fields 206550 cumulative errors 0
+dates rows 25670 fields 154020 cumulative errors 0
+coverage M 54 max 0.0 fail 0
+coverage I 54 max 0.0 fail 0
+coverage B 54 max 0.0 fail 0
+coverage rows 54 fields 324 cumulative errors 0
+PASS

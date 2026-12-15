@@ -1,0 +1,20 @@
+exit 0 length 14169840 digest 1e4033fc66bd4e651cb1292c8728a148757f3fd17cad51b9e345a3037a8cbc83
+all SHA before comparison PASS 14169840
+support full 1 4 4 3 4
+support full 5 4 4 3 4
+support full 22 4 4 3 4
+support T2019 1 12 12 11 12
+support T2019 5 12 12 11 12
+support T2019 22 12 12 11 12
+Physical dates 96 failed support []
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+prediction 1242 1771230 9.731798700229888e-16 0.0020180342126448303 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'MR': np.float64(9.107298248878237e-17), 'ML': np.float64(1.465841337200402e-16), 'ME': np.float64(1.4311468676808659e-16), 'MG': np.float64(4.401860820291148e-16), 'MU': np.float64(7.849623728795052e-17), 'MC': np.float64(3.469446951953614e-16), 'IR': np.float64(7.667477763817487e-16), 'IL': np.float64(7.624109676918067e-16), 'IE': np.float64(8.448103328007051e-16), 'IG': np.float64(9.731798700229888e-16), 'IU': np.float64(8.370040771588094e-17), 'IC': np.float64(1.240327285323417e-16), 'BR': np.float64(1.2836953722228372e-16), 'BL': np.float64(1.1709383462843448e-16), 'BE': np.float64(1.0581813203458523e-16), 'BG': np.float64(2.1423834928313568e-16), 'BU': np.float64(1.0842021724855044e-16), 'BC': np.float64(1.8301332671555315e-16)}
+ledger loss 1242 max 2.936539900133539e-14 fail 0
+ledger rmse 1242 max 1.2522535092207576e-17 fail 0
+ledger mae 1242 max 2.5126385347351565e-17 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
