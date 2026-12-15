@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 70, in <module>
+    if __name__=='__main__':run()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 60, in run
+    a=computed(raw,days,65);b=computed(raw,days,100)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 50, in computed
+    vals={x:calc(x,P,S,Q) for x in set(observed)}
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 50, in <dictcomp>
+    vals={x:calc(x,P,S,Q) for x in set(observed)}
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 25, in calc
+    v=[Z(i==x) for i in range(4)]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/precision665.py", line 25, in <listcomp>
+    v=[Z(i==x) for i in range(4)]
+TypeError: conversion from numpy.bool to Decimal is not supported

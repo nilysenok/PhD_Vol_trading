@@ -1,0 +1,48 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+minimum full 2015Q1 [678 245 268 560]
+minimum full 2015Q2 [961 335 302 578]
+minimum full 2015Q3 [1580  538  407  688]
+minimum full 2015Q4 [2153  754  540  888]
+minimum full 2016 [2679  966  689 1089]
+minimum T2019 2015Q1 [678 245 268 560]
+minimum T2019 2015Q2 [961 335 302 578]
+minimum T2019 2015Q3 [1580  538  407  688]
+minimum T2019 2015Q4 [2153  754  540  888]
+minimum T2019 2016Q1 [2679  966  689 1089]
+minimum T2019 2016Q2 [3254 1154  787 1265]
+minimum T2019 2016Q3 [3712 1356  953 1476]
+minimum T2019 2016Q4 [4419 1599 1041 1560]
+minimum T2019 2017Q1 [4995 1804 1148 1760]
+minimum T2019 2017Q2 [5494 1991 1289 1987]
+minimum T2019 2017Q3 [6004 2191 1449 2154]
+minimum T2019 2017Q4 [6701 2418 1548 2236]
+minimum T2019 2018 [7194 2628 1717 2452]
+new ('T2019', np.int64(1), 'A') 11 12
+new ('T2019', np.int64(1), 'S') 11 12
+new ('T2019', np.int64(1), 'V') 11 12
+new ('T2019', np.int64(5), 'A') 10 12
+new ('T2019', np.int64(5), 'S') 10 12
+new ('T2019', np.int64(5), 'V') 10 12
+new ('T2019', np.int64(22), 'A') 0 12
+new ('T2019', np.int64(22), 'S') 10 12
+new ('T2019', np.int64(22), 'V') 10 12
+new ('full', np.int64(1), 'A') 3 4
+new ('full', np.int64(1), 'S') 3 4
+new ('full', np.int64(1), 'V') 3 4
+new ('full', np.int64(5), 'A') 2 4
+new ('full', np.int64(5), 'S') 2 4
+new ('full', np.int64(5), 'V') 2 4
+new ('full', np.int64(22), 'A') 0 4
+new ('full', np.int64(22), 'S') 2 4
+new ('full', np.int64(22), 'V') 2 4
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run665.py", line 65, in precheck
+    if failure:raise ValueError('unsupported')
+ValueError: unsupported
+failures [('T2019', np.int64(22), 'A'), ('full', np.int64(5), 'A'), ('full', np.int64(5), 'S'), ('full', np.int64(5), 'V'), ('full', np.int64(22), 'A'), ('full', np.int64(22), 'S'), ('full', np.int64(22), 'V')]

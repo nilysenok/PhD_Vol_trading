@@ -1,0 +1,30 @@
+support cosineL 144 max 4.730809077813092e-10 fail 2
+DIFF ('support', 'cosineL', ('T2019', '2015Q2', np.int64(22), 'A'), np.float64(0.9998153013442326), np.float64(0.9998153008711517))
+DIFF ('support', 'cosineL', ('full', '2015Q2', np.int64(22), 'A'), np.float64(0.9998153013442326), np.float64(0.9998153008711517))
+support cosineE 144 max 5.102522293576328e-09 fail 4
+DIFF ('support', 'cosineE', ('T2019', '2015Q2', np.int64(22), 'A'), np.float64(0.9921144548693153), np.float64(0.9921144599718376))
+DIFF ('support', 'cosineE', ('T2019', '2015Q2', np.int64(22), 'S'), np.float64(0.11321512762192239), np.float64(0.11321512793618642))
+DIFF ('support', 'cosineE', ('full', '2015Q2', np.int64(22), 'A'), np.float64(0.9921144548693153), np.float64(0.9921144599718376))
+DIFF ('support', 'cosineE', ('full', '2015Q2', np.int64(22), 'S'), np.float64(0.11321512762192239), np.float64(0.11321512793618642))
+support cosineG 144 max 1.063887661301166e-08 fail 4
+DIFF ('support', 'cosineG', ('T2019', '2015Q2', np.int64(22), 'A'), np.float64(0.40226834843986026), np.float64(0.4022683562527294))
+DIFF ('support', 'cosineG', ('T2019', '2015Q2', np.int64(22), 'S'), np.float64(0.14864898031566723), np.float64(0.14864896967679062))
+DIFF ('support', 'cosineG', ('full', '2015Q2', np.int64(22), 'A'), np.float64(0.40226834843986026), np.float64(0.4022683562527294))
+DIFF ('support', 'cosineG', ('full', '2015Q2', np.int64(22), 'S'), np.float64(0.14864898031566723), np.float64(0.14864896967679062))
+support cosineU 144 max 8.808050955266822e-10 fail 4
+DIFF ('support', 'cosineU', ('T2019', '2015Q2', np.int64(22), 'A'), np.float64(0.9997118286399654), np.float64(0.9997118277591603))
+DIFF ('support', 'cosineU', ('T2019', '2015Q2', np.int64(22), 'S'), np.float64(0.35438060064733373), np.float64(0.35438060091865353))
+DIFF ('support', 'cosineU', ('full', '2015Q2', np.int64(22), 'A'), np.float64(0.9997118286399654), np.float64(0.9997118277591603))
+DIFF ('support', 'cosineU', ('full', '2015Q2', np.int64(22), 'S'), np.float64(0.35438060064733373), np.float64(0.35438060091865353))
+support cosineC 144 max 6.658579276841436e-08 fail 6
+DIFF ('support', 'cosineC', ('T2019', '2015Q2', np.int64(22), 'A'), np.float64(0.9863884402017062), np.float64(0.9863884392051258))
+DIFF ('support', 'cosineC', ('T2019', '2015Q2', np.int64(22), 'S'), np.float64(0.12757475343921457), np.float64(0.12757474856574044))
+DIFF ('support', 'cosineC', ('T2019', '2015Q2', np.int64(22), 'V'), np.float64(0.6258265578402903), np.float64(0.6258266244260831))
+DIFF ('support', 'cosineC', ('full', '2015Q2', np.int64(22), 'A'), np.float64(0.9863884402017062), np.float64(0.9863884392051258))
+DIFF ('support', 'cosineC', ('full', '2015Q2', np.int64(22), 'S'), np.float64(0.12757475343921457), np.float64(0.12757474856574044))
+DIFF ('support', 'cosineC', ('full', '2015Q2', np.int64(22), 'V'), np.float64(0.6258265578402903), np.float64(0.6258266244260831))
+support rows 144 fields 4464 cumulative errors 20
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare665.py", line 42, in <module>
+    assert not fail
+AssertionError
