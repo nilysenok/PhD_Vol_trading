@@ -1,0 +1,23 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_horizon _________________________________
+
+    def test_horizon():
+        d=np.datetime64('2015-01-01')+np.arange(30)
+        f=pd.concat([pd.DataFrame(dict(ticker=k,date=d,rv=1.)) for k in 'AB'],ignore_index=True)
+        f=f.drop(index=31)
+        names=['A','B']
+        s=d[:1]
+        z=np.zeros((60,55),dtype='i8')
+        z[:,43]=U
+        y,v,j=r.targets(f,s,names,1,z)
+        assert v[0,0]==d[1] and v[0,1]==d[2]
+>       assert (j[:,:,0]==U).all()
+E       assert np.False_
+E        +  where np.False_ = <built-in method all of numpy.ndarray object at 0x12c4a8090>()
+E        +    where <built-in method all of numpy.ndarray object at 0x12c4a8090> = array([[1000000000000, 1000000000000,             0,             0,\n                    0,             0,             ...         0,             0,\n                    0,             0,             0,             0,\n                    0]]) == 1000000000000.all
+
+tests/gl3v_gibrid/test_queue775.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue775.py::test_horizon - assert np.False_
+1 failed, 3 passed in 1.81s
