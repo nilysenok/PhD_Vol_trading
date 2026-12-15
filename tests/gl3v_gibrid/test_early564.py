@@ -73,3 +73,12 @@ def test_decision566():
     assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
     assert not result.groupby(['h','k']).passed.all().any()
     coefficients(566,{5:13,22:13,63:16})
+
+
+def test_decision567():
+    result = admission(567)
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':1,'full':0}
+    assert not result.passed.any()
+    np.testing.assert_array_equal(read(566,'unbounded').loss,read(567,'unbounded').loss)
+    z = read(567,'diagnostics').query('branch=="T2019" and k==22')
+    assert len(z)==51 and z.beta.eq(0.).all()
