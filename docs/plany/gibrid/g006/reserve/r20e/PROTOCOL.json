@@ -1,0 +1,19 @@
+{
+  "status": "OWN_E_HASH_RESULTS_FROZEN",
+  "commit_R0": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+  "references": 122,
+  "reference_statuses": {
+    "verified_sha256": 122
+  },
+  "identifiers": 1053,
+  "identifier_statuses": {
+    "document_versions_verified": 1053
+  },
+  "document_text_decoded": false,
+  "document_bytes_saved": false,
+  "document_payload_printed": false,
+  "semantic_document_reading": false,
+  "section_whitelist": [],
+  "forecast_openings": 0,
+  "loss_openings": 0
+}

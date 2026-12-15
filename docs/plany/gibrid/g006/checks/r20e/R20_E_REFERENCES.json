@@ -1,0 +1,1100 @@
+[
+  {
+    "reference_id": 0,
+    "path": "docs/plany/gibrid/kartochki/K153_155_krugi150_152.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "50b1d9ca202d44160b6abc15c4fd1fe42126aebbcb393bcf5b94c9d4f6a8307d",
+    "actual_sha256": "50b1d9ca202d44160b6abc15c4fd1fe42126aebbcb393bcf5b94c9d4f6a8307d",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 1,
+    "path": "docs/plany/gibrid/kartochki/K156_158_krugi153_155.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "156ad56510703bb61922248bd1d5c2981e0cba9f890988b37a631e330b92f898",
+    "actual_sha256": "156ad56510703bb61922248bd1d5c2981e0cba9f890988b37a631e330b92f898",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 2,
+    "path": "docs/plany/gibrid/kartochki/K159_161_krugi156_158.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "f3747837802d66ce75904b4c952f18d1557a65ca40a1b95c09061000bba288cd",
+    "actual_sha256": "f3747837802d66ce75904b4c952f18d1557a65ca40a1b95c09061000bba288cd",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 3,
+    "path": "docs/plany/gibrid/kartochki/K162_164_krugi159_161.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d45b1c35165bdac34c5ec68dafdb19862b5646cfe0ad087d99e584bb48c10245",
+    "actual_sha256": "d45b1c35165bdac34c5ec68dafdb19862b5646cfe0ad087d99e584bb48c10245",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 4,
+    "path": "docs/plany/gibrid/kartochki/K165_167_krugi162_164.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "ff02ef8f2519a9ab92bb1adc5ea3068c20642410b47559161c129a63b851d5cc",
+    "actual_sha256": "ff02ef8f2519a9ab92bb1adc5ea3068c20642410b47559161c129a63b851d5cc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 5,
+    "path": "docs/plany/gibrid/kartochki/K168_170_krugi165_167.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e62a42ad6a1b429e4a5ef9c259eb774875349fcf6c80332dec335f4afa8b8328",
+    "actual_sha256": "e62a42ad6a1b429e4a5ef9c259eb774875349fcf6c80332dec335f4afa8b8328",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 6,
+    "path": "docs/plany/gibrid/kartochki/K171_173_krugi168_170.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2a4853b0495069cb56bba1b8d65f3c5f373896f5b2936d013ca341df50cf02e3",
+    "actual_sha256": "2a4853b0495069cb56bba1b8d65f3c5f373896f5b2936d013ca341df50cf02e3",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 7,
+    "path": "docs/plany/gibrid/kartochki/K174_176_krugi171_173.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a9cd7198269f5002ca522edeba66f070a2a181c00472c281437ddf8eeae880d7",
+    "actual_sha256": "a9cd7198269f5002ca522edeba66f070a2a181c00472c281437ddf8eeae880d7",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 8,
+    "path": "docs/plany/gibrid/kartochki/K177_179_krugi174_176.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "726f6df5db42f1d413ae2e62f96c5cac2346f71c164d32887a1fc6ef6baf4ac2",
+    "actual_sha256": "726f6df5db42f1d413ae2e62f96c5cac2346f71c164d32887a1fc6ef6baf4ac2",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 9,
+    "path": "docs/plany/gibrid/kartochki/K180_182_krugi177_179.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9d72fe6737594c2b58cbaef2e2957ff633385ba68cb03cd2d5f09ff626d0dd4f",
+    "actual_sha256": "9d72fe6737594c2b58cbaef2e2957ff633385ba68cb03cd2d5f09ff626d0dd4f",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 10,
+    "path": "docs/plany/gibrid/kartochki/K183_185_krugi180_182.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a0dd3a26762a21fb12f9fc35f88c7d54e6aa8ffe308c5f75f40bfdc1bb5b8a38",
+    "actual_sha256": "a0dd3a26762a21fb12f9fc35f88c7d54e6aa8ffe308c5f75f40bfdc1bb5b8a38",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 11,
+    "path": "docs/plany/gibrid/kartochki/K186_188_krugi183_185.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "8cd5d32e43019dc8a726e90bc0bc97f59ff6227a41563ba5fcdb6417e7787e42",
+    "actual_sha256": "8cd5d32e43019dc8a726e90bc0bc97f59ff6227a41563ba5fcdb6417e7787e42",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 12,
+    "path": "docs/plany/gibrid/kartochki/K189_191_krugi186_188.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e2d149e0671b3b862e626c3347f43e2587ea22cc9cc3345c1c8c25a90bf7eb8d",
+    "actual_sha256": "e2d149e0671b3b862e626c3347f43e2587ea22cc9cc3345c1c8c25a90bf7eb8d",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 13,
+    "path": "docs/plany/gibrid/kartochki/K192_194_krugi189_191.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "45915ff2aa47b91ee93027fd16adbddb1cd13910878049c4b40c37e2b7a808c7",
+    "actual_sha256": "45915ff2aa47b91ee93027fd16adbddb1cd13910878049c4b40c37e2b7a808c7",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 14,
+    "path": "docs/plany/gibrid/kartochki/K195_197_krugi192_194.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "42c769255384c8338286f697b8ffcad86240eb7cfa02b1556321656ab946dd42",
+    "actual_sha256": "42c769255384c8338286f697b8ffcad86240eb7cfa02b1556321656ab946dd42",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 15,
+    "path": "docs/plany/gibrid/kartochki/K198_200_krugi195_197.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "20642f1585c55e5b3fa9705d01542496fc19fd4b06c8bd7ba89332e40ae0a6cb",
+    "actual_sha256": "20642f1585c55e5b3fa9705d01542496fc19fd4b06c8bd7ba89332e40ae0a6cb",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 16,
+    "path": "docs/plany/gibrid/kartochki/K201_203_krugi198_200.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "fd7c17e8a979c0c1bb8f573614d5a383c2c62caa9f778c95bb3aa45be63c4091",
+    "actual_sha256": "fd7c17e8a979c0c1bb8f573614d5a383c2c62caa9f778c95bb3aa45be63c4091",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 17,
+    "path": "docs/plany/gibrid/kartochki/K204_206_krugi201_203.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "21ca4a77b885eecaf71ad6b15dec1311fea3b0ce4d6cffd7a07cb27a435326d5",
+    "actual_sha256": "21ca4a77b885eecaf71ad6b15dec1311fea3b0ce4d6cffd7a07cb27a435326d5",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 18,
+    "path": "docs/plany/gibrid/kartochki/K207_209_krugi204_206.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "56369a79414dc88ee8da71a56ddcb488eb5b98757d5b91387c4c4fdd55260f18",
+    "actual_sha256": "56369a79414dc88ee8da71a56ddcb488eb5b98757d5b91387c4c4fdd55260f18",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 19,
+    "path": "docs/plany/gibrid/kartochki/K210_212_krugi207_209.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "df0b66be96fcbc7cdace5b9401f6a9b0b1a0b0043ea9a76d7eeb37804d8f1a39",
+    "actual_sha256": "df0b66be96fcbc7cdace5b9401f6a9b0b1a0b0043ea9a76d7eeb37804d8f1a39",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 20,
+    "path": "docs/plany/gibrid/kartochki/K213_215_krugi210_212.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "47507e1efc1e7dd4763bb5a128f85077f0d9b66a6380c2c65db14a8439d29511",
+    "actual_sha256": "47507e1efc1e7dd4763bb5a128f85077f0d9b66a6380c2c65db14a8439d29511",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 21,
+    "path": "docs/plany/gibrid/kartochki/K216_218_krugi213_215.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2f281822e0b6175724231a011cb17191d1cab5568c9a6189ee3d9918af68812c",
+    "actual_sha256": "2f281822e0b6175724231a011cb17191d1cab5568c9a6189ee3d9918af68812c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 22,
+    "path": "docs/plany/gibrid/kartochki/K219_221_krugi216_218.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "3f1940c148b4e06206dbe31c2ef8486f68bc568e1c742945f0b5d1357f789cd6",
+    "actual_sha256": "3f1940c148b4e06206dbe31c2ef8486f68bc568e1c742945f0b5d1357f789cd6",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 23,
+    "path": "docs/plany/gibrid/kartochki/K222_224_krugi219_221.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2e9943f581d118e98bae5ac264a6bc60ef63495dff250cf0be2c56a36d175830",
+    "actual_sha256": "2e9943f581d118e98bae5ac264a6bc60ef63495dff250cf0be2c56a36d175830",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 24,
+    "path": "docs/plany/gibrid/kartochki/K225_227_krugi222_224.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "acb7a3e4afffbc525908ecb89283ffd7abe085ee789067724e53d6a406d0385e",
+    "actual_sha256": "acb7a3e4afffbc525908ecb89283ffd7abe085ee789067724e53d6a406d0385e",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 25,
+    "path": "docs/plany/gibrid/kartochki/K228_230_krugi225_227.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6c5a8b6be99b4492bd24c2e5a0d9f81d4821054290d3692c9aeeb1b15521d596",
+    "actual_sha256": "6c5a8b6be99b4492bd24c2e5a0d9f81d4821054290d3692c9aeeb1b15521d596",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 26,
+    "path": "docs/plany/gibrid/kartochki/K231_233_krugi228_230.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e7713d9458fee51623dd1fe72bab725f8adcd7731089b0180c375c5c9017f167",
+    "actual_sha256": "e7713d9458fee51623dd1fe72bab725f8adcd7731089b0180c375c5c9017f167",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 27,
+    "path": "docs/plany/gibrid/kartochki/K234_236_krugi231_233.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d1b9225f537ce511a12296f8ad83c589fd3b30ffd65610150cb738b471d10a85",
+    "actual_sha256": "d1b9225f537ce511a12296f8ad83c589fd3b30ffd65610150cb738b471d10a85",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 28,
+    "path": "docs/plany/gibrid/kartochki/K237_239_krugi234_236.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e857275ac48a7b24f22d21a38415fae80d31d231c741d40b1eb40487a7ad56d3",
+    "actual_sha256": "e857275ac48a7b24f22d21a38415fae80d31d231c741d40b1eb40487a7ad56d3",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 29,
+    "path": "docs/plany/gibrid/kartochki/K240_242_krugi237_239.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "26892a585a9f9805cca17acec2a499a10d4f3b94a32ca25614a6a561bc411a49",
+    "actual_sha256": "26892a585a9f9805cca17acec2a499a10d4f3b94a32ca25614a6a561bc411a49",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 30,
+    "path": "docs/plany/gibrid/kartochki/K243_245_krugi240_242.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "400d119849996afcd2b00ffcf5bd14e573e3cc0e219c7b14f9435e5387192e4c",
+    "actual_sha256": "400d119849996afcd2b00ffcf5bd14e573e3cc0e219c7b14f9435e5387192e4c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 31,
+    "path": "docs/plany/gibrid/kartochki/K246_248_krugi243_245.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "36a1a8b1652f9009833743fef5be0180fd3b436673af4fa74d9ae04dd1849492",
+    "actual_sha256": "36a1a8b1652f9009833743fef5be0180fd3b436673af4fa74d9ae04dd1849492",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 32,
+    "path": "docs/plany/gibrid/kartochki/K249_251_krugi246_248.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d20cac0c18702c0c7773d991a4b5c877d61652043971331c4df11c5be01e08bc",
+    "actual_sha256": "d20cac0c18702c0c7773d991a4b5c877d61652043971331c4df11c5be01e08bc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 33,
+    "path": "docs/plany/gibrid/kartochki/K252_254_krugi249_251.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "ece380f1706476a83202a4ddbe69dae4c29b0b919c90f9e459fc27e4f90a66bf",
+    "actual_sha256": "ece380f1706476a83202a4ddbe69dae4c29b0b919c90f9e459fc27e4f90a66bf",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 34,
+    "path": "docs/plany/gibrid/kartochki/K255_257_krugi252_254.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "37e7d4990b3fe4e4eb2aab63dd4230dbbf0ec142b61eafb3af719fb9b1ed1164",
+    "actual_sha256": "37e7d4990b3fe4e4eb2aab63dd4230dbbf0ec142b61eafb3af719fb9b1ed1164",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 35,
+    "path": "docs/plany/gibrid/kartochki/K258_260_krugi255_257.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "681357653966639bba5099a9048fae8dc205825d659ae1a2cb71ec27c31c2135",
+    "actual_sha256": "681357653966639bba5099a9048fae8dc205825d659ae1a2cb71ec27c31c2135",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 36,
+    "path": "docs/plany/gibrid/kartochki/K261_263_krugi258_260.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "b8d146c7ccd9c25a17a7512f3afaf199622a951ab7488026ad8ac79d5a283371",
+    "actual_sha256": "b8d146c7ccd9c25a17a7512f3afaf199622a951ab7488026ad8ac79d5a283371",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 37,
+    "path": "docs/plany/gibrid/kartochki/K264_266_krugi261_263.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2d6853d581734fa31d8589f3babc3d17178198604cb7deafd31d1294074f2423",
+    "actual_sha256": "2d6853d581734fa31d8589f3babc3d17178198604cb7deafd31d1294074f2423",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 38,
+    "path": "docs/plany/gibrid/kartochki/K267_269_krugi264_266.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e2c08405adb472f7c5e7029fb29f89da23945a0917b492852376014ae8c3bec1",
+    "actual_sha256": "e2c08405adb472f7c5e7029fb29f89da23945a0917b492852376014ae8c3bec1",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 39,
+    "path": "docs/plany/gibrid/kartochki/K270_272_krugi267_269.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2ce45146fc4b07428f13064376483e67fc5091a48e3636ebc3aa51a070d8bd05",
+    "actual_sha256": "2ce45146fc4b07428f13064376483e67fc5091a48e3636ebc3aa51a070d8bd05",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 40,
+    "path": "docs/plany/gibrid/kartochki/K273_275_krugi270_272.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a9d29cab05d6fb08d666213b5be44782f45b9632beabacc66af608ac35c89ce8",
+    "actual_sha256": "a9d29cab05d6fb08d666213b5be44782f45b9632beabacc66af608ac35c89ce8",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 41,
+    "path": "docs/plany/gibrid/kartochki/K276_278_krugi273_275.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "b2d09ceb2551015e21bb531932777e5e3f4bc3051a997caa4a47e07e4a41e931",
+    "actual_sha256": "b2d09ceb2551015e21bb531932777e5e3f4bc3051a997caa4a47e07e4a41e931",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 42,
+    "path": "docs/plany/gibrid/kartochki/K279_281_krugi276_278.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a012b20fbd80e26f50a81ec48191042ea7284329644fbb80cf7fee5f777c6b55",
+    "actual_sha256": "a012b20fbd80e26f50a81ec48191042ea7284329644fbb80cf7fee5f777c6b55",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 43,
+    "path": "docs/plany/gibrid/kartochki/K282_284_krugi279_281.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6f6b60458fcd8a7ebafb63c2bed58a37fe0764f740e18c80696c3fd1dda102ba",
+    "actual_sha256": "6f6b60458fcd8a7ebafb63c2bed58a37fe0764f740e18c80696c3fd1dda102ba",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 44,
+    "path": "docs/plany/gibrid/kartochki/K285_287_krugi282_284.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "058e80c5f9bac17e8d34438e80eba97e7320bfb5d83ce8597cb59f8b0fff172a",
+    "actual_sha256": "058e80c5f9bac17e8d34438e80eba97e7320bfb5d83ce8597cb59f8b0fff172a",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 45,
+    "path": "docs/plany/gibrid/kartochki/K288_290_krugi285_287.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "52626082f5dadb43a7f7952037c7f93a3a15045f80d9557f32921fe466fd3927",
+    "actual_sha256": "52626082f5dadb43a7f7952037c7f93a3a15045f80d9557f32921fe466fd3927",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 46,
+    "path": "docs/plany/gibrid/kartochki/K291_293_krugi288_290.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "218b857075b373d7c565c0aac4ac048979d0dd766b1bca26457625f2aa223aa0",
+    "actual_sha256": "218b857075b373d7c565c0aac4ac048979d0dd766b1bca26457625f2aa223aa0",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 47,
+    "path": "docs/plany/gibrid/kartochki/K294_296_krugi291_293.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "80c819c4866f91e2f0848d79e9dfe4d79fe126a78594f171e7b3e5d9d99ef5a4",
+    "actual_sha256": "80c819c4866f91e2f0848d79e9dfe4d79fe126a78594f171e7b3e5d9d99ef5a4",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 48,
+    "path": "docs/plany/gibrid/kartochki/K297_299_krugi294_296.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d015773bc50ddcbc539cc2d65c19ca637ce2b0c9eb909b52edccc5458f1c0d78",
+    "actual_sha256": "d015773bc50ddcbc539cc2d65c19ca637ce2b0c9eb909b52edccc5458f1c0d78",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 49,
+    "path": "docs/plany/gibrid/kartochki/K300_302_krugi297_299.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "26f16819424c2b061feb51a56259f7687353ec08d2b63ce80f46d9e11dd3586c",
+    "actual_sha256": "26f16819424c2b061feb51a56259f7687353ec08d2b63ce80f46d9e11dd3586c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 50,
+    "path": "docs/plany/gibrid/kartochki/K303_305_krugi300_302.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "aac2be07f890137e489d7da1f0aa502d1cb2742ace9904de65092bb40051a9d5",
+    "actual_sha256": "aac2be07f890137e489d7da1f0aa502d1cb2742ace9904de65092bb40051a9d5",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 51,
+    "path": "docs/plany/gibrid/kartochki/K306_308_krugi303_305.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a0a8eac8278b71c0782c3aaad9cc00cd983b6c993706d1c7fe620149b69a649a",
+    "actual_sha256": "a0a8eac8278b71c0782c3aaad9cc00cd983b6c993706d1c7fe620149b69a649a",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 52,
+    "path": "docs/plany/gibrid/kartochki/K309_311_krugi306_308.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "7074ee4db5ed125567c40ced4ba304e33fa36884c8edf0ab23251f82702862ca",
+    "actual_sha256": "7074ee4db5ed125567c40ced4ba304e33fa36884c8edf0ab23251f82702862ca",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 53,
+    "path": "docs/plany/gibrid/kartochki/K312_314_krugi309_311.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "96ad8a781f077ac46c3ee1a1825b600fee5bdeeeb7efabe3d4ba1a6022cf95b3",
+    "actual_sha256": "96ad8a781f077ac46c3ee1a1825b600fee5bdeeeb7efabe3d4ba1a6022cf95b3",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 54,
+    "path": "docs/plany/gibrid/kartochki/K315_317_krugi312_314.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a8c7a5c40d6383a0f1c22b0e797e227299e896de62ebd93ad18c595a9a05daae",
+    "actual_sha256": "a8c7a5c40d6383a0f1c22b0e797e227299e896de62ebd93ad18c595a9a05daae",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 55,
+    "path": "docs/plany/gibrid/kartochki/K318_320_krugi315_317.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "badc6b4eb9e73499a174aec76e1f1ec7311625bf5e38a1d897fec0eccd269178",
+    "actual_sha256": "badc6b4eb9e73499a174aec76e1f1ec7311625bf5e38a1d897fec0eccd269178",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 56,
+    "path": "docs/plany/gibrid/kartochki/K321_323_krugi318_320.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9ebbf90f4410ef0aefe79828cf9d1fd7a237a8da3e8c46318bf42cd0e11d970e",
+    "actual_sha256": "9ebbf90f4410ef0aefe79828cf9d1fd7a237a8da3e8c46318bf42cd0e11d970e",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 57,
+    "path": "docs/plany/gibrid/kartochki/K324_326_krugi321_323.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6877359db96815b12bd4462e497f050eef6cb9bd9f6f21be825161d16b8638a1",
+    "actual_sha256": "6877359db96815b12bd4462e497f050eef6cb9bd9f6f21be825161d16b8638a1",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 58,
+    "path": "docs/plany/gibrid/kartochki/K327_329_krugi324_326.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "510e04a32da00c9c40d5d65035c8e4aa4e413f01d76f82b762de63011ca55494",
+    "actual_sha256": "510e04a32da00c9c40d5d65035c8e4aa4e413f01d76f82b762de63011ca55494",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 59,
+    "path": "docs/plany/gibrid/kartochki/K330_332_krugi327_329.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "8befb3dd45d0054175eded6ac542f11cc6a6d5db74d051de3bb11b4e4f17aa1c",
+    "actual_sha256": "8befb3dd45d0054175eded6ac542f11cc6a6d5db74d051de3bb11b4e4f17aa1c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 60,
+    "path": "docs/plany/gibrid/kartochki/K333_335_krugi330_332.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d6c98a5791c890536f36f2576b7e8cb2abc99795e644f3d7d3283e1873d6f541",
+    "actual_sha256": "d6c98a5791c890536f36f2576b7e8cb2abc99795e644f3d7d3283e1873d6f541",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 61,
+    "path": "docs/plany/gibrid/kartochki/K336_338_krugi333_335.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "ed861e619c8246c55527a327836a1e1f01c11b9411b80af93ae8f547cf5bb3cc",
+    "actual_sha256": "ed861e619c8246c55527a327836a1e1f01c11b9411b80af93ae8f547cf5bb3cc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 62,
+    "path": "docs/plany/gibrid/kartochki/K339_341_krugi336_338.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2b8d37dc4f30618951365f3cfbd03950a43580efbc6c999251f3d372f9abab30",
+    "actual_sha256": "2b8d37dc4f30618951365f3cfbd03950a43580efbc6c999251f3d372f9abab30",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 63,
+    "path": "docs/plany/gibrid/kartochki/K342_344_krugi339_341.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "69dd1e1f6fe32e5360baff48416c1a587567e62b0e57c6dc10e5328d766b503b",
+    "actual_sha256": "69dd1e1f6fe32e5360baff48416c1a587567e62b0e57c6dc10e5328d766b503b",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 64,
+    "path": "docs/plany/gibrid/kartochki/K345_347_krugi342_344.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "f91342f375ffe691de82d54994548953fa14e7d234c14c593fc786e34c17466c",
+    "actual_sha256": "f91342f375ffe691de82d54994548953fa14e7d234c14c593fc786e34c17466c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 65,
+    "path": "docs/plany/gibrid/kartochki/K348_350_krugi345_347.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "cb00083939400d5a9b7e6355b20de7d5dfe073342d2313a9b22625d68bbc9d55",
+    "actual_sha256": "cb00083939400d5a9b7e6355b20de7d5dfe073342d2313a9b22625d68bbc9d55",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 66,
+    "path": "docs/plany/gibrid/kartochki/K351_353_krugi348_350.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "4e6eec88a788e89ac701fdd69d366d92836fc61844d6b29121b36641c51c72df",
+    "actual_sha256": "4e6eec88a788e89ac701fdd69d366d92836fc61844d6b29121b36641c51c72df",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 67,
+    "path": "docs/plany/gibrid/kartochki/K354_356_krugi351_353.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "29720f9c0dde0e8b91ac294c99f316528b0252bebff6253ca48cdf643229422f",
+    "actual_sha256": "29720f9c0dde0e8b91ac294c99f316528b0252bebff6253ca48cdf643229422f",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 68,
+    "path": "docs/plany/gibrid/kartochki/K357_359_krugi354_356.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "043183a7719d3d82caf694d1511861483d71dd85108f8b25da035888aad90ede",
+    "actual_sha256": "043183a7719d3d82caf694d1511861483d71dd85108f8b25da035888aad90ede",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 69,
+    "path": "docs/plany/gibrid/kartochki/K360_362_krugi357_359.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "0bc729031ef26eae905d72de27c4a8dc9914af4d1bf0f4dbcdc662e66d96a86a",
+    "actual_sha256": "0bc729031ef26eae905d72de27c4a8dc9914af4d1bf0f4dbcdc662e66d96a86a",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 70,
+    "path": "docs/plany/gibrid/kartochki/K363_365_krugi360_362.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "4349836b389a4dc812ddb4f4258b9da36c389b7652de0928553c123f901a8e37",
+    "actual_sha256": "4349836b389a4dc812ddb4f4258b9da36c389b7652de0928553c123f901a8e37",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 71,
+    "path": "docs/plany/gibrid/kartochki/K366_368_krugi363_365.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9831f5226d33ca21bbff52177656410cdf7b66c8184177d212b2be4f25eca73b",
+    "actual_sha256": "9831f5226d33ca21bbff52177656410cdf7b66c8184177d212b2be4f25eca73b",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 72,
+    "path": "docs/plany/gibrid/kartochki/K369_371_krugi366_368.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "502925650ebecc6bc36f26c0f5f3ba8f5e455a26dcf57d3c1c2ade2f1584c1e9",
+    "actual_sha256": "502925650ebecc6bc36f26c0f5f3ba8f5e455a26dcf57d3c1c2ade2f1584c1e9",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 73,
+    "path": "docs/plany/gibrid/kartochki/K372_374_krugi369_371.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "0a0b5c1f881c9d149798202ac1f60816fe4de3654b7ba44be94400a8bd3ae07f",
+    "actual_sha256": "0a0b5c1f881c9d149798202ac1f60816fe4de3654b7ba44be94400a8bd3ae07f",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 74,
+    "path": "docs/plany/gibrid/kartochki/K375_377_krugi372_374.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "53d1302dec0c19603c0acdb17e68dbdfb18d3be29e1649c5473f4e489b7312be",
+    "actual_sha256": "53d1302dec0c19603c0acdb17e68dbdfb18d3be29e1649c5473f4e489b7312be",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 75,
+    "path": "docs/plany/gibrid/kartochki/K378_380_krugi375_377.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6b284119f4ba0d997564b71623b1ce9c2e1157e997e4748279c7bbc8e126fad1",
+    "actual_sha256": "6b284119f4ba0d997564b71623b1ce9c2e1157e997e4748279c7bbc8e126fad1",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 76,
+    "path": "docs/plany/gibrid/kartochki/K381_383_krugi378_380.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "f030f9d24c1d10265d883a2ff6bf10f09214b3eb4862aebb7bcf207f34dca860",
+    "actual_sha256": "f030f9d24c1d10265d883a2ff6bf10f09214b3eb4862aebb7bcf207f34dca860",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 77,
+    "path": "docs/plany/gibrid/kartochki/K384_386_krugi381_383.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "e0de8eb8921d3b893d613df7b663938da1b6bac9977fd8cfa3ed3d5dfaaa7924",
+    "actual_sha256": "e0de8eb8921d3b893d613df7b663938da1b6bac9977fd8cfa3ed3d5dfaaa7924",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 78,
+    "path": "docs/plany/gibrid/kartochki/K387_389_krugi384_386.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "63be549fc1ffb95304450cb15b28513981092b0b50a346069519614da781744f",
+    "actual_sha256": "63be549fc1ffb95304450cb15b28513981092b0b50a346069519614da781744f",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 79,
+    "path": "docs/plany/gibrid/kartochki/K390_392_krugi387_389.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d1b845eb6218373fe87ac33886908ba0253a26d00cb9aef6dfc7d28a865bdc22",
+    "actual_sha256": "d1b845eb6218373fe87ac33886908ba0253a26d00cb9aef6dfc7d28a865bdc22",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 80,
+    "path": "docs/plany/gibrid/kartochki/K393_395_krugi390_392.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "91adb0ae80eefea1b3039c188217f946488b5984abdda4a607c2b55f39e7b3fb",
+    "actual_sha256": "91adb0ae80eefea1b3039c188217f946488b5984abdda4a607c2b55f39e7b3fb",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 81,
+    "path": "docs/plany/gibrid/kartochki/K396_398_krugi393_395.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9d4a053fc9a7e295128dcf5334b879f1c65049b61f6b03889e4dda6eb44f4ca2",
+    "actual_sha256": "9d4a053fc9a7e295128dcf5334b879f1c65049b61f6b03889e4dda6eb44f4ca2",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 82,
+    "path": "docs/plany/gibrid/kartochki/K399_401_krugi396_398.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "8e920ea4d90ee13e320475b0ca294a3fa978302dbf411a911141e41d7faa1bc4",
+    "actual_sha256": "8e920ea4d90ee13e320475b0ca294a3fa978302dbf411a911141e41d7faa1bc4",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 83,
+    "path": "docs/plany/gibrid/kartochki/K402_404_krugi399_401.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6a49034670731f31f9a2a39e82e377419db9f4db92753a0d6a212abb6e9e5ba8",
+    "actual_sha256": "6a49034670731f31f9a2a39e82e377419db9f4db92753a0d6a212abb6e9e5ba8",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 84,
+    "path": "docs/plany/gibrid/kartochki/K405_407_krugi402_404.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "b72531d2814826d066bc5da2a0184b3d71e7f9f9d9f029a10cfc5a5c7550f1f8",
+    "actual_sha256": "b72531d2814826d066bc5da2a0184b3d71e7f9f9d9f029a10cfc5a5c7550f1f8",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 85,
+    "path": "docs/plany/gibrid/kartochki/K408_410_krugi405_407.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "8f2efaa122b6b09e0cd311615d7353a3efb1fa3fe4422943d1496bf0ba63372e",
+    "actual_sha256": "8f2efaa122b6b09e0cd311615d7353a3efb1fa3fe4422943d1496bf0ba63372e",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 86,
+    "path": "docs/plany/gibrid/kartochki/K410R_krug407.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9ab34dd96555239241d4e8b5ddab4c8e367fa085bccd5958f9629b587af979d7",
+    "actual_sha256": "9ab34dd96555239241d4e8b5ddab4c8e367fa085bccd5958f9629b587af979d7",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 87,
+    "path": "docs/plany/gibrid/kartochki/K411_413_krugi408_410.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d81763650b1c8d3e2883c8acc8a4a71bba97d24681247b4342f0dcc42fafbfff",
+    "actual_sha256": "d81763650b1c8d3e2883c8acc8a4a71bba97d24681247b4342f0dcc42fafbfff",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 88,
+    "path": "docs/plany/gibrid/kartochki/K414_416_krugi411_413.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "453bf3a8dea48f3b5468576e7e8f3e8991734142215e0fae193bbd5da63cb695",
+    "actual_sha256": "453bf3a8dea48f3b5468576e7e8f3e8991734142215e0fae193bbd5da63cb695",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 89,
+    "path": "docs/plany/gibrid/kartochki/K417_419_krugi414_416.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a61672ae81538a1226173a3c4ab1b4e795513856f04699e99fc4567532b32da9",
+    "actual_sha256": "a61672ae81538a1226173a3c4ab1b4e795513856f04699e99fc4567532b32da9",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 90,
+    "path": "docs/plany/gibrid/kartochki/K420_422_krugi417_419.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "2fe98399570091acaebb80baf95984a62487c536ab8a937d2f91e92837df5193",
+    "actual_sha256": "2fe98399570091acaebb80baf95984a62487c536ab8a937d2f91e92837df5193",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 91,
+    "path": "docs/plany/gibrid/kartochki/K423_425_krugi420_422.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "0a0466ae5cc1a7ffbfe41efcf0d3d9ecfccb91b23bb0c3b1ad11183834738392",
+    "actual_sha256": "0a0466ae5cc1a7ffbfe41efcf0d3d9ecfccb91b23bb0c3b1ad11183834738392",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 92,
+    "path": "docs/plany/gibrid/kartochki/K424R_krug421.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "94ec92ac7a8fa1aedb61d1746037f991a9d6390d2baebed51d4530822232f74f",
+    "actual_sha256": "94ec92ac7a8fa1aedb61d1746037f991a9d6390d2baebed51d4530822232f74f",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 93,
+    "path": "docs/plany/gibrid/kartochki/K426_428_krugi423_425.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "4fbb530aef0e8a5225490c8ec37833eeea98406ff1569b8ecdcd61ba104b13d4",
+    "actual_sha256": "4fbb530aef0e8a5225490c8ec37833eeea98406ff1569b8ecdcd61ba104b13d4",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 94,
+    "path": "docs/plany/gibrid/kartochki/K429_431_krugi426_428.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d2540b4752a2cce5eb3ba855841b6e14631570652bbd72ccc62ad0b63b9705bc",
+    "actual_sha256": "d2540b4752a2cce5eb3ba855841b6e14631570652bbd72ccc62ad0b63b9705bc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 95,
+    "path": "docs/plany/gibrid/kartochki/K432_434_krugi429_431.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9d2e0a9b751a6b247414089c740884b0b2f1c8a9c93c4e4b9101307900d911bc",
+    "actual_sha256": "9d2e0a9b751a6b247414089c740884b0b2f1c8a9c93c4e4b9101307900d911bc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 96,
+    "path": "docs/plany/gibrid/kartochki/K435_437_krugi432_434.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "dd5acc990bfde11143e27cafe3248dd486a026dcf4a9fbdec14fd1e8a608b444",
+    "actual_sha256": "dd5acc990bfde11143e27cafe3248dd486a026dcf4a9fbdec14fd1e8a608b444",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 97,
+    "path": "docs/plany/gibrid/kartochki/K438_440_krugi435_437.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "1766b8da04a9dd94493e2fb82fc155bb9ef24e68cf9d4faf2fc35169d92524b4",
+    "actual_sha256": "1766b8da04a9dd94493e2fb82fc155bb9ef24e68cf9d4faf2fc35169d92524b4",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 98,
+    "path": "docs/plany/gibrid/kartochki/K441_443_krugi438_440.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "446c6ce8dd7aa7e65d74dc035c0fb7214de5063fb2f9bb3219110937afd72caf",
+    "actual_sha256": "446c6ce8dd7aa7e65d74dc035c0fb7214de5063fb2f9bb3219110937afd72caf",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 99,
+    "path": "docs/plany/gibrid/kartochki/K442R_krug439.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "7db5b28d26adc7731d61f00da51df4b62d7ed71f8e804e377be05631492604d8",
+    "actual_sha256": "7db5b28d26adc7731d61f00da51df4b62d7ed71f8e804e377be05631492604d8",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 100,
+    "path": "docs/plany/gibrid/kartochki/K444_446_krugi441_443.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "c014ddfe9b4164aeac43e5bf0aad9e4a3d33498560d66b7be75a6c9376f0b142",
+    "actual_sha256": "c014ddfe9b4164aeac43e5bf0aad9e4a3d33498560d66b7be75a6c9376f0b142",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 101,
+    "path": "docs/plany/gibrid/kartochki/K447_449_krugi444_446.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6c1d764ef8b99a8ac208ec8120288ca5d832c01a301a8054292af6ef86e3c633",
+    "actual_sha256": "6c1d764ef8b99a8ac208ec8120288ca5d832c01a301a8054292af6ef86e3c633",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 102,
+    "path": "docs/plany/gibrid/kartochki/K450_452_krugi447_449.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "088099004b8d13d11d098f2c41e868d5ff4ca082afc8037d9752b0ee6a658a6c",
+    "actual_sha256": "088099004b8d13d11d098f2c41e868d5ff4ca082afc8037d9752b0ee6a658a6c",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 103,
+    "path": "docs/plany/gibrid/kartochki/K453_455_krugi450_452.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "6c658bbd2ac121ff58d4a9312d579caf36efc5f18570a8e2a07d4efdf22c0fa2",
+    "actual_sha256": "6c658bbd2ac121ff58d4a9312d579caf36efc5f18570a8e2a07d4efdf22c0fa2",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 104,
+    "path": "docs/plany/gibrid/kartochki/K456_458_krugi453_455.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "c8cb0ffee63e0f9effad9e8af8a468c53ca42a06e4eacaa01567fdba3c2915dc",
+    "actual_sha256": "c8cb0ffee63e0f9effad9e8af8a468c53ca42a06e4eacaa01567fdba3c2915dc",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 105,
+    "path": "docs/plany/gibrid/kartochki/K456R_krug453.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "a1d0fdf93430c671f4f9064fc4755eab2b7f823e13ffdc04142a6b896ecd68ed",
+    "actual_sha256": "a1d0fdf93430c671f4f9064fc4755eab2b7f823e13ffdc04142a6b896ecd68ed",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 106,
+    "path": "docs/plany/gibrid/kartochki/K459_461_krugi456_458.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "3e67cb6da1809c83dd8bf5eae42fc7f227c3621c97b71cf6a8c549a0ea068471",
+    "actual_sha256": "3e67cb6da1809c83dd8bf5eae42fc7f227c3621c97b71cf6a8c549a0ea068471",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 107,
+    "path": "docs/plany/gibrid/kartochki/K462_464_krugi459_461.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "0a524cecbf8a9bf9eca82995d255f1634a8e3414d95b1fb18db4453c9d23ca5b",
+    "actual_sha256": "0a524cecbf8a9bf9eca82995d255f1634a8e3414d95b1fb18db4453c9d23ca5b",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 108,
+    "path": "docs/plany/gibrid/kartochki/K465_467_krugi462_464.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "b5f57ac73127ea27a17445bec6a6e95f0ca2fa1b49c14028f9b886c8630f3c8e",
+    "actual_sha256": "b5f57ac73127ea27a17445bec6a6e95f0ca2fa1b49c14028f9b886c8630f3c8e",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 109,
+    "path": "docs/plany/gibrid/kartochki/K468_470_krugi465_467.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "93463012e4491743ccd47cf56ba2425f54017f70497e401f641a31e03de0bb65",
+    "actual_sha256": "93463012e4491743ccd47cf56ba2425f54017f70497e401f641a31e03de0bb65",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 110,
+    "path": "docs/plany/gibrid/kartochki/K471_473_krugi468_470.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "9ff0abfafefd1dbe1b2ee904c945d4d4534f2d53923a7b49da2671efbd98168a",
+    "actual_sha256": "9ff0abfafefd1dbe1b2ee904c945d4d4534f2d53923a7b49da2671efbd98168a",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 111,
+    "path": "docs/plany/gibrid/kartochki/K474_476_krugi471_473.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "502eac1ff13dbaae5414b734edbf30d8c8ddd836a53adacbc7db8df226f6be2a",
+    "actual_sha256": "502eac1ff13dbaae5414b734edbf30d8c8ddd836a53adacbc7db8df226f6be2a",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 112,
+    "path": "docs/plany/gibrid/kartochki/K477_479_krugi474_476.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "b70420027d3a5e881202dbc5dec3f62cfee7da18fc9011f630bf83cf138e6f4e",
+    "actual_sha256": "b70420027d3a5e881202dbc5dec3f62cfee7da18fc9011f630bf83cf138e6f4e",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 113,
+    "path": "docs/plany/gibrid/kartochki/K480_482_krugi477_479.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "5228f6948702f6692b19486c41dcd676445241bc2202514e2da5280434cb1bdb",
+    "actual_sha256": "5228f6948702f6692b19486c41dcd676445241bc2202514e2da5280434cb1bdb",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 114,
+    "path": "docs/plany/gibrid/kartochki/K483_485_krugi480_482.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "3ad178627d91f9eb35a65f0e332cb97688d0d77adc5c9e3472b8a4aeabd81b0b",
+    "actual_sha256": "3ad178627d91f9eb35a65f0e332cb97688d0d77adc5c9e3472b8a4aeabd81b0b",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 115,
+    "path": "docs/plany/gibrid/kartochki/K486_488_krugi483_485.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "27cbab47fca0d23d21ae8792c81939f543c745448b391e40490ecd7c7bb34666",
+    "actual_sha256": "27cbab47fca0d23d21ae8792c81939f543c745448b391e40490ecd7c7bb34666",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 116,
+    "path": "docs/plany/gibrid/kartochki/K489_491_krugi486_488.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "5fb3779b7ed44649b1d36412dcabdd718eed378574f2c51390d44834bd1a3781",
+    "actual_sha256": "5fb3779b7ed44649b1d36412dcabdd718eed378574f2c51390d44834bd1a3781",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 117,
+    "path": "docs/plany/gibrid/kartochki/K492_494_krugi489_491.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "d617e4dce12c572e9c641f838fc9027aaf5bbd474686b180735c3687ef2b3b3b",
+    "actual_sha256": "d617e4dce12c572e9c641f838fc9027aaf5bbd474686b180735c3687ef2b3b3b",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 118,
+    "path": "docs/plany/gibrid/kartochki/K495_497_krugi492_494.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "c8895ac247104ae524138aa8128fe18204cace7ebc12aca8d5e67411be8b7a65",
+    "actual_sha256": "c8895ac247104ae524138aa8128fe18204cace7ebc12aca8d5e67411be8b7a65",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 119,
+    "path": "docs/plany/gibrid/kartochki/K498_500_krugi495_497.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "ccaf3ddeaed9def135e02c241bdc27cbd8a0fca91cbf786b9413ddc672155f8d",
+    "actual_sha256": "ccaf3ddeaed9def135e02c241bdc27cbd8a0fca91cbf786b9413ddc672155f8d",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 120,
+    "path": "docs/plany/gibrid/kartochki/K501_503_krugi498_500.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "02ff807d32634741f76e5553fcef427706abf08079222c93a3f66223642c37ba",
+    "actual_sha256": "02ff807d32634741f76e5553fcef427706abf08079222c93a3f66223642c37ba",
+    "status": "verified_document_version",
+    "reason": null
+  },
+  {
+    "reference_id": 121,
+    "path": "docs/plany/gibrid/kartochki/K502R_503R.md",
+    "commit": "26a2d256dd7e929f58f648a3104cf7a091c0be82",
+    "expected_sha256": "5a837827f154774c480e2668b53f5b4549ba6df345558f3973180b189ac95d81",
+    "actual_sha256": "5a837827f154774c480e2668b53f5b4549ba6df345558f3973180b189ac95d81",
+    "status": "verified_document_version",
+    "reason": null
+  }
+]

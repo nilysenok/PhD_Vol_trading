@@ -1,0 +1,7 @@
+{
+  "tests": 20,
+  "status": "PASS",
+  "log": "SYNTHETIC_01.txt",
+  "historical_document_blobs_read": false,
+  "first_failures": []
+}

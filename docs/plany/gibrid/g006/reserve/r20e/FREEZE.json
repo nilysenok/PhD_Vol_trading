@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_BEFORE_COMPARISON",
+  "files": {
+    "DOC_HASHES.csv": "4f738c7ad9eb760f5124fbbcebb5a5522f6421def331c488807157a473a9f369",
+    "IDENTIFIERS.csv": "f3b1c54689ecadc8b58f11bf19c61fff8e1c5ea5e4cb87c4361baa3fc2d1b597",
+    "PROTOCOL.json": "096752a04c9e6df66ad9ccca5c104263f6b93fc184cfa993658990bd4841caa8",
+    "INITIAL_PROTOCOL.json": "5df8957ec18fbb911c8f8451daf6c7fc025ea5eef90b7aeeafa6a24ea0c5c8b9",
+    "SYNTHETIC_PASS.json": "3d455b2038dc90b8fd469568658826491ea68639288ad3e1c56daaf2e30619da",
+    "hasher.py": "baea958a642f761bd9a6305abc91c5a30067e8b4ac2e8277900d89f2632ed22e",
+    "core.py": "82455cead186686cadab65ce18f385a6dff57ed9be74e48289d8c4b18df3b002",
+    "run.py": "4801d9a31267ad2cc1c1c9bdd459ef6e6774377fc9f14a8d16a55210f7320a57",
+    "test_hashes.py": "fb514ff48645c8d6b166397e7be491b4beb9af6ff2f77ea43183466455d31237"
+  }
+}
