@@ -1,0 +1,35 @@
+{
+  "card_commit": "6db18cab5",
+  "history_reads": 0,
+  "files": {
+    "account_r17.py": "8b761070ec4eb3264596e671a6d1cf016d0cac8e334bb32874738e81cd97665c",
+    "accounting.py": "d085dc7181c84d215a86a3bc36e592d93eef68308aab4e8a8097c6db867cdda0",
+    "engine.py": "f991844d4a1dda5ed2fea7667cea8b22ed8fa65d531e7e54b8334d2262fde1f0",
+    "ledger.py": "cced6c7ac02ca26e04852f1bab957a53dc11fc1469c75ef35b8f5cc6644b2657",
+    "model.py": "d97ad5b0f04df73f5d76a2098411020c73307f5915d976f9bc757573347ecd0b",
+    "numeric.py": "c57f499ed43e4e6635e1d440e74a196689c33876062893aa51aa2c79e5fed908",
+    "registry.py": "a3e46c222ea2585cb895e96c6b8c2d08cb77b4f5a5e62eb2316967426e57b866",
+    "source.py": "f8dcf4f64a6686874d2a12abe035b4db4db8af19c21b7f5b63851d7dd4083eb2",
+    "storage.py": "24b3c49fdbdf55a575b9744e6637e47620674a8b5c65f96174852f6e36249c2f",
+    "test_accounting.py": "fdcfa14355435ff595d38112edc3ca23ac1bda5084016a08d2f4e120e3c8eea7",
+    "test_edges.py": "f5053e7285544f17c0ef0fcd79b8483d2b509da1df1fa4ede0c7e9d775d45c4e",
+    "test_ledger.py": "9084561328ea872233330407ab5a5187c1641f70165b656848546d9e957ac56a",
+    "test_model.py": "a2a2e809f775add3deb3f49268ec97fa8cb7227d6d2de0925c3c0ab1ff3b7634",
+    "test_source_synthetic.py": "d09a96567c619325f6278c616420cdd76fd23e9a14b290dd771ed77b9340ca51",
+    "timeline.py": "f6ad78e39e3165f1c1ac98944119e9ab49a671c0c97efb68e875ba8e5cd85925",
+    "PUBLISHED_SHA.json": "995cc861b1736c29f2714727b16716c5d46d5b9dc57c08985b4aa7c272741e21",
+    "VERDIKT_SYNTHETIC.md": "803e7416a17158261feb5d2e0949195aa251e09fedca668bd0d1eec371776001",
+    "independent_dependencies": {
+      "core592.py": "2cb7a9a11dc7ba2fc7cbe9ab0eb43b6c4c384eaad2a12de1801e14bba2020292",
+      "core596.py": "a2ad0f90f82c8a407f9b29e3a36108fa32ba6c60ac60b16336a0c3102b9f8c33",
+      "core597.py": "acaf3e1cf2c1cf4028f9ecb7d728eb3472a0ee86eeec4d2060f7f2ffb24a1100",
+      "core599.py": "686610743a4e38606f7fbde1de3e7c7e5d121c82226c48c537395c88c404d9b9",
+      "core601.py": "287f9d000c5fd420a606c336a01522f6d92c317304103bb80545a6295d28f0bd",
+      "core608.py": "ac5c80f81d1fc14096b3e693711e4172716061961a709d4d02d84ca4187a0c62",
+      "core609.py": "7da9a49bc2ba5c9a1a548c19fa8e3b1b62f32d0fdd071432063edbb73cb2720b",
+      "core612.py": "bf23a5b3c40272bb2c115a6fe4835f8caaa28ad0e51444d0bbd39f6847fe9490",
+      "core614.py": "e59eae8955051a4e59f7d0997c1771a6516e7fa89ec7d5ca1d965568d8da3be7",
+      "core616.py": "73f63f3a90469bbdc8f36bc69a7b675b65aa18cdbd3f6e081ec82ea98143f03d"
+    }
+  }
+}
