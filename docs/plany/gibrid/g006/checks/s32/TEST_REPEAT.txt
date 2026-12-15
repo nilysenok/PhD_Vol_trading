@@ -1,0 +1,10 @@
+test_bad_early (__main__.Synthetic) ... ok
+test_boundaries (__main__.Synthetic) ... ok
+test_cross_year (__main__.Synthetic) ... ok
+test_isolation (__main__.Synthetic) ... ok
+test_order (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

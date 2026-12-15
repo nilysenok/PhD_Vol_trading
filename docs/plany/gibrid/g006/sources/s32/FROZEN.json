@@ -1,0 +1,18 @@
+{
+  "source": {
+    "SOURCES.json": "cc1782298dd71b1dcd80f0c9a4cc2dcff2a6b50503178415d5c3da31ab73e21b",
+    "SOURCE_USD.csv": "3a413b64d15eb8834ebbafe30ebffca733d0eabafbecacef32cd94a95428d890"
+  },
+  "inputs": {
+    "inventory.py": "9b6d17f83c252cfa0b1d43ca861f20d364f9bdba5bb301d5cd3119e80781078f",
+    "tests.py": "c31ffb80fd375790fa87c45bb1c8b29f559e35c5588ccd7d2a5c0346b1712901",
+    "tests.log": "00ba0ff94872ce22b96b056efdc83228395e7f013b12bc7e97b496c1d1b91e2a",
+    "card": "1938842786e14aff7783b82a296c576d6738daf2983c18cc956384d82032397f"
+  },
+  "prefix": {
+    "2016": "009733fee77f6c702b85517f6c076c9afb1e96072b1b4985e193af6146d373be",
+    "2018": "bb120ed380f1d7692d05ca4385eff9d6ec7fa21617bd72df07e08837b63a71f1"
+  },
+  "stats": "aa88efe2a0bdafe9f83670fef68613f9e9c7014cebae6dbc2ba23daa69998a24",
+  "at": "2026-12-15T07:13:22.549883+00:00"
+}

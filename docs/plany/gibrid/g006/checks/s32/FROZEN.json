@@ -1,0 +1,13 @@
+{
+  "source": {
+    "SOURCES.json": "cc1782298dd71b1dcd80f0c9a4cc2dcff2a6b50503178415d5c3da31ab73e21b",
+    "SOURCE_USD.csv": "3a413b64d15eb8834ebbafe30ebffca733d0eabafbecacef32cd94a95428d890"
+  },
+  "outputs": {
+    "usd2016.csv": "009733fee77f6c702b85517f6c076c9afb1e96072b1b4985e193af6146d373be",
+    "usd2018.csv": "bb120ed380f1d7692d05ca4385eff9d6ec7fa21617bd72df07e08837b63a71f1",
+    "stats.csv": "9f29ad6196566bb99d1f3bc0693c49819166fa032563ee8b99458a252ba00fdb"
+  },
+  "code": "1d93cd53a1f6ed1f6a3ba7f0cdb855bdc477c7a965597cfcd328558783ea4410",
+  "at": "2026-12-15T07:13:30.875263+00:00"
+}

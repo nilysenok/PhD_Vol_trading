@@ -1,0 +1,15 @@
+test_delay (__main__.Boundary) ... ok
+test_exact_hash (__main__.Boundary) ... ok
+test_limits (__main__.Boundary) ... ok
+test_no_later_records (__main__.Boundary) ... ok
+test_opaque (__main__.Boundary) ... ok
+test_order (__main__.Boundary) ... ok
+test_prices (__main__.Boundary) ... ok
+test_replace_delete (__main__.Boundary) ... ok
+test_sha_reject (__main__.Boundary) ... ok
+test_year (__main__.Boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

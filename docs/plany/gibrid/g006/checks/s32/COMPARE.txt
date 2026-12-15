@@ -1,0 +1,4 @@
+usd2016.csv: all bytes equal; sha256=009733fee77f6c702b85517f6c076c9afb1e96072b1b4985e193af6146d373be
+usd2018.csv: all bytes equal; sha256=bb120ed380f1d7692d05ca4385eff9d6ec7fa21617bd72df07e08837b63a71f1
+All10 rows ×13 fields stats equal exactly.
+PASS
