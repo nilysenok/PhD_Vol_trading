@@ -1,0 +1,27 @@
+76d6787ac7400d6be425648b112a4a5e836f29f920cefb99a0fb58e02c9291c3
+all minimum n00    39
+n01    18
+n10    18
+n11    31
+dtype: int64
+bound cases
+    branch   block ticker    n  n00  n01  n10  n11            rho             r0             r1
+3     full  2015Q1   IRAO  113   44   19   18   32 1.000000000000 1.000000000000 1.000000000000
+20    full  2015Q2   IRAO  138   61   23   22   32 0.963992513162 0.950863479633 1.000000000000
+88   T2019  2015Q1   IRAO  113   44   19   18   32 1.000000000000 1.000000000000 1.000000000000
+105  T2019  2015Q2   IRAO  138   61   23   22   32 0.963992513162 0.950863479633 1.000000000000
+peak signal
+A   0.281778216207
+S   0.047255098377
+V   0.183407073555
+A U max h1 0.0
+metas      branch   block   h signal rule ticker   n  active  current
+921    full  2015Q2   1      S    R   IRAO  24       0       60
+1023   full  2015Q2   1      V    R   IRAO  24       0       60
+1125   full  2015Q2   1      A    R   IRAO  24       0       60
+1227   full  2015Q2   5      S    R   IRAO  20       0       56
+1329   full  2015Q2   5      V    R   IRAO  20       0       56
+1431   full  2015Q2   5      A    R   IRAO  20       0       56
+1533   full  2015Q2  22      S    R   IRAO   3       0       39
+1635   full  2015Q2  22      V    R   IRAO   3       0       39
+1737   full  2015Q2  22      A    R   IRAO   3       0       39

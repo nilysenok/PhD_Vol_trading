@@ -1,0 +1,28 @@
+test_beta (__main__.Checks) ... ok
+test_boundary (__main__.Checks) ... ok
+test_channels (__main__.Checks) ... ok
+test_ownaxis (__main__.Checks) ... ok
+test_paths (__main__.Checks) ... FAIL
+test_synthetic (__main__.Checks) ... FAIL
+test_unknown (__main__.Checks) ... ok
+
+======================================================================
+FAIL: test_paths (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test671.py", line 24, in test_paths
+    self.assertAlmostEqual(u,5+3*p.rho**H+S[i,0]);self.assertAlmostEqual(v,5+3*V[i,0])
+AssertionError: np.float64(7.034) != np.float64(7.260800000000001) within 7 places (np.float64(0.22680000000000078) difference)
+
+======================================================================
+FAIL: test_synthetic (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test671.py", line 61, in test_synthetic
+    self.assertTrue(all(p.count.min()>0 for p in params))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.017s
+
+FAILED (failures=2)

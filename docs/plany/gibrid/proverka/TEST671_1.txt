@@ -1,0 +1,12 @@
+test_beta (__main__.Checks) ... ok
+test_boundary (__main__.Checks) ... ok
+test_channels (__main__.Checks) ... ok
+test_ownaxis (__main__.Checks) ... ok
+test_paths (__main__.Checks) ... ok
+test_synthetic (__main__.Checks) ... ok
+test_unknown (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.065s
+
+OK

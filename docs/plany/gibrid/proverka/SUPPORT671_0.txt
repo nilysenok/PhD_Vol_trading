@@ -1,0 +1,49 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+minimum full 2015Q1 [39 18 18 31]
+minimum full 2015Q2 [61 21 22 31]
+minimum full 2015Q3 [102  28  28  36]
+minimum full 2015Q4 [137  38  39  45]
+minimum full 2016 [169  48  50  55]
+minimum T2019 2015Q1 [39 18 18 31]
+minimum T2019 2015Q2 [61 21 22 31]
+minimum T2019 2015Q3 [102  28  28  36]
+minimum T2019 2015Q4 [137  38  39  45]
+minimum T2019 2016Q1 [169  48  50  55]
+minimum T2019 2016Q2 [209  55  57  63]
+minimum T2019 2016Q3 [235  67  69  73]
+minimum T2019 2016Q4 [285  71  74  79]
+minimum T2019 2017Q1 [322  79  83  88]
+minimum T2019 2017Q2 [351  87  91 100]
+minimum T2019 2017Q3 [388  96 100 111]
+minimum T2019 2017Q4 [437 103 105 115]
+minimum T2019 2018 [472 108 111 134]
+new ('T2019', np.int64(1), 'A') 0 12
+new ('T2019', np.int64(1), 'S') 10 12
+new ('T2019', np.int64(1), 'V') 10 12
+new ('T2019', np.int64(5), 'A') 10 12
+new ('T2019', np.int64(5), 'S') 10 12
+new ('T2019', np.int64(5), 'V') 10 12
+new ('T2019', np.int64(22), 'A') 10 12
+new ('T2019', np.int64(22), 'S') 10 12
+new ('T2019', np.int64(22), 'V') 10 12
+new ('full', np.int64(1), 'A') 0 4
+new ('full', np.int64(1), 'S') 2 4
+new ('full', np.int64(1), 'V') 2 4
+new ('full', np.int64(5), 'A') 2 4
+new ('full', np.int64(5), 'S') 2 4
+new ('full', np.int64(5), 'V') 2 4
+new ('full', np.int64(22), 'A') 2 4
+new ('full', np.int64(22), 'S') 2 4
+new ('full', np.int64(22), 'V') 2 4
+failures [('T2019', np.int64(1), 'A'), ('full', np.int64(1), 'A'), ('full', np.int64(1), 'S'), ('full', np.int64(1), 'V'), ('full', np.int64(5), 'A'), ('full', np.int64(5), 'S'), ('full', np.int64(5), 'V'), ('full', np.int64(22), 'A'), ('full', np.int64(22), 'S'), ('full', np.int64(22), 'V')]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run671.py", line 86, in <module>
+    if __name__=="__main__":precheck(True)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/run671.py", line 84, in precheck
+    if failure:raise ValueError('unsupported')
+ValueError: unsupported
