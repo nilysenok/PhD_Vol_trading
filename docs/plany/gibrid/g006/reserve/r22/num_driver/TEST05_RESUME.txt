@@ -1,0 +1,10 @@
+test_changed_checkpoint_sha (__main__.Tests) ... ok
+test_changed_code (__main__.Tests) ... ok
+test_changed_inputs (__main__.Tests) ... ok
+test_exact_closed_prefix (__main__.Tests) ... ok
+test_missing_stream (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

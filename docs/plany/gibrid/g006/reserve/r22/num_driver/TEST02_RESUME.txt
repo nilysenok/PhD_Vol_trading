@@ -1,0 +1,18 @@
+test_changed_checkpoint_sha (__main__.Tests) ... ok
+test_changed_code (__main__.Tests) ... ok
+test_changed_inputs (__main__.Tests) ... ok
+test_exact_closed_prefix (__main__.Tests) ... ok
+test_missing_stream (__main__.Tests) ... ERROR
+
+======================================================================
+ERROR: test_missing_stream (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/test_resume.py", line 23, in test_missing_stream
+    s=LegacySink(expected_streams={('issuance','E2016','2015Q1'):'a'*64})
+TypeError: __init__() got an unexpected keyword argument 'expected_streams'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (errors=1)

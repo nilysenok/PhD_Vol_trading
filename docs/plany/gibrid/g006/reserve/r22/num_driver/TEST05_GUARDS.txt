@@ -1,0 +1,20 @@
+test_actual_prefix (__main__.Tests) ... ok
+test_disk_reserve (__main__.Tests) ... ok
+test_disk_sufficient (__main__.Tests) ... ok
+test_duplicate_key (__main__.Tests) ... ok
+test_extra_key (__main__.Tests) ... ok
+test_history_denied (__main__.Tests) ... ok
+test_missing_key (__main__.Tests) ... ok
+test_official_calendar (__main__.Tests) ... ok
+test_old_sha_mutation (__main__.Tests) ... ok
+test_physical_future_cut (__main__.Tests) ... ok
+test_source_mutation (__main__.Tests) ... ok
+test_source_seal (__main__.Tests) ... ok
+test_synthetic_name (__main__.Tests) ... ok
+test_time_exact_day_refused (__main__.Tests) ... ok
+test_time_future_refused (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.134s
+
+OK

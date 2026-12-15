@@ -1,0 +1,31 @@
+{
+  "E_opened": 0,
+  "historical_source_opened": 0,
+  "mode": "synthetic",
+  "status": "PASS_NUM_DRIVER",
+  "blocks": {
+    "E2016_2015Q1": {
+      "run": "SYNTHETIC_ROUTE_05",
+      "sha256": "308b9f3f95432829b7732777903ea331f76a5934fe5defe1dcce76b761769238"
+    },
+    "E2016_2015Q2": {
+      "run": "SYNTHETIC_ROUTE_05",
+      "sha256": "5d140aaee9a2fcc1be2308d49502ebdd8d96392f66418daa60380801355e5ac8"
+    }
+  },
+  "clock_checks": [
+    {
+      "branch": "E2016",
+      "first": "2014-01-01",
+      "last": "2015-04-01",
+      "receipts": 456,
+      "old_objects_verified": 56
+    }
+  ],
+  "checked_dates": 91,
+  "ready_days": 1,
+  "cold_days": 90,
+  "cpu_seconds": 6.427859000000001,
+  "wall_seconds": 6.430843417,
+  "peak_rss_bytes": 109297664
+}

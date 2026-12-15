@@ -1,0 +1,24 @@
+{
+  "E_opened": 0,
+  "active_certificates": 11,
+  "code_sha256": "f6733c5b1c7b6d30cc2acd9a6431c9eb1684083115e89ad632419d7e4aa9c0e1",
+  "compressed_six_tables_bytes": 23244,
+  "counts": {
+    "certificates": 11,
+    "daily": 91,
+    "geometry": 91,
+    "models": 34,
+    "provenance": 158,
+    "training": 136
+  },
+  "cpu_seconds": 6.4042509999999995,
+  "history_opened": 0,
+  "input_sha256": "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78",
+  "num_and_prep_unchanged": true,
+  "old_obligations_verified": 56,
+  "rss_peak_bytes": 108396544,
+  "six_resumed_streams_bitwise_equal": true,
+  "status": "PASS_FINAL_SYNTHETIC_DRIVER",
+  "unsigned_loading_limitations": 102,
+  "wall_seconds": 6.408481334
+}

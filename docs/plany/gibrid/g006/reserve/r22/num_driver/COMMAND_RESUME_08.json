@@ -1,0 +1,21 @@
+[
+  "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "-B",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/runner.py",
+  "--mode",
+  "synthetic",
+  "--run-id",
+  "SYNTHETIC_ROUTE_RESUMED_08",
+  "--code-lock",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/CODE_05.json",
+  "--code-sha",
+  "3f1befd1fae3d23cbe6d5b11c42d7d701a57cee487f59916b41c96f82de42b97",
+  "--input-lock",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/INPUT_LOCK.json",
+  "--input-sha",
+  "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78",
+  "--resume",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/SYNTHETIC_ROUTE_07/CHECKPOINT_01.json",
+  "--resume-sha",
+  "ba54bb5b613d4c7e8fb0be976f106d7056ab713f4158e2463046a75bd3c714f5"
+]

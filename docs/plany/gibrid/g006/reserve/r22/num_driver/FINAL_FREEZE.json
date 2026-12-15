@@ -1,0 +1,18 @@
+{
+  "E_opened": 0,
+  "NUM_PREP_unchanged": true,
+  "code_freeze": "CODE_05.json",
+  "code_sha256": "3f1befd1fae3d23cbe6d5b11c42d7d701a57cee487f59916b41c96f82de42b97",
+  "history_template": "HISTORY_COMMAND_05_TEMPLATE.json",
+  "history_template_sha256": "dc0c3a990911bfc17776ea96035df2ed56404245d01347e3495d477e0e4fbf6a",
+  "input_lock": "INPUT_LOCK.json",
+  "input_sha256": "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78",
+  "resume_command": "COMMAND_RESUME_08.json",
+  "resume_command_sha256": "633819dbd964fc5c016eea8e838fd65c5d04a3c213e78af3205426388a33429e",
+  "source_rows_real_opened": 0,
+  "status": "READY_FOR_SEPARATE_HISTORICAL_ADMISSION",
+  "synthetic_command": "COMMAND_07.json",
+  "synthetic_command_sha256": "86f660371c09426bd77cc5d7416774b10f69b61488edf23fd621970f60aa56cb",
+  "tests": 20,
+  "verification": "ae0362d6b3ce6b3246f9562b45f70706157358005f4d8a3672c890c6a401d323"
+}

@@ -1,0 +1,21 @@
+[
+  "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "-B",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/runner.py",
+  "--mode",
+  "history",
+  "--run-id",
+  "RUN_NUM_S_01",
+  "--code-lock",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/CODE_03.json",
+  "--code-sha",
+  "f6733c5b1c7b6d30cc2acd9a6431c9eb1684083115e89ad632419d7e4aa9c0e1",
+  "--input-lock",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/INPUT_LOCK.json",
+  "--input-sha",
+  "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78",
+  "--admission",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/ADMISSION_HISTORY_01.json",
+  "--admission-sha",
+  "REQUIRES_SEPARATE_REGISTERED_ADMISSION_SHA"
+]

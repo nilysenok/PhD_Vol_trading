@@ -1,0 +1,6 @@
+{
+  "code_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/CODE_03.json",
+  "code_sha256": "f6733c5b1c7b6d30cc2acd9a6431c9eb1684083115e89ad632419d7e4aa9c0e1",
+  "input_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/num_driver/INPUT_LOCK.json",
+  "input_sha256": "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78"
+}
