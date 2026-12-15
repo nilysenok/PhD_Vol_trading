@@ -1,0 +1,26 @@
+test_personal (__main__.Checks) ... ok
+test_shape (__main__.Checks) ... ok
+test_trim (__main__.Checks) ... ERROR
+test_fit (test757.Test) ... ok
+test_gain (test757.Test) ... ok
+test_scale (test757.Test) ... ok
+test_window (test757.Test) ... ok
+
+======================================================================
+ERROR: test_trim (__main__.Checks)
+----------------------------------------------------------------------
+numpy.exceptions.DTypePromotionError: The DType <class 'numpy.dtypes.DateTime64DType'> could not be promoted by <class 'numpy.dtypes.Int64DType'>. This means that no common DType exists for the given inputs. For example they cannot be stored in a single array unless the dtype is `object`. The full list of DTypes is: (<class 'numpy.dtypes.DateTime64DType'>, <class 'numpy.dtypes.Int64DType'>)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test758.py", line 23, in test_trim
+    z=windows(a,s,22);d,x,r=panel(a,s,22,z,{})
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core758.py", line 28, in panel
+    assert (day[mask,i]<s[mask,None]).all()
+numpy._core._exceptions._UFuncNoLoopError: ufunc 'less' did not contain a loop with signature matching types (<class 'numpy.dtypes.DateTime64DType'>, <class 'numpy.dtypes.Int64DType'>) -> None
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (errors=1)

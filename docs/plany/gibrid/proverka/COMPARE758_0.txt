@@ -1,0 +1,21 @@
+READY758.txt: OK
+release758.py: OK
+ISSUE758_0.txt: OK
+decision758.csv: OK
+effects758.csv: OK
+gate758.csv: OK
+groups758.csv: OK
+ledger758.csv: OK
+params758.csv: OK
+support758.csv: OK
+status 0 11705520 ec4ccc8941357bde3fcbd2dc9c5cee1487bc6496dd29624889d5eb275fe91f74
+identical matrix SHA 1026
+stream 1463190 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1026 max 1.6653345369377348e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 3496 max 1.3877787807814457e-17 1.2330889017078093e-13 strict abs, rel each side [0 0 0]
+params 324 max 0.0 0.0 strict abs, rel each side [0 0 0]
+effects 756 max 6.938893903907228e-18 1.9534659732478126e-14 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

@@ -1,0 +1,12 @@
+test_personal (__main__.Checks) ... ok
+test_shape (__main__.Checks) ... ok
+test_trim (__main__.Checks) ... ok
+test_fit (test757.Test) ... ok
+test_gain (test757.Test) ... ok
+test_scale (test757.Test) ... ok
+test_window (test757.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK

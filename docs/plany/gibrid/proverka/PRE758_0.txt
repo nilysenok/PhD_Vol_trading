@@ -1,0 +1,24 @@
+core758.py: OK
+test758.py: OK
+test758B.py: OK
+THEORY758.md: OK
+TEST758_0.txt: OK
+TEST758_1.txt: OK
+STOP758.md: OK
+pre758.py: OK
+pre728.py: OK
+core746.py: OK
+core756.py: OK
+core757.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+support 54 94da42a85b2a8b13b50a39e75ccece2b7f1dbcef3ef3797b25198c00d1108077
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS
