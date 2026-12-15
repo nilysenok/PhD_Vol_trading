@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==585:
+        from . import krug585_587
+        return krug585_587
     if n==584:
         from . import delayed584
         return delayed584
@@ -332,6 +335,8 @@ def execute(n,check):
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
     note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    if n==585:
+        note = 'возвраты к посещённым ценам закрытия и объём при возврате'
     if n==584:
         note = 'масштаб и время выигрыша быстрой памяти на зрелых целях'
     if n==583:
