@@ -1,0 +1,10 @@
+..........                                                               [100%]
+10 passed in 1.18s
+full 1
+full 5
+full 22
+T2019 1
+T2019 5
+T2019 22
+support.csv 5912 74f8cc6758c6585f74913054fcd01e5bf688f11bf13bc054bf3b79eecb276525
+gate.csv 113 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
