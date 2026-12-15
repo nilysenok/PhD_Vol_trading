@@ -91,10 +91,9 @@ def test_direct():
     for j in range(3):
         for k in range(6):
             def effect(u,v):
-                if j==2 and k==5:
-                    u,v = v,u
                 return [u*v,abs(u*v),max(-u,0.)*max(v,0.)][j]
-            value = sum(w[j,k,i,l]*effect(x[0,a,0],x[0,b,1])
+            t = int(j==2 and k==5)
+            value = sum(w[j,k,i,l]*effect(x[0,a,t],x[0,b,1-t])
                         for i,a in enumerate(ids) for l,b in enumerate(ids))
             den = .5*norm[j,k]*(x[0,ids,:2]**2).sum()
             assert z[0,0,26+12*j+k]==pytest.approx(value/den if den else 0.,abs=1.e-12)
@@ -127,8 +126,16 @@ def test_exposure():
 def test_additive_coverage():
     names,panel,axis,raw = build()
     net = proj.graph(raw)
-    np.testing.assert_allclose(proj.parts(net[3]),0.,atol=1.e-12)
-    assert not proj.evaluate(net,raw[:3])[:,:,32+4].any()
+    valid = np.isfinite(raw[:,:,:50:2])&np.isfinite(raw[:,:,1:50:2])
+    n = np.einsum('tik,tjk->ij',valid.astype(float),valid.astype(float))
+    np.fill_diagonal(n,0.)
+    np.testing.assert_allclose(proj.parts(n),0.,atol=1.e-10)
+    np.testing.assert_array_equal(net[3],n/(n+25.))
+    assert np.max(abs(proj.parts(net[3])[0]))>1.e-12
+    complete = np.ones_like(raw[:3])
+    flat = proj.graph(complete)
+    np.testing.assert_allclose(proj.parts(flat[3]),0.,atol=1.e-12)
+    assert not proj.evaluate(flat,complete)[:,:,32+4].any()
 
 
 def test_branch():
