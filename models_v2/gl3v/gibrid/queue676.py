@@ -172,4 +172,4 @@ def describe(tag,block,names,days,axis,net):
         for i,name in enumerate(names):
             vals=z[i,:9] if ok[i] else np.zeros(9)
             yield dict(branch=tag,block=block,s=str(s),d=str(d),ticker=name,
-                       Q=X[i],N=N[i],I=I[i],J=J[i],ready=int(ok[i]),**dict(zip('SVAPQZGCn',vals)))
+                       Q=X[i],N=N[i],I=I[i],J=J[i],ready=int(ok[i]),**dict(zip('S V A P Q2 Z G C n'.split(),vals)))

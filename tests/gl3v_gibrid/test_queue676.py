@@ -167,6 +167,7 @@ def test_branch():
     ledger = data['ledger'].pivot(index=['block','h'],columns='rule',values='sha256')
     for k in proj.CHANNELS:
         assert (ledger[k+'R']!=ledger['XP']).any()
+    assert {'Q','Q2'}<=set(out['graph'][0])
     assert len(out['graph'])==len(out['dates'])*17
     rows = run.timed_support('full',2016,panel,axis,raw)
     assert len(rows)==36
