@@ -1,0 +1,43 @@
+SYNTH739.txt: OK
+PRE739_0.txt: OK
+coverage739.csv: OK
+gate739.csv: OK
+masks739.csv: OK
+support739.csv: OK
+core739.py: OK
+test739.py: OK
+TEST739_0.txt: OK
+THEORY739.md: OK
+pre739.py: OK
+core739.py: OK
+test739.py: OK
+TEST739_0.txt: OK
+THEORY739.md: OK
+pre739.py: OK
+SYNTH735.txt: OK
+RUN735_0.txt: OK
+pairs735.csv: OK
+profile735.csv: OK
+summary735.csv: OK
+values735.csv: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+      rank           kkt  clipped  identified
+rule                                         
+DC       0  2.220446e-15        0          48
+DL      21  2.664535e-15        0          48
+DR      21  2.997602e-15        0          48
+HC       0  3.774758e-15        0          48
+HL      21  2.553513e-15       32          48
+HR      21  4.884981e-15        0          48
+SC       0  1.221245e-15        0          48
+SL      21  2.275957e-15        0          48
+SR      21  1.165734e-15        0          48
+U        0  3.386180e-15        0          48
+PASS 810 540 9180

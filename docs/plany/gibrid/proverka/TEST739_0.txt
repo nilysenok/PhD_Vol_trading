@@ -1,0 +1,10 @@
+test_coord (__main__.End) ... ok
+test_derive (__main__.End) ... ok
+test_gap (__main__.End) ... ok
+test_missing (__main__.End) ... ok
+test_rank (__main__.End) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.134s
+
+OK
