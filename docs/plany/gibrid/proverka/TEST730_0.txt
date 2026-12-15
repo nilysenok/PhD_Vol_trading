@@ -1,0 +1,9 @@
+test_causal (__main__.Check) ... ok
+test_degenerate (__main__.Check) ... ok
+test_sign (__main__.Check) ... ok
+test_windows (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.118s
+
+OK

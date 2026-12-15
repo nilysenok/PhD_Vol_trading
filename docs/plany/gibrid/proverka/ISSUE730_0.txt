@@ -1,0 +1,31 @@
+SYNTH730.txt: OK
+PRE730_0.txt: OK
+coverage730.csv: OK
+gate730.csv: OK
+support730.csv: OK
+core730.py: OK
+test730.py: OK
+TEST730_0.txt: OK
+THEORY730.md: OK
+pre730.py: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+      rank           kkt  clipped  identified
+rule                                         
+AC       0  1.665335e-15        0          48
+AL      10  2.609024e-15        0          48
+AR      10  2.553513e-15        8          48
+MC       0  1.304512e-15       64          48
+ML      11  2.831069e-15        5          48
+MR      11  1.304512e-15       36          48
+TC       0  2.997602e-15        2          48
+TL      11  1.221245e-15        5          48
+TR      11  2.331468e-15        5          48
+U        0  5.107026e-15        2          48
+PASS 810 540 9180

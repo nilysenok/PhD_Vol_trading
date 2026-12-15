@@ -1,0 +1,42 @@
+ISSUED730.txt: OK
+score730.py: OK
+SCORE730_0.txt: OK
+counts730.csv: OK
+coverage730.csv: OK
+dates730.csv: OK
+decision730.csv: OK
+decomposition730.csv: OK
+freeze730.csv: OK
+gains730.csv: OK
+gate730.csv: OK
+groups730.csv: OK
+ledger730.csv: OK
+params730.csv: OK
+support730.csv: OK
+SYNTH730.txt: OK
+PRE730_0.txt: OK
+coverage730.csv: OK
+gate730.csv: OK
+support730.csv: OK
+core730.py: OK
+test730.py: OK
+TEST730_0.txt: OK
+THEORY730.md: OK
+pre730.py: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+removed 108 added 108
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+original level 162 max 2.6443690986921453e-16 fail 0
+original within 162 max 1.3986208025063007e-16 fail 0
+original between 162 max 1.9081958235744878e-16 fail 0
+original sorting 162 max 1.3314002678121994e-16 fail 0
+original cost 162 max 1.235990476633475e-16 fail 0
+original gain 162 max 3.8207284558389176e-16 fail 0
+original rows 162 fields 972 cumulative errors 0
+PASS

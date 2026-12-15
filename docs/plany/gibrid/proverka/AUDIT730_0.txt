@@ -1,0 +1,12 @@
+SYNTH730.txt: OK
+PRE730_0.txt: OK
+coverage730.csv: OK
+gate730.csv: OK
+support730.csv: OK
+available    0.0
+eligible     0.0
+dtype: float64
+support 54 PASS
+coverage 306 PASS
+gate 6 PASS
+PASS

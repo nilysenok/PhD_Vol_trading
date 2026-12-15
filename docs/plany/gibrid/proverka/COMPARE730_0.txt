@@ -1,0 +1,65 @@
+exit 0 length 9241200 digest 5e9462450e8859e1c65efc6dc3225d4f2c35cfb74692c1cb7443a808408ffdb8
+all SHA before comparison PASS 9241200
+SYNTH730.txt: OK
+PRE730_0.txt: OK
+coverage730.csv: OK
+gate730.csv: OK
+support730.csv: OK
+core730.py: OK
+test730.py: OK
+TEST730_0.txt: OK
+THEORY730.md: OK
+pre730.py: OK
+core728.py: OK
+test728.py: OK
+TEST728_0.txt: OK
+TEST728_1.txt: OK
+THEORY728.md: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+logerr 6.572520305780927e-14
+prediction 810 1155150 1.6132928326584306e-16 1.604627375797862e-07 errors 0 {'B': 0.0, 'XP': 0.0, 'T': 0.0, 'P': 0.0, 'OR': 0.0, 'U': np.float64(4.597017211338539e-17), 'AR': np.float64(1.2967057982926633e-16), 'AL': np.float64(3.0357660829594124e-17), 'AC': np.float64(3.122502256758253e-17), 'TR': np.float64(8.500145032286355e-17), 'TL': np.float64(1.6132928326584306e-16), 'TC': np.float64(8.673617379884035e-18), 'MR': np.float64(5.551115123125783e-17), 'ML': np.float64(7.806255641895632e-17), 'MC': np.float64(1.6696713456276768e-17)}
+ledger loss 810 max 3.885780586188048e-16 fail 0
+ledger rmse 810 max 5.421010862427522e-19 fail 0
+ledger mae 810 max 7.589415207398531e-19 fail 0
+ledger rows 810 fields 4860 cumulative errors 0
+dates maximum 162 max 5.952269926945419e-17 fail 0
+dates minimum 162 max 1.1514227071796057e-16 fail 0
+dates without 162 max 3.677613769070831e-16 fail 0
+dates rows 162 fields 1296 cumulative errors 0
+params theta 540 max 2.4424906541753444e-15 fail 0
+params rms 540 max 1.3877787807814457e-17 fail 0
+params bound 540 max 1.6792123247455493e-15 fail 0
+params kkt 540 max 3.4416913763379853e-15 fail 0
+params rows 540 fields 5400 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 120
+groups dq 2760 max 1.6306400674181987e-16 fail 0
+groups rows 2760 fields 5520 cumulative errors 0
+gains gain 756 max 4.59322250373484e-16 fail 0
+gains linear 756 max 1.4046923346722195e-15 fail 0
+gains logpart 756 max 9.60603124822157e-16 fail 0
+gains pos 756 max 5.776629175002768e-16 fail 0
+gains neg 756 max 6.548581121812447e-16 fail 0
+gains best_s 756 max 1.1557595158695477e-16 fail 0
+gains best_v 756 max 1.1557595158695477e-16 fail 0
+gains cost 756 max 5.35162192338845e-16 fail 0
+gains rows 756 fields 7560 cumulative errors 0
+primary mismatch {'AR': 54, 'TR': 54, 'MR': 54} {'U': 54, 'AR': 54, 'AL': 54}
+original_AR level 54 max 2.6443690986921453e-16 fail 0
+original_AR sorting 54 max 1.317305639569888e-16 fail 0
+original_AR cost 54 max 1.235990476633475e-16 fail 0
+original_AR between 54 max 1.9016906105395748e-16 fail 0
+original_AR within 54 max 1.3986208025063007e-16 fail 0
+original_AR gain 54 max 3.694961003830599e-16 fail 0
+original_AR rows 54 fields 324 cumulative errors 0
+decomposition level 162 max 2.6443690986921453e-16 fail 0
+decomposition sorting 162 max 1.317305639569888e-16 fail 0
+decomposition cost 162 max 1.235990476633475e-16 fail 0
+decomposition between 162 max 1.9016906105395748e-16 fail 0
+decomposition within 162 max 1.3986208025063007e-16 fail 0
+decomposition gain 162 max 3.694961003830599e-16 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 9180 fields 18360 cumulative errors 0
+PASS
