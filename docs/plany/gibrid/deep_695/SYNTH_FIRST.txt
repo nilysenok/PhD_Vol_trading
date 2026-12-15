@@ -1,0 +1,46 @@
+FFF.F...                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________________ test_causal __________________________________
+tests/gl3v_gibrid/test_queue695.py:34: in test_causal
+    frames,rows=proj.past(t,v,r)
+models_v2/gl3v/gibrid/queue695.py:53: in past
+    q,mats=operators(c)
+models_v2/gl3v/gibrid/queue695.py:21: in operators
+    np.testing.assert_allclose(mat@h@P,np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
+E   RuntimeWarning: divide by zero encountered in matmul
+__________________________________ test_basis __________________________________
+tests/gl3v_gibrid/test_queue695.py:55: in test_basis
+    q,m=proj.operators(c[None])
+models_v2/gl3v/gibrid/queue695.py:21: in operators
+    np.testing.assert_allclose(mat@h@P,np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
+E   RuntimeWarning: divide by zero encountered in matmul
+________________________________ test_gradient _________________________________
+tests/gl3v_gibrid/test_queue695.py:74: in test_gradient
+    fits,rows=proj.fit(w,r,t,v)
+models_v2/gl3v/gibrid/queue695.py:102: in fit
+    frames,rows=past(t,v,r)
+models_v2/gl3v/gibrid/queue695.py:53: in past
+    q,mats=operators(c)
+models_v2/gl3v/gibrid/queue695.py:21: in operators
+    np.testing.assert_allclose(mat@h@P,np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
+E   RuntimeWarning: divide by zero encountered in matmul
+_________________________________ test_branch __________________________________
+tests/gl3v_gibrid/test_queue695.py:128: in test_branch
+    a=execute(True)
+tests/gl3v_gibrid/test_queue695.py:126: in execute
+    run.branch('full',2016,panel,data,out,io.BytesIO(),release)
+models_v2/gl3v/gibrid/screen695.py:60: in branch
+    fits,window=g.fit(w[use],r[use]/xp[use],s[use],v[use])
+models_v2/gl3v/gibrid/queue695.py:102: in fit
+    frames,rows=past(t,v,r)
+models_v2/gl3v/gibrid/queue695.py:53: in past
+    q,mats=operators(c)
+models_v2/gl3v/gibrid/queue695.py:21: in operators
+    np.testing.assert_allclose(mat@h@P,np.broadcast_to(P,c.shape),atol=1.e-9,rtol=1.e-9)
+E   RuntimeWarning: divide by zero encountered in matmul
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue695.py::test_causal - RuntimeWarning: divi...
+FAILED tests/gl3v_gibrid/test_queue695.py::test_basis - RuntimeWarning: divid...
+FAILED tests/gl3v_gibrid/test_queue695.py::test_gradient - RuntimeWarning: di...
+FAILED tests/gl3v_gibrid/test_queue695.py::test_branch - RuntimeWarning: divi...
+4 failed, 4 passed in 1.06s
