@@ -50,7 +50,8 @@ def test_control():
     x = g.states(panel,names)
     w,_,_ = g.graph(x,axis[400],22)
     a,b = x[1][310:330],x[2][310:330]
-    m,z,c = g.summary(a,b,w)
+    from models_v2.gl3v.gibrid.net624 import summary
+    m,z,c = summary(a,b,w)
     for i in range(17):
         ix = [k for k in range(17) if k!=i]
         for k,r in enumerate([a,b,(a-a[:,i,None])**2]):
