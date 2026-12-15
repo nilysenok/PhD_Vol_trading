@@ -185,4 +185,9 @@ def test_persistent_panel():
     panel.loc[panel.ticker=='IRAO','ticker']='A00'
     raw=proj.History(panel,d,names)
     rows=run.timed_support('full',2016,panel,d,raw)
+    assert sum(r['active'] for r in rows)==24
+    # Second synthetic intervention: remove the T03 zero only in the positive control.
+    panel.loc[panel.rv==0.,'rv']=1.
+    raw=proj.History(panel,d,names)
+    rows=run.timed_support('full',2016,panel,d,raw)
     assert sum(r['active'] for r in rows)==27
