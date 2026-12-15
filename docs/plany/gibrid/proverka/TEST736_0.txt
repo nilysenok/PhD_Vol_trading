@@ -1,0 +1,8 @@
+test_affine (__main__.T) ... ok
+test_exclusion (__main__.T) ... ok
+test_timing (__main__.T) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.057s
+
+OK

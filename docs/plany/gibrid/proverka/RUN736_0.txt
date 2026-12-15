@@ -1,0 +1,26 @@
+core736.py: OK
+test736.py: OK
+TEST736_0.txt: OK
+run736.py: OK
+THEORY736.md: OK
+SYNTH735.txt: OK
+RUN735_0.txt: OK
+pairs735.csv: OK
+profile735.csv: OK
+summary735.csv: OK
+values735.csv: OK
+archive full 75 15 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 39 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+menus 17 4886f8b96ed0463e8867f9e80a28796b82c997c58c50717f316b79fa1b416ebc
+signals 1510 1f8f6e5712fdb24f5831e32cf1618ba9ecf00e6951ee6acbfc51752d95bb4e86
+slopes 918 2dd58073a4ede0d94859ee3fe5aff308940c005c5560befb97d1e1d6f9be8db9
+summary 54 fd97095a71ceff3f9bf9f6eaff754e9e22b5dc4bac2c8f98c0612bee6b78b34d
+           passedE  passedA
+branch h                   
+T2019  1         2        4
+       5         7        2
+       22        6        1
+full   1         1        2
+       5         1        1
+       22        1        0
+PASS

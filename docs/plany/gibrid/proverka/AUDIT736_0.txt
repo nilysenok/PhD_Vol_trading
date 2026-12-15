@@ -1,0 +1,28 @@
+SYNTH736.txt: OK
+RUN736_0.txt: OK
+menus736.csv: OK
+signals736.csv: OK
+slopes736.csv: OK
+summary736.csv: OK
+menus gd 0.0
+menus 17 PASS
+signals 1510 PASS
+slopes actual 0.0
+slopes gapG 0.0
+slopes normG 0.0
+slopes ed 0.0
+slopes width 0.0
+slopes gapE 0.0
+slopes normE 0.0
+slopes personal 0.0
+slopes average 0.0
+slopes wrong 0.0
+slopes 918 PASS
+summary span 0.0
+summary G 0.0
+summary E 0.0
+summary errP 0.0
+summary errA 0.0
+summary errW 0.0
+summary 54 PASS
+PASS
