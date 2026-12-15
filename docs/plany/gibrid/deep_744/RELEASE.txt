@@ -1,0 +1,8 @@
+....                                                                     [100%]
+4 passed in 0.29s
+storage.txt 80 0eab3a1e2f55d2a52c649facad7f5fea8dee29ee1f38f074fff03d7920dfda28
+support.csv 1576 541b182ed61ed9e1d45a6f4674ad6a851daedc1f7d1eba615a90ac966d2e0d7f
+ledger.csv 152899 44ad182e2128e7bed33e95b78cd3f498ef07cafb85e89220cadecbf2c77f38e0
+groups.csv 175642 1bcf0f49ca4b6921ed17314305ef47d548070bb48b2a6d7651b4c70e86e5d8a7
+gate.csv 113 4f832f3c7079bd1dba882f25da68c6fcef5f3bbe1e70bd0bed1a9200c5ef6186
+decision.csv 378 1285eda3052d105c03a0bd34149c1cb786862236001080bde917ea602e6c8803
