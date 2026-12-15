@@ -1,0 +1,11 @@
+test_calendar (__main__.Test) ... ok
+test_cells (__main__.Test) ... ok
+test_full (__main__.Test) ... ok
+test_profile (__main__.Test) ... ok
+test_rounded (__main__.Test) ... ok
+test_shock (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.525s
+
+OK

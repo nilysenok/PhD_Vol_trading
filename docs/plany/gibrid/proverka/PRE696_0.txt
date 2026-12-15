@@ -1,0 +1,7 @@
+{'branch': 'full', 'year': 2015, 'requests': 250, 'complete': 218, 'first': '2015-01-20', 'last': '2015-11-30', 'vmax': '2015-12-30', 'split': 0}
+{'branch': 'full', 'year': 2016, 'requests': 252, 'complete': 230, 'first': '2016-01-04', 'last': '2016-11-30', 'vmax': '2016-12-30', 'split': 0}
+{'branch': 'T2019', 'year': 2015, 'requests': 250, 'complete': 218, 'first': '2015-01-20', 'last': '2015-11-30', 'vmax': '2015-12-30', 'split': 0}
+{'branch': 'T2019', 'year': 2016, 'requests': 252, 'complete': 230, 'first': '2016-01-04', 'last': '2016-11-30', 'vmax': '2016-12-30', 'split': 0}
+{'branch': 'T2019', 'year': 2017, 'requests': 252, 'complete': 230, 'first': '2017-01-03', 'last': '2017-11-29', 'vmax': '2017-12-29', 'split': 0}
+{'branch': 'T2019', 'year': 2018, 'requests': 254, 'complete': 232, 'first': '2018-01-03', 'last': '2018-11-29', 'vmax': '2018-12-29', 'split': 0}
+PASS
