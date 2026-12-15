@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SYNTHETIC_CANDIDATE_PENDING_REGISTRATION",
+  "files": {
+    "CACHED_ENTROPY_01.json": "d8c0930349e08f60f040a02ad5045189b2b4caf42a7546b8dc950f36989caa7a",
+    "CACHED_ENTROPY_01.txt": "c4eca1419b733400442dd961c36e4ad8fe6ebebd79d7c717c4c628eab63202a0",
+    "CACHE_COMPARE_01.json": "0a8eaf51447ca6ebebf85fffbf8ebc8a83c0dc8cc84fda11167163cb8178af02",
+    "CACHE_UNIT_01.txt": "2d43ecde2a94a735cd3c134fa21653275f231b67e7dbab5ffebe27f9f3480fc5",
+    "ORIGINAL_ENTROPY_01.json": "d9c97629a85bbd3d1358a891bd5036817c04f66b60f34597dfd76f62457bd1a7",
+    "ORIGINAL_ENTROPY_01.txt": "3becc1b1cab1011e544f902c21f8c26f760844ce7b54145b1871bb422afb6123",
+    "PROPOSAL.md": "f2e6ad554906665c3d46ec05f7798d964d5f7b258834710973cfdfbf5efe97fd",
+    "benchmark.py": "b779793f87cf712356c2ed145c63d13118dd96efff14151f2d68acf431e1bf22",
+    "choices_cached.py": "3774906a81a410fa5f97e7a6b77708ad41f1cb78ac97d90ee49e9e6263e11c4c",
+    "fit_cache_top.py": "102b60b3e182219f043ed88a28faa231b753f1d2680f84e6d5372def1d5edea4",
+    "history_flow_opt.py": "0e99262420d48dac559ead061bbfe18129deedd3e1400c0cfa820237593dca51",
+    "prefix_cache.py": "115866148fc3295b300f3ab58c9d5ee53ca9069ff26123de6cac3a528780c028",
+    "projection_cached.py": "82465248749aeb3fd97104a56992d8220a6b3811539bc82ad60ef62883aceeaf",
+    "test_cache.py": "da1c1483d0f58c660e2068488ab1aa929354a0dc4bf0cb0b518e6f7e7c2651a1"
+  },
+  "historical_applied": false,
+  "E_opened": 0,
+  "old_E2016_unchanged": true
+}

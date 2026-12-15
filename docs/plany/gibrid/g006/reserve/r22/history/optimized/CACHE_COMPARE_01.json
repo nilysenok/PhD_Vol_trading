@@ -1,0 +1,65 @@
+{
+  "artificial_only": true,
+  "original_cpu": 60.734558,
+  "cached_cpu": 16.132826,
+  "speedup": 3.7646571034733776,
+  "streams": [
+    {
+      "kind": "geometry",
+      "block": "2015Q1",
+      "rows": 90,
+      "same": true
+    },
+    {
+      "kind": "geometry",
+      "block": "2015Q2",
+      "rows": 3,
+      "same": true
+    },
+    {
+      "kind": "issuance",
+      "block": "2015Q1",
+      "rows": 1530,
+      "same": true
+    },
+    {
+      "kind": "issuance",
+      "block": "2015Q2",
+      "rows": 51,
+      "same": true
+    },
+    {
+      "kind": "labels",
+      "block": "2015Q1",
+      "rows": 1530,
+      "same": true
+    },
+    {
+      "kind": "labels",
+      "block": "2015Q2",
+      "rows": 51,
+      "same": true
+    },
+    {
+      "kind": "parameters",
+      "block": "2015Q1",
+      "rows": 17,
+      "same": true
+    },
+    {
+      "kind": "parameters",
+      "block": "2015Q2",
+      "rows": 17,
+      "same": true
+    },
+    {
+      "kind": "residuals",
+      "block": "2015Q2",
+      "rows": 33,
+      "same": true
+    }
+  ],
+  "counter_equality": true,
+  "E_opened": 0,
+  "status": "PASS_EXACT_ALL_STREAMS"
+}

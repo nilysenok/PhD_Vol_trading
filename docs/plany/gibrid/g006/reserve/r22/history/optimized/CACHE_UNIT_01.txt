@@ -1,0 +1,9 @@
+test_precision_caches_separate_and_enclosing (test_cache.CacheTests) ... ok
+test_sha_identical_to_uncached_tree (test_cache.CacheTests) ... ok
+test_top_fit_same_certified_mu (test_cache.CacheTests) ... ok
+test_top_only_and_no_query_contamination (test_cache.CacheTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.034s
+
+OK

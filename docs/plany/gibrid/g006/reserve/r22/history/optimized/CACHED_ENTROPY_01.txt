@@ -1,0 +1,87 @@
+{
+  "variant": "cached",
+  "case": "entropy",
+  "artificial_only": true,
+  "wall_seconds": 16.172841166999998,
+  "cpu_seconds": 16.132826,
+  "peak_rss": 296157184,
+  "streams": [
+    {
+      "kind": "geometry",
+      "branch": "E2016",
+      "block": "2015Q1",
+      "rows": 90,
+      "logical_sha256": "e525e933513f5d79aaeb163d05afb60277c6d6ec14d69c86cb77fc1a9a358f8e"
+    },
+    {
+      "kind": "geometry",
+      "branch": "E2016",
+      "block": "2015Q2",
+      "rows": 3,
+      "logical_sha256": "a347899a9661f614a04023cd634d75f0fb58d533f5828679c6adfa9182f401e8"
+    },
+    {
+      "kind": "issuance",
+      "branch": "E2016",
+      "block": "2015Q1",
+      "rows": 1530,
+      "logical_sha256": "3a90d5ed079d8615ac393d464feb8579fcb3727a4f277d5dd9c6edaa9e70ba6d"
+    },
+    {
+      "kind": "issuance",
+      "branch": "E2016",
+      "block": "2015Q2",
+      "rows": 51,
+      "logical_sha256": "7d868af4f4503352e6066002e70156fd314e578e1f1124bbdda72195f1ed7799"
+    },
+    {
+      "kind": "labels",
+      "branch": "E2016",
+      "block": "2015Q1",
+      "rows": 1530,
+      "logical_sha256": "4d636e155b45a530fd7b02595f068d8b7f9cd1edcc33fbeb33965712ac89769d"
+    },
+    {
+      "kind": "labels",
+      "branch": "E2016",
+      "block": "2015Q2",
+      "rows": 51,
+      "logical_sha256": "7a1f1141efd79f17ae0e48a26cf52bec4cb17431811af3bd9534ff2ec940cf4a"
+    },
+    {
+      "kind": "parameters",
+      "branch": "E2016",
+      "block": "2015Q1",
+      "rows": 17,
+      "logical_sha256": "6b7a1d879f79e070a98403e869ed54835012de5323f6206c06d9d1a898b8bb61"
+    },
+    {
+      "kind": "parameters",
+      "branch": "E2016",
+      "block": "2015Q2",
+      "rows": 17,
+      "logical_sha256": "c486a413e96f223c950231393789101dc0f5005ab9e40847f8517a570f851365"
+    },
+    {
+      "kind": "residuals",
+      "branch": "E2016",
+      "block": "2015Q2",
+      "rows": 33,
+      "logical_sha256": "076788140bdb51143e5b985b3325ae0f5bb0eb4908f31053ee30561a6d4ef422"
+    }
+  ],
+  "counters": {
+    "source_calls": 458,
+    "issued": 1581,
+    "target_label_receipts": 986,
+    "source_rows_read": 1870,
+    "target_Y_unique": 714,
+    "e_updates": 714,
+    "signal_error_references": 17221,
+    "coarse_label_references": 986,
+    "market_label_references": 2907,
+    "first_target_label_receipt": "2015-02-03"
+  },
+  "history_opened": false,
+  "E_opened": 0
+}
