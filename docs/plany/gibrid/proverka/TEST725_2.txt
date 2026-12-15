@@ -1,0 +1,8 @@
+test_alignment (__main__.Test) ... ok
+test_future (__main__.Test) ... ok
+test_triples (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.473s
+
+OK

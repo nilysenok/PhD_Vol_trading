@@ -1,0 +1,26 @@
+SYNTH725.txt: OK
+PRE725_0.txt: OK
+support725.csv: OK
+gate725.csv: OK
+core725.py: OK
+pre725.py: OK
+test725.py: OK
+first_test725.py: OK
+STOP725.md: OK
+THEORY725.md: OK
+TEST725_0.txt: OK
+TEST725_1.txt: OK
+fixed725.py: OK
+test_fixed725.py: OK
+TEST725_2.txt: OK
+reissue725.py: OK
+score_fixed725.py: OK
+compare_fixed725.py: OK
+STOP_ISSUE725.md: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+PASS 1026 12852 306

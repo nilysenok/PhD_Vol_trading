@@ -1,0 +1,45 @@
+SYNTH725.txt: OK
+PRE725_0.txt: OK
+support725.csv: OK
+gate725.csv: OK
+core725.py: OK
+pre725.py: OK
+test725.py: OK
+first_test725.py: OK
+STOP725.md: OK
+THEORY725.md: OK
+TEST725_0.txt: OK
+TEST725_1.txt: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release725.py", line 64, in <module>
+    for _ in generate(True):pass
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release725.py", line 35, in generate
+    for v,u in zip(alt,(good,raw,stats,mult)):np.testing.assert_equal(v,u[[j]])
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 333, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 39 / 238 (16.4%)
+Max absolute difference among violations: 4.3298698e-15
+Max relative difference among violations: 5.9332476e-15
+ ACTUAL: array([[[0.594203, 0.602572, 0.602679, 0.633291, 0.643202, 0.659694,
+         0.609327, 0.659075, 0.559578, 0.66158 , 0.41289 , 0.599719,
+         0.603246, 0.564065],...
+ DESIRED: array([[[0.594203, 0.602572, 0.602679, 0.633291, 0.643202, 0.659694,
+         0.609327, 0.659075, 0.559578, 0.66158 , 0.41289 , 0.599719,
+         0.603246, 0.564065],...

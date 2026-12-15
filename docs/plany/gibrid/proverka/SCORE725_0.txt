@@ -1,0 +1,50 @@
+SYNTH725c.txt: OK
+params725.csv: OK
+counts725.csv: OK
+freeze725.csv: OK
+ISSUE725_2.txt: OK
+SYNTH725.txt: OK
+PRE725_0.txt: OK
+support725.csv: OK
+gate725.csv: OK
+core725.py: OK
+pre725.py: OK
+test725.py: OK
+first_test725.py: OK
+STOP725.md: OK
+THEORY725.md: OK
+TEST725_0.txt: OK
+TEST725_1.txt: OK
+fixed725.py: OK
+test_fixed725.py: OK
+TEST725_2.txt: OK
+reissue725.py: OK
+score_fixed725.py: OK
+compare_fixed725.py: OK
+STOP_ISSUE725.md: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+branch  h signal  wins  outer  names  passed
+ T2019  1      S     0  False      2   False
+ T2019  1      V     0  False      2   False
+ T2019  1      A     0  False      1   False
+ T2019  5      S     0  False      0   False
+ T2019  5      V     0  False      0   False
+ T2019  5      A     0  False      0   False
+ T2019 22      S     0  False      0   False
+ T2019 22      V     0  False      0   False
+ T2019 22      A     0  False      0   False
+  full  1      S     0  False      7   False
+  full  1      V     0  False      6   False
+  full  1      A     0  False      7   False
+  full  5      S     0  False      5   False
+  full  5      V     0  False      5   False
+  full  5      A     0  False      6   False
+  full 22      S     0  False      9   False
+  full 22      V     0  False      9   False
+  full 22      A     0  False      8   False
+PASS 1026 SHA and metrics

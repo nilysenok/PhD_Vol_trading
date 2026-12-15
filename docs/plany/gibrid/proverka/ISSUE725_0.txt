@@ -1,0 +1,24 @@
+SYNTH725.txt: OK
+PRE725_0.txt: OK
+support725.csv: OK
+gate725.csv: OK
+core725.py: OK
+pre725.py: OK
+test725.py: OK
+first_test725.py: OK
+STOP725.md: OK
+THEORY725.md: OK
+TEST725_0.txt: OK
+TEST725_1.txt: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release725.py", line 63, in <module>
+    for _ in generate(True):pass
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/release725.py", line 22, in generate
+    for j,r in enumerate(RULES[:5]):assert sha(parent[h][:,:,j])==ref.loc[br,blk,h,r]
+AssertionError

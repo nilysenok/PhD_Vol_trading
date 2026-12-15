@@ -1,0 +1,16 @@
+test_alignment (__main__.Test) ... ok
+test_future (__main__.Test) ... FAIL
+test_triples (__main__.Test) ... ok
+
+======================================================================
+FAIL: test_future (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test725.py", line 35, in test_future
+    assert normal[0][57,0] and normal[0][88,0]
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+FAILED (failures=1)

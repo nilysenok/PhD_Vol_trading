@@ -1,0 +1,61 @@
+exit 0 length 11705520 digest cf6390d8ad1e45b3070e27805a2067744e013adfb385f03bcbfebe335aaafceb
+all SHA before comparison PASS 11705520
+SYNTH725.txt: OK
+PRE725_0.txt: OK
+support725.csv: OK
+gate725.csv: OK
+core725.py: OK
+pre725.py: OK
+test725.py: OK
+first_test725.py: OK
+STOP725.md: OK
+THEORY725.md: OK
+TEST725_0.txt: OK
+TEST725_1.txt: OK
+fixed725.py: OK
+test_fixed725.py: OK
+TEST725_2.txt: OK
+reissue725.py: OK
+score_fixed725.py: OK
+compare_fixed725.py: OK
+STOP_ISSUE725.md: OK
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+logerr 2.1316282072803006e-14
+prediction 1026 1463190 3.621235256101585e-17 3.615286290644392e-08 errors 0 {'B': np.float64(4.336808689942018e-18), 'XP': np.float64(1.5612511283791264e-17), 'T': np.float64(1.3877787807814457e-17), 'P': np.float64(1.3010426069826053e-17), 'OR': np.float64(3.621235256101585e-17), 'S': np.float64(1.9081958235744878e-17), 'V': np.float64(2.0816681711721685e-17), 'A': np.float64(1.9081958235744878e-17), 'SD': np.float64(1.734723475976807e-17), 'VD': np.float64(1.734723475976807e-17), 'AD': np.float64(1.734723475976807e-17), 'N': np.float64(2.0816681711721685e-17), 'L': np.float64(1.5612511283791264e-17), 'F': np.float64(2.0816681711721685e-17), 'G': np.float64(1.5612511283791264e-17), 'H': np.float64(2.2551405187698492e-17), 'C': np.float64(1.9081958235744878e-17), 'PX': np.float64(1.9081958235744878e-17), 'Y': np.float64(1.9081958235744878e-17)}
+ledger loss 1026 max 5.551115123125783e-16 fail 0
+ledger rmse 1026 max 7.589415207398531e-19 fail 0
+ledger mae 1026 max 8.673617379884035e-19 fail 0
+ledger rows 1026 fields 6156 cumulative errors 0
+params m 306 max 3.1086244689504383e-15 fail 0
+params dz 306 max 4.996003610813204e-16 fail 0
+params dx 306 max 5.273559366969494e-16 fail 0
+params dm 306 max 1.0581813203458523e-16 fail 0
+params freq 306 max 3.885780586188048e-16 fail 0
+params rows 306 fields 6120 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 152
+groups dq 3496 max 6.245004513516506e-17 fail 0
+groups rows 3496 fields 6992 cumulative errors 0
+gains gain 486 max 1.0061396160665481e-16 fail 0
+gains linear 486 max 1.9081958235744878e-16 fail 0
+gains logpart 486 max 1.5959455978986625e-16 fail 0
+gains pos 486 max 9.71445146547012e-17 fail 0
+gains neg 486 max 6.938893903907228e-17 fail 0
+gains best_s 486 max 3.230922474006803e-17 fail 0
+gains best_v 486 max 3.2959746043559335e-17 fail 0
+gains cost 486 max 2.42861286636753e-17 fail 0
+gains rows 486 fields 4860 cumulative errors 0
+decomposition level 162 max 6.591949208711867e-17 fail 0
+decomposition sorting 162 max 4.5319650809894085e-17 fail 0
+decomposition cost 162 max 1.3877787807814457e-17 fail 0
+decomposition between 162 max 5.204170427930421e-17 fail 0
+decomposition within 162 max 3.2959746043559335e-17 fail 0
+decomposition gain 162 max 4.5102810375396984e-17 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+counts rows 12852 fields 25704 cumulative errors 0
+PASS
