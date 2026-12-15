@@ -27,7 +27,7 @@ def admission(n):
     assert len(v)==162 and len(d)==306 and len(dec)==30
     assert not d.duplicated(['branch','h','k','ticker']).any()
     direction = np.sign(d.beta)
-    if n in (570,571,579,580,581,582,583):
+    if n in (570,571,579,580,581,582,583,584):
         direction = direction.where(d.beta.abs()>1.e-12,0)
     assert d.sign.eq(direction).all()
     assert d[['changed','changed_t','changed_v']].le(d.available,axis=0).all(axis=None)
@@ -311,3 +311,18 @@ def test_decision583():
     b = v[v.block.isin(['2016','2018'])&v.k.eq(5)]
     assert b[b.h.eq(1)].model.lt(b[b.h.eq(1)].diagonal).all()
     assert b[b.h.eq(22)].model.gt(b[b.h.eq(22)].diagonal).all()
+
+
+def test_decision584():
+    result = admission(584)
+    assert not result.passed.any()
+    assert result.groupby('branch').wins.max().to_dict()=={'T2019':2,'full':0}
+    p = read(584,'COEF')
+    a = p[p.active]
+    assert a[['b0','b1','b2','b3']].sum(axis=1).eq(a.eligible).all()
+    g = a.query("model=='P' and h==22 and cut in ['2016-01-01','2018-01-01']")
+    assert len(g)==102 and g[['b0','b1','b2','b3']].min().min()>0
+    assert g.groupby(['cut','k']).eligible.sum().tolist()==[4894]*3+[13462]*3
+    d = read(584,'BITS')
+    assert len(d)==102 and not d.duplicated(['end','ticker','h']).any()
+    assert d.sha256.str.fullmatch('[a-f0-9]{64}').all()
