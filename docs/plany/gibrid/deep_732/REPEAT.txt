@@ -1,0 +1,32 @@
+....                                                                     [100%]
+4 passed in 0.81s
+   branch    part signal   n  wins  outer  passed
+0   T2019     all      N  12    12      1       1
+1   T2019     all      R  12    11      1       1
+2   T2019     all     Z+  12     8      1       0
+3   T2019     all     Z-  12     4      0       0
+4   T2019  common      N  12    12      1       1
+5   T2019  common      R  12    12      1       1
+6   T2019  common     Z+  12     8      1       0
+7   T2019  common     Z-  12     2      0       0
+8   T2019    four      N  12    12      1       1
+9   T2019    four      R  12     8      1       0
+10  T2019    four     Z+  12     7      1       0
+11  T2019    four     Z-  12     5      0       0
+12   full     all      N   4     4      1       1
+13   full     all      R   4     3      1       1
+14   full     all     Z+   4     1      1       0
+15   full     all     Z-   4     3      0       0
+16   full  common      N   4     4      1       1
+17   full  common      R   4     4      1       1
+18   full  common     Z+   4     1      1       0
+19   full  common     Z-   4     2      0       0
+20   full    four      N   4     4      1       1
+21   full    four      R   4     2      1       0
+22   full    four     Z+   4     2      1       0
+23   full    four     Z-   4     2      0       0
+coverage 306 47143feb0dbb789c804d03ab8d6d52c645c1ae58591d7d1ae82374ae49ed6dd0
+slots 12240 92028ee5dbb59e9faf132d466c48708393cc89b64db0fd2b06c6632b2f2dac3f
+masks 18 26bd1d37861af92c48121d5f6998d870451c1518ada08ee1c735a33b780683e5
+summary 952 e79821a53c2c08223f0fbf32d5ec6f6f438bad056ba3c2a2bdefad2d796ccfd3
+gate 24 4da3cf68e771ea68e7a0194c59ea932f960d436c8e4ce3424fd4f71eda05d9f2
