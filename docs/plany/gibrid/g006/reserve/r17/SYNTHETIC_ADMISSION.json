@@ -1,0 +1,18 @@
+{
+  "status": "READY_FOR_OWNER_FREEZE_NO_HISTORY",
+  "synthetic_tests": 39,
+  "synthetic_exit": 0,
+  "code_files": 24,
+  "largest_python_lines": 190,
+  "source_lock_sha256": "08d7f0b3e495d9aaaaf4a009c7a0e4ed007ad8f83e1a7fd4a0957efc3100ca6d",
+  "code_manifest_sha256": "894dae4b467972b4d6833762af02cd511848cd8c582e1679a19f9c71da2a643e",
+  "published_selected_matrices": 54,
+  "published_S01_prefix_hashes": 34,
+  "historical_inputs_read": false,
+  "historical_outputs_exist": false,
+  "planned_ledger_rows": 900,
+  "planned_new_attempts": 108,
+  "planned_full_openings": 0,
+  "planned_test2019_openings": 0,
+  "primary_failure_log": "SYNTHETIC02.txt.gz"
+}
