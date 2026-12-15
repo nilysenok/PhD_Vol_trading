@@ -1,0 +1,10 @@
+h,k,passed,full_annual,full_quarters,full_personal,full_changed_v,full_changed_t,full_positive,full_brier,T2019_annual,T2019_quarters,T2019_personal,T2019_changed_v,T2019_changed_t,T2019_positive,T2019_brier
+1,5,False,False,0,True,17,17,17,False,False,0,True,17,17,16,False
+1,22,False,False,0,True,17,17,15,False,False,0,True,17,17,14,False
+1,63,False,False,0,True,17,17,13,False,False,0,True,17,17,17,False
+5,5,False,False,0,False,17,17,16,False,False,0,False,17,17,15,False
+5,22,False,False,0,False,17,17,14,False,False,1,True,17,17,13,False
+5,63,False,False,0,False,17,17,9,False,False,0,False,17,17,14,False
+22,5,False,False,0,False,17,17,13,False,False,0,True,17,17,12,False
+22,22,False,False,0,False,17,17,13,False,False,0,False,17,17,12,False
+22,63,False,False,0,False,17,17,11,False,False,1,True,17,17,9,False

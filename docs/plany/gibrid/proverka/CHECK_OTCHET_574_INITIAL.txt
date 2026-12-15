@@ -1,0 +1,7 @@
+PASS early text and Brier
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet574.py", line 22, in <module>
+    for h,target in [(1,'-0.019710'),(5,'0.008303'),(22,'0.027207')]:check(s['T2019',h,'H574_P22']-old['T2019',h,'H573_P22'],target)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet574.py", line 7, in check
+    assert s.replace('.',',') in text,(s,'claim absent')
+AssertionError: ('-0.019710', 'claim absent')
