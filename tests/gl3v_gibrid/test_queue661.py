@@ -18,7 +18,7 @@ def fixture(yr=2016):
     return names,x,d.to_numpy('datetime64[D]')
 
 
-def build():
+def build(zero_moves=True):
     names,panel,d=fixture()
     rng=np.random.default_rng(59)
     sources=[]
@@ -27,6 +27,8 @@ def build():
         stamp=(dates[:,None]+np.arange(12)*np.timedelta64(10,'m')).reshape(-1)
         close=np.exp(.01*np.cumsum(rng.normal(size=len(stamp))))
         op=close*np.exp(.003*rng.normal(size=len(stamp)))
+        if zero_moves:
+            op[::84]=close[::84]
         sources.append((stamp,close,op))
     return names,panel,d,(proj.grid(d,sources),sources)
 
@@ -60,6 +62,15 @@ def test_rank():
             assert abs(z@proj.contrast(past,j,mode))<1.e-10
     np.testing.assert_array_equal(arc[4],old)
     assert all(r['rank']==0 for r in proj.project((*arc[:4],np.zeros_like(old)),x)[2])
+
+
+def test_continuous_collinearity():
+    names,panel,d,raw=build(False)
+    rows=run.timed_support('full',2016,panel,d,raw)
+    assert sum(r['active'] for r in rows)==9
+    for row in rows:
+        if row['block']!='2015Q1' and row['signal']!='S':
+            assert row['rank']==10 and not row['active']
 
 
 def test_time():
