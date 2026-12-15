@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid
+collecting ... collected 14 items
+
+tests/gl3v_gibrid/test_queue791.py::test_hull PASSED                     [  7%]
+tests/gl3v_gibrid/test_queue791.py::test_masks PASSED                    [ 14%]
+tests/gl3v_gibrid/test_queue791.py::test_query PASSED                    [ 21%]
+tests/gl3v_gibrid/test_queue791.py::test_maturity PASSED                 [ 28%]
+tests/gl3v_gibrid/test_queue792.py::test_strict_cases PASSED             [ 35%]
+tests/gl3v_gibrid/test_queue792.py::test_exact_sum PASSED                [ 42%]
+tests/gl3v_gibrid/test_queue792.py::test_rounding PASSED                 [ 50%]
+tests/gl3v_gibrid/test_queue792.py::test_changes PASSED                  [ 57%]
+tests/gl3v_gibrid/test_queue793.py::test_recipient PASSED                [ 64%]
+tests/gl3v_gibrid/test_queue793.py::test_direction PASSED                [ 71%]
+tests/gl3v_gibrid/test_queue793.py::test_barrier PASSED                  [ 78%]
+tests/gl3v_gibrid/test_queue794.py::test_common_dates PASSED             [ 85%]
+tests/gl3v_gibrid/test_queue794.py::test_shift PASSED                    [ 92%]
+tests/gl3v_gibrid/test_queue794.py::test_recipient PASSED                [100%]
+
+============================== 14 passed in 1.02s ==============================
