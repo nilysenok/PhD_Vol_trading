@@ -1,0 +1,7 @@
+585 admission 0/9, max quarters per branch [0, 1]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka585_587_audit.py", line 17, in <module>
+    a.early()
+  File "proverka/svodka576_578_audit.py", line 50, in early
+    x=actual[key0]
+KeyError: ('585', 'full', '2015Q1', '1', '5', 'loss')

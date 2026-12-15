@@ -1,0 +1,122 @@
+PASS 486 V and 0/27
+R14 independent ledger PASS: 450 attempts, 0 openings, both annual contrasts P1/T1 negative
+Counters PASS main24039 2090/2029 6290/6108; early7474; all33444 2090/2039 6290/6171
+Round tables checked 585 36/18 independent D0 True
+Round tables checked 586 36/18 independent D0 True
+Round tables checked 587 36/18 independent D0 True
+PROVISIONAL independent full forecast verdict pending 587
+All report tables PASS: baseline, minima,81 loss rows,135 p values,9 stages
+Early direction and attribution PASS; low counts {'LSRG': 6, 'PHOR': 10} LSRG -0.0015470181201673052 net -0.0011774506886706448
+JOINT: T2019 h22 5 0.3637852825792911
+JOINT: T2019 h22 22 0.3632831608081796
+JOINT: T2019 h22 63 0.36362160290657547
+JOINT PASS: 18 groups, 126 fields from 60 archived panels; only predeclared sets
+1a7fc328fe47109b1f864c5b217962ae21aaef2e1daf2373c6469f0b9c93db90 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_T2019_h1.parquet
+fc1849de97ac1032db1a54305b6ab74a1c140f3a15d2d93fd5a5adfdb997bc26 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_T2019_h22.parquet
+63b0e1853381d8bf9c928ede7f3a97988b5bdc34c501558ca7e5edc5837d9072 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_T2019_h5.parquet
+cb7bafa0bb54a07bb4eeefe708d4847307b0cec92e6c947eb4336491acb7f0c7 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_full_h1.parquet
+41cfdd0b8548cea381d5da05a43b4fa67114a0e0640c1ab5eadbacde82074370 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_full_h22.parquet
+51885a966784ddca64f35bec6bbae99ce42056ae697621c7603ea81e7bc35cc2 ../../../data/regen/gl3v_gibrid/krug_152/H152_P22_full_h5.parquet
+b1840bd7a8b971e938ae16ed1afa13f6791621b5ede95b014143102b9f0b1b50 ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_T2019_h1.parquet
+de6fa01f4473dfe9f9cacc56140d4da248e6106900bf03d48034814e6627aff3 ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_T2019_h22.parquet
+f8cf54f59f0408abab15e2a5fb661b3ee8d1aed58e9b11505a0f701c3e99d88c ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_T2019_h5.parquet
+3e4396c8c5588de01557f6fc775899b08e874d42fba66dc773554db7d2db322e ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_full_h1.parquet
+ba41f8c6cbf05df2bdd486e3e8af70092ffd9477eb789e55a4bc6312aa022ccd ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_full_h22.parquet
+7d95b47cc8e4cc08f7ff75f411ddbc0c9a2fa5ebf1d8c138108337244224e19f ../../../data/regen/gl3v_gibrid/krug_585/H585_P22_full_h5.parquet
+67a72a6aececb5e2b33ceadfd19c5ef68cf93ebfd62d499cce46ebb119095fb6 ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_T2019_h1.parquet
+f726a3713263b47e4bdb14d2d54d2ffecd1d308a8dfb9245a24def414ada7858 ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_T2019_h22.parquet
+6768ddb814108c2ad006efdfd5e1da758c43968f40db8b9831d5385ebfd14c88 ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_T2019_h5.parquet
+0c5311e0a20bf0a30db9c9e2a45955958084f2922f514b6a96c1d4d769227205 ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_full_h1.parquet
+d9fd90af8b56040c377a46bf8817aea2ed2c9ba90ad0db6ca6a3f665ae8b2463 ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_full_h22.parquet
+c2b666279992b32ce8f55ffa82a23ab5144bfa7bce14737108ee35137b5db2ff ../../../data/regen/gl3v_gibrid/krug_585/H585_P5_full_h5.parquet
+252ffa9d5e455f2771568f3ce69238b3daf28e9088d8ae563524cf34daa8b442 ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_T2019_h1.parquet
+4f4698c45a6cebb87553e34fbf59b36f08941feac08c2ee54976dd270b6d1046 ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_T2019_h22.parquet
+19eaced765c56f79d52abd40ac2c74ceaae755a3a8f704c21cb7e92ab6c75216 ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_T2019_h5.parquet
+88a73f43c30fa298270066b1f72825238b34e8294d221ae94b43dac79893248a ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_full_h1.parquet
+00f12138036d7ddf5ec1ab193a87bab240875025600e503a61722f7ff25e0f1c ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_full_h22.parquet
+17c8acb020e25af38ba584904f04efe26467f2e120cdd327747d01656181c55a ../../../data/regen/gl3v_gibrid/krug_585/H585_P63_full_h5.parquet
+ecb66bc391d524c98eaf0242eae53299dfad47d320f6f66c88a01468ecdda9e0 ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_T2019_h1.parquet
+a29c07714835635be9a95a1cbafeebe4b02e51b49516cbd2b9dfb71429d4cf58 ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_T2019_h22.parquet
+0d5269c4fe2a178d306424085f0babbdfd9e48a98b287a90a81079565917dc18 ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_T2019_h5.parquet
+62f0267431bb7de64bd3e2bd8f418d5d8d01e4d98e7c4ac6b460754620d073dc ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_full_h1.parquet
+90cf41550cf040589600e0cf80571c7f68eaa5d921460fa18e1372ea66c8002f ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_full_h22.parquet
+ab807db81fe46cc48ffa4343380549ca7812e77caeb51ed4734670221c352e03 ../../../data/regen/gl3v_gibrid/krug_586/H586_P22_full_h5.parquet
+c8962fe8b49f0190559bb57af01f60d0cd07da729be95ad251fa8572d581fb1e ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_T2019_h1.parquet
+d53f774e705f3e11f1b697f1ea965c533c43d45ddbc16665b8d92bdf7c3ff1f5 ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_T2019_h22.parquet
+1894e1b3804753b6fb05bcc38aa2df5337cb7ce9dcf85bde33a9023b40df3672 ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_T2019_h5.parquet
+a7d11c33460c01e07e0cec85e4c679502206dccb3260f89ea3c9d2c443513e08 ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_full_h1.parquet
+728e001bb9227e4263d041d56a6a39a8c8060d2ef8fe7e3fd66f6c33fefb2206 ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_full_h22.parquet
+b3eb91028d0f24e6a1e053b46caf4a29cd3a257d5a81bb17267ec7d3954a50ba ../../../data/regen/gl3v_gibrid/krug_586/H586_P5_full_h5.parquet
+1df69ec7c4f6021532cfa85a76032d6a5508365e4c713f15fcbc59bdc3fb364a ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_T2019_h1.parquet
+9eae9ab800e7fa5faa8f420a64a8218871d651b1e790be9c1afce9572b2bcd3d ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_T2019_h22.parquet
+c2c79a4913085c59e9a2ed3bccc71a6ef573e3b18789bcf2c8ce24d70cc6cf77 ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_T2019_h5.parquet
+7fb4e8d24737f458a18a7a68b8666ad6b22b0ad9b14ee35cf9810c13e84fe56a ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_full_h1.parquet
+c4c2c4860efb6c602140997a9ce3b98f280e786105162998001452edb1c481d9 ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_full_h22.parquet
+7b06505cb035263c42de9d5dfd9009f4af73cbf109005ae322a31a7d9e9f4d08 ../../../data/regen/gl3v_gibrid/krug_586/H586_P63_full_h5.parquet
+b7c5d7cd17812484b9d9a2250d21fa6f9abaef043c71db173b7bec6bb93d0e24 ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_T2019_h1.parquet
+7ed69ccdc8543a5e5bd102314c9fb89d2774ea8820e14a5c8fe3eac45f32e92a ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_T2019_h22.parquet
+b6c967b2c24d8909611725bc1666989fedea5740e2cd7cc2eebb6d6c26e7bd9a ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_T2019_h5.parquet
+c48d79e7d79342d7221c39c3553dd18d12ee8227e97e0a86679713eeb12fb9b9 ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_full_h1.parquet
+a608e7de836972f5cab39945a7efde70de00161e632c494cf9092af2b853c714 ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_full_h22.parquet
+7e8e0127b45029d5957c44e8b019ff16bf4da931ff05e36b9b1df1f3fb741f44 ../../../data/regen/gl3v_gibrid/krug_587/H587_P22_full_h5.parquet
+dbc5ab0979b6beb5581e76f2dedd06ab0261041711a9decdb080973ba6aeaffa ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_T2019_h1.parquet
+b0550717fc6d6c30b304da5c7f19a08fa7428329cf3377b827efa12b89180e4e ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_T2019_h22.parquet
+e698e633938287da2b0c8afb1620b31066912e9446014332aea6133d8981a289 ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_T2019_h5.parquet
+021f353e64aaf56ffa9770b6660e4a8cc7e7542b1e07d5d54c31be8455c6ffc4 ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_full_h1.parquet
+4ea35b8ff528b0c5967657809c819c8d50584d1d928ea3195e1e276fcde9523a ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_full_h22.parquet
+034ccfd0445c80ee7f97a009aca14efedfc6384165c682566f78fd5c23183f39 ../../../data/regen/gl3v_gibrid/krug_587/H587_P5_full_h5.parquet
+389bf2ea3386c185afc32291747178d745d56d43cad5c8f357d738521283b067 ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_T2019_h1.parquet
+3434258fc30f349cecae65337bf6ebc6210c022cb88067415f53e0673a5d3f3a ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_T2019_h22.parquet
+f0cfacb61ede6ed3553bf6eff4d43c328dc1d27f37c5c8de4a26ffa1cf547767 ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_T2019_h5.parquet
+571395e955f524ef201f26675a15e0acd51009c6fa49f04f88fab8ae56f29322 ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_full_h1.parquet
+bc824684dbb9deb59dc4db25e438f498d314b00fd9d7b0f3f6762ca1f8b1cbdc ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_full_h22.parquet
+8e895269b28c078238dd22800d116180ec8b3696ee9a928769375eccad0327c8 ../../../data/regen/gl3v_gibrid/krug_587/H587_P63_full_h5.parquet
+ee527b5a94001969477a1e7b4b007cbd7a25f1d2b3eea9c273a6f30476a586e0 OTCHET_krugi_585_587.md
+e860a3cec604d440f32f8dfea7caa1aa6184f32cac5f700836b3a698e11391da OTKRYTIYA.csv
+83813e87894e3f1f07a7dfac7cf62718787b78c51a2fdc63aed577703e55f08d POPYTKI.csv
+f4c987abf4bde288526ee7f9f4209112c5608dec82983f7fd76fcc692eaa2174 SVODKA_582_584.md
+cadeed4d54e7fbcb7e473d40193d2f33c506f7a25e8a7e39da27832229ab2ab5 SVODKA_585_587.md
+db8e2a52f9738468e65ba54d13b3c454272af6d06311ae5991890e38e6f8bdf1 deep_587/DELTA_GROUPS.csv
+434400c831dc6b881c5fc4d428dfa500d29c80c31905b1199b03fdc953ad97b3 deep_587/JOINT.csv
+8be4c0e3ea6d41715d6cf75f7a46e0dc02651e7b35bae5e62e963b924457aab7 early_585/unbounded.csv
+20e7ea71db4c66223cef06e2095f525c4464bca563afec926c2f3f2d098037b5 early_586/unbounded.csv
+24cfd63ae41ccb351345d23ba1adf91975352adc50d22822f7c227b2a8e6e63f early_587/unbounded.csv
+9177c70fe8d57bd7458053653056edaebe0f3ea564db7a38c7ac80025fb2fc01 g006/checks/r14/VERDIKT.md
+f5495729cb5687dd5d5035ef5904e274f0df245e77e1a4f3cab2dd865c0d67c6 g006/checks/r14/own0/R14_EARLY_LEDGER.csv.gz
+bc10585efa9d1021c3aee6890dd6763a41af747738556d2881e8443a3c248f8e g006/knowledge/EARLY_585_587.csv
+8a9f4ea34ae3cabd0a98bf1b8c3bf472bae6fc724cf50cd10f0d82c453f8c6f7 g006/sources/S22_CHECK.md
+d40b4cbf565112967f17bae905902319c037a84c891d93d105b7b9663f3eac0b krug_152/DM_BENCHMARKS.csv
+e3f32b64fc6dcc4772c1e00f310f837dcb5d66c01388e1ce222e457b1ae7665d krug_152/REZ.csv
+33b1280a080dac570039450f07fe3318882410449ed6b753f75f8b056f8267ea krug_152/ZNACH.csv
+214bc0b5babdf6a0b694e1debef587f295ffcd5423939c1f982fe5464ed52786 krug_585/DM_BENCHMARKS.csv
+d84e160c3c798932587750998fb4ae70ae8105304cc3791f279707354f3eeffc krug_585/OTKRYTIYA_k585.csv
+d87051bbd8c70fcf6b383646b8cade0294b19dd2ebdcb619c85fc3aac96f86de krug_585/POPYTKI_k585.csv
+4d759c09dff53d2197029953be17ccc14abb84b503500b0e7bd1b7a6aa59cea1 krug_585/REZ.csv
+fa6d1f838d85b6797f29e010085433bff15293f7940e3c38a93450f7d8b194a2 krug_585/ZNACH.csv
+050cb4a803e70437380fcabbdbc70907bb04b5deccd605ad25e022cd1a19c7b3 krug_586/DM_BENCHMARKS.csv
+f904e896e736bec245d52ea5f3ebd1e2591351de3f88a4cd423e1e73752c720b krug_586/OTKRYTIYA_k586.csv
+d29a1b0d43a50782177f79d049f0cf5ef29adeb27c3c607ac433640b693beb8a krug_586/POPYTKI_k586.csv
+0421e2d892f47eaf5feeb2bacfc65dc13624bf55ee4e86fa4c934ffda5fe86c8 krug_586/REZ.csv
+6ba845029d8a5be37f28ca8d124f03b8eee79c86a5421382f461379676b3ca23 krug_586/ZNACH.csv
+9a735039df9ba77124a30f40822ba0d382fd8d7b4ea644889fb3a0f76c6f0c7b krug_587/DM_BENCHMARKS.csv
+33fec8e383aadce2446a3a7aaaabfb4f00bf4fe922d362a11713f8621a1b6289 krug_587/OTKRYTIYA_k587.csv
+9fd0de47def2eb9ccbf3a94eea39053a2bbc5be19959865ee5c254b8e95943df krug_587/POPYTKI_k587.csv
+1ef42f82dde1cb25564e54dda5d1a29087a220cc8dc6b1a494e2eb87000a8955 krug_587/REZ.csv
+766e4e9938ffe469fcfe699a92d1c455b0b2183f6e4ec3c8b79799f9334d1350 krug_587/ZNACH.csv
+67cf1d49ed6a29720f5d769ae5650962af7642a65e1e508b17e7de37e80ef377 krug_7/REZ.csv
+8148b1ccc1a656f3bd50d4d33a7a935166a415e82c90915be51f4abb03c74826 proverka/ADMISSION_585.csv
+2d82ce2374ba2512a0fb73f214d0a28282ac49ee2285ff55d06065de4e061018 proverka/ADMISSION_586.csv
+bff317f20b63f995945f87c21267b9839691337af0fbc4438de087391d1ac517 proverka/ADMISSION_587.csv
+2d325cb03b1f7a8ee2569defed1d7e25da85a3db449bff8a81ec4158e875b82f proverka/SUMMARY_585.csv
+e3cdf3a70210c97e6fb4184cf530ea8f1845912cd19a59152afb3ee603001376 proverka/SUMMARY_586.csv
+1797f77f346958abff0c4fa548fc020061247d5dcf1d1beaef7f3b099f5266a1 proverka/SUMMARY_587.csv
+8cd10a9d7943094c459971e98fe1e0b415fbd60d0f07a9b0dabfb7b5a931a999 proverka/VERDIKT_585.md
+45eb563305962719cdb06a25ddd28c42c86260d1c69985161e0883afa58f42d5 proverka/VERDIKT_586.md
+1b51227fcfc5eb905273dde555ce56587ace92930a9025a3991aa575c587682f proverka/early_585/unbounded.csv
+28dc06f0133bece8435c78e72c983ca59520a05603035e92027fb9dfc8e46df9 proverka/early_585/validation.csv
+850d0a14e36f31e7919c68b655140060f23f91f828b1345bc74d20e144a7c884 proverka/early_586/unbounded.csv
+12c3ae575d2ec042359f4be1a0f348244d653cd591626a3eb61bc9746485c882 proverka/early_586/validation.csv
+e1ef56799efbec3ccf7533bd300a9ce7b979118b4c71610532fb756ce34a84dc proverka/early_587/diagnostics.csv
+171ec0087a85929c0048f3806f7e6e83e913c1713689d0955f113ce1d59f7dde proverka/early_587/unbounded.csv
+d4a6a878b53664f3d21f6cf32ba945edb5a0ac9867f72a752183d9e003accb1d proverka/early_587/validation.csv
+PASS report and summary 585–587; forecasts have distinct verdicts.
