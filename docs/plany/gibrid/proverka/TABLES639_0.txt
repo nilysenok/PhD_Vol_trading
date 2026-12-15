@@ -1,0 +1,52 @@
+counts rows 16524 fields 16524 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 184
+groups dq 4232 max 3.0531133177191805e-16 fail 0
+groups rows 4232 fields 8464 cumulative errors 0
+gains gain 972 max 3.0010716134398763e-16 fail 0
+gains linear 972 max 1.1579279202145187e-15 fail 0
+gains logpart 972 max 1.4085954624931674e-15 fail 0
+gains pos 972 max 5.204170427930421e-16 fail 0
+gains neg 972 max 7.355227538141662e-16 fail 0
+gains best_s 972 max 8.326672684688674e-17 fail 0
+gains best_v 972 max 8.239936510889834e-17 fail 0
+gains cost 972 max 5.412337245047638e-16 fail 0
+gains rows 972 fields 9720 cumulative errors 0
+ledger loss 1242 max 4.996003610813204e-16 fail 0
+ledger rmse 1242 max 7.589415207398531e-19 fail 0
+ledger mae 1242 max 8.673617379884035e-19 fail 0
+ledger rows 1242 fields 7452 cumulative errors 0
+decomposition level 162 max 4.041363597939718e-17 fail 0
+decomposition sorting 162 max 4.255493527005605e-17 fail 0
+decomposition cost 162 max 4.683753385137379e-17 fail 0
+decomposition between 162 max 9.974659986866641e-18 fail 0
+decomposition within 162 max 4.2934406030425976e-17 fail 0
+decomposition gain 162 max 6.331740687315346e-17 fail 0
+decomposition rows 162 fields 972 cumulative errors 0
+support rows 48 fields 480 cumulative errors 0
+kktmax 6.217248937900877e-15 bound 20 identified 864 clip 82
+kktmax 6.439293542825908e-15 bound 20 identified 864 clip 82
+params mass 972 max 5.684341886080802e-14 fail 0
+params gamma 972 max 5.551115123125783e-17 fail 0
+params rms 972 max 1.3877787807814457e-17 fail 0
+params scale 972 max 1.3877787807814457e-17 fail 0
+params theta 972 max 2.192690473634684e-15 fail 0
+params bound 972 max 8.881784197001252e-15 fail 0
+params kkt 972 max 4.9960036108132044e-15 fail 0
+params rows 972 fields 10692 cumulative errors 0
+dates E 25670 max 1.734723475976807e-18 fail 0
+dates V 25670 max 0.0 fail 0
+dates rows 25670 fields 154020 cumulative errors 0
+coverage rows 54 fields 54 cumulative errors 0
+cells weight 918 max 5.826450433232822e-13 fail 0
+cells x0 918 max 3.8163916471489756e-17 fail 0
+cells x1 918 max 4.718447854656915e-16 fail 0
+cells x2 918 max 1.6930901125533637e-15 fail 0
+cells x3 918 max 1.1102230246251565e-16 fail 0
+cells x4 918 max 4.0766001685454967e-17 fail 0
+cells x5 918 max 6.522560269672795e-16 fail 0
+cells x6 918 max 1.249000902703301e-16 fail 0
+cells x7 918 max 4.163336342344337e-17 fail 0
+cells x8 918 max 1.457167719820518e-16 fail 0
+cells rows 918 fields 10098 cumulative errors 0
+PASS

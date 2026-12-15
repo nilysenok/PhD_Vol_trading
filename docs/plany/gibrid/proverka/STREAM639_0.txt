@@ -1,0 +1,39 @@
+..........                                                               [100%]
+10 passed in 1.70s
+full 2015Q1 frozen
+full 2015Q2 frozen
+full 2015Q3 frozen
+full 2015Q4 frozen
+full 2016 frozen
+T2019 2015Q1 frozen
+T2019 2015Q2 frozen
+T2019 2015Q3 frozen
+T2019 2015Q4 frozen
+T2019 2016Q1 frozen
+T2019 2016Q2 frozen
+T2019 2016Q3 frozen
+T2019 2016Q4 frozen
+T2019 2017Q1 frozen
+T2019 2017Q2 frozen
+T2019 2017Q3 frozen
+T2019 2017Q4 frozen
+T2019 2018 frozen
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      H     0  False      4   False
+1   T2019   1      A     0  False      2   False
+2   T2019   1      D     0  False      7   False
+3   T2019   5      H     0  False      7   False
+4   T2019   5      A     0  False     14   False
+5   T2019   5      D     0  False      8   False
+6   T2019  22      H     0  False      8   False
+7   T2019  22      A     0  False      2   False
+8   T2019  22      D     0  False      7   False
+9    full   1      H     0  False      1   False
+10   full   1      A     0  False      2   False
+11   full   1      D     0  False      6   False
+12   full   5      H     0  False      2   False
+13   full   5      A     0  False      3   False
+14   full   5      D     0  False      8   False
+15   full  22      H     0  False     10   False
+16   full  22      A     0  False      7   False
+17   full  22      D     0  False      9   False

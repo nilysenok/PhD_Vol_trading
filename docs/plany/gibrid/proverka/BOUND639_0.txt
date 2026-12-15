@@ -1,0 +1,12 @@
+kktmax 6.217248937900877e-15 bound 20 identified 864 clip 82
+gain and sorting 2.1141942363467336e-17 8.673617379884035e-19
+gain and sorting 1.463672932855431e-18 1.0842021724855044e-18
+prior dates PASS
+prior coverage PASS
+prior features PASS
+prior support PASS
+own opened PASS
+own features PASS
+own support PASS
+own bars PASS
+own input PASS

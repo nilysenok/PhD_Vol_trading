@@ -1,0 +1,38 @@
+e438ae53b46df333bded8214bafeef285d91f45d729b0460d9f20fa683d98899
+check 252    0.028595
+954   -0.011771
+Name: theta, dtype: float64 [0.028595, -0.011771]
+check 252    17
+954     0
+Name: clipped, dtype: int64 [17, 0]
+check [[-1528.0553485   -166.84482564  -209.60500425]
+ [ -336.14474969  -166.82752301   -57.36145167]
+ [  153.90983614   -66.3184868      3.24397401]
+ [ -749.34833862  -283.33494394  -328.86431638]
+ [  -88.25382845   130.79990931   -17.89183567]
+ [  124.02941928  -841.60737831   -55.77230861]] [[-1528.06, -166.84, -209.6], [-336.14, -166.83, -57.36], [153.91, -66.32, 3.24], [-749.35, -283.33, -328.86], [-88.25, 130.8, -17.89], [124.03, -841.61, -55.77]]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims639.py", line 15, in <module>
+    check((loss[['HR','AR','DR']].rsub(loss.XP,axis=0)*1e6).values,[[-1528.06,-166.84,-209.60],[-336.14,-166.83,-57.36],[153.91,-66.32,3.24],[-749.35,-283.33,-328.86],[-88.25,130.80,-17.89],[124.03,-841.61,-55.77]])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/claims639.py", line 8, in check
+    np.testing.assert_array_equal(np.around(np.asarray(x),d),target)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1021, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 18 (5.56%)
+Max absolute difference among violations: 0.01
+Max relative difference among violations: 4.77099237e-05
+ ACTUAL: array([[-1528.06,  -166.84,  -209.61],
+       [ -336.14,  -166.83,   -57.36],
+       [  153.91,   -66.32,     3.24],...
+ DESIRED: array([[-1528.06,  -166.84,  -209.6 ],
+       [ -336.14,  -166.83,   -57.36],
+       [  153.91,   -66.32,     3.24],...
