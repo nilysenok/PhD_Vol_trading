@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3] / 'docs/plany/gibrid'
 
 
 def register(first=552):
-    if first not in (552,555,558,561,564,567,570,573,576,579,582):
+    if first not in (552,555,558,561,564,567,570,573,576,579,582,585):
         raise ValueError(first)
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
@@ -73,7 +73,7 @@ def register(first=552):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567,570,573,576,579,582))
+    parser.add_argument('--first',type=int,default=552,choices=(552,555,558,561,564,567,570,573,576,579,582,585))
     args = parser.parse_args()
     target = ROOT / f'g006/knowledge/EARLY_{args.first}_{args.first+2}.csv'
     content = register(args.first)
