@@ -1,4 +1,5 @@
 """К629. Conditional graph contrasts and reciprocal QLIKE correction."""
+from math import fsum
 import numpy as np
 from .net624 import (PARENTS,CHANNELS,states,signals,graph,admissible,train,OTHER,IDS,summary)
 
@@ -79,7 +80,9 @@ def estimate(x,r,w,v):
         return b,err,0.,0.,0.,0
     total = contributions.sum()
     low,high = contributions.min(),contributions.max()
-    stable = (total>1.e-10 and total-high>1.e-10) or (total< -1.e-10 and total-low< -1.e-10)
+    actual = fsum(contributions)
+    stable = ((actual>1.e-10 and fsum(np.delete(contributions,contributions.argmax()))>1.e-10)
+              or (actual< -1.e-10 and fsum(np.delete(contributions,contributions.argmin()))< -1.e-10))
     return b,err,total,low,high,int(stable)
 
 

@@ -160,3 +160,11 @@ def test_stream():
     for data in [v[:-1],v+b'A',v[:-1]+b'A']:
         with pytest.raises(ValueError):
             run.validate(data,f,3)
+
+
+def test_strict_boundary():
+    for sign in (-1.,1.):
+        for v,stable in [(1.e-10,0),(np.nextafter(1.e-10,np.inf),1),(np.nextafter(1.e-10,0.),0)]:
+            x = np.array([sign,sign*v])
+            stats = g.estimate(x,np.zeros(2),np.ones(2),np.arange(2))
+            assert stats[-1]==stable
