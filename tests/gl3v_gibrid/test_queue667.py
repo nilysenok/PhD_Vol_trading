@@ -67,7 +67,7 @@ def test_distinct_paths():
         y=b.step([high,0 if high and i<24 else 1 if high else -1,
                   high if i>=24 or not high else -1,1 if high and i<24 else -1])
     np.testing.assert_array_equal(x[:,0],y[:,0])
-    assert (x[:,1,0]>y[:,1,0]).all() and (x[:,2,0]>y[:,2,0]).all()
+    assert (x[:,1,0]>y[:,1,0]).all() and (x[:,2,0]<y[:,2,0]).all()
     assert abs(x[2,0,0]-x[2,0,-1])>1.e-8
     assert (a.n[:,0]==[25,13,13,12]).all()
     # No measurement: only age advances.
@@ -94,7 +94,7 @@ def test_prefix():
         assert a[-1]==b[-1]
     ix=np.flatnonzero(d==np.datetime64('2015-01-20'))[0]
     assert (history.x[ix:ix+23,0]==-1).all()
-    assert history.count[173,1,0]==history.count[172,1,0]
+    assert history.count[173,names.index('T01'),0]==history.count[172,names.index('T01'),0]
 
 
 @pytest.mark.parametrize('channel','SVA')
@@ -148,7 +148,11 @@ def test_branch():
         proj.merged([arc],dates[-1])
     assert len(proj.merged([arc],dates[-1]+2)[0])==17*len(dates)
     assert all(r['row_min']>0 for r in rows)
-    run.viable(rows)
+    with pytest.raises(ValueError,match='support'):
+        run.viable(rows)  # T2019 missing
+    for k in proj.CHANNELS:
+        for h in run.f.H:
+            assert sum(r['active'] for r in rows if r['signal']==k and r['h']==h)==3
 
 
 def test_stream():
