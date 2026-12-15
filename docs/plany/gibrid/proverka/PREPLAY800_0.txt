@@ -1,0 +1,34 @@
+core800.py: OK
+pre800.py: OK
+THEORY800.md: OK
+test800.py: OK
+TEST800_0.txt: OK
+CLOCK800_0.txt: OK
+core799.py: OK
+run799.py: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+SYNTH799.txt: OK
+RUN799_0.txt: OK
+blocks799.csv: OK
+detail799.csv: OK
+gate799.csv: OK
+moments799.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS K802 54 PASS B 6.661338147750939e-16
+support 54 d03317eb8b17e9ae46036bda6526c2bcd2fd74433f9b1b9e258f7c843212db06
+branch  h  wins  outer  passed
+ T2019  1    12      1       1
+ T2019  5    12      1       1
+ T2019 22    12      1       1
+  full  1     4      1       1
+  full  5     4      1       1
+  full 22     4      1       1
+gate 6 4f832f3c7079bd1dba882f25da68c6fcef5f3bbe1e70bd0bed1a9200c5ef6186
+personal 918 4ce7b9b7b76246d2bdbd274fe3985eb71d47a4d1bafd36201ccb7e962b5dacc5
+residual 5508 4997bb2d7422010119f87de2714afb8bf692a0c4cb5797316ba4f565580100b4
+PASS

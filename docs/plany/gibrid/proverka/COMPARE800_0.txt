@@ -1,0 +1,56 @@
+READY800.txt: OK
+release800.py: OK
+ISSUE800_0.txt: OK
+decision800.csv: OK
+effects800.csv: OK
+gate800.csv: OK
+groups800.csv: OK
+ledger800.csv: OK
+params800.csv: OK
+personal800.csv: OK
+residual800.csv: OK
+support800.csv: OK
+status 0 14169840 84bb300f1273f10767bea5c285a95b2805bc2244ea7d0a0c5319e3e0c17477e2
+same order 84bb300f1273f10767bea5c285a95b2805bc2244ea7d0a0c5319e3e0c17477e2
+identical matrix SHA 270
+release800.py: OK
+core800.py: OK
+PREFREEZE800.txt: OK
+AUDIT800_0.txt: OK
+SYNTH800.txt: OK
+PRE800_0.txt: OK
+gate800.csv: OK
+personal800.csv: OK
+residual800.csv: OK
+support800.csv: OK
+core800.py: OK
+pre800.py: OK
+THEORY800.md: OK
+test800.py: OK
+TEST800_0.txt: OK
+CLOCK800_0.txt: OK
+core799.py: OK
+run799.py: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+SYNTH799.txt: OK
+RUN799_0.txt: OK
+blocks799.csv: OK
+detail799.csv: OK
+gate799.csv: OK
+moments799.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS K802 54 PASS B 6.661338147750939e-16
+stream 1771230 max 2.828987044622977e-14 9.4275319461645e-12 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1242 max 6.794564910705958e-14 4.410556686099969e-13 strict abs, rel each side [0 0 0]
+groups 4232 max 3.5115139962460518e-15 3.7034598149642417e-10 strict abs, rel each side [0 0 0]
+effects 972 max 1.199873533863638e-13 8.111542561296645e-11 strict abs, rel each side [0 0 0]
+params 5508 max 3.10385050994455e-12 9.104382701869166e-10 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS
