@@ -1,0 +1,38 @@
+......                                                                   [100%]
+6 passed in 6.41s
+  branch signal   n  wins  outer  passed
+0  T2019      A  12    11      1       1
+1  T2019      B  12    11      1       1
+2  T2019      C  12    11      1       1
+3   full      A   4     3      1       1
+4   full      B   4     3      1       1
+5   full      C   4     3      1       1
+   branch   h signal  wins  outer  names  passed
+0   T2019   1      A     0  False      4   False
+1   T2019   1      B     0  False      4   False
+2   T2019   1      C     0  False      6   False
+3   T2019   5      A     0  False     13   False
+4   T2019   5      B     0  False      4   False
+5   T2019   5      C     0  False      4   False
+6   T2019  22      A     0  False      5   False
+7   T2019  22      B     0  False      7   False
+8   T2019  22      C     0  False     11   False
+9    full   1      A     0  False      6   False
+10   full   1      B     0  False     13   False
+11   full   1      C     0  False      2   False
+12   full   5      A     0  False      9   False
+13   full   5      B     0  False     13   False
+14   full   5      C     0  False      3   False
+15   full  22      A     0  False      5   False
+16   full  22      B     0   True     14   False
+17   full  22      C     0  False     12   False
+storage.txt 80 dd8f5ae02543ff237660bb8b51e0f22dac3cedd4fad2577663725e5104521f21
+support.csv 49396 ebeee3c4ce369d15278877965c2e3d6582e7793cb99dedc6a8459fe2d2354f48
+params.csv 521371 28288f388db32df3dfb5b7ad57c3557491d556a45332dc7c7cc909e21364f439
+ledger.csv 194123 fc160bfbae4042cb01b08309c1b32ba1763d00d5484e8a851689caba062d8150
+groups.csv 226537 c4d28f80d16ccb580e52c983f10b774082bd56c76aec246d55db54ef34245424
+counts.csv 478324 d0f54d275e3d1b1ad56f68802a9d11b9b9631514bf28e74f8e1619a0ad0cde0f
+gains.csv 61710 a7f1359c164389b29c12b96105ef5d004b9711f7f93cae34be0faed37d6bf873
+decomposition.csv 22967 7bdb0427e7e802f53ad40ef251dde92fb7c527824bdfaad747462a4bc73067bb
+gate.csv 133 180ef9e3767192478b71313762a42ae637c7d7ae37a9bbf4091d9a1a5e1623c3
+decision.csv 510 972a7923b4da7ee8fcfd500ea94872e9e5199d009b9a0d7eef61c8d552a8931b

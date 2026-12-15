@@ -1,0 +1,22 @@
+SYNTH722.txt: OK
+PRE722_0.txt: OK
+support722.csv: OK
+gate722.csv: OK
+support 918
+full exact
+p1 exact
+p5 exact
+p22 exact
+pairs exact
+usable exact
+origins exact
+v1 exact
+v5 exact
+v22 exact
+active exact
+gate 6
+n exact
+wins exact
+outer exact
+passed exact
+PASS

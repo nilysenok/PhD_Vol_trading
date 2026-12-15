@@ -1,0 +1,13 @@
+test_analytic (__main__.Curve) ... ok
+test_axis (__main__.Curve) ... ok
+test_calendar (__main__.Curve) ... ok
+test_full_path (__main__.Curve) ... ok
+test_full (test721.Influence) ... ok
+test_inverse (test721.Influence) ... ok
+test_sign (test721.Influence) ... ok
+test_single (test721.Influence) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.584s
+
+OK
