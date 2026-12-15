@@ -1,0 +1,7 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+gradient PASS 1344 8.17516054028746e-12

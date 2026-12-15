@@ -1,0 +1,43 @@
+counts rows 12852 fields 12852 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 152
+groups dq 3496 max 4.440892098500626e-16 fail 0
+groups rows 3496 fields 6992 cumulative errors 0
+gains gain 270 max 7.256348300010984e-15 fail 0
+gains linear 270 max 2.7760779786056844e-14 fail 0
+gains logpart 270 max 2.0506166209521837e-14 fail 0
+gains pos 270 max 1.7069679003611782e-15 fail 0
+gains neg 270 max 8.961581476896185e-15 fail 0
+gains best_s 270 max 3.0010716134398763e-16 fail 0
+gains best_v 270 max 3.0010716134398763e-16 fail 0
+gains cost 270 max 7.251144129583054e-16 fail 0
+gains rows 270 fields 2700 cumulative errors 0
+ledger loss 1026 max 1.176836406102666e-14 fail 0
+ledger rmse 1026 max 2.0599841277224584e-18 fail 0
+ledger mae 1026 max 1.5720931501039814e-18 fail 0
+ledger rows 1026 fields 6156 cumulative errors 0
+dates rows 4530 fields 13590 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+params gradient 756 max 8.113904957111175e-12 fail 0
+params b0 756 max 2.7033930649622562e-14 fail 0
+params b1 756 max 1.1921019726912618e-14 fail 0
+params b2 756 max 4.494289055495537e-15 fail 0
+params b3 756 max 8.722189637211386e-15 fail 0
+params b4 756 max 1.0699774399824946e-14 fail 0
+params b5 756 max 2.1461998844785057e-14 fail 0
+params b6 756 max 4.760081218080359e-15 fail 0
+params b7 756 max 1.91027749174566e-14 fail 0
+params rows 756 fields 8316 cumulative errors 0
+B XP T P OR equal
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'LC': 48, 'LE': 48, 'LK': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'JC': 48, 'JE': 48, 'JK': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'CC': 48, 'CE': 48, 'CK': 48} 48
+L {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'LC': 48, 'LE': 48, 'LK': 48} 48
+J {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'JC': 48, 'JE': 48, 'JK': 48} 48
+C {'B': 54, 'XP': 48, 'T': 54, 'P': 54, 'OR': 54, 'A': 48, 'G': 48, 'CC': 48, 'CE': 48, 'CK': 48} 48
+graph weight 46818 max 4.163336342344337e-17 fail 0
+graph rows 46818 fields 140454 cumulative errors 0
+scale mu 4536 max 3.3306690738754696e-16 fail 0
+scale sd 4536 max 1.3877787807814457e-16 fail 0
+scale rows 4536 fields 9072 cumulative errors 0
+PASS

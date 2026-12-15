@@ -1,0 +1,10 @@
+support full 1 4 4 4
+support full 5 4 4 4
+support full 22 4 4 4
+support T2019 1 12 12 12
+support T2019 5 12 12 12
+support T2019 22 12 12 12
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/residual624.py", line 32, in <module>
+    assert val<=1.e-9,(key,val)
+AssertionError: (('full', '2015Q2', 1, 'A'), np.float64(1200.273838625506))
