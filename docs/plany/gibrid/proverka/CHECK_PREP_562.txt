@@ -1,0 +1,1 @@
+Before any 562 evaluation access. While preparing d0_562.py, BSD sed rejected a GNU-style inline insertion ("extra characters after \\ at the end of i command"). Result had zero bytes, never executed. Rebuilt with Python str.replace.

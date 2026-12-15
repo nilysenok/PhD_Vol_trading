@@ -1,0 +1,53 @@
+KKT 2015-01-01 459
+KKT 2015-04-01 918
+KKT 2015-07-01 1377
+KKT 2015-10-01 1836
+KKT 2016-01-01 2295
+KKT 2016-04-01 2754
+KKT 2016-07-01 3213
+KKT 2016-10-01 3672
+KKT 2017-01-01 4131
+KKT 2017-04-01 4590
+KKT 2017-07-01 5049
+KKT 2017-10-01 5508
+KKT 2018-01-01 5967
+KKT 2018-04-01 6426
+KKT 2018-07-01 6885
+KKT 2018-10-01 7344
+KKT 2019-01-01 7803
+KKT 2019-04-01 8262
+KKT 2019-07-01 8721
+KKT 2019-10-01 9180
+KKT 2020-01-01 9639
+KKT 2020-04-01 10098
+KKT 2020-07-01 10557
+KKT 2020-10-01 11016
+KKT 2021-01-01 11475
+KKT 2021-04-01 11934
+KKT 2021-07-01 12393
+KKT 2021-10-01 12852
+KKT 2022-01-01 13311
+KKT 2022-04-01 13770
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/coef562.py", line 48, in <module>
+    certify()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/coef562.py", line 40, in certify
+    np.testing.assert_allclose(beta,saved,rtol=1e-12,atol=1e-14)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-12, atol=1e-14
+
+Mismatched elements: 1 / 17 (5.88%)
+Max absolute difference among violations: 1.71069756e-14
+Max relative difference among violations: 2.74888482e-12
+ ACTUAL: array([-0.172004,  0.148551, -0.013555, -0.002012,  0.02455 , -0.033627,
+        0.03119 , -0.052611,  0.006223, -0.000469,  0.01594 , -0.008851,
+       -0.031332,  0.006891, -0.007303,  0.013024,  0.003566])
+ DESIRED: array([-0.172004,  0.148551, -0.013555, -0.002012,  0.02455 , -0.033627,
+        0.03119 , -0.052611,  0.006223, -0.000469,  0.01594 , -0.008851,
+       -0.031332,  0.006891, -0.007303,  0.013024,  0.003566])

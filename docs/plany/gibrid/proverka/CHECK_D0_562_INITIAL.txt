@@ -1,0 +1,21 @@
+DONE H562_P5 1 full 212 0.0213
+DONE H562_P5 1 full_bez2022 0 0.0001
+DONE H562_P5 5 full 805 0.0806
+DONE H562_P5 5 full_bez2022 0 0.0001
+DONE H562_P5 22 full 994 0.0995
+DONE H562_P5 22 full_bez2022 494 0.0495
+DONE H562_P22 1 full 212 0.0213
+DONE H562_P22 1 full_bez2022 0 0.0001
+DONE H562_P22 5 full 805 0.0806
+DONE H562_P22 5 full_bez2022 0 0.0001
+DONE H562_P22 22 full 994 0.0995
+DONE H562_P22 22 full_bez2022 494 0.0495
+DONE H562_P63 1 full 215 0.0216
+DONE H562_P63 1 full_bez2022 0 0.0001
+DONE H562_P63 5 full 805 0.0806
+DONE H562_P63 5 full_bez2022 0 0.0001
+DONE H562_P63 22 full 933 0.0934
+DONE H562_P63 22 full_bez2022 253 0.0254
+Independent D0 calculation complete
+PASS 562 18 summary 234 lags 40203 contributions 18 registry
+PASS all D0 bootstrap counts exactly; fixed-number tolerances 1e-10; direct independent sampling

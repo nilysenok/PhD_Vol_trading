@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug562.py", line 316, in <module>
+    else:audit_final()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug562.py", line 275, in audit_final
+    for rule,p in forecasts(period,h).items():
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug562.py", line 252, in forecasts
+    base=previous.source.stream(period,h);raw,history=final_history(period);U=(base.w*base.f_harj+(1-base.w)*base.L).to_numpy();X,ready=levels(raw,history,base.assign(h=h),U,period)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi411_413.py", line 47, in stream
+    p=old.old.frozen(period,h).copy();path=DATA/f'krug_152/{BASE}_{period}_h{h}.parquet';frozen=pd.read_parquet(path)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi318_320.py", line 98, in frozen
+    p=old.old.frozen(period,h).copy();stored=pd.read_parquet(DATA/f'krug_152/{BASE}_{period}_h{h}.parquet')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi216_218.py", line 15, in frozen
+    p=metrics.prior(period,h)['P22'].copy()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 65, in prior
+    raw=prev.source(period,h).assign(period_tag=period);events,prices=inputs()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi63_65.py", line 16, in inputs
+    events,prices=old.inputs();parts=[];manifest=[]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi51_53.py", line 13, in inputs
+    def inputs():return lead.inputs()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi45_47.py", line 14, in inputs
+    def inputs():return status.inputs()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi42_44.py", line 13, in inputs
+    events,prices=prev.inputs()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi39_41.py", line 17, in inputs
+    e=pd.read_csv(ROOT/'krug_19/REKOMENDACII_AB.csv',usecols=cols)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: 'docs/plany/gibrid/krug_19/REKOMENDACII_AB.csv'
