@@ -41,12 +41,12 @@ def system(x,r,a,b):
     ag=incidence(x,r,a,b)*P*w
     hessian=hi.sum(0)/2
     mat=ag.sum(0)/2
-    grad=mat@ONE
+    grad=mat.sum(axis=1)
     return hessian,grad,mat,hi,ag.sum(axis=2)
 
 
 def solve(hess,g):
-    l=hess@ONE
+    l=hess.sum(axis=1)
     h0=l.sum()
     if h0<=SMALL:
         return np.zeros(N),0.,np.zeros((N+1,N+1))
@@ -54,11 +54,11 @@ def solve(hess,g):
     b=hess+22*EYE
     kkt=np.block([[b,l[:,None]/h0],[l[None,:]/h0,np.zeros((1,1))]])
     inv=np.linalg.inv(kkt)
-    v=-inv[:,:N]@g
+    v=-np.einsum('ij,j->i',inv[:,:N],g)
     delta=v[:N]
     eta=v[N]/h0
     limit=1.e-9*max(1.,np.max(np.abs(g)))
-    assert np.max(np.abs(b@delta+l*eta+g))<=limit and abs(l@delta)<=limit
+    assert np.max(np.abs(np.einsum('ij,j->i',b,delta)+l*eta+g))<=limit and abs(np.sum(l*delta))<=limit
     return delta,eta,inv
 
 
@@ -73,8 +73,8 @@ def influence(x,r0,m,a,b):
     alpha=1/n-deg/(n*(n-1)/2-len(a))
     dh=hi+alpha[:,None,None]*hess
     dg=gi+alpha[:,None]*g-np.einsum('jk,ik->ji',(r0-m)/((22+n)*m),mat)
-    dl=dh@ONE
-    rhs=-np.column_stack((dg+dh@delta+dl*eta,(dl@delta)/h0))
+    dl=dh.sum(axis=2)
+    rhs=-np.column_stack((dg+np.einsum('ijk,k->ij',dh,delta)+dl*eta,(np.einsum('ik,k->i',dl,delta))/h0))
     u=np.einsum('jk,ik->ji',rhs,inv[:N])
     return hess,g,delta,eta,u
 
@@ -96,16 +96,16 @@ def coefficients(x,r0,m,a,b,t,h):
     h0=positive(H.sum())
     c=np.clip(-g.sum()/(h0+N*22),-.25,.25) if h0>SMALL else 0.
     noise=covariance(u,t,h)
-    T=positive(d@H@d)
+    T=positive(np.einsum('i,ij,j->',d,H,d))
     norm=positive(np.sum(H*noise.T))
-    diag=positive(np.diag(H)@np.diag(noise))
+    diag=positive(np.sum(np.diag(H)*np.diag(noise)))
     v=np.roll(d,1)
     if h0>SMALL:
-        v-=((H@ONE)@v)/h0
-    size=positive(v@H@v)
+        v-=(np.sum(H.sum(axis=1)*v))/h0
+    size=positive(np.einsum('i,ij,j->',v,H,v))
     if min(T,size)>SMALL and h0>SMALL:
         v*=np.sqrt(T/size)
-        assert abs(v@H@v-T)<=1.e-10*max(1,T)
+        assert abs(np.einsum('i,ij,j->',v,H,v)-T)<=1.e-10*max(1,T)
         q=bound(c,np.r_[d,v])
         rho=max(0.,1-norm/T)
         rd=max(0.,1-diag/T)
@@ -121,7 +121,7 @@ def apply(names,state,z,xp,t,h):
     original,_,_=prior.apply(names,state,z,xp)
     r0=y/prior.U
     m=(22+y.astype(object).sum(0).astype(float)/prior.U)/(22+len(y)) if active else ONE
-    T0=float((m-1)@(m-1))
+    T0=float(np.sum((m-1)**2))
     N0=positive(np.trace(covariance((r0-m)/(22+len(y)),t,h))) if active else 0.
     beta=max(0.,1-N0/T0) if T0>SMALL else 0.
     M=1+beta*(m-1)
