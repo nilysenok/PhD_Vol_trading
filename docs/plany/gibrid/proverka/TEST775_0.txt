@@ -1,0 +1,9 @@
+test_dates (__main__.Test) ... ok
+test_empty (__main__.Test) ... ok
+test_rank (__main__.Test) ... ok
+test_swap (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.526s
+
+OK
