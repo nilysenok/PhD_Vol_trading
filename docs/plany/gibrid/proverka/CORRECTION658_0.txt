@@ -1,0 +1,2 @@
+[(('T2019', 1, 'V'), 'outer', 'False', 'True'), (('T2019', 1, 'A'), 'wins', '0', '1'), (('T2019', 5, 'V'), 'wins', '0', '1')]
+PASS 18 decisions, no new scores, 0 admissions c5a3977cd4c7fb9e27f284d0a741a675820b180a60b19dae761366120b7012fc

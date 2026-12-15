@@ -1,0 +1,143 @@
+DIFF ('decision', 'wins', ('T2019', np.int64(1), 'A'), np.int64(1), np.int64(0))
+DIFF ('decision', 'wins', ('T2019', np.int64(5), 'V'), np.int64(1), np.int64(0))
+DIFF ('decision', 'outer', ('T2019', np.int64(1), 'V'), np.True_, np.False_)
+decision rows 18 fields 72 cumulative errors 3
+own additional empty groups 176
+groups dq 4048 max 6.938893903907228e-17 fail 0
+groups rows 4048 fields 8096 cumulative errors 3
+gains gain 1134 max 1.4253870436395366e-17 fail 0
+gains linear 1134 max 1.4372455049010968e-17 fail 0
+gains logpart 1134 max 6.748410752448517e-18 fail 0
+gains pos 1134 max 1.0980511611731122e-17 fail 0
+gains neg 1134 max 1.3904892862126594e-17 fail 0
+gains best_s 1134 max 9.893344823930228e-18 fail 0
+gains best_v 1134 max 9.86623976961809e-18 fail 0
+gains cost 1134 max 4.0115480381963664e-18 fail 0
+gains rows 1134 fields 11340 cumulative errors 3
+ledger loss 1188 max 4.996003610813204e-16 fail 0
+ledger rmse 1188 max 7.589415207398531e-19 fail 0
+ledger mae 1188 max 8.673617379884035e-19 fail 0
+ledger rows 1188 fields 7128 cumulative errors 3
+decomposition mean_b 162 max 9.75781955236954e-19 fail 0
+decomposition within_date 162 max 8.82608331038981e-19 fail 0
+decomposition between_date 162 max 5.142548781017671e-19 fail 0
+decomposition level 162 max 1.9312351197398048e-19 fail 0
+decomposition sorting 162 max 9.323715166901711e-19 fail 0
+decomposition cost 162 max 1.1249656330721176e-22 fail 0
+decomposition between 162 max 1.9058241313221758e-19 fail 0
+decomposition within 162 max 9.389624918109936e-19 fail 0
+decomposition gain 162 max 2.2458363912398528e-17 fail 0
+decomposition rows 162 fields 1458 cumulative errors 3
+counts rows 15606 fields 15606 cumulative errors 3
+moments mass 918 max 2.0816681711721685e-16 fail 0
+moments x0 918 max 1.1085967213664283e-17 fail 0
+moments x1 918 max 1.4501204056993622e-18 fail 0
+moments x2 918 max 3.1509625637859973e-19 fail 0
+moments x3 918 max 3.3610267347050637e-18 fail 0
+moments x4 918 max 2.8189256484623115e-18 fail 0
+moments x5 918 max 1.6263032587282567e-18 fail 0
+moments x6 918 max 1.5449880957918438e-18 fail 0
+moments x7 918 max 1.026603932072212e-18 fail 0
+moments x8 918 max 7.995991022080595e-19 fail 0
+moments x9 918 max 2.846030702774449e-19 fail 0
+moments x10 918 max 2.0328790734103208e-19 fail 0
+moments x11 918 max 5.963111948670274e-19 fail 0
+moments x12 918 max 5.082197683525802e-19 fail 0
+moments x13 918 max 2.981555974335137e-19 fail 0
+moments x14 918 max 1.2366681029912785e-19 fail 0
+moments c0 918 max 1.214306433183765e-17 fail 0
+moments c1 918 max 1.2468324983583301e-18 fail 0
+moments c2 918 max 3.8624702394796095e-19 fail 0
+moments c3 918 max 3.686287386450715e-18 fail 0
+moments c4 918 max 3.144186300207963e-18 fail 0
+moments c5 918 max 1.734723475976807e-18 fail 0
+moments c6 918 max 1.328147661294743e-18 fail 0
+moments c7 918 max 5.793705359219414e-19 fail 0
+moments c8 918 max 3.4558944247975454e-19 fail 0
+moments c9 918 max 1.5924219408380846e-19 fail 0
+moments c10 918 max 8.809142651444724e-20 fail 0
+moments c11 918 max 7.047314121155779e-19 fail 0
+moments c12 918 max 4.675621868843738e-19 fail 0
+moments c13 918 max 3.1170812458958252e-19 fail 0
+moments c14 918 max 1.3213713977167085e-19 fail 0
+moments rows 918 fields 30294 cumulative errors 3
+target mass 5398 max 7.806255641895632e-18 fail 0
+target mean 5398 max 8.881784197001252e-15 fail 0
+target rows 5398 fields 16194 cumulative errors 3
+transfer k 2754 max 4.446922973085077e-20 fail 0
+transfer d 2754 max 5.082197683525802e-21 fail 0
+transfer e 2754 max 3.4728350837426314e-20 fail 0
+transfer cost 2754 max 9.732296894569216e-23 fail 0
+transfer costE 2754 max 9.122251192811358e-23 fail 0
+transfer gain 2754 max 4.446922973085077e-20 fail 0
+transfer gainE 2754 max 3.4728350837426314e-20 fail 0
+transfer rows 2754 fields 19278 cumulative errors 3
+fit t 18 max 2.7755575615628914e-17 fail 0
+fit abs_e 18 max 1.1102230246251565e-16 fail 0
+fit abs_c 18 max 1.1102230246251565e-16 fail 0
+fit norm2SR 18 max 1.6263032587282567e-19 fail 0
+fit priceSR 18 max 3.288042934898285e-23 fail 0
+fit linearSR 18 max 1.6940658945086007e-20 fail 0
+fit gainSR 18 max 1.6940658945086007e-20 fail 0
+fit norm2SE 18 max 1.6263032587282567e-19 fail 0
+fit priceSE 18 max 7.361907451721946e-23 fail 0
+fit linearSE 18 max 1.3552527156068805e-20 fail 0
+fit gainSE 18 max 1.3552527156068805e-20 fail 0
+fit norm2VR 18 max 2.439454888092385e-19 fail 0
+fit priceVR 18 max 5.500751073477634e-23 fail 0
+fit linearVR 18 max 2.710505431213761e-20 fail 0
+fit gainVR 18 max 2.710505431213761e-20 fail 0
+fit norm2VE 18 max 6.776263578034403e-20 fail 0
+fit priceVE 18 max 2.895132143935597e-23 fail 0
+fit linearVE 18 max 9.952637130238029e-21 fail 0
+fit gainVE 18 max 9.952637130238029e-21 fail 0
+fit norm2AR 18 max 2.371692252312041e-20 fail 0
+fit priceAR 18 max 1.796532892888607e-23 fail 0
+fit linearAR 18 max 1.6940658945086007e-21 fail 0
+fit gainAR 18 max 1.6940658945086007e-21 fail 0
+fit norm2AE 18 max 1.3552527156068805e-20 fail 0
+fit priceAE 18 max 4.549493369041652e-24 fail 0
+fit linearAE 18 max 5.823351512373315e-22 fail 0
+fit gainAE 18 max 5.823351512373315e-22 fail 0
+fit rmsG 18 max 1.0842021724855044e-18 fail 0
+fit cosG 18 max 2.45029690981724e-16 fail 0
+fit rmsF 18 max 2.710505431213761e-19 fail 0
+fit cosF 18 max 2.949029909160572e-16 fail 0
+fit rmsSR 18 max 4.0657581468206416e-20 fail 0
+fit cosSR 18 max 3.3306690738754696e-16 fail 0
+fit rmsSE 18 max 3.049318610115481e-20 fail 0
+fit cosSE 18 max 2.220446049250313e-16 fail 0
+fit rmsSK 18 max 3.7269449679189215e-20 fail 0
+fit cosSK 18 max 2.220446049250313e-16 fail 0
+fit rmsSD 18 max 1.5246593050577406e-20 fail 0
+fit cosSD 18 max 1.4988010832439613e-15 fail 0
+fit rmsSL 18 max 1.3552527156068805e-20 fail 0
+fit cosSL 18 max 4.440892098500626e-16 fail 0
+fit rmsVR 18 max 1.2197274440461925e-19 fail 0
+fit cosVR 18 max 4.440892098500626e-16 fail 0
+fit rmsVE 18 max 2.439454888092385e-19 fail 0
+fit cosVE 18 max 1.6653345369377348e-15 fail 0
+fit rmsVK 18 max 1.1519648082658485e-19 fail 0
+fit cosVK 18 max 5.551115123125783e-16 fail 0
+fit rmsVD 18 max 5.421010862427522e-20 fail 0
+fit cosVD 18 max 2.886579864025407e-15 fail 0
+fit rmsVL 18 max 6.776263578034403e-21 fail 0
+fit cosVL 18 max 1.3322676295501878e-15 fail 0
+fit rmsAR 18 max 1.0164395367051604e-20 fail 0
+fit cosAR 18 max 5.551115123125783e-16 fail 0
+fit rmsAE 18 max 8.470329472543003e-21 fail 0
+fit cosAE 18 max 5.551115123125783e-16 fail 0
+fit rmsAK 18 max 9.317362419797304e-21 fail 0
+fit cosAK 18 max 2.220446049250313e-16 fail 0
+fit rmsAD 18 max 2.541098841762901e-21 fail 0
+fit cosAD 18 max 8.326672684688674e-16 fail 0
+fit rmsAL 18 max 1.0164395367051604e-20 fail 0
+fit cosAL 18 max 1.7503359872605984e-15 fail 0
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/compare658.py", line 21, in <module>
+    table('fit',fit,load(A/'fit.csv'),k[:2])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/base658.py", line 24, in table
+    err=~np.isclose(a,b,rtol=1e-10,atol=1e-11,equal_nan=True)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_core/numeric.py", line 2417, in isclose
+    result = (less_equal(abs(x-y), atol + rtol * abs(y))
+TypeError: unsupported operand type(s) for -: 'float' and 'str'

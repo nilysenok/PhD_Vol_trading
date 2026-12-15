@@ -1,0 +1,11 @@
+test_empty (__main__.K661) ... ok
+test_gram (__main__.K661) ... ok
+test_gram_address (__main__.K661) ... ok
+test_prefix (__main__.K661) ... ok
+test_price (__main__.K661) ... ok
+test_single (__main__.K661) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK
