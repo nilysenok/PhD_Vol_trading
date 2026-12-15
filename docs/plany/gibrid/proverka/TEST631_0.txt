@@ -1,0 +1,37 @@
+test_algebra (test616.Marginals) ... ok
+test_cold (test616.Marginals) ... ok
+test_coupled (test616.Marginals) ... ok
+test_equal (test616.Marginals) ... ok
+test_bounds (test618.Online) ... ok
+test_future (test618.Online) ... ok
+test_gradient (test618.Online) ... ok
+test_missing (test618.Online) ... ok
+test_pooled (test618.Online) ... ok
+test_trial (test618.Online) ... ok
+test_zeros (test618.Online) ... ok
+test_decode (test610.Ordered) ... ok
+test_grid (test610.Ordered) ... ok
+test_ir (test610.Ordered) ... ok
+test_pairs (test610.Ordered) ... ok
+test_scenario (test610.Ordered) ... ok
+test_bound (__main__.Queue) ... ok
+test_branch (__main__.Queue) ... FAIL
+test_content (__main__.Queue) ... ok
+test_future (__main__.Queue) ... ok
+test_missed (__main__.Queue) ... ok
+test_timing (__main__.Queue) ... ok
+
+======================================================================
+FAIL: test_branch (__main__.Queue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test631.py", line 81, in test_branch
+    F=predict(path,X,beta)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core631.py", line 130, in predict
+    assert F.shape[-1]==21 and np.isfinite(F).all() and (F>0).all()
+AssertionError
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.560s
+
+FAILED (failures=1)

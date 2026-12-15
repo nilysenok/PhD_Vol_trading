@@ -1,0 +1,47 @@
+counts rows 17442 fields 17442 cumulative errors 0
+decision rows 18 fields 72 cumulative errors 0
+own additional empty groups 192
+groups dq 4416 max 9.020562075079397e-17 fail 0
+groups rows 4416 fields 8832 cumulative errors 0
+gains gain 1134 max 9.540979117872439e-17 fail 0
+gains linear 1134 max 2.185751579730777e-16 fail 0
+gains logpart 1134 max 2.2724877535296173e-16 fail 0
+gains pos 1134 max 1.0408340855860843e-16 fail 0
+gains neg 1134 max 6.722053469410127e-17 fail 0
+gains best_s 1134 max 2.7755575615628914e-17 fail 0
+gains best_v 1134 max 2.7755575615628914e-17 fail 0
+gains cost 1134 max 6.700369425960417e-17 fail 0
+gains rows 1134 fields 11340 cumulative errors 0
+ledger loss 1296 max 5.551115123125783e-16 fail 0
+ledger rmse 1296 max 7.589415207398531e-19 fail 0
+ledger mae 1296 max 8.673617379884035e-19 fail 0
+ledger rows 1296 fields 7776 cumulative errors 0
+support rows 48 fields 432 cumulative errors 0
+bounds 1026 zero 114 cap 0 max 0.1934030158766955
+bounds 1026 zero 114 cap 0 max 0.19340301587669484
+params norm 1026 max 2.1316282072803006e-13 fail 0
+params energy 1026 max 1.7053025658242404e-13 fail 0
+params step 1026 max 1.1102230246251565e-15 fail 0
+params delta 1026 max 1.1102230246251565e-14 fail 0
+params b0 1026 max 1.1102230246251565e-15 fail 0
+params b1 1026 max 5.898059818321144e-17 fail 0
+params b2 1026 max 6.071532165918825e-17 fail 0
+params b3 1026 max 4.336808689942018e-17 fail 0
+params b4 1026 max 5.637851296924623e-17 fail 0
+params b5 1026 max 4.5102810375396984e-17 fail 0
+params b6 1026 max 1.3791051634015616e-16 fail 0
+params b7 1026 max 9.80118763926896e-17 fail 0
+params b8 1026 max 4.0766001685454967e-17 fail 0
+params b9 1026 max 1.3487475025719675e-16 fail 0
+params b10 1026 max 7.806255641895632e-17 fail 0
+params b11 1026 max 4.336808689942018e-17 fail 0
+params b12 1026 max 6.288372600415926e-17 fail 0
+params b13 1026 max 6.938893903907228e-17 fail 0
+params b14 1026 max 5.898059818321144e-17 fail 0
+params b15 1026 max 8.066464163292153e-17 fail 0
+params b16 1026 max 5.898059818321144e-17 fail 0
+params b17 1026 max 1.231653667943533e-16 fail 0
+params rows 1026 fields 24624 cumulative errors 0
+dates rows 25670 fields 154020 cumulative errors 0
+coverage rows 18 fields 90 cumulative errors 0
+PASS
