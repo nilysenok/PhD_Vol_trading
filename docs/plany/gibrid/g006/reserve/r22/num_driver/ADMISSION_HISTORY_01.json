@@ -1,0 +1,8 @@
+{
+  "status": "ALLOW_R22_NUM_DRIVER_S",
+  "code_sha256": "3f1befd1fae3d23cbe6d5b11c42d7d701a57cee487f59916b41c96f82de42b97",
+  "inputs_sha256": "b5b2d941d0d5e626750e5887fce33101ca2567710863a77c6384aa57b380af78",
+  "stage": "S_NUM_TECHNICAL_ONLY",
+  "source_scope": "S01_2014_2016_AND_2014_2018",
+  "run_id": "RUN_NUM_S_01"
+}
