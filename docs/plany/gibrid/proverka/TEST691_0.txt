@@ -1,0 +1,9 @@
+test_branch (__main__.Synthetic) ... ok
+test_cos (__main__.Synthetic) ... ok
+test_duplicated (__main__.Synthetic) ... ok
+test_gap (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.519s
+
+OK

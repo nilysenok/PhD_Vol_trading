@@ -1,0 +1,23 @@
+{'branch': 'full', 'block': '2015Q2', 'segment': 'all', 'n': np.int64(27)}
+{'branch': 'full', 'block': '2015Q3', 'segment': 'all', 'n': np.int64(88)}
+{'branch': 'full', 'block': '2015Q4', 'segment': 'all', 'n': np.int64(154)}
+{'branch': 'full', 'block': '2016', 'segment': 'all', 'n': np.int64(218)}
+{'branch': 'full', 'block': '2016', 'segment': np.str_('2015'), 'n': np.int64(218)}
+{'branch': 'T2019', 'block': '2015Q2', 'segment': 'all', 'n': np.int64(27)}
+{'branch': 'T2019', 'block': '2015Q3', 'segment': 'all', 'n': np.int64(88)}
+{'branch': 'T2019', 'block': '2015Q4', 'segment': 'all', 'n': np.int64(154)}
+{'branch': 'T2019', 'block': '2016Q1', 'segment': 'all', 'n': np.int64(218)}
+{'branch': 'T2019', 'block': '2016Q2', 'segment': 'all', 'n': np.int64(279)}
+{'branch': 'T2019', 'block': '2016Q3', 'segment': 'all', 'n': np.int64(340)}
+{'branch': 'T2019', 'block': '2016Q4', 'segment': 'all', 'n': np.int64(406)}
+{'branch': 'T2019', 'block': '2017Q1', 'segment': 'all', 'n': np.int64(470)}
+{'branch': 'T2019', 'block': '2017Q2', 'segment': 'all', 'n': np.int64(532)}
+{'branch': 'T2019', 'block': '2017Q3', 'segment': 'all', 'n': np.int64(593)}
+{'branch': 'T2019', 'block': '2017Q4', 'segment': 'all', 'n': np.int64(658)}
+{'branch': 'T2019', 'block': '2018', 'segment': 'all', 'n': np.int64(722)}
+{'branch': 'T2019', 'block': '2018', 'segment': np.str_('2015'), 'n': np.int64(218)}
+{'branch': 'T2019', 'block': '2018', 'segment': np.str_('2016'), 'n': np.int64(252)}
+{'branch': 'T2019', 'block': '2018', 'segment': np.str_('2017'), 'n': np.int64(252)}
+energy 20 8324464a23fb7323bb870501443c58142d5c27eecf6f80cef6fb14474f93883e
+pairs 1080 472736f3e08cf7dd849159b74816bbd91670cab70c38f74faf4fe304edb49dbc
+PASS
