@@ -1,0 +1,6 @@
+{
+  "status": "FAIL_NEXT_EQUAL_COLD",
+  "rows": 1598,
+  "source_sha256": "abe7ad7899f3eda76448e45d99e2f24236448baebd4c47909281d30a964c232a",
+  "reason": "next_equal empty despite observed finite z and z_next"
+}
