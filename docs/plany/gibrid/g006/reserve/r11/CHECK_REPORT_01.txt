@@ -1,0 +1,1 @@
+Supplementary post-run check of the report and SHA records: PASS with one ResourceWarning because the manual csv.reader(open('out/manifest.csv')) did not enter a context manager. No impact on registered values. Repeated with explicit context managers in CHECK_REPORT_02.txt.

@@ -1,0 +1,4 @@
+id,period,h,attempts,pairs,numbers,kind
+R11D,T2019,22,1,1,10,diagnostic
+R11M,T2019,22,1,1,10,diagnostic
+R11H,T2019,22,1,1,4,diagnostic
