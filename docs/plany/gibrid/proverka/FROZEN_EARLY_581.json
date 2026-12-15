@@ -1,0 +1,15 @@
+{
+  "docs/plany/gibrid/proverka/early_581/bar_sources.csv": "86beb6d51f618ccaab7e3f5ac86f2f484403849de684c4a790912ed622cfd68a",
+  "docs/plany/gibrid/proverka/early_581/validation.csv": "23e7d0a8423d351d0f1ffdb43fd0ad23c536c60942942178676528a8f7a23d90",
+  "docs/plany/gibrid/proverka/early_581/solutions.csv": "abe9e090bcf916135bcd9bbdcf3a4cd2b7028338e89ea5573cc8feb0076c787c",
+  "docs/plany/gibrid/proverka/early_581/diagnostics.csv": "e59f36f913c877b2eb307958dab2bd9f8455e3205419982131e36020b2119862",
+  "docs/plany/gibrid/proverka/early_581/decomposition.csv": "77cd9325e637cb18c45a2b33a0ea5ff96c5a138b465120918c763ac25d59cad9",
+  "docs/plany/gibrid/proverka/early_581/coef.csv": "1e6e4784c0212cb3842a61989635d741896e71fa4ce5bc2a7ef289e60615bfa4",
+  "docs/plany/gibrid/proverka/early_581/unbounded.csv": "a1a64108a0f2aa82aa8ba84ea9696bc497d98644d880735c1721cb6355793c30",
+  "docs/plany/gibrid/proverka/early_581/loadings.csv": "9b51155541ce94548f9d21bdcd46576e6a294f0d7074da0edccb1ba510ab91be",
+  "docs/plany/gibrid/proverka/early_581/sources.csv": "d96dce712fca2a7e0cd380a45d6cab477b1f278ed93bd2d5c709798b201c7e9b",
+  "docs/plany/gibrid/proverka/krug581.py": "c1b52115e3770c4a3890f475603beb488584d1216e2ee430ede6f5174d5e8181",
+  "docs/plany/gibrid/proverka/solver581.py": "443f5ff5edbfe9c0980a4deffcb0df23c2c79fb888e0227f86fce5654b396b4f",
+  "docs/plany/gibrid/proverka/test_krug581.py": "7efd27e8bda0a48d338c3a37829aba4ba9a3259a3fe94f8b3e98ed1a74eb2e5d",
+  "docs/plany/gibrid/proverka/compare581.py": "d15f2c0755515670a0120596d7f87a21b9806a44076605663226d7c9966c48e5"
+}

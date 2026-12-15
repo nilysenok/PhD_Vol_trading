@@ -1,0 +1,2 @@
+PASS early text, mass, theta ranges and full gate
+PASS evaluation text, DM, JOINT including diagnostic580 and rounding
