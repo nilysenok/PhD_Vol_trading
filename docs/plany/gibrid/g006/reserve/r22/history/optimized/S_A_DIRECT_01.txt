@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/history/optimized/compare_sa.py", line 135, in <module>
+    if __name__=='__main__': main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/history/optimized/compare_sa.py", line 50, in main
+    assert sha(frozen)=='65a96f42241b409b31851440500dda90e9c8398483043dc01e67319539bc6b60'
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/r22/history/optimized/compare_sa.py", line 12, in sha
+    assert p.is_file() and not p.is_symlink(), str(p)
+AssertionError: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/checks/r22/historical_S_run1/FROZEN_OWN.json
