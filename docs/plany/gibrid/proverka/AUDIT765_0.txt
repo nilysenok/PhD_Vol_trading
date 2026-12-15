@@ -1,0 +1,14 @@
+SYNTH765.txt: OK
+RUN765_0.txt: OK
+annual765.csv: OK
+files765.csv: OK
+gate765.csv: OK
+support765.csv: OK
+daily765_2016.gz: OK
+daily765_2018.gz: OK
+files 2 PASS
+annual 136 PASS
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/audit765.py", line 7, in <module>
+    assert set(a)==set(b) and a.index.equals(b.index),(set(a)^set(b))
+AssertionError: set()

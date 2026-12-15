@@ -1,0 +1,15 @@
+test_bad (test762B.Test) ... ok
+test_limit (test762B.Test) ... ok
+test_marks (test762B.Test) ... ok
+test_profile (test762B.Test) ... ok
+test_sessions (test762B.Test) ... ok
+test_extreme (__main__.Test) ... ok
+test_shape (__main__.Test) ... ok
+test_shift (__main__.Test) ... ok
+test_sparse (__main__.Test) ... ok
+test_time (__main__.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.177s
+
+OK

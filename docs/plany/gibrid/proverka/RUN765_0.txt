@@ -1,0 +1,39 @@
+core765.py: OK
+run765.py: OK
+THEORY765.md: OK
+test765.py: OK
+TEST765_0.txt: OK
+math762.py: OK
+core746.py: OK
+core756.py: OK
+bars660.py: OK
+pre728.py: OK
+support746.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2016 10955 555557
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS inputs 2018 19557 1013491
+files 2 e607a39e6383517dc351f606e8c27aa942ac76fc1eea1fe89897da2f0ee2a5d1
+annual 136 6965d63720186991d0d391c0a27e54e7399dfaecb52ebeba221f747145da3520
+support 162 6f28459670dd490ab3a3c37c198a5ef3e7588b1155db2b82b82d5c3ea9f7eb96
+branch  h signal  wins  outer  passed  fwins  fouter  fpassed
+ T2019  1      L    11      1       1     11       1        1
+ T2019  1      S    11      1       1      9       1        1
+ T2019  1      W    11      1       1     11       1        1
+ T2019  5      L    11      1       1     11       1        1
+ T2019  5      S    11      1       1      8       1        0
+ T2019  5      W    11      1       1     11       1        1
+ T2019 22      L    11      1       1     11       1        1
+ T2019 22      S    11      1       1      4       1        0
+ T2019 22      W    11      1       1     11       1        1
+  full  1      L     3      1       1      3       1        1
+  full  1      S     3      1       1      1       1        0
+  full  1      W     3      1       1      3       1        1
+  full  5      L     3      1       1      3       1        1
+  full  5      S     3      1       1      1       1        0
+  full  5      W     3      1       1      3       1        1
+  full 22      L     3      1       1      3       1        1
+  full 22      S     3      1       1      0       1        0
+  full 22      W     3      1       1      3       1        1
+gate 18 9da130397a49bb81c546d5f444d7683fec04502bae78a22c791baf88fb2fe373
+PASS
