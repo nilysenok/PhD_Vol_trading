@@ -1,0 +1,7 @@
+test_aggregate (issue_test819.Test) ... ok
+test_limit (issue_test819.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

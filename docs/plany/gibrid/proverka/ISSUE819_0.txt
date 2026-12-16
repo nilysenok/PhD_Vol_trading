@@ -1,0 +1,92 @@
+SYNTH819.txt: OK
+PREFREEZE819.txt: OK
+AUDIT819_0.txt: OK
+REPLAY819_0.txt: OK
+test819.py: OK
+issue_test819.py: OK
+release819.py: OK
+compare819.py: OK
+core796.py: OK
+TESTISSUE819_0.txt: OK
+SYNTH819.txt: OK
+RUN819_0.txt: OK
+gate819.csv: OK
+history819.csv: OK
+support819.csv: OK
+core819.py: OK
+pre819.py: OK
+THEORY819.md: OK
+test819.py: OK
+TEST819_0.txt: OK
+core816.py: OK
+pre816.py: OK
+SHA816.txt: OK
+../kartochki/K822_krug819.md: OK
+core816.py: OK
+core816_initial.py: OK
+test816.py: OK
+pre816.py: OK
+THEORY816.md: OK
+TEST816_0.txt: OK
+TEST816_1.txt: OK
+TEST816_2.txt: OK
+core815.py: OK
+core796.py: OK
+pre728.py: OK
+core746.py: OK
+../kartochki/K819_821_krugi816_818.md: OK
+../kartochki/K819_NAMES.md: OK
+../kartochki/K819_krug816.md: OK
+STOP816.txt: OK
+SYNTH815.txt: OK
+RUN815_0.txt: OK
+blocks815.csv: OK
+detail815.csv: OK
+gate815.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+PASS archive 1998 22794960 c55e1c463fcb2be9cefbe7d5a7acf9b25949281b041de0e05d63ec7dcc0027e3
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+B full 6.661338147750939e-16 b00b2879e7ba1218f686e53fbb2f6fbfbda22ce5f129711f3d448ff2db72cafe
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+B T2019 6.661338147750939e-16 af348bd585d724bf0e1dee8411c61c954adf262efedcfba22fc0948114091fa0
+ledger 1458 3364f82e6466dc321a7a30370349a08b44e8ed71c2d9ae049b569c9258a4e569
+effects 1134 f8f8b64f4ba9dc79b6c1a33f277521e8ae935fdb0ddc9fb5b6c8190db36dbc8b
+params 19278 d26f9582c5104405c19e4ee517395a819dc752164cd4a0058148f2b9de6c5fc0
+counts 126 dc3fbd262b496936b6560691e765182197f7714db823a83621b04e1e2cdb90d0
+groups 4968 1d60dccd0465ede6faae99db01e8a3f1f301e6ad659ad0c5e292efc4fede7fff
+days 4554 9703954b0ba09ec305d49c1d4c71a24878c41127dd27122c3e6ee4468c6b8efb
+branch  h rule  wins  outer  names  passed
+ T2019  1  C_J     0      0      1       0
+ T2019  1  D_J     0      0      0       0
+ T2019  1  L_J     0      0      0       0
+ T2019  5  C_J     0      0      1       0
+ T2019  5  D_J     0      0      2       0
+ T2019  5  L_J     0      0      1       0
+ T2019 22  C_J     0      0      1       0
+ T2019 22  D_J     1      0      4       0
+ T2019 22  L_J     0      0      2       0
+  full  1  C_J     0      0      1       0
+  full  1  D_J     0      0      0       0
+  full  1  L_J     0      0      1       0
+  full  5  C_J     0      0      2       0
+  full  5  D_J     0      0      0       0
+  full  5  L_J     0      0      1       0
+  full 22  C_J     0      0      0       0
+  full 22  D_J     0      0      0       0
+  full 22  L_J     0      0      1       0
+decision 18 b65ed8f1513e98eeb564d92ad3d7dbe960386c553b3253045d654d5e998d77e7
+PASS 16634160 b63dbb2abc13cc9c2efa00d128fe07f4f1f92f0be1721b44c9efa18e0aa4eb7b

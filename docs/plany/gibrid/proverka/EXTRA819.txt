@@ -1,0 +1,11 @@
+rows    0.000000e+00
+norm    6.167289e-14
+grad    9.435020e-12
+dtype: float64 rows    (full, 2015Q1, 1, O_G, AFLT)
+norm    (full, 2015Q4, 1, O_G, AFLT)
+grad    (full, 2015Q4, 1, O_G, AFLT)
+dtype: object
+9.96556940016831e-13 9.444442786331764e-12
+     branch block   h rule       signal        offset         cost
+299    full  2016  22  C_J 0.0115335233 -0.0170454364 0.0046148440
+1118  T2019  2018  22  C_J 0.0061441543  0.0299998724 0.0172389262

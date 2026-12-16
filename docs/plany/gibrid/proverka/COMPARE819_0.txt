@@ -1,0 +1,92 @@
+READY819.txt: OK
+ISSUE819_0.txt: OK
+counts819.csv: OK
+days819.csv: OK
+decision819.csv: OK
+effects819.csv: OK
+gate819.csv: OK
+groups819.csv: OK
+history819.csv: OK
+ledger819.csv: OK
+params819.csv: OK
+support819.csv: OK
+status 0 16634160 5758bdd354e2e76d5b04be6e11777752be8729fd25e6e0054a31d58345d691be
+same order 5758bdd354e2e76d5b04be6e11777752be8729fd25e6e0054a31d58345d691be
+identical matrix SHA 450
+SYNTH819.txt: OK
+PREFREEZE819.txt: OK
+AUDIT819_0.txt: OK
+REPLAY819_0.txt: OK
+test819.py: OK
+issue_test819.py: OK
+release819.py: OK
+compare819.py: OK
+core796.py: OK
+TESTISSUE819_0.txt: OK
+SYNTH819.txt: OK
+RUN819_0.txt: OK
+gate819.csv: OK
+history819.csv: OK
+support819.csv: OK
+core819.py: OK
+pre819.py: OK
+THEORY819.md: OK
+test819.py: OK
+TEST819_0.txt: OK
+core816.py: OK
+pre816.py: OK
+SHA816.txt: OK
+../kartochki/K822_krug819.md: OK
+core816.py: OK
+core816_initial.py: OK
+test816.py: OK
+pre816.py: OK
+THEORY816.md: OK
+TEST816_0.txt: OK
+TEST816_1.txt: OK
+TEST816_2.txt: OK
+core815.py: OK
+core796.py: OK
+pre728.py: OK
+core746.py: OK
+../kartochki/K819_821_krugi816_818.md: OK
+../kartochki/K819_NAMES.md: OK
+../kartochki/K819_krug816.md: OK
+STOP816.txt: OK
+SYNTH815.txt: OK
+RUN815_0.txt: OK
+blocks815.csv: OK
+detail815.csv: OK
+gate815.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+PASS archive 1998 22794960 c55e1c463fcb2be9cefbe7d5a7acf9b25949281b041de0e05d63ec7dcc0027e3
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+B full 6.661338147750939e-16 b00b2879e7ba1218f686e53fbb2f6fbfbda22ce5f129711f3d448ff2db72cafe
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+B T2019 6.661338147750939e-16 af348bd585d724bf0e1dee8411c61c954adf262efedcfba22fc0948114091fa0
+stream 2079270 max 2.445960101127298e-16 2.2475564204104928e-13 strict abs, rel each side [0 0 0]
+history 306 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1458 max 5.995204332975845e-15 3.9751752858366803e-14 strict abs, rel each side [0 0 0]
+groups 4968 max 3.8337388819087437e-16 1.7035648651819959e-12 strict abs, rel each side [0 0 0]
+effects 1134 max 5.125067037425879e-14 4.07533190823131e-12 strict abs, rel each side [0 0 0]
+days 4554 max 2.721347452938616e-17 5.253994770974362e-10 strict abs, rel each side [0 0 0]
+params 19278 max 9.435019564026792e-12 1575.8333941185576 strict abs, rel each side [0 0 0]
+counts 126 max 0.0 0.0 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS
