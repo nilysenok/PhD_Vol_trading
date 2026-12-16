@@ -1,0 +1,121 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "excluded": "R22, panels, new estimates",
+  "minima": [
+    {
+      "n": 805,
+      "year": "2016",
+      "h": 1,
+      "rule": "H",
+      "value": "0.25859669999778917"
+    },
+    {
+      "n": 806,
+      "year": "2016",
+      "h": 1,
+      "rule": "A",
+      "value": "0.2592011727561897"
+    },
+    {
+      "n": 805,
+      "year": "2016",
+      "h": 5,
+      "rule": "H",
+      "value": "0.28544319976306126"
+    },
+    {
+      "n": 806,
+      "year": "2016",
+      "h": 5,
+      "rule": "A",
+      "value": "0.2860206092444853"
+    },
+    {
+      "n": 805,
+      "year": "2016",
+      "h": 22,
+      "rule": "H",
+      "value": "0.30497836344714013"
+    },
+    {
+      "n": 806,
+      "year": "2016",
+      "h": 22,
+      "rule": "A",
+      "value": "0.30617222030258384"
+    },
+    {
+      "n": 805,
+      "year": "2018",
+      "h": 1,
+      "rule": "U",
+      "value": "0.37978591840820974"
+    },
+    {
+      "n": 806,
+      "year": "2018",
+      "h": 1,
+      "rule": "C",
+      "value": "0.37875129491703907"
+    },
+    {
+      "n": 805,
+      "year": "2018",
+      "h": 5,
+      "rule": "U",
+      "value": "0.4166191787354447"
+    },
+    {
+      "n": 806,
+      "year": "2018",
+      "h": 5,
+      "rule": "A",
+      "value": "0.41637534789165026"
+    },
+    {
+      "n": 805,
+      "year": "2018",
+      "h": 22,
+      "rule": "H",
+      "value": "0.42803555229827456"
+    },
+    {
+      "n": 806,
+      "year": "2018",
+      "h": 22,
+      "rule": "U",
+      "value": "0.42665416822170266"
+    }
+  ],
+  "links": 11,
+  "widths": [
+    49,
+    43
+  ],
+  "early": 5076,
+  "values": 15228,
+  "cumulative": 213476,
+  "sha256": {
+    "OTCHET_krugi_801_803.md": "5d9e91ebd5da6fef4253594c0615466d44d78a0974bba524e5b10bdc06cce0de",
+    "OTCHET_krugi_804_806.md": "8eba22c07184a4bdb7fd2b9dfb186ca794a24df2c964b596ebea9e2dc39e815e",
+    "deep_804/ANALIZ.md": "b94e9c7204563868dfe8088d19d4c742e104952e7dc64a1cdb29e11fe4d3ede4",
+    "deep_805/ANALIZ.md": "dd2e245bd8754340c7ff7c292f220f7366d22c9014e7829e3c1d8f17889b5459",
+    "deep_806/ANALIZ.md": "c016313cc86453a2e132b45840ed3223a6de93819e559eb84792cb056f6d1c17",
+    "deep_806/RECHECK.txt": "931e115189e75971704ce433ee59ad3436539b0e6a0a0344409649dc448d0817",
+    "g006/knowledge/MAP.md": "ab262ebbda237b3034d569d13352e4a703558682a88b645bf47790e74e8dcdd5",
+    "g006/knowledge/MECHANISMS.csv": "a04d9526d14bc551ab28749500f7b5310da2f39cfec93a5c9bd9debb8b6eee3f",
+    "g006/sources/S73_CHECK.md": "bcf5f0966156fe3930cf13e6323209c0303551babd7daf7a955a4789382f8f8f",
+    "g006/sources/S90_CHECK.md": "07c89784459742f85cbf91aa66122c4451d14f436dd021ed0e2bebe43cd29855",
+    "proverka/VERDIKT_804.md": "678b15429bf11155a17ed1003bf988a18f42319aa1732e00a3d7f6694cd4a4e8",
+    "proverka/VERDIKT_805.md": "bafa4385caf3553515179e1791f959191ef1f467891cabc396e1cddd8b25b50a",
+    "proverka/VERDIKT_806.md": "db079b49e86d92faa0fd96fac3bc5974656093a0a2a233460960c22d345561b0",
+    "proverka/days806.csv": "9a7bcc5393e73c89da79eae37677417e531df907454ffaef155283510b01e32f",
+    "proverka/decision804.csv": "40b2f31f1f4c1718f81fdda67770ceeff1715bf7de2cbfd49fb2490e9dd215c0",
+    "proverka/decision805.csv": "9f5170cf5211e3060359e837985b192a0510e995733c3a6ab9b3c8cab2ca63ef",
+    "proverka/decision806.csv": "53b0caa7957707403050ae9415eddd50f640470726fc49222077fe957ce3bb4b",
+    "proverka/groups805.csv": "a88640a0890a363519205a0ef68328fd0c73dfd4f7d9e083eba6341417f49a86",
+    "proverka/ledger805.csv": "85cfeddf00926d0050b9bb7601a331fba0dccfd4b54fc7816c347e581a0b72a0",
+    "proverka/ledger806.csv": "9f19e53b42d8ea0239fb12d6926cf2d7751fe4176b78929571549f65f2be4840",
+    "proverka/personal804.csv": "783a81d6603daae5aa7c7af4d74ecc0ed83bd44fe7aee07e9aaaa05bda6f538e"
+  }
+}
