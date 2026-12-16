@@ -1,0 +1,91 @@
+{
+  "metadata_candidate_confirmed": true,
+  "source_only_scope": "identified opaque artifact and causal fit metadata on existing rows",
+  "exact_closed_early_identity": false,
+  "forecast_values_admitted": false,
+  "ex_ante_query_universe_proven": false,
+  "target_conditioned_grid_found": "build._rows requires finite raw target and nonmissing tp",
+  "forecast_values_read": false,
+  "target_values_read": false,
+  "fit_imported": false,
+  "summaries": [
+    {
+      "file": "OPORA_h1.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    },
+    {
+      "file": "OPORA_h5.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    },
+    {
+      "file": "OPORA_h22.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    },
+    {
+      "file": "OPORA_T2019_h1.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    },
+    {
+      "file": "OPORA_T2019_h5.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    },
+    {
+      "file": "OPORA_T2019_h22.parquet",
+      "metadata_rows": 19557,
+      "earliest_fit_metadata": "2015-10-01",
+      "year2016_fit_rows": 4284,
+      "quarter_clock_before2017": true,
+      "fit_clock_violations": 0
+    }
+  ],
+  "closed_date_footers": [
+    {
+      "file": "HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet",
+      "date_ranges": [
+        [
+          "2017-01-03 00:00:00",
+          "2025-12-30 00:00:00"
+        ]
+      ]
+    },
+    {
+      "file": "HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet",
+      "date_ranges": [
+        [
+          "2017-01-03 00:00:00",
+          "2025-12-30 00:00:00"
+        ]
+      ]
+    },
+    {
+      "file": "HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet",
+      "date_ranges": [
+        [
+          "2017-01-03 00:00:00",
+          "2025-12-30 00:00:00"
+        ]
+      ]
+    }
+  ],
+  "evidence_sha256": "9f26dda5bc49cc912a4f14f15b45960e979413896e3c0fd9f42070d2f0c91c4b"
+}

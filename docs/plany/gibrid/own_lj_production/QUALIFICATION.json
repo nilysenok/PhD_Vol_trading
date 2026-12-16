@@ -1,0 +1,31 @@
+{
+  "scope": "OWN_LJ_ABSOLUTE_FINAL_PROCEDURE",
+  "candidate": null,
+  "qualified_6_of_6": false,
+  "decision_artifact": null,
+  "independent_verdict": null,
+  "production_card": null,
+  "rule_sha256": null,
+  "required_sources": [],
+  "source_provider_module": null,
+  "candidate_procedure_module": null,
+  "source_contracts": {
+    "raw_S01": {
+      "scope": null,
+      "range": {
+        "axis": null,
+        "start": null,
+        "end": null
+      }
+    },
+    "weekly_NFCI_ANFCI": {
+      "scope": null,
+      "range": {
+        "axis": null,
+        "start": null,
+        "end": null
+      },
+      "feature_contract_sha256": null
+    }
+  }
+}

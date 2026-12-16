@@ -15,6 +15,10 @@ python3 docs/plany/gibrid/completion_route_837/check_route.py --check
 разрешения R22. Модельный код не импортируется. Метрики не вычисляются.
 PASS означает согласованность паспорта, а не квалификацию кандидата.
 
+До любых следующих команд нужен также PASS состава гибрида по
+[HYBRID_COMPOSITION_AUDIT](HYBRID_COMPOSITION_AUDIT.md). Ранние6/6
+самостоятельного raw head не разрешают исключить closed inputs.
+
 ## После qualified candidate: генератор ещё требуется
 
 Нужно написать candidate-specific entrypoint. Готовой универсальной

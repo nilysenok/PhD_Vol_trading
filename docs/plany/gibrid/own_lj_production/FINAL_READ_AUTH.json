@@ -1,0 +1,8 @@
+{
+  "scope": "OWN_LJ_ABSOLUTE_FINAL_PROCEDURE",
+  "read_allowed": false,
+  "metrics_allowed": false,
+  "OOS_read_allowed": false,
+  "closed_component_training_allowed": false,
+  "required_source_code_review": null
+}

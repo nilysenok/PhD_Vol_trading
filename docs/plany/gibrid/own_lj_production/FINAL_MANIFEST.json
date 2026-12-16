@@ -1,0 +1,66 @@
+[
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod.py",
+    "sha256": "bd567355d69787da654cc4aaf31a91d94e3f13d358fd72a8a0a72585846f4d90"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_bank.py",
+    "sha256": "3f7c01a7c9f1ef8b2df2841ca6b7e07a1478a6e4697baf132f79f0057006f251"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_driver.py",
+    "sha256": "76bd5e3dd49bffd219879b756900b2ebb9efc502aef8410b3aa7a87d1f6d7255"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_gate.py",
+    "sha256": "82e800e89cc56ed9a14a6aab153d7487c44f3243b35bb9415573d437121f02d0"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_metadata.py",
+    "sha256": "328bd85ee51a0aec8ceea6ab0d67d6a035a7ea2982c2482fc43b42e1af6e9b18"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_model.py",
+    "sha256": "6e1e88a3780e3472607de190a8463ad66e95e8678fc655e8d853edc9201e8aea"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_semantic.py",
+    "sha256": "b035b12b94c30c1be0e8e1bb7f71fc50ba1aca68a518c44f021224c7580ffa00"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_state.py",
+    "sha256": "34d0719e47959246f768878634872276310ec15cec8a6315e08356ca08d33abf"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_synthetic.py",
+    "sha256": "b4b79b2e219511c84ecb22ab88a6224f634122ac34b1225d5960a2895fa0c54f"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/CHECKS.json",
+    "sha256": "e8fb88aa962bea70c3570db2772b9e3de9b57da0b8fa29bcd35ca9bf0d836fad"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/FINAL_READ_AUTH.json",
+    "sha256": "0b0b2debab4c311f59e495bebebfc0609f01858406c0cc84eed1ad22fc96a318"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/HYBRID_COMPATIBILITY.json",
+    "sha256": "5bcdcd91aac7b56975160b244ea482497d4376cd3ef4542a634e17e55fc4ca44"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/QUALIFICATION.json",
+    "sha256": "cb089dfac50919e29857783cae2981a66c7e21fa74581a5d6c859d34000326ae"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/SOURCE_ALLOWLIST.json",
+    "sha256": "03a30e4925263ddb56b478dd862bc2edea869bb39c6cf0d50708e6c9600eedbe"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/SOURCE_CODE_LOCK.json",
+    "sha256": "dc83a6934b896cb6b1ffe3f2e5ed73f89cc5878623c62e3db3e4e40c89252c40"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/PASPORT.md",
+    "sha256": "bfb98e40733cd5b3c7b9fa89834c599798e5a448abebb615daea723a5ae44fc5"
+  }
+]

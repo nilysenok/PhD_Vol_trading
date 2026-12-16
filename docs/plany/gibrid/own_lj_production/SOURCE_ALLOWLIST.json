@@ -1,0 +1,29 @@
+{
+  "scope": "METADATA_ONLY_NO_ACTUAL_FINAL_READ",
+  "raw_S01": {
+    "final_read_allowed": false,
+    "admission_artifact": null,
+    "required_scope": null,
+    "required_range": {
+      "axis": null,
+      "start": null,
+      "end": null
+    },
+    "admission_sha256": null
+  },
+  "weekly_NFCI_ANFCI": {
+    "final_read_allowed": false,
+    "coverage_2020_2025_admitted": false,
+    "future_elapsed_contract_admitted": false,
+    "admission_artifact": null,
+    "required_scope": null,
+    "required_range": {
+      "axis": null,
+      "start": null,
+      "end": null
+    },
+    "admission_sha256": null
+  },
+  "protected_OOS_read_allowed": false,
+  "closed_component_training_allowed": false
+}

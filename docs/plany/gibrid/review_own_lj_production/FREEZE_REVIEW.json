@@ -1,0 +1,44 @@
+{
+  "scope": "PURE_PRODUCTION_SCAFFOLD_FREEZE_ONLY",
+  "freeze_only_passed": true,
+  "pure_static_review_passed": true,
+  "source_code_review_passed": false,
+  "actual_final_read_allowed": false,
+  "actual_final_raw_reads": 0,
+  "candidate": null,
+  "qualified_6_of_6": false,
+  "predictor_admission": false,
+  "source_code_lock_sha256": "dc83a6934b896cb6b1ffe3f2e5ed73f89cc5878623c62e3db3e4e40c89252c40",
+  "locked_files_verified": 63,
+  "metadata_sha256": {
+    "QUALIFICATION.json": "cb089dfac50919e29857783cae2981a66c7e21fa74581a5d6c859d34000326ae",
+    "SOURCE_ALLOWLIST.json": "03a30e4925263ddb56b478dd862bc2edea869bb39c6cf0d50708e6c9600eedbe",
+    "HYBRID_COMPATIBILITY.json": "5bcdcd91aac7b56975160b244ea482497d4376cd3ef4542a634e17e55fc4ca44",
+    "FINAL_READ_AUTH.json": "0b0b2debab4c311f59e495bebebfc0609f01858406c0cc84eed1ad22fc96a318"
+  },
+  "dev52_unchanged": true,
+  "backbone_checks": [
+    "annual fit and fresh full replay",
+    "causal atomic online state updates",
+    "frozen annual coefficients",
+    "immutable quarter teachers",
+    "permanent cross-quarter discard",
+    "branch isolation"
+  ],
+  "semantic_checks": [
+    "pending composition",
+    "candidate None",
+    "six-of-six false",
+    "missing adapters",
+    "wrong worktree",
+    "changed rule/evidence/decision/config",
+    "DEV or insufficient source range"
+  ],
+  "final_blockers": [
+    "hybrid composition unresolved",
+    "qualified candidate absent",
+    "real adapters absent",
+    "final source scope/ranges not admitted",
+    "explicit final auth remains false"
+  ]
+}

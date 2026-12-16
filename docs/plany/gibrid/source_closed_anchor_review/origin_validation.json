@@ -1,0 +1,13 @@
+{
+  "origin_key_grid_pass": true,
+  "independent_grid_rows": 12852,
+  "key_status_rows": 77112,
+  "summary_rows": 72,
+  "missing_after_anchor": 0,
+  "forecast_values_read": false,
+  "target_values_read": false,
+  "feature_clock_proven": false,
+  "exact_closed_early_identity": false,
+  "forecast_values_admitted": false,
+  "blocker": "current-date RV/J features not shown available before bars at morning origin"
+}

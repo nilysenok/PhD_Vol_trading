@@ -1,0 +1,30 @@
+{
+  "actual_final_raw_reads": 0,
+  "checks": [
+    "online_state_vs_replay",
+    "frozen_fits_vs_proved_kernels",
+    "immutable_quarterly_teachers",
+    "full_warm_to_validation_to_outer_synthetic_driver",
+    "crossquarter_permanent_discard",
+    "branch_isolation",
+    "expected_semantic_stop_before_source_import",
+    "sealed_dev52_unchanged",
+    "isolated_worktree_and_semantic_gate_fixtures",
+    "rule_decision_evidence_bytes_binding",
+    "four_metadata_hashes_binding",
+    "independent_source_scope_range_and_axis"
+  ],
+  "commands": [
+    "python3 -W error -m models_v2.gl3v.gibrid.own_lj_prod --self-test"
+  ],
+  "hybrid_compatibility": "PENDING",
+  "isolated_gate_fixtures": 21,
+  "isolated_negative_gate_fixtures": 20,
+  "new_forecast_metrics": 0,
+  "passed": true,
+  "qualified_candidate": null,
+  "required_source_contracts": "UNRESOLVED_NULL_FIELDS_STOP",
+  "scope": "CODE_PURE_SYNTHETIC_AND_METADATA_ONLY",
+  "source_adapters_present": false,
+  "source_code_lock_sha256": "dc83a6934b896cb6b1ffe3f2e5ed73f89cc5878623c62e3db3e4e40c89252c40"
+}

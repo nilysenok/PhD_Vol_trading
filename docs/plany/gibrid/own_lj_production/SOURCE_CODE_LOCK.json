@@ -1,0 +1,254 @@
+[
+  {
+    "path": "docs/plany/gibrid/g006/parts/a558/sources.csv",
+    "sha256": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/SOURCE_CODE_LOCK.json",
+    "sha256": "34af0a6852b3524922ce6357feb52716bf6fdbeed6bf466729f2ea49f7253109"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_production/PASPORT.md",
+    "sha256": "bfb98e40733cd5b3c7b9fa89834c599798e5a448abebb615daea723a5ae44fc5"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/bv558.py",
+    "sha256": "5068492479b2354a07c0b67d296ce2a4bd442f61e47e435b97c8599094d5c6e4"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/cache621.py",
+    "sha256": "26413370863c2b1eb2702ab5c77f4705a06dddb6ba696a25811f9e7bb9e350cc"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/compact588.py",
+    "sha256": "3509db2bef5b63b141f83ea209c9556ed2a17d8eace5b271e8ab3f2b2561777e"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/g005_outputs.py",
+    "sha256": "44b0f1d3f3bf14c76305c7d1d508509f14b77f2f8da63c37a7f9141afc727a30"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/g006_dm.py",
+    "sha256": "e87f389b67c2e20649d7db07d100945291b8a7e2ff5e52bd6999244b1a79314f"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/g006_guard.py",
+    "sha256": "1cf7c16583c8613bf2c0f116ad6eeccaa51ad6f3675fb6a9d87ef2a378aff238"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/joint614.py",
+    "sha256": "ada9fe4b69431cb3b44265fe08737bb43b05b6c4d860f8870187966b2a052a8a"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug111_113.py",
+    "sha256": "c9e967347421570c5aae95968382b099e2d529061650b518bb17cf2286a7dfdb"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug150_152.py",
+    "sha256": "2ed6dec0b73fff6c2a42acda38ae218d716eae09ccb67d585b38f7718a1db6cc"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug36_38_bench.py",
+    "sha256": "c9733cde0ec872432a7644c98af88f3a190c2f1cb72a72ed05a07bab1ca1d4b4"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug39_41_core.py",
+    "sha256": "3009b8172075c4dd2990d54a26f734dd6c6ce44b8b6e68604c60d6a91abc1e6b"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug45_50_comparison.py",
+    "sha256": "1396ec58ce3f16064b9ca2b9660b4b2f45e7d402c215ee7d8cd9a269ef4ac2e6"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug513_515.py",
+    "sha256": "ea53d15d138efa8771a768dfa3a492c7190ae88e6184086510ff53a7c89a52bb"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug588_590.py",
+    "sha256": "4269cbf9444802df44455a005bc5e1fa6cc291a8a0c235ca85ea25efd4eed4e4"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/krug66_68.py",
+    "sha256": "776d2c1d983ebbd8f7da90aa3c9fbc6b3ee23491779c2a2a099b6122de552f09"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/layers616.py",
+    "sha256": "8c5843743ec5a71a9e19daba13c2726c3ed8251d2ad413d3b0995785e432601a"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/option597.py",
+    "sha256": "03bb9b9af918c51e04d36d956743aeed1f7700c3d3509ab20f13548ef7e09625"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_core.py",
+    "sha256": "6e5c24c27d76606df6404bfe1b9f1b560d4264af8cb787ebc3b3b3aa547b72ca"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_dev.py",
+    "sha256": "5a46c7e9e9776b551062e07f61172de8cc0fb747c2291eb3b87517964f669e53"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_gate.py",
+    "sha256": "ba85a7239953d416588d80d55a7978bafb0b6a1349b2401b897455df42bd5c34"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_io.py",
+    "sha256": "6805dfe99c5c7a13b159f64b60aab55bc8f1cf6ea9afdb52f5ac3bb772a5af92"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod.py",
+    "sha256": "bd567355d69787da654cc4aaf31a91d94e3f13d358fd72a8a0a72585846f4d90"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_bank.py",
+    "sha256": "3f7c01a7c9f1ef8b2df2841ca6b7e07a1478a6e4697baf132f79f0057006f251"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_driver.py",
+    "sha256": "76bd5e3dd49bffd219879b756900b2ebb9efc502aef8410b3aa7a87d1f6d7255"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_gate.py",
+    "sha256": "82e800e89cc56ed9a14a6aab153d7487c44f3243b35bb9415573d437121f02d0"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_metadata.py",
+    "sha256": "328bd85ee51a0aec8ceea6ab0d67d6a035a7ea2982c2482fc43b42e1af6e9b18"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_model.py",
+    "sha256": "6e1e88a3780e3472607de190a8463ad66e95e8678fc655e8d853edc9201e8aea"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_semantic.py",
+    "sha256": "b035b12b94c30c1be0e8e1bb7f71fc50ba1aca68a518c44f021224c7580ffa00"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_state.py",
+    "sha256": "34d0719e47959246f768878634872276310ec15cec8a6315e08356ca08d33abf"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_prod_synthetic.py",
+    "sha256": "b4b79b2e219511c84ecb22ab88a6224f634122ac34b1225d5960a2895fa0c54f"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/own_lj_synthetic.py",
+    "sha256": "b7dea28ade8a9cca7cc38b45ce079fc7a8433f358c7e2ab9c48830a6ef3ab5ef"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/pair591.py",
+    "sha256": "a71585f51d5d20722cd5a4a5c071b8260ecd6701dbd225c75db52954449407be"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/paket_g005.py",
+    "sha256": "3fd6f092914a4b71cb57c4a0f7c9b559f3921fd411295df59784a41e34d3cb76"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/paket_h37_core.py",
+    "sha256": "64575c467781c8959e3ae7b5334d9385b5b32e006b541751611185a89b9a42d2"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/paket_personal.py",
+    "sha256": "a7d4162c6dfd5e03350e7f91bc418a43c502c92d54971f07add887ea6287c577"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/parts522.py",
+    "sha256": "107aa94ee2519b33ee6c814dda309701c8e628f08b1b6f0db02711837dbf8ca9"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue746.py",
+    "sha256": "6f4d8e5d5a41971a1415c94b802931c7acd38838db4e0daf0e819bdce982317b"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue795.py",
+    "sha256": "6a210e57656e943c699805beb5ca04d196f31368efabbf7f77b043b2a4eda55e"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue796.py",
+    "sha256": "f5105b0af19f6676bf4768fb4248e5520d35bac661bae3b6d928dc90d27241e5"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue798.py",
+    "sha256": "29035959bfda078a25f6cd4e515679a6b8c27427501d919b799d57f75ff169df"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue811.py",
+    "sha256": "31080adfec69a34c5bebadb04ef07fbba9f54798c6ee11d8b80bdc1a7406c02a"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue813.py",
+    "sha256": "1e07fc14b50ffa90d776ce54bf2ce51bf24c7d1809ba6ca20b3d9aed4950fbf2"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue814.py",
+    "sha256": "7deb34f77fcec6df54e53af2e9ea50bdc998705a42417013f78a76d0c3b4d2c4"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue815.py",
+    "sha256": "674d2ce88fcd7855c5ee5bd5c2fc7cc15a7257b154250d3897856db211d2f194"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue816.py",
+    "sha256": "c30d6fb156efd95e35e543514d904e4bf2a19afffbdb86dabeb169ca7ddeae3a"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/queue819.py",
+    "sha256": "f0edb0fa99033673fe63d870a6d30ea951cbe1cd07951a877de8c4c64524b049"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/repeat601.py",
+    "sha256": "9f012e870dde2d8c16272202e4aa1c3d70d42290b68a5ca0f488d2518e7a43c0"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/revisions596.py",
+    "sha256": "6b31ac00404c7649c2af1a92b3786988132be6dcfe0564024edd62c63bdb7e35"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/round_batch.py",
+    "sha256": "3cf746d8153329aec17d2448ed34cbcfe12e86437b402e922be0fb7415d697ef"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen591.py",
+    "sha256": "11a40593ac68bb2262173b709135c334dc52a7e4fad4c06e3be7159dad2d0cd5"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen616.py",
+    "sha256": "8fd04759686a8005bb98da11f815b784c08c63469f4937640ffbfa2fc439f8b3"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen686.py",
+    "sha256": "962ad21ab38fb29c5d4d7c88b4026641bc44aed325bc439722ab0ecd3162aa05"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen777.py",
+    "sha256": "c8327a9a428dc824e152de0afb40ead9c709e61f616705d0266f1868c3e91bae"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen816.py",
+    "sha256": "d7924f522bdf9fabe211bb39122046334ad5e80435da1d0b05a04a941cbc714a"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen817.py",
+    "sha256": "3dbbf2f5d0311abca9a6bc84bbed068792cad5380ab78d23bf0429107e569443"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen819.py",
+    "sha256": "41f44fc46549f44e93dddc8634dcfe46022c7f16e3f23e2cfe3da7d203a3ca8c"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/screen820.py",
+    "sha256": "1d794160ea06e1b176240557a45b91846dced95071875f24296489274a3dd840"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/state592.py",
+    "sha256": "c074e56885bda9d8c1f198987653c1f06a5a39a43c0b433a83dacc83e1258f7b"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/strip608.py",
+    "sha256": "2c094826840f2f2111371e57bc1fb7378d2adf39afc69effa8f29399e803b664"
+  },
+  {
+    "path": "models_v2/gl3v/gibrid/znach.py",
+    "sha256": "03eb0f25582d55c03a86652e86cd020f2e2bc40f4a77193fc08b4034bb266ae6"
+  }
+]

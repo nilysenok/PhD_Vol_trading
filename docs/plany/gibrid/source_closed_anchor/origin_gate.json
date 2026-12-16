@@ -1,0 +1,14 @@
+{
+  "origin_date_columns_only": true,
+  "forecast_or_target_values_read": false,
+  "independent_grid_sha256": "def7c34a248faa12b6cfb772ad89503eb598031d7bcc293d4f96a7cd239eb091",
+  "independent_grid_rows": 12852,
+  "anchor_grid_missing_stop_count": 0,
+  "anchor_key_grid_pass": true,
+  "feature_clock_proven": false,
+  "exact_closed_early_identity": false,
+  "forecast_values_admitted": false,
+  "scope": "2015Q1..2016_and_2018",
+  "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+  "source_method": "date/ticker only; union dates times fixed 17 tickers; no future target mask"
+}
