@@ -1,0 +1,87 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_signs_and_grid ______________________________
+
+    def test_signs_and_grid():
+        a=build()
+        B=np.full(a.shape[:2],153.e-20)
+        x,ok=r.transform(a,B)
+        assert ok.all() and x.shape==(30,17,21)
+        assert (x[:,:,15]>0).all() and (x[:,:,16]>0).all()
+        assert (x[:,:,17]>0).all() and (x[:,:,17]>x[:,:,20]).all()
+>       np.testing.assert_allclose(x[:,:,1],1./2)
+
+tests/gl3v_gibrid/test_queue809.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0x10a1bd700>, array([[0.49836066, 0.49836066, 0.49836066, 0.49836066, 0...066,
+        0.49836066, 0.49836066, 0.49836066, 0.49836066, 0.49836066,
+        0.49836066, 0.49836066]]), array(0.5))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'strict': False, ...}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-07, atol=0
+E           
+E           Mismatched elements: 510 / 510 (100%)
+E           Max absolute difference among violations: 0.00163934
+E           Max relative difference among violations: 0.00327869
+E            ACTUAL: array([[0.498361, 0.498361, 0.498361, 0.498361, 0.498361, 0.498361,
+E                   0.498361, 0.498361, 0.498361, 0.498361, 0.498361, 0.498361,
+E                   0.498361, 0.498361, 0.498361, 0.498361, 0.498361],...
+E            DESIRED: array(0.5)
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+________________________________ test_training _________________________________
+
+    def test_training():
+        hist=build()
+        gen=np.random.default_rng(809)
+        hist[:,:,5:]=gen.integers(-20,21,size=(30,17,50))
+        hist[:,:,3]=r.grid.SCALE//5
+        hist[np.arange(30),0,15]=r.grid.NA
+        hist[:,0,2]=49
+        start=np.datetime64('2015-01-01')
+        dates=start+np.arange(30)
+        B=gen.uniform(1.e-17,1.e-16,(30,17))
+        y=gen.uniform(0.5,2.,(30,17))
+        def run(u,b,y):
+            x,ok=r.transform(u,b)
+            d,i=np.where(ok[:25])
+            info,rows,state=r.eligible([(dates[d],dates[d]+2,i,x[d,i],y[d,i])],start+27)
+            assert info['varied']==21 and state is not None
+            return r.apply(state,rows,x[27:28],ok[27:28],b[27:28],list(range(17)))[0]
+>       v=run(hist,B,y)
+
+tests/gl3v_gibrid/test_queue809.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+u = array([[[  0,   3,  49, ..., -10,   1,   0],
+        [  0,   3,  50, ...,  20,  -3,  17],
+        [  0,   3,  50, ...,...,  50, ...,  12,  15,  12],
+        [  0,   3,  50, ...,  20,  -3,  12],
+        [  0,   3,  50, ...,  16,  11,  -2]]])
+b = array([[2.35948177e-17, 3.84069647e-17, 7.56893749e-17, 5.96786967e-17,
+        4.45882336e-17, 9.87462314e-17, 3.2465...e-17, 8.73894457e-17,
+        4.14406875e-17, 1.21011635e-17, 4.07201769e-17, 6.71707060e-17,
+        9.56273206e-17]])
+y = array([[1.27657567, 0.69222128, 1.50938548, 1.4674834 , 1.80426292,
+        1.29934557, 1.00520561, 1.02272132, 0.9044...762 , 0.78916111,
+        0.55990652, 0.58368896, 0.95948601, 1.50785539, 0.84684555,
+        0.84525851, 1.78027692]])
+
+    def run(u,b,y):
+        x,ok=r.transform(u,b)
+        d,i=np.where(ok[:25])
+        info,rows,state=r.eligible([(dates[d],dates[d]+2,i,x[d,i],y[d,i])],start+27)
+>       assert info['varied']==21 and state is not None
+E       assert (np.int64(19) == 21)
+
+tests/gl3v_gibrid/test_queue809.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue809.py::test_signs_and_grid - AssertionErr...
+FAILED tests/gl3v_gibrid/test_queue809.py::test_training - assert (np.int64(1...
+2 failed in 1.17s
