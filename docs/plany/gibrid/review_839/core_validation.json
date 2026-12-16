@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "historical_values_read": false,
+  "optimizer_scope": "synthetic only",
+  "independent_precision": "mpmath55",
+  "records": [
+    {
+      "head": "I",
+      "dimension": 121,
+      "case": "nominal",
+      "primary_gradient": 1.7809151406623574e-17,
+      "independent_gradient": 2.9371124607854586e-28,
+      "max_beta_error": 2.9633382013791333e-18,
+      "max_forecast_error": 2.220446049250313e-16
+    },
+    {
+      "head": "I",
+      "dimension": 121,
+      "case": "heavy",
+      "primary_gradient": 5.406149565673759e-12,
+      "independent_gradient": 5.017551526803906e-28,
+      "max_beta_error": 2.805405087791433e-13,
+      "max_forecast_error": 0.0
+    },
+    {
+      "head": "S",
+      "dimension": 153,
+      "case": "nominal",
+      "primary_gradient": 4.510870933842957e-20,
+      "independent_gradient": 7.191429060671714e-29,
+      "max_beta_error": 9.577672673173186e-21,
+      "max_forecast_error": 1.1102230246251565e-16
+    },
+    {
+      "head": "S",
+      "dimension": 153,
+      "case": "heavy",
+      "primary_gradient": 8.864615633037696e-24,
+      "independent_gradient": 1.3709236223160952e-29,
+      "max_beta_error": 4.590859854404847e-25,
+      "max_forecast_error": 0.0
+    }
+  ]
+}
