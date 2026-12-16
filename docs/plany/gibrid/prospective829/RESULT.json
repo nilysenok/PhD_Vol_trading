@@ -1,0 +1,33 @@
+{
+  "requested_dates": [
+    "2014-01-15",
+    "2014-07-15",
+    "2015-01-15",
+    "2015-07-15",
+    "2016-01-15",
+    "2016-07-15",
+    "2017-01-15",
+    "2017-07-15",
+    "2018-01-15",
+    "2018-07-15"
+  ],
+  "requested_records": 10,
+  "proven_original_records": 0,
+  "proven_first_delivery": 0,
+  "gate_G3": "FAIL: no historical upper bound on delivery of original content",
+  "gate_G1": "INCOMPLETE: metadata only, no original-message headers",
+  "gate_G2": "INCOMPLETE: catalogue routes do not establish original records",
+  "grib_downloads": 0,
+  "data_orders": 0,
+  "metadata_get_bytes": 120033,
+  "constraints_head_bytes": 15086847,
+  "constraints_downloaded": false,
+  "catalogue_login_responses": 10,
+  "cf_pilot_dates_in_lost_list": [
+    "2016-01-15",
+    "2018-07-15"
+  ],
+  "pf_missing_proven": false,
+  "stac_published": "2026-04-01T00:00:00Z",
+  "stac_published_meaning": "catalogue publication, not historic forecast delivery"
+}

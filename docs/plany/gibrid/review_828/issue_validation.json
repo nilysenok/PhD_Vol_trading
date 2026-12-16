@@ -1,0 +1,8 @@
+{
+  "forecast_values": 231030,
+  "all_values_sha_verified": 770100,
+  "max_relative_error": 8.757598038635428e-16,
+  "ledger_rows": 540,
+  "passed": true,
+  "decision_rows": 18
+}

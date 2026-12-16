@@ -1,0 +1,11 @@
+date,cycle,provider,type,param,step,http_status,response_bytes,cf_lost_list,pf_record_proven,first_delivery_proven,note
+2014-01-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2014-07-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2015-01-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2015-07-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2016-01-15,00,ecmf,pf,167,240,200,8262,True,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2016-07-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2017-01-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2017-07-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2018-01-15,00,ecmf,pf,167,240,200,8262,False,False,False,HTTP catalogue response does not prove a matching original GRIB record
+2018-07-15,00,ecmf,pf,167,240,200,8262,True,False,False,HTTP catalogue response does not prove a matching original GRIB record

@@ -49,6 +49,7 @@ def calculate(a,tag):
 
 
 def main():
+    synthetic()
     result=[[],[]];hashes={}
     for tag in ('full','T2019'):
         path=BASE/f'input_{tag}.npz'
@@ -65,6 +66,24 @@ def main():
         report['tables'][name]=len(primary)
     Path(__file__).with_name('validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
+
+
+def synthetic():
+    names=np.array([f'N{i}' for i in range(10)])
+    origins=np.concatenate([np.arange(np.datetime64(d),np.datetime64(d)+25) for d in ('2015-01-05','2015-04-06')])
+    s=np.repeat(origins,10);issuer=np.tile(np.arange(10),50)
+    x=np.column_stack([issuer-4.5,np.zeros(len(s)),np.zeros(len(s))])
+    r=np.repeat((1+(issuer-4.5)/10)[:,None],3,axis=1)
+    a=dict(s=s,v=np.column_stack([s+1,s+5,s+22]),i=issuer,x=x,rho=r,names=names)
+    e,c=calculate(a,'full')
+    assert c.aligned.eq(1).all() and c.stable.eq(1).all()
+    changed=r.copy();changed[250:]=2-changed[250:]
+    _,c=calculate({**a,'rho':changed},'full');assert c.aligned.eq(0).all()
+    scaled,_=calculate({**a,'rho':r*5},'full')
+    np.testing.assert_allclose(e[list('KGE')],scaled[list('KGE')],atol=1e-12)
+    e,c=calculate({**a,'x':np.ones_like(x)},'full')
+    assert (e[list('KGE')]==0).all().all() and c.eligible.eq(0).all()
+    print('synthetic826 stable/reversed/constant/scaled PASS')
 
 
 if __name__=='__main__':main()
