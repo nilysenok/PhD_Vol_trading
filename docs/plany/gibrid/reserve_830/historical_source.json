@@ -1,0 +1,5 @@
+{
+  "commit": "4ff0225e0235b4bb2567b4aa00d3280da9351b2e",
+  "audit_sha256": "f9aa7057f5022167fae48eed498dff40bf9c59c65a1ffbb81fbd493a7d21dbc6",
+  "scope": "git historical blobs matching original source hashes"
+}

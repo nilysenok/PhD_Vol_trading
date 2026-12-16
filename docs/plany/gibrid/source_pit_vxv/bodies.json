@@ -1,0 +1,65 @@
+[
+  {
+    "capture_utc": "20140717050712",
+    "capture_local_date": "2014-07-17",
+    "rows": 1665,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2014-07-16",
+    "level": 12.63
+  },
+  {
+    "capture_utc": "20141012101235",
+    "capture_local_date": "2014-10-12",
+    "rows": 1726,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2014-10-10",
+    "level": 19.93
+  },
+  {
+    "capture_utc": "20150318041921",
+    "capture_local_date": "2015-03-18",
+    "rows": 1833,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2015-03-17",
+    "level": 17.48
+  },
+  {
+    "capture_utc": "20150909125140",
+    "capture_local_date": "2015-09-09",
+    "rows": 1954,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2015-09-08",
+    "level": 25.69
+  },
+  {
+    "capture_utc": "20160709001716",
+    "capture_local_date": "2016-07-09",
+    "rows": 2164,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2016-07-08",
+    "level": 16.49
+  },
+  {
+    "capture_utc": "20160911235455",
+    "capture_local_date": "2016-09-12",
+    "rows": 2208,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2016-09-09",
+    "level": 18.83
+  },
+  {
+    "capture_utc": "20170429231335",
+    "capture_local_date": "2017-04-30",
+    "rows": 2367,
+    "missing_dates": [],
+    "first": "2007-12-04",
+    "last": "2017-04-28",
+    "level": 12.93
+  }
+]

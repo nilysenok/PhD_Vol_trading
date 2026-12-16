@@ -1,0 +1,38 @@
+[
+  {
+    "capture_utc": "20141012101235",
+    "common": 1665,
+    "changed": 2,
+    "max_abs": 0.13999999999999702
+  },
+  {
+    "capture_utc": "20150318041921",
+    "common": 1726,
+    "changed": 0,
+    "max_abs": 0
+  },
+  {
+    "capture_utc": "20150909125140",
+    "common": 1833,
+    "changed": 0,
+    "max_abs": 0
+  },
+  {
+    "capture_utc": "20160709001716",
+    "common": 1954,
+    "changed": 0,
+    "max_abs": 0
+  },
+  {
+    "capture_utc": "20160911235455",
+    "common": 2164,
+    "changed": 0,
+    "max_abs": 0
+  },
+  {
+    "capture_utc": "20170429231335",
+    "common": 2208,
+    "changed": 0,
+    "max_abs": 0
+  }
+]

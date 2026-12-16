@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE_PENDING_NO_MODEL",
+  "captures": 7,
+  "total_replay_bytes": 495727,
+  "archive_digest_checks_passed": true,
+  "strict_local_date_coverage_passed": true,
+  "historical_value_revisions": 2,
+  "complete_methodology_verified": false,
+  "forecast_admitted": false,
+  "model_losses_read": false
+}

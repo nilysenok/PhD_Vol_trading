@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_EXTENSION_WARMUP_PASS",
+  "origins": 15,
+  "per_name_rows_checked": 255,
+  "first": "2014-07-11",
+  "last": "2014-07-31",
+  "known": 15,
+  "unique_captures": [
+    "20140408135043",
+    "20140730054230"
+  ],
+  "allowed_fields": [
+    "last_captured_positive_VVIX_percent",
+    "row_age_calendar_days"
+  ],
+  "original_contract_unchanged": true,
+  "model_ready_not_checked": true,
+  "original_verdict_sha256": "ad81fe933009da2876a61cee685e71b7df2e46711cbbb20912ee1b7abfe5c8ba",
+  "original_contract_sha256": "7672d32a5c8cd913ec70664587c7d7bdc755efbf3d5f80c3d63d6e97e97554db"
+}

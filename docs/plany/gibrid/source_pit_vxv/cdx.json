@@ -1,0 +1,8 @@
+[["timestamp","original","statuscode","mimetype","digest"],
+["20140717050712","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","IHXNJXH27VQ4CKUJSXY6M2U44PWNJWND"],
+["20141012101235","http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","BBR4HV4IQIGT3AV57P42URGIFBE5K6LU"],
+["20150318041921","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","P2YOJYAQQ2CDBCYN7XXT7IIIEIWIQZMS"],
+["20150909125140","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","3FXDSSW45BGGB6NNEBFTUC3Q2VIDHN4F"],
+["20160709001716","http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","VC6LHJ47OE6RXYWA4MLBZRYRVRHUXZNA"],
+["20160911235455","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","XBIEG2NO6XYTRYRUIBEUGAKVFZBVAR7Q"],
+["20170429231335","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv","200","application/octet-stream","D2GBGTA4UDUMAJF77CL5BCJPYOHEF5QR"]]
