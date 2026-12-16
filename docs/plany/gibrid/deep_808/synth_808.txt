@@ -1,0 +1,18 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_triple __________________________________
+
+    def test_triple():
+        u=np.zeros((1,1,55),dtype='i8')
+        u[:,:,1]=3
+        u[:,:,3:5]=r.SCALE//2
+        u[:,:,5:]=r.NA
+        u[0,0,6:9]=[-1,-10,2]
+        stat=r.signals(u)
+>       assert stat['Z']>0 and stat['R']==0 and stat['R0']>0
+E       assert (array([[0.95238095]]) > 0 and array([[0.]]) == 0 and array([[0.]]) > 0)
+
+tests/gl3v_gibrid/test_queue808.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue808.py::test_triple - assert (array([[0.95...
+1 failed, 3 passed in 0.82s
