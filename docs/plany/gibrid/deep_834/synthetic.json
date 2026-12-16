@@ -1,0 +1,1 @@
+{"passed": true, "recursion_rows": 7, "null_steps": 100, "constant_growth_first_alarm": 14, "kill_absorbing": true, "pending_no_update": true, "receipt_prefix_invariant": true, "weights_plus_tail": true, "overlap_expectation": 2.0, "nonoverlap_expectation": 1.0}
