@@ -1,0 +1,12 @@
+SYNTH805.txt: OK
+PRE805_0.txt: OK
+gate805.csv: OK
+personal805.csv: OK
+support805.csv: OK
+support 54 PASS
+personal H 6.661338147750939e-16 ('T2019', '2016Q1', np.int64(5), 'HYDR') 0
+personal minus 1.6653345369377348e-16 ('T2019', '2015Q2', np.int64(22), 'OGKB') 0
+personal plus 2.220446049250313e-16 ('T2019', '2016Q1', np.int64(1), 'MTLR') 0
+personal 918 PASS
+gate 6 PASS
+PASS
