@@ -4546,3 +4546,36 @@ fit пока закрыт, architecture готовит production core и син
 model admission раннего520. Два диагностированных502 и явные однократные
 повторы сохранены отдельно. Основная H152_P22 не меняется, работа продолжается.
 
+
+## 2026-12-17 01:45 MSK · 838: входы подтверждены, fit ещё закрыт
+
+Продолжается поручение довести до цели без остановки. H152_P22 прежняя,
+цели не достигнуты, счётчик 224600. Новые full/test2019/OOS/R22/DM не
+открывались. K841/core/guard freeze 2faf1317b; response-free input caller
+freeze 3fd5cb6cd. Primary --inputs/--check и root --check PASS; независимые
+54 metadata NPZ / 918 personal, A/count/union D/fixed17 weights и mixed
+common/private masks совпали. Source/past-path/h-calendar проверены без
+извлечения r/Y/beta и без fit. Potential 6/6 не является actual support.
+Q2: private-active 16, D37, IRAO после path mask 4 строки, common-only61.
+
+Следующий этап: static review/freeze fit838.py вместе с input artifacts
+и input_validation.json, затем отдельное разрешение root на native
+исторический fit N/A/V, K query clamp; quality закрыт до independent
+коэффициентов/выдач/actual support и scorer freeze. Формулы R1 неизменны
+с f9955b590, выбранного до 837 quality. Actual 838 quality пока 0.
+
+Уточнён важный final gate: Г001 прямо определяет гибрид как прогноз из
+закрытых моделей и известных сведений; Г006 сохраняет эту норму.
+Own-only с closed лишь в benchmark не имеет установленной совместимости.
+HYBRID_COMPATIBILITY_PENDING запрещает final даже после возможных 6/6.
+Raw own-L_J технически подтверждён f5160d0bf (216/216 bitwise), но является
+новой опорой. Отдельный production scaffold пока static/pure, final raw0.
+
+Source_closed_anchor нашёл K14_QUARTER: metadata provenance и независимый
+origin-grid PASS 12852 keys/77112 typed statuses/72 summaries, post-anchor
+missing0. Это не exact closed annual: clock отличается, а current-date
+RV/J features не доказаны доступными before-bars. Forecast numerical
+admission false, дата/таргет не сдвигаются. Параллельно ищутся metadata
+OOF/validation LG/XGB. Полный macro626 архив независимо принят и сохранён
+8affa0a12 без расширения раннего модельного scope 520.
+
