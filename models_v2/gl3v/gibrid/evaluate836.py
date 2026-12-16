@@ -12,6 +12,60 @@ OUT = ROOT / 'deep_836'
 REFS = ('XP', 'T0', 'C_J', 'L_J', 'D', 'R', 'F835', 'N', 'A', 'M', 'Q', 'K')
 
 
+def quality_adapter(names, s, annual, y, forecasts, t, hashes, tables):
+    # Legacy evaluator reserves suffix V for paired variance wrappers.
+    rename = lambda name: 'V836' if name == 'V' else name
+    safe = {rename(name): value for name, value in forecasts.items()}
+    safe_hash = {rename(name): value for name, value in hashes.items()}
+    temporary = dict(ledger=[], groups=[])
+    evaluate(names, s, annual, y, safe, t, safe_hash, temporary)
+    for key, rows in temporary.items():
+        for row in rows:
+            if row['rule'] == 'V836':
+                row['rule'] = 'V'
+        tables[key].extend(rows)
+
+
+def self_test():
+    names = [str(i) for i in range(17)]
+    s = np.array(['2015-01-05', '2015-01-06', '2015-01-07'], dtype='datetime64[D]')
+    y = .2 + np.arange(51, dtype=float).reshape(3, 17) / 40.
+    y[0, 0] = np.nan
+    y[1, 2] = 0.
+    forecasts = {'B': np.ones((3, 17))}
+    forecasts.update({name: np.ones((3, 17)) * level
+                      for name, level in zip(rules.FINAL, (.8, .9, 1.1, 1.2, 1.3, 1.4))})
+    hashes = {name: sha256(value.astype('<f8').tobytes()).hexdigest()
+              for name, value in forecasts.items()}
+    rows = dict(ledger=[], groups=[])
+    t = np.arange(51).reshape(3, 17) % 2
+    quality_adapter(names, s, True, y, forecasts, t, hashes, rows)
+    assert [row['rule'] for row in rows['ledger']] == ['B', *rules.FINAL]
+    ok = y > 0
+    n = ok.sum(0)
+    direct = {}
+    for row in rows['ledger']:
+        name = row['rule']
+        forecast = forecasts[name]
+        ratio = np.divide(y, forecast, out=np.ones_like(y), where=ok)
+        q = ratio - np.log(ratio) - 1.
+        e = np.where(ok, y - forecast, 0.)
+        expected = dict(loss=float((q.sum(0) / n).mean()),
+                        rmse=float(np.sqrt((e ** 2).sum(0) / n).mean()),
+                        mae=float((abs(e).sum(0) / n).mean()), n=int(ok.sum()), zeros=int((y == 0).sum()))
+        direct[name] = expected['loss']
+        for key, value in expected.items():
+            np.testing.assert_allclose(row[key], value, atol=1.e-14, rtol=0.)
+        assert row['sha256'] == hashes[name]
+        for axis in ('ticker', 'month', 't'):
+            total = sum(v['dq'] for v in rows['groups'] if v['rule'] == name and v['axis'] == axis)
+            if name == 'B':
+                np.testing.assert_allclose(total, 0., atol=1.e-14)
+            else:
+                np.testing.assert_allclose(total, direct[name] - direct['B'], atol=1.e-14)
+    print('PASS: all six source names, direct masked M17 QLIKE/RMSE/MAE, groups and original SHA')
+
+
 def decisions(ledger, groups, support):
     rows = []
     for (tag, h), sub in ledger.groupby(['branch', 'h']):
@@ -65,7 +119,7 @@ def run(check):
             local = dict(ledger=[], groups=[])
             annual = 'Q' not in block
             t = p.query(frames[tag], old['s'], list(old['names']))['t']
-            evaluate(old['names'], old['s'], annual, old['y'], forecasts, t, hashes, local)
+            quality_adapter(old['names'], old['s'], annual, old['y'], forecasts, t, hashes, local)
             for name in local:
                 tables[name].extend(dict(**key, **row) for row in local[name])
             if annual:
@@ -93,6 +147,9 @@ def run(check):
 
 
 if __name__ == '__main__':
-    if '--release' not in sys.argv:
-        raise SystemExit('use --release [--check]; all source/support/replay guards are mandatory')
-    run('--check' in sys.argv)
+    if '--self-test' in sys.argv:
+        self_test()
+    elif '--release' in sys.argv:
+        run('--check' in sys.argv)
+    else:
+        raise SystemExit('use --self-test or --release [--check]')

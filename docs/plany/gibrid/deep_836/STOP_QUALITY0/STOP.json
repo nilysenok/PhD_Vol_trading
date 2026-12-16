@@ -1,0 +1,8 @@
+{
+  "reason": "legacy suffix V reserves paired F; source V must be aliased only inside metrics adapter",
+  "first_block": "T2019_2015Q1_1",
+  "current_y_read": true,
+  "quality_tables_written": false,
+  "model_or_forecasts_changed": false,
+  "parameters_changed": false
+}
