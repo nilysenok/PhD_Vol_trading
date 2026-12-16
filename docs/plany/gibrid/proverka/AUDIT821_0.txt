@@ -1,0 +1,28 @@
+SYNTH821.txt: OK
+RUN821_0.txt: OK
+gate821.csv: OK
+history821.csv: OK
+support821.csv: OK
+support 54 PASS
+gate 6 PASS
+history H 0.0
+history dK 0.0
+history dG 0.0
+history dE 0.0
+history DK 0.0
+history DG 0.0
+history DE 0.0
+history AK 0.0
+history AG 0.0
+history AE 0.0
+history PK 0.0
+history PG 0.0
+history PE 0.0
+history MK 0.0
+history MG 0.0
+history ME 0.0
+history RK 0.0
+history RG 0.0
+history RE 0.0
+history 918 PASS
+PASS

@@ -1,0 +1,93 @@
+READY821.txt: OK
+ISSUE821_0.txt: OK
+days821.csv: OK
+decision821.csv: OK
+effects821.csv: OK
+fit821.csv: OK
+gate821.csv: OK
+groups821.csv: OK
+history821.csv: OK
+ledger821.csv: OK
+support821.csv: OK
+status 0 6160800 a1d9f22aaa5aeab80c97f8f8ad25e0cb91df79b427c2c4c8df3b920f24ee210e
+same order a1d9f22aaa5aeab80c97f8f8ad25e0cb91df79b427c2c4c8df3b920f24ee210e
+identical matrix SHA 300
+SYNTH821.txt: OK
+PREFREEZE821.txt: OK
+AUDIT821_0.txt: OK
+REPLAY821_0.txt: OK
+release821.py: OK
+compare821.py: OK
+SYNTH821.txt: OK
+RUN821_0.txt: OK
+gate821.csv: OK
+history821.csv: OK
+support821.csv: OK
+SYNTH820.txt: OK
+RUN820_0.txt: OK
+gate820.csv: OK
+support820.csv: OK
+core821.py: OK
+pre821.py: OK
+THEORY821.md: OK
+test821.py: OK
+TEST821_0.txt: OK
+core816.py: OK
+pre816.py: OK
+core819.py: OK
+core820.py: OK
+SHA819_FINAL.txt: OK
+SHA820.txt: OK
+../kartochki/K824_krug821.md: OK
+core816.py: OK
+core816_initial.py: OK
+test816.py: OK
+pre816.py: OK
+THEORY816.md: OK
+TEST816_0.txt: OK
+TEST816_1.txt: OK
+TEST816_2.txt: OK
+core815.py: OK
+core796.py: OK
+pre728.py: OK
+core746.py: OK
+../kartochki/K819_821_krugi816_818.md: OK
+../kartochki/K819_NAMES.md: OK
+../kartochki/K819_krug816.md: OK
+STOP816.txt: OK
+SYNTH815.txt: OK
+RUN815_0.txt: OK
+blocks815.csv: OK
+detail815.csv: OK
+gate815.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+PASS archive 1458 16634160 5758bdd354e2e76d5b04be6e11777752be8729fd25e6e0054a31d58345d691be
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+B full 6.661338147750939e-16 b00b2879e7ba1218f686e53fbb2f6fbfbda22ce5f129711f3d448ff2db72cafe
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+B T2019 6.661338147750939e-16 af348bd585d724bf0e1dee8411c61c954adf262efedcfba22fc0948114091fa0
+stream 770100 max 8.673617379884035e-18 2.760201902889939e-15 strict abs, rel each side [0 0 0]
+history 918 max 0.0 0.0 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 540 max 1.1102230246251565e-16 6.055778256331144e-16 strict abs, rel each side [0 0 0]
+groups 1840 max 1.3877787807814457e-17 9.953730680266988e-15 strict abs, rel each side [0 0 0]
+effects 270 max 2.3201926491189795e-17 3.5194007931432323e-10 strict abs, rel each side [0 0 0]
+days 4554 max 3.313592889658823e-18 6.692236763556404e-10 strict abs, rel each side [0 0 0]
+fit 4590 max 8.881784197001252e-16 6.387418884856706e-13 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

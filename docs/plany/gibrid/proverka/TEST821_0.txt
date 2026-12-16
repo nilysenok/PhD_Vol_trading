@@ -1,0 +1,26 @@
+test_avail (test796.Joint) ... ok
+test_clock (test796.Joint) ... ok
+test_newton (test796.Joint) ... ok
+test_tied (test796.Joint) ... ok
+test_clock (test815.Checks) ... ok
+test_coverage (test815.Checks) ... ok
+test_fixed (test815.Checks) ... ok
+test_limit (test815.Checks) ... ok
+test_algebra (test816.Checks) ... ok
+test_group (test816.Checks) ... ok
+test_ledger (test816.Checks) ... ok
+test_center (test819.Test) ... ok
+test_norm (test819.Test) ... ok
+test_windows (test819.Test) ... ok
+test_algebra (test820.Test) ... ok
+test_center (test820.Test) ... ok
+test_early (test820.Test) ... ok
+test_sign (test820.Test) ... ok
+test_bound (test821.Test) ... ok
+test_protect (test821.Test) ... ok
+test_transfer (test821.Test) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.131s
+
+OK
