@@ -58,8 +58,10 @@ def run(check):
                         queries=old['L_J'].size, supported=int(a['stats'][:, :, 7].sum()),
                         at_cap=int((abs(shift[z]) > .5 - 1.e-12).sum()),
                         up=int((shift[z] > 1.e-12).sum()), down=int((shift[z] < -1.e-12).sum()),
-                        median_ESS=float(np.median(a['stats'][:, :, 1])),
-                        median_mass=float(np.median(a['stats'][:, :, 5]))))
+                        median_ESS=float(np.median(a['stats'][:, :, z])),
+                        reference_F_median_mass=float(np.median(a['stats'][:, :, 5])),
+                        observed_mean_rho=float(np.sum(weights[ok] * (y[ok] / old['L_J'][ok]))),
+                        mean_mu=float(np.sum(weights[ok] * (f[ok] / old['L_J'][ok])))))
     concentration = pd.DataFrame(concentration)
     profiles, action = pd.DataFrame(profiles), pd.DataFrame(action)
     text = '''# Круг 835: условное среднее на собственной опоре
@@ -96,7 +98,17 @@ def run(check):
     text += profiles.to_string(index=False, float_format=lambda v: f'{v:.9f}') + '\n```\n\n'
     text += '## Поддержка и действие\n\n```text\n'
     text += action[action.rule == 'F'].to_string(index=False) + '\n```\n\n'
-    text += '''Все текущие запросы сохранены, неподдержанные получили L_J.
+    text += '''Здесь observed_mean_rho — фактическое среднее Y/L_J, а mean_mu —
+средняя выданная поправка F/L_J на той же M17-маске; первое недоступно
+утром выдачи. В 2016 году наблюдённое отношение ниже единицы и снижение
+прогноза помогает. В 2018 году наблюдённое отношение выше единицы,
+но алгоритм всё равно преимущественно снижает уровень. Отсутствие
+срабатываний cap исключает насыщение как объяснение смены знака в
+этом опыте. И профиль, и масштаб относительно L_J меняют знак между
+этими годами. Это конкретное ограничение переносимости калибровки,
+а не доказательство отсутствия информации в полном пути.
+
+Все текущие запросы сохранены, неподдержанные получили L_J.
 Горизонтные источники проверены по S01 и исходным Q-экспортам 828;
 геометрические stats до чтения текущих y совпали с 831. Здесь нет
 выбора bandwidth, шага, знака, имён или периода после просмотра потерь.

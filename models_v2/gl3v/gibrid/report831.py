@@ -55,9 +55,9 @@ def run(check):
                         queries=a['query_LJ'].size, supported=int(a['stats'][:, :, 7].sum()),
                         at_cap=int((abs(shifts[z]) > .5 - 1.e-12).sum()),
                         up=int((shifts[z] > 1.e-12).sum()), down=int((shifts[z] < -1.e-12).sum()),
-                        median_ESS=float(np.median(a['stats'][:, :, 1])),
-                        median_mass=float(np.median(a['stats'][:, :, 5])),
-                        median_temperature=float(np.median(a['stats'][:, :, 4]))))
+                        median_ESS=float(np.median(a['stats'][:, :, z])),
+                        reference_F_median_mass=float(np.median(a['stats'][:, :, 5])),
+                        reference_M_median_temperature=float(np.median(a['stats'][:, :, 4]))))
     action = pd.DataFrame(action)
     conc = pd.DataFrame(concentration)
     text += '\n## Источник частичного выигрыша\n\n'

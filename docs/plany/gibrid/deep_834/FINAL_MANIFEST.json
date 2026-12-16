@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "docs/plany/gibrid/deep_834/ANALIZ.md",
+      "sha256": "0787ed0a7ce9ba8d4d9088bf4a9148f674303716492715986d0ddb243f82a2e5",
+      "bytes": 6007
+    },
+    {
+      "path": "docs/plany/gibrid/deep_834/GATES.md",
+      "sha256": "61c05785273bb401fac504e940e4ab7f2c9f1c146c67719d7079a20e2c46c902",
+      "bytes": 3515
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/alarms.csv",
+      "sha256": "234f4bd6861111504d628f20b69188dccab856916eccea69ea4358422d6c02e1",
+      "bytes": 1020
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/capital.csv",
+      "sha256": "0e9ffaae0e2dd0dc639f30da3c67d3c96fb00e947079496845aedf70a3670f38",
+      "bytes": 463198
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/cohorts.csv",
+      "sha256": "1c321c1d04938d2fcd9bb50df5f89faa3df1fd4738f08f5a44b9fd0e3073c038",
+      "bytes": 100556
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/members.csv",
+      "sha256": "54772b96ef1982f8c50b6af44736578b349e8417bb0eaff692fa69476ee7b567",
+      "bytes": 1024816
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/statistics.csv",
+      "sha256": "e09b9b0247be401358712f713fde3541c7acbb0e4710967434409e021dc0a96e",
+      "bytes": 123452
+    },
+    {
+      "path": "docs/plany/gibrid/early_834/support.csv",
+      "sha256": "0f1b7f5c44c8c785166fc7ebd6fed90889e509b9a072d010760eee8c99e88ec3",
+      "bytes": 905
+    }
+  ],
+  "scope": "Only research-owned changed or untracked 834 files; excludes manifest itself"
+}
