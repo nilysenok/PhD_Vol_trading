@@ -18,7 +18,21 @@ def archive():
     snapshot = json.loads(SNAPSHOT.read_text())
     assert snapshot['scope'] == 'PARTIAL_METADATA_ONLY_NO_MODEL'
     assert not snapshot['source_model_admission']
-    api = MetadataArchive()
+    publication = json.loads((ROOT / 'source_nfci_pit_review/publication_validation.json').read_text())
+    assert publication['status'] == 'PASS_PUBLIC_REDACTED_153_METADATA_EQUIVALENCE'
+    assert publication['original_sha256'] == snapshot['manifest_sha256']
+    assert publication['historical_partial_snapshot_sha256'] == sha256(SNAPSHOT.read_bytes()).hexdigest()
+    assert publication['records'] == 153 and not publication['source_model_admission']
+    linkage_path = ROOT / 'source_nfci_pit/public/LINKAGE.json'
+    assert sha256(linkage_path.read_bytes()).hexdigest() == publication['linkage']['linkage_sha256']
+    linkage = json.loads(linkage_path.read_text())
+    link = next(row for row in linkage['links'] if row['original_path'] == 'frozen153_manifest.json')
+    assert link['original_sha256'] == snapshot['manifest_sha256']
+    assert link['public_sha256'] == publication['public_sha256']
+    assert link['other_parsed_fields_unchanged'] and link['removed_set_cookie_fields'] == 153
+    frozen_manifest = ROOT / 'source_nfci_pit/public/frozen153_manifest.json'
+    assert sha256(frozen_manifest.read_bytes()).hexdigest() == publication['public_sha256']
+    api = MetadataArchive(manifest_path=frozen_manifest)
     allowed = {(r['series'], r['friday']): r['sha256'] for r in snapshot['records']}
     api.records = {key: value for key, value in api.records.items() if key in allowed}
     assert set(api.records) == set(allowed)

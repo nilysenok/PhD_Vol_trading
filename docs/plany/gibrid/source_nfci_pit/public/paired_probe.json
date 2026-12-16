@@ -1,0 +1,37 @@
+{
+  "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NFCI%2CANFCI&vintage_date=2014-01-03&cosd=2013-12-13&coed=2014-01-03",
+  "final_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NFCI%2CANFCI&vintage_date=2014-01-03&cosd=2013-12-13&coed=2014-01-03",
+  "headers": {
+    "Content-Type": "application/csv",
+    "Server": "Apache",
+    "content-disposition": "attachment; filename=\"alfredgraph.csv\"",
+    "Last-Modified": "Wed, 16 Dec 2026 13:34:36 GMT",
+    "Content-Length": "54596",
+    "Cache-Control": "public, max-age=600",
+    "Expires": "Wed, 16 Dec 2026 21:35:27 GMT",
+    "Date": "Wed, 16 Dec 2026 21:25:27 GMT",
+    "Connection": "close",
+    "Alt-Svc": "h3=\":443\"; ma=93600",
+    "Strict-Transport-Security": "max-age=86400",
+    "X-location": "cfs"
+  },
+  "status": 200,
+  "bytes": 10001,
+  "sha256": "96c57e5233a9e699b3eb84dea148521fa8aa9e72073756e9977b355959faba67",
+  "expected_header": [
+    "observation_date",
+    "NFCI_20140103",
+    "ANFCI_20140103"
+  ],
+  "actual_header": [
+    "observation_date",
+    "NFCI_20140103",
+    "ANFCI_20261216"
+  ],
+  "both_vintages_and_values_match": false,
+  "supported": false,
+  "quarantined": true,
+  "body_truncated_at_10001_bytes": true,
+  "reason": "Second series is modern ANFCI_20261216, not requested20140103; common window also not enforced forsecondseries. No workaround attempted.",
+  "body_file": "quarantine/paired_probe.csv"
+}

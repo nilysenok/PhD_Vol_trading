@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "vintage": "2014-07-04",
+      "rows": 3,
+      "filtered_matches_full": true,
+      "earliest_moscow_origin": "2014-07-06",
+      "conservative_utc_upper_bound": "2014-07-05T12:00:00+00:00"
+    },
+    {
+      "vintage": "2018-01-05",
+      "rows": 3,
+      "filtered_matches_full": true,
+      "earliest_moscow_origin": "2018-01-07",
+      "conservative_utc_upper_bound": "2018-01-06T12:00:00+00:00"
+    }
+  ],
+  "source_admitted": false,
+  "clock_conditional_on_alfred_day_semantics": true
+}

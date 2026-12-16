@@ -1,0 +1,12 @@
+{
+  "R22_E": "ONLY_R22_LOCK",
+  "candidate": "NONE_QUALIFIED",
+  "metrics_computed": 0,
+  "native_H152": "EARLY_TARGET_ANCHOR_BLOCKER",
+  "new_absolute": "CONDITIONAL_G006_ROUTE",
+  "panels_read": 0,
+  "passed": true,
+  "project_modules_executed": false,
+  "scope": "STATIC_PASSPORT_ONLY",
+  "sources": 52
+}

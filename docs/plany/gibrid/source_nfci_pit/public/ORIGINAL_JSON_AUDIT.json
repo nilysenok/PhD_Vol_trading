@@ -1,0 +1,77 @@
+[
+  {
+    "path": "COLLECTION_CHECKPOINT.json",
+    "original_sha256": "cf047ea3e6e0b1045e7acbcf5dc18b6727cda394f76f90febd2e1ead798050d3",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "FROZEN153.json",
+    "original_sha256": "569afb56baf65a8854a7b652205d908d30488c4408cac9d3999fc281161b3236",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "STATUS.json",
+    "original_sha256": "615740c4a21cf7e6b23aee471d259da6c7b25f2d1d74ea181b5e162930bd63ca",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "TRANSPORT_NOTE.json",
+    "original_sha256": "68b2c2091c903b3de3427bd1eb6ffd3f3aba58f9b8f1af825d783b647be2b817",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "friday_probe.json",
+    "original_sha256": "2d0b203b669dab84a0d092d813f4da1787b9cb6485f5f22bc87951c4bca7ddbe",
+    "set_cookie_fields": 2
+  },
+  {
+    "path": "friday_validation.json",
+    "original_sha256": "7126f7c635337320ea6a40101bacf4c0cd67b0887145da30aa9a17dabb1534ea",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "frozen153_manifest.json",
+    "original_sha256": "22ddf894f6b387b6bc06ae1fd582f49a7a8287d5a477c569c395e62edec78766",
+    "set_cookie_fields": 153
+  },
+  {
+    "path": "holiday_manifest.json",
+    "original_sha256": "8acf5810e26b6032bd5945ac2facd803c58d2d8bab1b5ef7cee90cc21ef932ba",
+    "set_cookie_fields": 2
+  },
+  {
+    "path": "import_guard.json",
+    "original_sha256": "bd0bd303b2b951c0773caac43b17ff228d2a1c5b1d52118fd3ca013811363984",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "manifest.json",
+    "original_sha256": "1091540f713bb250f0aabf5919d4d69e9c5506c044a7c314ac494803a0a29273",
+    "set_cookie_fields": 8
+  },
+  {
+    "path": "paired_probe.json",
+    "original_sha256": "596ed54034342d4d42b02eaebddd8a7d6a29f0a3d43246e49f64cb8fb23ac812",
+    "set_cookie_fields": 1
+  },
+  {
+    "path": "partial_native37.json",
+    "original_sha256": "a6bad5e1cb16a0733e145f8d4470d341dfe26829c92c6cde413b130786413fa3",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "validation.json",
+    "original_sha256": "e3d8f1f29f092e8f787ec934ddf1025e5f15070b9666c1d4bb99e3ea96efdbe2",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "weekly/PAUSE_FOR_PAIRED_PROBE.json",
+    "original_sha256": "9fd176ea4effbe82aa5fd57b7a5169b8842c4f4cedbbaf3cefe744605d2ba835",
+    "set_cookie_fields": 0
+  },
+  {
+    "path": "weekly/manifest.json",
+    "original_sha256": "c2f00e2372d732868e6c5b1cc183ece2dd4bb5d33027e28b7e51389339ab08fc",
+    "set_cookie_fields": 349
+  }
+]

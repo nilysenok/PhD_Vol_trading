@@ -1,0 +1,34 @@
+{
+  "status": "PASS_PUBLIC_REDACTED_153_METADATA_EQUIVALENCE",
+  "original_sha256": "22ddf894f6b387b6bc06ae1fd582f49a7a8287d5a477c569c395e62edec78766",
+  "public_sha256": "e4636f28692525a71c398f813b2c7e1fd20a3af659c850cd33d58d56f5df785a",
+  "redacted_semantic_sha256": "024e419149b31c6241443d33a8575c719cf124d8546ee99b1f274c75a87c38f7",
+  "records": 153,
+  "api_state_comparisons": 619,
+  "model_gate_unchanged": true,
+  "historical_partial_snapshot_sha256": "fe613b26173a20224d8742bcff3dfca1afaffd527ddba6776ec356108296c472",
+  "public_path": "source_nfci_pit/public/frozen153_manifest.json",
+  "original_raw_retained_locally": true,
+  "source_model_admission": false,
+  "linkage": {
+    "linkage_sha256": "250159e0d0853b9bc5ff4f08671ec2bda542d0b8bf5b44d2219b703c5aa8fc6f",
+    "json_copies_verified": 11,
+    "public_files": [
+      "FROZEN153.json",
+      "ORIGINAL_JSON_AUDIT.json",
+      "STATUS.json",
+      "friday_probe.json",
+      "friday_validation.json",
+      "frozen153_manifest.json",
+      "holiday_manifest.json",
+      "import_guard.json",
+      "manifest.json",
+      "paired_probe.json",
+      "partial_native37.json",
+      "validation.json"
+    ],
+    "derived_files": {
+      "ORIGINAL_JSON_AUDIT.json": "25350974424969e4d885d524b83505884531217d4a4f4fdcbea4b2a5c76a8c66"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_PENDING",
+  "unique_responses": 12,
+  "unique_body_bytes": 380239,
+  "actual_requests_including_import_repeat": 20,
+  "actual_body_bytes_including_import_repeat": 678420,
+  "model_losses_read": false,
+  "full_weekly_download_started": false
+}

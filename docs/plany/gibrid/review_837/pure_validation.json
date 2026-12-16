@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "real_history_read": false,
+  "independent_solver": "brentq",
+  "queries": 7
+}

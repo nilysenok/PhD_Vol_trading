@@ -1,0 +1,30 @@
+{
+  "pilot_responses": 10,
+  "friday_probes": 2,
+  "unique_bytes": 380239,
+  "revisions": [
+    {
+      "series": "NFCI",
+      "new": 1,
+      "revised": 145,
+      "holiday_latest_changed": true
+    },
+    {
+      "series": "ANFCI",
+      "new": 1,
+      "revised": 364,
+      "holiday_latest_changed": true
+    }
+  ],
+  "clock": {
+    "fridays": 313,
+    "requests_for_two_series": 626,
+    "upper_bound": "end vintage D in any civil offset UTC-12..UTC+14 <= D+1 12:00 UTC",
+    "first_permitted_Moscow_origin": "D+2 calendar date",
+    "conditional_on_official_day_semantics": true,
+    "ingestion_delay_assumption": false
+  },
+  "integrity_passed": true,
+  "metadata_collection_phase": "PASS_BOUNDED_FRIDAY_COLLECTION_ONLY",
+  "source_model_admission": false
+}

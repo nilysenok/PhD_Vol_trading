@@ -1,0 +1,40 @@
+{
+  "scope": "STATIC_COMPLETION_ROUTE_G006",
+  "candidate": null,
+  "model_metrics_opened": 0,
+  "closed_panels_read": [],
+  "routes": {
+    "new_absolute": "CONDITIONAL_AFTER_OWN_EARLY_QUALIFICATION_AND_PRODUCTION_RUNNER",
+    "native_H152": "BLOCKED_BY_UNPROVEN_EARLY_FINAL_ANCHOR_GRAPH",
+    "fixed_operator_H152": "NOT_AUTOMATIC_TARGET_VALIDATION",
+    "restricted_proven_pool": "PERMITTED_BY_G006_WITH_OWN_PROTOCOL",
+    "all_1053": "NOT_AUTOMATICALLY_ADMITTED",
+    "native_LJ_absolute": "RAW_RV_GRAPH_WITHOUT_CLOSED_COMPONENTS_PRODUCTION_REPLAY_MISSING"
+  },
+  "locks": {
+    "R22_NUM_S_E": "R22_ONLY_NOT_GLOBAL",
+    "final_full_T2019": "CONDITIONAL_G006_QUALIFIED_PROCEDURE",
+    "OOS_2026_03_02_TO_2026_11_10": "CLOSED"
+  },
+  "required_targets": {
+    "full": [
+      0.292,
+      0.469,
+      0.678
+    ],
+    "T2019": [
+      0.207,
+      0.293,
+      0.31
+    ],
+    "full_two_sided_DM_NW_vs_HARJ_p_less_than": 0.01
+  },
+  "missing_before_any_final_opening": [
+    "a_real_single_qualified_candidate",
+    "candidate_specific_production_replay_and_output_adapter",
+    "source_and_target_contracts_for_final_periods",
+    "isolated_full_and_T2019_state_queue_and_freeze",
+    "semantic_early_to_final_gate_before_project_import_or_panel_access",
+    "independent_single_policy_evaluator_and_final_package"
+  ]
+}

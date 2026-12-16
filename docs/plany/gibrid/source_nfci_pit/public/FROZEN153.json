@@ -1,0 +1,8 @@
+{
+  "records": 153,
+  "manifest": "frozen153_manifest.json",
+  "sha256": "22ddf894f6b387b6bc06ae1fd582f49a7a8287d5a477c569c395e62edec78766",
+  "scope": "PARTIAL_METADATA_ONLY_NO_MODEL",
+  "body_directory": "weekly/bodies",
+  "keys_sha256": "993c3976e42dba0e2fdf911b3c1afc33f2ddbb67610e84bea44a33ea43520556"
+}
