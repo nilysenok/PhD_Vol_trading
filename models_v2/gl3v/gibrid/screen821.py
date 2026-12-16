@@ -67,6 +67,9 @@ def branch(tag,yr,book,refs,out,release,buf,old):
             np.testing.assert_array_equal(val,x[[pos]])
             np.testing.assert_array_equal(p.query(prefix,s[[pos]],names)['B'][0],bases[0]['B'][pos])
         prepared=r.observations(past,start,x,ok)
+        for pos in (0,-1):
+            single=r.observations(past,start,x[[pos]],ok[[pos]])
+            np.testing.assert_array_equal(single[2],prepared[2][[pos]])
         info,_,distinct,sign,enabled,_,_=prepared[0]
         trials=[r.train(prepared,z,names) for z in range(3)]
         if release:

@@ -11,6 +11,24 @@ def project(u,h):
     return b/max(1.,2*abs(b).sum())
 
 
+def design(a,test):
+    mu=a.mean(0)
+    scale=abs(a-mu).max(0)
+    x=prior.previous.normalize(a,mu,scale)
+    u=prior.previous.normalize(test,mu,scale)
+    fit=np.zeros((len(a),3))
+    current=np.zeros((len(test),3))
+    for k,j in enumerate((19,21,23)):
+        cols=list(range(19))+[j+1]
+        beta=np.linalg.lstsq(x[:,cols],x[:,j],rcond=1.e-12)[0]
+        resid=x[:,j]-np.einsum('ij,j->i',x[:,cols],beta)
+        maximum=abs(resid).max()
+        if maximum>1.e-10:
+            fit[:,k]=resid/maximum
+            current[:,k]=(u[:,j]-(np.ascontiguousarray(u[:,cols])*beta).sum(1))/maximum
+    return fit,current
+
+
 def observations(history,cut,z,ok):
     data=[(s,v[:,2],i,a,rho) for s,v,i,a,rho in history]
     support=prior.prepare(data,cut,z,ok)
@@ -27,7 +45,7 @@ def observations(history,cut,z,ok):
         obs=i==j
         if len(np.unique(s[obs]))!=rows[j]:
             raise ValueError('duplicate origin')
-        fit[obs],test[:,j]=prior.design(np.ascontiguousarray(a[obs]),z[:,j])
+        fit[obs],test[:,j]=design(np.ascontiguousarray(a[obs]),z[:,j])
         active[j]=(fit[obs]!=0).any(0).all()
     test[~ok]=0.
     return support,active,test.clip(-1,1),(s,v,i,fit,rho)
