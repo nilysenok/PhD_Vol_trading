@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "banks": [
+    {
+      "branch": "full",
+      "cut": "2015-01-01",
+      "origins": 83,
+      "captures": 3,
+      "bank_hash": "1da1d0fac24610ac3d074d9bec61ecf716a19faac013222e6407b80ea3489e0b"
+    },
+    {
+      "branch": "full",
+      "cut": "2015-04-01",
+      "origins": 107,
+      "captures": 4,
+      "bank_hash": "8d4c93a433a6d6cf25eb1adcc2713a992e25500d3c58c38760d0dd0b00c1677a"
+    },
+    {
+      "branch": "T2019",
+      "cut": "2016-01-01",
+      "origins": 298,
+      "captures": 6,
+      "bank_hash": "8439657ea45247eefa1e78f23df88807af579462f12dbae5cd48946b0f0d3f53"
+    },
+    {
+      "branch": "T2019",
+      "cut": "2018-01-01",
+      "origins": 802,
+      "captures": 10,
+      "bank_hash": "e863cb85eb80a8ac3065b9a32fe78247831e907c658f5a0d3837dfdb42f030f9"
+    }
+  ],
+  "prefix_queries": 8,
+  "IRAO_window_rejected": true,
+  "source_same_day": true,
+  "future_capture_invariant": true
+}
