@@ -1,0 +1,65 @@
+.................                                                        [100%]
+17 passed in 0.46s
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 1} 41
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 5} 82
+ledger in memory {'branch': 'full', 'block': '2015Q1', 'h': 22} 123
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 1} 164
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 5} 205
+ledger in memory {'branch': 'full', 'block': '2015Q2', 'h': 22} 246
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 1} 287
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 5} 328
+ledger in memory {'branch': 'full', 'block': '2015Q3', 'h': 22} 369
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 1} 410
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 5} 451
+ledger in memory {'branch': 'full', 'block': '2015Q4', 'h': 22} 492
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 1} 533
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 5} 574
+ledger in memory {'branch': 'full', 'block': '2016', 'h': 22} 615
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 1} 656
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 5} 697
+ledger in memory {'branch': 'T2019', 'block': '2015Q1', 'h': 22} 738
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 1} 779
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 5} 820
+ledger in memory {'branch': 'T2019', 'block': '2015Q2', 'h': 22} 861
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 1} 902
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 5} 943
+ledger in memory {'branch': 'T2019', 'block': '2015Q3', 'h': 22} 984
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 1} 1025
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 5} 1066
+ledger in memory {'branch': 'T2019', 'block': '2015Q4', 'h': 22} 1107
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 1} 1148
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 5} 1189
+ledger in memory {'branch': 'T2019', 'block': '2016Q1', 'h': 22} 1230
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 1} 1271
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 5} 1312
+ledger in memory {'branch': 'T2019', 'block': '2016Q2', 'h': 22} 1353
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 1} 1394
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 5} 1435
+ledger in memory {'branch': 'T2019', 'block': '2016Q3', 'h': 22} 1476
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 1} 1517
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 5} 1558
+ledger in memory {'branch': 'T2019', 'block': '2016Q4', 'h': 22} 1599
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 1} 1640
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 5} 1681
+ledger in memory {'branch': 'T2019', 'block': '2017Q1', 'h': 22} 1722
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 1} 1763
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 5} 1804
+ledger in memory {'branch': 'T2019', 'block': '2017Q2', 'h': 22} 1845
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 1} 1886
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 5} 1927
+ledger in memory {'branch': 'T2019', 'block': '2017Q3', 'h': 22} 1968
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 1} 2009
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 5} 2050
+ledger in memory {'branch': 'T2019', 'block': '2017Q4', 'h': 22} 2091
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 1} 2132
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 5} 2173
+ledger in memory {'branch': 'T2019', 'block': '2018', 'h': 22} 2214
+support 54 22bcf49f175eb33df9a957a8100cc1559268aa36b9926891d52c1b7eaa36f549
+personal 918 d8af164da4acf58574ed4947064c317af2ad6737336f9bede0e8eb6480fc1171
+ledger 2214 9b3e18b5328fbb25d593ad7b3d4c2fed66230ad5c88cb75d3da2dd57104fb707
+groups 7544 9ce90aa4095e6a143218f92b2b3bcae346712aca997990b03fe58e68c9b49df9
+effects 972 6ec4ce8d3090ab00d968b8c3a6cb9175ff4b01cf85b049ee61ba7cc674f00132
+params 5508 bd80f04f9e1bacb82d8158a9137bee5fdef58ccc87ea1df696dd5c383f487fa8
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+decision 18 9f5170cf5211e3060359e837985b192a0510e995733c3a6ab9b3c8cab2ca63ef
+<f8 C 25259280 fa29714e917c9a275f92f1a20dfb6ea008efee0aa70ffeef972059e6546e5019

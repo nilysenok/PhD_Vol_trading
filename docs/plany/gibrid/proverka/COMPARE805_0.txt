@@ -1,0 +1,66 @@
+READY805.txt: OK
+release805.py: OK
+ISSUE805_0.txt: OK
+decision805.csv: OK
+effects805.csv: OK
+gate805.csv: OK
+groups805.csv: OK
+ledger805.csv: OK
+params805.csv: OK
+personal805.csv: OK
+support805.csv: OK
+status 0 25259280 fa29714e917c9a275f92f1a20dfb6ea008efee0aa70ffeef972059e6546e5019
+same order fa29714e917c9a275f92f1a20dfb6ea008efee0aa70ffeef972059e6546e5019
+identical matrix SHA 486
+release805.py: OK
+core805.py: OK
+PREFREEZE805.txt: OK
+AUDIT805_0.txt: OK
+SYNTH805.txt: OK
+PRE805_0.txt: OK
+gate805.csv: OK
+personal805.csv: OK
+support805.csv: OK
+core805.py: OK
+pre805.py: OK
+THEORY805.md: OK
+test805.py: OK
+test805_saved.py: OK
+TEST805_0.txt: OK
+TEST805_1.txt: OK
+core803.py: OK
+core804.py: OK
+pre803.py: OK
+SYNTH801.txt: OK
+PRE801_0.txt: OK
+gate801.csv: OK
+support801.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+core801.py: OK
+pre801.py: OK
+THEORY801.md: OK
+test801.py: OK
+TEST801_0.txt: OK
+core592.py: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS archive 270
+PASS 54 B, 54 XP, clock
+stream 3157410 max 1.1275702593849246e-17 2.8905177160729505e-15 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 2214 max 2.220446049250313e-16 6.266694314121104e-16 strict abs, rel each side [0 0 0]
+groups 7544 max 2.42861286636753e-17 3.272021202537575e-11 strict abs, rel each side [0 0 0]
+effects 972 max 1.942890293094024e-16 4.3985986122601476e-13 strict abs, rel each side [0 0 0]
+params 5508 max 7.771561172376096e-16 9.730723249930634e-16 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

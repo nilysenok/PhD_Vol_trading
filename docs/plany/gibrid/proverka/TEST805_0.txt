@@ -1,0 +1,28 @@
+test_constant (test805.Shape) ... ok
+test_equal (test805.Shape) ... ok
+test_transfer (test805.Shape) ... ERROR
+test_calendar (test804.Shape) ... ok
+test_inv (test804.Shape) ... ok
+test_phases (test804.Shape) ... ok
+test_shape (test804.Shape) ... ok
+test_clock (test803.Test) ... ok
+test_policy (test803.Test) ... ok
+test_weights (test803.Test) ... ok
+test_clock (test796.Joint) ... ok
+
+======================================================================
+ERROR: test_transfer (test805.Shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test805.py", line 15, in test_transfer
+    d=donors(v[5:]);v[5:,5]*=10;self.assertEqual(d[5],donors(v[5:])[5])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py", line 831, in assertEqual
+    assertion_func(first, second, msg=msg)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py", line 821, in _baseAssertEqual
+    if not first == second:
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.046s
+
+FAILED (errors=1)

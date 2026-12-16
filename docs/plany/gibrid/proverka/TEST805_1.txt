@@ -1,0 +1,16 @@
+test_constant (test805.Shape) ... ok
+test_equal (test805.Shape) ... ok
+test_transfer (test805.Shape) ... ok
+test_calendar (test804.Shape) ... ok
+test_inv (test804.Shape) ... ok
+test_phases (test804.Shape) ... ok
+test_shape (test804.Shape) ... ok
+test_clock (test803.Test) ... ok
+test_policy (test803.Test) ... ok
+test_weights (test803.Test) ... ok
+test_clock (test796.Joint) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.045s
+
+OK

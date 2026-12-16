@@ -1,0 +1,56 @@
+SYNTH804.txt: OK
+RUN804_0.txt: OK
+decision804.csv: OK
+pairs804.csv: OK
+personal804.csv: OK
+summary804.csv: OK
+core805.py: OK
+pre805.py: OK
+THEORY805.md: OK
+test805.py: OK
+test805_saved.py: OK
+TEST805_0.txt: OK
+TEST805_1.txt: OK
+core803.py: OK
+core804.py: OK
+pre803.py: OK
+SYNTH801.txt: OK
+PRE801_0.txt: OK
+gate801.csv: OK
+support801.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+core801.py: OK
+pre801.py: OK
+THEORY801.md: OK
+test801.py: OK
+TEST801_0.txt: OK
+core592.py: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS archive 270
+PASS 54 B, 54 XP, clock
+n 0
+ok 0
+H 4.440892098500626e-16
+minus 1.0408340855860843e-16
+plus 1.6653345369377348e-16
+support 54 22bcf49f175eb33df9a957a8100cc1559268aa36b9926891d52c1b7eaa36f549
+personal 918 3d43e871b005dc6ff94db3c63972a52dba971c9abef107931e3adff36d22e2a2
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS
