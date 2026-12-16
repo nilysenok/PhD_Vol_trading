@@ -1,0 +1,11 @@
+{
+  "scope": "DENSE_VIX_ASOF_2014_2018_SOURCE_ONLY",
+  "network_admission": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "request_plan_sha256": "cdb7acfae59e6c98c4fb75e80b1fd870051bc3f0e22e522f03da319a75711403",
+  "code_digest": "68349f51b3bbda14574de74fdde13ba12b7fd2bd37e4078e04f201eb6b322726",
+  "review_sha256": "56cf0fc8869a99aeadba3b467ae15588c8f4e4a21cb2b46fe46a9f595c0e2e95",
+  "root_commit": "1c42753f9ed576391dce8263688f5ec1866eea7f",
+  "authorization": "User ongoing research request; root authorizes frozen 2302 unique source-only requests, no retries, limits unchanged."
+}
