@@ -1,0 +1,9 @@
+{
+  "coefficients_read": false,
+  "currentY": false,
+  "fit": false,
+  "global_potential_passed": true,
+  "next_phase": "WAIT_INDEPENDENT_AND_SEPARATE_FIT_FREEZE",
+  "response_arrays_read": false,
+  "technical_failure": false
+}

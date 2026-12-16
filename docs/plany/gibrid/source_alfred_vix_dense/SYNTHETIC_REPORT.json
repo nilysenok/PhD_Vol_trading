@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "collector_preparation_passed": true,
+  "network_collection_authorized": false,
+  "request_plan_sha256": "cdb7acfae59e6c98c4fb75e80b1fd870051bc3f0e22e522f03da319a75711403",
+  "code_digest": "68349f51b3bbda14574de74fdde13ba12b7fd2bd37e4078e04f201eb6b322726",
+  "source_code_sha256": {
+    "contract.py": "755dafb15e5a81d5543b65ac48d22c08c6087c6f0ed974bff94a64747d04765d",
+    "gates.py": "2cb100eb8ce63480c7050b235daea9982539150336f1035e4ae9fb6fcf523bd4",
+    "storage.py": "32a5b14a90bbde822f6c9b87c8e0dac8e7bdf27ed158aa8108aea514804063e2",
+    "driver.py": "7b44b047a349706f540cdbe1b81a0dd86f088dd8e4e276bc396b6eccd1f95dee",
+    "transport.py": "425f82f8e91a7f902a1fe3e784d40d27d2fac7d16923a225dcf17bb3696bb4c0",
+    "admission.py": "1a3f380e983e99eb9f89c6f123211690868fae79436a2c352ba325fa2faa940d",
+    "metadata.py": "7ed0c856936ffcc4d21f19acc353ad37f2d0c0596f7b38441eef145cbd23da93",
+    "cli.py": "203c70d28de2507424b0d4efab21ad0c4b6c5128353c31baf06b9c07e8ac42fe",
+    "reuse.py": "9b7ca1d3db8aff3bb78e57126ae32b87c3332bfff16c5c532d8ff3fd2f3c8fba",
+    "synthetic.py": "88455c31e05c3a4501f590a68c585c1e0fe33225c83dcdea46c1fd259124679a",
+    "fixtures.py": "c00c2990e97057fd3e7dc7590b64ab7a1a89e0578a66209044cf635f5cc3f0fe",
+    "synthetic_gates.py": "c20fef4541215dfb560fc150590f7f242f5df8991b64c82681d95ad3c7b7cd60",
+    "synthetic_flow.py": "a0cf55eeb23835c57ad963ed5dda4056a9d181be9c0ba5f6c2ec35b1180adac3",
+    "synthetic_admission.py": "ef0982070629ba391d42768409ca9421bff4d8c46276e7ca50a9ecafb36e7d56",
+    "synthetic_transport.py": "fa5d99747d75d4dc92dc97796d3817afa071eba208bfe6acf56e1f10c924ee38"
+  },
+  "plan_keys": 2304,
+  "reuse": 2,
+  "proposed_requests": 2302,
+  "gates": {
+    "protocol_date_mutations": 19,
+    "numeric_mutations": 5,
+    "bad_header_numeric_calls": 0,
+    "provider_na": true,
+    "provider_empty": true
+  },
+  "flow": {
+    "fallback_stopped_before_next_pair": true,
+    "per_worker_durability": true,
+    "graceful_drain": true,
+    "hard_inflight_stop": true,
+    "no_autoretry": true,
+    "missing_not_na": true,
+    "total_budget_before_request": true,
+    "max_workers": 2,
+    "chunk_dates": 26,
+    "offline_signed_reuse": 2
+  },
+  "admission": {
+    "missing_grant_denied": true,
+    "binding_mutations": 12,
+    "network_calls": 0,
+    "ancestor_commit_allowed_only_with_exact_unchanged_sources": true
+  },
+  "transport": {
+    "incomplete_read_cases": 4,
+    "http_error_partial_preserved": true,
+    "captured_partial_bounded": 8001,
+    "network_calls": 0
+  },
+  "network_calls": 0,
+  "source_model_admission": false,
+  "predictor_admission": false
+}
