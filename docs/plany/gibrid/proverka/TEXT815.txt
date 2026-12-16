@@ -1,0 +1,73 @@
+branch  block  h ticker  common  Pplus  Pminus
+  full 2015Q1  1   IRAO      28     39       0
+  full 2015Q1  5   IRAO      28     39       0
+  full 2015Q1 22   IRAO      28     39       0
+ T2019 2015Q1  1   IRAO      28     39       0
+ T2019 2015Q1  5   IRAO      28     39       0
+ T2019 2015Q1 22   IRAO      28     39       0
+h               1       5       22
+days         25670   25670   25670
+cold            40      40      40
+single          22      22      22
+common       25608   25608   25608
+donors      408736  408736  408736
+equal            0       0       0
+reachable    25524   25524   25476
+above        18716   20008   20342
+Uplus        10274   10218   10176
+Uminus       15356   15412   15454
+UstableP      3424    3401    3372
+UstableM     10701   10768   10821
+Uflip        11505   11461   11437
+Ulost            0       0       0
+Pplus        18208   18206   18208
+Pminus        7422    7424    7422
+PstableP      9531    9535    9524
+PstableM      1653    1654    1654
+Pflip        14446   14441   14452
+Plost            0       0       0
+Mplus        13167   13194   13212
+Mminus       12441   12414   12396
+MstableP      9597    9623    9650
+MstableM      8535    8500    8467
+Mflip         7476    7485    7491
+Mlost            0       0       0
+Ueffective   25630   25630   25630
+Ustable      14125   14169   14193
+Upass          306     306     306
+Peffective   25630   25630   25630
+Pstable      11184   11189   11178
+Ppass          304     304     304
+Meffective   25608   25608   25608
+Mstable      18132   18123   18117
+Mpass          306     306     306
+2016 1 {'h': 17, 'days': 4284, 'cold': 0, 'single': 0, 'common': 4284, 'donors': 68544, 'equal': 0, 'reachable': 4283, 'above': 3144, 'Uplus': 1747, 'Uminus': 2537, 'UstableP': 596, 'UstableM': 1752, 'Uflip': 1936, 'Ulost': 0, 'Pplus': 3021, 'Pminus': 1263, 'PstableP': 1536, 'PstableM': 287, 'Pflip': 2461, 'Plost': 0, 'Mplus': 2232, 'Mminus': 2052, 'MstableP': 1597, 'MstableM': 1390, 'Mflip': 1297, 'Mlost': 0, 'Ueffective': 4284, 'Ustable': 2348, 'Upass': 17, 'Peffective': 4284, 'Pstable': 1823, 'Ppass': 17, 'Meffective': 4284, 'Mstable': 2987, 'Mpass': 17}
+U stable % 54.80859010270775
+P stable % 42.55368814192344
+M stable % 69.72455648926237
+reachable % 99.97665732959851 above % 73.38935574229691
+2016 5 {'h': 85, 'days': 4284, 'cold': 0, 'single': 0, 'common': 4284, 'donors': 68544, 'equal': 0, 'reachable': 4284, 'above': 3431, 'Uplus': 1735, 'Uminus': 2549, 'UstableP': 592, 'UstableM': 1767, 'Uflip': 1925, 'Ulost': 0, 'Pplus': 3023, 'Pminus': 1261, 'PstableP': 1542, 'PstableM': 288, 'Pflip': 2454, 'Plost': 0, 'Mplus': 2239, 'Mminus': 2045, 'MstableP': 1603, 'MstableM': 1388, 'Mflip': 1293, 'Mlost': 0, 'Ueffective': 4284, 'Ustable': 2359, 'Upass': 17, 'Peffective': 4284, 'Pstable': 1830, 'Ppass': 17, 'Meffective': 4284, 'Mstable': 2991, 'Mpass': 17}
+U stable % 55.06535947712418
+P stable % 42.71708683473389
+M stable % 69.81792717086834
+reachable % 100.0 above % 80.08870214752568
+2016 22 {'h': 374, 'days': 4284, 'cold': 0, 'single': 0, 'common': 4284, 'donors': 68544, 'equal': 0, 'reachable': 4284, 'above': 3530, 'Uplus': 1728, 'Uminus': 2556, 'UstableP': 586, 'UstableM': 1777, 'Uflip': 1921, 'Ulost': 0, 'Pplus': 3023, 'Pminus': 1261, 'PstableP': 1538, 'PstableM': 290, 'Pflip': 2456, 'Plost': 0, 'Mplus': 2240, 'Mminus': 2044, 'MstableP': 1604, 'MstableM': 1380, 'Mflip': 1300, 'Mlost': 0, 'Ueffective': 4284, 'Ustable': 2363, 'Upass': 17, 'Peffective': 4284, 'Pstable': 1828, 'Ppass': 17, 'Meffective': 4284, 'Mstable': 2984, 'Mpass': 17}
+U stable % 55.15873015873016
+P stable % 42.6704014939309
+M stable % 69.65452847805788
+reachable % 100.0 above % 82.39962651727357
+2018 1 {'h': 17, 'days': 4318, 'cold': 0, 'single': 0, 'common': 4318, 'donors': 69088, 'equal': 0, 'reachable': 4288, 'above': 2906, 'Uplus': 1733, 'Uminus': 2585, 'UstableP': 565, 'UstableM': 1787, 'Uflip': 1966, 'Ulost': 0, 'Pplus': 3080, 'Pminus': 1238, 'PstableP': 1568, 'PstableM': 275, 'Pflip': 2475, 'Plost': 0, 'Mplus': 2273, 'Mminus': 2045, 'MstableP': 1684, 'MstableM': 1403, 'Mflip': 1231, 'Mlost': 0, 'Ueffective': 4318, 'Ustable': 2352, 'Upass': 17, 'Peffective': 4318, 'Pstable': 1843, 'Ppass': 17, 'Meffective': 4318, 'Mstable': 3087, 'Mpass': 17}
+U stable % 54.46966188050023
+P stable % 42.68179712830014
+M stable % 71.49143121815655
+reachable % 99.30523390458545 above % 67.29967577582214
+2018 5 {'h': 85, 'days': 4318, 'cold': 0, 'single': 0, 'common': 4318, 'donors': 69088, 'equal': 0, 'reachable': 4292, 'above': 3026, 'Uplus': 1729, 'Uminus': 2589, 'UstableP': 562, 'UstableM': 1793, 'Uflip': 1963, 'Ulost': 0, 'Pplus': 3077, 'Pminus': 1241, 'PstableP': 1566, 'PstableM': 275, 'Pflip': 2477, 'Plost': 0, 'Mplus': 2277, 'Mminus': 2041, 'MstableP': 1692, 'MstableM': 1401, 'Mflip': 1225, 'Mlost': 0, 'Ueffective': 4318, 'Ustable': 2355, 'Upass': 17, 'Peffective': 4318, 'Pstable': 1841, 'Ppass': 17, 'Meffective': 4318, 'Mstable': 3093, 'Mpass': 17}
+U stable % 54.53913849004169
+P stable % 42.63547938860584
+M stable % 71.63038443723946
+reachable % 99.39786938397407 above % 70.07874015748031
+2018 22 {'h': 374, 'days': 4318, 'cold': 0, 'single': 0, 'common': 4318, 'donors': 69088, 'equal': 0, 'reachable': 4291, 'above': 3022, 'Uplus': 1723, 'Uminus': 2595, 'UstableP': 562, 'UstableM': 1804, 'Uflip': 1952, 'Ulost': 0, 'Pplus': 3081, 'Pminus': 1237, 'PstableP': 1563, 'PstableM': 274, 'Pflip': 2481, 'Plost': 0, 'Mplus': 2278, 'Mminus': 2040, 'MstableP': 1697, 'MstableM': 1397, 'Mflip': 1224, 'Mlost': 0, 'Ueffective': 4318, 'Ustable': 2366, 'Upass': 17, 'Peffective': 4318, 'Pstable': 1837, 'Ppass': 17, 'Meffective': 4318, 'Mstable': 3094, 'Mpass': 17}
+U stable % 54.79388605836035
+P stable % 42.54284390921723
+M stable % 71.65354330708661
+reachable % 99.37471051412692 above % 69.9861046780917

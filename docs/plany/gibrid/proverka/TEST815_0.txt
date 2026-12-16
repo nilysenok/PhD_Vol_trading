@@ -1,0 +1,9 @@
+test_clock (test815.Checks) ... ok
+test_coverage (test815.Checks) ... ok
+test_fixed (test815.Checks) ... ok
+test_limit (test815.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
