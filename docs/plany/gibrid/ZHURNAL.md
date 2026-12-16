@@ -4579,3 +4579,45 @@ admission false, дата/таргет не сдвигаются. Паралле
 OOF/validation LG/XGB. Полный macro626 архив независимо принят и сохранён
 8affa0a12 без расширения раннего модельного scope 520.
 
+
+## 2026-12-17 02:03 MSK · 838 завершён 0/6, следующий проект 839
+
+Quality 838 после freeze 6a2d49a9e выпущено и независимо подтверждено:
+702 ledger, 1001130 forecast SHA, 16698 daily, 2392 группы, 6 решений.
+Счётчик 225302 = 224600 + 702. Основная H152_P22 не изменилась,
+цели Г006 открыты. Новых full/test2019/OOS/R22/DM не было.
+144 ordinary решения / 308040 выдач / 918 personal прошли root CHECK
+и independent; max relative 1.42e-14, max parameter 5.07e-15, free-gradient
+2.50e-13 при пороге1e-11. Actual support6/6 не превратился в quality.
+
+V838 лучше V837/N/A/K на всех h 2018, но L_J лучше на
+0.004530 / 0.004447 / 0.003702 QLIKE. В 2016 V838 хуже N/A/V837 всех h.
+Shared gain2018 отрицателен всех h, private помогает лишь h22 недостаточно.
+Фиксированный log-ray к V838 не улучшит L_J2018 при alpha>0 по convexity.
+V/K меняет лишь общий масштаб на 1460 из1462 assessed origin; две даты cap.
+Все V/A и V/K выигрыши2018 теряют знак без5 лучших дат. Лучшие origin
+06.04/h1,02.04/h5,07.03/h22 против V837 ведут к одному target09.04.2018,
+не к трём независимым эпизодам. Новых прогнозов/подбора шага не было.
+
+Deep independently PASS: 6 summary / 66 concentration / 24 profile /
+66 control-profile / 78 gain-cost / 24 component / 648 borrowed /
+54 V-K identity / 1462 clamp-profile / 6 coverage / 3432 source-state.
+Root report --check PASS; один checker STOP_DEEP_SCHEMA0 сохранён,
+добавлены только недостающие W/n поля, цифры и masks не менялись.
+
+Research готовит math-only prospective839: новый NF private отклик сверх
+личных intercept/calendar контролей, sum-zero ортонормальные contrasts,
+fixed17D, source-centering и strict rank/availability gate до fit.
+Никаких 839 historical values/fit пока нет, нужен независимый разбор,
+карточка и freeze. Идея поставлена из prefit838 common-only identity,
+не из подбора по его losses. Новизна — NF/heterogeneity, не старые pooling
+и slope-трюки 621/796/810/836. Предыдущий source и параметры не меняются.
+
+HYBRID_COMPATIBILITY_PENDING остаётся: Г001/Г006 требуют closed внутри
+итогового прогноза. Source K14_QUARTER metadata/grid подтверждены, но
+exact annual identity и before-bars feature-clock не доказаны; numeric
+admission false. LG/XGB альтернативы пока blocked validation-selection /
+future common HP, independent review ожидается. Pure production scaffold
+принят к freeze-only с63 lock hashes, actual final read false и adapters
+отсутствуют. Dev52/216 bitwise proof не меняется. Работа продолжается.
+

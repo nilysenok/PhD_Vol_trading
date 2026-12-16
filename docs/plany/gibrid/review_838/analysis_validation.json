@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "tables": {
+    "summary": 6,
+    "concentration": 66,
+    "profile_totals": 24,
+    "control_profiles": 66,
+    "direction_cost": 78,
+    "component_gain": 24,
+    "borrowed_gain": 648,
+    "query_identity": 54,
+    "clamp_profiles": 1462,
+    "source_coverage": 6,
+    "source_state": 3432
+  },
+  "new_forecasts": false,
+  "component_cost_not_arbitrarily_allocated": true,
+  "raw_V_K_common_identity": true
+}

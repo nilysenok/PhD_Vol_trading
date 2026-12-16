@@ -1,0 +1,16 @@
+Independent deep checker attempt0, after all per-file algebra calculations.
+No primary model/formula/metric changes. No current forecast was generated.
+
+Traceback (most recent call last):
+  File "docs/plany/gibrid/review_838/analysis.py", line 75, in <module>
+    if __name__=='__main__':main()
+  File "docs/plany/gibrid/review_838/analysis.py", line 71, in main
+    for name,rows,keys in specs:counts[name]=check(name,rows,keys)
+  File "docs/plany/gibrid/review_838/analysis.py", line 13, in check
+    assert list(actual)==list(expected),(name,list(actual),list(expected))
+AssertionError: ('clamp_profiles', ['branch', 'block', 'h', 'date', 'all_assessed_eligible', 'any_pair_cap', 'W', 'n', 'ordinary', 'profile', 'scale'], ['branch', 'block', 'h', 'date', 'all_assessed_eligible', 'any_pair_cap', 'ordinary', 'profile', 'scale'])
+
+Independent single-origin profile helper omitted metadata W=sum(weights)
+and n=len(valid rows). Routine correction adds these two exact metadata
+fields; ordinary/profile/scale formulas and numerical tolerances unchanged.
+Repeated NPZ array access in components is also cached locally; same inputs.
