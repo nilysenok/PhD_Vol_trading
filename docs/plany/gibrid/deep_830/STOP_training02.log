@@ -1,0 +1,78 @@
+full_2015Q1_1_O830.npz
+full_2015Q1_1_D830.npz
+full_2015Q1_1_P830.npz
+full_2015Q1_1_C830.npz
+full_2015Q1_1_S830.npz
+full_2015Q1_5_O830.npz
+full_2015Q1_5_D830.npz
+full_2015Q1_5_P830.npz
+full_2015Q1_5_C830.npz
+full_2015Q1_5_S830.npz
+full_2015Q1_22_O830.npz
+full_2015Q1_22_D830.npz
+full_2015Q1_22_P830.npz
+full_2015Q1_22_C830.npz
+full_2015Q1_22_S830.npz
+full_2015Q2_1_O830.npz
+full_2015Q2_1_D830.npz
+full_2015Q2_1_P830.npz
+full_2015Q2_1_C830.npz
+full_2015Q2_1_S830.npz
+full_2015Q2_5_O830.npz
+full_2015Q2_5_D830.npz
+full_2015Q2_5_P830.npz
+full_2015Q2_5_C830.npz
+full_2015Q2_5_S830.npz
+full_2015Q2_22_O830.npz
+full_2015Q2_22_D830.npz
+full_2015Q2_22_P830.npz
+full_2015Q2_22_C830.npz
+full_2015Q2_22_S830.npz
+full_2015Q3_1_O830.npz
+full_2015Q3_1_D830.npz
+full_2015Q3_1_P830.npz
+full_2015Q3_1_C830.npz
+full_2015Q3_1_S830.npz
+full_2015Q3_5_O830.npz
+full_2015Q3_5_D830.npz
+full_2015Q3_5_P830.npz
+full_2015Q3_5_C830.npz
+full_2015Q3_5_S830.npz
+full_2015Q3_22_O830.npz
+full_2015Q3_22_D830.npz
+full_2015Q3_22_P830.npz
+full_2015Q3_22_C830.npz
+full_2015Q3_22_S830.npz
+full_2015Q4_1_O830.npz
+full_2015Q4_1_D830.npz
+full_2015Q4_1_P830.npz
+full_2015Q4_1_C830.npz
+full_2015Q4_1_S830.npz
+full_2015Q4_5_O830.npz
+full_2015Q4_5_D830.npz
+full_2015Q4_5_P830.npz
+full_2015Q4_5_C830.npz
+full_2015Q4_5_S830.npz
+full_2015Q4_22_O830.npz
+full_2015Q4_22_D830.npz
+full_2015Q4_22_P830.npz
+full_2015Q4_22_C830.npz
+full_2015Q4_22_S830.npz
+full_2016_1_O830.npz
+full_2016_1_D830.npz
+full_2016_1_P830.npz
+full_2016_1_C830.npz
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/train830.py", line 75, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/train830.py", line 66, in main
+    beta,stats=fit830.fit(x[mask],i,r)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/fit830.py", line 44, in fit
+    beta[j],loss,gap=personal(x[use],r[use])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/fit830.py", line 32, in personal
+    assert -1e-8<=gap<=1e-6*max(1.,abs(loss)),(loss,gap)
+AssertionError: (-0.5718274347703955, 1.3043001666213083e-06)

@@ -43,7 +43,9 @@ def main():
     assert repo.name=='PhD_Vol_trading_gl3v_gibrid'
     assert subprocess.check_output(['git','branch','--show-current'],cwd=repo).strip()==b'gl3-v-gibrid'
     assert subprocess.check_output(['git','show','HEAD:'+str(card.relative_to(repo))],cwd=repo).strip()==card.read_bytes().strip()
-    assert json.loads((ROOT/'review_830/validation.json').read_text())['passed']
+    validation=json.loads((ROOT/'review_830/validation.json').read_text())
+    assert len(validation['gates'])==6 and all(row['passed']==1 for row in validation['gates'])
+    assert all(validation[tag]['max_absolute_difference']<=1e-11 for tag in ('full','T2019'))
     assert pd.read_csv(OUT/'gate.csv').passed.eq(1).all()
     target=OUT/'training';target.mkdir(exist_ok=True)
     assert not list(target.glob('*'))
