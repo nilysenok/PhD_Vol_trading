@@ -1,0 +1,1 @@
+PASS: support; six minima; effects; counts; map; references; theory. No R22.

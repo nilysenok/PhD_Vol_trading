@@ -1,0 +1,77 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "excluded": "R22, panels, new estimates, external requests",
+  "minima": [
+    {
+      "year": "2016",
+      "h": 1,
+      "rule": "R_J",
+      "loss": "0.2619319364107101"
+    },
+    {
+      "year": "2016",
+      "h": 5,
+      "rule": "A_J",
+      "loss": "0.28826201762969633"
+    },
+    {
+      "year": "2016",
+      "h": 22,
+      "rule": "S_J",
+      "loss": "0.313628504085992"
+    },
+    {
+      "year": "2018",
+      "h": 1,
+      "rule": "A_J",
+      "loss": "0.37654934255675576"
+    },
+    {
+      "year": "2018",
+      "h": 5,
+      "rule": "A_J",
+      "loss": "0.4164889943194678"
+    },
+    {
+      "year": "2018",
+      "h": 22,
+      "rule": "S_J",
+      "loss": "0.4259972385277863"
+    }
+  ],
+  "links": 12,
+  "widths": [
+    49,
+    41
+  ],
+  "early": 1782,
+  "values": 5346,
+  "cumulative": 215258,
+  "sha256": {
+    "OTCHET_krugi_804_806.md": "8eba22c07184a4bdb7fd2b9dfb186ca794a24df2c964b596ebea9e2dc39e815e",
+    "OTCHET_krugi_807_809.md": "eb24645349ed2f3b6d5eee60b138f9fa10fdc4508ae39c639722723482e47263",
+    "deep_807/ANALIZ.md": "ee4e8ec9c9fe63d1f883a2e8e8c30d30d60cc96d4cc73dfae328b495ff93e23e",
+    "deep_808/ANALIZ.md": "227bc7e94750085919471f47624f5d5588a1d10ff8d50564c8013c344ba30c94",
+    "deep_809/ANALIZ.md": "c584a966ee95079937f538c5556edd37247e4c80210d4a6ceb631cd2870d76a5",
+    "deep_809/RECHECK.txt": "566114c99b25b03dbb8fb750c305440bdf49aff4b30ba8938385bae856994a13",
+    "g006/knowledge/LITERATURE810_CHECK.md": "ec03386215f34c275e1e449de7dc04961bf88c36953321cea3a87003d2e4e472",
+    "g006/knowledge/MAP.md": "47d5aa07ddbda940cf515d08c9c0ce0e1425d467be39706e56e64d0aaafabcce",
+    "g006/knowledge/MECHANISMS.csv": "536fecf9f7a91412498e77ff27d94bd562a583126d4e4decf0d924b573884c3e",
+    "g006/sources/S91_CHECK.md": "dd7a251aa1d16ce4cfed8c3ec7aef54b56298ea49a7d97cdb8e26b797b4389ac",
+    "g006/sources/S92_CHECK.md": "9c6ea1c46a71be52f6b2331f7f8ac2c8a0d10ad8f05a1cc08563c636e90e5143",
+    "kartochki/K812_krug809.md": "f47215a49272620193bb5919f894a870211f62346d7039428c4606e1b7ccf122",
+    "proverka/VERDIKT_807.md": "83cb7711c4da4736efe109d3dac6e4af4d510bb838e6d49559a0cca3114bea7f",
+    "proverka/VERDIKT_808.md": "cce86d8c7e58a440fad70fe802a0faab2244c2ec6eab48d70e375a8389088e31",
+    "proverka/VERDIKT_809.md": "f27426daf69b348f2358d71da74dd6149bde405684fb48f3929c936d6aa23d42",
+    "proverka/blocks807.csv": "79933083ce9dd45d8e6efbadadbf6384a486832f496fa2dab35ad1ac0ba24345",
+    "proverka/blocks808.csv": "9491387d874f80eba8ada1e2804d7998c779455715ce6fcdb38500fb722a2d3b",
+    "proverka/days809.csv": "c2adc90930a6381314b88f2013d41175d3084c2c3975f0b68a95b357e3c94836",
+    "proverka/decision809.csv": "3656cb27e09541000a5d75e8dcbebfda0f0e2a328f37b66d9ef3318ed448706b",
+    "proverka/detail807.csv": "dfba6ec0e382f53ec8ebbdf66e097be60399aee1debf8b0fe50dcc2c92d919d7",
+    "proverka/detail808.csv": "b257f45412d123a013856a145ae7f3988574638cd5033f3f1af10f23eac519b0",
+    "proverka/effects809.csv": "464e9e08826369bbfa2dbbcf759f9d464dd09235b64cc13331b949928eb776b0",
+    "proverka/gate807.csv": "6a660330f6dfa69375048769cbbb0c509a3ad6303f6acd033ce0f72c7da52879",
+    "proverka/gate808.csv": "e90569ea146e266b994bf6b94fa50016ac9655b196d3b75e6897d5579aa81916",
+    "proverka/ledger809.csv": "c9b844ea8554c75ff57f3849751cc4020aea2808de733feaea8299809883c555"
+  }
+}
