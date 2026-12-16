@@ -1,0 +1,61 @@
+core804.py: OK
+run804.py: OK
+THEORY804.md: OK
+test804.py: OK
+TEST804_0.txt: OK
+core803.py: OK
+core746.py: OK
+core592.py: OK
+pre801.py: OK
+SYNTH801.txt: OK
+PRE801_0.txt: OK
+gate801.csv: OK
+support801.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS B and XP 96
+personal 2754 783a81d6603daae5aa7c7af4d74ecc0ed83bd44fe7aee07e9aaaa05bda6f538e
+pairs 7344 d2888763b28606f021ef9545492ea446fc421b39a3d739e8fd6da191226beeca
+summary 54 7d5474c39039c541fb15f873a0e6a3c122092d39ba6590ab0f1cfb5ea629f68d
+branch  h rule  wins  outer  passed
+ T2019  1   JG    11      1       1
+ T2019  1   JB    11      1       1
+ T2019  1   JU    12      1       1
+ T2019  1    B     0      0       0
+ T2019  1    S    10      1       1
+ T2019  5   JG    11      1       1
+ T2019  5   JB    11      1       1
+ T2019  5   JU    12      1       1
+ T2019  5    B     0      0       0
+ T2019  5    S     9      1       1
+ T2019 22   JG    11      1       1
+ T2019 22   JB    11      1       1
+ T2019 22   JU    12      1       1
+ T2019 22    B     0      0       0
+ T2019 22    S     9      1       1
+  full  1   JG     3      1       1
+  full  1   JB     3      1       1
+  full  1   JU     4      1       1
+  full  1    B     0      0       0
+  full  1    S     2      1       0
+  full  5   JG     3      1       1
+  full  5   JB     3      1       1
+  full  5   JU     4      1       1
+  full  5    B     0      0       0
+  full  5    S     1      1       0
+  full 22   JG     3      1       1
+  full 22   JB     3      1       1
+  full 22   JU     4      1       1
+  full 22    B     0      0       0
+  full 22    S     1      1       0
+decision 30 40b2f31f1f4c1718f81fdda67770ceeff1715bf7de2cbfd49fb2490e9dd215c0
+PASS

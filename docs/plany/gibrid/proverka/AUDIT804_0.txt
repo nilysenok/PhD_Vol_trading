@@ -1,0 +1,23 @@
+SYNTH804.txt: OK
+RUN804_0.txt: OK
+decision804.csv: OK
+pairs804.csv: OK
+personal804.csv: OK
+summary804.csv: OK
+summary 54 PASS
+personal m 2.220446049250313e-16 ('T2019', '2015Q1', np.int64(1), 'U', 'TATN') 0
+personal H 1.3322676295501878e-15 ('T2019', '2015Q1', np.int64(5), 'U', 'SBER') 0
+personal minus 7.216449660063518e-16 ('T2019', '2015Q1', np.int64(22), 'U', 'VTBR') 0
+personal plus 1.7763568394002505e-15 ('T2019', '2015Q1', np.int64(22), 'U', 'IRAO') 0
+personal max_m 1.942890293094024e-16 ('T2019', '2015Q2', np.int64(22), 'B', 'LKOH') 0
+personal max_p 3.3306690738754696e-16 ('T2019', '2015Q2', np.int64(5), 'G', 'NVTK') 0
+personal eff_m 3.126388037344441e-13 ('T2019', '2018', np.int64(5), 'U', 'TATN') 0
+personal eff_p 6.394884621840902e-14 ('T2019', '2016Q4', np.int64(5), 'B', 'ALRS') 0
+personal left_m 2.2737367544323206e-13 ('T2019', '2017Q4', np.int64(5), 'U', 'OGKB') 0
+personal left_p 7.815970093361102e-14 ('T2019', '2018', np.int64(1), 'U', 'TATN') 0
+personal 2754 PASS
+pairs before 1.6653345369377348e-16 ('T2019', '2015Q4', np.int64(22), 'NVTK', 'PHOR') 0
+pairs after 9.71445146547012e-17 ('T2019', '2015Q2', np.int64(5), 'MGNT', 'NVTK') 0
+pairs 7344 PASS
+decision 30 PASS
+PASS
