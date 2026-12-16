@@ -1,0 +1,20 @@
+{
+  "active_names": 9,
+  "confounded_fixed_reference_rank": 0,
+  "confounded_naive_residual_relative_rank": 16,
+  "confounded_reference_scale": 4.844674008373364,
+  "confounded_residual_sigma_max": 1.1396776762371312e-15,
+  "confounded_tolerance": 4.844674008373363e-12,
+  "full_parameters": 81,
+  "gradient_max_error": 2.1856649823348562e-10,
+  "hessian_max_error": 2.3310775532081607e-10,
+  "historical_values_read": 0,
+  "literal_common_design_matches_R1": true,
+  "matched_control_parameters": 65,
+  "matched_private_calendar": true,
+  "optimizer_or_fit_executed": false,
+  "passed": true,
+  "rank_scale": "sigma_max_weighted_augmented_before_projection",
+  "scope": "PURE_MATH_ONLY_NOT_ALGORITHM_ADMISSION",
+  "structural_zero_sum_before_cap_only": true
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "PURE_MATH_ONLY",
+  "history_or_fit": false,
+  "asynchronous_centers": true,
+  "C_equals_R1_design": true,
+  "matched_nuisance": true,
+  "naive_noise_rank": 16,
+  "anchored_confounded_rank": 0,
+  "residual_sigma_max": 2.0239746986637935e-15,
+  "reference_sigma_max": 7.372589772907634
+}

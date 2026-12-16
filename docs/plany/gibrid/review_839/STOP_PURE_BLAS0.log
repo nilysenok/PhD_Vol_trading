@@ -1,0 +1,8 @@
+Pure synthetic first attempt, no model/history read and no optimizer.
+Traceback (most recent call last):
+  File "docs/plany/gibrid/review_839/math_synthetic.py", line 49, in <module>
+    residual=source-nuisance@np.linalg.lstsq(nuisance,source,rcond=1.e-12)[0]
+RuntimeWarning: divide by zero encountered in matmul
+
+Routine arithmetic replacement: explicit einsum(optimize=False) for matrix
+products, no warning suppression, no threshold/formula change.

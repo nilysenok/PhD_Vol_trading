@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "PURE_MATH_ONLY",
+  "history_or_optimizer": false,
+  "asynchronous_rank_operator": true,
+  "common_weight_scale_invariant": true,
+  "confounding_rejected": true,
+  "theta_zero_I_fallback_identity": true
+}
