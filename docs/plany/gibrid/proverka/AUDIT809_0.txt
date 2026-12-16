@@ -1,0 +1,7 @@
+SYNTH809B.txt: OK
+PRE809_1.txt: OK
+gate809.csv: OK
+support809.csv: OK
+support 54 PASS
+gate 6 PASS
+PASS

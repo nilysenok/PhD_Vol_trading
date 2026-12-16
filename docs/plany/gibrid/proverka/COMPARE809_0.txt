@@ -1,0 +1,80 @@
+READY809.txt: OK
+release809.py: OK
+ISSUE809_0.txt: OK
+contrasts809.csv: OK
+days809.csv: OK
+decision809.csv: OK
+effects809.csv: OK
+gate809.csv: OK
+groups809.csv: OK
+ledger809.csv: OK
+params809.csv: OK
+support809.csv: OK
+status 0 20330640 e3955851e131573e71807333278f6cd9678b4a05a88a8beff77116ace02782cd
+same order e3955851e131573e71807333278f6cd9678b4a05a88a8beff77116ace02782cd
+identical matrix SHA 438
+release809.py: OK
+core809.py: OK
+PREFREEZE809.txt: OK
+AUDIT809_0.txt: OK
+SYNTH809B.txt: OK
+PRE809_1.txt: OK
+gate809.csv: OK
+support809.csv: OK
+STOP809.txt: OK
+core809.py: OK
+pre809.py: OK
+THEORY809.md: OK
+test809.py: OK
+TEST809_1.txt: OK
+core796.py: OK
+core808.py: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+SYNTH808.txt: OK
+RUN808_0.txt: OK
+blocks808.csv: OK
+detail808.csv: OK
+gate808.csv: OK
+core808.py: OK
+run808.py: OK
+THEORY808.md: OK
+test808.py: OK
+test808_saved.py: OK
+test808_saved1.py: OK
+TEST808_0.txt: OK
+TEST808_1.txt: OK
+TEST808_2.txt: OK
+run789.py: OK
+core807.py: OK
+SYNTH807.txt: OK
+RUN807_0.txt: OK
+blocks807.csv: OK
+detail807.csv: OK
+gate807.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS K810 18
+stream 2541330 max 2.211772431870429e-16 1.2591732187181015e-13 strict abs, rel each side [0 0 0]
+support 54 max 0.0 0.0 strict abs, rel each side [0 0 0]
+gate 6 max 0.0 0.0 strict abs, rel each side [0 0 0]
+ledger 1782 max 8.326672684688674e-16 2.9939844413375967e-15 strict abs, rel each side [0 0 0]
+groups 6072 max 3.3306690738754696e-16 1.0207774970666166e-12 strict abs, rel each side [0 0 0]
+effects 1512 max 1.450662506785605e-15 2.6473711786875614e-11 strict abs, rel each side [0 0 0]
+days 4554 max 4.9920733779379445e-17 4.299888061750977e-09 strict abs, rel each side [0 0 0]
+params 25704 max 9.583049398009991e-12 627.4993726682522 strict abs, rel each side [0 0 0]
+contrasts 162 max 2.7755575615628914e-16 5.264075632352715e-11 strict abs, rel each side [0 0 0]
+decision 18 max 0.0 0.0 strict abs, rel each side [0 0 0]
+PASS

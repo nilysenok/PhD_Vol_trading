@@ -1,0 +1,56 @@
+STOP809.txt: OK
+core809.py: OK
+pre809.py: OK
+THEORY809.md: OK
+test809.py: OK
+TEST809_1.txt: OK
+core796.py: OK
+core808.py: OK
+core746.py: OK
+core592.py: OK
+pre728.py: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+SYNTH808.txt: OK
+RUN808_0.txt: OK
+blocks808.csv: OK
+detail808.csv: OK
+gate808.csv: OK
+core808.py: OK
+run808.py: OK
+THEORY808.md: OK
+test808.py: OK
+test808_saved.py: OK
+test808_saved1.py: OK
+TEST808_0.txt: OK
+TEST808_1.txt: OK
+TEST808_2.txt: OK
+run789.py: OK
+core807.py: OK
+SYNTH807.txt: OK
+RUN807_0.txt: OK
+blocks807.csv: OK
+detail807.csv: OK
+gate807.csv: OK
+PASS inputs 2016 10955 555557
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+PASS inputs 2018 19557 1013491
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS K810 18
+support 54 7790498be3eb116cc9078ac5371e16568f4062da33e8817accf0f8aca1ff72f8
+branch  h  wins  outer  passed
+ T2019  1    11      1       1
+ T2019  5    11      1       1
+ T2019 22    11      1       1
+  full  1     3      1       1
+  full  5     3      1       1
+  full 22     3      1       1
+gate 6 7e24ff2bb77611d7f5422574cce9eee92d40b51c7ad7ccb05aab9c6d424da6e5
+PASS

@@ -1,0 +1,17 @@
+test_clock (test807.Shape) ... ok
+test_table (test807.Shape) ... ok
+test_ties (test807.Shape) ... ok
+test_keys (test808.Shape) ... ok
+test_shift (test808.Shape) ... ok
+test_triple (test808.Shape) ... ok
+test_avail (test796.Joint) ... ok
+test_clock (test796.Joint) ... ok
+test_newton (test796.Joint) ... ok
+test_tied (test796.Joint) ... ok
+test_fit (test809.Signal) ... ok
+test_grid (test809.Signal) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.139s
+
+OK
