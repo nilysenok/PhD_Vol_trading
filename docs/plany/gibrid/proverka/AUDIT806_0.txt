@@ -1,0 +1,19 @@
+SYNTH806.txt: OK
+PRE806_0.txt: OK
+gate806.csv: OK
+network806.csv: OK
+personal806.csv: OK
+support806.csv: OK
+support 54 PASS
+personal H 6.661338147750939e-16 ('T2019', '2016Q1', np.int64(5), 'HYDR') 0
+personal minus 1.6653345369377348e-16 ('T2019', '2015Q2', np.int64(22), 'OGKB') 0
+personal plus 2.220446049250313e-16 ('T2019', '2016Q1', np.int64(1), 'MTLR') 0
+personal 918 PASS
+gate 6 PASS
+network a 2.6645352591003757e-15 ('T2019', '2015Q2', np.int64(22), 'OGKB', 'LKOH') 0
+network minus 1.3877787807814457e-16 ('T2019', '2015Q2', np.int64(22), 'OGKB', 'HYDR') 0
+network plus 9.992007221626409e-16 ('T2019', '2016Q2', np.int64(1), 'TATN', 'MTLR') 0
+network match 3.885780586188048e-16 ('T2019', '2015Q2', np.int64(22), 'AFLT', 'MGNT') 0
+network shift 3.3306690738754696e-16 ('T2019', '2015Q2', np.int64(1), 'MOEX', 'LKOH') 0
+network 14688 PASS
+PASS
