@@ -1,0 +1,38 @@
+core812.py: OK
+run812.py: OK
+THEORY812.md: OK
+test812.py: OK
+TEST812_0.txt: OK
+FREEZE811.txt: OK
+run811.py: OK
+core811.py: OK
+../kartochki/K815_krug812.md: OK
+SYNTH811.txt: OK
+RUN811_0.txt: OK
+blocks811.csv: OK
+detail811.csv: OK
+gate811.csv: OK
+core811.py: OK
+run811.py: OK
+THEORY811.md: OK
+test811.py: OK
+TEST811_0.txt: OK
+run789.py: OK
+math762.py: OK
+early_530/sources.csv: OK
+../kartochki/K814_krug811.md: OK
+PASS inputs 2016 10955 555557
+PASS OHLCV 2016 17
+PASS inputs 2018 19557 1013491
+PASS OHLCV 2018 17
+detail 918 e04175d6f014cf3f15c549b7ff761871e17007717dbd0f7a8906d025b2d58a06
+blocks 18 8beb45f7e5f89075d8fc6a48e650ba1f5d9bf3ceb620f446e223ac5d25eac23b
+branch channel  wins  outer  passed
+ T2019       A     1      1       0
+ T2019       L     1      1       0
+ T2019       C     0      1       0
+  full       A     0      1       0
+  full       L     0      1       0
+  full       C     0      1       0
+gate 6 ccfe0135833c218b9feb2ee6708922b92f9cdecd525e3b17e3a910d29cdabe78
+PASS

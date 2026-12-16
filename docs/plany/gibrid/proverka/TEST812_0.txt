@@ -1,0 +1,15 @@
+test_clock (test811.Check) ... ok
+test_delay (test811.Check) ... ok
+test_network (test811.Check) ... ok
+test_order (test811.Check) ... ok
+test_symmetry (test811.Check) ... ok
+test_A (test812.Check) ... ok
+test_C (test812.Check) ... ok
+test_L (test812.Check) ... ok
+test_members (test812.Check) ... ok
+test_time (test812.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.014s
+
+OK

@@ -1,0 +1,9 @@
+PASS symmetry 54
+2016
+A min active 72 min free 21 min plus minus 8 9 free zero 255
+L min active 72 min free 10 min plus minus 4 3 free zero 298
+C min active 53 min free 14 min plus minus 7 6 free zero 385
+2018
+A min active 157 min free 63 min plus minus 33 28 free zero 237
+L min active 150 min free 39 min plus minus 19 11 free zero 338
+C min active 128 min free 51 min plus minus 27 23 free zero 391
