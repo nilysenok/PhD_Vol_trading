@@ -1,0 +1,8 @@
+test_keys (__main__.Shape) ... ok
+test_shift (__main__.Shape) ... ok
+test_triple (__main__.Shape) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

@@ -1,0 +1,28 @@
+test_keys (__main__.Shape) ... ok
+test_shift (__main__.Shape) ... FAIL
+test_triple (__main__.Shape) ... FAIL
+
+======================================================================
+FAIL: test_shift (__main__.Shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test808.py", line 33, in test_shift
+    v=metrics(z)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core808.py", line 73, in metrics
+    flags=keys(r)>z[rows,i,None,3:5];t=flags[:,:,0];o=flags[:,:,1]
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/core808.py", line 11, in keys
+    assert Q>0
+AssertionError
+
+======================================================================
+FAIL: test_triple (__main__.Shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test808.py", line 27, in test_triple
+    self.assertNotEqual(v[0,0,6],0.)
+AssertionError: np.float64(0.0) == 0.0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=2)

@@ -1,0 +1,30 @@
+core808.py: OK
+run808.py: OK
+THEORY808.md: OK
+test808.py: OK
+test808_saved.py: OK
+test808_saved1.py: OK
+TEST808_0.txt: OK
+TEST808_1.txt: OK
+TEST808_2.txt: OK
+run789.py: OK
+core807.py: OK
+SYNTH807.txt: OK
+RUN807_0.txt: OK
+blocks807.csv: OK
+detail807.csv: OK
+gate807.csv: OK
+PASS inputs 2016 10955 555557
+PASS inputs 2018 19557 1013491
+PASS K810 18
+detail 306 b257f45412d123a013856a145ae7f3988574638cd5033f3f1af10f23eac519b0
+blocks 18 9491387d874f80eba8ada1e2804d7998c779455715ce6fcdb38500fb722a2d3b
+branch channel  wins  outer  passed
+ T2019       A    12      1       1
+ T2019       R    12      1       1
+ T2019       S    12      1       1
+  full       A     4      1       1
+  full       R     4      1       1
+  full       S     4      1       1
+gate 6 e90569ea146e266b994bf6b94fa50016ac9655b196d3b75e6897d5579aa81916
+PASS
