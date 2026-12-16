@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "input_full.npz": "0429cf7d38b3c86f6d19386968b794e0c6fb54b5544c19b65b695719d21264ce",
+    "input_T2019.npz": "8a33e54603a4b19afc453090ef122089111e43c031e085bea09fcb3bf830ef90"
+  },
+  "tables": {
+    "epochs": 816,
+    "comparisons": 1428
+  }
+}
