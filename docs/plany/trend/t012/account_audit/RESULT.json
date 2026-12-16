@@ -1,0 +1,732 @@
+{
+  "MAIN_market_reads": 0,
+  "RAW_reads": 0,
+  "S4_TRAIN": "archive byte-value exact to accepted TRAIN saved S4",
+  "candidates": [
+    {
+      "candidate": "60A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 8.673617379884035e-19,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60A.npz": "21cd8ca046946b73fba3b8c2ad374b79982c9515853285ada32f887a975df292",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60A.parquet": "51197732c38cc35f8d7e9937fa9c662f5f41c54d7bef50e7700b87fde582872c"
+      },
+      "trades": {
+        "closed": 156.51342628856585,
+        "completed": 280,
+        "open_end": 2,
+        "top": 108.69147636873066,
+        "top_n": 14,
+        "total": 158.76935511946726
+      }
+    },
+    {
+      "candidate": "60B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 8.673617379884035e-19,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60B.npz": "679d2704c94045f14b57876f5ad333cf751b37ebf06859464778aa677a9afcd0",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60B.parquet": "acb7a5adf6b90ac710c26893617741fc7fb860d39282ed0253cc900d2c13275f"
+      },
+      "trades": {
+        "closed": 143.17238785119395,
+        "completed": 280,
+        "open_end": 2,
+        "top": 99.55381887917709,
+        "top_n": 14,
+        "total": 144.7869266011618
+      }
+    },
+    {
+      "candidate": "60C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 5.551115123125783e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60C.npz": "bef89730cb4f586414a080020c7325e738ac6b877fda37ff87c4740ef3f73b1e",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R60/60C.parquet": "fd7c8e8d57c654088f80685bf2b25139660ec0c0699025e044c8d8a2ab4207fe"
+      },
+      "trades": {
+        "closed": 156.06336711819264,
+        "completed": 280,
+        "open_end": 2,
+        "top": 113.78395845432792,
+        "top_n": 14,
+        "total": 158.31929594909425
+      }
+    },
+    {
+      "candidate": "61A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61A.npz": "62e8fb7ff6a582b20605c6145138730f1c169b8e089536d22f2af73bd186d7fe",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61A.parquet": "819b8c2f63d2ad97dc6a0018a80f27bc0305f93972a096829cd1552bfbf75cbe"
+      },
+      "trades": {
+        "closed": 153.753465078025,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.21642600038741,
+        "top_n": 14,
+        "total": 155.5456917683701
+      }
+    },
+    {
+      "candidate": "61B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61B.npz": "49f9825b59012b0d6ca6022cc4002808e881f4bf61e151a5426aa6cd319ee89e",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61B.parquet": "794f538eefcff51d1593c8d14c13e00e09425e0650d0eb8010b5799fd976194a"
+      },
+      "trades": {
+        "closed": 156.93518209964674,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.57544550465296,
+        "top_n": 14,
+        "total": 158.8704158900815
+      }
+    },
+    {
+      "candidate": "61C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61C.npz": "ee9fae68b137c1d3de01d3828d3f65465bd340767829fa85daaf4411c9bcb946",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R61/61C.parquet": "3aae690c318394add11a11341e439ab55ba4b6aef3553001a870c3652c9c7c45"
+      },
+      "trades": {
+        "closed": 155.32324069790536,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.10902999166984,
+        "top_n": 14,
+        "total": 157.11546738825055
+      }
+    },
+    {
+      "candidate": "62A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62A.npz": "4c19243954ad47761cbf80acdfbef2081936e1f15b6cc2e75e099dd46763f632",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62A.parquet": "5ea94d4afe34722f77c7503fc56eb5eb0e71efc4f91aaebccefe92bdb781199b"
+      },
+      "trades": {
+        "closed": 158.22376503431056,
+        "completed": 290,
+        "open_end": 2,
+        "top": 109.751127947956,
+        "top_n": 15,
+        "total": 160.15899882474514
+      }
+    },
+    {
+      "candidate": "62B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62B.npz": "c7582f34727bb7e347da3da3a41487008ee558612d3288b92ad685bd460b91c4",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62B.parquet": "f88199a591718aae8e07d3e22f072c379bb386172d3c0736ac5367084ebe5cfc"
+      },
+      "trades": {
+        "closed": 128.8620409909384,
+        "completed": 347,
+        "open_end": 2,
+        "top": 109.7917861790929,
+        "top_n": 18,
+        "total": 130.79727478137306
+      }
+    },
+    {
+      "candidate": "62C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62C.npz": "b8d3c93618b55ab91e3fc6d39b147e0b55be6dc517ffad133ffb793656a134fe",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R62/62C.parquet": "7bdf069c63443dfd49a47ce55b411556620b3ab9d0cd392878d66adedd617b07"
+      },
+      "trades": {
+        "closed": 158.4386232516511,
+        "completed": 290,
+        "open_end": 2,
+        "top": 108.24304116122607,
+        "top_n": 15,
+        "total": 160.3738570420856
+      }
+    },
+    {
+      "candidate": "63A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63A.npz": "e78bfd0dbba69846774583fc5fd8ca44be00346060371f71ffb5c97d763b852c",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63A.parquet": "475a60cb19cc3f537ad738918d697fb6d494792dd1ccaa2e6fad9df286fdf186"
+      },
+      "trades": {
+        "closed": 134.21602994977502,
+        "completed": 280,
+        "open_end": 2,
+        "top": 86.19311949618128,
+        "top_n": 14,
+        "total": 136.15126374020957
+      }
+    },
+    {
+      "candidate": "63B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63B.npz": "27f4bd1fdfe1938c36a4efca7dc8899cf5ac5993c1afcd36085e284c57ee86ad",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63B.parquet": "e77eda7d784ae2915e0eca6f109368e23b2e15892a88788d5da632e06746e2be"
+      },
+      "trades": {
+        "closed": 157.81757427696823,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.57544550465296,
+        "top_n": 14,
+        "total": 159.75280806740292
+      }
+    },
+    {
+      "candidate": "63C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63C.npz": "1c73e5638dc412830cb81bdcdf3f91aad53b87ca319e5094fdfcc328fd230e6b",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R63/63C.parquet": "0fc6408f36ac2eba15e636d69cbe63119d0beb9cf579b64b4b0173dcb58d0bef"
+      },
+      "trades": {
+        "closed": 131.69480028848415,
+        "completed": 279,
+        "open_end": 2,
+        "top": 86.19311949618128,
+        "top_n": 14,
+        "total": 133.63003407891873
+      }
+    },
+    {
+      "candidate": "64A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 4.163336342344337e-17,
+        "g_next": 5.551115123125783e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64A.npz": "233262db1d98f70ab545e6b8b2e87cc7cd0d24b35d34512dff9d107d47797ddb",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64A.parquet": "16209011caddae5504d66847202cd3a3f710edb27f5ad332a31848321eb59e05"
+      },
+      "trades": {
+        "closed": 145.24361143057564,
+        "completed": 280,
+        "open_end": 2,
+        "top": 125.31674323522398,
+        "top_n": 14,
+        "total": 146.25889861343077
+      }
+    },
+    {
+      "candidate": "64B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64B.npz": "c07e52ef3bef28d481238cceddb5c08997cd4679b535876e484ec102004765a4",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64B.parquet": "a573f262489f17da05bcb6dceddb51b8fe24f792636f9c56ef01807d04fb9ec4"
+      },
+      "trades": {
+        "closed": 176.60931684009262,
+        "completed": 280,
+        "open_end": 2,
+        "top": 123.41650518918105,
+        "top_n": 14,
+        "total": 178.07643391316475
+      }
+    },
+    {
+      "candidate": "64C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 4.163336342344337e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64C.npz": "7c01089f0cb086788040eb2d9086df19e23a4bb3ea1d7ca168b46495660a9389",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R64/64C.parquet": "81930e25b8ea88cb5cdffccbb903d41d414c578c88da9bbde5adf00819834479"
+      },
+      "trades": {
+        "closed": 133.46405299014526,
+        "completed": 280,
+        "open_end": 2,
+        "top": 119.42818733522394,
+        "top_n": 14,
+        "total": 134.47934017300085
+      }
+    },
+    {
+      "candidate": "65A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65A.npz": "de1d9b2ee3e02d0b832192e2da901225824d3c69fdd993b5500ccb14dfb3b4a9",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65A.parquet": "01073c68b3e658cc97f2b8e4a806064f0ff55630cb942da71ff23ca3122acaad"
+      },
+      "trades": {
+        "closed": 153.981595302458,
+        "completed": 302,
+        "open_end": 2,
+        "top": 110.59483984092971,
+        "top_n": 16,
+        "total": 155.91682909289284
+      }
+    },
+    {
+      "candidate": "65B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65B.npz": "a5af4107ef5cc37af17fb6be2df6f4dacadc75a2eb12daa61bc64c767e3a4a88",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65B.parquet": "7a2017036b2a0301a559b8bd9494ea4d3825bd488dd9f4b3f1dfa14ebc98a995"
+      },
+      "trades": {
+        "closed": 154.12404163706597,
+        "completed": 506,
+        "open_end": 2,
+        "top": 149.92835723104037,
+        "top_n": 26,
+        "total": 156.05927542750047
+      }
+    },
+    {
+      "candidate": "65C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65C.npz": "17b49425de55f7ccb9ff2dfa1ef612996a29b08240ffc40881a4a04b6885ea44",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R65/65C.parquet": "6ae3fa8f1ceea9a1414b26703b777479b0ab76db009402951d99c2590c4c8e1e"
+      },
+      "trades": {
+        "closed": 155.7631170468562,
+        "completed": 479,
+        "open_end": 2,
+        "top": 142.8821141340662,
+        "top_n": 24,
+        "total": 157.6983508372906
+      }
+    },
+    {
+      "candidate": "66A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66A.npz": "3d5bcc8901daf1278223529a7bdf7ba8eb6b74114ba090617f0e33637f65bc42",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66A.parquet": "a3d346168a54113194ed1e7b8764ce828eae8983cecd34b84c5547d7e19e6c75"
+      },
+      "trades": {
+        "closed": 124.07210105148157,
+        "completed": 288,
+        "open_end": 2,
+        "top": 97.10333540282518,
+        "top_n": 15,
+        "total": 126.00733484191616
+      }
+    },
+    {
+      "candidate": "66B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66B.npz": "17049625068242afbeed2d988fcf4fb51f6c4aff7cc4b830dbb41ee47bfdeadf",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66B.parquet": "db92c43da0c41f79e105ee090b785cdf7cd2991a00fd93e3974da3fa358661c6"
+      },
+      "trades": {
+        "closed": 116.70695861082056,
+        "completed": 287,
+        "open_end": 2,
+        "top": 102.1203959821545,
+        "top_n": 15,
+        "total": 118.64219240125516
+      }
+    },
+    {
+      "candidate": "66C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66C.npz": "c408e639628e7294099f26dd8eaca2ea4d8af330f918aa47d115e3b9a146d0f6",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R66/66C.parquet": "296a51593776871667163499ce517ca7bfcbe9d192567de98adc3e274beaa339"
+      },
+      "trades": {
+        "closed": 101.2994973782216,
+        "completed": 280,
+        "open_end": 2,
+        "top": 81.06172060173893,
+        "top_n": 14,
+        "total": 103.23473116865647
+      }
+    },
+    {
+      "candidate": "67A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67A.npz": "dbeffb352d0689687bf7619c5525a096f675355a3ca54d994f46ebc787a38123",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67A.parquet": "3637c76f2abdce080966fcbd5f2b8397a12af934eb25ad5104ca4c5001344a28"
+      },
+      "trades": {
+        "closed": 154.40567871163154,
+        "completed": 280,
+        "open_end": 2,
+        "top": 100.18086078111088,
+        "top_n": 14,
+        "total": 156.3409125020661
+      }
+    },
+    {
+      "candidate": "67B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67B.npz": "34549ede107c523c1245a5d33e2343f232b9827296e508e587cc234b97b7d525",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67B.parquet": "c827f255abf2ecf0abda14735c9e0a8769af50cf006b0b211cd722c01a3431b3"
+      },
+      "trades": {
+        "closed": 153.72612794773713,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.23858583165354,
+        "top_n": 14,
+        "total": 155.6613617381716
+      }
+    },
+    {
+      "candidate": "67C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67C.npz": "dd40c3f1926f0b729011de6c0ee4867247599a2ccd56ab1be7d72ea7294ba42e",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R67/67C.parquet": "96470d6133ba7a736f941feb77d377ba59e65b420950b000965cf8f25822deca"
+      },
+      "trades": {
+        "closed": 155.39453867750228,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.57544550465296,
+        "top_n": 14,
+        "total": 157.32977246793692
+      }
+    },
+    {
+      "candidate": "68A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68A.npz": "09bf96c39d3a1cca907c9ec52489bec1a7fa47e194e9c29b68eb9182acac0622",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68A.parquet": "e270e69f2bd134c6687719579640be33e55a3bbac77280880911e0f5980b0dff"
+      },
+      "trades": {
+        "closed": 152.1611844450574,
+        "completed": 406,
+        "open_end": 2,
+        "top": 131.69824144881693,
+        "top_n": 21,
+        "total": 154.18073435362422
+      }
+    },
+    {
+      "candidate": "68B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68B.npz": "00befadd287df326da00951189ff1660c177466ec65350ba6640be9a38549651",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68B.parquet": "4dbcc821746f0127eaaf4b268f595a3b26eb2b1a60cd53645625b8fe3b8fbbb8"
+      },
+      "trades": {
+        "closed": 157.22127775572542,
+        "completed": 309,
+        "open_end": 2,
+        "top": 110.59483984092971,
+        "top_n": 16,
+        "total": 159.15651154616006
+      }
+    },
+    {
+      "candidate": "68C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68C.npz": "a76ef258032a7dbb71bc0cd99524316fd15959dbb9131309bf87fc525b676b90",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R68/68C.parquet": "5efaeaf6bc0d6d6f3d3fb6fa5bede8df84b2623a5f57d99450537eac94ab98a6"
+      },
+      "trades": {
+        "closed": 156.42269568778076,
+        "completed": 335,
+        "open_end": 2,
+        "top": 115.59812098360463,
+        "top_n": 17,
+        "total": 158.44224559634776
+      }
+    },
+    {
+      "candidate": "69A",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69A.npz": "7cefb743529ca0c9e730f4f089b700b4687bc8b637a8ba17f5c5e2db05539d80",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69A.parquet": "3cc3a8dc4d45e4de3fa3241362ca8153d1cad387806af21c6e35443f98b17006"
+      },
+      "trades": {
+        "closed": 157.89267728480849,
+        "completed": 280,
+        "open_end": 2,
+        "top": 99.89891896507113,
+        "top_n": 14,
+        "total": 159.82791107524326
+      }
+    },
+    {
+      "candidate": "69B",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69B.npz": "a13c49c877a1516a90de494dcbb0b615e73030cd8c809faae78806fd6b4feac1",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69B.parquet": "e6484f11c14416cb75cd203e4f6b56503b3a26c59bf6462299f25c5799a6f4c1"
+      },
+      "trades": {
+        "closed": 153.38670850145138,
+        "completed": 280,
+        "open_end": 2,
+        "top": 100.96896543774992,
+        "top_n": 14,
+        "total": 155.23488219460725
+      }
+    },
+    {
+      "candidate": "69C",
+      "detail_comparison": "matched completed/open/top5 and net",
+      "errors": {
+        "cost": 0.0,
+        "entries": 0.0,
+        "g_close": 5.551115123125783e-17,
+        "g_next": 8.326672684688674e-17,
+        "pos": 0.0,
+        "scale": 0.0
+      },
+      "inputs": {
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69C.npz": "1981c7ca3accd575773c26abea0649f0d573969e33a24b1279f594e211a992d2",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/t012/R69/69C.parquet": "dc4d392e1f60b313163b3af3e2a0e2ceab2fa5a076a624e5f90de700d7a1e27a"
+      },
+      "trades": {
+        "closed": 156.62451185301214,
+        "completed": 280,
+        "open_end": 2,
+        "top": 101.0938242348663,
+        "top_n": 14,
+        "total": 158.55974564344675
+      }
+    }
+  ],
+  "candidates_checked": 30,
+  "max_daily_error": 8.326672684688674e-17,
+  "new_models": 0,
+  "scope": "weights supplied; independently reconstruct money/daily/trade phases, not signals or order-reason causality",
+  "status": "PASS_INDEPENDENT_TRAIN_SAVED_WEIGHT_ACCOUNTING"
+}
