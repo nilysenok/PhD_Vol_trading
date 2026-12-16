@@ -1,0 +1,15 @@
+{
+  "active": 9,
+  "coordinates": 33,
+  "gradient_max_error": 3.5164612888216595e-10,
+  "hessian_max_error": 2.6194157953796093e-10,
+  "historical_values_read": 0,
+  "model_fit": false,
+  "passed": true,
+  "private_cold_counts": [
+    0,
+    6,
+    21
+  ],
+  "scope": "PURE_R1_SYNTHETIC_ONLY"
+}
