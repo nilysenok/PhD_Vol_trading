@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "historical_values_read": false,
+  "solver": "root/trust-exact",
+  "gradient_fd_error": 5.350253573510599e-10,
+  "hessian_fd_error": 5.719300588680198e-10,
+  "unequal_calendar_union_D": true,
+  "heavy_tail_ratios": [
+    1e-06,
+    1000000.0
+  ]
+}
