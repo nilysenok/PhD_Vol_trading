@@ -1,0 +1,31 @@
+{
+  "substitution": {
+    "shape": [
+      2,
+      17,
+      3
+    ],
+    "sentinel": [
+      2,
+      3,
+      5
+    ],
+    "calls": [
+      "prefix_full.npz",
+      "evaluate_full_2015Q1_1.npz",
+      "evaluate_full_2015Q1_5.npz",
+      "evaluate_full_2015Q1_22.npz"
+    ],
+    "features_three_h_passed": true
+  },
+  "path831": {
+    "files": 54,
+    "training_rows": 179562,
+    "keys": "branch,block,h",
+    "passed": true
+  },
+  "path832": {
+    "joined_blocks_h": 54,
+    "passed": true
+  }
+}
