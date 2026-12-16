@@ -1,0 +1,10 @@
+test_clock (test803.Test) ... ok
+test_policy (test803.Test) ... ok
+test_weights (test803.Test) ... ok
+test_clock (test796.Joint) ... ok
+test_rotation (test801.Sign) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.044s
+
+OK
