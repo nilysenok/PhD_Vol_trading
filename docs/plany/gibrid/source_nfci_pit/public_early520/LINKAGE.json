@@ -1,0 +1,14 @@
+{
+  "scope": "EARLY_2014_2018_SOURCE_ONLY_NOT_MODEL",
+  "records": 520,
+  "first_friday": "2014-01-03",
+  "last_friday": "2018-12-21",
+  "max_origin_date": "2018-12-29",
+  "original_manifest": "frozen520_manifest.json",
+  "original_sha256": "84a1fdd264bb93c8d6821f8037c86cd37d653bf901f8ce6e89748abb00706992",
+  "public_manifest": "public_early520/manifest.json",
+  "public_sha256": "1b0a499fa628dcca5fef1f3cc7cb608ab4c73a939a780a3dceb2496a35d31124",
+  "redaction": "Only case-insensitive Set-Cookie keys removed",
+  "body_hashes_unchanged": true,
+  "source_model_admission": false
+}

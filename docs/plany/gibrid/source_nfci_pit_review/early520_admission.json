@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "source_model_admission": true,
+  "predictor_admission": false,
+  "scope": "DEV2016_2018_SOURCE_ONLY",
+  "responses": 520,
+  "first_friday": "2014-01-03",
+  "last_friday": "2018-12-21",
+  "max_origin_date": "2018-12-29",
+  "public_manifest_sha256": "1b0a499fa628dcca5fef1f3cc7cb608ab4c73a939a780a3dceb2496a35d31124",
+  "original_manifest_sha256": "84a1fdd264bb93c8d6821f8037c86cd37d653bf901f8ce6e89748abb00706992",
+  "linkage_sha256": "c747e92143ace3620d735f57c703608ec7c575835312d99215a48f82bcceffc9",
+  "public_manifest": "source_nfci_pit/public_early520/manifest.json",
+  "allowed_fields": [
+    "latest_vintage_NFCI",
+    "latest_vintage_ANFCI",
+    "observation_age_days",
+    "vintage_age_days"
+  ],
+  "units": "standardized signed index levels, not percent volatility or RV",
+  "clock": "official ALFRED civil-day semantics; upper bound D+1 12UTC; Moscow origin >= D+2",
+  "known_rule": "finite numeric values including negative and zero; true provider NA stays unknown",
+  "no_collection_rule": "IncompleteCollection; never provider NA or forecast fallback",
+  "revisions": "use selected Friday vintage only; no later-vintage backfill",
+  "permitted_use": "registered dev support/training only after model-card and independent gates; no quality claim"
+}

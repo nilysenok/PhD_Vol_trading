@@ -1,0 +1,3640 @@
+{
+  "value_counts": {
+    "negative": 1307,
+    "positive": 248,
+    "zero": 5
+  },
+  "latest_provider_na": 0,
+  "revision_pairs": 518,
+  "revision_pairs_changed": 430,
+  "metadata_states_checked": 520,
+  "real_origin_states": 2304,
+  "revisions": [
+    {
+      "series": "NFCI",
+      "friday": "2014-01-10",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-01-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-01-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-01-31",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-02-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-02-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-02-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-02-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-03-07",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-03-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-03-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-03-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-04-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-04-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-04-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-04-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-05-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-05-09",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-05-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-05-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-05-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-06-06",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-06-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-06-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-06-27",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-07-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-07-11",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-07-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-07-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-08-01",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-08-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-08-15",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-08-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-08-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-09-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-09-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-09-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-09-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-10-03",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-10-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-10-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-10-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-10-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-11-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-11-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-11-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-11-28",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-12-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-12-12",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-12-19",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2014-12-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-01-02",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-01-09",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-01-16",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-01-23",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-01-30",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-02-06",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-02-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-02-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-02-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-03-06",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-03-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-03-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-03-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-04-03",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-04-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-04-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-04-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-05-01",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-05-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-05-15",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-05-22",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-05-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-06-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-06-12",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-06-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-06-26",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-07-03",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-07-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-07-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-07-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-07-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-08-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-08-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-08-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-08-28",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-09-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-09-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-09-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-09-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-10-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-10-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-10-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-10-23",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-10-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-11-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-11-13",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-11-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-11-27",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-12-04",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-12-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-12-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2015-12-25",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-01-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-01-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-01-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-01-22",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-01-29",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-02-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-02-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-02-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-02-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-03-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-03-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-03-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-03-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-04-01",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-04-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-04-15",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-04-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-04-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-05-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-05-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-05-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-05-27",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-06-03",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-06-10",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-06-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-06-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-07-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-07-08",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-07-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-07-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-07-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-08-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-08-12",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-08-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-08-26",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-09-02",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-09-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-09-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-09-23",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-09-30",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-10-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-10-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-10-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-10-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-11-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-11-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-11-18",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-11-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-12-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-12-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-12-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-12-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2016-12-30",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-01-06",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-01-13",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-01-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-01-27",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-02-03",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-02-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-02-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-02-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-03-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-03-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-03-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-03-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-03-31",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-04-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-04-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-04-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-04-28",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-05-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-05-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-05-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-05-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-06-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-06-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-06-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-06-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-06-30",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-07-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-07-14",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-07-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-07-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-08-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-08-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-08-18",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-08-25",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-09-01",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-09-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-09-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-09-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-09-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-10-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-10-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-10-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-10-27",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-11-03",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-11-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-11-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-11-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-12-01",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-12-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-12-15",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-12-22",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2017-12-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-01-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-01-12",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-01-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-01-26",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-02-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-02-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-02-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-02-23",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-03-02",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-03-09",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-03-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-03-23",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-03-30",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-04-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-04-13",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-04-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-04-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-05-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-05-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-05-18",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-05-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-06-01",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-06-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-06-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-06-22",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-06-29",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-07-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-07-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-07-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-07-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-08-03",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-08-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-08-17",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-08-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-08-31",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-09-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-09-14",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-09-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-09-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-10-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-10-12",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-10-19",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-10-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-11-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-11-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-11-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-11-23",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-11-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-12-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-12-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "NFCI",
+      "friday": "2018-12-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-01-10",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-01-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-01-24",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-01-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-02-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-02-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-02-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-02-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-03-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-03-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-03-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-03-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-04-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-04-11",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-04-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-04-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-05-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-05-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-05-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-05-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-05-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-06-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-06-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-06-20",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-06-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-07-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-07-11",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-07-18",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-07-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-08-01",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-08-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-08-15",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-08-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-08-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-09-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-09-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-09-19",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-09-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-10-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-10-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-10-17",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-10-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-10-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-11-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-11-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-11-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-11-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-12-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-12-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-12-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2014-12-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-01-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-01-09",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-01-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-01-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-01-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-02-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-02-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-02-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-02-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-03-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-03-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-03-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-03-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-04-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-04-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-04-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-04-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-05-01",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-05-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-05-15",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-05-22",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-05-29",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-06-05",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-06-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-06-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-06-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-07-03",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-07-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-07-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-07-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-07-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-08-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-08-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-08-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-08-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-09-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-09-11",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-09-18",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-09-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-10-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-10-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-10-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-10-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-10-30",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-11-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-11-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-11-20",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-11-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-12-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-12-11",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-12-18",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2015-12-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-01-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-01-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-01-15",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-01-22",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-01-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-02-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-02-12",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-02-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-02-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-03-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-03-11",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-03-18",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-03-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-04-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-04-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-04-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-04-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-04-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-05-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-05-13",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-05-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-05-27",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-06-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-06-10",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-06-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-06-24",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-07-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-07-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-07-15",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-07-22",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-07-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-08-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-08-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-08-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-08-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-09-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-09-09",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-09-16",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-09-23",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-09-30",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-10-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-10-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-10-21",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-10-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-11-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-11-11",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-11-18",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-11-25",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-12-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-12-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-12-16",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-12-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2016-12-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-01-06",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-01-13",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-01-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-01-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-02-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-02-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-02-17",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-02-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-03-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-03-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-03-17",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-03-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-03-31",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-04-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-04-14",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-04-21",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-04-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-05-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-05-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-05-19",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-05-26",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-06-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-06-09",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-06-16",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-06-23",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-06-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-07-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-07-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-07-21",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-07-28",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-08-04",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-08-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-08-18",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-08-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-09-01",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-09-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-09-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-09-22",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-09-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-10-06",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-10-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-10-20",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-10-27",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-11-03",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-11-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-11-17",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-11-24",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-12-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-12-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-12-15",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-12-22",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2017-12-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-01-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-01-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-01-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-01-26",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-02-02",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-02-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-02-16",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-02-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-03-02",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-03-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-03-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-03-23",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-03-30",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-04-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-04-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-04-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-04-27",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-05-04",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-05-11",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-05-18",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-05-25",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-06-01",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-06-08",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-06-15",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-06-22",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-06-29",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-07-06",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-07-13",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-07-20",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-07-27",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-08-03",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-08-10",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-08-17",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-08-24",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-08-31",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-09-07",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-09-14",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-09-21",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-09-28",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-10-05",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-10-12",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-10-19",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-10-26",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-11-02",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-11-09",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-11-16",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-11-23",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-11-30",
+      "common": 2,
+      "changed": 0,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-12-07",
+      "common": 2,
+      "changed": 2,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-12-14",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    },
+    {
+      "series": "ANFCI",
+      "friday": "2018-12-21",
+      "common": 2,
+      "changed": 1,
+      "missing_transitions": 0
+    }
+  ]
+}
