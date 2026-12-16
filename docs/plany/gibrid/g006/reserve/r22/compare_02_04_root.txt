@@ -1,0 +1,27 @@
+own_S_E2016_02 24 12427
+optimized/own_S_E2016_04 24 12427
+2015Q1 geometry 90 1 1
+2015Q1 issuance 1530 1 1
+2015Q1 labels 1530 1 1
+2015Q1 parameters 17 1 1
+2015Q2 geometry 91 1 1
+2015Q2 issuance 1547 1 1
+2015Q2 labels 1547 1 1
+2015Q2 parameters 17 1 1
+2015Q2 residuals 1001 1 1
+2015Q3 geometry 92 1 1
+2015Q3 issuance 1564 1 1
+2015Q3 labels 1564 1 1
+2015Q3 parameters 17 1 1
+2015Q3 residuals 1012 1 1
+2015Q4 geometry 92 1 1
+2015Q4 issuance 1564 1 1
+2015Q4 labels 1564 1 1
+2015Q4 parameters 17 1 1
+2015Q4 residuals 1012 1 1
+2016 geometry 366 1 1
+2016 issuance 6222 1 1
+2016 labels 6222 1 1
+2016 parameters 17 1 1
+2016 residuals 4026 1 1
+streams logical and physical 24 24
