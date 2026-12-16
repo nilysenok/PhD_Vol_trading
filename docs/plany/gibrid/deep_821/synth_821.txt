@@ -1,0 +1,60 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_no_future_and_transfer __________________________
+
+    def test_no_future_and_transfer():
+        hist,cut,z,ok=sample()
+        ok[0,2]=False
+        a=r.observations(hist,cut,z,ok)
+        first=r.observations(hist,cut,z[:1],ok[:1])
+        z[1]=100.
+        altered=r.observations(hist,cut,z,ok)
+        for k in range(3):
+            data,rows,ready,state=r.train(a,k,range(17))
+            assert ready and data['active_names']==data['common']==17
+            b=state[1]
+            np.testing.assert_allclose(17*b['A']-b['D'],16*b['M'],atol=1.e-14)
+            full,stats=r.issue(state,range(17),np.ones(ok.shape))
+            assert len(stats)==85
+            assert all(w['delta']<=w['bound']+1.e-11 and w['norm']<=.5+1.e-12 for w in stats)
+            assert all(w['delta']<=1.e-11 for w in stats if w['rule'] in 'DP')
+            for q in (first,altered):
+                t=r.train(q,k,range(17))[-1]
+                trial,_=r.issue(t,range(17),np.ones(t[0].shape[:2]))
+                for rule in r.RULES:
+                    assert full[rule][0,2]==1.
+>                   np.testing.assert_array_equal(full[rule][0],trial[rule][0])
+
+tests/gl3v_gibrid/test_queue821.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<built-in function eq>, array([0.98619201, 0.97595224, 1.        , 1.03254846, 1.03063164,
+       0.95143187, 1.02966...296283, 0.96965481,
+       1.01928418, 1.03979297, 1.03536563, 1.02063534, 0.94338253,
+       1.02818811, 0.9886556 ]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 1 / 17 (5.88%)
+E           Max absolute difference among violations: 1.11022302e-16
+E           Max relative difference among violations: 1.13757925e-16
+E            ACTUAL: array([0.986192, 0.975952, 1.      , 1.032548, 1.030632, 0.951432,
+E                  1.02966 , 0.971245, 1.012963, 0.969655, 1.019284, 1.039793,
+E                  1.035366, 1.020635, 0.943383, 1.028188, 0.988656])
+E            DESIRED: array([0.986192, 0.975952, 1.      , 1.032548, 1.030632, 0.951432,
+E                  1.02966 , 0.971245, 1.012963, 0.969655, 1.019284, 1.039793,
+E                  1.035366, 1.020635, 0.943383, 1.028188, 0.988656])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_queue821.py::test_no_future_and_transfer - Asse...
+1 failed, 4 passed in 0.89s
