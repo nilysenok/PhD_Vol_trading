@@ -1,0 +1,29 @@
+SYNTH802.txt: OK
+RUN802_0.txt: OK
+decision802.csv: OK
+groups802.csv: OK
+summary802.csv: OK
+summary F 2.7755575615628914e-17 ('T2019', '2015Q1', np.int64(1)) 0
+summary D 2.7755575615628914e-17 ('T2019', '2015Q2', np.int64(22)) 0
+summary R 2.7755575615628914e-17 ('T2019', '2015Q3', np.int64(1)) 0
+summary RD 1.3877787807814457e-17 ('T2019', '2015Q2', np.int64(22)) 0
+summary A 2.7755575615628914e-17 ('T2019', '2018', np.int64(5)) 0
+summary RA 2.7755575615628914e-17 ('T2019', '2018', np.int64(22)) 0
+summary P 5.421010862427522e-20 ('T2019', '2015Q2', np.int64(22)) 0
+summary Bgain 2.7755575615628914e-17 ('T2019', '2015Q3', np.int64(1)) 0
+summary Xgain 5.551115123125783e-17 ('T2019', '2017Q4', np.int64(22)) 0
+summary absolute 1.3877787807814457e-17 ('T2019', '2015Q2', np.int64(5)) 0
+summary 54 PASS
+groups F 1.3877787807814457e-17 ('T2019', '2018', np.int64(1), 't', '1') 0
+groups D 6.938893903907228e-18 ('T2019', '2018', np.int64(1), 't', '0') 0
+groups R 1.3877787807814457e-17 ('T2019', '2018', np.int64(5), 'month', '2018-04') 0
+groups RD 3.469446951953614e-18 ('T2019', '2018', np.int64(5), 't', '1') 0
+groups A 1.3877787807814457e-17 ('T2019', '2018', np.int64(22), 't', '0') 0
+groups RA 1.3877787807814457e-17 ('T2019', '2018', np.int64(22), 't', '0') 0
+groups P 5.421010862427522e-20 ('T2019', '2018', np.int64(1), 'ticker', 'MTLR') 0
+groups Bgain 2.7755575615628914e-17 ('T2019', '2018', np.int64(1), 't', '0') 0
+groups Xgain 2.7755575615628914e-17 ('T2019', '2018', np.int64(1), 't', '0') 0
+groups absolute 6.938893903907228e-18 ('full', '2016', np.int64(22), 't', '0') 0
+groups 184 PASS
+decision 30 PASS
+PASS

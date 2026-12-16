@@ -1,0 +1,67 @@
+core802.py: OK
+run802.py: OK
+THEORY802.md: OK
+test802.py: OK
+TEST802_0.txt: OK
+core801.py: OK
+pre801.py: OK
+SYNTH801.txt: OK
+PRE801_0.txt: OK
+gate801.csv: OK
+support801.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+core801.py: OK
+pre801.py: OK
+THEORY801.md: OK
+test801.py: OK
+TEST801_0.txt: OK
+core592.py: OK
+pre728.py: OK
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+PASS archive 270
+PASS 54 A, 54 B, 54 XP, 54 AP_X
+K804 P 4.8626467435974874e-17
+summary 54 04ae4da77fdf2e54394dbd0903cbeda3e6f3cfad6a02e7098bd2100bb0ce9cf1
+groups 184 698a8298d36acaf1abad36ed6004e570699b4a79e00e2b992d26e26b2b31e3a3
+branch  h rule  wins  outer  passed
+ T2019  1    D     6      0       0
+ T2019  1    R    12      1       1
+ T2019  1    A     4      1       0
+ T2019  1   RD     3      0       0
+ T2019  1   RA     6      1       0
+ T2019  5    D     6      0       0
+ T2019  5    R    12      1       1
+ T2019  5    A     3      1       0
+ T2019  5   RD     2      0       0
+ T2019  5   RA     5      1       0
+ T2019 22    D     7      0       0
+ T2019 22    R    12      1       1
+ T2019 22    A     5      1       0
+ T2019 22   RD     5      0       0
+ T2019 22   RA     6      1       0
+  full  1    D     3      0       0
+  full  1    R     4      1       1
+  full  1    A     2      0       0
+  full  1   RD     1      0       0
+  full  1   RA     2      0       0
+  full  5    D     3      1       1
+  full  5    R     4      1       1
+  full  5    A     1      0       0
+  full  5   RD     1      0       0
+  full  5   RA     1      0       0
+  full 22    D     3      1       1
+  full 22    R     4      1       1
+  full 22    A     1      0       0
+  full 22   RD     2      0       0
+  full 22   RA     2      1       0
+decision 30 7cd7306f2ce5472e15daa4c9fb36ab022a484fb2d2c0d378937df2a313b5c365
+PASS

@@ -1,0 +1,14 @@
+test_cancel (test801.Sign) ... ok
+test_equal (test801.Sign) ... ok
+test_rotation (test801.Sign) ... ok
+test_weights (test801.Sign) ... ok
+test_equal (test802.Bounds) ... ok
+test_gap (test802.Bounds) ... ok
+test_grid (test802.Bounds) ... ok
+test_m17 (test802.Bounds) ... ok
+test_p (test802.Bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.029s
+
+OK
