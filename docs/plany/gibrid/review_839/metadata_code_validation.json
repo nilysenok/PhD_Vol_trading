@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "response_or_coefficient_payload_read": false,
+  "fit": false,
+  "cold8": true,
+  "asynchronous_rank": [
+    {
+      "active": 9,
+      "rank": 16,
+      "D": 42,
+      "dimension_I": 65,
+      "dimension_S": 81
+    },
+    {
+      "active": 17,
+      "rank": 32,
+      "D": 58,
+      "dimension_I": 121,
+      "dimension_S": 153
+    }
+  ],
+  "guard_before_reader": true,
+  "C_descriptor_only": true
+}

@@ -1,0 +1,10 @@
+Independent pure metadata helper attempt0; no historical read.
+Traceback (most recent call last):
+  File "docs/plany/gibrid/review_839/metadata_check.py", line 52, in <module>
+    assert name not in ('solve','predict','decode','encode')
+AssertionError
+
+The AST check caught ordinary CSV/JSON string .encode(), not coefficient
+codec encoding. Keep solve/predict/decode forbidden; permit only explicit
+.to_csv(...).encode() and json.dumps(...).encode() metadata serialization.
+No primary code, rank threshold or model formula changed.
