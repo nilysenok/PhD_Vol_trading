@@ -35,6 +35,8 @@ def decisions(ledger, groups, support):
 def run(check):
     validation = json.loads((ROOT / 'review_831/validation.json').read_text())
     assert validation['passed'] and validation['files'] == 54, 'independent forecast audit required'
+    anchors = json.loads((ROOT / 'revision_831/anchor_audit.json').read_text())
+    assert anchors['passed'] and anchors['files'] == 54, 'h-specific source/anchor audit required'
     gates = pd.read_csv(DIR / 'gate.csv')
     assert len(gates) == 6 and gates.passed.eq(1).all(), 'support required before current y'
     support = pd.read_csv(DIR / 'support.csv', dtype={'block': str})
