@@ -1,0 +1,41 @@
+{
+  "invalid_attempt_reproduced": true,
+  "rows": [
+    {
+      "branch": "full",
+      "h": 1,
+      "different": 0,
+      "max_relative_difference": 0.0
+    },
+    {
+      "branch": "full",
+      "h": 5,
+      "different": 4284,
+      "max_relative_difference": 0.7803933041139228
+    },
+    {
+      "branch": "full",
+      "h": 22,
+      "different": 4284,
+      "max_relative_difference": 1.2257968468444478
+    },
+    {
+      "branch": "T2019",
+      "h": 1,
+      "different": 0,
+      "max_relative_difference": 0.0
+    },
+    {
+      "branch": "T2019",
+      "h": 5,
+      "different": 4318,
+      "max_relative_difference": 0.8926003033709191
+    },
+    {
+      "branch": "T2019",
+      "h": 22,
+      "different": 4318,
+      "max_relative_difference": 1.1906573262233482
+    }
+  ]
+}

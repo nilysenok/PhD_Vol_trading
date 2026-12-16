@@ -1,0 +1,7 @@
+branch,year,h,n,zero_mse,predicted_mse,mse_gain,bias_warning
+full,2016,1,3910,0.679458630807558,0.6980021452602537,-0.018543514452695753,residual product is not identified conditional covariance
+full,2016,5,3910,0.6627047403784271,0.7035919176137123,-0.04088717723528523,residual product is not identified conditional covariance
+full,2016,22,3910,0.34807569501370605,0.4038308765309877,-0.05575518151728165,residual product is not identified conditional covariance
+T2019,2018,1,3944,4.251935735227639,4.253429194039997,-0.0014934588123578507,residual product is not identified conditional covariance
+T2019,2018,5,3944,8.729091982485105,8.732361495794912,-0.0032695133098066265,residual product is not identified conditional covariance
+T2019,2018,22,3944,3.5124306136474734,3.5160748739888144,-0.0036442603413409103,residual product is not identified conditional covariance

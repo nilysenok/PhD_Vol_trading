@@ -49,3 +49,27 @@ EVIDENCE: files54,training_rows179562,passedTrue.
 Каждая проверка должна ловить h1/h5/h22 заменой на разные опоры.
 Не ограничиваться синтетикой одинаковых опор или разными y при общейf.
 До независимого PASS нового контракта повтор832 не допускать к оценке.
+
+## Исправленный preflight832
+
+Реальный train832.inputs и features проверены подменой трёх опор
+2/3/5 приB=7: форма(2,17,3),прочитанытриверсии,ratioифичипокаждомуh
+совпали с независимыми формулами. На ранней истории54блок-hопор
+L_J иratioсоединеныточнопо(branch,block,h,s,ticker).
+Сопоставлениеyвыявилоожидаемуюособенность: prefix830содержитцели
+полнойгодовойистории,evaluate828quarterставитNaNцелейзаграницей
+квартала. Совпадающиеfiniteyравныточно;всеextrafiniteprefixимеют
+v_h>endquarter. Это различие проверено,а не молча отфильтровано.
+
+CHECKдоистории: `python3 -m docs.plany.gibrid.audit832.check`
+EVIDENCE: substitution/featuresPASS,path83154/179562PASS,path83254PASS.
+
+CHECKпослеэкспортов: `python3 -m docs.plany.gibrid.audit832.check --exports`
+EXPECT:270trainingи54issue;вкаждойзадачеanchor/y/r/horizon/origin_block,
+целевыеv_hиdesignсоответствуютпоключам;ввыдачеf=canonicalLJh,
+f*exp(xbeta)совпадаетсзафиксированнымпрогнозом.
+До существованияполныхвыходовэтотэтапнеобъявленпройденным.
+
+После полного расчёта выполнена CHECK --exports: PASS. Независимо
+проверены все 270 задач обучения и 54 выдачи 832; validation.json
+содержит training=270, release=54, passed=true. Счётчик оценок не менялся.

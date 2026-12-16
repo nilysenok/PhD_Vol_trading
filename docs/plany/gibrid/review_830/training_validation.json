@@ -1,0 +1,8 @@
+{
+  "tasks": 270,
+  "personal": 4590,
+  "passed": false,
+  "mathematical_optimization_passed": true,
+  "contract_passed": false,
+  "reason": "h1 L_J used for all horizons; see INVALID_HORIZON.md"
+}

@@ -1,0 +1,3680 @@
+{
+  "files": [
+    {
+      "path": "docs/plany/gibrid/deep_830/GATES.md",
+      "sha256": "37accc67ee86ef0573ce28dcf681f81a78fdb866e2aec652b8604cebd5456207",
+      "bytes": 3376
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/TECHNICAL_STOP_HORIZON.md",
+      "sha256": "c648db26d0cade8004067f5bed201709f8d7eeec8a115b4b3e9407304aa4623e",
+      "bytes": 2879
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/horizon_repro.json",
+      "sha256": "c5985cf37e164e3e3c1e874c427bec200aac1878d5339d0ed2b09c605a571885",
+      "bytes": 794
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/horizon_repro.py",
+      "sha256": "3cef0aa398d1c764dcf646cecbbadae470227682ec1207605608f563e1fbfd35",
+      "bytes": 1010
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_1_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_1_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_1_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_1_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_1_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_22_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_22_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_22_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_22_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_22_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_5_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_5_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_5_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_5_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q1_5_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_1_C830.npz",
+      "sha256": "67316269b7280b73e6bf4984bb436c8f9e95954472ea8d33760dbbae4163114c",
+      "bytes": 55736
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_1_D830.npz",
+      "sha256": "67c2e73abe2eadb7799814bec93d66c44b59fa91d0c71b4fd1d9d331537be672",
+      "bytes": 52791
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_1_O830.npz",
+      "sha256": "2896b1bfadd4fd4e345f7a62383d35d274841fb695e403e054b1ae369d1bba87",
+      "bytes": 49241
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_1_P830.npz",
+      "sha256": "ca163f4d618ca9e4d7419ce052342b594ef3739c8334e73e664ccfffaa6db737",
+      "bytes": 52794
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_1_S830.npz",
+      "sha256": "5278ff07fa63b941124daff942f2ce46df3f74ff7399dae9d36930d2a1a6ce5f",
+      "bytes": 52892
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_22_C830.npz",
+      "sha256": "e0dce1775b905c15b7569b1b9aabd179ee6ac681468bb925a9bdb1c76821fc92",
+      "bytes": 55678
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_22_D830.npz",
+      "sha256": "27ef9c48698639c8f5d003ab1c0ac32d8433e00711318563a63ee06e9a7467e8",
+      "bytes": 52697
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_22_O830.npz",
+      "sha256": "7b18662a74f8804ac2db74350168c65ac62ea28fffe3406dad3cea39370fb339",
+      "bytes": 49252
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_22_P830.npz",
+      "sha256": "09ee0d5a694ba3e93e94850ec1909eafeb2b299f84d365b679ce6ecaf5df24bb",
+      "bytes": 52567
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_22_S830.npz",
+      "sha256": "49cfcdbb4461572b4a681902018117634e86c0f1568fc76490f43ec944b247f6",
+      "bytes": 52864
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_5_C830.npz",
+      "sha256": "4822a40982fe7a6beb8dbc02cc0a36e50c7b28c0648ff6251a54ee51e444867b",
+      "bytes": 55603
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_5_D830.npz",
+      "sha256": "5db265fa629df6f6e1c7f24e8788a025c7f973f15e8c60dde7935c8e71615ec6",
+      "bytes": 52808
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_5_O830.npz",
+      "sha256": "aa47886ea0ce265bc51b74bb276a952f48eecefa36703e1abbfc874c42d501db",
+      "bytes": 49248
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_5_P830.npz",
+      "sha256": "bdb806086169ac1fc5c773f74440dcdca418fde0cf3b61eba2768eb1659f15ac",
+      "bytes": 52817
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q2_5_S830.npz",
+      "sha256": "5223f379c73683ba1db759b3580f8161bc188296add498251603c83980322b48",
+      "bytes": 52782
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_1_C830.npz",
+      "sha256": "b2fc8f4d922c54ba18a5d07934ba712c37733727cabf190ec3f8fc4c5ff98bd3",
+      "bytes": 179270
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_1_D830.npz",
+      "sha256": "cdffc9ee702289a4a0d66cd4ff4f5b12e83652f11c19b99c3e3f1ccde217a3a7",
+      "bytes": 169569
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_1_O830.npz",
+      "sha256": "d5e1a92b842a663aa1f418c7f36826b9671c03278dd6f2bb1d54317e90c540a0",
+      "bytes": 157708
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_1_P830.npz",
+      "sha256": "13075e4161821ce22f8cbb728a7d9e2c2e14dd9908b7b2d1e4d1c0e814a67fe2",
+      "bytes": 169388
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_1_S830.npz",
+      "sha256": "139e2c7e12bcc7f4c258986b0ae342a2010c9ef07ce61a1e48e18cdd7a74e9e3",
+      "bytes": 169677
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_22_C830.npz",
+      "sha256": "360bd8db14e4bb7c8deeb2dfc4a733203176ea3081ae0edd8f132236b3e59ac1",
+      "bytes": 179311
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_22_D830.npz",
+      "sha256": "ed9e7338536e2cf5678a88b353f548937b4bdc4c70fb3dfd9796de215364150a",
+      "bytes": 169177
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_22_O830.npz",
+      "sha256": "d4a984e2ec0514fa5ed76140604afa2222b1dc8d00cd354e20ceff56fc6fbe51",
+      "bytes": 157756
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_22_P830.npz",
+      "sha256": "5f736ec5f617976102bd817b8caf59bec79eb09e63fd0c2391e6ba3e737fc008",
+      "bytes": 168826
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_22_S830.npz",
+      "sha256": "e749fe3f0f7eedf6b5b34df57feff4d9677c3c3e8cb74e140d3ca7803dccbe32",
+      "bytes": 169649
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_5_C830.npz",
+      "sha256": "552c82b77c37cd03dcf07592f35ed07756d4dfd908f877b850df338e7ff9d06a",
+      "bytes": 179059
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_5_D830.npz",
+      "sha256": "93a36df56f9d140b3e443915447230436438368378b75ba4fc46a278f4e71304",
+      "bytes": 169713
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_5_O830.npz",
+      "sha256": "e4a6aebf3c7f7920888dc8665bc2ce360ab17f160861f40614a03c6505028e9a",
+      "bytes": 157692
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_5_P830.npz",
+      "sha256": "7f06d00a2a35ae2b29d41ecfc38b481118eee02167407aa297c26a656542b6b9",
+      "bytes": 169439
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q3_5_S830.npz",
+      "sha256": "22ba228563876903eaf58909e3cfb8f062098902a22924012b3bdca6c7d01e63",
+      "bytes": 169531
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_1_C830.npz",
+      "sha256": "d97a0d034eca7aa0261078c650704701692995e530aedc9ef1d6a0f79e09089b",
+      "bytes": 312721
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_1_D830.npz",
+      "sha256": "da7806a49b8e05350d17a4aa9b8629cbc2841f4af0d43c0b24ec70f033cef04d",
+      "bytes": 295733
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_1_O830.npz",
+      "sha256": "70d50f42432c3ae0f5908d1233336f59314595cf62a4a4d026e8b92f092bad8b",
+      "bytes": 275052
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_1_P830.npz",
+      "sha256": "e7553b12809e3627c345c3b80fc40f5b3dba21fd6c685041da4ca9760903cef9",
+      "bytes": 295352
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_1_S830.npz",
+      "sha256": "b41a2e2b3a45cf642fc60d7deeaf8c14d16bc106e1eaa01c4d0eddfa56e67232",
+      "bytes": 295944
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_22_C830.npz",
+      "sha256": "15836703b0a0623d4c150346ab49356ca5aefaf5d31d4613d35fba3f5322952b",
+      "bytes": 312708
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_22_D830.npz",
+      "sha256": "54e201878a302e84887125f0a719f51a63b7712ceada295fc11b7cc901bd2338",
+      "bytes": 295251
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_22_O830.npz",
+      "sha256": "a23d9cbade7e7f01527445f8e40adce63aed16e9edf6b0223a80687d963cc15e",
+      "bytes": 275117
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_22_P830.npz",
+      "sha256": "34dc2f7ce628c36e91db0e060c8d7390b39d9ef064d5881dd211262c0d7eac09",
+      "bytes": 294566
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_22_S830.npz",
+      "sha256": "b736ef0f5313f0a7eb80d8f26a42e7b0ae6ec3bc371a6f7c6aaa6642e48801dc",
+      "bytes": 295903
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_5_C830.npz",
+      "sha256": "15927da28844f2b3e724194f024492d49c329c7f92b2c081685e4b0f878fed5a",
+      "bytes": 312576
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_5_D830.npz",
+      "sha256": "c25fb1c6509790705572e363f6a6a7c3f9e33404e429a2ec820a6072024b56f9",
+      "bytes": 296053
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_5_O830.npz",
+      "sha256": "e05dfbaff0aa2a7d787e222a7078fa495b0040bb7ebf5c16857b0340cd8a99b3",
+      "bytes": 275119
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_5_P830.npz",
+      "sha256": "9f546c79f605b026990297e38144d24c364445c2529facd426ab5da22f2c7b6e",
+      "bytes": 295364
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2015Q4_5_S830.npz",
+      "sha256": "de54c98e6cd2e926c12558457234a5f2534a0573619e9862ca903f348948ac0d",
+      "bytes": 295845
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2016_1_C830.npz",
+      "sha256": "3230a12bf7c6d7bdb4a3efc994b4a8043657375615d74aa17518bf3c4c882910",
+      "bytes": 442034
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2016_1_D830.npz",
+      "sha256": "bc420f310b92a3b8592f4ab20ea54dc22418d5e29419c5fb24dea3ed7d0227e3",
+      "bytes": 418038
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2016_1_O830.npz",
+      "sha256": "7e6200482b6f5a4a632975ac1332323ab6253dbaff08f1679f9d13f338ced53d",
+      "bytes": 388600
+    },
+    {
+      "path": "docs/plany/gibrid/deep_830/training_attempt02/full_2016_1_P830.npz",
+      "sha256": "8266c2e3d10bbb4e54e26da41965e4e5cf0376d0c0b99d6bcff54aee7642178e",
+      "bytes": 417229
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/ANALIZ.md",
+      "sha256": "7e60ab5e57bcd076589ec7fedd15a29ef03f1898ddb63a5bddc79261328afe71",
+      "bytes": 7943
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/GATES.md",
+      "sha256": "8f9379cb33c76c26e58a35d89ebc0d4581d6875fcf486e04e438efde2b348b04",
+      "bytes": 2844
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/comparison.csv",
+      "sha256": "81a068489fb85c6bf5c411e310b0134e3895d31b62d4e893efd5adf73a9ffb54",
+      "bytes": 6196
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/days.csv",
+      "sha256": "696d33a9447ca7a076815d5d4491626ba1b18e44f5236344704e82b70ebcff4d",
+      "bytes": 1054387
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/direction.csv",
+      "sha256": "8e83d3c33ad7dda7fd94b251673436b484b8b335f4b98078d2d2ae4f4d06b0ff",
+      "bytes": 3596
+    },
+    {
+      "path": "docs/plany/gibrid/deep_832/nuisance.csv",
+      "sha256": "e2a40a2822d9aec7d3a5c5425b732e2a203d7981557bb11bdb3e6386894b4d17",
+      "bytes": 873
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/decision.csv",
+      "sha256": "03fdd93547a686a08173507214b2ab72e616048992dca3b7459cccec8dc9648a",
+      "bytes": 288
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/groups.csv",
+      "sha256": "8f1f4faee431e107bd4d177e9d533f859006af0a2ecbaaf18c79c5b025e978a6",
+      "bytes": 150710
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q1_1.npz",
+      "sha256": "d316075f8a49ceee6709572e7a656025346d1069d17b9fffdff02bae90676556",
+      "bytes": 643934
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q1_22.npz",
+      "sha256": "622dcb6d2e17880a58e99e0c753d14493dad35ba05817414279e6028abdf0fa9",
+      "bytes": 640086
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q1_5.npz",
+      "sha256": "e191784a588eac35ae62ba6dec0f85405436afc58e0deb7c806f1bcbec17d332",
+      "bytes": 643166
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q2_1.npz",
+      "sha256": "c38f5bf094ae5f1fa7d3bf02aa52597d9940bd476f04932eda06775be7dc9c8d",
+      "bytes": 688502
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q2_22.npz",
+      "sha256": "421e576b367385c074e792cc8efaa08bfb48e3fc9efb4874d3f951fbd81a2f7e",
+      "bytes": 681078
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q2_5.npz",
+      "sha256": "cdac272f0b4db8d66819714f5b9a75816918698a78cdfa61473583351b9b0e45",
+      "bytes": 686817
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q3_1.npz",
+      "sha256": "30f27f06252cb80728eefffe259391e102162efeb501716a9763483b453a4b1c",
+      "bytes": 742682
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q3_22.npz",
+      "sha256": "fc3d1e929c1630279a48c8f0610d036b10abc7a41373cd8a1c5fcadbd14f6b3a",
+      "bytes": 735288
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q3_5.npz",
+      "sha256": "deba73e1e0bf2bf9d49427611032a7049991312cb57d6ff9376b64bf962393a9",
+      "bytes": 740997
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q4_1.npz",
+      "sha256": "5127f8748da2b063fd8a5bebeb74bafb5076d603fc29545f3515e56e5fb774e6",
+      "bytes": 720352
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q4_22.npz",
+      "sha256": "765d45069715e289730c606106294cf773807e38ab349741c05c5284c206b6c0",
+      "bytes": 713818
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2015Q4_5.npz",
+      "sha256": "bab75859a059900ff0a44eaa9045336d09667300ee7fb13dfdfa600ab23a65b9",
+      "bytes": 718192
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q1_1.npz",
+      "sha256": "d1b1e11f18d3dd9fd167d60bef6ea0c3fe928d4d279604245500d9d46d020a4b",
+      "bytes": 687083
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q1_22.npz",
+      "sha256": "bc0ba8a471e993aee098f385705a3ccb8567ba1a23f66e41616730890d5e4d0c",
+      "bytes": 680576
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q1_5.npz",
+      "sha256": "c46fcd9f6eab9eb339a46ef040631aadb1ff226810b73d9b582ea821f76725ed",
+      "bytes": 684741
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q2_1.npz",
+      "sha256": "d68e06d1f922b7bde09fe0a0e1839ef4a7c94479d803c70ebd18773a8ca55a13",
+      "bytes": 687449
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q2_22.npz",
+      "sha256": "e31fd8c6e506ffcee9890d9afad44102c3d9201d859f91940caa2390e19779c4",
+      "bytes": 680748
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q2_5.npz",
+      "sha256": "4ca29f00869dda76b05342e9c6bd27bd8db6fcaf3d056ffccc873ef636122e6d",
+      "bytes": 685527
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q3_1.npz",
+      "sha256": "b37cea31a6a45a2850eba0dabdf8952751e21cd9d6751c75539d3cc8d4f6efe0",
+      "bytes": 742027
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q3_22.npz",
+      "sha256": "4f9e805792fdecc3fa2acf41210ed3fb566bfb8c2d9ebd36cc821eb88526a53f",
+      "bytes": 735609
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q3_5.npz",
+      "sha256": "11d8d87da1e2abc465862fa6baa37942e8645f6170a61834298e11c0acefe2e0",
+      "bytes": 740226
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q4_1.npz",
+      "sha256": "2979dd29ddd82fc121607a12cbaef0b90523ddac7f2b884d6143815a25fde1a6",
+      "bytes": 719023
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q4_22.npz",
+      "sha256": "b74437491e81e7487452ddae73fc5433744070f698a14eed518470f040e3a1c4",
+      "bytes": 713543
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2016Q4_5.npz",
+      "sha256": "698403141baa911d0c135376645a658e338e333fc68c25d73f794a91564a1502",
+      "bytes": 717608
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q1_1.npz",
+      "sha256": "d5d51284f8ad867e70c4dc083384454d99742fe10abdcffcd01419a9dd4aa3e0",
+      "bytes": 696361
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q1_22.npz",
+      "sha256": "ee93a4adc6e1e33c81ef67deb2dd0b08c173b7601606588daa481181189ed831",
+      "bytes": 691289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q1_5.npz",
+      "sha256": "c8c32414efcc5289da8836b5f74ed2befeafb768882f492f4c604781039e6965",
+      "bytes": 694801
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q2_1.npz",
+      "sha256": "a18455f66e2c3b5d50d39214a16eab95f4d2e296d41fc5bd68adf930f6e7257d",
+      "bytes": 685793
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q2_22.npz",
+      "sha256": "71c7470a9b7e29352e097809f08301a4f7aa37b3e7f7b53803d95a1b6fbb427a",
+      "bytes": 679981
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q2_5.npz",
+      "sha256": "ff8a1dea3708bd1b1e71e13b64b504a9587788480b70061e0f1b0488f924fcee",
+      "bytes": 684178
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q3_1.npz",
+      "sha256": "d1b6d35c6f0b68a34bf6b48081569e791c4db2f2a13d3c8edd07b1505e911a65",
+      "bytes": 730427
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q3_22.npz",
+      "sha256": "2e3ba3c4fed4926d549896c0d07add57d72abc8a492c6ac96accecd064d1ed76",
+      "bytes": 724524
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q3_5.npz",
+      "sha256": "1f3ef75dd039b4d25594bf59c41a25b81292c800ab318c49411d48b958a6da22",
+      "bytes": 728776
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q4_1.npz",
+      "sha256": "f675048dbd027a8c81dc05d0f541350fa1a6447bf037c9f49a302d1955c6e651",
+      "bytes": 718322
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q4_22.npz",
+      "sha256": "e350b169e8f1f6f139a68c82bca648d3242590a52b80680ed2b40cb1401cea50",
+      "bytes": 712633
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2017Q4_5.npz",
+      "sha256": "6865ead55193b63cbee25af5653018131508b7cf830f3fc891939cdb99fe8fc2",
+      "bytes": 716052
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2018_1.npz",
+      "sha256": "875812ed1b7db3128fb84a514135552ca46d23ea8ee78bad065734f29ccf76e5",
+      "bytes": 2810398
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2018_22.npz",
+      "sha256": "ef7384dfb7307922db31b45cef6038935702034a82274b002cbffba2ceccfe95",
+      "bytes": 2805457
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_T2019_2018_5.npz",
+      "sha256": "19baea011aeaa01c2e293cb9265463875a0721c747b1ea26dc480e556b9a5478",
+      "bytes": 2809015
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q1_1.npz",
+      "sha256": "d316075f8a49ceee6709572e7a656025346d1069d17b9fffdff02bae90676556",
+      "bytes": 643934
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q1_22.npz",
+      "sha256": "622dcb6d2e17880a58e99e0c753d14493dad35ba05817414279e6028abdf0fa9",
+      "bytes": 640086
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q1_5.npz",
+      "sha256": "e191784a588eac35ae62ba6dec0f85405436afc58e0deb7c806f1bcbec17d332",
+      "bytes": 643166
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q2_1.npz",
+      "sha256": "c38f5bf094ae5f1fa7d3bf02aa52597d9940bd476f04932eda06775be7dc9c8d",
+      "bytes": 688502
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q2_22.npz",
+      "sha256": "421e576b367385c074e792cc8efaa08bfb48e3fc9efb4874d3f951fbd81a2f7e",
+      "bytes": 681078
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q2_5.npz",
+      "sha256": "cdac272f0b4db8d66819714f5b9a75816918698a78cdfa61473583351b9b0e45",
+      "bytes": 686817
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q3_1.npz",
+      "sha256": "30f27f06252cb80728eefffe259391e102162efeb501716a9763483b453a4b1c",
+      "bytes": 742682
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q3_22.npz",
+      "sha256": "fc3d1e929c1630279a48c8f0610d036b10abc7a41373cd8a1c5fcadbd14f6b3a",
+      "bytes": 735288
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q3_5.npz",
+      "sha256": "deba73e1e0bf2bf9d49427611032a7049991312cb57d6ff9376b64bf962393a9",
+      "bytes": 740997
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q4_1.npz",
+      "sha256": "5127f8748da2b063fd8a5bebeb74bafb5076d603fc29545f3515e56e5fb774e6",
+      "bytes": 720352
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q4_22.npz",
+      "sha256": "765d45069715e289730c606106294cf773807e38ab349741c05c5284c206b6c0",
+      "bytes": 713818
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2015Q4_5.npz",
+      "sha256": "bab75859a059900ff0a44eaa9045336d09667300ee7fb13dfdfa600ab23a65b9",
+      "bytes": 718192
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2016_1.npz",
+      "sha256": "8d9fde331b22786ca404c20b7cfe2a537f87d6ac94aa3274f1a0c3ba6a38afb4",
+      "bytes": 2790168
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2016_22.npz",
+      "sha256": "68f42489a2f2f001db56d198097ca4a24c12ff12e03063b30493852620d2e946",
+      "bytes": 2783115
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/issue_full_2016_5.npz",
+      "sha256": "fc3387f47f91705b1fa02e73e73db8ea32fcb92d186c20ce82b096574a522d93",
+      "bytes": 2787730
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/ledger.csv",
+      "sha256": "cdec7ba6ff607396c51fd951842757a1e3d26eacd8e7cb9096d110fb39223739",
+      "bytes": 127895
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/stream.bin",
+      "sha256": "e1f24fd1e5b48e6f04c884f887a17c73fc1a78d5b2af9f1d3055a4cd08a19641",
+      "bytes": 9241200
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training.csv",
+      "sha256": "8bd3e37930eceea169bfa4fd605f704346d82e92cbedb031f006e8b5aec079b7",
+      "bytes": 298770
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_1_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_1_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_1_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_1_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_1_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_22_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_22_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_22_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_22_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_22_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_5_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_5_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_5_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_5_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q1_5_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_1_C830.npz",
+      "sha256": "52a8a12b92933d14e8adc6de19e4a71c37a84f66f3bdf038f6c247aee47bb7af",
+      "bytes": 55699
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_1_D830.npz",
+      "sha256": "c48a0660fdbde6e616459db9db9df7cff2f0135266d920f022aa53d7872ca3e9",
+      "bytes": 52734
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_1_O830.npz",
+      "sha256": "44f6fa543043ba9ea2e29e64ebab3263218d1c76e2d0b9bbbbed080bc4eabb66",
+      "bytes": 49193
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_1_P830.npz",
+      "sha256": "f4b5376a9f7c4ed13e47591b7c3de702187b5d0e97c367b0530ee278e5bfd38c",
+      "bytes": 52740
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_1_S830.npz",
+      "sha256": "6886af9184a5aa9204f79010285b2e83cd24887c43ad4e164d1f1680ac167d6a",
+      "bytes": 52854
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_22_C830.npz",
+      "sha256": "86c4be2bb9aad2a59b0a10fc20bc528b5e6a0b27919af55bcdb3a3ea3f8dd6a8",
+      "bytes": 54901
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_22_D830.npz",
+      "sha256": "13ea574d7dc74554b736e1072f785abcc259329c3a2be9225e83a0194d28888e",
+      "bytes": 51708
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_22_O830.npz",
+      "sha256": "dcc9d78a93507f4e52c990b1642ff9a7df361f01a61ffa9eb2a438b44eeee699",
+      "bytes": 48323
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_22_P830.npz",
+      "sha256": "df8cbd0750bd9956ce0e7b362248037f9279eb76fe75358cf2462bc71d11f672",
+      "bytes": 51617
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_22_S830.npz",
+      "sha256": "0876ebb874dc75da1003cd88e170f9e7668097fee1b309a5da2f4c4f6934955b",
+      "bytes": 52011
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_5_C830.npz",
+      "sha256": "c9fdb5ca0b35218ed111fec1deb9fb694d4092abadf128e63dd8a3a1dc07f75a",
+      "bytes": 55331
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_5_D830.npz",
+      "sha256": "ab6fad53b0b25c6c522bc4fae1a293644bcfccb1f68d5c8207a3eed453dc179b",
+      "bytes": 52552
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_5_O830.npz",
+      "sha256": "ddd48dd41442f26826b0ddf5f3f290f72305d980dbbce2b3beefbcf2452db742",
+      "bytes": 48967
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_5_P830.npz",
+      "sha256": "a971cdc3a5363c8b42d1acffe0bdd46653d1c1292f0f8c385feb0cb891c611a7",
+      "bytes": 52554
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q2_5_S830.npz",
+      "sha256": "b504cbfcdb0d7cdc41834f8540711625967aa8e02cf12e5202a91626e46af68f",
+      "bytes": 52497
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_1_C830.npz",
+      "sha256": "ae76d006777c6951ecc51d7579606cac81fc3c33686ecef1f5f22519da3532b7",
+      "bytes": 178925
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_1_D830.npz",
+      "sha256": "2562fd01159bf2b2c47c89362534325c547b34692d6bbf4e07ab8c9204e66fe9",
+      "bytes": 169259
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_1_O830.npz",
+      "sha256": "cc0b90aeb04a46fa534634b348b346a4cbc5f7a60d72f5245087688ee8dee243",
+      "bytes": 157444
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_1_P830.npz",
+      "sha256": "a641be83147a1441ecd953db47801c0d1e2a9cff9bf8d2daac325ba7281844da",
+      "bytes": 169072
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_1_S830.npz",
+      "sha256": "2e5bdaa174f0057872b0928f5d06b0e06f392224ce0fe8ef815ec02eaf98c382",
+      "bytes": 169445
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_22_C830.npz",
+      "sha256": "ceffb4a15ebb1cd12675e3eeba97931fe8341db31697bbf9bb0d6bd65f8ff8c6",
+      "bytes": 177987
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_22_D830.npz",
+      "sha256": "4255885281f56a5765e136cdc608a54e7b98931993da0b9b32980e1840d67967",
+      "bytes": 167925
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_22_O830.npz",
+      "sha256": "1fa00b4b94f45523ba973a2506f2a5c4a431c1f11ddab7c3edf4999148353abe",
+      "bytes": 156477
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_22_P830.npz",
+      "sha256": "e92cf3c5e00515ce5afabf7d6658e836d04acc02225cc205fb8c3f47f69ce38b",
+      "bytes": 167578
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_22_S830.npz",
+      "sha256": "03d474e373f25f148968c59d6cf8e4923f2f3b141c1ad10d95497e00179997f8",
+      "bytes": 168466
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_5_C830.npz",
+      "sha256": "e0a7ad9e30a5d1b249957a354900cc4e926eb1ef6b16e5fd070dbf9d6a0b11ce",
+      "bytes": 178492
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_5_D830.npz",
+      "sha256": "a2df159a29c280273bad47278c69f9ec6c3b45c079fb6bf2e83cf9c8565a47ae",
+      "bytes": 169181
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_5_O830.npz",
+      "sha256": "23595ec6c888dbe02a7c548ee7f41a44d2de54f27fd1d9a8ca4aa4be949231be",
+      "bytes": 157306
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_5_P830.npz",
+      "sha256": "74aa8b4aa1844ca6027336f6253b719517f39949c2b9168b7c8351a022b2e870",
+      "bytes": 168883
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q3_5_S830.npz",
+      "sha256": "49b05f38c13d122133081281211bcfac3fd05c7acfd5465df34282ae8c870b39",
+      "bytes": 169042
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_1_C830.npz",
+      "sha256": "bf3e2d0e0a05ad012eb3dff03a019ba879d9ae6713760d938100ecac796f4c12",
+      "bytes": 312413
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_1_D830.npz",
+      "sha256": "1b056acba6c183c38956d8a67ffe3e4aec305ac7b1804a6a8f53624155aaff2b",
+      "bytes": 295459
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_1_O830.npz",
+      "sha256": "074306514fb0749098550de60fafa3e448096cae0b42556f1e3e56c031492f9a",
+      "bytes": 274779
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_1_P830.npz",
+      "sha256": "24b622e13365f6be5641c8b0dfe1e3fb4a3e2a02ef843e003318396096b4c07c",
+      "bytes": 295061
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_1_S830.npz",
+      "sha256": "0275fc15b7d5c3b2bccb3ae96de190f0368c8524250d9b8bee6589445e5a0126",
+      "bytes": 295698
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_22_C830.npz",
+      "sha256": "262ba18acbb3e45ec87f851f8dd15920dd3a63d0dba7ff3125772e80e61de7b1",
+      "bytes": 311588
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_22_D830.npz",
+      "sha256": "874e2494f6103b71f94e6b2d9f7dacb58a14a33db2e98503bb819e35544fb191",
+      "bytes": 294253
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_22_O830.npz",
+      "sha256": "94a106fbf89758ed04d440899eb6422a7e4f3ef707f59020e277bbcd893509c8",
+      "bytes": 274314
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_22_P830.npz",
+      "sha256": "f3af5a4284512ae4055f68908bbfdb94847afbb1f4554d022d32961f08a6bcf5",
+      "bytes": 293512
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_22_S830.npz",
+      "sha256": "3a3078a6c535e63e97eddf304c44ba21d2baa1f2045779b8a24881f5f845188b",
+      "bytes": 294989
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_5_C830.npz",
+      "sha256": "323c4c5568d5c5853be6eda1451e5ff8a38266f5ad8cc95ac2bb7cfe83f34840",
+      "bytes": 311966
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_5_D830.npz",
+      "sha256": "ffa22a8a190e15525cb52e0f0e686e781b3a5e1828bd8e7375024291e1f7cbe9",
+      "bytes": 295457
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_5_O830.npz",
+      "sha256": "0d2d813d04bb0e21f30a0167f917123311ed82e2c123eaa1bbff4d6d3eac62e4",
+      "bytes": 274530
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_5_P830.npz",
+      "sha256": "fdd017905ba1ba12c28b132497e029711d1ffb767c49eefc8629c6292f2ab3d0",
+      "bytes": 294686
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2015Q4_5_S830.npz",
+      "sha256": "a1ced13a3698b064aba7200e14ed9c1b80bd044fa97e29e80ee818d8958392aa",
+      "bytes": 295200
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_1_C830.npz",
+      "sha256": "fe256985554be07e528c5de17e1d55abcd6eb8900553a651abf2b4d941381b0a",
+      "bytes": 441710
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_1_D830.npz",
+      "sha256": "ca786b2d01c5d262ef16f12e245a5ad301ffb895de6f74b586dd538dc656e750",
+      "bytes": 417785
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_1_O830.npz",
+      "sha256": "52df7eb05c29fc111af0f14bfa8ac6c53d74dde5099f7d9b785f85fa014f87c6",
+      "bytes": 388343
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_1_P830.npz",
+      "sha256": "f0d0f70f801ac587245e733549c22aaa3d6b6efbffa0d60f828e63e3d0572e24",
+      "bytes": 416890
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_1_S830.npz",
+      "sha256": "a7b8f421f8bb5d4ff3816bcc0cc89ca4a214ab305576aa26f265bc7ea0b92174",
+      "bytes": 417966
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_22_C830.npz",
+      "sha256": "5d3e1abb89a1251879b9fc21d99db3e7d4f071069c43d613ee86d4eb0a43783f",
+      "bytes": 440816
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_22_D830.npz",
+      "sha256": "57a613927170b48b89a06af55688526ded9bfb49a951fbabc94ae593da2b7e93",
+      "bytes": 416392
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_22_O830.npz",
+      "sha256": "5ab77388cf8a220da4ff2afb53126756006b20bbe2169df12cbdd2bb517b4738",
+      "bytes": 387842
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_22_P830.npz",
+      "sha256": "64dc75e18d402a0afb86f5f31412f6ae955cff90eb8e05e8de521f088232c8dc",
+      "bytes": 415243
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_22_S830.npz",
+      "sha256": "c09dabceb209b0d15194156b1d37118f9becfc80e0c56ad7f8ace6946501d2c6",
+      "bytes": 417270
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_5_C830.npz",
+      "sha256": "485d8b6fe8a4c39ad2b4a36b7d8b8d74895f7bc2e31f9f97e7f06f8f69eed226",
+      "bytes": 441278
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_5_D830.npz",
+      "sha256": "d595b1da756aec8ba372c084b280e96320079715a9e1b39bc0bb733cd854d412",
+      "bytes": 417765
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_5_O830.npz",
+      "sha256": "3cfcf7f7a5e4d81725ee35f3f28f614a03f286e5a874e961cd42797d260dabb7",
+      "bytes": 388049
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_5_P830.npz",
+      "sha256": "22b54e14dfdd743e7b7c6429f429a064fb960a32fcb41b0cf21fe7246682f73c",
+      "bytes": 416517
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q1_5_S830.npz",
+      "sha256": "beae9d7be8c426643e642b7d2d9cc365a5f880f72aa0f6cc3e6054565c9f4950",
+      "bytes": 417461
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_1_C830.npz",
+      "sha256": "37c7631693119872edce04a8ed15c1537ac4c54c727a406995bb02083be075ef",
+      "bytes": 565024
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_1_D830.npz",
+      "sha256": "8e222240925ef626471025f6895e9a39a2fa58b210e11de239fb48076b65977a",
+      "bytes": 534325
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_1_O830.npz",
+      "sha256": "4870312bdf3eef2ab182629c9029349679cdd0922ba771a8db22b54857913f74",
+      "bytes": 496741
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_1_P830.npz",
+      "sha256": "5d9d6bc4c24db7b5f8c16964b48d1f870c17f65e18a27f76368de827b4bc1e5e",
+      "bytes": 533137
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_1_S830.npz",
+      "sha256": "e6c2108a5cdab0344e7bb6819ebef018b53ebf5f2186624d1f5b3ec906654955",
+      "bytes": 534595
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_22_C830.npz",
+      "sha256": "e4d19382936437f13edb88addaf9c0be8189425b07f74e9558b952dee6b87afc",
+      "bytes": 564390
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_22_D830.npz",
+      "sha256": "04e259dbc4b0bae7782547b9b26f3ca692f9c8e33e22937a9841e3605851c2b7",
+      "bytes": 532977
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_22_O830.npz",
+      "sha256": "27ab2575a0b332ae238e19ee3258e446450820436363e29eed52e323db65649f",
+      "bytes": 496107
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_22_P830.npz",
+      "sha256": "cd05732a2cf835ec8f02d13770963de7cdcec713fb7284c5fb6d57df8f47e006",
+      "bytes": 531419
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_22_S830.npz",
+      "sha256": "59e22685486fcb397baa5a13b3da386fc4d609c6cbdf0fd65eebbe99c85b8236",
+      "bytes": 533722
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_5_C830.npz",
+      "sha256": "5d3288575bed22c9264040e55f4a6ba1aecd37363fd63dbea2abec3c3ddb8b2a",
+      "bytes": 564617
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_5_D830.npz",
+      "sha256": "49b9607730ea5d6a1329c74ca9d9397de7b7e6f941cf02263cb30195baa7af06",
+      "bytes": 534438
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_5_O830.npz",
+      "sha256": "5fcfdbbf5b79cd0a8af7e4cabd5642bd50b123726af551a93d9222455cd437b7",
+      "bytes": 496526
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_5_P830.npz",
+      "sha256": "3a58fb301b2757c917211dc336ea8f536fc16a5630bb51a2f0ec08b74a33dbd1",
+      "bytes": 532905
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q2_5_S830.npz",
+      "sha256": "1a0fd4f442918fc7ea635270842f56c9307a8e2a9b4bf3e2c126561124c59cb6",
+      "bytes": 534161
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_1_C830.npz",
+      "sha256": "a04cfcad115622daec9881ebce4e9dc2583b4d03a041bf3f7b0734df712d57a6",
+      "bytes": 688184
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_1_D830.npz",
+      "sha256": "562881b91f6f01fba06037a986878c4e974376bb8f8a72a9893542837d7e31ee",
+      "bytes": 650698
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_1_O830.npz",
+      "sha256": "f86ea2d618f488e19f8f1bb9e20b7f862edcae6d11233fb6498f34348f715387",
+      "bytes": 604848
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_1_P830.npz",
+      "sha256": "7479a4dac98fd07d55623abc6b68c59fae521320eca506508ce3a54be1510e7f",
+      "bytes": 649267
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_1_S830.npz",
+      "sha256": "37ed3df29de7805bd4d5d2fa3db017f364c8455eda66c66923f61936076d351d",
+      "bytes": 651041
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_22_C830.npz",
+      "sha256": "bd250c7dceaaa7a4c4db5119ce572d031b7a057a95c22e87c58c8e1470f0b885",
+      "bytes": 687438
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_22_D830.npz",
+      "sha256": "dd0aa2c6a207eec255c7b6045081ce82fed23f9febbd3b072627b3e585dfdf9b",
+      "bytes": 649544
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_22_O830.npz",
+      "sha256": "ad2a66148e17cc215bde7eebefb3e9f80a1dc4afb5726168bfff9dacaf9e51b9",
+      "bytes": 604395
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_22_P830.npz",
+      "sha256": "045f4bddaabcea7babac13faf67a07416c49e5ae3b9d49ee318bea68cfc1f68f",
+      "bytes": 647605
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_22_S830.npz",
+      "sha256": "1cab351b43290444b2e0e014dd7a1c0b5e2d43b027af080c81832e9215a21476",
+      "bytes": 650282
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_5_C830.npz",
+      "sha256": "9fb0fce9acc28ba0bd7ccb2da7f51360da669351f13bd68f0102f8ed2ba64cd9",
+      "bytes": 687733
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_5_D830.npz",
+      "sha256": "2d396c50bca7bb4d2ae3d06c5eb6703164b1ef8b893edfe0de12543449d29f93",
+      "bytes": 650897
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_5_O830.npz",
+      "sha256": "425f7a808a1d7d89ea12d1fe454c0a9cca65d65c80177089c18fd90a292eab7b",
+      "bytes": 604737
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_5_P830.npz",
+      "sha256": "057c239f171069a023690950018561fd312380e8e1480784ffcbe7959909aa7b",
+      "bytes": 648876
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q3_5_S830.npz",
+      "sha256": "b07b610b655d8afea816196c04051612de467fbd294a1538a9a5ad860532a80a",
+      "bytes": 650696
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_1_C830.npz",
+      "sha256": "c120d372f8282a414f5114342c5773378dd52ff0ceec835d5df48ebb9704283f",
+      "bytes": 821449
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_1_D830.npz",
+      "sha256": "188d98d4b801fb1557e5dfbd7935b6f338e8b2bdd75c9911373ba09779283abb",
+      "bytes": 776711
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_1_O830.npz",
+      "sha256": "d7c7e3fddd925d02cbb9ab28099a199000b26541653bbb0e8f0d622fa505d7e0",
+      "bytes": 721901
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_1_P830.npz",
+      "sha256": "fde601a90b884e0b46421994e8c5c96f548d297feb4d45d77fa42a355325b191",
+      "bytes": 774980
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_1_S830.npz",
+      "sha256": "1fc4b62ce8cc09f707ce8570defe9bb25d07cb9aa48393571a10181b7828c6ca",
+      "bytes": 777091
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_22_C830.npz",
+      "sha256": "da4d3824fc6f27730a63592e30d54f9d2d2f1e64f7d19c422eb22e833ec73238",
+      "bytes": 820899
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_22_D830.npz",
+      "sha256": "543c566f09e4b74a0b4d93661b94ddf1c3557978b9aec85b84938027b11e91ce",
+      "bytes": 775646
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_22_O830.npz",
+      "sha256": "70a9fb863dc35c2ffae841cb212a157bc53b900a40470ba3091dec4054fb1de4",
+      "bytes": 721383
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_22_P830.npz",
+      "sha256": "1a35d373193cdf0d1a8040cf303bbf5ac4c18cc3659aaff6955f00d81f370c47",
+      "bytes": 773480
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_22_S830.npz",
+      "sha256": "16612f142302294de3f44e83b8c496fe5dcddda755ee45267bda54aa73f719c0",
+      "bytes": 776414
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_5_C830.npz",
+      "sha256": "6bd7e295943560bcb9303d15c399151a99ace272501371788536b641ba23663b",
+      "bytes": 821083
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_5_D830.npz",
+      "sha256": "ea67433e42bb3acdf3e11753415933ea44c70b06f26f065861e9d95ab9a32d06",
+      "bytes": 776989
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_5_O830.npz",
+      "sha256": "1348d7ea3b765419851fbb6b7edd299e08ab00bb9dd42447f707d54a1d7dfb04",
+      "bytes": 721752
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_5_P830.npz",
+      "sha256": "afb0061362dc23cdc54b5a19b26234920d0ebd9c3ea78c155040e9a1e6b209bf",
+      "bytes": 774657
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2016Q4_5_S830.npz",
+      "sha256": "2039604649ea3f4d462baa5046c5c11e6eebfa629d8ffcf109e243a548435d70",
+      "bytes": 776688
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_1_C830.npz",
+      "sha256": "31207401207c7576c7e04e60fedfdef664a50b03ea9c3147ec0176e4b0b7516b",
+      "bytes": 950742
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_1_D830.npz",
+      "sha256": "3e484b4aae3d0c2a5cba75d1ce60a1dce6815b64f380f30757c20ede930ab9ec",
+      "bytes": 898882
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_1_O830.npz",
+      "sha256": "006380c80ed20d87ae7f19e135b8df17aa7fe792ecc7b382c5cda8bbe4a0626e",
+      "bytes": 835342
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_1_P830.npz",
+      "sha256": "61df6cb0666ec3fb89cb4044b01bacb13bd339b3b2de2b42affdc165a3b3af31",
+      "bytes": 896976
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_1_S830.npz",
+      "sha256": "0ed1ea5eb9b57a104362244723ff0aa87e45de630019dff324b49e73e114af00",
+      "bytes": 899278
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_22_C830.npz",
+      "sha256": "565da3d071f653995ffc3b356c851331f53b3b80dd132828ed558bdf80a962c4",
+      "bytes": 950262
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_22_D830.npz",
+      "sha256": "952cf4bf45803efeddc83dddbee44b0b16ccab8aac5fda99c962030f74df1554",
+      "bytes": 898000
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_22_O830.npz",
+      "sha256": "4e81183f2748fdf5af2cbc367440a5772dc491b406bdc0b53530a6009b807104",
+      "bytes": 835005
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_22_P830.npz",
+      "sha256": "aa1e40bd0f7ed93034df22853a54af3fd50bcb1fb3403c1301ef89381d4afe38",
+      "bytes": 895372
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_22_S830.npz",
+      "sha256": "2e6dc4dde42ed029b141584355c6be2eaefd14e15106fc469998d7eb686e8dfd",
+      "bytes": 898974
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_5_C830.npz",
+      "sha256": "6a6bd6638a4c7707f54b38d6422935ec2960a548e94d0bcb7ff917bcd73a7d1d",
+      "bytes": 950335
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_5_D830.npz",
+      "sha256": "053167a166c953ad21f136e4f3aa16b1a8d94d5c1a50540c0a6469e05cc913b2",
+      "bytes": 899208
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_5_O830.npz",
+      "sha256": "feb7b66f2b6224bad7b22449f1c68d5e76f50269eb3f6ac24e84d9355a6a171a",
+      "bytes": 835232
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_5_P830.npz",
+      "sha256": "5c2a591a57a159a21676ecd67c5a1021ed3733c5f14396d653f14959a30e0a9c",
+      "bytes": 896613
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q1_5_S830.npz",
+      "sha256": "2432bc20ec7de6fc9b4773c1348a910b95f9eec24241a421294662833c73665a",
+      "bytes": 898961
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_1_C830.npz",
+      "sha256": "c9b096c23a62ba3a58f5c0263fb67285e40f401673eaa1e284518c42d80d3587",
+      "bytes": 1076132
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_1_D830.npz",
+      "sha256": "af6ad9b015a6d03800802986f136a5d56841a41fb9c301b187b72d15c075ba76",
+      "bytes": 1017419
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_1_O830.npz",
+      "sha256": "79d0cc797c0cfb9754205e3c6c5d832eb78ad756c46c9c0cbd1e57a3c509ace5",
+      "bytes": 945492
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_1_P830.npz",
+      "sha256": "73d108250e886ea5b034874e773d0e5c5e81a0c8d774c1f40bab072681c910ae",
+      "bytes": 1015340
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_1_S830.npz",
+      "sha256": "aa3850459f5f4c12dd768e6fcf4cbcc3925769f5732b131af6ea57d7fa5470c3",
+      "bytes": 1017874
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_22_C830.npz",
+      "sha256": "6e71b751849a74fcf6b65024986f7cfcfbb697b685117d1dfe853c52fdcde313",
+      "bytes": 1075615
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_22_D830.npz",
+      "sha256": "c27cbe034a39d49b82c2f743eac5010aa40087fe022430d7bbd02df63bbd7ba4",
+      "bytes": 1016496
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_22_O830.npz",
+      "sha256": "0a95af895dfe3358cf40872f1e266876d0f04a597dbc20ecd2aec477353e76a1",
+      "bytes": 945121
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_22_P830.npz",
+      "sha256": "b9128cace458690d61f585fea6a3ea38440e034c5e027b164ec657495b2d8272",
+      "bytes": 1013500
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_22_S830.npz",
+      "sha256": "0fe79cd8cb2f7508cb39c0ad33b52d4a086db8c031f9398237715b64e444ccb2",
+      "bytes": 1017284
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_5_C830.npz",
+      "sha256": "97c1a5e79972cd71cd9f21dc0448a67b2ca23237f2a89e01e3eb0debed33ddd7",
+      "bytes": 1075683
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_5_D830.npz",
+      "sha256": "e81eb0d0adbf460c6a5e21a9e9f1a1796e084bb4a5d8defca3d66f2b141d3695",
+      "bytes": 1017804
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_5_O830.npz",
+      "sha256": "a4b22c6d05b74d7606682dfaa08f9402be1634fef0e5d5ba6fadf558437eff26",
+      "bytes": 945326
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_5_P830.npz",
+      "sha256": "480a55b1c52d4ddb738b510d8129edd73160234708c737c845a409b71c360fe6",
+      "bytes": 1014921
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q2_5_S830.npz",
+      "sha256": "48773fad8a113b1b55153bef25fcba475b0d95ff603bd428cd6507519a80938a",
+      "bytes": 1017466
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_1_C830.npz",
+      "sha256": "854b1dcfcb1d00fb94d23020a3e66aa943e5349265b7baa190ada4b31cd0039c",
+      "bytes": 1199423
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_1_D830.npz",
+      "sha256": "51b344df839a1ef1626041424a44f3c2737dc382ad5aa0dc0090f25bc7161922",
+      "bytes": 1133857
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_1_O830.npz",
+      "sha256": "0ac5e77fcf9609c837308c282bf91379187258e197e43c6b9c16e7e99752b7e2",
+      "bytes": 1053743
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_1_P830.npz",
+      "sha256": "5e80457e26d61b505ba554c7da45bdcd6a91f7c3b319a057a1042d22539db06e",
+      "bytes": 1131520
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_1_S830.npz",
+      "sha256": "cd1e1428c311a44084734030c7ea95530244a8e070345c243dee5a02f710be5e",
+      "bytes": 1134355
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_22_C830.npz",
+      "sha256": "1f752aa00b0074116cd485a1e9f8fd3fe3a3dac0d95357b090f7523c806ecc89",
+      "bytes": 1198984
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_22_D830.npz",
+      "sha256": "aee50f7faa3e1209d1b36a9952a2fc57e38a832a36a137bc5ffb0cb7c7e3d755",
+      "bytes": 1133109
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_22_O830.npz",
+      "sha256": "c23ce0e1517a43869ee93ec49050069c3c35393672809a0ad28105cbb74b1d59",
+      "bytes": 1053268
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_22_P830.npz",
+      "sha256": "22dac7732c6f241307d284a78db52ec643f62509845b540c698db1edd56af531",
+      "bytes": 1129792
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_22_S830.npz",
+      "sha256": "db987f6c53b4c3a5372f2a628e2c619b1daec0a06455d21003d982b2eebb6538",
+      "bytes": 1133725
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_5_C830.npz",
+      "sha256": "a1c28172db9c39047496cc4ce92c97df4736d2f6e0ffd72c5a4d0db43e39c139",
+      "bytes": 1198991
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_5_D830.npz",
+      "sha256": "1b18ab4928efa2bcc86a61047cc02832cff074ed2ad6bd9c9aa44710e7de8db5",
+      "bytes": 1134329
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_5_O830.npz",
+      "sha256": "e76ff7f1b2f4b831c6d0ee0fc8c262ca31f81a2df5d4c1429567fe32650f34a5",
+      "bytes": 1053625
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_5_P830.npz",
+      "sha256": "75ece65c9b77cd896188c90bd99ede86367a8b82f51f2c4edfc78ee9a43fbfd7",
+      "bytes": 1131211
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q3_5_S830.npz",
+      "sha256": "166d295f7da548e8a0a866ed92f0b265c5e9488763137784dc6ca205e3569f3e",
+      "bytes": 1134001
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_1_C830.npz",
+      "sha256": "0e52dd430f233f87ec460e5cee57a7054788df0236d866155a6445959b807c10",
+      "bytes": 1330657
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_1_D830.npz",
+      "sha256": "b76d1513cfd1d14ff412af0e60e060cc21cab4382790fdab34fc98226d39a65a",
+      "bytes": 1258011
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_1_O830.npz",
+      "sha256": "b96c3d06b813f1a0e9fa277e1b0bb83390ab697cb9ff20c6a24197cd4d4c962f",
+      "bytes": 1169235
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_1_P830.npz",
+      "sha256": "8f3691831bf2813041a6e870bd5f847efd149cd07b98c2f3b057ba9a09a08802",
+      "bytes": 1255580
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_1_S830.npz",
+      "sha256": "ffb14234c6d9d5b83aa9fdd89917c3dfa4be4ad247d0fb5c40689086533f5f5a",
+      "bytes": 1258561
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_22_C830.npz",
+      "sha256": "58773bfa9dd146a94965dcc91ab1eba17b4076e6c3764a961b4515cf1171afac",
+      "bytes": 1330257
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_22_D830.npz",
+      "sha256": "8155d4e9f13d28ec14fdacdf87402e808c7b6d47156c094ef9851cb144a0dd98",
+      "bytes": 1257489
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_22_O830.npz",
+      "sha256": "bbf43decdcd624abe85159ff9f3752fa74f55a09c42112f36b2d98d40601f57b",
+      "bytes": 1168782
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_22_P830.npz",
+      "sha256": "c151adf10a63a242c3d98ec2640eec04ff1847f44cf62678b69f22c853a63e3e",
+      "bytes": 1253876
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_22_S830.npz",
+      "sha256": "5239268ef68d4a2843ff8f871ea9d6918a1bac601fdd9268442af9e6ec17aaae",
+      "bytes": 1257943
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_5_C830.npz",
+      "sha256": "23e243ef7dcbb28f14308d4b3c1b542b5876ec927633585ead9458312f574d50",
+      "bytes": 1330148
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_5_D830.npz",
+      "sha256": "798a73e57de244d79e3b14362d1922130c516d9c41c6dbbf8f4ccb0a181e8e1a",
+      "bytes": 1258473
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_5_O830.npz",
+      "sha256": "6d38f22ecd1dc3dae31d6cce9b4c74ed167f6dc928545bcace6e7b7682c80b2d",
+      "bytes": 1168951
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_5_P830.npz",
+      "sha256": "bb7e0c25ba2cc42b10b3d627fd99574e6a909a48342079073f38819124373f3e",
+      "bytes": 1255109
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2017Q4_5_S830.npz",
+      "sha256": "c487ac3c1fe9838dcb31d75e7ca1fa6a10c9cdc567b338216bfef2d82ce2a4c3",
+      "bytes": 1258144
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_1_C830.npz",
+      "sha256": "a5e4a301dbab29db115624b673a0837f9102826123b40404b781996a3a7c63b6",
+      "bytes": 1459887
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_1_D830.npz",
+      "sha256": "bb2d6fe65a1f4a6a0c79d70b62c24b452faff55e5739c9338c6ae845d52f7bfe",
+      "bytes": 1380115
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_1_O830.npz",
+      "sha256": "4bb1ad0795a297fec8540129d37c3f2f51e4e698c749b7c800cc4a1c92d60016",
+      "bytes": 1282677
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_1_P830.npz",
+      "sha256": "e432656402697924e0a1f4b0076ec2a73fe3365546f0e3ab5db15c5f74ef34dc",
+      "bytes": 1377437
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_1_S830.npz",
+      "sha256": "f034ba3448e0f2cce82e40bb7c55fdb3bc9fb9388c91457715ea1b4a7fe328d8",
+      "bytes": 1380663
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_22_C830.npz",
+      "sha256": "ba92793c178ed69c5604ee5231d2299f881dfaf067ebaaa3a20e8a8abb4f38fd",
+      "bytes": 1459532
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_22_D830.npz",
+      "sha256": "3feec64368f49ed83c031226f82377f4d117df4761972ae8508791a837ee107d",
+      "bytes": 1379875
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_22_O830.npz",
+      "sha256": "0e5213ce7943d01e5ded22e680362184018096d01003113669a6dd3150ca4cb1",
+      "bytes": 1282331
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_22_P830.npz",
+      "sha256": "3b276a3d389b2a5c8ecc96d78ca61f42a8e3885d61156475c8c20b94df9b84c3",
+      "bytes": 1375878
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_22_S830.npz",
+      "sha256": "aad99f44acf0319b35e231c7437b3dda59751b8da5a74368b7303014641a04d7",
+      "bytes": 1380230
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_5_C830.npz",
+      "sha256": "cdc406296ac852711f639c66771673c7c81f198c9d0f50b8518fce28564f3d2d",
+      "bytes": 1459456
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_5_D830.npz",
+      "sha256": "9421f8994d35b20c0b9f3e0b9b0d4cf46bb7ff03b5375603d62a35e7a1ca3e51",
+      "bytes": 1380691
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_5_O830.npz",
+      "sha256": "97171f08f7784e9235e9e2179c1845d02bed798a1e9aeea3cbb17769d4062a79",
+      "bytes": 1282631
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_5_P830.npz",
+      "sha256": "90aee60cc9522dc7342c5b42b40455d27543fa3b832d0b477b60eac6a7162469",
+      "bytes": 1377126
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/T2019_2018_5_S830.npz",
+      "sha256": "de18fa405e402ec0202a545f1fb3ad92f2224c0070bee3d8c68459f262bfa797",
+      "bytes": 1380392
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_1_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_1_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_1_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_1_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_1_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_22_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_22_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_22_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_22_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_22_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_5_C830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_5_D830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_5_O830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_5_P830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q1_5_S830.npz",
+      "sha256": "6888064f209996a85fa28ab970eebba5c5f197e64baa178932a82d7c693ea8b2",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_1_C830.npz",
+      "sha256": "52a8a12b92933d14e8adc6de19e4a71c37a84f66f3bdf038f6c247aee47bb7af",
+      "bytes": 55699
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_1_D830.npz",
+      "sha256": "c48a0660fdbde6e616459db9db9df7cff2f0135266d920f022aa53d7872ca3e9",
+      "bytes": 52734
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_1_O830.npz",
+      "sha256": "44f6fa543043ba9ea2e29e64ebab3263218d1c76e2d0b9bbbbed080bc4eabb66",
+      "bytes": 49193
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_1_P830.npz",
+      "sha256": "f4b5376a9f7c4ed13e47591b7c3de702187b5d0e97c367b0530ee278e5bfd38c",
+      "bytes": 52740
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_1_S830.npz",
+      "sha256": "6886af9184a5aa9204f79010285b2e83cd24887c43ad4e164d1f1680ac167d6a",
+      "bytes": 52854
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_22_C830.npz",
+      "sha256": "86c4be2bb9aad2a59b0a10fc20bc528b5e6a0b27919af55bcdb3a3ea3f8dd6a8",
+      "bytes": 54901
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_22_D830.npz",
+      "sha256": "13ea574d7dc74554b736e1072f785abcc259329c3a2be9225e83a0194d28888e",
+      "bytes": 51708
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_22_O830.npz",
+      "sha256": "dcc9d78a93507f4e52c990b1642ff9a7df361f01a61ffa9eb2a438b44eeee699",
+      "bytes": 48323
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_22_P830.npz",
+      "sha256": "df8cbd0750bd9956ce0e7b362248037f9279eb76fe75358cf2462bc71d11f672",
+      "bytes": 51617
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_22_S830.npz",
+      "sha256": "0876ebb874dc75da1003cd88e170f9e7668097fee1b309a5da2f4c4f6934955b",
+      "bytes": 52011
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_5_C830.npz",
+      "sha256": "c9fdb5ca0b35218ed111fec1deb9fb694d4092abadf128e63dd8a3a1dc07f75a",
+      "bytes": 55331
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_5_D830.npz",
+      "sha256": "ab6fad53b0b25c6c522bc4fae1a293644bcfccb1f68d5c8207a3eed453dc179b",
+      "bytes": 52552
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_5_O830.npz",
+      "sha256": "ddd48dd41442f26826b0ddf5f3f290f72305d980dbbce2b3beefbcf2452db742",
+      "bytes": 48967
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_5_P830.npz",
+      "sha256": "a971cdc3a5363c8b42d1acffe0bdd46653d1c1292f0f8c385feb0cb891c611a7",
+      "bytes": 52554
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q2_5_S830.npz",
+      "sha256": "b504cbfcdb0d7cdc41834f8540711625967aa8e02cf12e5202a91626e46af68f",
+      "bytes": 52497
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_1_C830.npz",
+      "sha256": "ae76d006777c6951ecc51d7579606cac81fc3c33686ecef1f5f22519da3532b7",
+      "bytes": 178925
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_1_D830.npz",
+      "sha256": "2562fd01159bf2b2c47c89362534325c547b34692d6bbf4e07ab8c9204e66fe9",
+      "bytes": 169259
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_1_O830.npz",
+      "sha256": "cc0b90aeb04a46fa534634b348b346a4cbc5f7a60d72f5245087688ee8dee243",
+      "bytes": 157444
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_1_P830.npz",
+      "sha256": "a641be83147a1441ecd953db47801c0d1e2a9cff9bf8d2daac325ba7281844da",
+      "bytes": 169072
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_1_S830.npz",
+      "sha256": "2e5bdaa174f0057872b0928f5d06b0e06f392224ce0fe8ef815ec02eaf98c382",
+      "bytes": 169445
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_22_C830.npz",
+      "sha256": "ceffb4a15ebb1cd12675e3eeba97931fe8341db31697bbf9bb0d6bd65f8ff8c6",
+      "bytes": 177987
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_22_D830.npz",
+      "sha256": "4255885281f56a5765e136cdc608a54e7b98931993da0b9b32980e1840d67967",
+      "bytes": 167925
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_22_O830.npz",
+      "sha256": "1fa00b4b94f45523ba973a2506f2a5c4a431c1f11ddab7c3edf4999148353abe",
+      "bytes": 156477
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_22_P830.npz",
+      "sha256": "e92cf3c5e00515ce5afabf7d6658e836d04acc02225cc205fb8c3f47f69ce38b",
+      "bytes": 167578
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_22_S830.npz",
+      "sha256": "03d474e373f25f148968c59d6cf8e4923f2f3b141c1ad10d95497e00179997f8",
+      "bytes": 168466
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_5_C830.npz",
+      "sha256": "e0a7ad9e30a5d1b249957a354900cc4e926eb1ef6b16e5fd070dbf9d6a0b11ce",
+      "bytes": 178492
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_5_D830.npz",
+      "sha256": "a2df159a29c280273bad47278c69f9ec6c3b45c079fb6bf2e83cf9c8565a47ae",
+      "bytes": 169181
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_5_O830.npz",
+      "sha256": "23595ec6c888dbe02a7c548ee7f41a44d2de54f27fd1d9a8ca4aa4be949231be",
+      "bytes": 157306
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_5_P830.npz",
+      "sha256": "74aa8b4aa1844ca6027336f6253b719517f39949c2b9168b7c8351a022b2e870",
+      "bytes": 168883
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q3_5_S830.npz",
+      "sha256": "49b05f38c13d122133081281211bcfac3fd05c7acfd5465df34282ae8c870b39",
+      "bytes": 169042
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_1_C830.npz",
+      "sha256": "bf3e2d0e0a05ad012eb3dff03a019ba879d9ae6713760d938100ecac796f4c12",
+      "bytes": 312413
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_1_D830.npz",
+      "sha256": "1b056acba6c183c38956d8a67ffe3e4aec305ac7b1804a6a8f53624155aaff2b",
+      "bytes": 295459
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_1_O830.npz",
+      "sha256": "074306514fb0749098550de60fafa3e448096cae0b42556f1e3e56c031492f9a",
+      "bytes": 274779
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_1_P830.npz",
+      "sha256": "24b622e13365f6be5641c8b0dfe1e3fb4a3e2a02ef843e003318396096b4c07c",
+      "bytes": 295061
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_1_S830.npz",
+      "sha256": "0275fc15b7d5c3b2bccb3ae96de190f0368c8524250d9b8bee6589445e5a0126",
+      "bytes": 295698
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_22_C830.npz",
+      "sha256": "262ba18acbb3e45ec87f851f8dd15920dd3a63d0dba7ff3125772e80e61de7b1",
+      "bytes": 311588
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_22_D830.npz",
+      "sha256": "874e2494f6103b71f94e6b2d9f7dacb58a14a33db2e98503bb819e35544fb191",
+      "bytes": 294253
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_22_O830.npz",
+      "sha256": "94a106fbf89758ed04d440899eb6422a7e4f3ef707f59020e277bbcd893509c8",
+      "bytes": 274314
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_22_P830.npz",
+      "sha256": "f3af5a4284512ae4055f68908bbfdb94847afbb1f4554d022d32961f08a6bcf5",
+      "bytes": 293512
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_22_S830.npz",
+      "sha256": "3a3078a6c535e63e97eddf304c44ba21d2baa1f2045779b8a24881f5f845188b",
+      "bytes": 294989
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_5_C830.npz",
+      "sha256": "323c4c5568d5c5853be6eda1451e5ff8a38266f5ad8cc95ac2bb7cfe83f34840",
+      "bytes": 311966
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_5_D830.npz",
+      "sha256": "ffa22a8a190e15525cb52e0f0e686e781b3a5e1828bd8e7375024291e1f7cbe9",
+      "bytes": 295457
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_5_O830.npz",
+      "sha256": "0d2d813d04bb0e21f30a0167f917123311ed82e2c123eaa1bbff4d6d3eac62e4",
+      "bytes": 274530
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_5_P830.npz",
+      "sha256": "fdd017905ba1ba12c28b132497e029711d1ffb767c49eefc8629c6292f2ab3d0",
+      "bytes": 294686
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2015Q4_5_S830.npz",
+      "sha256": "a1ced13a3698b064aba7200e14ed9c1b80bd044fa97e29e80ee818d8958392aa",
+      "bytes": 295200
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_1_C830.npz",
+      "sha256": "fe256985554be07e528c5de17e1d55abcd6eb8900553a651abf2b4d941381b0a",
+      "bytes": 441710
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_1_D830.npz",
+      "sha256": "ca786b2d01c5d262ef16f12e245a5ad301ffb895de6f74b586dd538dc656e750",
+      "bytes": 417785
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_1_O830.npz",
+      "sha256": "52df7eb05c29fc111af0f14bfa8ac6c53d74dde5099f7d9b785f85fa014f87c6",
+      "bytes": 388343
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_1_P830.npz",
+      "sha256": "f0d0f70f801ac587245e733549c22aaa3d6b6efbffa0d60f828e63e3d0572e24",
+      "bytes": 416890
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_1_S830.npz",
+      "sha256": "a7b8f421f8bb5d4ff3816bcc0cc89ca4a214ab305576aa26f265bc7ea0b92174",
+      "bytes": 417966
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_22_C830.npz",
+      "sha256": "5d3e1abb89a1251879b9fc21d99db3e7d4f071069c43d613ee86d4eb0a43783f",
+      "bytes": 440816
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_22_D830.npz",
+      "sha256": "57a613927170b48b89a06af55688526ded9bfb49a951fbabc94ae593da2b7e93",
+      "bytes": 416392
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_22_O830.npz",
+      "sha256": "5ab77388cf8a220da4ff2afb53126756006b20bbe2169df12cbdd2bb517b4738",
+      "bytes": 387842
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_22_P830.npz",
+      "sha256": "64dc75e18d402a0afb86f5f31412f6ae955cff90eb8e05e8de521f088232c8dc",
+      "bytes": 415243
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_22_S830.npz",
+      "sha256": "c09dabceb209b0d15194156b1d37118f9becfc80e0c56ad7f8ace6946501d2c6",
+      "bytes": 417270
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_5_C830.npz",
+      "sha256": "485d8b6fe8a4c39ad2b4a36b7d8b8d74895f7bc2e31f9f97e7f06f8f69eed226",
+      "bytes": 441278
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_5_D830.npz",
+      "sha256": "d595b1da756aec8ba372c084b280e96320079715a9e1b39bc0bb733cd854d412",
+      "bytes": 417765
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_5_O830.npz",
+      "sha256": "3cfcf7f7a5e4d81725ee35f3f28f614a03f286e5a874e961cd42797d260dabb7",
+      "bytes": 388049
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_5_P830.npz",
+      "sha256": "22b54e14dfdd743e7b7c6429f429a064fb960a32fcb41b0cf21fe7246682f73c",
+      "bytes": 416517
+    },
+    {
+      "path": "docs/plany/gibrid/early_830/training/full_2016_5_S830.npz",
+      "sha256": "beae9d7be8c426643e642b7d2d9cc365a5f880f72aa0f6cc3e6054565c9f4950",
+      "bytes": 417461
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/decision.csv",
+      "sha256": "f86473417e2354cd69a6355317f82b027538327ebdba75bfd132286317b2b2bf",
+      "bytes": 288
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/gate.csv",
+      "sha256": "4f832f3c7079bd1dba882f25da68c6fcef5f3bbe1e70bd0bed1a9200c5ef6186",
+      "bytes": 113
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/groups.csv",
+      "sha256": "9e4ee352b041817d7e36756e93edd077432beb6a0dca2a62b3360f3c9b1d7656",
+      "bytes": 150733
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q1_1.npz",
+      "sha256": "d7eb4f673cede2b6d26711bb1be68aba121d6225467d15a0f300405d854edfc0",
+      "bytes": 643934
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q1_22.npz",
+      "sha256": "ffec3320186514327f1d99656918afafa5745b2fcf2fd70cdf615e4c12fa0db7",
+      "bytes": 639905
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q1_5.npz",
+      "sha256": "d0802957522c4a71fb3f3ac72a360d99f4c477a725a13f8e2ba9c220edf2ff5a",
+      "bytes": 643131
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q2_1.npz",
+      "sha256": "88b995ccc93b700328291388cd699a37b0a7237576a579042dd22e69e019cc4e",
+      "bytes": 688502
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q2_22.npz",
+      "sha256": "382c398467a9db3c7728019ea7f9152e077321a0b3ecbbe05fd46b86c59eda32",
+      "bytes": 680752
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q2_5.npz",
+      "sha256": "dfb503cc7950393a46e586b04450cbd65e25b34aa818e306c1f35d91829dbbfb",
+      "bytes": 686338
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q3_1.npz",
+      "sha256": "4ca8123651a9ef597073e145f388474d76e85e6b1fe6a8d21281634658b0b2c5",
+      "bytes": 742682
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q3_22.npz",
+      "sha256": "6cf8364f9b74b7d3a52eed0112975bca7368692f9da7bdf486bcd1a0eebfcab8",
+      "bytes": 734222
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q3_5.npz",
+      "sha256": "d19e02fee4241d8aefd4368c58a8d6aa5264ae2ce9231f93b90be49941cc7330",
+      "bytes": 740046
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q4_1.npz",
+      "sha256": "f920d1e43755694f3da57a799f847a75314f77838811233cc6fa946b81fd23ef",
+      "bytes": 720352
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q4_22.npz",
+      "sha256": "dd80e05844853ef837de42ae93a8aa657c3e4df5e71c9c4ac46f4c9aadb3cdb6",
+      "bytes": 713446
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2015Q4_5.npz",
+      "sha256": "bf6fa1fde3659a9ad305ffc8ed659c3cc42fe7e553b86b4c082703e9e4871682",
+      "bytes": 717822
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q1_1.npz",
+      "sha256": "e6d6c04e1cdb84afafd8efe061e5eec53e93d2f58afa96a85164f7eed1af59d4",
+      "bytes": 687083
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q1_22.npz",
+      "sha256": "681a9bcc0da0ee9b699dc35ef8f328fc5937fe808800a4e31e403d929f2e02e1",
+      "bytes": 680894
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q1_5.npz",
+      "sha256": "97b61a66551da2efa275d5a4da5b9bdf342ac5f89f7f11faadd3cf28c772e315",
+      "bytes": 684889
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q2_1.npz",
+      "sha256": "c3e5836ebea3662abcfdd062e195930c18ee5442e8661088242721e69574b108",
+      "bytes": 687449
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q2_22.npz",
+      "sha256": "424ce2306ec66fb117184873bcb3894b977fd8472d41fcbd38734b8c77253a4f",
+      "bytes": 681083
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q2_5.npz",
+      "sha256": "ca1c1b2a6fa0a2715e72984f944f5185bb064ecd699e306c1d25b8b5ae66e8b1",
+      "bytes": 685677
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q3_1.npz",
+      "sha256": "8551d35551cbf1b726c4e68dc95b0ee0108458706543815451b61ba9c12ff7e4",
+      "bytes": 742027
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q3_22.npz",
+      "sha256": "dfd82851ec9870782d5726abcd8626f1cc1820c208a25a4a2bae13687b6ffa06",
+      "bytes": 736309
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q3_5.npz",
+      "sha256": "84bf12333d04b18ba82c24f846dd84fb2d55ded1652c348fad864dd4ebf81b15",
+      "bytes": 740906
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q4_1.npz",
+      "sha256": "4ff5c8bbd3828979f93914e837adaef84a4fbf3f4c786511b3bf5773c599aaea",
+      "bytes": 719023
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q4_22.npz",
+      "sha256": "f05c15440f79724b2ffc2a527b022f12c543546224b798939e67fca8c85f57be",
+      "bytes": 714155
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2016Q4_5.npz",
+      "sha256": "8efa6701365fbc4ceddb89ed823689d2eff128b13a68744ca73cd40f9718e4c8",
+      "bytes": 718248
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q1_1.npz",
+      "sha256": "ddf635620ec7cfc94b8af865254f9863761b90c4b1cb198f7ecd1ac25398a4db",
+      "bytes": 696361
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q1_22.npz",
+      "sha256": "e55163374e32354e3958cddedcd5a3961d6646759ce42e2349d1c32881a526de",
+      "bytes": 691681
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q1_5.npz",
+      "sha256": "4b666d352ca52a0d4e1664a24c0999d2473a03f036365f158da01cad5349a890",
+      "bytes": 695522
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q2_1.npz",
+      "sha256": "3d45370da3ffd0917d10ac09c06fad77f3b376c6e743dfe3fc99586cf20c3dfb",
+      "bytes": 685793
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q2_22.npz",
+      "sha256": "bf60975cd9760aa2c69d6987002c8a7dd5b3434411a1fd3e710ee0b558908593",
+      "bytes": 680869
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q2_5.npz",
+      "sha256": "b9cb517ef73d1ad6b3d9daa1eec1d131edfbd6cd8a4ba30f47f0aa63ed187c2b",
+      "bytes": 684882
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q3_1.npz",
+      "sha256": "ebdc3690903542b6748b514b9acac2de7276cff6f6525c293b2c5187f05ee88f",
+      "bytes": 730427
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q3_22.npz",
+      "sha256": "92c48cdf26e6d6a019bc4601780bead7a896c5d75b2e66b77b4bdc2b97ea7da1",
+      "bytes": 725358
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q3_5.npz",
+      "sha256": "5f01d413521f1bdc7faef98208cd4db679d446de8f3d8910f76cea6dc86e7f54",
+      "bytes": 729363
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q4_1.npz",
+      "sha256": "e161d8bce90c75ea55c5891f11f7291c001517a8bf954ccf4b050892a92b9eff",
+      "bytes": 718322
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q4_22.npz",
+      "sha256": "f97070eb1dcfa9dea70eec5a4a05a4cb17e4fe012c9fe76414c79662a7d76d7f",
+      "bytes": 714232
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2017Q4_5.npz",
+      "sha256": "7ebb00a8e5104372a75cb30d397b51621462e803f30a477cbcef7269c4feffff",
+      "bytes": 716656
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2018_1.npz",
+      "sha256": "6bfa586f2fa206ee365e205ce6e8d7cc5d26ed21f74b6692a27133d54eb52a8a",
+      "bytes": 2810398
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2018_22.npz",
+      "sha256": "31fb3c09196bd5647a81f2ed62882d9f5ee5efedfc737b02925775f401b1df13",
+      "bytes": 2806508
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_T2019_2018_5.npz",
+      "sha256": "4ebd2f586c04b60efed382c01067101722239e5c6cd4f413ac3a0c4f2ba72a6e",
+      "bytes": 2809474
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q1_1.npz",
+      "sha256": "d7eb4f673cede2b6d26711bb1be68aba121d6225467d15a0f300405d854edfc0",
+      "bytes": 643934
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q1_22.npz",
+      "sha256": "ffec3320186514327f1d99656918afafa5745b2fcf2fd70cdf615e4c12fa0db7",
+      "bytes": 639905
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q1_5.npz",
+      "sha256": "d0802957522c4a71fb3f3ac72a360d99f4c477a725a13f8e2ba9c220edf2ff5a",
+      "bytes": 643131
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q2_1.npz",
+      "sha256": "88b995ccc93b700328291388cd699a37b0a7237576a579042dd22e69e019cc4e",
+      "bytes": 688502
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q2_22.npz",
+      "sha256": "382c398467a9db3c7728019ea7f9152e077321a0b3ecbbe05fd46b86c59eda32",
+      "bytes": 680752
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q2_5.npz",
+      "sha256": "dfb503cc7950393a46e586b04450cbd65e25b34aa818e306c1f35d91829dbbfb",
+      "bytes": 686338
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q3_1.npz",
+      "sha256": "4ca8123651a9ef597073e145f388474d76e85e6b1fe6a8d21281634658b0b2c5",
+      "bytes": 742682
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q3_22.npz",
+      "sha256": "6cf8364f9b74b7d3a52eed0112975bca7368692f9da7bdf486bcd1a0eebfcab8",
+      "bytes": 734222
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q3_5.npz",
+      "sha256": "d19e02fee4241d8aefd4368c58a8d6aa5264ae2ce9231f93b90be49941cc7330",
+      "bytes": 740046
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q4_1.npz",
+      "sha256": "f920d1e43755694f3da57a799f847a75314f77838811233cc6fa946b81fd23ef",
+      "bytes": 720352
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q4_22.npz",
+      "sha256": "dd80e05844853ef837de42ae93a8aa657c3e4df5e71c9c4ac46f4c9aadb3cdb6",
+      "bytes": 713446
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2015Q4_5.npz",
+      "sha256": "bf6fa1fde3659a9ad305ffc8ed659c3cc42fe7e553b86b4c082703e9e4871682",
+      "bytes": 717822
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2016_1.npz",
+      "sha256": "fe3e0820aed59562a50a48e5c3455b7637d2db45b8be1fd9ef2a70f15f8d20f8",
+      "bytes": 2790168
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2016_22.npz",
+      "sha256": "666bad787941a4b485f570a6e154e79316c3cf0cab1985a4cccac9da3e128f55",
+      "bytes": 2783240
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/issue_full_2016_5.npz",
+      "sha256": "28535ea4b98fe1d4a525ba3773059bbbed9096ea1249da834898f51b223d4a04",
+      "bytes": 2787811
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/ledger.csv",
+      "sha256": "c6caed3b7c605996e48181f89c4d6f8c4c42d81f12eb478c449e201ca683d36a",
+      "bytes": 127873
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/readiness.csv",
+      "sha256": "b6d1b9c8e8003e47b60a5781b50ca2c3466f0fb2a82ef215da6600f3f4a3c6c5",
+      "bytes": 1524
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/stream.bin",
+      "sha256": "337962203614fc28abd73d6d65c5099dc9c688ba0a586c81bfad9d9a688f4aec",
+      "bytes": 9241200
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training.csv",
+      "sha256": "9df1232057262e5a5fa393aa8cbf876ee8799a978241043a2ed96dc3eb1defc1",
+      "bytes": 299137
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_1_C832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_1_D832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_1_O832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_1_P832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_1_S832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_22_C832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_22_D832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_22_O832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_22_P832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_22_S832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_5_C832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_5_D832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_5_O832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_5_P832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q1_5_S832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_1_C832.npz",
+      "sha256": "9414dd11287e538b21e032d93fa5e345123f64a6744dfa163c5880921abcadcb",
+      "bytes": 63178
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_1_D832.npz",
+      "sha256": "957201ece7b9a571fcd13db5717abf41341cb7ded0c510fc86bc575cc720ff46",
+      "bytes": 60213
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_1_O832.npz",
+      "sha256": "8d8afedabf8afc4558a6d977cd23a75233a517c759efe4b1725f1c63d83f6ab3",
+      "bytes": 56672
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_1_P832.npz",
+      "sha256": "c679197df3e22654097d69811c1123e929d09af04eec4e2b1e75cd11f45cda4e",
+      "bytes": 60219
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_1_S832.npz",
+      "sha256": "e2fd95ec53218adc896c28f736962abf81b1747078d44401d8f65423adf59739",
+      "bytes": 60333
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_22_C832.npz",
+      "sha256": "13792d1a21126eeb1cb9b1cae465eedeba4165902c483d17bfd0428c21dda370",
+      "bytes": 62204
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_22_D832.npz",
+      "sha256": "93de09da68cd2912d9344d434b350f1122399347bf032a4b4e835b3796054042",
+      "bytes": 59149
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_22_O832.npz",
+      "sha256": "6ec44c74d36c0d68047c482fd7949aa66c6a0ad9d89789bb133f7e246b7c43d0",
+      "bytes": 55948
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_22_P832.npz",
+      "sha256": "51ccb825acf3eafcdf1d61d6c447086a83e8774a6c7bc89fcb82dda2ab1b7d28",
+      "bytes": 59048
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_22_S832.npz",
+      "sha256": "310c35daeeb8af5d58e7fd4eadbd8187b20b80ff34bc90b708b3bf41f31e7140",
+      "bytes": 59403
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_5_C832.npz",
+      "sha256": "5c3fce3255921dc9d9bbfd7f14361272d80c74c7c1c7306ccfd907d3c2f6d4ac",
+      "bytes": 62747
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_5_D832.npz",
+      "sha256": "80ff85cac0b67c18e2f56d269219003a522e59940f47ae9efabfc3027f856d9c",
+      "bytes": 59943
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_5_O832.npz",
+      "sha256": "c01cc0c3e24a4e643a2c7fdc5a7a261ee73f477936633d04d9f71077ce23f5fc",
+      "bytes": 56381
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_5_P832.npz",
+      "sha256": "37356960ec3cab5570235ae79291f369ffdb6b926928af5938d5524a114b3160",
+      "bytes": 59956
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q2_5_S832.npz",
+      "sha256": "338024840dcc0c184275feea277164a25773f021bed5d0ae68e93def40435a0e",
+      "bytes": 59904
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_1_C832.npz",
+      "sha256": "843c07a045657835703d958719690915352fba360130a4ccedf70406764e8f0f",
+      "bytes": 202050
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_1_D832.npz",
+      "sha256": "b26c9689460cf36caac3755da8dd49f1706a877e65306affa8a0805a601b350d",
+      "bytes": 192384
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_1_O832.npz",
+      "sha256": "d997ec14f06fd08952ed835f1bb736e4b4548b1c5d83953818601e67e5360f40",
+      "bytes": 180569
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_1_P832.npz",
+      "sha256": "45e3fb8f0342421287e1e89e7e126cfb9480ae432c3ddfb7646653fc7063298d",
+      "bytes": 192197
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_1_S832.npz",
+      "sha256": "7f750a3daafe34f7a42294656eb8f4de809f31b12e3e5a62191e86a4db1508fa",
+      "bytes": 192570
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_22_C832.npz",
+      "sha256": "683a486a81836c5738c1e432112fe23a8b7a34bce4051a6cced32454d3b25bfa",
+      "bytes": 200889
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_22_D832.npz",
+      "sha256": "754bcd30f480a6ffeb7cc24e0ca8ecece6db2f33010f5d1d6a9e00b85a32cbbd",
+      "bytes": 190880
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_22_O832.npz",
+      "sha256": "3a378c5d6dafcef775bc65ffdcfd541e3c857cc07d7f9a27ffdcc5317680e60e",
+      "bytes": 179467
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_22_P832.npz",
+      "sha256": "9bfc676a4693726226944e520a6451538cfd90f541c7b64e2180e02924ac1607",
+      "bytes": 190425
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_22_S832.npz",
+      "sha256": "42f8665d8e83146be4079a89ce5b5654360893741d56386deca2a429d95a13f3",
+      "bytes": 191321
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_5_C832.npz",
+      "sha256": "e053e615d2dfceee1049d13dc261c93c54563d87b6820820544e99e8bc93f533",
+      "bytes": 201406
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_5_D832.npz",
+      "sha256": "e13b2076dd29d1dcda7c180ea3d8248d18ed80539d1abe1d104d8854b269bb6c",
+      "bytes": 192080
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_5_O832.npz",
+      "sha256": "81119f6ee4be4b0caf0fc551b5c11baa59d5ca2e471cdee92e524b12afee7cc0",
+      "bytes": 180264
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_5_P832.npz",
+      "sha256": "14274e8aa8813ef0a26d83336ad0763b5f86845648155e7aa871012eff42af2d",
+      "bytes": 191800
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q3_5_S832.npz",
+      "sha256": "70bf36ccffec24e14291fbd417923e90e940091ea508146027135754dd9c2a54",
+      "bytes": 191977
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_1_C832.npz",
+      "sha256": "0c093e5f5ddad685c96cb139e05e03d0e814c62e5d285bfe297ea7f574ad9c5b",
+      "bytes": 352588
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_1_D832.npz",
+      "sha256": "c9268792453e2933e7498ad5f7b0fe5e2893f969d73003cb2a7a0e73873d2208",
+      "bytes": 335634
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_1_O832.npz",
+      "sha256": "64652bc85b000723d3b152e3081afdacc2e9dc742ab2b760471095e32cbdbd00",
+      "bytes": 314954
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_1_P832.npz",
+      "sha256": "ab4a60852180671f692c02f727370be5b0c5e36711052198f139c18954d4cac3",
+      "bytes": 335236
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_1_S832.npz",
+      "sha256": "aa85cd0598aa52e3518a3f729f4108d5ab03fc8978cb0490cc56234babe81030",
+      "bytes": 335873
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_22_C832.npz",
+      "sha256": "9e489e8f4314b7e03c2033fdc04304114487b9e0f8dc43386412fd71313832f4",
+      "bytes": 351623
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_22_D832.npz",
+      "sha256": "66cfe2e9d1113a82b2dd4926b157cc7d39a6fcce7264ba30317e88b989fb3487",
+      "bytes": 334367
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_22_O832.npz",
+      "sha256": "b3c436fffcd08205461a8971aa2fa7bdf8d20e8e7a36577214cd58dee3176f9a",
+      "bytes": 314416
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_22_P832.npz",
+      "sha256": "1a7c59324bb7909b32d681b04bacc8a2e0b2219f4ffb03fa7dab41ffdc539822",
+      "bytes": 333462
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_22_S832.npz",
+      "sha256": "621ec4e521fd48770d7fdf26c083295a8ede24146c3250c2c011f0ead61f330f",
+      "bytes": 335004
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_5_C832.npz",
+      "sha256": "f5c460cfd8a1be1def1b80511f3e58970cec7baadc820a16a5833d327b3a9d8c",
+      "bytes": 351979
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_5_D832.npz",
+      "sha256": "a5ae34f814738b92062591e16093a4b31b70b2e6f15f98317274f6ac3daba955",
+      "bytes": 335527
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_5_O832.npz",
+      "sha256": "b78053bae6e5baf899c9b03bf69331c8912186e43c440d709c568a97a4b06e6c",
+      "bytes": 314682
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_5_P832.npz",
+      "sha256": "4756fc030bb9e1bc7fbe8b003159a9222d16ea5a9a514d55b0ff00f13d132d4e",
+      "bytes": 334752
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2015Q4_5_S832.npz",
+      "sha256": "2a6713665ce03a3969d22b84e85dfe7c110125e520ff6210009d2899187d2ed5",
+      "bytes": 335315
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_1_C832.npz",
+      "sha256": "a94c80a46317fae54ddfb6e0b1cef14c81c9fd373e76e69b51ecef4ec20c2798",
+      "bytes": 498273
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_1_D832.npz",
+      "sha256": "009b05c15facf98599e06c4d7053bc4abe2065bd8ce5ce05ec63f0a116cf7fd4",
+      "bytes": 474348
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_1_O832.npz",
+      "sha256": "21c6197ab138e20df0a84c0a1c511f94a76499d36d17e78a0386ed6f70495bc7",
+      "bytes": 444906
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_1_P832.npz",
+      "sha256": "2bce63a7a2ccec507ebe42505d41626d6cf749f5cdbbb9817b8ba9de6e66edd0",
+      "bytes": 473453
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_1_S832.npz",
+      "sha256": "9f8f0840cdf51b4fd8d823a32929859fafcc0155b504f52ed712a50ea857d350",
+      "bytes": 474529
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_22_C832.npz",
+      "sha256": "0f510d6b45425f6d5fe0e1ab0f95eed33337499d7a6fb5969de43b91d948cc08",
+      "bytes": 497423
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_22_D832.npz",
+      "sha256": "ac502b6dfe9ce7efd3c1eab67e08bc5959e914e01746ee15e67c8dca2120491d",
+      "bytes": 472974
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_22_O832.npz",
+      "sha256": "cd0f1b80061d560932b31385e0cd9ca59a3ab932fa028095b3195ea844eb077d",
+      "bytes": 444527
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_22_P832.npz",
+      "sha256": "5656b9eac585376ca37ab2f66a6ec25c676649a714ab323703d0e5e0f56cdf2f",
+      "bytes": 471647
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_22_S832.npz",
+      "sha256": "6207a03ed07584ec36640bff1ca820b1baed74f799985b62a0bc88c1ab27211b",
+      "bytes": 473920
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_5_C832.npz",
+      "sha256": "efe21e3bd6cda353066e4bbff511a7d1365887af5f55b56b7c3d1e2eb1350c27",
+      "bytes": 497810
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_5_D832.npz",
+      "sha256": "199c06ece94549d7f7dbfbb9b03ca34675c97bc0068dce048fcd4f4ad1290b2b",
+      "bytes": 474282
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_5_O832.npz",
+      "sha256": "0a00ffe0a57851c5ce447a1bf9eaf6a11ecfd7f06fbc771302ba4415b6477856",
+      "bytes": 444678
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_5_P832.npz",
+      "sha256": "aa4e0621b3dca649c115f7006c480bc201038a7bfc67b02dca30adf49491c3be",
+      "bytes": 473041
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q1_5_S832.npz",
+      "sha256": "bbabf320cfa6aed60c33c3bbe26fe6f22db197b2afba264546c73d77493ac924",
+      "bytes": 474064
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_1_C832.npz",
+      "sha256": "61552bdcd0fb97da72ff7ef4db63e0e6a6885e8197b7be01329bf55b297003e4",
+      "bytes": 637319
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_1_D832.npz",
+      "sha256": "4ee835f4e6a3a6648eacee6f76c4df3a9bca8faf43260f259e3a02e42f794fd2",
+      "bytes": 606620
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_1_O832.npz",
+      "sha256": "55946769d4072c2c92f3939fb1b63e12ce68016b40cd236dd2370aca0692fe00",
+      "bytes": 569036
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_1_P832.npz",
+      "sha256": "32b865b8b4248c4ec0c3492590b5bb64beda34d31f436058c2b6548523c5d20a",
+      "bytes": 605432
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_1_S832.npz",
+      "sha256": "a94619589d56de32bfe6c15fac458eac3e41dfbdf64b18bb0e7e125c2bcce1a5",
+      "bytes": 606890
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_22_C832.npz",
+      "sha256": "fd2046487de82f89d95f1441861fca9cffdc6a6e097a5bc61a6a541405dd4d6d",
+      "bytes": 636591
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_22_D832.npz",
+      "sha256": "2a3f7b1ed5a2547ff531297b29916e75b57655e1bfe868692615fa53b28d41a1",
+      "bytes": 605365
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_22_O832.npz",
+      "sha256": "2b69e93701e907c605515629c69e14b0c6e0b9a67e297539de6b725d781aa94a",
+      "bytes": 568540
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_22_P832.npz",
+      "sha256": "b1a0120edd3a626e6a836b97a70c8cc8f3902d26771c9d744256dc3a662b2489",
+      "bytes": 603542
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_22_S832.npz",
+      "sha256": "859f4cf9ab1cdbdafb0e6ce4207e0af48792a4209dd9135ad9b9109f06a281d9",
+      "bytes": 606185
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_5_C832.npz",
+      "sha256": "d2c186bd3690903a34669ba4ba1bc48d56462c8936e38d6e74c40104add2c72d",
+      "bytes": 636903
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_5_D832.npz",
+      "sha256": "2d58087c3a95874791b22934cf6b5a58fab64bc0a5ad5cbf3cf0aee1697943a3",
+      "bytes": 606792
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_5_O832.npz",
+      "sha256": "0131c421b0123676b599318232723b2d115f61ba0b36c3defb88d949fdf35487",
+      "bytes": 568915
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_5_P832.npz",
+      "sha256": "59539ba3a061c2f22f16f0f21f5567d06f685b4ba9e4f43893f5cf6bac62fdf9",
+      "bytes": 605044
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q2_5_S832.npz",
+      "sha256": "79a307875a3e8d6ae42cbf8026e94b74b7d2e54ad9d67edc51838dabc9b74335",
+      "bytes": 606531
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_1_C832.npz",
+      "sha256": "35a4482513d69801124960ba07e63c4694b8fd70d6c8a19f9401a690394e929a",
+      "bytes": 776100
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_1_D832.npz",
+      "sha256": "276582e07d14268845f7b22d16e7fb0a805f5551e0ef2a492bdbad32bb0f6005",
+      "bytes": 738614
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_1_O832.npz",
+      "sha256": "475d486c9b8450309b875ef8105f61ba1501bf16b75714099b9af2bc42820138",
+      "bytes": 692764
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_1_P832.npz",
+      "sha256": "c0821856c5937f7980245c39be66002786f8c23c704bed5f521a0710099710b7",
+      "bytes": 737183
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_1_S832.npz",
+      "sha256": "04a83a30948b903d1a1121a07e1a67fcd15a8f396be0083330cb4be71a0870d9",
+      "bytes": 738957
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_22_C832.npz",
+      "sha256": "07454f86a3e1651f782e05c1a5780d1dd88e2441977e55697ce4cdd8817f2ead",
+      "bytes": 775437
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_22_D832.npz",
+      "sha256": "89de98ddf6d0dd564615905af328fb054da4e3d46f321ed9b01bbc305f887cb1",
+      "bytes": 737510
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_22_O832.npz",
+      "sha256": "0c9c9af9e40a7c2ac9ef83a745e34fda126fe6c8345e4ed51711ccd493182d10",
+      "bytes": 692486
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_22_P832.npz",
+      "sha256": "16960a2e1d27f81b260a01552b1b2dba7442f931f1e73b9bba057f99e74a5c25",
+      "bytes": 735391
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_22_S832.npz",
+      "sha256": "c40ba0905bca5d172dd2a759ec259953b8b4c8c63e960623ca5cd10a64b50b1b",
+      "bytes": 738453
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_5_C832.npz",
+      "sha256": "1677485b1f9c9fd1a2f6bfb76e4b0b60cd2ab7e499c7866fd4484057ecb0e564",
+      "bytes": 775783
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_5_D832.npz",
+      "sha256": "7b5090e5de3f957fef4f3a8bc64834bd47961be493fc1223ba07d2d5d411486e",
+      "bytes": 738887
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_5_O832.npz",
+      "sha256": "e0653f96439c3ace17683f687a30894c9b5d6f7582cfd2e66048581c3de49709",
+      "bytes": 692776
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_5_P832.npz",
+      "sha256": "d76bd436c61d7d8d23ba26cfc311b292a81ace3a7134019dc192da1f35b3006c",
+      "bytes": 736770
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q3_5_S832.npz",
+      "sha256": "648ccca3c04d7f2a08e43c140a17a68373be3b6ef312f0ee9e464cc28c02b96b",
+      "bytes": 738783
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_1_C832.npz",
+      "sha256": "4ca0869fc640b28d54f0df73804ab8d1b81922889517b3f1eb9025e680a218cc",
+      "bytes": 926385
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_1_D832.npz",
+      "sha256": "528255dab0e01719746121251aad3cc1f4822b048e15c27e12a439b5c2fffc8d",
+      "bytes": 881647
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_1_O832.npz",
+      "sha256": "9580b19cc2792631fa624862bb6497d0108c88712d8888bcf2a4cbfc5d53f326",
+      "bytes": 826837
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_1_P832.npz",
+      "sha256": "cd6d5f3c31274b3651c4ec2f56d1481d61f80ffc8a438c97f27d0eadcc8a5236",
+      "bytes": 879916
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_1_S832.npz",
+      "sha256": "c763e81344b9291cd35ec4c49fb7b8a8631215508826c84b61371763287c83ab",
+      "bytes": 882027
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_22_C832.npz",
+      "sha256": "bc162af6d979b2144250245858155399b3d7eeceec0ca52a44d13e14a0775f77",
+      "bytes": 925950
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_22_D832.npz",
+      "sha256": "64dd1756c651cc894c2d9efc790f36b5fd3be80108c8ec5718be44f15a106c45",
+      "bytes": 880629
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_22_O832.npz",
+      "sha256": "a2c0f184239a7ada8bca515ad257dcd5dcd62d0be91c15905a91753a19689523",
+      "bytes": 826462
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_22_P832.npz",
+      "sha256": "aeb4bfcae89136e85114a2e2e06dffe029a1ab9332f64d50cb54b7f2c55ed015",
+      "bytes": 878155
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_22_S832.npz",
+      "sha256": "d62fe80f20431c67edc6c96aef0aa96861cd95cea0b8968d6985fdd9fc48ec9a",
+      "bytes": 881439
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_5_C832.npz",
+      "sha256": "2d81ba7539565d9043734cfa0bdc0278ed28b03766c7b9fb4480eeec38866062",
+      "bytes": 926116
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_5_D832.npz",
+      "sha256": "f23a5d6c826ec7babe3eeac2652a363896087f17915aafde02cd9108e554540d",
+      "bytes": 881991
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_5_O832.npz",
+      "sha256": "acc87431ea8f78de70b75b0f44e1326607580da9fe05233b7a4c1517f0139948",
+      "bytes": 826796
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_5_P832.npz",
+      "sha256": "9e64dda3b41efa17c33dba2c294b096fc54b8c42fcc83409250fe0b996407169",
+      "bytes": 879593
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2016Q4_5_S832.npz",
+      "sha256": "893c9772f1961f79f626e90725ddbbec996039147a87a415bf7ffa212c134574",
+      "bytes": 881816
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_1_C832.npz",
+      "sha256": "197c5d454e091cd360e08b32fa63fed62893a8ce143a2c6e68ccadabd77681ea",
+      "bytes": 1072120
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_1_D832.npz",
+      "sha256": "e8296f61204d1925cc7ce13297105993cc5ebe369cf4ca3a96cf3d327347381e",
+      "bytes": 1020260
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_1_O832.npz",
+      "sha256": "cc25a4ed0567cbdb9ff652d1ee537ff2a5a65717672bcaa600ce7a855f432400",
+      "bytes": 956720
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_1_P832.npz",
+      "sha256": "b77130af4499def35848fe4a55130458d3ece9913f9e27fb50884168a337f71f",
+      "bytes": 1018354
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_1_S832.npz",
+      "sha256": "9dede11449e10426e3e9e2baa7c375fbe3a4073505ecc5cc009e38b076a49ba6",
+      "bytes": 1020656
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_22_C832.npz",
+      "sha256": "445e879b729397232269802e721fcdde0bda7ce2099d5de39eff8f760998f854",
+      "bytes": 1071759
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_22_D832.npz",
+      "sha256": "4420391fe2000f1381d1383d4f232d27a45e117c8f4d3714362baada5b31e98f",
+      "bytes": 1019443
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_22_O832.npz",
+      "sha256": "6b5eb4c4495974aded3f94fd72298977fde3e0e3bb8f00fb7c3579b25cb15a90",
+      "bytes": 956431
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_22_P832.npz",
+      "sha256": "0d014fa61fa3642e1dab6af4d00d6c998008947a9747214706a4f75ecd1fcb7c",
+      "bytes": 1016640
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_22_S832.npz",
+      "sha256": "a1c288cf6fe9da2f841f9480f3d2ac63460fa0f2a976b968f012a7e3abd02d04",
+      "bytes": 1020290
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_5_C832.npz",
+      "sha256": "3999bd8117b7ae93afb044659656749da85e36020f4d8aeeb4b43f71f94ab45c",
+      "bytes": 1071788
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_5_D832.npz",
+      "sha256": "9e86255e5e4cdf961141f642e70a62c9be1b5cd83293a5e49cdd931b32418345",
+      "bytes": 1020738
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_5_O832.npz",
+      "sha256": "a5155e4a885d420f95c76cbf6ea454a00ead516521cab5a2fddd3736ac86c210",
+      "bytes": 956713
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_5_P832.npz",
+      "sha256": "be1741255d544e4465bb9aacd6eae729f24fc9742075387215f55c2ccb602486",
+      "bytes": 1018053
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q1_5_S832.npz",
+      "sha256": "95b44964d6108b198df290eae473d992c04d2b08edf70fc0378a7448f80ee005",
+      "bytes": 1020471
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_1_C832.npz",
+      "sha256": "5cca77599613ccec9b7fa12616c40fd5e7f1f0b54d99e9514c96ed82345dc119",
+      "bytes": 1213507
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_1_D832.npz",
+      "sha256": "a889eb78a914f08eeadaf0861e22d158b0d341638fcc7b350797e1465ffc5ea1",
+      "bytes": 1154794
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_1_O832.npz",
+      "sha256": "7c2299b26941c221563a2f8d598bbdcfc232a84857e527ec68894a9a70457b9f",
+      "bytes": 1082867
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_1_P832.npz",
+      "sha256": "d54df6b299c9319e67ba64271b1e5799970dc61524e992e5a02c503e25e91164",
+      "bytes": 1152715
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_1_S832.npz",
+      "sha256": "390f8a029a3c9ea554b0b395428dc51c253764b978a29f2abf596faa7a896235",
+      "bytes": 1155249
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_22_C832.npz",
+      "sha256": "322d175bca8a92e344d552f43c0f176ba81c3c123811e9241bd100d4ab97b066",
+      "bytes": 1213031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_22_D832.npz",
+      "sha256": "b637872ba0c2adc03b82e5942ec27794fdedcc6ea685f17eb282d724827fb8df",
+      "bytes": 1153965
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_22_O832.npz",
+      "sha256": "398f6d439d3fa1bfa719e114895aaa15cf666bbc45db2c84822b99a8e8e68c06",
+      "bytes": 1082617
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_22_P832.npz",
+      "sha256": "da4daf994abd45260314d67596ade386ed685b47467e45238742670ed0458dc8",
+      "bytes": 1150841
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_22_S832.npz",
+      "sha256": "1bde08e9b29f0f7625f65d87d9091bbc02cd97ba42ab02b3300025dc31f8f04a",
+      "bytes": 1154780
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_5_C832.npz",
+      "sha256": "cff3790aef0e0310d3d90c23e39accc0475583395ed8fa08f4172492c0522701",
+      "bytes": 1213157
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_5_D832.npz",
+      "sha256": "4d39e713969cee2effa49394e2e9e1db00a4b3d2a5afa17db0a6f370132e0e67",
+      "bytes": 1155318
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_5_O832.npz",
+      "sha256": "bbb6f215e6f35bee7b924a32552da31a29df9dca504ef5fb356ef5e682ed56e6",
+      "bytes": 1082792
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_5_P832.npz",
+      "sha256": "b31fc3f5a44eb106aece4b2d2999b19c076bb5e84cae7a3aebc315b9f8ff140d",
+      "bytes": 1152447
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q2_5_S832.npz",
+      "sha256": "c5322225aeef5c0a9eaac14dbc4a2e9d0db1d4645b320a4ab82cb375411a18c7",
+      "bytes": 1154962
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_1_C832.npz",
+      "sha256": "8e716aca51208688afe3df4ae637faedc3acb78c62d0b6f113d2d3a46e1068c4",
+      "bytes": 1352464
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_1_D832.npz",
+      "sha256": "1e5b140d1c237a957f81584f5069f44113207fbb0742a617853df020516c31df",
+      "bytes": 1286898
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_1_O832.npz",
+      "sha256": "12bfba0079dda865e9cfc72c60ce5ed9ed863b22d0967fafca6726a2c9c6c659",
+      "bytes": 1206784
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_1_P832.npz",
+      "sha256": "71cabc2804261759ace2fd3ab833caed75e2eac35016ea3310d4f245d8ea1047",
+      "bytes": 1284561
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_1_S832.npz",
+      "sha256": "927b8ce8ae1856e91de1dda162f204989146295f33f0a10365446bf02afd1735",
+      "bytes": 1287396
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_22_C832.npz",
+      "sha256": "2ec881288b698e1957dc90e018895023d2a86cf5dccd86c41022975369523d65",
+      "bytes": 1352021
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_22_D832.npz",
+      "sha256": "686c64788f5ca08f0ffb6f32c7e928f51909012ccd9f9ffd25ed36fcdbe1daf3",
+      "bytes": 1286228
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_22_O832.npz",
+      "sha256": "310acfe363daa68edda9170b51290764de2d4c85d80500ae94e5bfd11d58a394",
+      "bytes": 1206467
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_22_P832.npz",
+      "sha256": "9c43066b7db649d565520b009b2ec765ccdd584afc8f41740adb5cb08f18edce",
+      "bytes": 1282841
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_22_S832.npz",
+      "sha256": "83dc650ba26a4a90f13367efdd7c20e7c0978018f9ab299e879f919fd5cdc600",
+      "bytes": 1286942
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_5_C832.npz",
+      "sha256": "e21b4a440b0cd3c62769ccfc74af077ad5fe4c70c40975fcce27066b7e2eecae",
+      "bytes": 1352030
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_5_D832.npz",
+      "sha256": "c3ae522b867cdd5b973c12dda702d8885c2615a980d69e486f8e7986dfb33edd",
+      "bytes": 1287457
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_5_O832.npz",
+      "sha256": "69c08883128d2844f1bea35d666c9ecaa23d17135d16d92d882536da59404b2e",
+      "bytes": 1206769
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_5_P832.npz",
+      "sha256": "2d2bd375e81a99cb3cdf67264ef65d7b97bc8119307e196dcae4ab3f3b2fe3e6",
+      "bytes": 1284342
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q3_5_S832.npz",
+      "sha256": "5a70e12db7b18c1db9a88109f560e34bdebbbd048360ef5d951c5e69017cfca4",
+      "bytes": 1287095
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_1_C832.npz",
+      "sha256": "0e8ff7309875dfcab1127c43149c81d5e96aa7bbf67efda33fffaa20767e890c",
+      "bytes": 1500479
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_1_D832.npz",
+      "sha256": "de1e41dda38bef82aca9932f6f362d2626bb538752972d50c8356eed8b922e93",
+      "bytes": 1427833
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_1_O832.npz",
+      "sha256": "aa75ba1396db012f61eab8b1c01fbe8cc87a56b246d0139ce53619d09f968c8d",
+      "bytes": 1339057
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_1_P832.npz",
+      "sha256": "ad252d41f81107decd0e136e556afa598aa3297fe759a1b45af1878a3427ebcd",
+      "bytes": 1425402
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_1_S832.npz",
+      "sha256": "0d4a411d6aa897240e99da1c40cab61c351e1becaf9b551900c95a7513cc3dd0",
+      "bytes": 1428383
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_22_C832.npz",
+      "sha256": "7bc62ef77353988297e4ba2b29360ca6a2c0eb5acde40f2f14805fcb21f5f9a5",
+      "bytes": 1500142
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_22_D832.npz",
+      "sha256": "f1e0ce089837dccda04cd87d5029efe64edf46995c409dd31d164ec0e5862c08",
+      "bytes": 1427431
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_22_O832.npz",
+      "sha256": "94c848063a147ccc1c0b3b6b30b598d730659fac81274db391c38cad280af62f",
+      "bytes": 1338809
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_22_P832.npz",
+      "sha256": "7bb8431c3c78940a445999448dbba26eb50440bb87d0cd99ce1c8643b79d4343",
+      "bytes": 1423844
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_22_S832.npz",
+      "sha256": "b53058674b66c5e4ef4f527028a38db4a0da78b41973e71db457d2d3d9fe9d49",
+      "bytes": 1428150
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_5_C832.npz",
+      "sha256": "f959b74e39507b15f0f514781533d551d068169828ed875d55af92c180bfa830",
+      "bytes": 1499952
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_5_D832.npz",
+      "sha256": "398c0c9ecbb9e25ff8f3b3c312a3a159fbdfa01019ffd906390a4a0eb7728639",
+      "bytes": 1428330
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_5_O832.npz",
+      "sha256": "6301a13c45ed18641a1c26f54495b476a62106bef759851a8aa12e4b3b3f915a",
+      "bytes": 1338878
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_5_P832.npz",
+      "sha256": "d620744192347543a8c06c77efd0ea207090c36a1aa07f43314966c7cbf005bc",
+      "bytes": 1425084
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2017Q4_5_S832.npz",
+      "sha256": "1547aa0a72316c9fb171fc757ad08b62b7b8dd93faa838e31a624b9c7daaf426",
+      "bytes": 1428000
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_1_C832.npz",
+      "sha256": "f01f8b7d07fa32a1a6425f9577a504a00bccb22d6b31950c7b53867b7522bf4a",
+      "bytes": 1646146
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_1_D832.npz",
+      "sha256": "24cad438e613adb0702aa1006bd84af7a28da1bbb8c37810035892c58aba0a29",
+      "bytes": 1566374
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_1_O832.npz",
+      "sha256": "08c07a7f467daf1f32a5743f3a173f9d7e1ad639b24edb9bf60f4fbe10ee5c77",
+      "bytes": 1468936
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_1_P832.npz",
+      "sha256": "52c0f99dfaa14d348c53e3f5879170da1e8a56c2a08d45271c7e8763f302c955",
+      "bytes": 1563696
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_1_S832.npz",
+      "sha256": "827171c408b61c63881955e35a0933a4b56f165abeecddfc8b615aab810505c6",
+      "bytes": 1566922
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_22_C832.npz",
+      "sha256": "aa925d7c27a27cd1bf14ecfb18a5a17c2de506c521a6a41552e2632b5b37ad92",
+      "bytes": 1645759
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_22_D832.npz",
+      "sha256": "e1a2bd9ae1fbf7f22f8bfdc03568cad61d9601bad50262f0069f7f5fae9713c6",
+      "bytes": 1566018
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_22_O832.npz",
+      "sha256": "a13ce59b9bd80492c8eecb78a635ae931fdabaa68d17c508bc7e335778489686",
+      "bytes": 1468788
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_22_P832.npz",
+      "sha256": "d4d52ee4b3cc362c223bbdae252b2df42a37556ddfc3fecc46a4793d2f03be18",
+      "bytes": 1562131
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_22_S832.npz",
+      "sha256": "2b32c2fa8c9efa250225029166fdd759da86bacc63c71d1c06cfd396a3ffa114",
+      "bytes": 1566746
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_5_C832.npz",
+      "sha256": "8f7747e958d4be20a28145eaaf8e1e500261f82131f50c7798fd9010fece6fda",
+      "bytes": 1645707
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_5_D832.npz",
+      "sha256": "b0775f25300db3e053b54f9ad46c09e262c1296f8cae0e132d41dbab6a70d11b",
+      "bytes": 1566937
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_5_O832.npz",
+      "sha256": "f90ecf3b720d92deae6561439e47bf077b480ab393226d3c0f6fa95aa22020c4",
+      "bytes": 1468910
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_5_P832.npz",
+      "sha256": "5297b20d29e0b6152d3d32f4f0e66801f1c2928fbc28ef12180c0bf141060f4a",
+      "bytes": 1563504
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/T2019_2018_5_S832.npz",
+      "sha256": "4313a43e47ec6aa0f9dc923071b5c7e7fd5bc94777b837daf4dae286581c7e37",
+      "bytes": 1566659
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_1_C832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_1_D832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_1_O832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_1_P832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_1_S832.npz",
+      "sha256": "47ef9eedc3969f625a278d2cc03a56d5a2059f6e4f514f764d83721e66e6d63c",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_22_C832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_22_D832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_22_O832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_22_P832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_22_S832.npz",
+      "sha256": "094a0b73338627fbabefab97e27a68696d93da3d14ce6988954aae21fdb81165",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_5_C832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_5_D832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_5_O832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_5_P832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q1_5_S832.npz",
+      "sha256": "a12262c600aa2a415b46c5b302be349c256f76d78209de52c0ca16cb220d87f9",
+      "bytes": 2031
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_1_C832.npz",
+      "sha256": "9414dd11287e538b21e032d93fa5e345123f64a6744dfa163c5880921abcadcb",
+      "bytes": 63178
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_1_D832.npz",
+      "sha256": "957201ece7b9a571fcd13db5717abf41341cb7ded0c510fc86bc575cc720ff46",
+      "bytes": 60213
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_1_O832.npz",
+      "sha256": "8d8afedabf8afc4558a6d977cd23a75233a517c759efe4b1725f1c63d83f6ab3",
+      "bytes": 56672
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_1_P832.npz",
+      "sha256": "c679197df3e22654097d69811c1123e929d09af04eec4e2b1e75cd11f45cda4e",
+      "bytes": 60219
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_1_S832.npz",
+      "sha256": "e2fd95ec53218adc896c28f736962abf81b1747078d44401d8f65423adf59739",
+      "bytes": 60333
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_22_C832.npz",
+      "sha256": "13792d1a21126eeb1cb9b1cae465eedeba4165902c483d17bfd0428c21dda370",
+      "bytes": 62204
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_22_D832.npz",
+      "sha256": "93de09da68cd2912d9344d434b350f1122399347bf032a4b4e835b3796054042",
+      "bytes": 59149
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_22_O832.npz",
+      "sha256": "6ec44c74d36c0d68047c482fd7949aa66c6a0ad9d89789bb133f7e246b7c43d0",
+      "bytes": 55948
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_22_P832.npz",
+      "sha256": "51ccb825acf3eafcdf1d61d6c447086a83e8774a6c7bc89fcb82dda2ab1b7d28",
+      "bytes": 59048
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_22_S832.npz",
+      "sha256": "310c35daeeb8af5d58e7fd4eadbd8187b20b80ff34bc90b708b3bf41f31e7140",
+      "bytes": 59403
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_5_C832.npz",
+      "sha256": "5c3fce3255921dc9d9bbfd7f14361272d80c74c7c1c7306ccfd907d3c2f6d4ac",
+      "bytes": 62747
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_5_D832.npz",
+      "sha256": "80ff85cac0b67c18e2f56d269219003a522e59940f47ae9efabfc3027f856d9c",
+      "bytes": 59943
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_5_O832.npz",
+      "sha256": "c01cc0c3e24a4e643a2c7fdc5a7a261ee73f477936633d04d9f71077ce23f5fc",
+      "bytes": 56381
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_5_P832.npz",
+      "sha256": "37356960ec3cab5570235ae79291f369ffdb6b926928af5938d5524a114b3160",
+      "bytes": 59956
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q2_5_S832.npz",
+      "sha256": "338024840dcc0c184275feea277164a25773f021bed5d0ae68e93def40435a0e",
+      "bytes": 59904
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_1_C832.npz",
+      "sha256": "843c07a045657835703d958719690915352fba360130a4ccedf70406764e8f0f",
+      "bytes": 202050
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_1_D832.npz",
+      "sha256": "b26c9689460cf36caac3755da8dd49f1706a877e65306affa8a0805a601b350d",
+      "bytes": 192384
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_1_O832.npz",
+      "sha256": "d997ec14f06fd08952ed835f1bb736e4b4548b1c5d83953818601e67e5360f40",
+      "bytes": 180569
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_1_P832.npz",
+      "sha256": "45e3fb8f0342421287e1e89e7e126cfb9480ae432c3ddfb7646653fc7063298d",
+      "bytes": 192197
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_1_S832.npz",
+      "sha256": "7f750a3daafe34f7a42294656eb8f4de809f31b12e3e5a62191e86a4db1508fa",
+      "bytes": 192570
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_22_C832.npz",
+      "sha256": "683a486a81836c5738c1e432112fe23a8b7a34bce4051a6cced32454d3b25bfa",
+      "bytes": 200889
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_22_D832.npz",
+      "sha256": "754bcd30f480a6ffeb7cc24e0ca8ecece6db2f33010f5d1d6a9e00b85a32cbbd",
+      "bytes": 190880
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_22_O832.npz",
+      "sha256": "3a378c5d6dafcef775bc65ffdcfd541e3c857cc07d7f9a27ffdcc5317680e60e",
+      "bytes": 179467
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_22_P832.npz",
+      "sha256": "9bfc676a4693726226944e520a6451538cfd90f541c7b64e2180e02924ac1607",
+      "bytes": 190425
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_22_S832.npz",
+      "sha256": "42f8665d8e83146be4079a89ce5b5654360893741d56386deca2a429d95a13f3",
+      "bytes": 191321
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_5_C832.npz",
+      "sha256": "e053e615d2dfceee1049d13dc261c93c54563d87b6820820544e99e8bc93f533",
+      "bytes": 201406
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_5_D832.npz",
+      "sha256": "e13b2076dd29d1dcda7c180ea3d8248d18ed80539d1abe1d104d8854b269bb6c",
+      "bytes": 192080
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_5_O832.npz",
+      "sha256": "81119f6ee4be4b0caf0fc551b5c11baa59d5ca2e471cdee92e524b12afee7cc0",
+      "bytes": 180264
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_5_P832.npz",
+      "sha256": "14274e8aa8813ef0a26d83336ad0763b5f86845648155e7aa871012eff42af2d",
+      "bytes": 191800
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q3_5_S832.npz",
+      "sha256": "70bf36ccffec24e14291fbd417923e90e940091ea508146027135754dd9c2a54",
+      "bytes": 191977
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_1_C832.npz",
+      "sha256": "0c093e5f5ddad685c96cb139e05e03d0e814c62e5d285bfe297ea7f574ad9c5b",
+      "bytes": 352588
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_1_D832.npz",
+      "sha256": "c9268792453e2933e7498ad5f7b0fe5e2893f969d73003cb2a7a0e73873d2208",
+      "bytes": 335634
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_1_O832.npz",
+      "sha256": "64652bc85b000723d3b152e3081afdacc2e9dc742ab2b760471095e32cbdbd00",
+      "bytes": 314954
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_1_P832.npz",
+      "sha256": "ab4a60852180671f692c02f727370be5b0c5e36711052198f139c18954d4cac3",
+      "bytes": 335236
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_1_S832.npz",
+      "sha256": "aa85cd0598aa52e3518a3f729f4108d5ab03fc8978cb0490cc56234babe81030",
+      "bytes": 335873
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_22_C832.npz",
+      "sha256": "9e489e8f4314b7e03c2033fdc04304114487b9e0f8dc43386412fd71313832f4",
+      "bytes": 351623
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_22_D832.npz",
+      "sha256": "66cfe2e9d1113a82b2dd4926b157cc7d39a6fcce7264ba30317e88b989fb3487",
+      "bytes": 334367
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_22_O832.npz",
+      "sha256": "b3c436fffcd08205461a8971aa2fa7bdf8d20e8e7a36577214cd58dee3176f9a",
+      "bytes": 314416
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_22_P832.npz",
+      "sha256": "1a7c59324bb7909b32d681b04bacc8a2e0b2219f4ffb03fa7dab41ffdc539822",
+      "bytes": 333462
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_22_S832.npz",
+      "sha256": "621ec4e521fd48770d7fdf26c083295a8ede24146c3250c2c011f0ead61f330f",
+      "bytes": 335004
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_5_C832.npz",
+      "sha256": "f5c460cfd8a1be1def1b80511f3e58970cec7baadc820a16a5833d327b3a9d8c",
+      "bytes": 351979
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_5_D832.npz",
+      "sha256": "a5ae34f814738b92062591e16093a4b31b70b2e6f15f98317274f6ac3daba955",
+      "bytes": 335527
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_5_O832.npz",
+      "sha256": "b78053bae6e5baf899c9b03bf69331c8912186e43c440d709c568a97a4b06e6c",
+      "bytes": 314682
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_5_P832.npz",
+      "sha256": "4756fc030bb9e1bc7fbe8b003159a9222d16ea5a9a514d55b0ff00f13d132d4e",
+      "bytes": 334752
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2015Q4_5_S832.npz",
+      "sha256": "2a6713665ce03a3969d22b84e85dfe7c110125e520ff6210009d2899187d2ed5",
+      "bytes": 335315
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_1_C832.npz",
+      "sha256": "a94c80a46317fae54ddfb6e0b1cef14c81c9fd373e76e69b51ecef4ec20c2798",
+      "bytes": 498273
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_1_D832.npz",
+      "sha256": "009b05c15facf98599e06c4d7053bc4abe2065bd8ce5ce05ec63f0a116cf7fd4",
+      "bytes": 474348
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_1_O832.npz",
+      "sha256": "21c6197ab138e20df0a84c0a1c511f94a76499d36d17e78a0386ed6f70495bc7",
+      "bytes": 444906
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_1_P832.npz",
+      "sha256": "2bce63a7a2ccec507ebe42505d41626d6cf749f5cdbbb9817b8ba9de6e66edd0",
+      "bytes": 473453
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_1_S832.npz",
+      "sha256": "9f8f0840cdf51b4fd8d823a32929859fafcc0155b504f52ed712a50ea857d350",
+      "bytes": 474529
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_22_C832.npz",
+      "sha256": "0f510d6b45425f6d5fe0e1ab0f95eed33337499d7a6fb5969de43b91d948cc08",
+      "bytes": 497423
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_22_D832.npz",
+      "sha256": "ac502b6dfe9ce7efd3c1eab67e08bc5959e914e01746ee15e67c8dca2120491d",
+      "bytes": 472974
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_22_O832.npz",
+      "sha256": "cd0f1b80061d560932b31385e0cd9ca59a3ab932fa028095b3195ea844eb077d",
+      "bytes": 444527
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_22_P832.npz",
+      "sha256": "5656b9eac585376ca37ab2f66a6ec25c676649a714ab323703d0e5e0f56cdf2f",
+      "bytes": 471647
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_22_S832.npz",
+      "sha256": "6207a03ed07584ec36640bff1ca820b1baed74f799985b62a0bc88c1ab27211b",
+      "bytes": 473920
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_5_C832.npz",
+      "sha256": "efe21e3bd6cda353066e4bbff511a7d1365887af5f55b56b7c3d1e2eb1350c27",
+      "bytes": 497810
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_5_D832.npz",
+      "sha256": "199c06ece94549d7f7dbfbb9b03ca34675c97bc0068dce048fcd4f4ad1290b2b",
+      "bytes": 474282
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_5_O832.npz",
+      "sha256": "0a00ffe0a57851c5ce447a1bf9eaf6a11ecfd7f06fbc771302ba4415b6477856",
+      "bytes": 444678
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_5_P832.npz",
+      "sha256": "aa4e0621b3dca649c115f7006c480bc201038a7bfc67b02dca30adf49491c3be",
+      "bytes": 473041
+    },
+    {
+      "path": "docs/plany/gibrid/early_832/training/full_2016_5_S832.npz",
+      "sha256": "bbabf320cfa6aed60c33c3bbe26fe6f22db197b2afba264546c73d77493ac924",
+      "bytes": 474064
+    },
+    {
+      "path": "models_v2/gl3v/gibrid/analyze832.py",
+      "sha256": "793f829832ce3af2a51f190174967ff9be13439525772d9ef94f5e60bd06140a",
+      "bytes": 4472
+    }
+  ],
+  "scope": "Only research-owned changed or untracked 830/832 files; excludes manifest itself"
+}

@@ -1,0 +1,9 @@
+{
+  "files": 54,
+  "new_forecasts": 385050,
+  "all_values_sha_verified": 1155150,
+  "max_relative_error": 4.1375921001126817e-16,
+  "ledger_rows": 810,
+  "decisions": 12,
+  "passed": true
+}

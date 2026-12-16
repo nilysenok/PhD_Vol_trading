@@ -85,12 +85,14 @@ def main():
                 ready_rows.append(dict(branch=tag,block=block,h=h,names=names,rows=int(counts.min()),groups=groups,ready=int(names>=9 and groups>=22)))
         report[tag]=dict(rows=len(s),complete=int(complete.sum()),max_absolute_difference=worst)
     readiness=pd.DataFrame(ready_rows)
+    pd.testing.assert_frame_equal(pd.read_csv(BASE/'readiness.csv'),readiness,check_dtype=False)
     readiness.to_csv(Path(__file__).with_name('readiness.csv'),index=False)
     gates=[]
     for (tag,h),a in readiness.groupby(['branch','h']):
         quarter=a.block.str.contains('Q');wins=int(a.loc[quarter,'ready'].sum());outer=int(a.loc[~quarter,'ready'].item())
-        gates.append(dict(branch=tag,h=h,wins=wins,outer=outer,passed=int(wins*4>=quarter.sum()*3 and outer)))
+        gates.append(dict(branch=tag,h=int(h),wins=wins,outer=outer,passed=int(wins*4>=quarter.sum()*3 and outer)))
     pd.DataFrame(gates).to_csv(Path(__file__).with_name('gate.csv'),index=False)
+    pd.testing.assert_frame_equal(pd.read_csv(BASE/'gate.csv'),pd.DataFrame(gates),check_dtype=False)
     report['gates']=gates
     Path(__file__).with_name('validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

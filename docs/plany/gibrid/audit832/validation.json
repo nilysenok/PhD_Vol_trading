@@ -27,5 +27,10 @@
   "path832": {
     "joined_blocks_h": 54,
     "passed": true
+  },
+  "exports832": {
+    "training": 270,
+    "release": 54,
+    "passed": true
   }
 }

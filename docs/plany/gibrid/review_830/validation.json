@@ -8,5 +8,49 @@
     "rows": 1115,
     "complete": 1063,
     "max_absolute_difference": 1.3500311979441904e-13
-  }
+  },
+  "gates": [
+    {
+      "branch": "T2019",
+      "h": 1,
+      "wins": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "T2019",
+      "h": 5,
+      "wins": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "T2019",
+      "h": 22,
+      "wins": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 1,
+      "wins": 4,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 5,
+      "wins": 4,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 22,
+      "wins": 4,
+      "outer": 1,
+      "passed": 1
+    }
+  ]
 }
