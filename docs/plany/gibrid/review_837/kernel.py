@@ -17,7 +17,7 @@ def one(z,c,q,zq,cq,qq,q0,rho):
         high=1.
         while ess(unscaled(high))>target and high<2**40:high*=2
         if ess(unscaled(high))>target+1.e-8:return None,high
-        temp=brentq(lambda t:ess(unscaled(t))-target,0,high,xtol=1.e-13)
+        temp=high if ess(unscaled(high))>target else brentq(lambda t:ess(unscaled(t))-target,0,high,xtol=1.e-13)
         wm=unscaled(temp);wm*=wv.sum()/wm.sum()
     weights=np.array([wn,wa,wv,wm,wk]);scores=np.array([ess(w) for w in weights])
     assert abs(scores[3]-target)<=1.e-8

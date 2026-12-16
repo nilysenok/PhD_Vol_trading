@@ -88,7 +88,8 @@ def main():
     reference=pd.read_csv(folder/'personal.csv').sort_values(['branch','block','h','ticker']).reset_index(drop=True)
     pd.testing.assert_frame_equal(table[reference.columns],reference,check_dtype=False,atol=1.e-11,rtol=1.e-11)
     support=table.groupby(['branch','block','h']).active.sum().reset_index(name='active_names');support['active']=(support.active_names>=9).astype(int)
-    ref=pd.read_csv(folder/'support.csv');pd.testing.assert_frame_equal(support[ref.columns],ref,check_dtype=False)
+    ref=pd.read_csv(folder/'support.csv').sort_values(['branch','block','h']).reset_index(drop=True);support=support.sort_values(['branch','block','h']).reset_index(drop=True)
+    pd.testing.assert_frame_equal(support[ref.columns],ref,check_dtype=False)
     gates=[]
     for (tag,h),group in support.groupby(['branch','h']):
         quarterly=group.block.str.contains('Q');wins=int(group.loc[quarterly,'active'].sum());outer=int(group.loc[~quarterly,'active'].item());n=int(quarterly.sum())
