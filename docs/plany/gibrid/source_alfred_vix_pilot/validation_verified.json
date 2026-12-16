@@ -1,0 +1,193 @@
+{
+  "requests": 12,
+  "verified_snapshots": 9,
+  "body_bytes": 3237,
+  "complete": true,
+  "stopped": false,
+  "statistics": [
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-16",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 16,
+      "missing": 0,
+      "missing_dates": [],
+      "latest_known": "2014-04-16",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-18",
+      "status": 200,
+      "parsed": true,
+      "rows": 15,
+      "known": 15,
+      "missing": 0,
+      "missing_dates": [],
+      "latest_known": "2014-04-17",
+      "age_at_vintage": 1,
+      "age_at_earliest_origin": 3
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2014-04-18",
+      "status": 200,
+      "parsed": true,
+      "rows": 15,
+      "known": 15,
+      "missing": 0,
+      "missing_dates": [],
+      "latest_known": "2014-04-17",
+      "age_at_vintage": 1,
+      "age_at_earliest_origin": 3
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-03",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-03",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-03",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-03",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-04",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-04",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-04",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-04",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-05",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-05",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-05",
+      "status": 200,
+      "parsed": true,
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "missing_dates": [
+        "2017-12-25",
+        "2018-01-01"
+      ],
+      "latest_known": "2018-01-05",
+      "age_at_vintage": 0,
+      "age_at_earliest_origin": 2
+    }
+  ],
+  "revisions": [
+    {
+      "series": "VIXCLS",
+      "older": "2014-04-16",
+      "newer": "2014-04-18",
+      "common": 14,
+      "numeric_changes": 0,
+      "missingness_changes": 0,
+      "new_known_rows": 1
+    },
+    {
+      "series": "VIXCLS",
+      "older": "2018-01-03",
+      "newer": "2018-01-04",
+      "common": 15,
+      "numeric_changes": 0,
+      "missingness_changes": 0,
+      "new_known_rows": 1
+    },
+    {
+      "series": "VIXCLS",
+      "older": "2018-01-04",
+      "newer": "2018-01-05",
+      "common": 15,
+      "numeric_changes": 0,
+      "missingness_changes": 0,
+      "new_known_rows": 1
+    },
+    {
+      "series": "VXVCLS",
+      "older": "2018-01-03",
+      "newer": "2018-01-04",
+      "common": 15,
+      "numeric_changes": 0,
+      "missingness_changes": 0,
+      "new_known_rows": 1
+    },
+    {
+      "series": "VXVCLS",
+      "older": "2018-01-04",
+      "newer": "2018-01-05",
+      "common": 15,
+      "numeric_changes": 0,
+      "missingness_changes": 0,
+      "new_known_rows": 1
+    }
+  ],
+  "source_model_admission": false,
+  "predictor_admission": false
+}

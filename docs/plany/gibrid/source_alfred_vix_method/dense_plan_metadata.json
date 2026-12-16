@@ -1,0 +1,21 @@
+{
+  "plan_only": true,
+  "network_requests": 0,
+  "model_reads": 0,
+  "russian_target_reads": 0,
+  "origin_source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_nfci_pit_review/early520_coverage.json",
+  "origin_source_sha256": "86b63a4e34ff8f154650fa38af3b3287c7a537ddbbd7a4771bbaf208fed773a5",
+  "extracted_fields": [
+    "origin"
+  ],
+  "origins": 1152,
+  "total_series_vintages": 2304,
+  "reuse_verified": 2,
+  "proposed_new_single_requests": 2302,
+  "vintage_min": "2014-06-07",
+  "vintage_max": "2018-12-27",
+  "origins_sha256": "a0c6e1e68237f292b9ce9ccf52d087d040de78ff2e5bc93eeb54d35ea9f3fc8a",
+  "request_plan_sha256": "cdb7acfae59e6c98c4fb75e80b1fd870051bc3f0e22e522f03da319a75711403",
+  "source_model_admission": false,
+  "predictor_admission": false
+}

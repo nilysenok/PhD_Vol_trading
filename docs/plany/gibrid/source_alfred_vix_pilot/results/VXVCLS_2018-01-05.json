@@ -1,0 +1,38 @@
+{
+  "series": "VXVCLS",
+  "vintage": "2018-01-05",
+  "requested_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=VXVCLS&vintage_date=2018-01-05&cosd=2017-12-15&coed=2018-01-05",
+  "final_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=VXVCLS&vintage_date=2018-01-05&cosd=2017-12-15&coed=2018-01-05",
+  "observation_start": "2017-12-15",
+  "observation_end": "2018-01-05",
+  "status": 200,
+  "error": null,
+  "bytes": 295,
+  "body": "bodies/VXVCLS_2018-01-05.csv",
+  "sha256": "6dcb2dcddb3ec35b3c8eb2f21ff988efe9ca6df331f8345df7c48be4a0fda39e",
+  "request_started_utc": "2026-12-16T23:23:58.559355+00:00",
+  "receipt_utc": "2026-12-16T23:24:14.885398+00:00",
+  "actual_header": [
+    "observation_date",
+    "VXVCLS_20180105"
+  ],
+  "exact_header_pass": true,
+  "headers": {
+    "Content-Type": "application/csv",
+    "Server": "Apache",
+    "content-disposition": "attachment; filename=\"VXVCLS_20180105.csv\"",
+    "Last-Modified": "Mon, 08 Jan 2018 18:01:02 GMT",
+    "Content-Length": "295",
+    "Cache-Control": "public, max-age=600",
+    "Expires": "Wed, 16 Dec 2026 23:34:31 GMT",
+    "Date": "Wed, 16 Dec 2026 23:24:31 GMT",
+    "Connection": "close",
+    "Alt-Svc": "h3=\":443\"; ma=93600",
+    "Strict-Transport-Security": "max-age=86400",
+    "X-location": "cfs"
+  },
+  "raw_headers_local_only": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_vix_pilot/local_headers/VXVCLS_2018-01-05.json",
+  "raw_headers_sha256": "dfae76eb8a0757e8bc4e966314945eb23291dc6541ece1dfb16135216a45e736",
+  "earliest_origin": "2018-01-07",
+  "body_limit_pass": true
+}

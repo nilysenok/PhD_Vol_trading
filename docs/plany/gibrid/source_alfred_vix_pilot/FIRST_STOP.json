@@ -1,0 +1,73 @@
+{
+  "status": "STOP_EXACT_HEADER_MISMATCH",
+  "requests_started": 4,
+  "requests_remaining_original_cap": 8,
+  "bodies_bytes": 915,
+  "records": [
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-16",
+      "body": "bodies/VIXCLS_2014-04-16.csv",
+      "bytes": 305,
+      "sha256": "512d09f73b5a1222eb564cca6f541457c00f37ebb198a019624e2cabca6129fc",
+      "header": [
+        "observation_date",
+        "VIXCLS_20140416"
+      ],
+      "exact_header_pass": true,
+      "orphan": false,
+      "missing_request_result_metadata": false,
+      "source_values_parsed_in_failed_check": true
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-17",
+      "body": "bodies/VIXCLS_2014-04-17.csv",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": [],
+      "exact_header_pass": false,
+      "orphan": true,
+      "missing_request_result_metadata": true,
+      "source_values_parsed_in_failed_check": false
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2014-04-16",
+      "body": "bodies/VXVCLS_2014-04-16.csv",
+      "bytes": 305,
+      "sha256": "544aded23b99dd751eb5ceb0efbe83e275579c9bcb61028ab7b684a061fa16e8",
+      "header": [
+        "observation_date",
+        "VXVCLS_20261216"
+      ],
+      "exact_header_pass": false,
+      "orphan": false,
+      "missing_request_result_metadata": false,
+      "source_values_parsed_in_failed_check": false
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2014-04-17",
+      "body": "bodies/VXVCLS_2014-04-17.csv",
+      "bytes": 305,
+      "sha256": "2c0fcd876410d22d48e240d03bac27c477c7d5c355d64f7ef383ee36bc673939",
+      "header": [
+        "observation_date",
+        "VXVCLS_20140417"
+      ],
+      "exact_header_pass": true,
+      "orphan": true,
+      "missing_request_result_metadata": true,
+      "source_values_parsed_in_failed_check": false
+    }
+  ],
+  "diagnosis": "VXVCLS before oldest release silently returned current vintage header; no retries.",
+  "receipt_label_note": "attempt1 receipt_utc was recorded before request; treat as request_started_utc, not receipt",
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "quarantine_mapping": {
+    "bodies/VXVCLS_2014-04-16.csv": "quarantine/VXVCLS_2014-04-16_wrong_vintage.csv"
+  },
+  "pre_first_vintage_status": "NO_VERIFIED_ASOF"
+}

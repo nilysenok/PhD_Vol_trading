@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "requests": 3,
+  "bytes": 193813,
+  "official_complete_bodies": 2,
+  "failed_non_metadata": 1,
+  "vxv_label_index_dailyclose_history_authenticated": true,
+  "vix_2014_weeklys_circular_body_authenticated": true,
+  "vix_unit_label_history_authenticated": false,
+  "old_vvix_faq_sha256": "4ac9b45583198d1355f226f2528b9764b44a0c227317171d8039dc9c82ca8b10",
+  "vvix_percent_is_not_direct_vix_units_proof": true,
+  "first_historical_publication_timestamps_proven": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_requests_in_check": 0
+}

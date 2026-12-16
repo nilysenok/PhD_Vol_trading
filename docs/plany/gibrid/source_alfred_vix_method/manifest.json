@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "body": "bodies/VIXCLS.html",
+      "requested_url": "https://alfred.stlouisfed.org/series?seid=VIXCLS",
+      "final_url": "https://alfred.stlouisfed.org/series?seid=VIXCLS",
+      "status": 502,
+      "bytes": 235,
+      "sha256": "d06832d604b2a5854975bfc00bde1d612cb2706a468f06c823a37d7938801cd6",
+      "headers": {
+        "Server": "awselb/2.0",
+        "Content-Type": "text/html",
+        "X-Akamai-Transformed": "0 - 0 -",
+        "Date": "Wed, 16 Dec 2026 23:29:31 GMT",
+        "Connection": "close",
+        "Alt-Svc": "h3=\":443\"; ma=93600",
+        "Strict-Transport-Security": "max-age=86400",
+        "X-location": "cfs"
+      },
+      "content_type": "text/html",
+      "started_utc": "2026-12-16T23:29:13.746264+00:00",
+      "received_utc": "2026-12-16T23:29:14.425475+00:00",
+      "raw_headers_sha256": "b95859dfe42e80b7c4b679425b70ea5747499a8d027543be5d0bc2ea047a57e0",
+      "error": "HTTPError",
+      "transport_pass": false
+    }
+  ],
+  "requests": 1,
+  "bytes": 235,
+  "complete": false,
+  "source_model_admission": false,
+  "predictor_admission": false
+}

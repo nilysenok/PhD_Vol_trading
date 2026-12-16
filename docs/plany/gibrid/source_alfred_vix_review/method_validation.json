@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "requests": 4,
+  "bytes": 259035,
+  "official_bodies": 3,
+  "metadata_history_authenticated": true,
+  "historical_publication_proven": false,
+  "dense_plan_origins": 1152,
+  "dense_plan_keys": 2304,
+  "proposed_new_requests": 2302,
+  "code_preparation_only": true,
+  "collection_started_by_review": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "sha256": {
+    "manifest.json": "7493386cadd6f11b0eba7b5843b0862b15632a37dd7e27279f0d55ff2cccbef7",
+    "manifest_remaining2.json": "5f5f24f824e29cf05d0a82f5de10ad90e644af766200f18904a45bd27f832b16",
+    "manifest_vix_retry.json": "72659e606d936ee3846b5958dbaa13942664c649f95f1a76b27ec59fff9c34bc",
+    "METHOD_SUPPLEMENT.md": "2a996f096b77429297431d619b38e9aa5bc8bb30ed6713ed042fd0752f35dfba",
+    "DENSE_PLAN.md": "1d756fea28bb26ff5f4f0989a5246c451adf89f4ea9498bbfc38c4a78d8593c2",
+    "dense_plan_metadata.json": "ed4304c473ec37a300a32e8fd18917e10e18fa9fa65cffbbc89b9282fee2b7dc",
+    "DENSE_ORIGINS.csv": "a0c6e1e68237f292b9ce9ccf52d087d040de78ff2e5bc93eeb54d35ea9f3fc8a",
+    "DENSE_REQUESTS.csv": "cdb7acfae59e6c98c4fb75e80b1fd870051bc3f0e22e522f03da319a75711403",
+    "prepare_dense_plan.py": "cb4626ea6fcd1c6055b35a9eac08c58f3cbcac5ac40fd91beafd4d98c726c49d",
+    "FILES_PUBLIC.txt": "de95a005d20092c80f6679263b332bab76dc348d05868051f86a9169916944e2"
+  }
+}

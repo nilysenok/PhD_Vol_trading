@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "metadata_sha256": "4d89413842e6c7af41171c34d19b5d925642ddef54fa7be80a5daaca97081667",
+  "producer_code": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nh1/steps.py",
+      "sha256": "b4eb5f44db77cee73319cf63cc11bb16c945d91c60b75112689bae24485e5c78"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nh1/dev.py",
+      "sha256": "5df0a8e59f3ddbc75d72c392fcaa96667288643d137a5e98161886c1b79c6c11"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_h1f/devcmp.py",
+      "sha256": "b4c8f3fa62362ce437d3440211f43be700812c56c974b5cd053b6a3e84300613"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/t3/eng.py",
+      "sha256": "cf695ae668c9d40dc342b03c88d90a575dcfd78d8d1dce1efb9f9a19a2f9a3c3"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/t3c10/fit.py",
+      "sha256": "f1f1d109650391c37fe62c2e64e18c2bba924d97a8d382bc824f1a2bf13e9b4a"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nht5/members.py",
+      "sha256": "ed4c4c0110a7061258e2364f41b897723f8aed1bb290eb7448b414afb09a4bac"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nht5/val18.py",
+      "sha256": "ab48a98f1e5f1e942c14fc4f4a1a5460a66d518bef7b7d6a5b2058ce809c4ee6"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nhv/h5v.py",
+      "sha256": "e6e961b77e9cc7cd77848dcd9bea2eb2dca07393b75f3f07d414a1d71beb4659"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nh5/fit.py",
+      "sha256": "dd8ee2b1936be4c67f840ad0465214b4b796993fc88b2dc6528ff54dcaa444a8"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nh5/spec.py",
+      "sha256": "f63874296c54845cacf4b50d319a0bd2eef0d878ec5550663d6901ae8f23e510"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nht5/spec.py",
+      "sha256": "e433a9879cddd321d6b500c64046b7dd4cfa49213e76cc2c5d1eb5364232ae7c"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nht/chain.py",
+      "sha256": "126fcb1ea738850650e6ea0c7f0c0eac5f035a8e770c4a37dbf46b91c7047495"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_t19/h5.py",
+      "sha256": "843ddc3a3ccb613572b2df8d5fcc0ddbdb1886b8b50d7196406bc6f37ffaf808"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/t3s2/spec.py",
+      "sha256": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/us/lgbc.py",
+      "sha256": "9c11474f493bdfe2ab2c7e9b726f7f4d5e98450d3d3845024b37ee78493e1784"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/t3c5/fit.py",
+      "sha256": "85217c4d27e224736d080625298b8a5031c86e3af894bc8b16969723cf3e41d1"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/windows.py",
+      "sha256": "776713d9006c886794eab7b94b7190e058307f7cdb30ea71bd9719a9b0adaf68"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st29_group.py",
+      "sha256": "e793c192d5901efac4f8a1f09f87ae1a57994fc302e4e3ed9c3ce002d56adc25"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st35_derive.py",
+      "sha256": "f0fd02e39a3c2ec42aa6f2d983e083beb7a67893e3c9f819f7ee0992a5080384"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/consts.py",
+      "sha256": "bcee66d711cb288505c4f85db2c8770f812950e25df8f6cbe45d22343b70df4d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st29_cell.py",
+      "sha256": "a05db88dc5309551fe16dd9fc1f5325161a5c8470335eb0c50d8039b816b792b"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/t3s3/fit.py",
+      "sha256": "ace855561052504c4aa2525ec77043a6f71f55de70b3413d5f94baa770112620"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st6_pick.py",
+      "sha256": "f7a7885b91f40bc4730f4b98087ec20e1cb7908578b0f057f2e8df8fcde00125"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st35_stages.py",
+      "sha256": "534ba446a967dddbc317006e5fa82fa47b6f2161ba26d1bd7856ac50229d53fa"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st29_stages.py",
+      "sha256": "7926775d77568794721f7f5bae5a7b96ffecdaada2b898c99deec2530738aa16"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st39_cells.py",
+      "sha256": "61e074c1490a69c16fd78d7be9255482bf6edf3b8506175bfe30cf6b322e116f"
+    }
+  ],
+  "lg_files": 2,
+  "xgb_files": 204,
+  "period2_bitwise_copies": 102,
+  "forecast_values_read": false,
+  "target_values_read": false,
+  "fit_executed": false,
+  "source_admission": false,
+  "scope": "FOCUSED_METADATA_AND_STATIC_PRODUCER_ONLY"
+}

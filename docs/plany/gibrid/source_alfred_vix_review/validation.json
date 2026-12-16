@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "verdict": "PASS_NINE_VERIFIED_SNAPSHOTS_ONLY",
+  "requests": 12,
+  "verified": 9,
+  "orphan": 2,
+  "quarantined": 1,
+  "bytes": 3237,
+  "overlap_comparisons": 5,
+  "stats": [
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-16",
+      "rows": 16,
+      "known": 16,
+      "missing": 0,
+      "age": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2014-04-18",
+      "rows": 15,
+      "known": 15,
+      "missing": 0,
+      "age": 3
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2014-04-18",
+      "rows": 15,
+      "known": 15,
+      "missing": 0,
+      "age": 3
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-03",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-03",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-04",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-04",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-01-05",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-01-05",
+      "rows": 16,
+      "known": 14,
+      "missing": 2,
+      "age": 2
+    }
+  ],
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_requests": 0,
+  "source_sha256": {
+    "PLAN.md": "961e23f4f48c272408f4e767fb946ab6a30c320254d60a7e02fba16159450184",
+    "METHOD.md": "e70a171bd55bff1424abb8e9d1e074338d3be522f11234f381b0b00dee9271cc",
+    "REPORT.md": "6fdaf6ba92fda0c3fc62562bf1d6401e73e94f336106e623a1f4255d13175838",
+    "FIRST_STOP.json": "386562a3a85aa61b27fc16f435d56a9d2cf53c5a6937992fd0d5564cb0bbfb5f",
+    "manifest_first_pair.json": "67bde63bd1c0908f58e83896d907e68749fa4b59075195662109b0ac6b06d776",
+    "manifest_remaining8.json": "702f1c88c6841a5bbba64c5fa8919c3052142590e1b9f115753b4ece5c810473",
+    "pilot_remaining8.py": "1c1cda42772a4bfe1de8f05f944393fa17936d8085a81b77f3ee5551a908d975",
+    "check_verified.py": "f2e2bf322293906287d6279265c19f8d32c1a7221e6060d6c7b96e7e06817e21",
+    "METHOD_EVIDENCE.md": "136517280ff27a8327214769285b0d3a57d0ad1024a63208b2cc61b460b7d49d",
+    "FILES_PUBLIC.txt": "ac94d6c3e3a53fccb7ccd7cbc1b05eea7f8561513656624325216f07e3882e46"
+  }
+}
