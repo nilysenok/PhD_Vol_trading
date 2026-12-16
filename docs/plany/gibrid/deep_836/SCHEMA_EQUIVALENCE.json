@@ -1,0 +1,10 @@
+{
+  "files": 54,
+  "known_raw_equal": true,
+  "normalizers_equal": true,
+  "beta_equal": true,
+  "forecasts_equal": true,
+  "current_losses_read": false,
+  "unknown_query_name_rows": 144,
+  "unknown_raw_values": 1440
+}

@@ -1,0 +1,386 @@
+{
+  "files": 54,
+  "passed": true,
+  "current_y_read": false,
+  "checks": "physical native Y_h/LJ_h; historical own-cut H; capture as-of; unknown raw; cold flags",
+  "rows": [
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 1,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 22,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 5,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 1,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 22,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 5,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 1,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 22,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 5,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 1,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 22,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 5,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 1,
+      "paired": 2721,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 22,
+      "paired": 2721,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 5,
+      "paired": 2721,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 1,
+      "paired": 3384,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 22,
+      "paired": 3384,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 5,
+      "paired": 3384,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 1,
+      "paired": 4047,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 22,
+      "paired": 4047,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 5,
+      "paired": 4047,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 1,
+      "paired": 4795,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 22,
+      "paired": 4795,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 5,
+      "paired": 4795,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 1,
+      "paired": 5509,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 22,
+      "paired": 5509,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 5,
+      "paired": 5509,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 1,
+      "paired": 6189,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 22,
+      "paired": 6189,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 5,
+      "paired": 6189,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 1,
+      "paired": 6852,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 22,
+      "paired": 6852,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 5,
+      "paired": 6852,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 1,
+      "paired": 7583,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 22,
+      "paired": 7583,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 5,
+      "paired": 7583,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 1,
+      "paired": 8297,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 22,
+      "paired": 8297,
+      "passed": true
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 5,
+      "paired": 8297,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 1,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 22,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 5,
+      "paired": 0,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 1,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 22,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 5,
+      "paired": 596,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 1,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 22,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 5,
+      "paired": 1259,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 1,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 22,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 5,
+      "paired": 2007,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 1,
+      "paired": 2721,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 22,
+      "paired": 2721,
+      "passed": true
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 5,
+      "paired": 2721,
+      "passed": true
+    }
+  ]
+}
