@@ -22,7 +22,7 @@ def decisions(result):
         names=groups[(groups.branch==tag)&(groups.h==h)&(groups.axis=='ticker')].pivot(index='key',columns='rule',values='dq')
         baseline=[k for k in loss.columns if k not in RULES]+['O830','D830','P830']
         for rule in ('C830','S830'):
-            refs=baseline+(['S830'] if rule=='C830' else [])
+            refs=baseline+(['S830'] if rule=='C830' else ['C830'])
             good=(loss[rule]+1e-12<loss[refs].min(1))
             good&=(mae[rule]<=mae.XP)&(mae[rule]<=mae.L_J)&(rmse[rule]<=rmse.XP)&(rmse[rule]<=rmse.L_J)
             good&=meta.set_index('block').ready.eq(1)
