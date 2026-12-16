@@ -1,0 +1,12 @@
+{
+  "profile_optimum": 5.072507097213621e-17,
+  "ordinary_gain": 0.14802357684282175,
+  "lost_covariance": [
+    0.375,
+    -0.375
+  ],
+  "ordinary_forecast": [
+    1.625,
+    0.875
+  ]
+}

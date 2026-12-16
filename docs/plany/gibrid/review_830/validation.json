@@ -1,0 +1,12 @@
+{
+  "full": {
+    "rows": 609,
+    "complete": 557,
+    "max_absolute_difference": 4.796163466380676e-14
+  },
+  "T2019": {
+    "rows": 1115,
+    "complete": 1063,
+    "max_absolute_difference": 1.3500311979441904e-13
+  }
+}

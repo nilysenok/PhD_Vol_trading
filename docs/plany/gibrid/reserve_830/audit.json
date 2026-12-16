@@ -1,0 +1,22 @@
+{
+  "scope": "documents_only_no_panels",
+  "rows": 1053,
+  "early_oos": "unverified",
+  "ensemble": "closed",
+  "status": "research_replay",
+  "admitted_early_selector_rows": 0,
+  "source_sha256": {
+    "g006/reserve/R0_FINDINGS.md": "668bb5f764431634c75b19adad757a1e617d32165ead113668737dc9de289a0b",
+    "g006/reserve/inventory.csv": "fdc3335cdbb32037fda14d282142a1d78dffbf2235e9c2aba8df811daa7da756",
+    "g006/reserve/R10_FINDINGS.md": "58212b17555a65b2e539ec5d4e2d43d9b46d8a82cb865741152278880467e2ac",
+    "g006/reserve/R14_FINDINGS.md": "9ffce079dcaa29133ab3d5c05a9b61ed2e98801d198d195121d704d85350b6c0",
+    "g006/reserve/R17.md": "0f7c4f8ac22b17fbe5c903f454d1e1cc3fa1c33c471ed29490f5c157c8e0675f",
+    "g006/reserve/R19_DOCUMENTS.md": "e9b71168ec96bc998106901773b4e0341994277adb2ba2eb69455dee4b37020a",
+    "g006/reserve/R22.md": "5419e64d151cac6025b87a79bce8bf2c4a737eeb600f08c87746cb92cd6cda46",
+    "g006/reserve/R22_S.md": "33f35c2fc3d73f3f929613d3f0181cd7f482605ee95de68b7ad46d5f24b2ed3e",
+    "g006/knowledge/RESERVE812_CHECK.md": "f25e05f0ecfb0f6bd052788e9ba93d42bfa6c6e9397f81917c21a64aafb81514",
+    "g006/knowledge/MECHANISMS.csv": "e614ea6f00b1f047aa20242ce43b0a99f8bae88a8bb06fe4a11b1bcc0dbd5009",
+    "kartochki/K722_krug719.md": "131160631261ad1e67c257ab7015310e63b61898618144394cfceb73618cff8c",
+    "kartochki/K779_krug776.md": "b32a62f647fa84b2f2bce7c4b586bba461954b27c0875ce54767d2d9012562bd"
+  }
+}
