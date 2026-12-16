@@ -1,0 +1,37 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "excluded": "R22, panels, implementations, new estimates",
+  "links": 9,
+  "widths": [
+    49,
+    37
+  ],
+  "early_added": 0,
+  "cumulative": 215258,
+  "sha256": {
+    "OTCHET_krugi_810_812.md": "b339048ba9efcf64a174fb6832068b831476ed40f9ab956d352fa47407f38c1b",
+    "OTCHET_krugi_813_815.md": "7e4aed19d4eee959beed39a02a1d160455ba0b0461f10a4d50d54dbb408de7d1",
+    "deep_813/ANALIZ.md": "18f7852ddf375d75d11b2b012f82db2ed18c0dbc0cd739e194335cea5e5a87ed",
+    "deep_814/ANALIZ.md": "572a15a2dab02fc2674a2fdde1e0c0ae9d040c87f1f2a2de7722876fc4204133",
+    "deep_815/ANALIZ.md": "15456a00517ddbcd2f452e41ed6640f3d19efe4dedabd6065fd07a50a4976f41",
+    "g006/knowledge/BRIDGE815_CHECK.md": "e7c616caace99e8cd04c17bfd82050d4b0f17e3aee83216632598273c416fee4",
+    "g006/knowledge/MAP.md": "0b0b27d2799f3e625bee4dfdad5ec45d20ff2593ddd64665eb44d3fd637c49f2",
+    "g006/knowledge/MECHANISMS.csv": "cdf2da0d1bad2cf6e78f3b02dc312e72c4683848f3903e2e2db4caeb622050b8",
+    "g006/sources/S94_CHECK.md": "091a75040b3073ab956da09056e77d902852e7a784283260072d649e9e71f883",
+    "kartochki/K816_krug813.md": "afc6dfa1f6fc5206b495eff0e77ce258d0ff792fa2db8b6a8ce15834a3370ca5",
+    "kartochki/K817_krug814.md": "924aa906680d9a28aabb6cb755f091b24d83aa7499e03f94d6edccefa02b991a",
+    "kartochki/K818_krug815.md": "5059f27a6673b49ba1631346efbf1f808908b7f2c6931fc431f2b91cf98e4790",
+    "proverka/VERDIKT_813.md": "f0936300dc8b050703fbdd5639adf0670d58e53ecdff880eef7ca99beefce2db",
+    "proverka/VERDIKT_814.md": "85a7f1ff9deacf9313199ede7e614b40db4e9589ad52668074f7bf35e41e2d6a",
+    "proverka/VERDIKT_815.md": "15c92560ebd6f385dfff4ce84029bcf73e00ddfa76157669a4990b44fbd5c2b0",
+    "proverka/blocks813.csv": "f9820e8a0dc1b4ff7cfb444685b9dd11b1d90abfad9a9ef4aeecd033473da9b2",
+    "proverka/blocks814.csv": "c1819dbef11f602ee74a92f5e8d0d0444cd66ee9c8c047a0dbced9883e2c2cb4",
+    "proverka/blocks815.csv": "9c4da661f0c7f52d94cbb85dbcc6cbbb0fbf3ecb84fa1d4623849b532119524c",
+    "proverka/detail813.csv": "8d567fd3b18e565a01485471c6bfaa3f179207911425dff4ec6eb3a92560340c",
+    "proverka/detail814.csv": "45c157fde231b0e34a14d0cc52ad7ae9d188dcb2f0ed185735bfd227e58cde72",
+    "proverka/detail815.csv": "baa542be8fb640fd6b112e7d2c7d249a19f14cb6e76b498c05c46051b5b3687b",
+    "proverka/gate813.csv": "86f96b79c003b6688812e813c1ab3d6842d52c04d8608f0bd37e277d2e3dbb50",
+    "proverka/gate814.csv": "239b9c2e5433517cd90522dc8ecef82a8600bb2e3fd8414e7d86da2be23f224b",
+    "proverka/gate815.csv": "39d4aac463f05d335489d0c99e8febe3218c04c6b97e0fa67e7899f597faab43"
+  }
+}
