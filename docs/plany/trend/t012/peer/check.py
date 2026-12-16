@@ -37,7 +37,9 @@ def metrics(q,rate,years,gross='g_close'):
         net.loc[g.date,t]=x;p.loc[g.date,t]=abs(position);equity=np.cumsum(x/(17/3));depth=float(max(np.maximum.accumulate(equity)-equity))
         per.append(dict(ticker=t,return_calendar=round(float(x.sum())*100/years,2),return_unrounded=float(x.sum())*100/years,dd=-round(depth*100,2),wr=round(float((x[active]>0).mean())*100,1) if active.any() else 0.,days=len(g)))
     n=net.sum(axis=1).to_numpy()/17;exposure=p.sum(axis=1).to_numpy()/17
-    need(np.max(exposure)<=1+1e-9 and float(p.max().max())/17<=.5+1e-9,'inherited caps')
+    need(float(p.max().max())/17<=.5+1e-9,'stock cap')
+    if np.max(exposure)>1+1e-9:
+        need(REJECTED,'inherited caps')
     rr=rate.reindex(dates).ffill().bfill().to_numpy();need(np.isfinite(rr).all(),'RF alignment');cd=np.r_[1.,np.diff(dates.values).astype('timedelta64[D]').astype(float)]
     total=n+np.maximum(0,1-exposure)*rr/365*cd-np.maximum(0,exposure-1)*(rr+.02)/365;excess=total-rr/365*cd
     sd=float(np.std(total,ddof=1));sh=float(excess.mean()*np.sqrt(252)/sd) if sd>1e-12 else 0.
@@ -61,12 +63,21 @@ def bootstrap(months,affected):
         selected=np.asarray(touched,bool)[idx];den=selected.sum(axis=(1,2));num=(np.asarray(effect)[idx]*selected).sum(axis=(1,2))
         value=np.full(10000,-np.inf);np.divide(num,den,out=value,where=den>0);means.append(value);empty.append(int((den==0).sum()))
     lower=float(np.sort(np.minimum(*means))[166]);return dict(lower_quantile=lower if math.isfinite(lower) else None,empty_half_repeats=empty,positive=lower>0,quantile_order_index0=166,replicates=10000,seed=131)
+REJECTED=False
 def round_check(round_no):
+    global REJECTED
     need(60<=round_no<=69,'round60..69');basepath=BASE/'cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet'
     need(sha(basepath)=='c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d','immutable TRAIN control')
     baseline=load(basepath,'2015-01-05','2021-12-30');rate=rates(True);out={}
     for suffix in 'ABC':
+        REJECTED=False
         path=BASE/f't012/R{round_no}/{round_no}{suffix}.parquet';digest=sha(path);q=load(path,'2015-01-05','2021-12-30')
+        excess=q.groupby('date').pos.sum()/17
+        if excess.max()>1+1e-9:
+            need('--rejected-diagnostics' in sys.argv,'inherited caps')
+            need('capital' in json.loads((path.parent/'result.json').read_text())[path.stem]['fail'],'mandatory refusal')
+            REJECTED=True
+
         a=baseline.set_index(['date','ticker']).sort_index();b=q.set_index(['date','ticker']).sort_index();need(a.index.equals(b.index),'exact original calendar/presence; no fill/crop')
         delta=(b.g_close-b.cost)-(a.g_close-a.cost);changed=((b.pos-a.pos).abs()>1e-12)|(delta.abs()>1e-12)|((b.cost-a.cost).abs()>1e-12)
         dates=pd.DatetimeIndex(a.index.get_level_values('date'));months=dates.to_period('M');effects=[];flags=[];halves={}
@@ -83,7 +94,7 @@ def round_check(round_no):
         for year in range(2015,2022):
             c=metrics(q[q.date.dt.year!=year],rate,6);z=metrics(baseline[baseline.date.dt.year!=year],rate,6);leave[str(year)]=dict(ret_delta=c['ret']-z['ret'],candidate=c,control=z)
         need(sha(path)==digest,'candidate after changed')
-        out[f'{round_no}{suffix}']=dict(sha256=digest,metrics=halves,leave_one_year=leave,bootstrap=bootstrap(effects,flags),scope='DAILY_NUMERIC_ONLY_NOT_SIGNAL_TRADE_RECONSTRUCTION',new_models=0)
+        out[f'{round_no}{suffix}']=dict(rejected_cap=REJECTED,sha256=digest,metrics=halves,leave_one_year=leave,bootstrap=bootstrap(effects,flags),scope='DAILY_NUMERIC_ONLY_NOT_SIGNAL_TRADE_RECONSTRUCTION',new_models=0)
     need(sha(basepath)=='c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d','TRAIN control after changed')
     return dict(round=round_no,candidates=out,status='INDEPENDENT_TRAIN_NUMERIC_CHECK_ONLY')
 def control():
