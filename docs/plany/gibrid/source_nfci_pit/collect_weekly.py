@@ -34,6 +34,7 @@ def fetch(pair):
   with urllib.request.urlopen(url,timeout=30) as f:body=f.read(10001);status=f.status;final=f.url;headers=dict(f.headers)
  except Exception as e:
   status=getattr(e,'code',None);error=type(e).__name__+': '+str(e)
+  if getattr(e,'headers',None) is not None:headers=dict(e.headers)
   if hasattr(e,'read'):body=e.read(10001)
  row=dict(series=series,vintage_date=date,cosd=start,coed=date,url=url,final_url=final,headers=headers,status=status,file=name,bytes=len(body),sha256=hashlib.sha256(body).hexdigest(),retrieved_at_utc=dt.datetime.now(dt.timezone.utc).isoformat(),clock_upper_bound_utc=(dt.datetime.combine(d+dt.timedelta(days=1),dt.time(12),tzinfo=dt.timezone.utc)).isoformat(),earliest_moscow_origin=(d+dt.timedelta(days=2)).isoformat(),error=error)
  (R/'bodies'/name).write_bytes(body)

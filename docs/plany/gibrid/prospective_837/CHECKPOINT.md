@@ -111,6 +111,36 @@ Root повторяет independent цепочку и фиксирует дан�
 После root release — неизменный scorer, независимые quality702 и
 глубокий fixed-forecast анализ; гипотезу/ширину не менять по результату.
 
+## Итог 837 и следующий 838 R1
+
+Quality/scorer freeze 60e637240; release и --check PASS, 702 ledger.
+Root counter после выпуска 224600. Independent quality PASS:
+702 metrics, 1001130 SHA values, 16698 daily, 2392 groups, 6 decisions.
+Допуск 0/6. Текущие Y/loss 837 теперь прочитаны разрешённым release.
+Deep report и --check PASS; independent 36 direction/cost, 30 profile,
+30 action, 3432 source states, 6 coverage, 66 concentration, 6 summary.
+V лучше L_J в 2016, хуже на всех h 2018. V2018 улучшает N/A/K,
+но h22 хуже matched M. В 2016 K лучше V на всех h. Cap нигде не активен.
+У N−L_J и V−L_J gain отрицателен на каждом h 2018; производная
+фиксированного луча в нуле положительна, convexity исключает улучшение
+любым положительным alpha на этом луче. Новых forecasts/alpha не было.
+Это не объявление NFCI вообще бесполезным. H152_P22 прежняя.
+
+Root поручил 838 R1. Дизайн/критика/pure сохранены ДО 837 quality,
+commit f9955b590: prospective_838/R1_DESIGN.md, R1_REVIEW.md, pure_r1.py.
+Нельзя менять формулы/штраф/active minimum по исходу 837. Новая К841
+до real input/fit. m>=9 private-active, inactive beta=0, не использовать
+их учебные Y. D=число unique origin учебной библиотеки ACTIVE A,
+не max n_i. Веса D/(17 n_i) только A, fixed17 не перенормировать на m.
+Штраф private11/17, shared11; N/A/V fit, K fittedV с queryq0.
+Query common-ready из raw22 pathreason, не old835 private-valid;
+inactive known/pathready получает common-only, active с unknown KGE
+полностью L_J. Gather private dot без 0*NaN. Ordinary unconstrained
+solution gradient<=1e-11, cap только query; heavy-tail/overflow
+backtracking synthetics до real fit. Source520 reuse допустим после
+К841 и независимого этапа input/support. Own LJ replay и production
+schedule ведут research/reserve — не дублировать.
+
 ## 2026-12-17 01:18 MSK · 837 завершён, работа продолжается к 838 R1
 
 Глубокий круг 837 завершён, допуск качества 0/6. Счётчик 224600 =

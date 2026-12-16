@@ -19,6 +19,8 @@ def main():
     route=json.loads((HERE/'ROUTE.json').read_text())
     assert route['candidate'] is None
     assert route['model_metrics_opened']==0 and route['closed_panels_read']==[]
+    assert route['hybrid_compatibility']['status']=='PENDING'
+    assert route['hybrid_compatibility']['final_read_allowed'] is False
     assert route['locks']['R22_NUM_S_E']=='R22_ONLY_NOT_GLOBAL'
     assert route['locks']['final_full_T2019']=='CONDITIONAL_G006_QUALIFIED_PROCEDURE'
     auth=json.loads((REPO/'docs/plany/gibrid/g006/reserve/R22_NUM_HISTORY_AUTH.json').read_text())
@@ -39,7 +41,7 @@ def main():
     assert [ast.literal_eval(d) for d in boot.args.defaults]==[22,9999]
     result=dict(passed=True,scope='STATIC_PASSPORT_ONLY',sources=len(lock),
                 project_modules_executed=False,panels_read=0,metrics_computed=0,
-                candidate='NONE_QUALIFIED',new_absolute='CONDITIONAL_G006_ROUTE',
+                candidate='NONE_QUALIFIED',new_absolute='HYBRID_COMPATIBILITY_PENDING',
                 native_H152='EARLY_TARGET_ANCHOR_BLOCKER',R22_E='ONLY_R22_LOCK')
     data=json.dumps(result,indent=2,sort_keys=True)+'\n'
     path=HERE/'validation.json'
