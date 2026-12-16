@@ -1,0 +1,16 @@
+test_avail (test796.Joint) ... ok
+test_clock (test796.Joint) ... ok
+test_newton (test796.Joint) ... ok
+test_tied (test796.Joint) ... ok
+test_clock (test815.Checks) ... ok
+test_coverage (test815.Checks) ... ok
+test_fixed (test815.Checks) ... ok
+test_limit (test815.Checks) ... ok
+test_algebra (test816.Checks) ... ok
+test_group (test816.Checks) ... ok
+test_ledger (test816.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.057s
+
+OK
