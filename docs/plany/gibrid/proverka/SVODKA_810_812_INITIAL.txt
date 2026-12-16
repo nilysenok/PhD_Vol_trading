@@ -1,0 +1,1 @@
+First run: AssertionError line 75. Audit incorrectly required literal word propuska in MAP; the actual MAP names activity and measurability. Corrected only the textual assertion to the existing semantic statement. All preceding numerical checks passed. No source table changed.

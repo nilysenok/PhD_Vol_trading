@@ -1,0 +1,43 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "excluded": "R22, panels, implementations, new estimates",
+  "links": 14,
+  "widths": [
+    49,
+    47
+  ],
+  "interior": 10,
+  "date_sensitive": 6,
+  "diagnostic_numbers": 2232,
+  "signs": 36,
+  "early_added": 0,
+  "cumulative": 215258,
+  "sha256": {
+    "OTCHET_krugi_807_809.md": "eb24645349ed2f3b6d5eee60b138f9fa10fdc4508ae39c639722723482e47263",
+    "OTCHET_krugi_810_812.md": "b339048ba9efcf64a174fb6832068b831476ed40f9ab956d352fa47407f38c1b",
+    "deep_810/ANALIZ.md": "de53cde91804d02c993ff76a069dc0d17808c8598178dd7d0c8659b4b4f9f3cc",
+    "deep_811/ANALIZ.md": "e8e03dd8ec34d17d27e1c98083bd830d1a1abb05ae0c93a177aa4b62c2537ce5",
+    "deep_812/ANALIZ.md": "05102e769592a29a37bc37fa15769dae579fe6b0bbaedb11e1e6c8cbc3898f4d",
+    "g006/knowledge/MAP.md": "9022939dd91ccf722c4168ac694c06ead2f1d92f5ca06afc513193367a8f5420",
+    "g006/knowledge/MECHANISMS.csv": "7a880a97d22a0b67977f4038ae29e5086acac49ff4d51578cf4c1c0fe37c9e4b",
+    "g006/knowledge/RESERVE812_CHECK.md": "f25e05f0ecfb0f6bd052788e9ba93d42bfa6c6e9397f81917c21a64aafb81514",
+    "g006/knowledge/RESERVE812_PRE.md": "84a00497ca0feba3f0e9f32ea0cf35e39ebfbd5ea6ced3223d1dd860e1270795",
+    "g006/sources/S93_CHECK.md": "6a51849e0c7d987e45788df57b03355f438fe34bd3fbf226bbd3a5f1a610fcb4",
+    "kartochki/K813_krug810.md": "9dd81c3859a0f543072f249d81684c05f16d1a88c9bd19a074ab3adf3069a540",
+    "kartochki/K814_krug811.md": "d0b150d305fd825097850e4994902e2f7d42e860e8199c08eeea94589c1f30eb",
+    "kartochki/K815_krug812.md": "70f33f057c124185b4e68a13964dd0990821569d7057d7238b1f3673a73f881c",
+    "proverka/VERDIKT_810.md": "6c3908f3f11880f3ecb32c21d14a6a3f6196ef95104aef2f2c53227047fb5288",
+    "proverka/VERDIKT_811.md": "5c3defcca1d86ee6dae452c543e66a9303dbaf6cda84660cea05dcabdfa09e75",
+    "proverka/VERDIKT_812.md": "34fcff05c314d788132d04ec96394e1ce7221a6aee4ba4a8083a367bfe8ac2b8",
+    "proverka/blocks811.csv": "92ea907a2e669e38c262d9682402ccc21628d4efdca924003abaa5b0a6534c74",
+    "proverka/blocks812.csv": "8beb45f7e5f89075d8fc6a48e650ba1f5d9bf3ceb620f446e223ac5d25eac23b",
+    "proverka/detail811.csv": "0711e74d211b1625baedd5f257e10ffe0edb73c13f7f0e941a0b97b9023a817f",
+    "proverka/detail812.csv": "e04175d6f014cf3f15c549b7ff761871e17007717dbd0f7a8906d025b2d58a06",
+    "proverka/gate811.csv": "9794a40b99f99d95c06a8ac56a8e9273f05d2b1c0c877b74878af8ef4eb1f672",
+    "proverka/gate812.csv": "ccfe0135833c218b9feb2ee6708922b92f9cdecd525e3b17e3a910d29cdabe78",
+    "proverka/joint810.csv": "cca43c70e929fb80be3aa6eca8c2659d8e118990edabb03369ab75b20a876347",
+    "proverka/personal810.csv": "dced308c3aeb13f4cab75277cb932588181e59de1be54329ef2c409fe539d11a",
+    "proverka/ray810.csv": "b73ae4ac7767c96387917a326b4d5af1694298fd3cbba6ef67aaa71d4b0445e2",
+    "review_810/CHECK.md": "e9104a91e370fa7c1944879acfa66d38b2681e7256ed0c1dd07ecc258bbd589a"
+  }
+}
