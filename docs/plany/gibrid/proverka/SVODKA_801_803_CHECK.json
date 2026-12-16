@@ -1,0 +1,89 @@
+{
+  "status": "PASS_IN_SCOPE",
+  "R22": "excluded_by_instruction",
+  "minima": [
+    {
+      "year": "2016",
+      "h": "1",
+      "rule": "TP_X",
+      "value": "0.2621883297151582"
+    },
+    {
+      "year": "2016",
+      "h": "5",
+      "rule": "TP_X",
+      "value": "0.2885682644703336"
+    },
+    {
+      "year": "2016",
+      "h": "22",
+      "rule": "TP_X",
+      "value": "0.31416962915524127"
+    },
+    {
+      "year": "2018",
+      "h": "1",
+      "rule": "TP_X",
+      "value": "0.3788249319032275"
+    },
+    {
+      "year": "2018",
+      "h": "5",
+      "rule": "TP_X",
+      "value": "0.416235747152055"
+    },
+    {
+      "year": "2018",
+      "h": "22",
+      "rule": "AP_X",
+      "value": "0.4256884686502825"
+    }
+  ],
+  "ratios": [
+    {
+      "year": "2016",
+      "R_F": "80.77795097751849702969936630",
+      "RD_R": "41.67214595318955162273420587"
+    },
+    {
+      "year": "2018",
+      "R_F": "88.36099058675224681972222430",
+      "RD_R": "34.96505298801411016289820447"
+    }
+  ],
+  "links": 12,
+  "widths": [
+    49,
+    39
+  ],
+  "early_added": 1890,
+  "values": 5670,
+  "diagnostic_values": 324,
+  "cumulative": 208400,
+  "sha256": {
+    "OTCHET_krugi_798_800.md": "1e41dc316ec9ef33c99c8368db16a203c54e45fbc6ef9ab6e84dff8bffb78af2",
+    "OTCHET_krugi_801_803.md": "5d9e91ebd5da6fef4253594c0615466d44d78a0974bba524e5b10bdc06cce0de",
+    "deep_801/ANALIZ.md": "7769cbb80df663dbca2527e18ad3edfb90027d72259f22f8868c70a65aea7299",
+    "deep_802/ANALIZ.md": "6219dba6ad57999d4b57df50f65a013ab71142df5054cc27380f1e97d3c2105a",
+    "deep_803/ANALIZ.md": "8c6c3de895226b6e04b04bf5e7bae01c50b9c99ab4684f770f7cf7e82fc27e22",
+    "deep_803/RECHECK.txt": "30ad5a430b9b1dd1c4a21ac202c508cd319aa7e0ffc2989343b6a70933c240f4",
+    "g006/knowledge/MAP.md": "05bfe1ab749221394a111188b5302ca2112d01fb11b3545bb8cb374f5e3ceb54",
+    "g006/knowledge/MECHANISMS.csv": "ef0dfedf7937a292d0a47bdfdee915ae8e33da06b2799eba8d25211e4aaec44e",
+    "g006/sources/S88_CHECK.md": "b9243ec0c3385bc71449586f120175ef6b2976a8def581216738c0480249bc64",
+    "g006/sources/S89_LAYOUT_CHECK.md": "7d2cd6ffcce506a8a998365ead342cbe961900ec9eb10fe4192e73e6409d9d79",
+    "kartochki/K804_TECH.md": "f0726dc292551ca983d8e95a768e6bceb45b6eb707976ee5425c2f31ca894c77",
+    "kartochki/K805_krug802.md": "4292315504dbda045888b67e2fb0d038471d80cdffbece4f4f5915202ecef69c",
+    "proverka/VERDIKT_801.md": "e8cf55eccb0806824b4508959500df357c8fb8f9162de5d043b1fd4fb69403fa",
+    "proverka/VERDIKT_802.md": "d7284e501cdb4f8a82bd4bba47fa8d9362772479602e4786ce1dc5719d29fb45",
+    "proverka/VERDIKT_803.md": "b848c645320cb9d6beff98005f0e091ad05535a4a888997744b80d17d11a8dc2",
+    "proverka/decision801.csv": "0bc1e50b9b4f19eb7d9abd00e41bac850c107fa2aad996fa090c1108287ec1bb",
+    "proverka/decision802.csv": "7cd7306f2ce5472e15daa4c9fb36ab022a484fb2d2c0d378937df2a313b5c365",
+    "proverka/effects801.csv": "c24ebadc6ab2f82b69172fa9bc6d4b4948463a858db77659e9d93de6cedf1498",
+    "proverka/gate803.csv": "f7711c9f9f162ae7bee2f036ed5ac43a77a4f0f8d8e3b5be056c7e98e3cc2418",
+    "proverka/groups802.csv": "698a8298d36acaf1abad36ed6004e570699b4a79e00e2b992d26e26b2b31e3a3",
+    "proverka/ledger801.csv": "1b606b4c9251659bb48b3f59d00d69d05db33c0a4b63080294de8a1a4fd30fe4",
+    "proverka/personal803.csv": "81f42f61d7b50eb9b84ce4fa97e288863ff9b2b3150c60a5c2bedae015df7f2c",
+    "proverka/summary802.csv": "04ae4da77fdf2e54394dbd0903cbeda3e6f3cfad6a02e7098bd2100bb0ce9cf1",
+    "proverka/support803.csv": "adf5067f7562b43c50f5872a43efbdf69fadfda8e9000e2b1e4e340da6f7b6ba"
+  }
+}
