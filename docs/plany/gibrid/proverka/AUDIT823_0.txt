@@ -1,0 +1,35 @@
+SYNTH823.txt: OK
+RUN823_0.txt: OK
+gate823.csv: OK
+personal823.csv: OK
+support823.csv: OK
+support energy 0.0
+support remaining 0.0
+support ratio 0.0
+support 54 PASS
+gate 18 PASS
+personal energy 0.0
+personal remaining 0.0
+personal ratio 0.0
+personal effQ 1.1368683772161603e-13
+personal effX 1.1368683772161603e-13
+personal PK 5.329070518200751e-15
+personal PG 7.105427357601002e-15
+personal PE 5.329070518200751e-15
+personal VK 5.329070518200751e-15
+personal VG 7.105427357601002e-15
+personal VE 5.329070518200751e-15
+personal QK 5.329070518200751e-15
+personal QG 3.9968028886505635e-15
+personal QE 5.329070518200751e-15
+personal XK 3.552713678800501e-15
+personal XG 3.552713678800501e-15
+personal XE 2.4424906541753444e-15
+personal cV 5.551115123125783e-16
+personal sV 0.0
+personal cQ 2.4424906541753444e-15
+personal sQ 2.220446049250313e-15
+personal cX 2.55351295663786e-15
+personal sX 1.942890293094024e-15
+personal 918 PASS
+PASS

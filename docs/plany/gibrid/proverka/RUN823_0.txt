@@ -1,0 +1,49 @@
+SYNTH820.txt: OK
+RUN820_0.txt: OK
+gate820.csv: OK
+support820.csv: OK
+core823.py: OK
+run823.py: OK
+THEORY823.md: OK
+test823.py: OK
+TEST823_0.txt: OK
+core816.py: OK
+pre816.py: OK
+core819.py: OK
+core820.py: OK
+core821.py: OK
+SHA821.txt: OK
+SHA819_FINAL.txt: OK
+../kartochki/K826_krug823.md: OK
+SYNTH821.txt: OK
+RUN821_0.txt: OK
+gate821.csv: OK
+history821.csv: OK
+support821.csv: OK
+PASS archive 1458 16634160 5758bdd354e2e76d5b04be6e11777752be8729fd25e6e0054a31d58345d691be
+full 2014-06-09 00:00:00 2015-12-30 00:00:00 6671 8803a512a09eba0c37261cef77a4bbbc4d6883d209639adbd8b351646e00c733
+T2019 2014-06-09 00:00:00 2017-12-29 00:00:00 15239 a9bf289e066c427911e6910e00f1d65e26a0240b820ad11ae6deff8a3796a1b0
+PASS 918+54 K824
+personal 918 f36005ff2876ea7274dbd33baa59ec6fa027fef6a7dc27e734aeafaa1d45ca70
+support 54 00aa0ca36354e8346df74ca0d81e3f6153744ae788bb3f6a678ad9f5571e18dc
+branch  h channel  wins  outer  passed
+ T2019  1       V     0      0       0
+ T2019  1       Q    11      1       1
+ T2019  1       X    11      1       1
+ T2019  5       V     0      0       0
+ T2019  5       Q    11      1       1
+ T2019  5       X    11      1       1
+ T2019 22       V     0      0       0
+ T2019 22       Q    11      1       1
+ T2019 22       X    11      1       1
+  full  1       V     0      0       0
+  full  1       Q     3      1       1
+  full  1       X     3      1       1
+  full  5       V     0      0       0
+  full  5       Q     3      1       1
+  full  5       X     3      1       1
+  full 22       V     0      0       0
+  full 22       Q     3      1       1
+  full 22       X     3      1       1
+gate 18 1eea2e2636aeda35a8ff607757571fceb459d97677efdc45c8622f6864dc101e
+PASS
