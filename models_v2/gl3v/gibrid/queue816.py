@@ -61,7 +61,9 @@ def eligible(history,cut):
                 basis=a[:,[*range(WIDTH[parent]),idx+1]]
                 y=a[:,idx]
                 beta=np.linalg.lstsq(basis,y,rcond=1.e-12)[0]
-                counts[key.lower()]+=int(np.linalg.norm(y-basis@beta)>1.e-10)
+                residual=y-np.einsum('ij,j->i',basis,beta)
+                assert np.isfinite(residual).all()
+                counts[key.lower()]+=int(np.linalg.norm(residual)>1.e-10)
         state=(ids,mu,x,data) if min(counts.values()) else None
     return dict(**info,**counts),rows,state
 

@@ -1,0 +1,18 @@
+...................                                                      [100%]
+19 passed in 0.94s
+full 2015Q1
+full 2015Q2
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen816.py", line 193, in <module>
+    run('--check' in sys.argv,'--release' in sys.argv)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen816.py", line 156, in run
+    branch(tag,yr,out,buf,release)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/screen816.py", line 96, in branch
+    info,rows,state=r.eligible(old,start)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/queue816.py", line 64, in eligible
+    counts[key.lower()]+=int(np.linalg.norm(y-basis@beta)>1.e-10)
+RuntimeWarning: divide by zero encountered in matmul
