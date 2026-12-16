@@ -1,3 +1,23 @@
+## 2026-12-17 02:48 MSK · 839: metadata этап, новые источники отдельно
+
+Продолжается поручение довести до результата без остановки. H152_P22
+не изменена; цели открыты, счётчик225302. 838 закрыт0/6 в c7ef601af.
+839 math V2 зафиксирована a07d742a0, Decimal40/core/codec ec24f1a1e,
+metadata caller ec7a3c917. Root pure и independent freeze-only PASS.
+Разрешён только historical metadata/rank precontrol, затем независимая
+сверка54входов/6potential. r/Y/beta, новые fits/quality ещё закрыты.
+Negative global potential означает STOP до всех новых fits/quality.
+
+Source pilot/method и отрицательный аудит LG/XGB закреплены a8319295b.
+VIX/VXV pilot:9точных snapshots,2orphan excluded,1current fallback
+quarantine; no model admission. Полные официальные method bodies
+проверены, но это не proof historical first-publication/formula continuity.
+Dense collector2302new requests пока только pure/static review, сети0;
+независимая проверка потребовала сохранить HTTP partial failed body.
+Никакие VIX данные не добавляются в frozen839. Closed composition всё
+ещё HYBRID_COMPATIBILITY_PENDING, final/full/test2019/OOS/R22/DM закрыты.
+Math-only uniform bound не снимает source/protocol requirements Г006.
+
 ## 2026-12-17 02:03 MSK · 838 завершён 0/6, следующий проект 839
 
 Quality 838 после freeze 6a2d49a9e выпущено и независимо подтверждено:
