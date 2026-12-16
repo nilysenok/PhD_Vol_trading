@@ -1,0 +1,9 @@
+{
+  "old_pairs": 598,
+  "path_unavailable": 2,
+  "unavailable_names": [
+    "IRAO"
+  ],
+  "current_losses_read": false,
+  "reason": "historical feature not defined under positive 22RV / known break contract"
+}
