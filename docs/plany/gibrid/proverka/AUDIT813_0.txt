@@ -1,0 +1,9 @@
+SYNTH813.txt: OK
+RUN813_0.txt: OK
+blocks813.csv: OK
+detail813.csv: OK
+gate813.csv: OK
+detail 306 PASS
+blocks 18 PASS
+gate 6 PASS
+PASS

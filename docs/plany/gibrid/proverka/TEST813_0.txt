@@ -1,0 +1,10 @@
+test_bound (test813.Checks) ... ok
+test_mirror (test813.Checks) ... ok
+test_price (test813.Checks) ... ok
+test_reflection (test813.Checks) ... ok
+test_trend (test813.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

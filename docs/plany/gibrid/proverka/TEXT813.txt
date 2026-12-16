@@ -1,0 +1,32 @@
+X 74 40 0 34 {'LSRG': 17, 'PHOR': 14, 'OGKB': 10, 'IRAO': 5, 'SBER': 5, 'VTBR': 5, 'MOEX': 3, 'MTLR': 3, 'AFLT': 3, 'RTKM': 3, 'ALRS': 2, 'MGNT': 1, 'NVTK': 1, 'HYDR': 1, 'MTSS': 1}
+L 62 40 1 21 {'LSRG': 17, 'PHOR': 13, 'OGKB': 11, 'TATN': 4, 'IRAO': 3, 'ALRS': 2, 'MOEX': 2, 'MTSS': 2, 'NVTK': 2, 'RTKM': 2, 'SBER': 2, 'LKOH': 1, 'VTBR': 1}
+T 109 40 20 49 {'LSRG': 17, 'SBER': 13, 'PHOR': 13, 'OGKB': 11, 'LKOH': 8, 'MOEX': 7, 'MGNT': 6, 'TATN': 5, 'VTBR': 5, 'NVTK': 4, 'MTLR': 4, 'ALRS': 4, 'HYDR': 4, 'MTSS': 3, 'IRAO': 2, 'RTKM': 2, 'AFLT': 1}
+F 75 40 0 35 {'LSRG': 17, 'PHOR': 15, 'VTBR': 8, 'OGKB': 8, 'TATN': 5, 'HYDR': 4, 'MGNT': 3, 'RTKM': 3, 'SBER': 3, 'LKOH': 2, 'MTSS': 2, 'IRAO': 2, 'ALRS': 2, 'AFLT': 1}
+               days  cold  short  live   X   L   T   F
+branch block                                          
+T2019  2015Q1  1003   340     86   577  11   8   6  10
+       2015Q2  1037     0    160   877  13  15  10  11
+       2015Q3  1122     0    281   841  11  13  10  11
+       2015Q4  1088     0    230   858  13  14  10  13
+       2016Q1  1037     0    181   856  13  13  11  11
+       2016Q2  1037     0    172   865  12  13   9  14
+       2016Q3  1122     0    198   924  12  12  13  13
+       2016Q4  1088     0    171   917  14  13   9  13
+       2017Q1  1054     0     79   975  11  15  11  14
+       2017Q2  1037     0     61   976  13  16  13  15
+       2017Q3  1105     0     65  1040  15  16  14  14
+       2017Q4  1088     0     64  1024  14  15  15  15
+       2018    4318     0    288  4030  17  17  16  17
+full   2015Q1  1003   340     86   577  11   8   6  10
+       2015Q2  1037     0    160   877  13  15  10  11
+       2015Q3  1122     0    281   841  11  13  10  11
+       2015Q4  1088     0    230   858  13  14  10  13
+       2016    4284     0    722  3562  15  14  14  15
+2016 {'days': 4284, 'cold': 0, 'short': 722, 'live': 3562, 'slots': 175889, 'mirror': 84165, 'kp': 9432, 'kl': 4660, 'movable': 2784, 'ambiguous': 789, 'flat': 773, 'Xfree': 2462, 'Xplus': 2226, 'Xminus': 207, 'Xzero': 29, 'Lfree': 533, 'Lplus': 276, 'Lminus': 257, 'Lzero': 0, 'Tfree': 2677, 'Tplus': 1171, 'Tminus': 1506, 'Tzero': 0, 'Ffree': 3562, 'Fplus': 917, 'Fminus': 2645, 'Fzero': 0, 'X': 15, 'L': 14, 'T': 14, 'F': 15}
+branch block ticker  days  cold  short  live  slots  mirror  kp  kl  movable  ambiguous  flat  Xfree  Xplus  Xminus  Xzero  Lfree  Lplus  Lminus  Lzero  Tfree  Tplus  Tminus  Tzero  Ffree  Fplus  Fminus  Fzero     X     L     T     F
+  full  2016   LSRG   252     0    237    15    393      97  34  20        8          3     4      6      6       0      0      1      1       0      0     15      0      15      0     15      1      14      0 False False False False
+  full  2016   OGKB   252     0    229    23    706     245  62  28       17          2     7     15     13       2      0      0      0       0      0     23      0      23      0     23      6      17      0  True False False  True
+  full  2016   PHOR   252     0    252     0      0       0   0   0        0          0     0      0      0       0      0      0      0       0      0      0      0       0      0      0      0       0      0 False False False False
+2018 {'days': 4318, 'cold': 0, 'short': 288, 'live': 4030, 'slots': 197434, 'mirror': 93964, 'kp': 10555, 'kl': 5199, 'movable': 3157, 'ambiguous': 871, 'flat': 806, 'Xfree': 2820, 'Xplus': 2495, 'Xminus': 288, 'Xzero': 37, 'Lfree': 588, 'Lplus': 307, 'Lminus': 281, 'Lzero': 0, 'Tfree': 3270, 'Tplus': 1110, 'Tminus': 2160, 'Tzero': 0, 'Ffree': 4030, 'Fplus': 1038, 'Fminus': 2992, 'Fzero': 0, 'X': 17, 'L': 17, 'T': 16, 'F': 17}
+branch block ticker  days  cold  short  live  slots  mirror  kp  kl  movable  ambiguous  flat  Xfree  Xplus  Xminus  Xzero  Lfree  Lplus  Lminus  Lzero  Tfree  Tplus  Tminus  Tzero  Ffree  Fplus  Fminus  Fzero    X    L     T    F
+ T2019  2018   SBER   254     0      0   254  12954    6350 659 329      197         57    55    176    166       9      1     38     19      19      0      2      0       2      0    254     53     201      0 True True False True
