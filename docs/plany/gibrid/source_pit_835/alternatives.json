@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fpublish%2Fscheduledtask%2Fmktdata%2Fdatahouse%2F&matchType=prefix&output=json&from=20140101&to=20161231&filter=statuscode%3A200&filter=original%3A%28%3Fi%29.%2Avvix.%2A&collapse=urlkey&limit=30&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "file": "alternative_0.txt",
+    "status": 200,
+    "bytes": 229,
+    "sha256": "a6ed0c74ff9ed2ef304c44d035b9f214e8e77022520cf54d831aa5984ef4d706"
+  },
+  {
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fmicro%2FVVIX%2F&matchType=prefix&output=json&from=20140101&to=20161231&filter=statuscode%3A200&filter=original%3A%28%3Fi%29.%2Avvix.%2A&collapse=urlkey&limit=30&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "file": "alternative_1.txt",
+    "status": 200,
+    "bytes": 798,
+    "sha256": "284508c05c92a54810b3da2ea2bf57472e4a2847469c8e6083856d525ca3b396"
+  }
+]

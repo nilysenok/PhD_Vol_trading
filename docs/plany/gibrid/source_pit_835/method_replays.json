@@ -1,0 +1,24 @@
+[
+  {
+    "capture_utc": "20140408133724",
+    "original": "http://www.cboe.com/micro/VVIX/VVIXFAQ.aspx",
+    "url": "https://web.archive.org/web/20140408133724id_/http://www.cboe.com/micro/VVIX/VVIXFAQ.aspx",
+    "sha1": "VHYK3XUMKLPWM6NF5AGZMMY2RN36XZVC",
+    "sha256": "4ac9b45583198d1355f226f2528b9764b44a0c227317171d8039dc9c82ca8b10",
+    "bytes": 88493,
+    "file": "method_20140408133724.html",
+    "exact_timestamp_assertion_passed_at_download": true,
+    "final_url_not_retained": true
+  },
+  {
+    "capture_utc": "20140408134205",
+    "original": "http://www.cboe.com/micro/VVIX/VVIXwhitepaper.aspx",
+    "url": "https://web.archive.org/web/20140408134205id_/http://www.cboe.com/micro/VVIX/VVIXwhitepaper.aspx",
+    "sha1": "FDNWHLPDPUQ2GSVZKF77YPOF6MO6EFBG",
+    "sha256": "b465a48bddff355cce6f7ef6c79717a6defe4ab8879e3244284ee8ea8d3dd6dc",
+    "bytes": 95244,
+    "file": "method_20140408134205.html",
+    "exact_timestamp_assertion_passed_at_download": true,
+    "final_url_not_retained": true
+  }
+]

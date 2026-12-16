@@ -1,0 +1,7 @@
+[["timestamp","original","statuscode","mimetype","digest"],
+["20140309175344","http://www.cboe.com:80/micro/vvix/","200","text/html","3YDCQVAJ5TY37DILH3HQGSZJ3X37W3TA"],
+["20140209091418","http://www.cboe.com/micro/vvix/default.aspx","200","text/html","LTQVP44UWDECV53KGNOKHAYVC4PSH2NQ"],
+["20150714193235","http://www.cboe.com:80/micro/vvix/documents/vvix-termstructure.pdf","200","application/pdf","SYBRPLBPCWVRGVSRSJJ6QSQW4G2V2RAU"],
+["20140528104153","http://www.cboe.com/micro/vvix/VVIX.jpg","200","image/jpeg","J5MSRZYY63JTJ2GZIW45USAPW4GY5PT2"],
+["20140408133724","http://www.cboe.com/micro/VVIX/VVIXFAQ.aspx","200","text/html","VHYK3XUMKLPWM6NF5AGZMMY2RN36XZVC"],
+["20140408134205","http://www.cboe.com/micro/VVIX/VVIXwhitepaper.aspx","200","text/html","FDNWHLPDPUQ2GSVZKF77YPOF6MO6EFBG"]]

@@ -1,0 +1,21 @@
+{
+  "cdx_captures": 14,
+  "checked_bodies": 1,
+  "first": {
+    "capture_utc": "2014-04-08T13:50:43+00:00",
+    "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv",
+    "bytes": 32585,
+    "sha1": "TPZS77QLCHFHQRX62TW7E43XMGLNFY7D",
+    "sha256": "cae74669d90f9ee1ee081946ea40da9fb93ce18b6ac214a69e2cbbafe64edcc4",
+    "rows": 1828,
+    "first_date": "2007-01-03",
+    "last_date": "2014-04-07",
+    "missing_dates": [
+      "2010-11-11"
+    ],
+    "known_no_later_than": "2014-04-08T13:50:43+00:00",
+    "first_publication_proven": false
+  },
+  "passed": true,
+  "source_admission": "OPEN: methodology/as-of/coverage not yet checked"
+}

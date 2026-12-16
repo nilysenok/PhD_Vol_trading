@@ -1,0 +1,260 @@
+{
+  "methodology": [
+    {
+      "capture_utc": "20140408133724",
+      "digest_passed": true,
+      "final_url_retained": false
+    },
+    {
+      "capture_utc": "20140408134205",
+      "digest_passed": true,
+      "final_url_retained": false
+    }
+  ],
+  "real_origin_join": {
+    "real_origins": 1724,
+    "per_branch": {
+      "full": 609,
+      "T2019": 1115
+    },
+    "summaries": [
+      {
+        "branch": "T2019",
+        "block": "2014Q3",
+        "origins": 43,
+        "known": 43,
+        "unique_captures": 1,
+        "min_row_age": 3,
+        "median_row_age": 34,
+        "max_row_age": 63
+      },
+      {
+        "branch": "T2019",
+        "block": "2014Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 2,
+        "min_row_age": 2,
+        "median_row_age": 48.5,
+        "max_row_age": 84
+      },
+      {
+        "branch": "T2019",
+        "block": "2015Q1",
+        "origins": 59,
+        "known": 59,
+        "unique_captures": 1,
+        "min_row_age": 3,
+        "median_row_age": 45,
+        "max_row_age": 88
+      },
+      {
+        "branch": "T2019",
+        "block": "2015Q2",
+        "origins": 61,
+        "known": 61,
+        "unique_captures": 2,
+        "min_row_age": 2,
+        "median_row_age": 49,
+        "max_row_age": 109
+      },
+      {
+        "branch": "T2019",
+        "block": "2015Q3",
+        "origins": 66,
+        "known": 66,
+        "unique_captures": 2,
+        "min_row_age": 5,
+        "median_row_age": 94.5,
+        "max_row_age": 141
+      },
+      {
+        "branch": "T2019",
+        "block": "2015Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 1,
+        "min_row_age": 27,
+        "median_row_age": 73.5,
+        "max_row_age": 117
+      },
+      {
+        "branch": "T2019",
+        "block": "2016Q1",
+        "origins": 61,
+        "known": 61,
+        "unique_captures": 1,
+        "min_row_age": 122,
+        "median_row_age": 166,
+        "max_row_age": 209
+      },
+      {
+        "branch": "T2019",
+        "block": "2016Q2",
+        "origins": 61,
+        "known": 61,
+        "unique_captures": 2,
+        "min_row_age": 3,
+        "median_row_age": 251,
+        "max_row_age": 294
+      },
+      {
+        "branch": "T2019",
+        "block": "2016Q3",
+        "origins": 66,
+        "known": 66,
+        "unique_captures": 1,
+        "min_row_age": 7,
+        "median_row_age": 53.5,
+        "max_row_age": 98
+      },
+      {
+        "branch": "T2019",
+        "block": "2016Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 2,
+        "min_row_age": 2,
+        "median_row_age": 143.5,
+        "max_row_age": 187
+      },
+      {
+        "branch": "T2019",
+        "block": "2017Q1",
+        "origins": 62,
+        "known": 62,
+        "unique_captures": 1,
+        "min_row_age": 7,
+        "median_row_age": 49.5,
+        "max_row_age": 94
+      },
+      {
+        "branch": "T2019",
+        "block": "2017Q2",
+        "origins": 61,
+        "known": 61,
+        "unique_captures": 2,
+        "min_row_age": 4,
+        "median_row_age": 49,
+        "max_row_age": 122
+      },
+      {
+        "branch": "T2019",
+        "block": "2017Q3",
+        "origins": 65,
+        "known": 65,
+        "unique_captures": 1,
+        "min_row_age": 66,
+        "median_row_age": 110,
+        "max_row_age": 154
+      },
+      {
+        "branch": "T2019",
+        "block": "2017Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 2,
+        "min_row_age": 3,
+        "median_row_age": 46.5,
+        "max_row_age": 196
+      },
+      {
+        "branch": "T2019",
+        "block": "2018",
+        "origins": 254,
+        "known": 254,
+        "unique_captures": 3,
+        "min_row_age": 3,
+        "median_row_age": 123.5,
+        "max_row_age": 301
+      },
+      {
+        "branch": "full",
+        "block": "2014Q3",
+        "origins": 43,
+        "known": 43,
+        "unique_captures": 1,
+        "min_row_age": 3,
+        "median_row_age": 34,
+        "max_row_age": 63
+      },
+      {
+        "branch": "full",
+        "block": "2014Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 2,
+        "min_row_age": 2,
+        "median_row_age": 48.5,
+        "max_row_age": 84
+      },
+      {
+        "branch": "full",
+        "block": "2015Q1",
+        "origins": 59,
+        "known": 59,
+        "unique_captures": 1,
+        "min_row_age": 3,
+        "median_row_age": 45,
+        "max_row_age": 88
+      },
+      {
+        "branch": "full",
+        "block": "2015Q2",
+        "origins": 61,
+        "known": 61,
+        "unique_captures": 2,
+        "min_row_age": 2,
+        "median_row_age": 49,
+        "max_row_age": 109
+      },
+      {
+        "branch": "full",
+        "block": "2015Q3",
+        "origins": 66,
+        "known": 66,
+        "unique_captures": 2,
+        "min_row_age": 5,
+        "median_row_age": 94.5,
+        "max_row_age": 141
+      },
+      {
+        "branch": "full",
+        "block": "2015Q4",
+        "origins": 64,
+        "known": 64,
+        "unique_captures": 1,
+        "min_row_age": 27,
+        "median_row_age": 73.5,
+        "max_row_age": 117
+      },
+      {
+        "branch": "full",
+        "block": "2016",
+        "origins": 252,
+        "known": 252,
+        "unique_captures": 3,
+        "min_row_age": 2,
+        "median_row_age": 150.5,
+        "max_row_age": 294
+      }
+    ],
+    "passed": true
+  },
+  "source_admission": "PASS_NARROW_SPARSE_STATE",
+  "allowed_fields": [
+    "last_captured_positive_VVIX_percent",
+    "row_age_calendar_days"
+  ],
+  "audit_fields": [
+    "capture_utc",
+    "capture_Moscow_date",
+    "last_row_date",
+    "known"
+  ],
+  "asof": "capture Moscow date strictly earlier than origin date",
+  "unknown_action": "explicit NA and parent forecast fallback; retain evaluation row",
+  "allowed_model_origin_range": "2014-08-01 through 2018-12-29, existing two prefix axes only",
+  "predictor_use": "separate pre-registered model card required; no forecast benefit admitted",
+  "contract_sha256": "7672d32a5c8cd913ec70664587c7d7bdc755efbf3d5f80c3d63d6e97e97554db"
+}

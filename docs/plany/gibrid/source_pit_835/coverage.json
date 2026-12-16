@@ -1,0 +1,42 @@
+[
+  {
+    "origin_date": "2014-08-01",
+    "rule": "capture_date_Moscow < origin_date",
+    "cutoff_moscow": "2014-08-01T00:00:00+04:00",
+    "capture_utc": "20140730054230",
+    "last_row": "2014-07-29",
+    "row_age_calendar_days": 3
+  },
+  {
+    "origin_date": "2015-01-01",
+    "rule": "capture_date_Moscow < origin_date",
+    "cutoff_moscow": "2015-01-01T00:00:00+03:00",
+    "capture_utc": "20141008063327",
+    "last_row": "2014-10-07",
+    "row_age_calendar_days": 86
+  },
+  {
+    "origin_date": "2015-01-12",
+    "rule": "capture_date_Moscow < origin_date",
+    "cutoff_moscow": "2015-01-12T00:00:00+03:00",
+    "capture_utc": "20150104014905",
+    "last_row": "2015-01-02",
+    "row_age_calendar_days": 10
+  },
+  {
+    "origin_date": "2016-01-01",
+    "rule": "capture_date_Moscow < origin_date",
+    "cutoff_moscow": "2016-01-01T00:00:00+03:00",
+    "capture_utc": "20150908195538",
+    "last_row": "2015-09-04",
+    "row_age_calendar_days": 119
+  },
+  {
+    "origin_date": "2018-01-01",
+    "rule": "capture_date_Moscow < origin_date",
+    "cutoff_moscow": "2018-01-01T00:00:00+03:00",
+    "capture_utc": "20171111104642",
+    "last_row": "2017-11-10",
+    "row_age_calendar_days": 52
+  }
+]

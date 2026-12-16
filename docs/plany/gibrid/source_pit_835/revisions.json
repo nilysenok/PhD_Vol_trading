@@ -1,0 +1,80 @@
+[
+  {
+    "capture_utc": "20140730054230",
+    "common": 1827,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20141008063327",
+    "common": 1905,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20150104014905",
+    "common": 1954,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20150421143812",
+    "common": 2014,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20150908195538",
+    "common": 2087,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20160626200632",
+    "common": 2184,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20161228015256",
+    "common": 2386,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20170429184140",
+    "common": 2514,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20171111104642",
+    "common": 2598,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20180225044107",
+    "common": 2735,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20181223070207",
+    "common": 2805,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20190818034033",
+    "common": 3014,
+    "changed": 0,
+    "max_abs": 0.0
+  },
+  {
+    "capture_utc": "20191207042650",
+    "common": 3177,
+    "changed": 0,
+    "max_abs": 0.0
+  }
+]

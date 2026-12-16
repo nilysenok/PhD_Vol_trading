@@ -1,0 +1,356 @@
+{
+  "bodies": 14,
+  "total_bytes": 626670,
+  "metadata_integrity_passed": true,
+  "synthetic_asof_passed": true,
+  "revisions": [
+    {
+      "capture_utc": "2014-07-30T05:42:30+00:00",
+      "common": 1828,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2014-10-08T06:33:27+00:00",
+      "common": 1906,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2015-01-04T01:49:05+00:00",
+      "common": 1955,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2015-04-21T14:38:12+00:00",
+      "common": 2015,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2015-09-08T19:55:38+00:00",
+      "common": 2088,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2016-06-26T20:06:32+00:00",
+      "common": 2185,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2016-12-28T01:52:56+00:00",
+      "common": 2387,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2017-04-29T18:41:40+00:00",
+      "common": 2515,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2017-11-11T10:46:42+00:00",
+      "common": 2599,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2018-02-25T04:41:07+00:00",
+      "common": 2736,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2018-12-23T07:02:07+00:00",
+      "common": 2806,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2019-08-18T03:40:33+00:00",
+      "common": 3015,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    },
+    {
+      "capture_utc": "2019-12-07T04:26:50+00:00",
+      "common": 3178,
+      "changed": 0,
+      "filled_missing": [],
+      "lost_valid": [],
+      "removed_dates": [],
+      "max_abs": 0
+    }
+  ],
+  "records": [
+    {
+      "capture_utc": "2014-04-08T13:50:43+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv",
+      "bytes": 32585,
+      "sha1": "TPZS77QLCHFHQRX62TW7E43XMGLNFY7D",
+      "sha256": "cae74669d90f9ee1ee081946ea40da9fb93ce18b6ac214a69e2cbbafe64edcc4",
+      "rows": 1828,
+      "first_date": "2007-01-03",
+      "last_date": "2014-04-07",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2014-04-08T13:50:43+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": true
+    },
+    {
+      "capture_utc": "2014-07-30T05:42:30+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv",
+      "bytes": 34067,
+      "sha1": "DBR6QTC67SYDUAMZUD6BFGVQX54F4AHM",
+      "sha256": "652bf344c2dd0b3b42f3d280d65162658956ce9b6bfb073ec57390d2d3b59a22",
+      "rows": 1906,
+      "first_date": "2007-01-03",
+      "last_date": "2014-07-29",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2014-07-30T05:42:30+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2014-10-08T06:33:27+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv",
+      "bytes": 34999,
+      "sha1": "JIJX25354LZIKV6SJX7XRVGJAZKQURAL",
+      "sha256": "746c240894b8759150628b330585cc3e1f12fe750f35f4ee406dfb9990e38e4d",
+      "rows": 1955,
+      "first_date": "2007-01-03",
+      "last_date": "2014-10-07",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2014-10-08T06:33:27+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2015-01-04T01:49:05+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 36161,
+      "sha1": "OEUPQDOCDP37PX4CPDYPPQMOKSOQBBTO",
+      "sha256": "fee092ddf70d9149fe98c24361a704bf02e883781b097a250750bb966f27ff2c",
+      "rows": 2015,
+      "first_date": "2007-01-03",
+      "last_date": "2015-01-02",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2015-01-04T01:49:05+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2015-04-21T14:38:12+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 37566,
+      "sha1": "Z2BALOIGV5GFSSY4PT5BOAPJK6MCEB6F",
+      "sha256": "605e887e685c328cd7a3d769b2f3e871f0cf5f8cceb998d1289a866cac30fc92",
+      "rows": 2088,
+      "first_date": "2007-01-03",
+      "last_date": "2015-04-20",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2015-04-21T14:38:12+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2015-09-08T19:55:38+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 39428,
+      "sha1": "EC6EE6ZZZF3ZRQE3YBYYSV37ACHZDEVN",
+      "sha256": "c573d5503735c32f6796be8aced3c77e6f0f7e82ce4578144f2a7bc609eea894",
+      "rows": 2185,
+      "first_date": "2007-01-03",
+      "last_date": "2015-09-04",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2015-09-08T19:55:38+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2016-06-26T20:06:32+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 43332,
+      "sha1": "6CD4TFIJAHDISMHRUCCNJY7D7UBSIBWS",
+      "sha256": "94bf2263a066846baeb2fa7679e49ca2d97b161a4b72949ff9d72a1442bc7a16",
+      "rows": 2387,
+      "first_date": "2007-01-03",
+      "last_date": "2016-06-24",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2016-06-26T20:06:32+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2016-12-28T01:52:56+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 45784,
+      "sha1": "3GUC5RUDXAFD3OZE3HWWAJ4QDNZUEKO5",
+      "sha256": "6f851e06f8e8bc3eb88a36d7c5a46c1fda67c0301064f5cb0392550ba04a6e1d",
+      "rows": 2515,
+      "first_date": "2007-01-03",
+      "last_date": "2016-12-27",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2016-12-28T01:52:56+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2017-04-29T18:41:40+00:00",
+      "original": "http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 47384,
+      "sha1": "XD7OGMIF7WV7A476QHY4EHQBJHU272RX",
+      "sha256": "72ec9b8c4b7f210243ff9ced125bcbb3dd0b6d751d738be5c1d5d62531467be0",
+      "rows": 2599,
+      "first_date": "2007-01-03",
+      "last_date": "2017-04-28",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2017-04-29T18:41:40+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2017-11-11T10:46:42+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 50001,
+      "sha1": "FJH5PMJFXEDUPPUFY3NEM7JHTZWBYT72",
+      "sha256": "8f16b48094b9b7b1bd1b14120db7e8ba9a096fa249e74213596acc17d8fe8500",
+      "rows": 2736,
+      "first_date": "2007-01-03",
+      "last_date": "2017-11-10",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2017-11-11T10:46:42+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2018-02-25T04:41:07+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 51360,
+      "sha1": "A2FNB3WUH77ZJNFUWWSLXQ56ED46CZ2O",
+      "sha256": "4354cd4840b8329a0cc507c9e375dda0bbabdf4ec4355d474beee14e05442e4e",
+      "rows": 2806,
+      "first_date": "2007-01-03",
+      "last_date": "2018-02-23",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2018-02-25T04:41:07+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2018-12-23T07:02:07+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 55425,
+      "sha1": "CDV65XSA73I6DGEIKLIE2WSVUVO55NPN",
+      "sha256": "8a782c7138ee2455074755366e470e8eec2618ea31a6efc3087b37e1e5a85695",
+      "rows": 3015,
+      "first_date": "2007-01-03",
+      "last_date": "2018-12-21",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2018-12-23T07:02:07+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2019-08-18T03:40:33+00:00",
+      "original": "https://www.cboe.com/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 58538,
+      "sha1": "NILLDOJFZGHYW3A65O7KLY4E7EKTGUF5",
+      "sha256": "77c45b6c99d0971a5d99c797667bbf33a6a01672decd2b80c66386f9382fe79e",
+      "rows": 3178,
+      "first_date": "2007-01-03",
+      "last_date": "2019-08-16",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2019-08-18T03:40:33+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    },
+    {
+      "capture_utc": "2019-12-07T04:26:50+00:00",
+      "original": "http://www.cboe.com:80/publish/scheduledtask/mktdata/datahouse/vvixtimeseries.csv",
+      "bytes": 60040,
+      "sha1": "756JLF3JMDK5GW7WZM4DVNEAZRCTUN4C",
+      "sha256": "e30eeda643db3efce0024dc027fba78816a3d8f13b426e81ed36da060e5c3227",
+      "rows": 3256,
+      "first_date": "2007-01-03",
+      "last_date": "2019-12-06",
+      "missing_dates": [
+        "2010-11-11"
+      ],
+      "known_no_later_than": "2019-12-07T04:26:50+00:00",
+      "first_publication_proven": false,
+      "memento_header_checked": false
+    }
+  ],
+  "source_admission": "OPEN: methodology and model support not admitted",
+  "asof_contract": "capture Moscow date strictly earlier than origin Moscow date",
+  "daily_calendar_mornings": 1826,
+  "available_mornings": 1728,
+  "max_row_age_calendar_days": 303
+}

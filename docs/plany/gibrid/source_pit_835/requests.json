@@ -1,0 +1,38 @@
+[
+  {
+    "target": "www.cboe.com/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fpublish%2Fscheduledtask%2Fmktdata%2Fdatahouse%2FVVIXtimeseries.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fpublish%2Fscheduledtask%2Fmktdata%2Fdatahouse%2FVVIXtimeseries.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "status": 200,
+    "file": "cdx_0.txt",
+    "bytes": 2448,
+    "sha256": "63571c20a09c9224206b5547d0e6f389d8f0a23859162df6035cfc5cfe21ce0d"
+  },
+  {
+    "target": "www.cboe.com/micro/VVIX/documents/vixvixtermstructure.xls",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fmicro%2FVVIX%2Fdocuments%2Fvixvixtermstructure.xls&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fmicro%2FVVIX%2Fdocuments%2Fvixvixtermstructure.xls&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "status": 200,
+    "file": "cdx_1.txt",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "target": "cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv",
+    "url": "https://web.archive.org/cdx/search/cdx?url=cdn.cboe.com%2Fapi%2Fglobal%2Fus_indices%2Fdaily_prices%2FVVIX_History.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=cdn.cboe.com%2Fapi%2Fglobal%2Fus_indices%2Fdaily_prices%2FVVIX_History.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "status": 200,
+    "file": "cdx_2.txt",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "target": "www.cboe.com/publish/scheduledtask/mktdata/datahouse/vxvdailyprices.csv",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fpublish%2Fscheduledtask%2Fmktdata%2Fdatahouse%2Fvxvdailyprices.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=www.cboe.com%2Fpublish%2Fscheduledtask%2Fmktdata%2Fdatahouse%2Fvxvdailyprices.csv&output=json&from=20140101000000&to=20191231235959&filter=statuscode%3A200&collapse=timestamp%3A6&limit=80&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "status": 200,
+    "file": "cdx_3.txt",
+    "bytes": 1249,
+    "sha256": "79fec895e9c1dacdc5354244a1474a55871f48a398c749f7340a6c03221e9b37"
+  }
+]

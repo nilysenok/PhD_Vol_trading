@@ -1,0 +1,2 @@
+[["timestamp","original","statuscode","mimetype","digest"],
+["20140408135043","http://www.cboe.com/publish/scheduledtask/mktdata/datahouse/VVIXtimeseries.csv","200","application/octet-stream","TPZS77QLCHFHQRX62TW7E43XMGLNFY7D"]]
