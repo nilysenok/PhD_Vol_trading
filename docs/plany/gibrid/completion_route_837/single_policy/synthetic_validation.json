@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "real_panels_read": false,
+  "model_imports": false,
+  "metrics": 9,
+  "dm_rows": 27,
+  "holm9_families": [
+    "benchmarks_period",
+    "periods_harj"
+  ],
+  "ast_reference_agreement": true
+}

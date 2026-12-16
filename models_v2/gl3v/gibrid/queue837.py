@@ -37,7 +37,7 @@ def weights(dn, da, dv, dk):
 
 
 def issue(train_z, query_z, train_c, query_c, train_q, query_q, q0,
-          ratio, target_dates, vintage, parent, valid):
+          ratio, target_dates, vintage, parent, valid, *, detailed=False):
     """One name/h; common donor bank, source known and masks supplied explicitly."""
     ratio, parent = np.asarray(ratio, float), np.asarray(parent, float)
     valid = np.asarray(valid, bool)
@@ -54,14 +54,18 @@ def issue(train_z, query_z, train_c, query_c, train_q, query_q, q0,
     # ready flag, capped count. Unknown query cells remain uncomputed.
     stats = np.full((len(parent), 12), np.nan)
     stats[:, 10:] = 0.
+    detail = dict(mass=np.full(out.shape, np.nan), mu=np.full(out.shape, np.nan),
+                  capped=np.zeros(out.shape, bool), weights_known=np.zeros(len(parent), bool))
+    def finish():
+        return (out, stats, detail) if detailed else (out, stats)
     count, vintages = len(ratio), len(np.unique(vintage))
     levels = len(np.unique(train_q, axis=0))
     stats[:, 7:10] = (count, vintages, levels)
     if count < 22 or vintages < 4 or levels < 3:
-        return out, stats
+        return finish()
     selected = np.flatnonzero(valid)
     if not len(selected):
-        return out, stats
+        return finish()
     ds = distances(train_z, query_z[selected], train_c, query_c[selected],
                    train_q, query_q[selected], q0)
     for row, index in enumerate(selected):
@@ -72,15 +76,19 @@ def issue(train_z, query_z, train_c, query_c, train_q, query_q, q0,
         scores = np.array([ess(value, target_dates) for value in w])
         stats[index, :5] = scores
         stats[index, 6] = w[2].sum()
+        detail['mass'][:, index] = w.sum(axis=1)
+        detail['weights_known'][index] = True
         if min(scores) < 22 - 1.e-10:
             continue
         mu = (22. + w @ ratio) / (22. + w.sum(axis=1))
         shift = np.log(mu)
+        detail['mu'][:, index] = mu
+        detail['capped'][:, index] = abs(shift) > .5
         out[:, index] = parent[index] * np.exp(np.clip(shift, -.5, .5))
         stats[index, 10:] = (1., int((abs(shift) > .5).sum()))
     assert np.isfinite(out).all() and (out > 0).all()
     assert abs(np.log(out / parent)).max(initial=0.) <= .5 + 1.e-12
-    return out, stats
+    return finish()
 
 
 def self_test():
@@ -94,6 +102,12 @@ def self_test():
     out, stats = issue(*args)
     np.testing.assert_allclose(out, np.broadcast_to(parent, out.shape), rtol=0., atol=1.e-14)
     assert stats[:, 10].all()
+    detailed_out, detailed_stats, detail = issue(*args, detailed=True)
+    np.testing.assert_array_equal(out, detailed_out)
+    np.testing.assert_array_equal(stats, detailed_stats)
+    assert detail['weights_known'].all() and np.isfinite(detail['mass']).all()
+    np.testing.assert_allclose(detail['mu'], 1., atol=1.e-14)
+    assert not detail['capped'].any()
     # Donor order carries no information; neutral or non-neutral response.
     ratio = rng.lognormal(mean=0., sigma=.2, size=80)
     first, _ = issue(z, zq, c, cq, q, qq, np.zeros(2), ratio, dates,
@@ -125,10 +139,12 @@ def self_test():
     assert stats[0, 10] == 0 and np.isnan(stats[0, :7]).all()
     np.testing.assert_allclose(out[:, 1:] / parent[1:], np.exp(.5), atol=1.e-14)
     # Structural cold, not a forged positive ESS certificate.
-    out, stats = issue(z[:21], zq, c[:21], cq, q[:21], qq, np.zeros(2),
-        np.ones(21), dates[:21], vintage[:21], parent, np.ones(4, bool))
-    np.testing.assert_array_equal(out, np.broadcast_to(parent, out.shape))
-    assert not stats[:, 10].any() and np.isnan(stats[:, :7]).all()
+    for count in (0, 6, 21):
+        out, stats, detail = issue(z[:count], zq, c[:count], cq, q[:count], qq, np.zeros(2),
+            np.ones(count), dates[:count], vintage[:count], parent, np.ones(4, bool), detailed=True)
+        np.testing.assert_array_equal(out, np.broadcast_to(parent, out.shape))
+        assert not stats[:, 10].any() and np.isnan(stats[:, :7]).all()
+        assert np.isnan(detail['mass']).all() and np.isnan(detail['mu']).all()
     # Query clamp K ignores query q while V changes; neither reads Y here.
     first = distances(z, zq, c, cq, q, qq, np.zeros(2))
     second = distances(z, zq, c, cq, q, qq + .4, np.zeros(2))
