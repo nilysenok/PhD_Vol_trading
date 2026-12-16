@@ -1,0 +1,230 @@
+[
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/PRIMARY_CHECK.json",
+    "sha256": "e3fc23b3dc8d28e8d7eac701535dcf2dcc4317f47bb597cc77cc426d8fa590b2"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/RESULT.md",
+    "sha256": "099bbb1d3ffb60a94e5b637bad1608bd2a2dec97016a8f95c0c2d33213f420a5"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q1_1.npz",
+    "sha256": "d3443be0544f0ea56116d542b52e5bea8e58c136c48e45af69700aecdb5abbd2"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q1_22.npz",
+    "sha256": "fba942570c5857139f276b7735d6572bbe50fce3af121ed4edc6b3fe51d3b1d1"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q1_5.npz",
+    "sha256": "7d31026454670ac0cebde6395fd02c8275804de1c076d41b419c32c744d964b2"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q2_1.npz",
+    "sha256": "e8d22f30f6e19b44e16c842ca1b1f0b01567312f7c1253f119a86452b5c0053f"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q2_22.npz",
+    "sha256": "1ddbe333e18718a9b13a6933cf7b7d01854a3441e308b172ef692cf77c658c2c"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q2_5.npz",
+    "sha256": "2c29047b838fb2aa242e54cf05004156ff1beb494e2c8c6a1ea20b6c8373fab9"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q3_1.npz",
+    "sha256": "ca63740019c29bf5e1271648da0c9e425b2eab7dc105384a7034d96a8668fc85"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q3_22.npz",
+    "sha256": "661b6495ab350bbc8518b97754313d12c44c6c2fcb0f1564e07ff3e48411ff1e"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q3_5.npz",
+    "sha256": "629b07246f2330be3a71b9b78ee620262cb545755595f8792b292fbcdf75b42c"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q4_1.npz",
+    "sha256": "95849e860b77052e9c681770ffe76773433cd9c52409bf6628b4a5493a4a7bb9"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q4_22.npz",
+    "sha256": "6e73990ddda41e31bc72b8c1828e4d8351cce228d5e35fdb50998b4c4343dc08"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2015Q4_5.npz",
+    "sha256": "0e5d48f9ed113e2376416869f22e6040199104050a915a203e0d242806623791"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q1_1.npz",
+    "sha256": "33b6df56d2cab8d65f96c175271905242bda8b37d6597902b3bab8d51ee5e7bb"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q1_22.npz",
+    "sha256": "6cbd5566818deb420b9dd9602b20869b856c221f6efbd9f28c1e93e63f01d5e3"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q1_5.npz",
+    "sha256": "52182b385e7c91b034ec5cd1fc7ee637dcfbb08cdc248d54c95030c62af0221f"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q2_1.npz",
+    "sha256": "427f61d9f659860454973e84ed3722e757d96bb44063e2db874041785dc7aa25"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q2_22.npz",
+    "sha256": "654502c09d8fab72c7e5f1656b34052722f5938696989bf24e4835cda32aee68"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q2_5.npz",
+    "sha256": "1655449d280e8f88a96be196e37435112e5fc71dd75d9852ffaa55de99649f70"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q3_1.npz",
+    "sha256": "78e967f20f21f9e04ac2f5e36d50d282cadd5412c5df5c2f08b24917964ff483"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q3_22.npz",
+    "sha256": "0b1d279f865810e33a971625c6a37818ebd4868551eccfbf666748e9460173ac"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q3_5.npz",
+    "sha256": "dbad9ac2a4ce614498f994ce5392b358de46526486d0ef3e8db6a8ba07e56f1d"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q4_1.npz",
+    "sha256": "aebc262cba7a49e80acb2e763534d33f1d07d5dba7670dc9e86617cb6a3420c8"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q4_22.npz",
+    "sha256": "89914bccd79dd5521ca6e04852a67386d9a5fb99d67d75172b039fc9346444fe"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2016Q4_5.npz",
+    "sha256": "142ab68bdf8c08132586f78c5367fd36df8a83854ff61935b9301729594bdc5f"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q1_1.npz",
+    "sha256": "d4efce1662327da4991eb7591c8753a91b6eb6b34d96e2694a21ecee6ff11a8c"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q1_22.npz",
+    "sha256": "90a883e1d4408e549083bcaebe0422d67d210a892cdc2ddf3426218551bfcae4"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q1_5.npz",
+    "sha256": "fa2d2b9d710728e72fa78098ae8d1442890da017fb11c684eadc036865c4f8de"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q2_1.npz",
+    "sha256": "0fe0e1b21a11411c9d96a69baa407ab08ec57a5210103b71006775550e6e775f"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q2_22.npz",
+    "sha256": "eb375806ab18744e161758e1626c4a986c07ed6719c37469fd6f9079e835aa40"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q2_5.npz",
+    "sha256": "3f334d92f2a36d1f0f9cc6605adbbb876029f953445ff4182152987f31491ada"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q3_1.npz",
+    "sha256": "9fa9fe6cf079dc926c513626ddb7fe7f7879059657b103b7747049e38b54e963"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q3_22.npz",
+    "sha256": "73e00144ed72d318155201e5ffb1fd3bee571dc74da1079ce5c07696e7a61ecd"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q3_5.npz",
+    "sha256": "fad801a2fccaf7d85fd7441743735432d74454449306e1996d6bdfe1a32236ea"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q4_1.npz",
+    "sha256": "60964e2fdca5ea9d1a606f8f2ebf512aec0274cc535bf8962386b232fc2ac879"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q4_22.npz",
+    "sha256": "9c25b30c8c160c4e8e872f5d8347ac83360eb679ea0d5b69ac361859ae5bea57"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2017Q4_5.npz",
+    "sha256": "f50f279b64cf3f6c37e3c01d3f56270ad502cc9adba89c577c1997e879cfc1ec"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2018_1.npz",
+    "sha256": "c336503b2e7dba90a24fb7a410046e7ac7a00cacd2b3273c0161705c78124552"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2018_22.npz",
+    "sha256": "3701252738909bd10f434b7a20ce2c7eedbf5f053a82a76add316e7e684f2dac"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/T2019_2018_5.npz",
+    "sha256": "76865747cadd749b9ce7de2c96c2bcdd0497a59e5b1fa16eaa3e4e0da5f34365"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q1_1.npz",
+    "sha256": "db3520e41581d842a04b65e8b6713f7770905d31ae8df4765d6a22cf38af3d74"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q1_22.npz",
+    "sha256": "421256836aa75126ebe0f65e36eef37ab33e6009750155e19349de68d62ef03a"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q1_5.npz",
+    "sha256": "4978f3206919a735b41c8142cb2358be6ed18b920b4ea535bc01fda8282caadd"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q2_1.npz",
+    "sha256": "46d8d54b5c071d6778ca37f371a5e97df6beb29cabee469c62a40320b75badf7"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q2_22.npz",
+    "sha256": "1d189dc9d574d01d553eabcc071b60d2e2c50a989542b3c268bb5d70bbcad837"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q2_5.npz",
+    "sha256": "697e82121e1086db4f437daa625679fef6483d296b85b018814d200db9419bd3"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q3_1.npz",
+    "sha256": "9265bdcbd4ff22535acccd23d81cb21819e5f4fb713712b841deed79c3802024"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q3_22.npz",
+    "sha256": "100bd2c3a58ba3edb7b8c1663adc55a3f99d48d91a8f276b1b0e1eb8ce45bfba"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q3_5.npz",
+    "sha256": "f6505a16e7b84697a1569ded5f5b35f1e3e63f7daeea9ed9e9a7f2f23e2b5aff"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q4_1.npz",
+    "sha256": "610ac2ce1886f435f4f89fe697a551dd0483a32eee457fa978c1b6ed021140f1"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q4_22.npz",
+    "sha256": "508bc704fc056e1d3e16da9700ee803209ab9677e03f11ddbf5fd534a4e19d70"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2015Q4_5.npz",
+    "sha256": "8eb0ee3da1ef8bb2a6c8aa4729ab94ad5258ae7c075b32000152a5f28cafebe0"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2016_1.npz",
+    "sha256": "fe63d79d4ac2b68c5398d5d90478fd784be1bd695100f9963a7dfa2161d875c7"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2016_22.npz",
+    "sha256": "5e24e57dbaf6800cf166e36bf1436b1530f07ee850b8ce4fbeca449284043461"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/full_2016_5.npz",
+    "sha256": "552436a9c71d54b073fff4a2c9cdb8c51a952cc7b7e29da17273b0f8fd6ed295"
+  },
+  {
+    "path": "docs/plany/gibrid/own_lj_dev/data/manifest.json",
+    "sha256": "1b28e0452a861dd16bad52575d685d957fb7e79abc40c0a98b1b7446cb912099"
+  }
+]

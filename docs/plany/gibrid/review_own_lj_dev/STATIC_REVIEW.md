@@ -67,3 +67,12 @@ Oracle открывается только в checker после собстве�
 имеет отдельные raw-query, target, issue и bank формулы. Никаких QLIKE,
 RMSE/MAE, benchmark/DM или оценочных раскрытий он не рассчитывает.
 Actual DEV_EQUALITY остаётся PENDING до разрешённого исторического запуска.
+
+После первичной статической подписи независимый checker дополнен
+state_reference.py: собственные variogram/NNLS pooling, скалярный
+posterior/filter и XP forecast, без вызова state592/revisions596.
+На искусственной панели с IRAO break он независимо сравнен с primary:
+stats/parameters/state paths прошли, максимальное отклонение состояния 0.
+Это чистая синтетика; реальные source/forecast values до root seal
+не читались. Реальная проверка запланирована только после полного
+primary export 54 ключей и manifest, а не на незавершённых выходах.

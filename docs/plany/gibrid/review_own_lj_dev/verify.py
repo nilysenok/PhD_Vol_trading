@@ -28,7 +28,7 @@ def source(end):
     import pyarrow.parquet as pq
     price=REPO.parent/'PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet'
     fields=['ticker','date','rv','jump']+(['bv'] if 'bv' in pq.read_schema(price).names else [])
-    frame=pd.read_parquet(price,columns=fields,filters=[('date','>=',pd.Timestamp('2014-01-01')),('date','<=',pd.Timestamp(end))])
+    frame=pd.read_parquet(price,columns=fields,filters=[('date','>=',pd.Timestamp('2014-01-01')),('date','<=',pd.Timestamp(np.asarray(end).item()))])
     frame=frame.sort_values(['ticker','date']).reset_index(drop=True)
     assert frame.ticker.nunique()==17 and frame.date.max()<=pd.Timestamp(end)
     assert not frame.duplicated(['ticker','date']).any()
@@ -43,7 +43,7 @@ def raw_query(frame,s,names,end,h):
     b=np.empty((len(s),17));y=np.full_like(b,np.nan)
     v=np.full(b.shape,np.datetime64('NaT','D'))
     for j,name in enumerate(names):
-        own=frame[(frame.ticker==name)&(frame.date<=pd.Timestamp(end))]
+        own=frame[(frame.ticker==name)&(frame.date<=pd.Timestamp(np.asarray(end).item()))]
         d=own.date.to_numpy('datetime64[D]');rv=own.rv.to_numpy()
         for k,day in enumerate(s):
             ix=d.searchsorted(day)
@@ -103,7 +103,7 @@ def main():
     manifest=json.loads((DOC/'data/manifest.json').read_text())
     assert manifest['keys']==54 and not manifest['metrics_computed'] and not manifest['final_panels_read']
     refs={r['key']:r for r in manifest['records']}
-    scalar=0;count=0
+    scalar=0;count=0;bitwise=0;max_abs=0.;max_rel=0.
     for tag,end,year in [('full','2016-12-31',2016),('T2019','2018-12-31',2018)]:
         frame=source(end);names=sorted(frame.ticker.unique())
         blocks=list(pd.period_range('2015Q1',f'{year-1}Q4',freq='Q'))+[pd.Period(str(year),freq='Y')]
@@ -135,11 +135,20 @@ def main():
                 bank(a,'bank19',previous[h],('T0',))
                 with np.load(ROOT/'early_828'/f'evaluate_{tag}_{block}_{h}.npz',allow_pickle=False) as oracle:
                     same(a['s'],oracle['s']);same(a['names'],oracle['names'])
-                    for name in ('B','XP','T0','L_J'):same(a[name],oracle[name]);scalar+=a[name].size
+                    for name in ('B','XP','T0','L_J'):
+                        same(a[name],oracle[name]);scalar+=a[name].size
+                        assert np.isfinite(a[name]).all() and (a[name]>0).all()
+                        own_bytes=np.ascontiguousarray(a[name],dtype='<f8').tobytes()
+                        legacy_bytes=np.ascontiguousarray(oracle[name],dtype='<f8').tobytes()
+                        bitwise+=int(sha256(own_bytes).digest()==sha256(legacy_bytes).digest())
+                        difference=abs(a[name]-oracle[name])
+                        max_abs=max(max_abs,float(difference.max(initial=0)))
+                        max_rel=max(max_rel,float((difference/np.maximum(abs(a[name]),abs(oracle[name]))).max(initial=0)))
                 if str(block)!=str(year):previous[h].append(a)
                 count+=1;print(key,'PASS',flush=True)
     result=dict(scope='OWN_LJ_DEV_REPLAY_ONLY',keys=count,selected_matrices=count*4,
-                forecast_scalars_checked=scalar,source_raw_read='independent filtered parquet',
+                forecast_scalars_checked=scalar,legacy_matrices_bitwise_equal=bitwise,
+                maximum_legacy_absolute_error=max_abs,maximum_legacy_relative_error=max_rel,source_raw_read='independent filtered parquet',
                 independent_checks=['B','independent scalar XP fit/filter/forecast','targets/session dates','training masks','issue from frozen beta','immutable teachers','permanent cross-quarter banks'],
                 legacy_oracle_parity=True,metrics_computed=0,final_panels_read=0,passed=True)
     assert count==54

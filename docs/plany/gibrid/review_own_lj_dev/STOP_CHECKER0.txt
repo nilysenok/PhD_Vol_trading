@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/review_own_lj_dev/verify.py", line 149, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/review_own_lj_dev/verify.py", line 120, in main
+    b,y,v=raw_query(frame,a['s'],names,a['end'],h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/review_own_lj_dev/verify.py", line 46, in raw_query
+    own=frame[(frame.ticker==name)&(frame.date<=pd.Timestamp(end))]
+  File "pandas/_libs/tslibs/timestamps.pyx", line 1865, in pandas._libs.tslibs.timestamps.Timestamp.__new__
+  File "pandas/_libs/tslibs/conversion.pyx", line 425, in pandas._libs.tslibs.conversion.convert_to_tsobject
+TypeError: Cannot convert input [2015-03-31] of type <class 'numpy.ndarray'> to Timestamp

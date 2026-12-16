@@ -1,0 +1,22 @@
+{
+  "archive_bytes": 159296443,
+  "commands": [
+    "python3 -W error -m models_v2.gl3v.gibrid.own_lj_dev --run",
+    "python3 -W error -m models_v2.gl3v.gibrid.own_lj_dev --check"
+  ],
+  "final_panels_read": 0,
+  "forecast_scalars": 308040,
+  "independent_equality": "PASS",
+  "independent_verdict": "docs/plany/gibrid/review_own_lj_dev/DEV_EQUALITY.json",
+  "keys": 54,
+  "legacy_bitwise_matrices": 216,
+  "legacy_max_abs_error": 0,
+  "legacy_max_rel_error": 0,
+  "manifest_sha256": "1b28e0452a861dd16bad52575d685d957fb7e79abc40c0a98b1b7446cb912099",
+  "new_metrics_computed": 0,
+  "primary_replay_passed": true,
+  "readonly_replay_check_passed": true,
+  "restarts": 0,
+  "scope": "OWN_LJ_DEV_REPLAY_ONLY",
+  "selected_matrices": 216
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "OWN_LJ_DEV_REPLAY_ONLY",
+  "keys": 54,
+  "selected_matrices": 216,
+  "forecast_scalars_checked": 308040,
+  "legacy_matrices_bitwise_equal": 216,
+  "maximum_legacy_absolute_error": 0.0,
+  "maximum_legacy_relative_error": 0.0,
+  "source_raw_read": "independent filtered parquet",
+  "independent_checks": [
+    "B",
+    "independent scalar XP fit/filter/forecast",
+    "targets/session dates",
+    "training masks",
+    "issue from frozen beta",
+    "immutable teachers",
+    "permanent cross-quarter banks"
+  ],
+  "legacy_oracle_parity": true,
+  "metrics_computed": 0,
+  "final_panels_read": 0,
+  "passed": true
+}
