@@ -1,0 +1,10 @@
+block       2016                      2018                  
+h             1        5       22       1        5        22
+channel                                                     
+E        0.00470 -0.01099 0.00170 -0.00163  0.00453 -0.00972
+G       -0.00923  0.00155 0.00824 -0.00296  0.00045  0.01058
+K       -0.02194  0.00471 0.01832 -0.00678 -0.02122  0.01535
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/text820.py", line 16, in <module>
+    print(year,channel,t.m.sum(),t.train.sum(),t.clip.sum(),t.distance.mean())
+AttributeError: 'function' object has no attribute 'sum'

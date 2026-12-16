@@ -1,0 +1,7 @@
+SYNTH820.txt: OK
+RUN820_0.txt: OK
+gate820.csv: OK
+support820.csv: OK
+support 162 PASS
+gate 18 PASS
+PASS

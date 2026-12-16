@@ -1,0 +1,23 @@
+READY820.txt: OK
+ISSUE820_0.txt: OK
+decision820.csv: OK
+gate820.csv: OK
+groups820.csv: OK
+personal820.csv: OK
+scores820.csv: OK
+support820.csv: OK
+personal base 0.0
+personal future 0.0
+personal anchor 0.0
+personal residual 0.0
+personal distance 2.220446049250313e-16
+personal 2754 PASS
+scores score 1.3877787807814457e-17
+scores curvature 1.1102230246251565e-16
+scores peak 0.0
+scores floor 0.0
+scores 1620 PASS
+groups score 1.734723475976807e-18
+groups 246 PASS
+decision 18 PASS
+PASS
