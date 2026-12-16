@@ -1,0 +1,62 @@
+X 63 18 {'LSRG': 13, 'PHOR': 9, 'OGKB': 5, 'SBER': 5, 'VTBR': 5, 'RTKM': 5, 'MTLR': 4, 'AFLT': 4, 'IRAO': 3, 'MOEX': 3, 'ALRS': 2, 'NVTK': 2, 'MGNT': 1, 'HYDR': 1, 'MTSS': 1}
+R 287 18 {'MTLR': 18, 'ALRS': 18, 'SBER': 18, 'OGKB': 18, 'NVTK': 18, 'MTSS': 18, 'VTBR': 18, 'LSRG': 18, 'LKOH': 18, 'RTKM': 17, 'HYDR': 17, 'AFLT': 17, 'MGNT': 16, 'PHOR': 16, 'MOEX': 15, 'TATN': 15, 'IRAO': 12}
+T 74 18 {'LSRG': 11, 'MGNT': 8, 'PHOR': 8, 'TATN': 8, 'VTBR': 8, 'AFLT': 5, 'HYDR': 4, 'RTKM': 4, 'ALRS': 4, 'MTLR': 3, 'SBER': 3, 'LKOH': 2, 'OGKB': 2, 'MOEX': 2, 'NVTK': 2}
+               days  cold  short  live   old   X  R   T
+branch block                                           
+T2019  2015Q1  1003   340     66   597   577  10  0   7
+       2015Q2  1037     0    101   936   877  14  2  10
+       2015Q3  1122     0    163   959   841  11  2  12
+       2015Q4  1088     0     89   999   858  15  1  14
+       2016Q1  1037     0     54   983   856  12  0  12
+       2016Q2  1037     0    119   918   865  14  0  15
+       2016Q3  1122     0    114  1008   924  14  1  13
+       2016Q4  1088     0     74  1014   917  15  0  15
+       2017Q1  1054     0     54  1000   975  11  0  15
+       2017Q2  1037     0     28  1009   976  13  2  15
+       2017Q3  1105     0     38  1067  1040  16  0  13
+       2017Q4  1088     0     62  1026  1024  14  0  14
+       2018    4318     0     58  4260  4030  17  5  17
+full   2015Q1  1003   340     66   597   577  10  0   7
+       2015Q2  1037     0    101   936   877  14  2  10
+       2015Q3  1122     0    163   959   841  11  2  12
+       2015Q4  1088     0     89   999   858  15  1  14
+       2016    4284     0    361  3923  3562  17  1  17
+all {'days': 25670, 'cold': 680, 'short': 1800, 'live': 23190, 'old': 21475, 'cells': 5714580, 'Xfree': 16105, 'Lfree': 3458, 'Xplus': 14474, 'Xminus': 1416, 'XstableP': 7588, 'XstableM': 26, 'Xflip': 2646, 'Xlost': 7276, 'Lplus': 1825, 'Lminus': 1633, 'LstableP': 45, 'LstableM': 41, 'Lflip': 311, 'Llost': 3349, 'daysT': 463656, 'validT': 23190, 'Dplus': 4966, 'Dminus': 18224, 'DstableP': 2276, 'DstableM': 14464, 'Dflip': 6450, 'Dlost': 0, 'GD': 2344, 'GW': 7325, 'X': 243, 'R': 19, 'T': 232}
+2016 {'days': 4284, 'cold': 0, 'short': 361, 'live': 3923, 'old': 3562, 'cells': 962687, 'Xfree': 2711, 'Lfree': 596, 'Xplus': 2442, 'Xminus': 239, 'XstableP': 1224, 'XstableM': 1, 'Xflip': 482, 'Xlost': 1272, 'Lplus': 305, 'Lminus': 291, 'LstableP': 7, 'LstableM': 4, 'Lflip': 45, 'Llost': 583, 'daysT': 78440, 'validT': 3923, 'Dplus': 946, 'Dminus': 2977, 'DstableP': 475, 'DstableM': 2266, 'Dflip': 1182, 'Dlost': 0, 'GD': 470, 'GW': 1300, 'X': 17, 'R': 1, 'T': 17}
+branch block ticker  days  cold  short  live  old  cells  Xfree  Lfree  Xplus  Xminus  XstableP  XstableM  Xflip  Xlost  Lplus  Lminus  LstableP  LstableM  Lflip  Llost  daysT  validT  Dplus  Dminus  DstableP  DstableM  Dflip  Dlost  GD  GW    X     R    T
+  full  2016   AFLT   252     0      0   252  252  63402    173     36    159      12        86         0     22     80     23      13         2         1      5     33   5040     252     50     202        22       179     51      0  17  74 True False True
+  full  2016   ALRS   252     0      0   252  252  64180    169     46    155      13        79         0     22     86     26      20         1         0      5     44   5040     252      7     245         4       230     18      0   8 107 True False True
+  full  2016   HYDR   252     0      0   252  252  64260    171     40    156      13        91         0     25     62     17      23         0         1      0     39   5040     252     22     230         5       159     88      0  38 100 True False True
+  full  2016   LKOH   252     0      0   252  252  64260    183     42    168      15        81         0     34     92     22      20         0         1      1     41   5040     252    102     150        77       103     72      0  22  61 True False True
+  full  2016   LSRG   252     0    202    50   15   9711     33      9     32       1        21         0      3     11      4       5         0         0      3      9    999      50     10      40         5        31     14      0   3  11 True False True
+  full  2016   MGNT   252     0      0   252  252  64220    180     40    163      15        89         0     27     84     21      19         0         0      5     39   5040     252     57     195        14       139     99      0  49  86 True False True
+  full  2016   MOEX   252     0      0   252  252  64260    185     36    160      22        94         0     28     82     26      10         0         0      3     36   5040     252    106     146        76       103     73      0  39  96 True False True
+  full  2016   MTLR   252     0      0   252  252  62227    174     26    159      15        74         0     20     92     14      12         0         0      1     26   5040     252     56     196        20       137     95      0  32  89 True False True
+  full  2016   MTSS   252     0      0   252  252  64180    158     40    137      18        46         0     38     94     20      20         0         0      3     40   5040     252    118     134        65       100     87      0  39  98 True False True
+  full  2016   NVTK   252     0      0   252  252  63668    166     25    157       9        78         0     37     68     10      15         0         0      2     25   5040     252     76     176        27       109    116      0  55  82 True False True
+  full  2016   OGKB   252     0     51   201   23  35808    137     45    107      28        49         0     53     72     24      21         1         1      2     43   4020     201     49     152        23       109     69      0  36  76 True False True
+  full  2016   PHOR   252     0    108   144    0  23048    101     19     96       5        42         0     20     49      9      10         0         0      2     19   2861     144     65      79        28        47     69      0  27  36 True False True
+  full  2016   RTKM   252     0      0   252  252  64122    177     41    155      19        70         0     30     90     20      21         0         0      6     41   5040     252     26     226         6       190     56      0  33  96 True False True
+  full  2016   SBER   252     0      0   252  252  64260    176     30    154      17        73         0     36     84     17      13         0         0      2     30   5040     252     70     182        45       139     68      0  13  95 True False True
+  full  2016   TATN   252     0      0   252  252  63855    166     42    155       7        94         0     18     60     19      23         0         0      2     42   5040     252     52     200        27       156     69      0  14  69 True False True
+  full  2016   VTBR   252     0      0   252  252  64260    177     35    164      12        66         0     32     97     14      21         0         0      1     35   5040     252     59     193        27       138     87      0  27  76 True False True
+X flip and lost 298
+L flip and lost 43
+D flip and lost 0
+2018 {'days': 4318, 'cold': 0, 'short': 58, 'live': 4260, 'old': 4030, 'cells': 1059595, 'Xfree': 2993, 'Lfree': 613, 'Xplus': 2649, 'Xminus': 304, 'XstableP': 1405, 'XstableM': 12, 'Xflip': 463, 'Xlost': 1356, 'Lplus': 321, 'Lminus': 292, 'LstableP': 9, 'LstableM': 7, 'Lflip': 55, 'Llost': 595, 'daysT': 85170, 'validT': 4260, 'Dplus': 980, 'Dminus': 3280, 'DstableP': 438, 'DstableM': 2667, 'Dflip': 1155, 'Dlost': 0, 'GD': 421, 'GW': 1436, 'X': 17, 'R': 5, 'T': 17}
+branch block ticker  days  cold  short  live  old  cells  Xfree  Lfree  Xplus  Xminus  XstableP  XstableM  Xflip  Xlost  Lplus  Lminus  LstableP  LstableM  Lflip  Llost  daysT  validT  Dplus  Dminus  DstableP  DstableM  Dflip  Dlost  GD  GW    X     R    T
+ T2019  2018   AFLT   254     0      0   254  254  64770    191     25    184       6       111         0     23     68     15      10         1         0      5     23   5080     254     50     204        20       173     61      0  44  76 True False True
+ T2019  2018   ALRS   254     0      0   254  254  64690    181     29    162      14        80         0     32     84     13      16         0         0      2     29   5080     254     13     241         4       224     26      0   4 134 True False True
+ T2019  2018   IRAO   254     0      0   254  254  64298    181     35    169       9        80         0     24     85     24      11         0         2      1     33   5080     254    110     144        63        92     99      0  34 102 True False True
+ T2019  2018   LKOH   254     0      0   254  254  64770    201     46    186      13       106         0     26     85     31      15         0         0      2     46   5080     254     66     188        30       169     55      0  10 124 True False True
+ T2019  2018   LSRG   254     0     58   196   77  36924    148     26    118      25        61         0     30     70     15      11         0         0      8     26   3900     196     56     140        25        86     85      0  28  66 True False True
+ T2019  2018   MGNT   254     0      0   254  254  64770    178     25    173       5       102         0     14     70     11      14         1         0      2     24   5080     254     38     216        10       191     53      0  47  50 True False True
+ T2019  2018   MTLR   254     0      0   254  254  64410    185     34    178       6        89         0     13     89     18      16         1         0      2     33   5080     254     81     173        26       108    120      0  18  85 True False True
+ T2019  2018   MTSS   254     0      0   254  254  64770    162     30    149      12        82         0     14     73     16      14         0         1      4     29   5080     254     38     216         8       163     83      0  28  48 True False True
+ T2019  2018   NVTK   254     0      0   254  254  64618    178     47    158      19        94         0     36     68     24      23         1         1      4     45   5080     254     48     206        28       162     64      0  36  66 True False True
+ T2019  2018   OGKB   254     0      0   254  191  58432    155     33    132      20        53         0     33     83     15      18         1         0      5     32   5080     254     86     168        60       139     55      0  13 111 True False True
+ T2019  2018   SBER   254     0      0   254  254  64770    176     38    166       9       107         0     11     64     19      19         0         0      3     38   5080     254     48     206        19       189     46      0  15  71 True False True
+ T2019  2018   VTBR   254     0      0   254  254  64770    186     39    178       7       101         0     19     75     17      22         1         1      3     37   5080     254     74     180        43       140     71      0  35  84 True False True
+X flip and lost 283
+L flip and lost 53
+D flip and lost 0

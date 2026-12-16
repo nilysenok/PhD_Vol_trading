@@ -1,0 +1,14 @@
+XstableM    287
+Dplus        68
+Dminus       14
+dtype: int64
+    block ticker  old  live  GD
+73   2016   LSRG   15    50   3
+79   2016   OGKB   23   201  36
+80   2016   PHOR    0   144  27
+82   2016   SBER  252   252  13
+294  2018   LSRG   77   196  28
+300  2018   OGKB  191   254  13
+301  2018   PHOR  206   254  30
+303  2018   SBER  254   254  15
+True True
