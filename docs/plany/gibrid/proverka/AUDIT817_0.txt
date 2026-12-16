@@ -1,0 +1,38 @@
+SYNTH817.txt: OK
+RUN817_0.txt: OK
+panel817.csv: OK
+personal817.csv: OK
+personal gamma 0.0
+personal H0 4.440892098500626e-16
+personal H1 4.440892098500626e-16
+personal shrink0 1.1102230246251565e-16
+personal shrink1 1.1102230246251565e-16
+personal eff 8.526512829121202e-14
+personal share 2.220446049250313e-16
+personal fresh 3.3306690738754696e-16
+personal score 8.881784197001252e-16
+personal part 5.10702591327572e-15
+personal direction 2.498001805406602e-16
+personal total 1.1102230246251565e-16
+personal first 8.149072527885437e-10
+personal gainB 2.710505431213761e-20
+personal gainX 1.3552527156068805e-20
+personal positive 8.470329472543003e-22
+personal harm 3.3881317890172014e-21
+personal 306 PASS
+panel H0 7.105427357601002e-15
+panel H1 7.105427357601002e-15
+panel direction 4.440892098500626e-16
+panel total 8.881784197001252e-16
+panel gainB 2.710505431213761e-20
+panel gainX 2.710505431213761e-20
+panel positive 5.421010862427522e-20
+panel harm 1.0842021724855044e-19
+panel first 8.775202786637237e-12
+panel eff 8.526512829121202e-14
+panel share 6.938893903907228e-17
+panel fresh 3.3306690738754696e-16
+panel shrink0 0.0
+panel shrink1 0.0
+panel 18 PASS
+PASS

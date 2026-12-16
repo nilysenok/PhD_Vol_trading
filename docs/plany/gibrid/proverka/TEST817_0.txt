@@ -1,0 +1,39 @@
+test_avail (test796.Joint) ... ok
+test_clock (test796.Joint) ... ok
+test_newton (test796.Joint) ... ok
+test_tied (test796.Joint) ... ok
+test_clock (test815.Checks) ... ok
+test_coverage (test815.Checks) ... ok
+test_fixed (test815.Checks) ... ok
+test_limit (test815.Checks) ... ok
+test_algebra (test816.Checks) ... ok
+test_group (test816.Checks) ... ok
+test_ledger (test816.Checks) ... ok
+test_issued (issue_test816.Test) ... ok
+test_both (test817.Checks) ... FAIL
+test_grad (test817.Checks) ... ok
+test_relation (test817.Checks) ... ok
+
+======================================================================
+FAIL: test_both (test817.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test817.py", line 23, in test_both
+    self.assertEqual([r[k] for k in ('equal','tie','still','away','toward','hit','toB','toX')],[1,1,0,1,3,2,2,2])
+AssertionError: Lists differ: [1, 1, 0, 1, 3, 3, 2, 2] != [1, 1, 0, 1, 3, 2, 2, 2]
+
+First differing element 5:
+3
+2
+
+- [1, 1, 0, 1, 3, 3, 2, 2]
+?                 ---
+
++ [1, 1, 0, 1, 3, 2, 2, 2]
+?                    +++
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.086s
+
+FAILED (failures=1)

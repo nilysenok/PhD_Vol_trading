@@ -1,0 +1,55 @@
+core817.py: OK
+run817.py: OK
+THEORY817.md: OK
+test817.py: OK
+test817_initial.py: OK
+TEST817_0.txt: OK
+TEST817_1.txt: OK
+core816.py: OK
+pre816.py: OK
+SHA816.txt: OK
+../kartochki/K820_krug817.md: OK
+core816.py: OK
+core816_initial.py: OK
+test816.py: OK
+pre816.py: OK
+THEORY816.md: OK
+TEST816_0.txt: OK
+TEST816_1.txt: OK
+TEST816_2.txt: OK
+core815.py: OK
+core796.py: OK
+pre728.py: OK
+core746.py: OK
+../kartochki/K819_821_krugi816_818.md: OK
+../kartochki/K819_NAMES.md: OK
+../kartochki/K819_krug816.md: OK
+STOP816.txt: OK
+SYNTH815.txt: OK
+RUN815_0.txt: OK
+blocks815.csv: OK
+detail815.csv: OK
+gate815.csv: OK
+SYNTH777.txt: OK
+RUN777_0.txt: OK
+clock777.csv: OK
+files777.csv: OK
+gate777.csv: OK
+support777.csv: OK
+READY801.txt: OK
+release801.py: OK
+ISSUE801_0.txt: OK
+decision801.csv: OK
+effects801.csv: OK
+gate801.csv: OK
+groups801.csv: OK
+ledger801.csv: OK
+support801.csv: OK
+PASS archive 1998 22794960 c55e1c463fcb2be9cefbe7d5a7acf9b25949281b041de0e05d63ec7dcc0027e3
+archive full 75 75 be3a9684fd916d7ee6dfc7a619d4ea5d0434dfebc97533fce521147df088c30f
+B full 6.661338147750939e-16 b00b2879e7ba1218f686e53fbb2f6fbfbda22ce5f129711f3d448ff2db72cafe
+archive T2019 195 195 424191585096022da89f6eb58d72c9955e2bb65b2835832e455647e7f41d1ce9
+B T2019 6.661338147750939e-16 af348bd585d724bf0e1dee8411c61c954adf262efedcfba22fc0948114091fa0
+personal 306 4b7142c6b7cbe6c58314a4480edcba9b3ead28d599f686f260056374f75d5a62
+panel 18 3b86ba00a0cbfdf18fc092d6ee72aaf4b207430bcbb34c58896d6439ae1b7c3f
+PASS
