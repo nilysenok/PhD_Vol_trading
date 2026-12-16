@@ -1,0 +1,3 @@
+branch,block,bank_origins,bank_captures,bank_levels,query_captures,query_levels,median_age,max_age,known_H,query_name_rows,median_ESS_V,median_mass_V
+full,2016,298,6,6,3,3,150.5,294.0,4284,4284,278.3841807937257,142.01384013220476
+T2019,2018,802,10,10,3,3,123.5,301.0,4314,4318,740.2311070988817,363.1394291993083

@@ -64,5 +64,6 @@ CHECK:
 ```sh
 python3 -W error -m models_v2.gl3v.gibrid.warm836 --check
 python3 docs/plany/gibrid/warm_836/synthetic.py
-python3 -W error docs/plany/gibrid/warm_836/check_api.py
+python3 -W error docs/plany/gibrid/warm_836/check_api.py --check
+python3 -W error -m models_v2.gl3v.gibrid.warm836 --bank full 2015-01-01 --check
 ```

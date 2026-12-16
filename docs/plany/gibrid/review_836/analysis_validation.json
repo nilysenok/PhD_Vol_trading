@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tables": {
+    "direction_cost.csv": 24,
+    "profile_totals.csv": 36,
+    "native_action.csv": 36,
+    "source_state.csv": 108,
+    "source_coverage.csv": 2,
+    "concentration.csv": 72
+  },
+  "new_forecasts": false
+}

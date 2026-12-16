@@ -1,0 +1,10 @@
+{
+  "metadata_only": true,
+  "model_admission": false,
+  "q0": {
+    "ANFCI": -0.3713602278765077,
+    "NFCI": -0.7282456554725123
+  },
+  "snapshot_sha256": "fe613b26173a20224d8742bcff3dfca1afaffd527ddba6776ec356108296c472",
+  "source_records": 153
+}
