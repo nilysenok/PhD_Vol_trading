@@ -1,0 +1,27 @@
+SYNTH818.txt: OK
+RUN818_0.txt: OK
+gate818.csv: OK
+personal818.csv: OK
+support818.csv: OK
+personal excess1 1.1102230246251565e-16
+personal excess2 2.842170943040401e-14
+personal severity 2.842170943040401e-14
+personal base 1.1368683772161603e-13
+personal mass 1.1368683772161603e-13
+personal exposure 4.440892098500626e-16
+personal sync 3.552713678800501e-15
+personal eff 1.0658141036401503e-14
+personal share 2.220446049250313e-16
+personal 918 PASS
+support excess1 2.220446049250313e-16
+support excess2 2.2737367544323206e-13
+support severity 2.2737367544323206e-13
+support base 1.8189894035458565e-12
+support mass 1.8189894035458565e-12
+support exposure 3.552713678800501e-15
+support sync 2.842170943040401e-14
+support eff 2.1316282072803006e-14
+support share 5.551115123125783e-17
+support 54 PASS
+gate 18 PASS
+PASS
