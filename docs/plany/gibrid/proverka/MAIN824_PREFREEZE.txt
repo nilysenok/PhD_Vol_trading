@@ -1,0 +1,4 @@
+Main implementation frozen before preliminary history, synthetic PASS. No evaluation release implemented here.
+39e056a0a7b38f4f2250d48d7b8a90c658bed83935be2284f72ef01664ca845a  models_v2/gl3v/gibrid/queue824.py
+e263c323d311ce20ddbc78d95efe43484e73a6a7812a7541843f424c89c4c86c  models_v2/gl3v/gibrid/screen824.py
+dbd2e7cb6c85e4d3b8551d69200f06203f661ecae22aa6bcb083fa7ac07ee3a2  docs/plany/gibrid/proverka/synthetic824_main.py
