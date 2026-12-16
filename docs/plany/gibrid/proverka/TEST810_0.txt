@@ -1,0 +1,13 @@
+test_fit (test809.Signal) ... ok
+test_grid (test809.Signal) ... ok
+test_bounds (test810.Tests) ... ok
+test_certificate (test810.Tests) ... ok
+test_groups (test810.Tests) ... ok
+test_inside (test810.Tests) ... ok
+test_timing (test810.Tests) ... ok
+test_zero (test810.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.051s
+
+OK
