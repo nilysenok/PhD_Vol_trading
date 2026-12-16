@@ -39,6 +39,11 @@ EVIDENCE: байтовая пересборка четырёх CSV и metadata_m
 входы ограничены точными independently reviewed keys partial_snapshot,
 каждый body SHA сопоставлен. Live collector не расширяет этот допуск.
 
+Публичный повтор использует public/frozen153_manifest.json с отдельной
+publication_validation и LINKAGE original→public. Старый partial_snapshot
+не изменялся. Только Set-Cookie metadata исключены из публичной версии;
+все CSV/metadata_manifest/q0 байтово прежние. Raw JSON не читаются.
+
 Остаток до карточки: независимая сверка этих metadata и окончательная
 предкритика точных правил ядра. Частичная подпись разрешает только
 metadata. Модельный fit и текущие потери запрещены до отдельной карты

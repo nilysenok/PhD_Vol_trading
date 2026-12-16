@@ -1,0 +1,7 @@
+branch,block,h,native_rows,donor_rows,donor_origins,donor_vintages,donor_q_states,query_origins,source_known,query_vintages,query_q_states,median_observation_age,max_observation_age,median_vintage_age,actual_ready,query_name_rows
+full,2016,1,2723,2721,162,37,35,252,252,52,51,12.0,15,5.0,4284,4284
+full,2016,5,2723,2721,162,37,35,252,252,52,51,12.0,15,5.0,4284,4284
+full,2016,22,2723,2721,162,37,35,252,252,52,51,12.0,15,5.0,4284,4284
+T2019,2018,1,8299,8297,490,111,105,254,254,52,46,12.0,15,5.0,4318,4318
+T2019,2018,5,8299,8297,490,111,105,254,254,52,46,12.0,15,5.0,4318,4318
+T2019,2018,22,8299,8297,490,111,105,254,254,52,46,12.0,15,5.0,4318,4318

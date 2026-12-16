@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tables": {
+    "summary": 6,
+    "direction_cost": 36,
+    "profile_totals": 30,
+    "native_action": 30,
+    "source_state": 3432,
+    "source_coverage": 6,
+    "concentration": 66
+  },
+  "new_forecasts": false,
+  "independent_source_parser": true
+}
