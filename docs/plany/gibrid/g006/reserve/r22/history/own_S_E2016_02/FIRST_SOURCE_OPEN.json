@@ -1,0 +1,13 @@
+{
+  "branch": "E2016",
+  "end": "2016-12-31",
+  "fields": [
+    "ticker",
+    "date",
+    "rv"
+  ],
+  "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+  "status": "READ_STARTED",
+  "time": "2026-12-15T14:34:51.217771+00:00",
+  "E_opened": 0
+}

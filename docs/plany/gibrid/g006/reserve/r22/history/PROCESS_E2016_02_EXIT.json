@@ -1,0 +1,10 @@
+{
+  "E_opened": 0,
+  "collected_utc": "2026-12-16T00:37:04.861682+00:00",
+  "losses_evaluated": false,
+  "process_restarted": false,
+  "return_code": 0,
+  "run_protocol_sha256": "343b1e4b9cc99d5611f315cbb162f804e12e50190b7b070cc4317c8cbf7263b8",
+  "session_id": 21426,
+  "terminal_status": "PASS_OWN_S_FROZEN"
+}

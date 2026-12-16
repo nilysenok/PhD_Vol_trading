@@ -1,0 +1,14 @@
+{
+  "E_opened": 0,
+  "artificial_only": false,
+  "days": 731,
+  "historical_S_opened": 1,
+  "issuance": 12427,
+  "label_statuses": {
+    "unresolved": 2686,
+    "valid_positive": 9741
+  },
+  "labels": 12427,
+  "missing_seal_fields": [],
+  "status": "PASS_FORMAT"
+}

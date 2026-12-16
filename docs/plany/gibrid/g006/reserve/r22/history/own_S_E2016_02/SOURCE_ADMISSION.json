@@ -1,0 +1,9 @@
+{
+  "branch": "E2016",
+  "end": "2016-12-31",
+  "common_sha256": "48325848f8399749a098964691f3421272fc8c29a538f0cc36ec734f0b33349b",
+  "individual_signatures_match": true,
+  "normalized_match": true,
+  "S_authorization_sha256": "33f35c2fc3d73f3f929613d3f0181cd7f482605ee95de68b7ad46d5f24b2ed3e",
+  "full_file_sha_calculated": false
+}
