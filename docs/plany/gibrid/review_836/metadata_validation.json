@@ -1,0 +1,35 @@
+{
+  "availability": 2448,
+  "daily": 144,
+  "rank": [
+    {
+      "scope": "ready17",
+      "origins": 122,
+      "captures": 3,
+      "rank_control": 5,
+      "rank_with_vvix": 6,
+      "smallest_control": 0.031114112111388623,
+      "smallest_with_vvix": 0.024457628536759653
+    },
+    {
+      "scope": "mature17",
+      "origins": 83,
+      "captures": 3,
+      "rank_control": 5,
+      "rank_with_vvix": 6,
+      "smallest_control": 0.010280130925856171,
+      "smallest_with_vvix": 0.00895528752277755
+    },
+    {
+      "scope": "mature17_from_August",
+      "origins": 68,
+      "captures": 2,
+      "rank_control": 5,
+      "rank_with_vvix": 5,
+      "smallest_control": 0.005033215047992026,
+      "smallest_with_vvix": 3.36395123738545e-16
+    }
+  ],
+  "passed": true,
+  "no_target_ratio_or_forecast_fit": true
+}
