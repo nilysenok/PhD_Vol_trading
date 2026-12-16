@@ -1,0 +1,27 @@
+{
+  "scope": "OWN_LJ_DEV_REPLAY_ONLY",
+  "read_allowed": true,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "source_code_lock_sha256": "34af0a6852b3524922ce6357feb52716bf6fdbeed6bf466729f2ea49f7253109",
+  "static_review_passed": true,
+  "locked_files_verified": 52,
+  "historical_reads_performed": 0,
+  "metrics_allowed": false,
+  "final_panels_allowed": false,
+  "oracle_as_input_allowed": false,
+  "requires_root_commit_and_explicit_auth": true,
+  "pure_checks": [
+    "historical-IO-denied core import",
+    "historical-IO-denied screen591 import",
+    "gate-first runtime",
+    "immutable horizon-specific teachers",
+    "permanent cross-quarter discard",
+    "strict maturity",
+    "physical prefixes",
+    "deterministic export"
+  ],
+  "actual_dev_equality": "PENDING: primary replay and independent verify.py after root seal"
+}
