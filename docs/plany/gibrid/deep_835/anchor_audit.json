@@ -1,0 +1,385 @@
+{
+  "files": 54,
+  "passed": true,
+  "current_y_read": false,
+  "rows": [
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 1,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 22,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "full",
+      "block": "2015Q1",
+      "h": 5,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 1,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 22,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "full",
+      "block": "2015Q2",
+      "h": 5,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 1,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 22,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "full",
+      "block": "2015Q3",
+      "h": 5,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 1,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 22,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "full",
+      "block": "2015Q4",
+      "h": 5,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 1,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 22,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "full",
+      "block": "2016",
+      "h": 5,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 1,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 22,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q1",
+      "h": 5,
+      "passed": true,
+      "train": 0
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 1,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 22,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q2",
+      "h": 5,
+      "passed": true,
+      "train": 598
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 1,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 22,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q3",
+      "h": 5,
+      "passed": true,
+      "train": 1261
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 1,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 22,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "T2019",
+      "block": "2015Q4",
+      "h": 5,
+      "passed": true,
+      "train": 2009
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 1,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 22,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q1",
+      "h": 5,
+      "passed": true,
+      "train": 2723
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 1,
+      "passed": true,
+      "train": 3386
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 22,
+      "passed": true,
+      "train": 3386
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q2",
+      "h": 5,
+      "passed": true,
+      "train": 3386
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 1,
+      "passed": true,
+      "train": 4049
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 22,
+      "passed": true,
+      "train": 4049
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q3",
+      "h": 5,
+      "passed": true,
+      "train": 4049
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 1,
+      "passed": true,
+      "train": 4797
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 22,
+      "passed": true,
+      "train": 4797
+    },
+    {
+      "branch": "T2019",
+      "block": "2016Q4",
+      "h": 5,
+      "passed": true,
+      "train": 4797
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 1,
+      "passed": true,
+      "train": 5511
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 22,
+      "passed": true,
+      "train": 5511
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q1",
+      "h": 5,
+      "passed": true,
+      "train": 5511
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 1,
+      "passed": true,
+      "train": 6191
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 22,
+      "passed": true,
+      "train": 6191
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q2",
+      "h": 5,
+      "passed": true,
+      "train": 6191
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 1,
+      "passed": true,
+      "train": 6854
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 22,
+      "passed": true,
+      "train": 6854
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q3",
+      "h": 5,
+      "passed": true,
+      "train": 6854
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 1,
+      "passed": true,
+      "train": 7585
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 22,
+      "passed": true,
+      "train": 7585
+    },
+    {
+      "branch": "T2019",
+      "block": "2017Q4",
+      "h": 5,
+      "passed": true,
+      "train": 7585
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 1,
+      "passed": true,
+      "train": 8299
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 22,
+      "passed": true,
+      "train": 8299
+    },
+    {
+      "branch": "T2019",
+      "block": "2018",
+      "h": 5,
+      "passed": true,
+      "train": 8299
+    }
+  ]
+}
