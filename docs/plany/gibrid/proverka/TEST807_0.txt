@@ -1,0 +1,16 @@
+test_clock (__main__.Shape) ... ok
+test_table (__main__.Shape) ... FAIL
+test_ties (__main__.Shape) ... ok
+
+======================================================================
+FAIL: test_table (__main__.Shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/test807.py", line 24, in test_table
+    np.testing.assert_equal(v[0,:,0:2],v[1,:,0:2]);self.assertTrue((v[0,:,2]>v[1,:,2]).all())
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.039s
+
+FAILED (failures=1)

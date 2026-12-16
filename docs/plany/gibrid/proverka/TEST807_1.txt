@@ -1,0 +1,8 @@
+test_clock (__main__.Shape) ... ok
+test_table (__main__.Shape) ... ok
+test_ties (__main__.Shape) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.041s
+
+OK

@@ -1,0 +1,20 @@
+SYNTH807.txt: OK
+RUN807_0.txt: OK
+blocks807.csv: OK
+detail807.csv: OK
+gate807.csv: OK
+detail n 2.842170943040401e-14 ('T2019', '2018', 'AFLT') 0
+detail t 2.842170943040401e-14 ('T2019', '2018', 'HYDR') 0
+detail a 1.4210854715202004e-14 ('T2019', '2018', 'AFLT') 0
+detail A 6.661338147750939e-16 ('T2019', '2018', 'MOEX') 0
+detail R 8.881784197001252e-16 ('T2019', '2015Q3', 'ALRS') 0
+detail S 1.942890293094024e-16 ('T2019', '2018', 'SBER') 0
+detail D 1.1102230246251565e-16 ('T2019', '2015Q2', 'MTSS') 0
+detail absA 1.7763568394002505e-15 ('T2019', '2018', 'ALRS') 0
+detail absR 1.7763568394002505e-15 ('full', '2016', 'AFLT') 0
+detail absS 8.881784197001252e-16 ('T2019', '2018', 'MOEX') 0
+detail absDiff 1.7763568394002505e-15 ('full', '2016', 'ALRS') 0
+detail 306 PASS
+blocks 18 PASS
+gate 6 PASS
+PASS
