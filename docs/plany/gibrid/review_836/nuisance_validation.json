@@ -1,0 +1,132 @@
+{
+  "files": [
+    {
+      "file": "nuisance_T2019_2015Q1.npz",
+      "origins": 59,
+      "bank": 83,
+      "known": 981,
+      "max_relative_H_error": 9.469880116766345e-15
+    },
+    {
+      "file": "nuisance_T2019_2015Q2.npz",
+      "origins": 61,
+      "bank": 107,
+      "known": 1037,
+      "max_relative_H_error": 8.50823844593814e-15
+    },
+    {
+      "file": "nuisance_T2019_2015Q3.npz",
+      "origins": 66,
+      "bank": 168,
+      "known": 1122,
+      "max_relative_H_error": 9.450852315308724e-15
+    },
+    {
+      "file": "nuisance_T2019_2015Q4.npz",
+      "origins": 64,
+      "bank": 234,
+      "known": 1088,
+      "max_relative_H_error": 8.64629084585667e-15
+    },
+    {
+      "file": "nuisance_T2019_2016Q1.npz",
+      "origins": 61,
+      "bank": 298,
+      "known": 1037,
+      "max_relative_H_error": 1.0961809876701778e-14
+    },
+    {
+      "file": "nuisance_T2019_2016Q2.npz",
+      "origins": 61,
+      "bank": 359,
+      "known": 1037,
+      "max_relative_H_error": 5.3967787551414636e-15
+    },
+    {
+      "file": "nuisance_T2019_2016Q3.npz",
+      "origins": 66,
+      "bank": 420,
+      "known": 1122,
+      "max_relative_H_error": 4.074384819761143e-15
+    },
+    {
+      "file": "nuisance_T2019_2016Q4.npz",
+      "origins": 64,
+      "bank": 486,
+      "known": 1088,
+      "max_relative_H_error": 1.2030907445566926e-14
+    },
+    {
+      "file": "nuisance_T2019_2017Q1.npz",
+      "origins": 62,
+      "bank": 550,
+      "known": 1054,
+      "max_relative_H_error": 6.61214745878475e-15
+    },
+    {
+      "file": "nuisance_T2019_2017Q2.npz",
+      "origins": 61,
+      "bank": 612,
+      "known": 1037,
+      "max_relative_H_error": 4.605024688750133e-15
+    },
+    {
+      "file": "nuisance_T2019_2017Q3.npz",
+      "origins": 65,
+      "bank": 673,
+      "known": 1105,
+      "max_relative_H_error": 3.94387537173237e-15
+    },
+    {
+      "file": "nuisance_T2019_2017Q4.npz",
+      "origins": 64,
+      "bank": 738,
+      "known": 1088,
+      "max_relative_H_error": 5.600727324004293e-15
+    },
+    {
+      "file": "nuisance_T2019_2018.npz",
+      "origins": 254,
+      "bank": 802,
+      "known": 4314,
+      "max_relative_H_error": 7.367031682304532e-15
+    },
+    {
+      "file": "nuisance_full_2015Q1.npz",
+      "origins": 59,
+      "bank": 83,
+      "known": 981,
+      "max_relative_H_error": 9.469880116766345e-15
+    },
+    {
+      "file": "nuisance_full_2015Q2.npz",
+      "origins": 61,
+      "bank": 107,
+      "known": 1037,
+      "max_relative_H_error": 8.50823844593814e-15
+    },
+    {
+      "file": "nuisance_full_2015Q3.npz",
+      "origins": 66,
+      "bank": 168,
+      "known": 1122,
+      "max_relative_H_error": 9.450852315308724e-15
+    },
+    {
+      "file": "nuisance_full_2015Q4.npz",
+      "origins": 64,
+      "bank": 234,
+      "known": 1088,
+      "max_relative_H_error": 8.64629084585667e-15
+    },
+    {
+      "file": "nuisance_full_2016.npz",
+      "origins": 252,
+      "bank": 298,
+      "known": 4284,
+      "max_relative_H_error": 1.0961809876701778e-14
+    }
+  ],
+  "head_values": 385050,
+  "passed": true
+}

@@ -2,8 +2,8 @@
   "passed": true,
   "gradient_coordinates": 11,
   "hessian_columns": 11,
-  "minimum_hessian_eigenvalue": 38.23680703367476,
-  "max_gradient": 2.220446049250313e-16,
+  "minimum_hessian_eigenvalue": 38.23680703367478,
+  "max_gradient": 5.551115123125783e-15,
   "cap_is_postprocessor": true,
   "synthetic_only": true
 }

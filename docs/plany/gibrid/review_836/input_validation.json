@@ -1,0 +1,223 @@
+{
+  "banks": [
+    {
+      "file": "bank_T2019_2015Q1.npz",
+      "rows": 83,
+      "captures": 3,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2015Q2.npz",
+      "rows": 107,
+      "captures": 4,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2015Q3.npz",
+      "rows": 168,
+      "captures": 5,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2015Q4.npz",
+      "rows": 234,
+      "captures": 5,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2016Q1.npz",
+      "rows": 298,
+      "captures": 6,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2016Q2.npz",
+      "rows": 359,
+      "captures": 6,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2016Q3.npz",
+      "rows": 420,
+      "captures": 6,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2016Q4.npz",
+      "rows": 486,
+      "captures": 7,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2017Q1.npz",
+      "rows": 550,
+      "captures": 7,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2017Q2.npz",
+      "rows": 612,
+      "captures": 8,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2017Q3.npz",
+      "rows": 673,
+      "captures": 9,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2017Q4.npz",
+      "rows": 738,
+      "captures": 9,
+      "passed": true
+    },
+    {
+      "file": "bank_T2019_2018.npz",
+      "rows": 802,
+      "captures": 10,
+      "passed": true
+    },
+    {
+      "file": "bank_full_2015Q1.npz",
+      "rows": 83,
+      "captures": 3,
+      "passed": true
+    },
+    {
+      "file": "bank_full_2015Q2.npz",
+      "rows": 107,
+      "captures": 4,
+      "passed": true
+    },
+    {
+      "file": "bank_full_2015Q3.npz",
+      "rows": 168,
+      "captures": 5,
+      "passed": true
+    },
+    {
+      "file": "bank_full_2015Q4.npz",
+      "rows": 234,
+      "captures": 5,
+      "passed": true
+    },
+    {
+      "file": "bank_full_2016.npz",
+      "rows": 298,
+      "captures": 6,
+      "passed": true
+    }
+  ],
+  "queries": [
+    {
+      "file": "query_T2019_2015Q1.npz",
+      "origins": 59,
+      "ready": 981,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2015Q2.npz",
+      "origins": 61,
+      "ready": 1037,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2015Q3.npz",
+      "origins": 66,
+      "ready": 1122,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2015Q4.npz",
+      "origins": 64,
+      "ready": 1088,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2016Q1.npz",
+      "origins": 61,
+      "ready": 1037,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2016Q2.npz",
+      "origins": 61,
+      "ready": 1037,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2016Q3.npz",
+      "origins": 66,
+      "ready": 1122,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2016Q4.npz",
+      "origins": 64,
+      "ready": 1088,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2017Q1.npz",
+      "origins": 62,
+      "ready": 1054,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2017Q2.npz",
+      "origins": 61,
+      "ready": 1037,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2017Q3.npz",
+      "origins": 65,
+      "ready": 1105,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2017Q4.npz",
+      "origins": 64,
+      "ready": 1088,
+      "passed": true
+    },
+    {
+      "file": "query_T2019_2018.npz",
+      "origins": 254,
+      "ready": 4318,
+      "passed": true
+    },
+    {
+      "file": "query_full_2015Q1.npz",
+      "origins": 59,
+      "ready": 981,
+      "passed": true
+    },
+    {
+      "file": "query_full_2015Q2.npz",
+      "origins": 61,
+      "ready": 1037,
+      "passed": true
+    },
+    {
+      "file": "query_full_2015Q3.npz",
+      "origins": 66,
+      "ready": 1122,
+      "passed": true
+    },
+    {
+      "file": "query_full_2015Q4.npz",
+      "origins": 64,
+      "ready": 1088,
+      "passed": true
+    },
+    {
+      "file": "query_full_2016.npz",
+      "origins": 252,
+      "ready": 4284,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

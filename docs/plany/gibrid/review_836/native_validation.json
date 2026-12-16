@@ -1,0 +1,329 @@
+{
+  "files": [
+    {
+      "file": "T2019_2015Q1_1.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "T2019_2015Q1_22.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "T2019_2015Q1_5.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "T2019_2015Q2_1.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 6.650373015950781e-13
+    },
+    {
+      "file": "T2019_2015Q2_22.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 4.4667786660328663e-13
+    },
+    {
+      "file": "T2019_2015Q2_5.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 5.397620104815258e-13
+    },
+    {
+      "file": "T2019_2015Q3_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.786529148218575e-13
+    },
+    {
+      "file": "T2019_2015Q3_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 6.154725683898259e-13
+    },
+    {
+      "file": "T2019_2015Q3_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 3.4555493084285356e-13
+    },
+    {
+      "file": "T2019_2015Q4_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.8211132924264932e-13
+    },
+    {
+      "file": "T2019_2015Q4_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.443355471369673e-13
+    },
+    {
+      "file": "T2019_2015Q4_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.9208909299084964e-13
+    },
+    {
+      "file": "T2019_2016Q1_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.171535851866737e-13
+    },
+    {
+      "file": "T2019_2016Q1_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.438236400510353e-13
+    },
+    {
+      "file": "T2019_2016Q1_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.1014965147350424e-13
+    },
+    {
+      "file": "T2019_2016Q2_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.0212185414893007e-13
+    },
+    {
+      "file": "T2019_2016Q2_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.0059712962045533e-13
+    },
+    {
+      "file": "T2019_2016Q2_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.1814974510677937e-13
+    },
+    {
+      "file": "T2019_2016Q3_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.4517669998859835e-13
+    },
+    {
+      "file": "T2019_2016Q3_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.922797615383205e-13
+    },
+    {
+      "file": "T2019_2016Q3_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.3493305377912178e-13
+    },
+    {
+      "file": "T2019_2016Q4_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.5519736103927205e-13
+    },
+    {
+      "file": "T2019_2016Q4_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.3581474248553646e-13
+    },
+    {
+      "file": "T2019_2016Q4_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.85890354372541e-13
+    },
+    {
+      "file": "T2019_2017Q1_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.3570125220907598e-13
+    },
+    {
+      "file": "T2019_2017Q1_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 5.132512039636043e-14
+    },
+    {
+      "file": "T2019_2017Q1_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 9.358627054327289e-14
+    },
+    {
+      "file": "T2019_2017Q2_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.7703544606164971e-13
+    },
+    {
+      "file": "T2019_2017Q2_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 9.2130377615444e-14
+    },
+    {
+      "file": "T2019_2017Q2_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.2653505099991783e-13
+    },
+    {
+      "file": "T2019_2017Q3_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.2810270094866867e-13
+    },
+    {
+      "file": "T2019_2017Q3_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.2481783410293283e-13
+    },
+    {
+      "file": "T2019_2017Q3_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 8.622235367265616e-14
+    },
+    {
+      "file": "T2019_2017Q4_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.313817773309611e-13
+    },
+    {
+      "file": "T2019_2017Q4_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.5988819027327987e-13
+    },
+    {
+      "file": "T2019_2017Q4_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 8.579320416394824e-14
+    },
+    {
+      "file": "T2019_2018_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.0862378988891393e-13
+    },
+    {
+      "file": "T2019_2018_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.735708179014627e-13
+    },
+    {
+      "file": "T2019_2018_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.3983485909115833e-13
+    },
+    {
+      "file": "full_2015Q1_1.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "full_2015Q1_22.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "full_2015Q1_5.npz",
+      "fitted": 0,
+      "max_relative_forecast_error": 0.0
+    },
+    {
+      "file": "full_2015Q2_1.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 6.650373015950781e-13
+    },
+    {
+      "file": "full_2015Q2_22.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 4.4667786660328663e-13
+    },
+    {
+      "file": "full_2015Q2_5.npz",
+      "fitted": 96,
+      "max_relative_forecast_error": 5.397620104815258e-13
+    },
+    {
+      "file": "full_2015Q3_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.786529148218575e-13
+    },
+    {
+      "file": "full_2015Q3_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 6.154725683898259e-13
+    },
+    {
+      "file": "full_2015Q3_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 3.4555493084285356e-13
+    },
+    {
+      "file": "full_2015Q4_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.8211132924264932e-13
+    },
+    {
+      "file": "full_2015Q4_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.443355471369673e-13
+    },
+    {
+      "file": "full_2015Q4_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.9208909299084964e-13
+    },
+    {
+      "file": "full_2016_1.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.2445442606149827e-13
+    },
+    {
+      "file": "full_2016_22.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 2.438236400510353e-13
+    },
+    {
+      "file": "full_2016_5.npz",
+      "fitted": 102,
+      "max_relative_forecast_error": 1.7492655850549022e-13
+    }
+  ],
+  "forecast_values": 462060,
+  "fitted": 4860,
+  "max_relative_error": 6.650373015950781e-13,
+  "gates": [
+    {
+      "branch": "T2019",
+      "h": 1,
+      "quarters": 11,
+      "total_quarters": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "T2019",
+      "h": 5,
+      "quarters": 11,
+      "total_quarters": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "T2019",
+      "h": 22,
+      "quarters": 10,
+      "total_quarters": 12,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 1,
+      "quarters": 3,
+      "total_quarters": 4,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 5,
+      "quarters": 3,
+      "total_quarters": 4,
+      "outer": 1,
+      "passed": 1
+    },
+    {
+      "branch": "full",
+      "h": 22,
+      "quarters": 3,
+      "total_quarters": 4,
+      "outer": 1,
+      "passed": 1
+    }
+  ],
+  "passed": true,
+  "end_to_end_from_own_H": true
+}

@@ -19,9 +19,12 @@ def solve(x,r):
     def fun(b):return objective(b,x,r)[0]
     def jac(b):return objective(b,x,r)[1]
     def hess(b):return objective(b,x,r)[2]
-    answer=minimize(fun,np.zeros(x.shape[1]),method='trust-exact',jac=jac,hess=hess,
-        options=dict(gtol=1e-12,maxiter=500))
-    refined=root(jac,answer.x,jac=hess,tol=1e-12)
+    refined=root(jac,np.zeros(x.shape[1]),jac=hess,tol=1e-12)
+    message=refined.message
+    if not np.isfinite(refined.x).all() or np.max(abs(jac(refined.x)))>1e-11:
+        answer=minimize(fun,np.zeros(x.shape[1]),method='trust-exact',jac=jac,hess=hess,
+            options=dict(gtol=1e-12,maxiter=500))
+        refined=root(jac,answer.x,jac=hess,tol=1e-12);message=answer.message
     beta=refined.x
     for _ in range(8):
         value,g,H=objective(beta,x,r)
@@ -30,7 +33,7 @@ def solve(x,r):
         if np.max(abs(jac(candidate)))>=np.max(abs(g)):break
         beta=candidate
     value,g,H=objective(beta,x,r)
-    assert np.isfinite(beta).all() and np.max(abs(g))<=1e-11,(answer.message,np.max(abs(g)))
+    assert np.isfinite(beta).all() and np.max(abs(g))<=1e-11,(message,np.max(abs(g)))
     return beta,value,float(np.max(abs(g)))
 
 
