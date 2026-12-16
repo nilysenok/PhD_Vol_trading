@@ -1,0 +1,13 @@
+{
+  "scope": "FULL_2014_2019_SOURCE_COLLECTION_ONLY",
+  "records": 626,
+  "first_friday": "2014-01-03",
+  "last_friday": "2019-12-27",
+  "original_sha256": "11739e9472d7ec3da149bb98b562dc1b3b23f2950a6a366b4076e761dd9d3cab",
+  "public_sha256": "dad61e8dcc9862eafe0eb8a37bac650ff5a2958e50c75077e200453f097e288b",
+  "redaction": "Only case-insensitive Set-Cookie keys removed",
+  "body_hashes_unchanged": true,
+  "source_model_admission": false,
+  "early2014_2018_admission_unchanged": true,
+  "successful_retries": 2
+}

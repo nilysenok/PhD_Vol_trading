@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "matches": [
+    {
+      "series": "NFCI",
+      "vintage": "2014-07-04",
+      "exact_pilot_body_match": true
+    },
+    {
+      "series": "NFCI",
+      "vintage": "2018-01-05",
+      "exact_pilot_body_match": true
+    }
+  ]
+}
