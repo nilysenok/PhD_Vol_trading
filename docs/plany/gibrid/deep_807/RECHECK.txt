@@ -1,0 +1,5 @@
+...                                                                      [100%]
+3 passed in 0.81s
+detail 306 175085004a9b20ffaa3c7accd6157b3e92b139f7e3c4a10b2a35f023d65e2bd2
+blocks 18 79933083ce9dd45d8e6efbadadbf6384a486832f496fa2dab35ad1ac0ba24345
+gate 6 a078f7ef95686688a974b47439567048e1090609f5ffd1772f46871dc0714d72
