@@ -1,3 +1,47 @@
+## 2026-12-17 04:02 MSK · 839 закрыт; пакетный источник и DEV adapter
+
+Продолжать до результата, промежуточный final не отправлять. H152_P22
+прежняя, цели открыты, счётчик226166. 839 полностью закрыт0/6 с
+независимой quality/deep приёмкой в079b07bba; новых модельных оценок нет.
+
+V2 source recovery frozenef5181236, grantd7e8d3cbf. PTY52648 ЖИВ:
+единственный retryVXV20150302 принят200; oldfailure/UNKNOWN reason
+не менялись. Последний checkpoint636accepted/0rejected/182751bytes.
+Старый13434 завершён. Источник пока collection-only, не модельный input.
+
+Найдена настоящая public form /series/downloaddata?seid=VIXCLS через
+официальный React UI; documentation probes frozen7d8dc7789.
+Pilot ad4f871fb: GET200 HTML347459B +POST200ZIP5282B, session24688
+exit1 только из-за узкого READMEregex. OriginalSTOP сохранён.
+Same ZIP SHA9770f550… metadata теперь независимо PASS: VIXCLS/Index/
+DailyClose/AllObservations/2exactvintages и компактный headerYYYYMMDD.
+Checker-only optional 'Specified' исправлен offline, повторныхHTTP0.
+Код/sidecar source_alfred_bulk_schema и schema_review ещё надо commit.
+ACTUAL NUMERIC PARITY ПОКА НЕ ЗАПУСКАЛАСЬ: archive_source написал
+runner+guards, reserve делает static/pure review. Послеrootfreeze/grant
+сравнить FULL old21daywindow grids/Decimal/NA, futurecells доDecimal.
+
+Architecture готовит отдельный VXVpilot и runnable fullbulkcollector:
+тот же1152origin/2304keys,9×128dates×2series=18batches; новыеZIPcarrier
+и DERIVED_BULK_SNAPSHOT, без fakeNETWORK записей/правокV2ledger.
+Никаких bulk full HTTP до VIX/VXV parity и новогоreview/grant.
+Source/model/predictor admissionfalse. Все local_raw/headers/cookies
+не stage; использовать exact public allowlists.
+
+Civil-provider pure engine и independentseal frozen1fd402385.
+Настоящий immutable issue/receipt ledger, UNKNOWN доPRESENT не учит;
+RV0/negative genericpayload не означает отсутствия бара. Ratioeligible
+overflow/underflow STOP безfloor. Nativebar<s; allcivil09×17×3 сохраняет
+старые h/teacher rules наsynthetic. Research готовит concrete DEV adapter
+и отдельный purpose/code seal; фактические DEV/final readers ещё закрыты.
+Прежние own_lj_dev216matrix/308040scalar proofs — reference-only,
+не input. Clock тип SIMULATED_REPLAY_CONTRACT, не выдуманный ingestion.
+
+840 math-only logcontrast/commonWcenter/N_K без новых HP или модели.
+Полный/final/test2019/OOS/R22/DM численно не открывался; forward audit
+только metadata. .claude не менять; общийagent-check124 прежних ошибок,
+новые changed/secrets PASS. Работа продолжается.
+
 ## 2026-12-17 03:29 MSK · 839 закрыт 0/6, новые источники продолжаются
 
 Поручение «доводи до результата и не останавливайся» действует.

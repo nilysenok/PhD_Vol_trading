@@ -1,0 +1,10 @@
+{
+  "artifact_file": "docs/plany/gibrid/source_alfred_bulk_pilot/local_raw/2.body",
+  "artifact_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306",
+  "first_stop_file": "docs/plany/gibrid/source_alfred_bulk_pilot/download_metadata.json",
+  "first_stop_sha256": "2160bd93d5809278042a7408972ae0e361ff27d607ddabb5eef0a9fe958ea93c",
+  "no_new_HTTP": true,
+  "numeric_values_read": false,
+  "original_contract_commit": "ad4f871fb",
+  "original_contract_sha256": "199aafec610d2df45cd98c9dcc749758b9f50b6a635ee5bfa2599ad64681cdbe"
+}

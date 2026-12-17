@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "schema_only": true,
+  "network_requests": 0,
+  "numeric_values_parsed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "ZIP_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306",
+  "ZIP_bytes": 5282,
+  "members": {
+    "README.txt": 1731,
+    "vintages_starting_2014-06-07.csv": 16959
+  },
+  "source_series": "VIXCLS",
+  "original_units_label": "Index",
+  "output_format": "Observations by Vintage Date, All Observations",
+  "vintages": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "header": [
+    "observation_date",
+    "VIXCLS_20140607",
+    "VIXCLS_20180103"
+  ],
+  "requested_observation_window": [
+    "2014-05-17",
+    "2018-01-03"
+  ],
+  "actual_row_window_verified": false,
+  "current_attribute_end_is_not_vintage": true,
+  "file_creation_is_not_historical_release": true,
+  "original_STOP_sha256": "2160bd93d5809278042a7408972ae0e361ff27d607ddabb5eef0a9fe958ea93c",
+  "metadata_parser_sha256": "0298a097e56a19e73eb0697ce8ba3146eaa2c9017eb3ec3791b048600adcf4c8",
+  "original_preparation_commit": "ad4f871fb",
+  "primary_schema_sha256": "9d2b410b3006e8095f4a72b522c227235deb30d8c31059d061a3899aa972050a",
+  "offline_numeric_parity_admission": false
+}

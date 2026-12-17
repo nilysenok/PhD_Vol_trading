@@ -1,0 +1,52 @@
+{
+  "dense_recovery_budget_modified": false,
+  "error_reason": "explicit README vintage section required",
+  "error_type": "AssertionError",
+  "numeric_values_parsed": false,
+  "passed": false,
+  "predictor_admission": false,
+  "request_count": 2,
+  "requests": [
+    {
+      "body_cap": 500000,
+      "body_sha256": "3afa139ac1feb16d3886cf9adf67ae90885c7524c884d41e8e10959ac28ca75b",
+      "bytes": 347459,
+      "content_type": "text/html; charset=utf-8",
+      "elapsed_seconds": 1.139470833,
+      "error_type": null,
+      "final_url_matches_requested": true,
+      "method": "GET",
+      "oversize": false,
+      "path": "/series/downloaddata",
+      "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+      "query_field_names": [
+        "seid"
+      ],
+      "slot": 1,
+      "status": 200
+    },
+    {
+      "body_cap": 512000,
+      "body_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306",
+      "bytes": 5282,
+      "content_type": "application/zip",
+      "elapsed_seconds": 0.7284422500000001,
+      "error_type": null,
+      "final_url_matches_requested": true,
+      "method": "POST",
+      "oversize": false,
+      "path": "/series/downloaddata",
+      "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+      "query_field_names": [
+        "seid"
+      ],
+      "slot": 2,
+      "status": 200
+    }
+  ],
+  "source_model_admission": false,
+  "this_pilot_body_cap": 1028387,
+  "this_pilot_observed_body_bytes": 352741,
+  "unrelated_prior_probe_bytes_not_borrowed": true,
+  "verdict": "STOP_NO_RETRY_NO_NUMERIC_PARSE"
+}

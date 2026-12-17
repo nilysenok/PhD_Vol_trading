@@ -1,0 +1,6 @@
+docs/plany/gibrid/source_alfred_bulk_schema/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_schema/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_schema/input_bindings.json
+docs/plany/gibrid/source_alfred_bulk_schema/replay.py
+docs/plany/gibrid/source_alfred_bulk_schema/synthetic.py
+docs/plany/gibrid/source_alfred_bulk_schema/schema_metadata_v2.json

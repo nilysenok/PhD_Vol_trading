@@ -1,0 +1,32 @@
+{
+  "contract_v2_sha256": "0298a097e56a19e73eb0697ce8ba3146eaa2c9017eb3ec3791b048600adcf4c8",
+  "csv_header": [
+    "observation_date",
+    "VIXCLS_20140607",
+    "VIXCLS_20180103"
+  ],
+  "data_member": "vintages_starting_2014-06-07.csv",
+  "first_stop_sha256": "2160bd93d5809278042a7408972ae0e361ff27d607ddabb5eef0a9fe958ea93c",
+  "http_requests": 0,
+  "member_names": [
+    "README.txt",
+    "vintages_starting_2014-06-07.csv"
+  ],
+  "numeric_values_parsed": false,
+  "original_STOP_retained": true,
+  "passed": true,
+  "predictor_admission": false,
+  "readme_sha256": "91c230091b00c3685c837a135191a48ded3900d205c85880b21facac57b89108",
+  "readme_vintages": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "source_model_admission": false,
+  "uncompressed_bytes": 18690,
+  "verdict": "METADATA_ONLY_WAIT_SEPARATE_OFFLINE_PARITY_GRANT",
+  "vintage_order": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "zip_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306"
+}

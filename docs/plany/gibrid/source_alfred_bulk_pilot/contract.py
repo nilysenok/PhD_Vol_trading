@@ -121,7 +121,7 @@ def zip_metadata(body):
     assert len(readmes)==1 and len(csvs)==1 and len(values)==2, 'one README plus one data CSV required'
     readme=values[readmes[0]].decode('utf-8-sig',errors='strict')
     assert 'VIXCLS' in readme, 'README wrong series'
-    section=re.search(r'vintage\s+dates?\s*[:\r\n]+(.*)',readme,re.I|re.S)
+    section=re.search(r'^vintage\s+dates?(?:\s+specified)?\s*:[ \t]*\r?\n(.*)',readme,re.I|re.S|re.M)
     assert section, 'explicit README vintage section required'
     dates=re.findall(r'\b\d{4}-\d{2}-\d{2}\b',section.group(1))
     assert len(dates)==2 and set(dates)==set(VINTAGES), 'README exact vintage pair required'
