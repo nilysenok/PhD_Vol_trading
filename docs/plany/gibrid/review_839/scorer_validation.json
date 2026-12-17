@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "historical_values_read": false,
+  "rules": 16,
+  "references": 14,
+  "unequal_valid_counts": true,
+  "decisions_breadth_and_strictness": true,
+  "scorer_sha256": "cb26334a5d8c3d374e30a26ca826e91390d90ccb3e06d4ca7ac514421493a380"
+}

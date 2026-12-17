@@ -1,0 +1,53 @@
+{
+  "historical_gate_denied": true,
+  "primary_math_imported": false,
+  "table_schema": {
+    "cold_table_schema": true,
+    "zero_beta_not_fake_fit": true,
+    "exact_extreme_vectors": true
+  },
+  "parameters": {
+    "canonical_decimal": true,
+    "independent_helmert": true,
+    "matched_I_delta_zero": true
+  },
+  "metadata": {
+    "anchored_rank": true,
+    "duplicate_rank_failure": true,
+    "near_duplicate_not_rescaled": true,
+    "crossh_private_target_identity": true,
+    "exact_weekly_state": true
+  },
+  "passed": true,
+  "currentY": false,
+  "quality_read": false,
+  "forecast_payload_read": false,
+  "independent_literal_profile_scale": true,
+  "unequal_masks_M17": true,
+  "borrowed_no_renormalization": true,
+  "concentration_1_5": true,
+  "cap_difference_not_clip_difference": true,
+  "private_identity": true,
+  "sumzero_not_zero_scale": true,
+  "grouped_target_identity": true,
+  "preparation_passed": true,
+  "historical_reads_allowed": false,
+  "no_primary_math_import": true,
+  "tables_expected": 15,
+  "source_sha256": {
+    "docs/plany/gibrid/prospective_839/DEEP_PLAN.md": "170a4689e36197c043a628bcdc9c67012979d57a67065d8c316780136c125211",
+    "docs/plany/gibrid/prospective_839/DEEP_SCHEMA.md": "09c38c3169542ec93ad5792e1f5904d94f01fbb7eb29f879539364c41d9332ff",
+    "docs/plany/gibrid/review_839/deep_check.py": "023fb8b16c1ecb969914255420bc25f908ab96e8637bc0b1efed062f1538efd8",
+    "docs/plany/gibrid/review_839/deep_check_blocks.py": "71d932f0e98f910b2bc61a71d76b525d80b9cd556ffc99f51d3a17f283a2ae6d",
+    "docs/plany/gibrid/review_839/deep_check_fixture.py": "3c7a5a31119075d29b348294c799dc26001c5dbbd9cc2fb0da110c5309c5dd59",
+    "docs/plany/gibrid/review_839/deep_check_math.py": "bd3c93897fe75c17f15dda3d0286db28788095602ac7f0d1ec674f8ffce289b4",
+    "docs/plany/gibrid/review_839/deep_check_metadata.py": "4baa4ae4a85a3702007104a29b47ddff6c76978b869ba3cfa360ebe9c401dba0",
+    "docs/plany/gibrid/review_839/deep_check_outer.py": "69012a2a4dc45dd3702d2fca4eae8dcd42813363934d2870547cd1ff7a108eb2",
+    "docs/plany/gibrid/review_839/deep_check_parameters.py": "1778eff7c6869b7e4195256e84dacc9ece1c539a02180feb861ec8e118f22b9d",
+    "docs/plany/gibrid/review_839/deep_check_preparation.py": "ab4fecbc1e554c107b240ef51744778b1fbfff639d22fd52abc6fa2e1d060a74",
+    "docs/plany/gibrid/review_839/deep_check_synthetic.py": "2cc0044224e3e15804e05f39b494285f9724df8bbdf2f695a12a24cba66ad2c3",
+    "models_v2/gl3v/gibrid/analysis839.py": "03d55c4113d8b7e177483895dafa9d9d6c407b3d7b79999ada7d32304a094380",
+    "models_v2/gl3v/gibrid/narrative839.py": "e73c76ddafb4b454f65691d50dc4f85faffc0a8d7fbc06f546f4f189264b7194",
+    "models_v2/gl3v/gibrid/report839.py": "ec7d276cd87aef7a4d0345c0f12ffa6453ff194b4ceedb96801a3dbb9111b8a7"
+  }
+}

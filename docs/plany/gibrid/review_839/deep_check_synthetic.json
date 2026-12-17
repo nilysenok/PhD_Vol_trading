@@ -1,0 +1,33 @@
+{
+  "historical_gate_denied": true,
+  "primary_math_imported": false,
+  "table_schema": {
+    "cold_table_schema": true,
+    "zero_beta_not_fake_fit": true,
+    "exact_extreme_vectors": true
+  },
+  "parameters": {
+    "canonical_decimal": true,
+    "independent_helmert": true,
+    "matched_I_delta_zero": true
+  },
+  "metadata": {
+    "anchored_rank": true,
+    "duplicate_rank_failure": true,
+    "near_duplicate_not_rescaled": true,
+    "crossh_private_target_identity": true,
+    "exact_weekly_state": true
+  },
+  "passed": true,
+  "currentY": false,
+  "quality_read": false,
+  "forecast_payload_read": false,
+  "independent_literal_profile_scale": true,
+  "unequal_masks_M17": true,
+  "borrowed_no_renormalization": true,
+  "concentration_1_5": true,
+  "cap_difference_not_clip_difference": true,
+  "private_identity": true,
+  "sumzero_not_zero_scale": true,
+  "grouped_target_identity": true
+}
