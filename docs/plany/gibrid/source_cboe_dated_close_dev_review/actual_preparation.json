@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "actual_CLOSE_numeric_reads": 0,
+  "other_OHLC_decoded": false,
+  "source_sha256": {
+    "actual_check.py": "bce554f93b52bcdcc5541efe5b96452af5e40c2f72d9007b1d932352e523ce77",
+    "actual_source.py": "4a12c8bceb56dcb7553030ec736080bb615dbee5de43531f167740fc59f0153d",
+    "actual_synthetic.py": "e9f63c092015b3846005503eb3d3f08c88a133b91a6518a696e34287d3ce3c58"
+  }
+}
