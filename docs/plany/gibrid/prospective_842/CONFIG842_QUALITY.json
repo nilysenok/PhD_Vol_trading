@@ -226,6 +226,6 @@
     "full": "2016-12-31"
   },
   "support_output": "docs/plany/gibrid/early_842_support",
-  "support_read_allowed": false,
+  "support_read_allowed": true,
   "support_sha256": null
 }

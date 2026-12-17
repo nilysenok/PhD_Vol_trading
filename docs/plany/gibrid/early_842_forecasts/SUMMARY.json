@@ -1,0 +1,14 @@
+{
+  "status": "PRIMARY_FORECAST_COMPLETE_NO_QUALITY",
+  "native_deliveries": 54,
+  "civil_deliveries": 18,
+  "civil_days_with_branch_repetitions": 2192,
+  "civil_prediction_values_both_rules": 223584,
+  "max_log_relative_tail_bound": -29.934223696374584,
+  "independent_training": "FIRST_CUT_ONLY",
+  "independent_forecast": "PENDING",
+  "current_Y_reads": 0,
+  "counter_unchanged": 228545,
+  "forecast_receipt_sha256": "7cb368a6a2728feeb67a02c606acb1702a73beb204aaaf347e396f46144d6313",
+  "large_array_files": "LOCAL_HASH_BOUND"
+}
