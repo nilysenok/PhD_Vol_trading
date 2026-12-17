@@ -60,5 +60,6 @@ def replay(frame, tag, year, lineage, permit, cache):
             out.update({'civil_'+k.removeprefix('query_'): v for k, v in civil_support.items() if k != 'potential'})
             for label, table in (('train', train), ('civil', source), ('query', {k: v[at] for k, v in source.items()})):
                 out.update({label+'_source_'+k: v for k, v in table.items()})
-            out['parameter_sha'] = np.array(sha256(packet(flatten(spec))).hexdigest())
+            past_parameters = {k: v for k, v in flatten(spec).items() if k != 'potential'}
+            out['parameter_sha'] = np.array(sha256(packet(past_parameters)).hexdigest())
             yield key, out
