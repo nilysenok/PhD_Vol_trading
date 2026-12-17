@@ -1,0 +1,19 @@
+{
+  "code_sha256": "4740ad962924b731f420ef96407bdb37cabab7645137a85e3c6591b580f0b7ef",
+  "completed_files": 0,
+  "current_Y_reads": 0,
+  "error": "UnboundLocalError local fields shadows imported allowlist function",
+  "exit_code": 1,
+  "file": "full_2015Q1_1.npz",
+  "final": 0,
+  "head_fit": 0,
+  "kind": "CHECKER_LOCAL_NAME_SHADOW",
+  "manifest_sha256": "cd5fc38e75adb6c63fbd64fd6843a0c7f963838eda52b8c2143865b10d8c30e0",
+  "new_input_numeric_arrays_decoded": 0,
+  "passed": false,
+  "primary_unchanged": true,
+  "quality": 0,
+  "session": 19416,
+  "source_api_raw_native_reads_started": true,
+  "stage": "first_input_archive_header_allowlist"
+}

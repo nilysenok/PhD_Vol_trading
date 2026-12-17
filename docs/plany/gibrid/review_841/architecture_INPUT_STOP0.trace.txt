@@ -1,0 +1,8 @@
+First actual841 input audit session19416 exited1.
+Trace: architecture_input_verify.py104 run(parser.parse_args()) -> line47
+assert len(archive.files)==len(set(archive.files)) and set(archive.files)<=fields()
+UnboundLocalError: local variable fields referenced before assignment.
+A later local dictionary named fields shadows the imported allowlist function.
+Source API/raw/native feature reads had begun under the authorized input scope;
+first new841 NPZ numeric field decoding had not begun, completedfiles0.
+No primary/model/HP/threshold change, Y/head/quality/final0. No automatic retry.

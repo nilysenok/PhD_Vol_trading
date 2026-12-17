@@ -62,8 +62,8 @@ def run(args):
                 csup=math.query_support(spec,u,source['known'],kge['path'],leg,kge['z'],parent)
                 spec['potential']=sup['potential'];past={}
                 for name,value in spec.items():
-                    fields={'geometry_'+k:v for k,v in value.items()} if name=='geometry' else {name:value}
-                    for field,val in fields.items():
+                    spec_fields={'geometry_'+k:v for k,v in value.items()} if name=='geometry' else {name:value}
+                    for field,val in spec_fields.items():
                         same(data[field],val)
                         if field!='potential':past[field]=data[field]
                 assert sha256(packet(past)).hexdigest()==str(data['parameter_sha'])==record['parameter_sha']

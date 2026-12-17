@@ -1,20 +1,29 @@
 {
   "actual_841_inputs": 0,
-  "actual_source_api_calls": 0,
+  "actual_source_api_calls": "STARTED_IN_AUTHORIZED_ATTEMPT_19416",
+  "authorized_attempt_exposure": {
+    "completed_files": 0,
+    "new_input_numeric_arrays_decoded": 0,
+    "source_api_raw_native_reads_started": true
+  },
   "current_Y_reads": 0,
+  "engineering_change": "Rename local flatten dictionary fields to spec_fields; imported payload allowlist unchanged",
   "expected_files": 54,
   "final": 0,
   "head_fit": 0,
   "passed": true,
+  "prior_preparation_sha256": "7fd0da5b3ed945b51602ac222c77996099728637e1f5fc6f390c1fbf487c4d53",
   "quality": 0,
+  "retry_executed": false,
   "same_existing_input_auth": true,
-  "scope": "PURE_INDEPENDENT841_INPUT_PREPARATION",
+  "scope": "PURE_INDEPENDENT841_INPUT_PREPARATION_AFTER_CHECKER_STOP0",
   "source_sha256": {
     "architecture_input_guard.py": "56dd71802141ed68398d022d438b7fe010c699b588ffe43f7cb53e73c0525b2f",
     "architecture_input_guard_pure.py": "4ab625eb666351a755ce7b4c177c6efe551980c14ba875ee5a30b8e45ccee97c",
     "architecture_input_native.py": "7416fe93dd7b09d599e76ce8bb780324d39898d3d528a6f97aab88ac06b58f3f",
     "architecture_input_pure.py": "ffecf8f21ae3c895eb277a846859b557ed18070d5f144d1a6029debe1597763c",
-    "architecture_input_verify.py": "4740ad962924b731f420ef96407bdb37cabab7645137a85e3c6591b580f0b7ef",
+    "architecture_input_shadow_pure.py": "073e53e7ff8c88d5e369ba17273106fc1c8704ccd76063eed67e49cebfd691c5",
+    "architecture_input_verify.py": "e3d9e1b10c89937ebbb8682cda1063e87164b114144ea88cc333506a4c635a25",
     "architecture_lineage.py": "d34b9409bc3316444d3586f1cadeaecdee86521c7a933f013a75a839da76cbf3",
     "architecture_native.py": "041e46fe0b937b0fcf0cd2a61cbba2cbfbcb51c840e5ea534ceec3f91b8d1dc6",
     "architecture_source.py": "6aa31410175a263c0d1f85cb8537cde933e4cbae0e8a989f5333bebc21014c5a",
@@ -22,5 +31,6 @@
     "reserve_geometry.py": "2a6419d14f51ae2751e938170874f7fc5154d3ecd44462ca1e2922cb46b0476d",
     "reserve_input_reference.py": "3ae564789a040e9cba05b34f3a548223112160d3a70223fb60faeedb5ea563ce",
     "reserve_input_reference_geometry.py": "0aab0c47116c9ef05cd9f92ecffd39eee11c9d1d53a0d9dadd936f71760936ac"
-  }
+  },
+  "stop0_sha256": "626e1fa266aab52ab04022c51c902b231d59cf1e35eb3dc7ba961a41c673cdfe"
 }
