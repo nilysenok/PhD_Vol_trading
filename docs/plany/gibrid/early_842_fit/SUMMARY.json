@@ -1,0 +1,38 @@
+{
+  "scope": "DYN842_RAW_DEV_FIT_ONLY",
+  "status": "STOP_FIRST_NUMERICAL_FAILURE",
+  "source_gates_passed": 6,
+  "delivery_keys": 54,
+  "branch_scopes": 18,
+  "actual_unique_prefixes": 13,
+  "all_prefixes_active17": true,
+  "failed_prefix": "34f60ccac3b26b6746b8c9297a2b8acda1b8e9e58341ec8fe9459b7fc1d2b1e9",
+  "diagonal": {
+    "J": -16547.634989474413,
+    "failure_type": "",
+    "free_gradient_inf": 8.864300960136073e-06,
+    "global_minimum_claimed": false,
+    "gradient_criterion_met": false,
+    "iterations": 244,
+    "local_minimum_claimed": false,
+    "objective_calls": 251,
+    "original_certificate_equal": true,
+    "passed": false,
+    "rts_gradient_difference": 1.6908696665041134e-13,
+    "scipy_status": 2,
+    "sign_gauge_applied": false,
+    "status": "PRECISION_OR_LINE_SEARCH_FAILURE"
+  },
+  "full_fit_called": false,
+  "forecasts_emitted": 0,
+  "quality": false,
+  "counter_unchanged": 228545,
+  "accepted_model": "H152_P22",
+  "goals_achieved": false,
+  "preserved_local_artifacts": {
+    "POTENTIAL54.json": "1b2c32322303002c5e3f58238e7ef981ee5ba7ea430f2b98f54c6bccdb7dc13e",
+    "RUN_INTENT.json": "2d5af9ff8d55289d2c069fc1a5202527cb811e3ca7ee95f11a78ae9d8ea375d3",
+    "STOP.json": "2d86ed32f7b645c648b34c3b264258e18c6eb740fca90b442a8eff826855f334",
+    "fits/34f60ccac3b26b6746b8c9297a2b8acda1b8e9e58341ec8fe9459b7fc1d2b1e9.json": "76eacf008b33a6e47f6e714e6cdd5b1fcc46251d7b9a3c8c88ba8daf0845ca64"
+  }
+}

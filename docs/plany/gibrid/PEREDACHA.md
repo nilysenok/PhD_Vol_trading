@@ -1,3 +1,17 @@
+## 2026-12-17 09:46 MSK · DYN842: первая историческая попытка STOP
+
+Runner/config/адаптер заморожены 63d81a3eb. Root запустил один раз
+run842_fit --run --root-source-read. Actual source/POTENTIAL: PASS6/6,
+54 набора,18 scope,13 разных прошлых префиксов,17 active у всех.
+Первый2015Q1 DIAGONAL_FAILED: scipy2 precision/line-search after244iter,
+grad8.8643e-6 >1e-7; independent original grad gap1.69e-13, certificateequal.
+Полная модель/прогнозы/quality НЕ запускались; счётчик228545 без изменений.
+Артефакты сохранены early_842_fit, компактный SUMMARY содержит rawSHA.
+Archive диагностирует SAME J/τ/gtol численную коррекцию; reserve готовит
+независимый TRAIN pure path. Нельзя принять недосошедший fit или молча
+расслабить допуск. Цели НЕ достигнуты, продолжать без interim final.
+H152 descriptive independentactual PASS3/51 уже сохранён63d81a3eb.
+
 ## 2026-12-17 09:31 MSK · максимуминдив51, baselineсемантикаисправлена; DYN842ещёбезисторическогоfit
 
 ПРОДОЛЖАТЬ доцели, безпромежуточногоfinal/вопросовпродолжатьли. Последниеowner
