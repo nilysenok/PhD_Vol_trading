@@ -1,0 +1,20 @@
+{
+  "host": "alfred.stlouisfed.org",
+  "port": 443,
+  "started_utc": "2026-12-17T00:26:49.898414+00:00",
+  "http_requests": 0,
+  "allowed_tls_handshakes": 1,
+  "tls_handshake_attempted": true,
+  "old_failure_reason_reconstructed": false,
+  "dns_addresses": [
+    {
+      "family": "AF_INET",
+      "address": "23.52.25.111"
+    }
+  ],
+  "tls_verified": true,
+  "tls_version": "TLSv1.2",
+  "certificate_sha256": "1dd41dc552bcf8d1443a491196b10c4842473b37d57c461b10376e93abc9ee5b",
+  "finished_utc": "2026-12-17T00:26:50.417659+00:00",
+  "elapsed_s": 0.519265417
+}

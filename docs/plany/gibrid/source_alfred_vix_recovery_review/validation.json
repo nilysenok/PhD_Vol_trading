@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "recovery_preparation_passed": true,
+  "network_collection_authorized": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "1ff301ff26bd3f7d48fb39f6658b36aa4bbf45db8d1c73973e13bbf2834467de",
+  "recovery_plan_sha256": "91633b78257502d61bdc0a5e9ee5536b9cae0d9507dab8204325532ffed404ce",
+  "old_seal_sha256": "a417e61590a60508627e4f8e0f20e8694449eb15d760666f68b42e06a3730131",
+  "original_failure_result_sha256": "befab8611795b45391bad7241c2d8e2f80dc9ea30da3abf0435dbee542b7bd3a",
+  "network_requests": 0,
+  "original_failure_cause": "UNKNOWN",
+  "plan": {
+    "passed": true,
+    "schedule_keys": 1933,
+    "accepted_seed": 371,
+    "fresh": 1932,
+    "retry": 1,
+    "old_bytes": 107581,
+    "old_file_count": 1867,
+    "no_orphans": true,
+    "original_cause": "UNKNOWN",
+    "quotes_parsed": false,
+    "http_requests": 0,
+    "old_seal_sha256": "a417e61590a60508627e4f8e0f20e8694449eb15d760666f68b42e06a3730131",
+    "recovery_plan_sha256": "91633b78257502d61bdc0a5e9ee5536b9cae0d9507dab8204325532ffed404ce"
+  },
+  "pure": {
+    "passed": true,
+    "seed_never_rerequested": true,
+    "oldreject_immutable": true,
+    "retry_outcome_required": true,
+    "no_auto_repeat": true,
+    "nonzero_inherited_budget": true,
+    "pre_request_budget": true,
+    "sanitized_reason": true
+  },
+  "bindings": {
+    "passed": true,
+    "sealed_path_mutations": 31,
+    "grant_mutations": 16,
+    "no_grant_denied": true,
+    "positive_fixture_metadata_only": true
+  },
+  "transport": {
+    "passed": true,
+    "mocked_transport_cases": 3,
+    "normal_and_HTTPError_closed": true,
+    "partial_retained": true,
+    "URLError_reason_retained": true,
+    "network_requests": 0
+  },
+  "old_seal_mutations": {
+    "passed": true,
+    "old_addition_and_removal_denied": true,
+    "old_files_mutated": 0
+  },
+  "source_code_sha256": {
+    "contract.py": "c756adc82a5451cc3a03fa984f1d6af6970aadb77faf79d643b8bf7110cb1e2b",
+    "snapshot.py": "c0c34878bdfc5f9c8fe2176259204483b90aa8c8d4075651dc38f6da30bdc62e",
+    "ledger.py": "02ab4530f111add5867e375056d62537852766b54b86533323db4863bb63bd22",
+    "seed.py": "3c3f92c46ab1f96508c27c07a2b74b51f43cd38ea444de4dff4b44194b60376b",
+    "reason.py": "0dc3224114f3db0b98abeb28764206e9056a0ff50d8651e68581e2ee9ceb64ca",
+    "transport.py": "c557898a62e7376e2f6e36f013c3fde428c19b7fa17092c6b2d4ba455261df12",
+    "admission.py": "8badba05f19e5aa7d98b53e028fbda693770ea9689f34f8abaab2f606fc6622a",
+    "cli.py": "b25e881015d756abb2286062616cbdef0d837d1c66b0ba6f242ee77b869cfb75",
+    "metadata.py": "b67557fb22a7c14e2b4c331942534f443edc3789b38d62e6d42e39f21e1a6c59",
+    "synthetic.py": "bf7029b601749c3047b1588ed1cf3da9727e077fe693972891f64b521dea837f",
+    "fixtures.py": "486b713f141bf2d807f70fa12d0716b926a2c3e67984bacaa1ffb26fee5c2cab"
+  }
+}
