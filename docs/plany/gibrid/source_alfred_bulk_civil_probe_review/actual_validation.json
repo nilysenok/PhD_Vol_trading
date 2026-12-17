@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "actual_raw_metadata_only": true,
+  "attempts": 12,
+  "observed_body_bytes": 3626,
+  "six_normal_before_six_extended": true,
+  "summary": [
+    {
+      "key": "EXTENDED_VIXCLS_2018-10-05",
+      "rows": 17,
+      "future_nonmissing": 1,
+      "body_sha256": "33ce50a404df2806870c2dfdd728627dc5c359f25a534086737beaa88005e99b"
+    },
+    {
+      "key": "EXTENDED_VIXCLS_2018-10-06",
+      "rows": 16,
+      "future_nonmissing": 1,
+      "body_sha256": "6d6765c64f38569c60cbd24ffa29ad0a6f58d0557f379e54c66dd6ea94b63ca5"
+    },
+    {
+      "key": "EXTENDED_VIXCLS_2018-10-07",
+      "rows": 16,
+      "future_nonmissing": 1,
+      "body_sha256": "5631100ddee1e42bddbac6f1867c051aa49eccf37306ba32c08919f6573bd7ac"
+    },
+    {
+      "key": "EXTENDED_VXVCLS_2018-10-05",
+      "rows": 17,
+      "future_nonmissing": 1,
+      "body_sha256": "73cb6e28a0e4820ed2128fc57f4cbd5af8bc33b3e22e1163b748f4b933dbeac8"
+    },
+    {
+      "key": "EXTENDED_VXVCLS_2018-10-06",
+      "rows": 16,
+      "future_nonmissing": 1,
+      "body_sha256": "7a6fafb06f06f481df60a94b0b9575433508f01e35a107fe757fcbe8f49f4c70"
+    },
+    {
+      "key": "EXTENDED_VXVCLS_2018-10-07",
+      "rows": 16,
+      "future_nonmissing": 1,
+      "body_sha256": "16603e5fc0c9190572766345a6f96ff76907262c34a4015a4c2a0723be9a920a"
+    },
+    {
+      "key": "NORMAL_VIXCLS_2018-10-05",
+      "rows": 16,
+      "future_nonmissing": 0,
+      "body_sha256": "6361ab02d89719ea2ca96e155fa0ecbc26e023780b89b9182e52d9e333014c9d"
+    },
+    {
+      "key": "NORMAL_VIXCLS_2018-10-06",
+      "rows": 15,
+      "future_nonmissing": 0,
+      "body_sha256": "76809abcccae986a8146f140b342b0a1aff6c1dca984266868d010eccf023ab7"
+    },
+    {
+      "key": "NORMAL_VIXCLS_2018-10-07",
+      "rows": 15,
+      "future_nonmissing": 0,
+      "body_sha256": "af03786b9b1e71acab5028229a0fa2b46d1913a13458f19185b9667e224c239e"
+    },
+    {
+      "key": "NORMAL_VXVCLS_2018-10-05",
+      "rows": 16,
+      "future_nonmissing": 0,
+      "body_sha256": "88799f677ada81fe23eb3dd88df9971c682ff7cd3fedf5362b8bcab339a98a0d"
+    },
+    {
+      "key": "NORMAL_VXVCLS_2018-10-06",
+      "rows": 15,
+      "future_nonmissing": 0,
+      "body_sha256": "8cab8793fd7b33edb8a34812278b47d07751b9569c3ed5f83e00b08edde56871"
+    },
+    {
+      "key": "NORMAL_VXVCLS_2018-10-07",
+      "rows": 15,
+      "future_nonmissing": 0,
+      "body_sha256": "5eaf4a08d65f85ecc674ffb4803f4d78e5566c45f893fa0d440af62f1de45445"
+    }
+  ],
+  "future_nonmissing": [
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-10-05",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6"
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-10-06",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6"
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2018-10-07",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6"
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-10-05",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c"
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-10-06",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c"
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2018-10-07",
+      "observation_date": "2018-10-08",
+      "token_kind": "NUMBER_LIKE_STRING",
+      "token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c"
+    }
+  ],
+  "numeric_conversions": 0,
+  "token_values_published": false,
+  "source_semantic_admission": false,
+  "source_replacement_admitted": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "original_full_bank_future_gate_remains_FALSE": true,
+  "network_calls": 0,
+  "run_result_sha256": "184acf0a8c1398966f2cc4f07a04522b26e7a336974bda27eac7f510d322000c"
+}

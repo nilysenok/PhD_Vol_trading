@@ -1,0 +1,17 @@
+{
+  "scope": "SIX_KEY_SOLO_SOURCE_DIAGNOSIS_ONLY",
+  "network_collection_authorized": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "e6319a1e1c150e9d1b8fc87aed8089aad0f5feeceb8c30bc0cb49b5f7bfd676f",
+  "review_sha256": "acf190d380f90793ca4cdce55175cb280d706e2548a9a871b23846e04d34be89",
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "diagnosis_sha256": "857d330e0dbcd98ade3412da4913d9584e3a1a32c7e20519ef783ee877a7d3d7",
+  "maximum_requests": 12,
+  "maximum_body_bytes": 96012,
+  "workers": 2,
+  "timeout_seconds": 30,
+  "automatic_retry": false,
+  "extended_metadata_diagnostic": true,
+  "root_commit": "464040460f374b53c3d3bd6f83fe22dec5f9e309"
+}

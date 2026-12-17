@@ -1,0 +1,32 @@
+{
+  "result": {
+    "attempts": 12,
+    "numeric_conversions": 0,
+    "observed_body_bytes": 3626,
+    "original_future_criterion_repaired": false,
+    "predictor_admission": false,
+    "source_model_admission": false,
+    "source_replacement_admitted": false,
+    "transport_metadata_complete": true
+  },
+  "observed_extended_anomaly_count": 6,
+  "source_replacement_admitted": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "metadata_sha256": {
+    "work/RUN_INTENT.json": "52dbfd7656c413b77c99a984f49360e1ae259bf40e98c75b44b78e7fcfdccb46",
+    "work/RUN_RESULT.json": "184acf0a8c1398966f2cc4f07a04522b26e7a336974bda27eac7f510d322000c",
+    "work/results/EXTENDED_VIXCLS_2018-10-05.json": "3e28a6f9a0de12f4cd3dec86a5f19d6b481f80988fd7cd367a30b82b11ebcc77",
+    "work/results/EXTENDED_VIXCLS_2018-10-06.json": "245405a64d82c21cb9c69bddda1384145aef833a67d4d185fc1b4ee3da4a56c8",
+    "work/results/EXTENDED_VIXCLS_2018-10-07.json": "eecaa02151b1c6818e368a7233c008fa618cc7af91ccfce75624c776e4c892e7",
+    "work/results/EXTENDED_VXVCLS_2018-10-05.json": "9390a4bcfdba63f6c06ca1cfd18a8d5e79017da4e19b15028fb50c2dbccabba5",
+    "work/results/EXTENDED_VXVCLS_2018-10-06.json": "0c7ad839af268a0953635b96c84d71cde748f0fcd19149e150029d41fdacc964",
+    "work/results/EXTENDED_VXVCLS_2018-10-07.json": "76cfdce01980ec84dbe1a2339fee3fd40cbeab5d47051112f8ba4215de88d699",
+    "work/results/NORMAL_VIXCLS_2018-10-05.json": "9479435aaabddb94a78d199c2962232e45564d8c469f81a81ab085e6990baf6c",
+    "work/results/NORMAL_VIXCLS_2018-10-06.json": "20286f32dd9161b3b261652ee5b5122a40d09599495e3b317b07012af57e5eee",
+    "work/results/NORMAL_VIXCLS_2018-10-07.json": "41bf288140e551fcd4c36b7ff3a42e2a3111b52011ae248957c94c2e7c80af78",
+    "work/results/NORMAL_VXVCLS_2018-10-05.json": "a4cae408172db5cebecc35d5a8cb31e12324a525e505872d00f804b27a1f298f",
+    "work/results/NORMAL_VXVCLS_2018-10-06.json": "ed862f2347b7841323230ba54c8015493d950e49b00e13b24856dc4afaa631a1",
+    "work/results/NORMAL_VXVCLS_2018-10-07.json": "5c894b19f246f967b450c0ed5419b35c37dda5bf2853c74eeccd82da0c2ce080"
+  }
+}
