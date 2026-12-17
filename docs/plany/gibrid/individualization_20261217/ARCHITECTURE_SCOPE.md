@@ -74,7 +74,7 @@ H152 P22 — shrinkage, НЕ окно. Метки P5/P22/P63 конкретно�
 | 839 | Private3KGE, issuer intercept/calendar и source slope contrasts по i,h | Shared6-column response + Helmert representation; shared penalty/cut family | Sum-zero private contrasts + free shared mean допускают произвольные total slopes active имён, но штраф их связывает; inactive получает common-only |
 | 840/A1 | P_i/R_i, scale ell_i, weekdayπ_i; final issuer intercept_i,h | Одна age partition/κ/clock family для17, один process даёт всеh; final physical-quote slopes общие по именам каждогоh | Private process реальный, но head почти не позволяет issuer-specific reaction к phase/reward; group cold/rank policy общая |
 | 841 | Private β_i,h на3KGE; task-wise fit/active set | Intercept+C4+level15+shape1 общие по именам внутриh; один spline/penalty recipe | Общий input из VIX/VIX3M не потребовал бы общих γ. Здесь private term-shape η_i,h НЕ исследовалась;839/NFCI не эквивалент841-source |
-| A (synthetic only) | α_i,λ_i,φ_i,q_i; π_i,weekday; R_ii и pair-specific R_ij свободны | Одна lognormal family, latent common factor/φ_g, all-h process law, одноτ, общий update/coverage family | Это17 частных динамик с51 производными forecast functional, НЕ51 отдельно выбранных оптимальных архитектур; fullR control сохраняет sharing через noise |
+| A/DYN842 (13 fit cuts +54 forecasts; QUALITY pending) | α_i,λ_i,φ_i,q_i; π_i,weekday; R_ii и pair-specific R_ij свободны | Одна lognormal family, latent common factor/φ_g, all-h process law, одноτ, общий update/coverage family | Это17 частных динамик с51 производными forecast functional, НЕ51 отдельно выбранных оптимальных архитектур; fullR control сохраняет sharing через noise |
 
 ## Где ограничения лежат вне таблицы коэффициентов
 
