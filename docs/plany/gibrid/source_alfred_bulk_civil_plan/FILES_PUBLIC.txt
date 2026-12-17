@@ -1,0 +1,7 @@
+docs/plany/gibrid/source_alfred_bulk_civil_plan/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_civil_plan/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil_plan/build_plan.py
+docs/plany/gibrid/source_alfred_bulk_civil_plan/ORIGINS.csv
+docs/plany/gibrid/source_alfred_bulk_civil_plan/BATCHES.csv
+docs/plany/gibrid/source_alfred_bulk_civil_plan/KEYS.csv
+docs/plany/gibrid/source_alfred_bulk_civil_plan/manifest.json

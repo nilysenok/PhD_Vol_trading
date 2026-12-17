@@ -1,0 +1,42 @@
+{
+  "VIXCLS": {
+    "finite_certificate": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_finite/ACTUAL_FINITE_CERTIFICATE.json",
+      "sha256": "ace87bea6ceb4f46301d0228ae365b18ddac4688199df4c517575f20dbff0218"
+    },
+    "independent_actual_review": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_finite_review/ACTUAL_REVIEW.md",
+      "sha256": "121fc188fb9332a64f2cc2e0a4db577838626a93e8b6893fd2e0679b9f2055c4"
+    },
+    "independent_actual_validation": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_finite_review/actual_validation.json",
+      "sha256": "231d1f2f0002011017ba233fade1aa89c2e776822e8ccd00c8ab9f7f7f0becbb"
+    },
+    "metadata_verdict": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_schema/schema_metadata_v2.json",
+      "sha256": "9d2b410b3006e8095f4a72b522c227235deb30d8c31059d061a3899aa972050a"
+    },
+    "original_strict_result": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_parity/ACTUAL_PARITY_RESULT.json",
+      "sha256": "8f864f7e94bc7c05473a54f7419f0215083797ff5b8ac6e41032c569d656ae84"
+    }
+  },
+  "VXVCLS": {
+    "finite_certificate": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_vxv_finite/ACTUAL_FINITE_CERTIFICATE.json",
+      "sha256": "7495ef905b6726eb835534ee629e2ed4401d73723117afb2311ad5cda379a83a"
+    },
+    "independent_actual_review": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/ACTUAL_REVIEW.md",
+      "sha256": "327fbb95359c25b47e71fad84e6e895d2cda07aa6860ff1d9ef8b1aef7d1ec61"
+    },
+    "independent_actual_validation": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/actual_validation.json",
+      "sha256": "c6b28cd8b2cc417e68c2939e19c3e2d9614991d1b71c95e7eeb0bd7d592884e9"
+    },
+    "metadata_verdict": {
+      "path": "docs/plany/gibrid/source_alfred_bulk_vxv_resume/resume_metadata.json",
+      "sha256": "9a4312bee3069b4f7fa5de3ab78710940ad1858597c753190bae6cf3055adb68"
+    }
+  }
+}

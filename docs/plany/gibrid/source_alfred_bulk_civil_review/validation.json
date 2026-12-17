@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_calls": 0,
+  "network_collection_authorized": false,
+  "actual_source_numeric_reads": 0,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "keys": 3334,
+  "origins": 1667,
+  "carriers": 28,
+  "max_requests": 58,
+  "max_body_bytes": 15794810,
+  "primary_sha256": {
+    "spec.py": "7558a68be83335030498d44625df4b270721dee01ed527fc6d2395838292497a",
+    "schema.py": "0393c509bf5d9fc8ad286e5dab61f22d56eb24a3a00b6d82ee53aceb7e3d1fed",
+    "journal.py": "b30ea2227202f599b54b27753eef94678b7de78d6ba1a6e021fc3792bf98ab08",
+    "http.py": "841f5c3560592a383b30c408718b01c76081419e30e3d077cb5138bbce8f67db",
+    "engine.py": "868d4c250f1ffc152adcf446895b7c47706c788b1be375a6eba0494b68412667",
+    "gates.py": "ceef34bf3fb513f92b9356e95bbb2d4b6e1ae8e5e6c1c17252865d2ccc92bcec",
+    "archive.py": "e9a963a6550111ddd4adb0077e24442b03252e4fa8dee02a1acb8c1bf1ffb45d",
+    "table.py": "d555836373a908487bdfd3e8cd6d27bf823c24443578b69cb914e10b988ccbc5",
+    "cli.py": "79305b77d66ac2701a449c0b46e4165e9de2d12e26ec7727649bbba28355042f",
+    "synthetic.py": "4574dd450003b82678457426e1d787d9f56353134f91caf471835173c69aa16a",
+    "finite_synthetic.py": "96b3946a05c6768c4d11396a4cdbeb4629f06929c52b698c984f0f8295bd7990",
+    "PLAN.md": "d448537687367a5dfa039dc0488c69fd3bc2327d7f1e606cc6b1c5e968e0ef3b",
+    "ROOT_GRANT_SCHEMA.md": "58828b5272565f4bc6ff0142bbb46119ba8024a6e46f3ef25dff443efa5f07db"
+  },
+  "dependency_sha256": {
+    "docs/plany/gibrid/source_alfred_bulk_pilot/contract.py": "0298a097e56a19e73eb0697ce8ba3146eaa2c9017eb3ec3791b048600adcf4c8",
+    "docs/plany/gibrid/source_alfred_bulk_pilot/transport.py": "7185ed27334473f507efc73f9cdd121e3f01b5843a5888a17b9c4631077f448f"
+  },
+  "plan_sha256": {
+    "PLAN.md": "4362ec09ce5b9adf7266b5f52001855b22cbefcbb9b0011aba9be18037437437",
+    "manifest.json": "4ed4a43afdfc288586c89febe8764c613514a3496bf799df3b40572c9f6523ff",
+    "BATCHES.csv": "367356f3147ca7b7ff5065d5d1722b8ce1a2e7e7d7ea3684f98efffaeb69952e",
+    "KEYS.csv": "f2e38c28c9afb2c6b612df865643b2b7fd78f5afdff6095598065f5bac52dc30",
+    "ORIGINS.csv": "ec14b212abfb207c0645c12cc70f1aed31c26d3fc4949c27d92fb3ff0367e388",
+    "build_plan.py": "eb52d63d4cdc7f2cb6f8cb24946fe10290484c052aa5714e159485b8c73aef7b"
+  },
+  "finite_registry_bound_separately_at_runtime": true,
+  "pure": {
+    "passed": true,
+    "column_locality": true,
+    "full_geometry_before_decimal": true,
+    "no_collection_is_not_empty": true,
+    "budget_no_repeat": true,
+    "artificial_only": true
+  },
+  "transport": {
+    "passed": true,
+    "mocked_requests": 7,
+    "response_closed": true,
+    "partial_preserved": true,
+    "sentinel_counted": true,
+    "content_length_checked": true,
+    "public_cookie_token_redacted": true,
+    "HTTP_requests": 0
+  },
+  "guards": {
+    "passed": true,
+    "committed_path_mutations": 33,
+    "grant_semantic_mutations": 11,
+    "fake_positive_metadata_only": true,
+    "no_automatic_entry": true,
+    "HTTP_requests": 0
+  },
+  "plan": {
+    "passed": true,
+    "all_civil_origins": 1667,
+    "exact_keys": 3334,
+    "old_keys_preserved": 2304,
+    "observation_or_model_values_read": false
+  }
+}

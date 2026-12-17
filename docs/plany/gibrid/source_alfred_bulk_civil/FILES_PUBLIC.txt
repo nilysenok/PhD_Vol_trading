@@ -1,0 +1,16 @@
+docs/plany/gibrid/source_alfred_bulk_civil/.gitignore
+docs/plany/gibrid/source_alfred_bulk_civil/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_civil/ROOT_GRANT_SCHEMA.md
+docs/plany/gibrid/source_alfred_bulk_civil/archive.py
+docs/plany/gibrid/source_alfred_bulk_civil/cli.py
+docs/plany/gibrid/source_alfred_bulk_civil/engine.py
+docs/plany/gibrid/source_alfred_bulk_civil/finite_registry.json
+docs/plany/gibrid/source_alfred_bulk_civil/finite_synthetic.py
+docs/plany/gibrid/source_alfred_bulk_civil/gates.py
+docs/plany/gibrid/source_alfred_bulk_civil/http.py
+docs/plany/gibrid/source_alfred_bulk_civil/journal.py
+docs/plany/gibrid/source_alfred_bulk_civil/schema.py
+docs/plany/gibrid/source_alfred_bulk_civil/spec.py
+docs/plany/gibrid/source_alfred_bulk_civil/synthetic.py
+docs/plany/gibrid/source_alfred_bulk_civil/table.py
