@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_numeric_parity_admission": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_calls": 0,
+  "actual_CSV_rows_read": 0,
+  "actual_model_or_target_reads": 0,
+  "code_digest": "481368673e6bbdd23d3907e9265677b277cd6fab41cf2d07f4c8f2027d5326b8",
+  "pure": {
+    "passed": true,
+    "actual_csv_rows_read": 0,
+    "all_future_geometry_before_Decimal": true,
+    "full_old_window_not_intersection": true,
+    "absent_row_not_NA": true,
+    "exact_decimal_no_tolerance": true,
+    "zero_not_missing": true,
+    "no_fill": true,
+    "outside_reference_numeric_not_parsed": true
+  },
+  "guards": {
+    "passed": true,
+    "no_grant_before_bodies": true,
+    "existing_result_before_bodies": true,
+    "sealed_path_mutations": 11,
+    "grant_mutations": 13,
+    "positive_case_metadata_only": true
+  },
+  "primary_code_sha256": {
+    "admission.py": "ccb78cdb1ab25348ae83314c12fe00b41e35107ce2610279e98890da33f726de",
+    "contract.py": "18950fc32f118bd871f2bafce84d34f9d53759dd88321403b707b713be631425",
+    "metadata.py": "38951905239d964489fcfb0083127eb6973b98f0155ce26a0e18ce773cf4cc56",
+    "parity.py": "db464c5bc7c82e3afbb2b905ca47436dddb6f654ea3bfa5b4f97b84671a8ca54",
+    "runner.py": "e752306362e52a661ef4382317750d2421e07336eab7fe4f484fc03511726c21",
+    "synthetic.py": "9b28a9ff84282a34f70f54a642b5613e3e25262f293a42dc9f110f98569b65d9"
+  },
+  "bound_metadata_sha256": {
+    "docs/plany/gibrid/source_alfred_bulk_schema/schema_metadata_v2.json": "9d2b410b3006e8095f4a72b522c227235deb30d8c31059d061a3899aa972050a",
+    "docs/plany/gibrid/source_alfred_bulk_pilot_review/schema_validation.json": "e1aae42a1927fdc37a04ea229b0319d5474c18260313f10f8e139afb2d89467f",
+    "docs/plany/gibrid/source_alfred_bulk_pilot/reference_bindings.json": "3ee1bcd691c0649fb37eb82bdab3a0c9d1296c9de216308deec7ecb94f191982",
+    "docs/plany/gibrid/source_alfred_bulk_parity/PLAN.md": "2ac44492a45eb60686887b2f8edfe2213a9411cde7018a850302102bf56b3ffd"
+  }
+}

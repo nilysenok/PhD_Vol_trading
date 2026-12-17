@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_calls": 0,
+  "network_collection_authorized": false,
+  "numeric_values_parsed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "anonymous_POST_transport_verified": false,
+  "shared_VIX_UI_schema_evidence": {
+    "passed": true,
+    "schema_only": true,
+    "VXV_fresh_form_still_required": true
+  },
+  "pure": {
+    "passed": true,
+    "default_selection_cleared": true,
+    "UI_not_API_payload": true,
+    "unexpected_form_fields_denied": true,
+    "header_only_tail_opaque": true,
+    "extra_current_vintage_denied": true,
+    "unsafe_zip_denied": true,
+    "compressed_member_caps": true,
+    "max3_request_flow": true,
+    "no_external_or_repeated_redirect": true,
+    "HTTP_requests": 0,
+    "numeric_values_parsed": false
+  },
+  "transport": {
+    "passed": true,
+    "mocked_requests": 6,
+    "partial_preserved": true,
+    "response_closed": true,
+    "no_false_EOF": true,
+    "sentinel_counted": true,
+    "public_cookie_token_redacted": true,
+    "HTTP_requests": 0
+  },
+  "guards": {
+    "passed": true,
+    "sealed_path_mutations": 7,
+    "review_mutations": 3,
+    "no_root_flag_denied_before_transport": true,
+    "positive_case_metadata_only": true
+  },
+  "references": {
+    "passed": true,
+    "single_csv_refs": 2,
+    "body_metadata_hashes": true,
+    "CSV_rows_parsed": false
+  },
+  "maximum_HTTP_requests": 3,
+  "maximum_observed_body_bytes": 1028387,
+  "old_V2_budget_unchanged": true,
+  "root_explicit_entry_required": true,
+  "primary_sha256": {
+    "PLAN.md": "b4e9f4a13e6ff7512d0c78564383432e0d07c5b31e2d11bb119aea9896cd079e",
+    "contract.py": "6b7c555225cea6476e210dd1095d289ee46f440169f73252fc9c9226f4a5ded7",
+    "transport.py": "7185ed27334473f507efc73f9cdd121e3f01b5843a5888a17b9c4631077f448f",
+    "driver.py": "f9554359e868f15dc1eb7527f1ba18cca77e7f0a5e83b63fcd270e66861f8795",
+    "synthetic.py": "4c49b48df55515665d53213e40a7913e0f02e21d567a3e9c9cdfb5947347e06a",
+    "reference_bindings.json": "9f2d4ba6fd9eeb5f2fc7af2406d2351fbea346c7b2d61cdc9d987986903cc891"
+  }
+}

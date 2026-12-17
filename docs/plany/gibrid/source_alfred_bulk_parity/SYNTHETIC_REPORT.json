@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_numeric_reads": 0,
+  "network_calls": 0,
+  "future_before_decimal": true,
+  "missing_row_not_na": true,
+  "full_reference_windows": true,
+  "no_tolerances": true,
+  "no_fill": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_sha256": {
+    "admission.py": "ccb78cdb1ab25348ae83314c12fe00b41e35107ce2610279e98890da33f726de",
+    "contract.py": "18950fc32f118bd871f2bafce84d34f9d53759dd88321403b707b713be631425",
+    "metadata.py": "38951905239d964489fcfb0083127eb6973b98f0155ce26a0e18ce773cf4cc56",
+    "parity.py": "db464c5bc7c82e3afbb2b905ca47436dddb6f654ea3bfa5b4f97b84671a8ca54",
+    "runner.py": "e752306362e52a661ef4382317750d2421e07336eab7fe4f484fc03511726c21",
+    "synthetic.py": "9b28a9ff84282a34f70f54a642b5613e3e25262f293a42dc9f110f98569b65d9"
+  }
+}
