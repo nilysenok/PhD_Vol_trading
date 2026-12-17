@@ -1,0 +1,31 @@
+{
+  "baselines": [
+    "LJ",
+    "A841",
+    "L841",
+    "S841",
+    "K841"
+  ],
+  "counter_increment": 0,
+  "deep_receipt_sha256": "d40f5228a179e29f9b548f1490a4a9b9cc6c94aef65c613cd525dc29d5a12d91",
+  "files": {
+    "T2019_2018_1.npz": "e964e9982be4e6857b2231478ebfe8d95254180ec7bd7209fe8dfcdbec6b756a",
+    "T2019_2018_22.npz": "08eee03819dd4f55bceae0c5ff8cefc0d108d632d5c2b6a673fcad881110f760",
+    "T2019_2018_5.npz": "93e51182d2e6e4a8dfd82025077516d1bef9f161b2c5107c2e09e3577a19c32d",
+    "full_2016_1.npz": "25cd106b468fca96c454e012dc382e716c8848c5177c179a015d7d3f10ce3685",
+    "full_2016_22.npz": "58db1fc16596f88221a9dfc7f2c522254792ecc3f706b27e7f35ba5503990cf3",
+    "full_2016_5.npz": "86ccdb8f17bed641a66ad0e2650db6d553effe2672330e217657269f435fd613"
+  },
+  "final_reads": 0,
+  "new_forecasts": 0,
+  "new_quality_candidates": 0,
+  "partitions": [
+    "overall",
+    "origin",
+    "target_date",
+    "name"
+  ],
+  "predictive_fit": 0,
+  "scope": "FIXED_DEV_HINDSIGHT_CONSTANT_SCALE_BUDGET",
+  "source_HTTP": 0
+}

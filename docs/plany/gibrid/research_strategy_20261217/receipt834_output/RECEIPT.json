@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "keys": [
+    "full_2016_1",
+    "full_2016_5",
+    "full_2016_22",
+    "T2019_2018_1",
+    "T2019_2018_5",
+    "T2019_2018_22"
+  ],
+  "processes": 18,
+  "views": [
+    "AS_ISSUED_DATE_CONTRACT",
+    "CONSERVATIVE_UNSPECIFIED_RELEASE_TIME"
+  ],
+  "daily_rows": 63840,
+  "summary_rows": 252,
+  "extra_fits": 0,
+  "new_forecasts": 0,
+  "new_thresholds": 0,
+  "p_values": 0,
+  "source_model_admission": false,
+  "final_reads": 0,
+  "outputs": {
+    "daily.csv": "6d16810690d37c1ffc4577277a36f0548fdaca9007ba80d9bdbb96097660a4d3",
+    "summary.csv": "f03c9be5c8b1ed642a827486521f9d9b98a86539f969879c41b7b18556b785c1"
+  }
+}

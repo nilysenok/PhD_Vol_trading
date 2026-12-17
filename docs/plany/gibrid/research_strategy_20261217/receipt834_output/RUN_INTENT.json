@@ -1,0 +1,18 @@
+{
+  "pins": {
+    "early_834/cohorts.csv": "1c321c1d04938d2fcd9bb50df5f89faa3df1fd4738f08f5a44b9fd0e3073c038",
+    "early_834/statistics.csv": "e09b9b0247be401358712f713fde3541c7acbb0e4710967434409e021dc0a96e",
+    "deep_834/FINAL_MANIFEST.json": "3d03fefdde0be26ed91247a5af756d28c15952d10a9c2f75a3fb150e59187ed4",
+    "review_834/statistics_validation.json": "4c8aa2cca9705b8bfc43c9c686ad8e7cd600eb6ac91ecc4208a70d0bb64631f8",
+    "review_834/support_validation.json": "aaeb61bd52abf258e89c1250ec12d56c942c608d380ac6f5225eed7323470b29",
+    "deep_841/diagnostics/DEEP_RECEIPT.json": "d40f5228a179e29f9b548f1490a4a9b9cc6c94aef65c613cd525dc29d5a12d91"
+  },
+  "keys": [
+    "full_2016_1",
+    "full_2016_5",
+    "full_2016_22",
+    "T2019_2018_1",
+    "T2019_2018_5",
+    "T2019_2018_22"
+  ]
+}
