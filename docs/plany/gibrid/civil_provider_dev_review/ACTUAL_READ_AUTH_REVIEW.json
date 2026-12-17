@@ -1,0 +1,22 @@
+{
+  "scope": "CIVIL_OWN_LJ_DEV_PARITY_ONLY",
+  "source_code_review_passed": true,
+  "read_allowed": true,
+  "source_code_lock_sha256": "cb0a4049353dba3bdf6a1ccd960f6da3bcbd4d02b622e3d073dfa1fe9a431750",
+  "authorization_sha256": "189eb49dd1916ecbbcdad94abe1a4ba6403a16a5702788e48c777f7a445d7c30",
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "source_model_admission": false,
+  "final_admission": false,
+  "historical_ingestion_admission": false,
+  "metrics_allowed": false,
+  "oracle_as_input_allowed": false,
+  "signature_scope": "ROOT_AUTHORIZED_DEV_ENGINEERING_PARITY_ONLY",
+  "actual_source_or_model_reads_performed": 0,
+  "actual_parity_results_claimed": false,
+  "old_static_verdict_retained": true,
+  "prepared_after_code_commit": "d3a68a1c9"
+}

@@ -1,3 +1,26 @@
+## 2026-12-17 04:29 MSK · обе конечные проекции проверены, civil DEV подготовлен
+
+Работа продолжается до результата по просьбе владельца. H152_P22 прежняя;
+цели открыты, счётчик226166; новых модельных оценок после839 нет.
+
+VIX/VXV bulk pilot: primary и независимые literal finite certificates PASS
+на полных двух старых21daywindows, 13/14числовых дат, exactDecimal.
+Отдельная API LAST_FINITE21_V1; raw missing/absent НЕ отождествлены;
+исходный strict-gridFALSE сохранён. Источник пока не model-admitted.
+Подготовка/actual evidence committed b04d56849/d3a68a1c9.
+
+Новый fullcivil source plan охватывает1667утр/3334ключа/28пакетов,
+включая выходные. Код и metadata README guards проходят независимый
+seal до root network flag; реальные HTTP новогоcollector пока0.
+V2 recovery PTY52648 продолжает без rejected: последний922accepted,
+263651bytes; не останавливать до проверки альтернативного полного банка.
+
+Civil DEV adapter static/pure PASS lock cb0a4049353dba3bdf6a1ccd960f6da3bcbd4d02b622e3d073dfa1fe9a431750.
+Код/отзывы sealed d3a68a1c9. Root готовит отдельное DEV-only read auth:
+2016/2018, simulated replay clock, metrics/final/oracle-as-input false.
+После подписи и commit выполнить run/validate, затем независимую parity.
+До фактического source/model admission не начинать model840 quality.
+
 ## 2026-12-17 04:02 MSK · 839 закрыт; пакетный источник и DEV adapter
 
 Продолжать до результата, промежуточный final не отправлять. H152_P22
