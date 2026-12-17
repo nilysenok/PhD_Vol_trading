@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "INDEPENDENT_FIRSTCUT_TRAIN_COMPARISON_ONLY",
+  "independent_training_performed": true,
+  "cut": 16436,
+  "endpoints": {
+    "diagonal": {
+      "J_difference": 0.0,
+      "own_free_gradient_inf": 8.544292912082696e-10,
+      "primary_free_gradient_inf": 8.549960045511895e-10,
+      "canonical_theta_max_abs": 3.730349362740526e-14
+    },
+    "full": {
+      "J_difference": 3.637978807091713e-12,
+      "own_free_gradient_inf": 9.395433597791936e-10,
+      "primary_free_gradient_inf": 8.94536555939851e-10,
+      "canonical_theta_max_abs": 2.6896262994569042e-12
+    }
+  },
+  "winner_match": true,
+  "forecast_comparison_passed": true,
+  "forecast": {
+    "D": {
+      "max_absolute": 3.122502256758253e-17,
+      "max_relative": 1.2032256307802801e-14,
+      "passed": true
+    },
+    "J": {
+      "max_absolute": 1.768377111410757e-14,
+      "max_relative": 2.637717259277267e-12,
+      "passed": true
+    }
+  },
+  "full_all13_passed": false,
+  "quality_admission": false,
+  "source_reads_in_comparison": 0,
+  "protocol": "NUMERICAL_POLISH1",
+  "optimization_gtol": 1e-09,
+  "input_sha256": {
+    "docs/plany/gibrid/early_842_independent_polish1_first_retry1/TRAIN_RESULT.json": "7cf02fd1b16aa9250a556b4ef58126c4e4d3f6182c3b58c6dff9924da01b057c",
+    "docs/plany/gibrid/early_842_fit_polish1_first/fits/62125972ddf74680cd10856800b5ba9706d18fdf1af91b5761dc9592aa7d7e2b.json": "b898d16f7e0f9c423b15ecb2ed87c1d000fde8d267480aacc41b29e4566ba75a",
+    "docs/plany/gibrid/early_842_fit_polish1_first/FIRST_ORIGIN_FORECAST_DIAGNOSTIC.json": "59394ce94adce16af06d07c2d39108be0f3659374df536d022b33b40f925889b"
+  }
+}

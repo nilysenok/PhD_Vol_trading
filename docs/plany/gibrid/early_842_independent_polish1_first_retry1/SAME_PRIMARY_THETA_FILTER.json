@@ -1,0 +1,12 @@
+{
+  "diagonal": {
+    "mean_max_abs": 8.743006318923108e-16,
+    "covariance_max_abs": 5.551115123125783e-17,
+    "passed": true
+  },
+  "full": {
+    "mean_max_abs": 8.881784197001252e-16,
+    "covariance_max_abs": 5.551115123125783e-17,
+    "passed": true
+  }
+}
