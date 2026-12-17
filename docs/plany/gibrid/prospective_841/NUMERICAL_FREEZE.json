@@ -1,0 +1,33 @@
+{
+  "card": "K844",
+  "counter_before": 227246,
+  "files_sha256": {
+    "docs/plany/gibrid/kartochki/K844_krug841.md": "b0096e2879063afaa484dfcda490aa7429f52a69d5f8b6242fef6294e576398e",
+    "docs/plany/gibrid/prospective_841/DEEP_PLAN.md": "d55f1acd277b596bb043c5765aedf9e0442e9c0809d1d531e8779bb69b1fd203",
+    "docs/plany/gibrid/prospective_841/GATES.md": "83ef5ef91b2cd71598e0e9b67c89acb315b807ce829a804fc50564f1a704d728",
+    "docs/plany/gibrid/prospective_841/HEAD.md": "160575393192a5975ed9d0143210aaec98038ed30b6eed489c24cfd5434b81c4",
+    "docs/plany/gibrid/prospective_841/MATH_DRAFT.md": "f174b37bf1c302c12ad036aeb70d622e1c748f64b5d439391a7a560b1ab9991d",
+    "docs/plany/gibrid/prospective_841/PURE_NOTES.md": "98ac928fe93891bd794c4c08c56b5a5c4b7c07ab734e53103abb97c41967b696",
+    "docs/plany/gibrid/prospective_841/finite_proof.py": "52b7b7a2f1afcadc3a142d2211bff841a2a979de2cc0d4b3ab939af00971ed90",
+    "docs/plany/gibrid/review_840/OPTIONS_CANONICAL_ROUTE_REVIEW.md": "5cb8a3cc50a368b188be29044d268c5e605a8613fa14eeacaa3d7647d22161ac",
+    "docs/plany/gibrid/review_840/OPTIONS_DIRECT_PREDECESSORS.md": "cb209d7a817762ee2f1801fa2652bad2e386259de7a3a7b148382f5cbb02c6dc",
+    "docs/plany/gibrid/review_841/RESERVE_MATH_PRECRITIQUE.md": "eab230882374c3f993aa7fb798cdf021247a8f06a47fdc57c110e70ad55170fa",
+    "docs/plany/gibrid/review_841/REVIEW_FINAL_ACK.json": "53defbce599341a997fec8d69c074aac938655875ee7052c47c70a3a6881e9b4",
+    "docs/plany/gibrid/review_841/REVIEW_MATH_PRECRITIQUE.md": "fd4882920253784bd52c477ffba231d7380521750b768a7e53de1b1ffc199308"
+  },
+  "final_allowed": false,
+  "frozen_at": "2026-12-17T06:40:41.039419+03:00",
+  "head_fit_allowed": false,
+  "input_run_allowed": false,
+  "new_joint_model_inputs_read": 0,
+  "new_model_fits": 0,
+  "new_quality": 0,
+  "planned_quality_rows": 1296,
+  "proposed_status_text_superseded_by_this_exact_freeze": true,
+  "quality_allowed": false,
+  "root_approved": true,
+  "round": 841,
+  "round840_quality_result_already_announced": true,
+  "scope": "ROUND841_SINGLE_NUMERICAL_SPECIFICATION_FREEZE",
+  "source_close_cells_previously_exposed": 2516
+}

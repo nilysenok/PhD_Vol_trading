@@ -1,0 +1,30 @@
+{
+  "cold_A_ONLY_policy_explicit": true,
+  "diagnostic_H_past_fullXL_projection": true,
+  "distinct_ratios_exact_Fraction": true,
+  "final_admission": false,
+  "fixed_single_active_rule": true,
+  "forecasts_read": 0,
+  "global_precontrol_before_any_fit": true,
+  "model_fits": 0,
+  "model_inputs_read": 0,
+  "no_unresolved_mathematical_blockers": true,
+  "numeric_freeze_owned_by_root": true,
+  "original_unwhitened_dense_certificate": true,
+  "passed": true,
+  "primary_pure_fixture_passed": true,
+  "quality_read": 0,
+  "scope": "MATHEMATICAL_CARD_PREPARATION_ONLY",
+  "source_model_admission": false,
+  "source_model_read_authorized": false,
+  "source_sha256": {
+    "docs/plany/gibrid/kartochki/K844_krug841.md": "b0096e2879063afaa484dfcda490aa7429f52a69d5f8b6242fef6294e576398e",
+    "docs/plany/gibrid/prospective_841/DEEP_PLAN.md": "d55f1acd277b596bb043c5765aedf9e0442e9c0809d1d531e8779bb69b1fd203",
+    "docs/plany/gibrid/prospective_841/GATES.md": "83ef5ef91b2cd71598e0e9b67c89acb315b807ce829a804fc50564f1a704d728",
+    "docs/plany/gibrid/prospective_841/HEAD.md": "160575393192a5975ed9d0143210aaec98038ed30b6eed489c24cfd5434b81c4",
+    "docs/plany/gibrid/prospective_841/MATH_DRAFT.md": "f174b37bf1c302c12ad036aeb70d622e1c748f64b5d439391a7a560b1ab9991d",
+    "docs/plany/gibrid/prospective_841/finite_proof.py": "52b7b7a2f1afcadc3a142d2211bff841a2a979de2cc0d4b3ab939af00971ed90"
+  },
+  "source_values_read": 0,
+  "targets_read": 0
+}

@@ -1,6 +1,6 @@
 {
   "scope": "CBOE_CANONICAL_DATED_CLOSE_MODEL_DEV_PAIR_SOURCE_V1",
-  "model_DEV_source_allowed": false,
+  "model_DEV_source_allowed": true,
   "prefix": [
     "2014-01-01",
     "2018-12-31"
