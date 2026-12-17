@@ -1,0 +1,19 @@
+{
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "root_approved": true,
+  "source_collection_allowed": true,
+  "auth_sha256": "507f347ed1aefc74f8612c8e631da0966b215494790222a00d27b7eb5d6c3b1d",
+  "code_lock_sha256": "cfe4f4b16c305c661227943fd54e21d07e56e64e20ef63101a6689248aa97c87",
+  "universe_sha256": "ae14538b2d9baf589d0aad6bde95003662a9c7f556f18d54e9643f4216513096",
+  "independent_code_review": "docs/plany/gibrid/source_s11_initial_plan_review/CODE_REVIEW.json",
+  "independent_code_review_sha256": "5ac2423fb0d61e5a83c4f9676ece374cc0c04d838eced27a063c170e0bbf4850",
+  "max_GET": 6,
+  "retries_allowed": false,
+  "redirects_allowed": false,
+  "source_admission": false,
+  "model_features_allowed": false,
+  "price_RV_Y_allowed": false,
+  "first_delivery_claim": false,
+  "clock": "CONDITIONAL_PLAN_YEAR_JAN1_09_MOSCOW",
+  "purpose": "Read six initial annual Fed plan releases; independent source qualification required before model use"
+}

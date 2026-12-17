@@ -1,0 +1,84 @@
+{
+  "actual_HTTP": 0,
+  "actual_source_bytes_read": 0,
+  "allowed_future_collection": "exact6 locked Fed annual release URLs only under separate root auth/grant",
+  "code_review_passed": true,
+  "conditional_clock_assumption_only": true,
+  "fit": 0,
+  "historical_PIT_proven": false,
+  "independent_code_sha256": {
+    "check.py": "acc481c881966805b1092d3f924be2dc25388285cba79fc668d4118cee0132a5",
+    "collector_pure.py": "5205fa820cb3955150a8d227eaf11956122705cfdbe1d7783ff7cdd46489107e",
+    "default_pure.py": "d171972d7e5e23900c9a1fe44260cfd411f4c5962144339b0d2adbf4a45539d9",
+    "guard_pure.py": "d8c096759d352682b92b5fe93c4c6547267b457131085ee8367ef441588aeb13",
+    "parser_pure.py": "ac6c3ad6b8d7ff60e43e4696c52c72b593c63a009fa45e91c983fae65c12508e",
+    "transport_pure.py": "6a1652f5307d37e120938c60fffe9e8de2dfb1df3e607186ee82792763a50039"
+  },
+  "metrics": 0,
+  "model_features_allowed": false,
+  "preparation_only": true,
+  "price_RV_Y_allowed": false,
+  "primary_sha256": {
+    "docs/plany/gibrid/source_s11_initial_plan/.gitignore": "e138ca829d938927384c82d7f176eaa6c61a82bd28ba28320ddd736a505c3b4f",
+    "docs/plany/gibrid/source_s11_initial_plan/CONTRACT.md": "85d337c321eb152b0b9d2e9eb29e69dc49fae3f17da2d33829e38bc12cf79f33",
+    "docs/plany/gibrid/source_s11_initial_plan/PLAN.md": "2bfce02b365999c71f00f24d8d26b75890fb22880d496fd69a1a92acf47122bd",
+    "docs/plany/gibrid/source_s11_initial_plan/UNIVERSE.json": "ae14538b2d9baf589d0aad6bde95003662a9c7f556f18d54e9643f4216513096",
+    "docs/plany/gibrid/source_s11_initial_plan/collector.py": "b95ec51dac7325217c141a080e1ae926c34ae908e7be549cb52aa24f7b1d428c",
+    "docs/plany/gibrid/source_s11_initial_plan/guard.py": "8de9469e39a4ac902faee68e7e5d554cebc66380efab5a0efd48bf6c25877a8a",
+    "docs/plany/gibrid/source_s11_initial_plan/parser.py": "68ff34b1e2fc0076c6a7bce3918865ae0bff74d35fcd26e4ef2eb738a8f83559",
+    "docs/plany/gibrid/source_s11_initial_plan/text.py": "7e498d42d45eb60f33b41edf68037ff6f40c0f358dd15be657c013a5ae9d0b6e",
+    "docs/plany/gibrid/source_s11_initial_plan/toy.py": "69e3b97d60358ae19b42f40226da75c90b2a065b29f7cf03c4653dc268c6e94d",
+    "docs/plany/gibrid/source_s11_initial_plan/transport.py": "c770436b3ece6518572aa2060f045b02bde82cc79e1cebce360ed7fa750440f8",
+    "docs/plany/gibrid/source_s11_initial_plan/transport_toy.py": "fb786d11ef04a0d722f93a99cca0a3c3229e4eae3e376f3a1d9d52debdae6f5c"
+  },
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "source_admitted": false,
+  "source_code_lock_sha256": "cfe4f4b16c305c661227943fd54e21d07e56e64e20ef63101a6689248aa97c87",
+  "tests": {
+    "collector": {
+      "actual_HTTP": 0,
+      "attempt_and_partial_preserved": true,
+      "failed_metadata_cases": 3,
+      "no_overwrite_retry": true,
+      "no_public_cookie_headers": true,
+      "passed": true,
+      "six_GET_mock": true,
+      "source_admission": false
+    },
+    "default": {
+      "actual_HTTP": 0,
+      "before_transport_parser_output": true,
+      "fresh_interpreter": true,
+      "passed": true
+    },
+    "guard": {
+      "actual_HTTP": 0,
+      "closure_paths": 10,
+      "exact_documents": 6,
+      "fake_git_negative_cases": 45,
+      "passed": true
+    },
+    "parser": {
+      "actual_HTTP": 0,
+      "crossmonth_and_nextJanuary": true,
+      "intervals": 54,
+      "invented_documents": 6,
+      "negative_grammars": 30,
+      "no_firstprint_latest_or_noevent_claim": true,
+      "passed": true,
+      "unknown_hour_and_conditional_clock": true
+    },
+    "wire_transport": {
+      "TLS_default_verified": true,
+      "actual_HTTP": 0,
+      "body_cap_no_extra_probe": true,
+      "early_header_cap64000": true,
+      "fake_wire_cases": 10,
+      "forbidden_URLs": 3,
+      "known_CL_strict": true,
+      "one_GET_no_redirect_retry": true,
+      "partial_and_timeout_preserved": true,
+      "passed": true
+    }
+  }
+}
