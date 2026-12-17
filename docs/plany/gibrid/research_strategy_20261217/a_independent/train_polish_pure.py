@@ -1,5 +1,6 @@
 """Pure POLISH1 recipe test; both old stages finish before direct polishing."""
 import copy
+import json
 import numpy as np
 from .gradient_reference import fixture
 from .train_pure import batches
@@ -8,6 +9,7 @@ from .train_polish import polish
 from . import train_polish_first as caller
 from unittest.mock import patch
 from pathlib import Path
+from .train_firstcut import encode
 
 OPTIONS=dict(gtol=1e-7,maxiter=2000,xrtol=0.,c1=1e-4,c2=.9,certificate_atol=2e-9,certificate_rtol=2e-9)
 
@@ -23,9 +25,12 @@ def run():
         c=np.array([logs[:,i][known[:,i]].mean() for i in range(n)]);data=batches(logs,known)
         old=fit(data,c,0,8,1.,OPTIONS);assert old['passed']
         snapshot=copy.deepcopy(old)
-        result=polish(old,c,data,1.,dict(OPTIONS,gtol=1e-9));assert result['passed'],result
+        stored=json.loads(json.dumps(encode(old)))  # Actual persisted boundary: lists, not ndarray.
+        result=polish(stored,c,data,1.,dict(OPTIONS,gtol=1e-9));assert result['passed'],result
         for label in ('diagonal','full'):
             np.testing.assert_array_equal(old[label]['theta'],snapshot[label]['theta'])
+            assert isinstance(stored[label]['theta'],list)
+            np.testing.assert_array_equal(stored[label]['theta'],snapshot[label]['theta'])
             np.testing.assert_array_equal(result[label]['original_phase']['theta'],snapshot[label]['theta'])
             assert result[label]['original_phase']['status']=='CONVERGED'
             assert result[label]['free_gradient_inf']<=1e-9 and result[label]['iterations']<=2000

@@ -12,6 +12,7 @@ def polish(old,location,batches,tau,options,emit=None):
     points={}
     for label,free in (('diagonal',np.r_[np.arange(n),np.arange(2*n+1,d)]),('full',np.arange(d))):
         point=copy.deepcopy(old[label])  # Honest CONVERGED, never a fabricated scipy2.
+        point['theta']=np.asarray(point['theta'],dtype=float).copy()
         points[label]=refine(point,free,location,batches,tau,options)
         if emit is not None:emit(label,points[label])
         if not points[label]['passed']:

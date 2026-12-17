@@ -12,9 +12,15 @@
   "old_full_start_preserved": true,
   "pure_command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_polish_pure",
   "files": {
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish.py": "e547e78d120771baaefde243bd09c127e288417926456ed1e68acb3aeb086921",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish.py": "9f3d304675b8f6958ad78075d8bc7248c731cf568c73831c246657469e10d256",
     "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish_first.py": "1f90b7ce307f83f77c2d85a71451f3fda47b552476c364e54e327d7a4c13773c",
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish_pure.py": "db72177ad41387e3c4b56d4ed92055b7cb17ca19d76e8460b45252e14cd424d1",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish_pure.py": "897ed9d9c45fff3f0a55b8829a4304f84eeee292653e327355201f2ecfee5181",
     "docs/plany/gibrid/prospective_842/CONFIG842_POLISH1.json": "b68a53f318ff43ad3d1c41f470569dd2e94230420c3a77e0f5f53a1a9338cd54"
-  }
+  },
+  "previous_preparation_sha256": "ed3b515a68f3c44f417b3abf47e40b8e8787403e8142ea17eaebbe53efd0f36d",
+  "revision": "JSON_BOUNDARY_FIX_ONLY",
+  "json_roundtrip_fixture": true,
+  "previous_actual_stop_preserved": "docs/plany/gibrid/early_842_independent_polish1_first/STOP.json",
+  "previous_actual_optimizer_calls": 0,
+  "frozen_backend_changed": false
 }
