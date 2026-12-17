@@ -1,0 +1,25 @@
+{
+  "authorization_sha256": "02ec4a57fab91da013b78d622dbefdd66170066647d8b0d0d8f21e952f8b50dc",
+  "code_digest": "7c0c1cea52895ebbb5f00af03fa4b732951ec28c7aa03bbbb2641e8df6c8c2ce",
+  "field": "CLOSE",
+  "final_read_authorized": false,
+  "inputs_sha256": "85ee7ae957f2cb89804b6cabb40920ebdeea29b648892c8ba8a4f445a52ec36a",
+  "log_ratio_authorized": false,
+  "model_DEV_source_values_authorized": true,
+  "model_parameters_allowed": false,
+  "model_run_authorized": false,
+  "network_collection_authorized": false,
+  "numerical_freeze_sha256": "c382c6d75b61e915da510e9fd4b3fbfd445dd7d800ac1349573a29e005f1f8ad",
+  "prefix_end": "2018-12-31",
+  "prefix_start": "2014-01-01",
+  "query_end": "2018-12-31",
+  "query_start": "2014-01-01",
+  "review_sha256": "0b1ce9563532424762274f9b55dd384e0a4286e44b34934223946c7db8e514df",
+  "root_basis": "Owner G006 continuation; independent conditional canonical CLOSE/API validation; pair-source values only, model caller separately gated",
+  "root_commit": "88f5170935c7271ad193740ea8583352055d6383",
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_MODEL_DEV_PAIR_SOURCE_V1",
+  "series": [
+    "VIX",
+    "VIX3M"
+  ]
+}
