@@ -1,0 +1,8 @@
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_core.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_io.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_source.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_pure.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/FORECAST_PREPARATION.json
+docs/plany/gibrid/research_strategy_20261217/a_independent/FORECAST_PREPARATION.md
+docs/plany/gibrid/research_strategy_20261217/a_independent/FILES_FORECAST_PREPARATION.txt
