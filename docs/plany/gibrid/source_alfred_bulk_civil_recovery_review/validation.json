@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_calls": 0,
+  "network_collection_authorized": false,
+  "actual_source_numeric_reads": 0,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "primary_sha256": {
+    "spec.py": "2d3ae6322c61b8827bbc0bd3da94994a196492c1ef204b3698bd62baf69c2bee",
+    "inputs.py": "c24d0d861de77576ec133b065626552569b0424addaad04ad4bcb8dab84f5397",
+    "context.py": "5a78cc5168580981b77e9f95d7d893fb81defe1fbb06f57aa6a6319f58e246d5",
+    "journal.py": "b30ea2227202f599b54b27753eef94678b7de78d6ba1a6e021fc3792bf98ab08",
+    "http.py": "2bae121e7f2ab443c45027468dd1d650060b0f0b89958811ce81febaf48f8c73",
+    "engine.py": "13dbea6fafcaa16024212af35089765b0cf1cad10e09153fcc0120d2e85d4418",
+    "gates.py": "20a715d3ca8c3b59216b29f3a8478fea801ba8b87847ad005c828b8e8aa95952",
+    "cli.py": "1149ea0c5aff6c4c82be85df59ed3ad85aba3902941aa34d38acb9fa9ac9447a",
+    "synthetic.py": "c0284d3b8e071675937048e57abce15e1e55d904fcf9c3dfc37325135aaba407",
+    "PLAN.md": "05073ee1aaa0337d8f53555959cd9ddbee68243981bc8c652ae19dfed512252e",
+    "ROOT_GRANT_SCHEMA.md": "15e24304a253a9fa57a38230eba9007cabf480f1a769f25a60006be0606b8517"
+  },
+  "old_bindings_sha256": "6ff4f07c32197dbc6ba4ab1729e15f7c95efea1b26ea884daa7f56b83624ba5a",
+  "old_full_file_set_unchanged": true,
+  "original_failure_cause": "UNKNOWN",
+  "old_carriers": 7,
+  "reused_keys": 896,
+  "retry_count": 1,
+  "fresh_carriers": 20,
+  "maximum_new_requests": 44,
+  "maximum_combined_requests": 54,
+  "maximum_new_bytes": 12096108,
+  "maximum_combined_bytes": 12744416,
+  "transport": {
+    "passed": true,
+    "common_transport": {
+      "passed": true,
+      "mocked_requests": 7,
+      "response_closed": true,
+      "partial_preserved": true,
+      "sentinel_counted": true,
+      "content_length_checked": true,
+      "public_cookie_token_redacted": true,
+      "HTTP_requests": 0
+    },
+    "new_sanitized_reason": true,
+    "no_network": true,
+    "new_byte_cap": 12096108,
+    "combined_byte_cap": 12744416,
+    "new_request_cap": 44,
+    "combined_request_cap": 54
+  },
+  "context": {
+    "passed": true,
+    "missing_or_unreadable_or_expired_requires_fresh_form": true,
+    "valid_empty_context_restored": true,
+    "actual_cookie_reads": false,
+    "HTTP_requests": 0
+  },
+  "guards": {
+    "passed": true,
+    "committed_path_mutations": 14,
+    "grant_semantic_mutations": 13,
+    "new_old_orphan_STOP": true,
+    "positive_case_metadata_only": true,
+    "HTTP_requests": 0
+  }
+}
