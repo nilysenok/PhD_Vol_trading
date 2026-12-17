@@ -1,3 +1,66 @@
+## 2026-12-17 10:52 MSK - POLISH1 first strict paired PASS; bulk primary RUNNING
+
+CONTINUE TO GOALS WITHOUT INTERIM FINAL/OWNER WAIT. H152 unchanged, all goals
+not met, quality counter228545 unchanged. No new full/test2019/OOS/p/QUALITY
+reads. Important scientific code/clock/baseline/exposure caveats below remain.
+
+PRIMARY original CENTERED1 completed13/18 at344b4bcd6, forecasts54native/18civil
+complete24bf3e9c5 (223584values), target-freeSUPPORT6/6 at387c462d3.
+Original independent first TRAIN completed, samepastJ, but learnedJforecast
+relative2.1686e-11 FAIL versus1e-11. Fixedtheta arrival and filter separately
+agree~1e-15. All failures/proofs preserved, no tolerance relaxation.
+
+NUMERICAL_POLISH1 is explicit SAMEJ/tau1 precision amendment: oldcompleteD/FULL
+first BOTH1e-7, FULL startsOLD_D; then refine EACH OWN endpoint to1e-9 with
+remainingTOTAL2000 iterations/branch, recompute winnerpastJ. Primary first
+point7e4295b22: Dg8.55e-10iter400,FULLg8.95e-10iter390. Saves terminalm/P/day.
+Own first adapter initially failed JSONlist indexing BEFOREoptimizer; original
+STOP/filterPASS committed7cf85a441. Boundarycast+JSONroundtripfix26ce7a446.
+Root retry58006 EXIT0; ownDg8.54e-10,FULLg9.40e-10. PairedstrictforecastsPASS:
+Drelative1.20e-14,J2.6377e-12; same1e-11 criterion. Ownoutputs+proof8086d6202.
+FIRSTCUT_POLISH1_COMPARISON.json SHAbba8ed4780b15794e0238f9d899239b5055b2cf2f524d8651448b94c714c4aa1;
+passedtrue/full_all13false. Oldfalse retained.
+
+ACTIVE ROOT PTY58073: run842_fit_carry --run --root-source-read launched after
+freeze d39a59e8d. Output early_842_fit_polish1. Firstacceptedpoint is CARRIED,
+not reoptimized, under explicit newconfig/codeprefix identity. Latest4 unique
+prefixes through2015Q4 completed. FirstfailureSTOP, never duplicate/restart.
+Need collectcompletion thencommit13fits+FIT_RECEIPT before newforecast.
+Forecastroute run842_forecast_polish is frozen; config
+prospective_842/CONFIG842_FORECAST_POLISH1.json forecast_read_allowedFALSE.
+Root mayenable aftercompletefit, commit andrunonce; oldoutputs untouched.
+
+RESERVE ACTIVE: preparing bounded3worker independentall13 TRAIN POLISH1
+caller (rootverified12logicalCPUs). Remaining12 OWN originalfits+bothpolish;
+reusecommittedownfirstretryresult. NoactualbulkGOyet, waitfinalpure/codefreeze.
+Sourcefirst2014Jun09..<2018Jan1 fortraining, exact13prefixesasofcut, noY.
+Globalproof must coverall13/54, notsavedtheta replay. Thenfixedtheta54forecast
+independentreplay onqualifiedpastupdates, noY; bothproofs gateQUALITY.
+Archive finalcodecaps/defaults unchanged except explicit newnumericalepoch.
+
+Quality/support oldconfigtemplate frozene15fef420; old support true/hashpinned
+but Y/QUALITY false, proof/countersnull. NewPOLISHforecasts require freshsupport
+and updatedexactbindings, notoldSUPPORTreuse. CounteranchorH152descriptive
+RECEIPTdc931b2c fieldcounter_after228545. Planned26x54=1404 onlyactualrelease.
+No first-cut or TRAIN equality implies goal improvement; rawH1522018comparison
+limited CURRENT_BYTES_ONLY/fullbranch/conditionalLATE, noH1522016/Tvalbridge.
+
+Per-taskprototype4eb06cea6 maps GIVEN, not learnedoptimal51. Exactfullkernel
+evaluator quadratic; finite-rank V2 prospective class and math/pureACK now
+7cf85a441: decayed donorcount normalizer, simplexgroupweights, positiveintercept,
+(ordinaryloss sum+prior)/n, exactlazycausalstats. Notoptimizer/actuallearner.
+Objectivealignmentaudit: SAMEjointprocess trainedbyproperpointQLIKE composite
+is a potentialnextcontrast, not yetimplemented/HP/data. OriginalNLL canmisestimate
+physicalmean underlognormalmisspec. NewsourceCMEcurrentlyinaccessible, noorders.
+Requiredagent-check EXIT1/124samepreexistinglineerrors; /tmp/gibrid842-agentcheck.log.
+Changed/secretschecks PASS; wholeprojectacceptance incomplete; brokenhookunchanged.
+
+LIFECYCLE: completed agents DO NOTwakeon send_message. Usefollowup_task fornew
+review/codework; thisalreadycausedminutesdelayagain. Archive/redteamnowaware.
+Keepusercommentaryevery<=60s; do notspendminuteson speculativeanalysiswhile
+actualcode/workerresultsready. Nextpriorityactualbulk+forecast+QUALITY/deep,
+notmoreframework/docs ornewvariantsbeforecurrentdiscriminatingresults.
+
 ## 2026-12-17 10:22 MSK - independent first TRAIN done; primary still RUNNING
 
 NO interim final, continue to goals. Primary actual PTY13635 remains RUNNING,
