@@ -1,3 +1,6 @@
+Original preparation at freeze83cbe097d is retained below; current controlled
+retry/exposure chronology is in CACHE_AMENDMENT.md.
+
 # Independent production-router DEV actual checker prepared
 
 This production-router numerical validation has NOT run. Earlier authorized

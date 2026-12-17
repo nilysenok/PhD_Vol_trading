@@ -1,0 +1,9 @@
+Authorized SIGINT to exact Python PID21240, session83068, exit130.
+All T2019 2015Q1–2016Q4 h1/h22/h5 printed PASS:24/54 files.
+No failed assertion. Interrupted while checking next T2019_2017Q1 teacher trace.
+Trace: actual_check.py44 teachers(...) -> actual_compare.py28
+close(a[label+'_z'][len(den)-1],c['z16' if label=='bank16' else 'z19'][j,i],0)
+-> numpy NpzFile.__getitem__ -> format.read_array -> _read_bytes
+-> zipfile.read -> _read1 -> _decompressor.decompress -> KeyboardInterrupt.
+Reason PERFORMANCE, not scientific STOP. Frozen primary/runtime/model unchanged.
+No validation result was issued. No automatic retry performed.

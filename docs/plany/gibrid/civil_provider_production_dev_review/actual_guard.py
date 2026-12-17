@@ -17,7 +17,7 @@ def authorize(args):
     if not args.actual_root_authorized:raise ValueError('INDEPENDENT_PRODUCTION_DEV_NOT_GRANTED')
     from ..civil_provider_production_dev.guard import preflight,require,frozen,expected_keys
     permit=preflight();require(permit)
-    for name in ('actual_guard.py','actual_check.py','actual_clock.py','actual_compare.py'):frozen(HERE/name)
+    for name in ('actual_guard.py','actual_check.py','actual_clock.py','actual_compare.py','actual_cache.py'):frozen(HERE/name)
     frozen(HERE.parent/'civil_provider_dev_review/raw_check.py')
     grant=DOC/'ROOT_DEV_GRANT.json'
     if not args.grant_sha256 or digest(grant)!=args.grant_sha256:raise ValueError('ROOT_DEV_GRANT_CHANGED')

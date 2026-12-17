@@ -10,6 +10,7 @@ def run(args):
     import pandas as pd
     from .actual_compare import close,forecast,teachers,state
     from .actual_clock import clock
+    from .actual_cache import CachedArrays
     from ..civil_provider_dev_review.raw_check import physical
     primary=DOC/'data';oracle=HERE.parent/'civil_provider_dev/data'
     frames={tag:pd.read_parquet(coverage['source_path'],columns=['ticker','date','rv','jump'],
@@ -24,7 +25,8 @@ def run(args):
     maximum=relative=0.;artifacts=[]
     for key in sorted(left):
         tag,block,hs=key.split('_');h=int(hs)
-        with np.load(primary/(key+'.npz'),allow_pickle=False) as a,np.load(oracle/(key+'.npz'),allow_pickle=False) as b:
+        with np.load(primary/(key+'.npz'),allow_pickle=False) as loaded_a,np.load(oracle/(key+'.npz'),allow_pickle=False) as loaded_b:
+            a,b=CachedArrays(loaded_a),CachedArrays(loaded_b)
             for name in ('tag','block','names','s','h','cut','end'):close(a[name],b[name],0)
             assert str(a['availability_policy'])=='DATED_DAILYBAR_REPLAY_V1' and len(a['names'])==17
             physical(frames[tag],a,h);counts['physical_label_cases']+=1

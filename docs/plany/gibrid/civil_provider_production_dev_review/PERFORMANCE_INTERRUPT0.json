@@ -1,0 +1,33 @@
+{
+  "cause": "repeated full NPZ bank_z decompression inside per-teacher loop",
+  "completed_blocks": [
+    "T2019_2015Q1",
+    "T2019_2015Q2",
+    "T2019_2015Q3",
+    "T2019_2015Q4",
+    "T2019_2016Q1",
+    "T2019_2016Q2",
+    "T2019_2016Q3",
+    "T2019_2016Q4"
+  ],
+  "completed_files": 24,
+  "current_uncompleted_block": "T2019_2017Q1",
+  "exit_code": 130,
+  "final_panels_read": 0,
+  "metrics_computed": 0,
+  "no_assertion_failure": true,
+  "pid": 21240,
+  "primary_unchanged": true,
+  "root_authorized": true,
+  "scope": "PERFORMANCE_INTERRUPT_NOT_SCIENTIFIC_STOP",
+  "session": 83068,
+  "signal": "SIGINT",
+  "source_snapshot_sha256": {
+    "ACTUAL_PREPARATION.md": "61a1a8ad7fad38bd94c953372269ed4455276ccf34ed58cc26400f08ada7d0c6",
+    "actual_check.py": "ce9e63bb0dfcc5c7ceffc5cfb1194cfe9976a1f70fed6f2672a66e8ad276e67f",
+    "actual_clock.py": "922d479d77340ee54605dbc1763e5a2b3fa1748257cf9054514d9ee7d43195bf",
+    "actual_compare.py": "bd4b649406c93a2bf3777dfea5d16b8b22bcdb581a0c9f8103bda06433d2b6d3",
+    "actual_guard.py": "419ce98805e8525d279f98728a4274d2c136a153573f53d593136c4fd28cf30f",
+    "actual_preparation.json": "6d81d4a4cfc208366771132d0fd1d80c23a406253741e174bf726a5f0ecb15ea"
+  }
+}
