@@ -76,13 +76,15 @@ def run():
     records = [dict(branch='full',name='A',target_date='2016-04-04',origin='2016-04-01',h=h,gain=-.1) for h in (1,5,22)]
     registry = lo.episode_registry(records)
     assert len(registry)==1 and registry[0]['unique_event_count']==1 and 'total_gain' not in registry[0]
-    for path in PACKAGE.glob('*.py'):
+    pure_lock=json.loads((PACKAGE/'CODE_LOCK.json').read_text())
+    pure_paths=[PACKAGE/name for name in sorted(pure_lock['files']) if name.endswith('.py')]
+    for path in pure_paths:
         tree = ast.parse(path.read_text())
         calls = [node for node in ast.walk(tree) if isinstance(node,ast.Call)]
         assert not any(isinstance(c.func,ast.Name) and c.func.id in ('open','eval','exec','__import__') for c in calls)
     return dict(passed=True,preparation_only=True,actual_source_reads=0,actual_HEAD_reads=0,actual_Y_reads=0,
         actual_loss_reads=0,model_fits=0,new_forecasts=0,source_model_admission=False,final_admission=False,
-        source_sha256={str(p.relative_to(REPO)):sha256(p.read_bytes()).hexdigest() for p in sorted(PACKAGE.glob('*.py'))})
+        source_sha256={str(p.relative_to(REPO)):sha256(p.read_bytes()).hexdigest() for p in pure_paths})
 
 
 if __name__ == '__main__':
@@ -92,5 +94,8 @@ if __name__ == '__main__':
     subprocess.run(['python3','-W','error','-m','docs.plany.gibrid.deep_840_A1.synthetic'],cwd=REPO,check=True,capture_output=True)
     result.update(code_digest=lock['code_digest'],primary_pure_passed=True,
                   code_lock_sha256=sha256((PACKAGE/'CODE_LOCK.json').read_bytes()).hexdigest())
-    (HERE/'deep_pure_validation.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+    encoded=json.dumps(result,indent=2,sort_keys=True)+'\n'
+    target=HERE/'deep_pure_validation.json'
+    if target.exists(): assert target.read_text()==encoded, 'PRESERVE_ORIGINAL_PURE_PROOF'
+    else: target.write_text(encoded)
     print(json.dumps(result,sort_keys=True))
