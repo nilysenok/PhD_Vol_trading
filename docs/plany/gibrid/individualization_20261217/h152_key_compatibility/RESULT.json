@@ -1,0 +1,11 @@
+{
+  "differences": 0,
+  "forecast_clock_equality": false,
+  "historical_signature": "CURRENT_BYTES_ONLY",
+  "metadata_receipt_sha256": "dc9661063d210e8356c83050ac6396815e78a3d17cea9a4f05c6a0ede50e306e",
+  "numeric_values_read": 0,
+  "pairs": 51,
+  "passed": true,
+  "source_keys_sha256": "b1c4949a65190d99a40380ed3daad42fd57f108d698dc23f16d2aebc3c4e96b4",
+  "source_verdict_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b"
+}

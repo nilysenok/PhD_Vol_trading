@@ -140,3 +140,11 @@ Primary toy PASS; независимый fake scanner с NaN/Inf numerical-poiso
 возможен; исторический timestamp источника остаётся отдельным вопросом.
 `h152_metadata2018.py` SHA256 `5d7f17224d83678d970f243886dc3031fd0c3dbfb78e66d783a4c9f553655aa5`.
 `h152_metadata2018_toy.py` SHA256 `77bdc4959c7bc0eae72fc996e2a5cdc7b04659ad719642ac77f66140e6b5b562`.
+
+## Bounded H1522018 values: static/pure ACK
+
+Подготовка PASS: defaultdeny/exclusiveintent; обе metadata и все6 source/native SHA до numerical decode; Arrow predicate2018 до Python materialization, exact5 projected fields и finite native whitelist.
+Primary toy и независимый fake authorized-flow PASS: future2019 NaN/Inf poison не возвращается, all8 SHA до projection/np.load, distincth/target/unit/key joins точны, повтор останавливается без overwrite.
+Ни настоящие Parquet/NPZ, ни численные значения этим review не открывались; нет metric/producer вызовов. Это CURRENT_BYTES_ONLY identity purpose, не историческая signature или quality-допуск.
+Общий LATE conditional benchmark не означает H15209. Backend page/decompression isolation не заявлена; интерфейс выдаёт только разрешённую проекцию2018.
+Проверенные SHA256: h152_values2018.py=155ba5dedef6643bdb54ab359267f42bf07b4796c7bf5d550ae987fcf0480e23; h152_values2018_toy.py=d6568a7c65e99ed0608661ca79d3616c6e67f57d5ee0cf1c2d6aa2dc8b65ecfd; H152_VALUE_READ_PLAN.md=f9805d22822bf6a1fcadc47158196f62698691345b3c123c9133172929483c23.

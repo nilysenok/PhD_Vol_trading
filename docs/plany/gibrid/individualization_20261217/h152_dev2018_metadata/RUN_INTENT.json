@@ -1,0 +1,11 @@
+{
+  "forecast_target_parameter_loss_values_read": 0,
+  "historical_accepted_signature": "CURRENT_BYTES_ONLY",
+  "physical_byte_isolation_claim": false,
+  "projected_columns": [
+    "ticker",
+    "date",
+    "tp"
+  ],
+  "purpose": "H152_2018_KEY_METADATA_ONLY"
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": "SAME_SYNTHETIC_STRESS_ENDPOINTS_ONLY",
+  "same_plan_fixture_options": true,
+  "original_failed_attempt_preserved": true,
+  "diagonal_original_J": -1786.017252838022,
+  "full_original_J": -1852.8616069252926,
+  "diagonal_original_free_gradient_inf": 9.340125130664553e-06,
+  "full_original_free_gradient_inf": 6.5886339078898015e-06,
+  "selected": "FULL",
+  "lower_past_J": 66.84435408727063,
+  "source_reads": 0,
+  "optimizer_runs_in_review": 0,
+  "historical_trial_counter_changed": false,
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/recovery_check.py": "7d5a889225358573e5d2947f2644e51a1aa327905aa278abd7343969611f4762",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/ADJOINT_RESULT.json": "4faab075f34cc217a49c0a88d62cd0d97a0c2106540e493ff17cbff36b90258c",
+    "docs/plany/gibrid/research_strategy_20261217/a_common_stress/PLAN.json": "cc7db9078f3a4d1d5b6f1ad1c4af233bb91be6186a0fe23c8d2283f1b49d3baf",
+    "docs/plany/gibrid/research_strategy_20261217/a_common_stress/output/RESULT.json": "5f5f60b0e4e9dd79303b9a269af7cbb0a24ca9a8cb52477a86a3f650a8a413e8",
+    "docs/plany/gibrid/research_strategy_20261217/a_common_stress/output_adjoint1/RESULT.json": "86cbe5423f8f93be2e02bff2decdf88441df243daaa98965e6cc018bf083979b",
+    "docs/plany/gibrid/research_strategy_20261217/a_common_stress/output_adjoint1/RUN_INTENT.json": "e4444cded16ee04716da676198978641d5ea8d10d2be87c3c45061c9dabc33ad",
+    "docs/plany/gibrid/research_strategy_20261217/a_common_stress/output_adjoint1/TERMINAL.json": "31e683d3be82455d592348c3bfd9d21dc3fae8d954713afef39ffb3234a47c30"
+  }
+}

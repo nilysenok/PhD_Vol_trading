@@ -1,0 +1,31 @@
+{
+  "Q_inverse_used": false,
+  "R_inverse_used": false,
+  "actual_numerical_card": false,
+  "code_digest": "d10d4a0d0e55291875e79ca0acdcaa35eda1f89dea362d75edc2baac3134edf4",
+  "frozen_previous_17_PY_unchanged": true,
+  "global_minimum_claimed": false,
+  "historical_fit_runs": 0,
+  "independent_backend_result_sha256": "4faab075f34cc217a49c0a88d62cd0d97a0c2106540e493ff17cbff36b90258c",
+  "independent_recovery_result_sha256": "ef6e8542e69842c86b45ba9fe895709de6fa0d7dbb8ae0cbb276e3ae5dc5f731",
+  "original_failed_result_sha256": "5f5f60b0e4e9dd79303b9a269af7cbb0a24ca9a8cb52477a86a3f650a8a413e8",
+  "original_failure_preserved": true,
+  "parameter_recovery_claimed": false,
+  "passed": true,
+  "past_J_delta_FULL_minus_diagonal": -66.84435408727063,
+  "same_fake_plan_seed_tau_options": true,
+  "scope": "SYNTHETIC_INNOVATION_ADJOINT_TECHNICAL_CORRECTION_ONLY",
+  "selected": "FULL",
+  "source_adapter": false,
+  "source_model_admission": false,
+  "source_reads": 0,
+  "source_sha256": {
+    "adjoint_filter.py": "803fc7a9228eac608fc6c07fc04b44104e78a98e71a042f0ea49542b54003e4f",
+    "adjoint_optimizer.py": "0bca44e58ceb031227ac66df8f68099eb0971c299f5492c5302b527e65a18cf3",
+    "adjoint_optimizer_step.py": "38d950c0771d87e64f132e97403a7eb10591d05d810b0e4dbeb61058a88f0bc3",
+    "adjoint_synthetic.py": "eed8f722f4a00797207a0619b82da73126835793a8c280d7945a4e26af94afe9",
+    "innovation_adjoint.py": "cae8000d0f0ade7d2afdb9f1b3faa5f47bfe0466fdec9be26c186702fb7d925e"
+  },
+  "technical_retry_result_sha256": "86cbe5423f8f93be2e02bff2decdf88441df243daaa98965e6cc018bf083979b",
+  "universal_51_model_claimed": false
+}

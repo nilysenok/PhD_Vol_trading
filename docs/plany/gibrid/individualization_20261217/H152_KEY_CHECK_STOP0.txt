@@ -1,0 +1,1 @@
+Checker-only first STOP: S01_KEY_DOMAIN at header row date,ticker; source keys CSV has a header. No numeric values read; no output directory created. Fixed exact-header DictReader before rerun; primary metadata reader/output unchanged.

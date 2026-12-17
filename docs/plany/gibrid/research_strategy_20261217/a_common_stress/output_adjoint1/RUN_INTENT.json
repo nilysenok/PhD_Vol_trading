@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "cc7db9078f3a4d1d5b6f1ad1c4af233bb91be6186a0fe23c8d2283f1b49d3baf",
+  "original_failed_result_sha256": "5f5f60b0e4e9dd79303b9a269af7cbb0a24ca9a8cb52477a86a3f650a8a413e8",
+  "independent_result_sha256": "4faab075f34cc217a49c0a88d62cd0d97a0c2106540e493ff17cbff36b90258c",
+  "backend": "INNOVATION_ADJOINT_S_ONLY",
+  "same_seed_tau_options_wall_budget": true
+}
