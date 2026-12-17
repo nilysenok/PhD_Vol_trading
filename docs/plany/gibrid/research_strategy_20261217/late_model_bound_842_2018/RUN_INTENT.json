@@ -1,0 +1,11 @@
+{
+  "Y_reads": 0,
+  "actual_measurement_availability": false,
+  "fit_receipt_sha": "41a215e77647f5d779d81258779cee7ee4ebed1bce6fb52d28618ef9f822a599",
+  "forecast_receipt_sha": "78e858338fe072a5b90a4f751cfbc9d61c21862cea6167410790b0ff394b2e36",
+  "independent_model_correctness_claim": false,
+  "new_forecasts": 0,
+  "quality": false,
+  "raw_reads": 0,
+  "scope": "MODEL_ONLY_ALL17_POTENTIAL_CURRENT_MEASUREMENTS_UPPER"
+}

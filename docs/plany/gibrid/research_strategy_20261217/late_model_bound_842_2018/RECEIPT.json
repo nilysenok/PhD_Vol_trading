@@ -1,0 +1,28 @@
+{
+  "Y_reads": 0,
+  "actual_measurement_availability": false,
+  "civil_sha": "97981acda1ca4d1431ca80d6f3340e49e58bdd6f9e6f3d401ee4a6ac393d2b15",
+  "fit_receipt_sha": "41a215e77647f5d779d81258779cee7ee4ebed1bce6fb52d28618ef9f822a599",
+  "fit_sha": "d69b3bfa2a9028f5a3a367ec89744963982359ef1eee9982a8835a68db8d1ddf",
+  "forecast_receipt_sha": "78e858338fe072a5b90a4f751cfbc9d61c21862cea6167410790b0ff394b2e36",
+  "future_key_dates_read": false,
+  "independent_model_correctness_claim": false,
+  "native_sha256": {
+    "1": "05ab04bca54349fbebd3144ebadf083daf91d22b5030bd74d2c969855f568f1d",
+    "5": "46074d95250977ec4ab919cd600c55efe70d1f3320d473e5f73db30b6037eb10",
+    "22": "d29eda2907ae5e2223e025e60d9b4d8a1d0d0f71ab2972a8ed4d699744ece360"
+  },
+  "new_forecasts": 0,
+  "output_sha256": {
+    "RUN_INTENT.json": "b8038760ec6be3fc27305e41bd1f02f9bc12c277522c9edfe278cc99bc9f499e",
+    "per51_summary.csv": "4633418c77e510587aaf4648351aa3e94f255700d78ce1ef010f57f4606cd1ae",
+    "per_origin.csv": "a2ef653e5396f44c35511b233daef60077c0ca2b952899247df8b2d7a5019df0"
+  },
+  "passed": true,
+  "quality": false,
+  "raw_reads": 0,
+  "rows": 25908,
+  "scope": "MODEL_ONLY_ALL17_POTENTIAL_CURRENT_MEASUREMENTS_UPPER",
+  "task_summaries": 102,
+  "trace_envelope_can_be_loose": true
+}
