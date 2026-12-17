@@ -1,0 +1,6 @@
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish2.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts_polish2.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish2_pure.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/POLISH2_PREPARATION.json
+docs/plany/gibrid/research_strategy_20261217/a_independent/POLISH2_PREPARATION.md
+docs/plany/gibrid/research_strategy_20261217/a_independent/FILES_POLISH2_PREPARATION.txt

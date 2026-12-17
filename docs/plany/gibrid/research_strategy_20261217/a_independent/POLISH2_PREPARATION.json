@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_source_reads": 0,
+  "actual_model_fits": 0,
+  "protocol": "NUMERICAL_POLISH2",
+  "tau": 1.0,
+  "gtol": 1e-10,
+  "parent_gtol": 1e-09,
+  "max_total_iterations_per_branch": 2000,
+  "max_workers": 3,
+  "source_columns": [
+    "date",
+    "ticker",
+    "rv"
+  ],
+  "source_window": "2014-06-09..<2018-01-01",
+  "source_load_count": 1,
+  "inherited_own_train_receipt_sha256": "d8ced312c9a2d8deb99790b781533e09a4fc635ba1c80d71d132a1d6537f4e5a",
+  "no_prior_spectral_old_training_restart": true,
+  "primary_theta_input": false,
+  "runtime_reused": [
+    "train_refine.refine",
+    "train_delta.Anchor",
+    "train_filter.evaluate",
+    "train_complex.certificate",
+    "train_expand_source.load",
+    "train_source.prepare"
+  ],
+  "pure_cases": [
+    "N1/N3 both completed1e-9 endpoints JSONroundtrip then direct1e-10 refinement",
+    "original endpoints/statuses unchanged",
+    "both direct newpoints ownAD+complex certified",
+    "fake13/18/54 one source load",
+    "max3 batch dispatch; first failing batch stops next",
+    "default before reads",
+    "no remaining2000 budget cannot pass relaxed old1e-9 norm"
+  ],
+  "inverse_hessian_cache": "unavailable: frozen refine returns no hess_inv; no optimizer rewrite/monkeypatch",
+  "command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_polish2_pure",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish2.py": "6d4f70b01f4864ab37e7d71facc89dea6729146c0c1ea8702d2bddfdb1043635",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts_polish2.py": "6aae048ad3dbb2c90be8cbf990c56cb51a89257d357808c76d6224dca5368b44",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish2_pure.py": "8fbe2256be9ab978edd3bce432b208cc48096d561ea5bc8dfd7ab58eac5e544c"
+  }
+}
