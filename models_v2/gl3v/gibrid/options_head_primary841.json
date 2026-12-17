@@ -1,0 +1,49 @@
+{
+  "actual_historical_fits": 0,
+  "actual_source_reads": 0,
+  "actual_targets_read": 0,
+  "code_digest": "93356248e9e094f2d3e1613c0fc845d51b419c2013ca49ab88bcc6c45023f91d",
+  "files": {
+    "models_v2/gl3v/gibrid/options_fit841.py": "32cb0777cdcfb12c4e524e51298c440d81cf1eecec0f412b11375f0bea96877a",
+    "models_v2/gl3v/gibrid/options_head841.py": "4facdb1a38358e9d7de1ad4b6a887b0f1a0cd8f700c63a2a4a95061be945590a",
+    "models_v2/gl3v/gibrid/options_head_synthetic841.py": "1eb5ff9551c2f2cdb12fa9459726e8144ffad6006bae83eb3772e6adcc79a77a",
+    "models_v2/gl3v/gibrid/options_objective841.py": "6039c0d4b5e9f7eb6aee29be5e5d44406ccdf43b088686942eb14f6e1954f7d0",
+    "models_v2/gl3v/gibrid/options_predict841.py": "281f7a9804c8caa138f34aff7e9cc65b2d2e0408e2a0f68d0ac7cf273386361c",
+    "models_v2/gl3v/gibrid/options_solve841.py": "8b84fc6274d6e0ab17dffbfda16fce4c2245bec6d3f14b07f50c063f6f73ce89"
+  },
+  "gradient_inf": [
+    7.939855437252436e-23,
+    1.2908822967957832e-22,
+    3.555457500678943e-22
+  ],
+  "gradient_max72": 1.4171752625333816e-20,
+  "independent_reference_imports": 0,
+  "maximum_dimension": 72,
+  "model": "PRIMARY841_PURE_ONLY",
+  "numerical_representation": {
+    "coefficient_authority": "original Decimal40 strings",
+    "coordinates": "original unwhitened float design decoded via Decimal.from_float",
+    "level_penalty_hessian": "Decimal(22)*Decimal.from_float(stored symmetric M)",
+    "portable_decimal_codec": "format(value, 'E'), explicit uppercase scientific",
+    "precision": 40,
+    "preconditioner": "Tq=L^-T with M=L L^T; direction only",
+    "private_penalty_hessian": "Decimal(22)/17",
+    "rho": "Decimal.from_float(nativeY)/Decimal.from_float(nativeLJ), context40",
+    "shared_penalty_hessian": "Decimal(22)",
+    "weights": "Decimal(weight_num)/Decimal(weight_den), exact D/(17*n_i)"
+  },
+  "passed": true,
+  "scope": "PRIMARY_841_HEAD_CODE_ONLY",
+  "test_coverage": [
+    "dense original finite-difference gradient",
+    "original A/L/S certificates",
+    "max72 roughness1e6",
+    "native exact ratio/weights/penalty",
+    "nested penalized minima",
+    "inactive common with NaN private",
+    "A_ONLY bitwise forecasts",
+    "COLD no response read",
+    "default global gate closed",
+    "exact single-cap S/K"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "actual_Y": 0,
+  "actual_inputs": 0,
+  "civil_issue_caps_masks": true,
+  "coefficient_error_kind": "float64_projection",
+  "max_beta_error": 0.0,
+  "max_true_gradient": 8.078412666394752e-22,
+  "original_PD_metadata_exact": true,
+  "passed": true,
+  "primary_source_sha256": {
+    "options_fit841.py": "32cb0777cdcfb12c4e524e51298c440d81cf1eecec0f412b11375f0bea96877a",
+    "options_head841.py": "4facdb1a38358e9d7de1ad4b6a887b0f1a0cd8f700c63a2a4a95061be945590a",
+    "options_head_synthetic841.py": "1eb5ff9551c2f2cdb12fa9459726e8144ffad6006bae83eb3772e6adcc79a77a",
+    "options_objective841.py": "6039c0d4b5e9f7eb6aee29be5e5d44406ccdf43b088686942eb14f6e1954f7d0",
+    "options_predict841.py": "281f7a9804c8caa138f34aff7e9cc65b2d2e0408e2a0f68d0ac7cf273386361c",
+    "options_solve841.py": "8b84fc6274d6e0ab17dffbfda16fce4c2245bec6d3f14b07f50c063f6f73ce89"
+  },
+  "quality": 0,
+  "records": [
+    {
+      "beta_error": 0.0,
+      "free": 32,
+      "m": 9,
+      "rule": "A",
+      "true_gradient": 1.5092498131375594e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 47,
+      "m": 9,
+      "rule": "L",
+      "true_gradient": 1.527208129345686e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 48,
+      "m": 9,
+      "rule": "S",
+      "true_gradient": 1.524961876055744e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 56,
+      "m": 17,
+      "rule": "A",
+      "true_gradient": 8.023378273713448e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 71,
+      "m": 17,
+      "rule": "L",
+      "true_gradient": 8.0579774154684055e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 72,
+      "m": 17,
+      "rule": "S",
+      "true_gradient": 8.078412666394752e-22
+    }
+  ],
+  "scope": "PURE_PRIMARY841_VS_INDEPENDENT_CANONICAL_MP55"
+}
