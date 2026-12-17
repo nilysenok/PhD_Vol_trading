@@ -45,7 +45,7 @@ def clock_case():
     assert not compare([1e-12],[1.1e-12])['passed']  # absolute alone cannot pass.
 
 
-def end_to_end(root,corrupt=False):
+def end_to_end(root,corrupt=False,fixed_only=False):
     frame=pd.DataFrame([(d,name,.01+.00001*i) for d in pd.date_range('2014-06-09','2018-01-02',freq='7D')
                         for i,name in enumerate(NAMES)],columns=['date','ticker','rv'])
     expected=scopes();fitrows=[];trainrows=[];fitmodels={};independent={};files={};civils={};native={}
@@ -83,7 +83,8 @@ def end_to_end(root,corrupt=False):
           prefixes=independent,delivery_keys=sorted(files),scopes=trainrows))
     issued=root/'issued'/'FORECAST_RECEIPT.json';issuedsha=put(issued,dict(completed=True,files=files,civil_files=civils,
           fit_receipt_sha256=fitsha,current_Y_reads=0,quality=False,final_admission=False,numerical_version='POLISH1'))
-    args=Namespace(root_authorized=True,out=str(root/'out'),train_receipt=str(train),train_sha256=trainsha,
+    args=Namespace(root_authorized=True,fixed_theta_only=fixed_only,out=str(root/'out'),
+          train_receipt='/missing/DO_NOT_READ_TRAIN' if fixed_only else str(train),train_sha256=None if fixed_only else trainsha,
           fit_receipt=str(fit),fit_sha256=fitsha,forecast_receipt=str(issued),forecast_sha256=issuedsha)
     def git(command,**kwargs):return (io.base.REPO/command[2].split(':',1)[1]).read_bytes()
     from models_v2.gl3v.gibrid.dynamic_joint_a.adapter842 import readers
@@ -100,7 +101,8 @@ def end_to_end(root,corrupt=False):
             assert (root/'out'/'STOP.json').exists();return
         assert caller.run(args)==0
         sample=json.loads((root/'out'/'full_2015Q1.json').read_text())
-        assert sample['independently_trained']['max_abs']>0
+        if fixed_only:assert sample['independently_trained'] is None
+        else:assert sample['independently_trained']['max_abs']>0
         last_packet=root/'issued'/files[sorted(files)[-1]]['file']
         last_packet.write_bytes(last_packet.read_bytes()+b'changed')
         with patch.object(io.np,'load') as decoder:
@@ -108,8 +110,10 @@ def end_to_end(root,corrupt=False):
             except ValueError:pass
             else:raise AssertionError('last packet SHA mutation accepted')
             decoder.assert_not_called()
-    proof=json.loads((root/'out'/'TRAIN_VALIDATION.json').read_text())
-    assert proof['passed'] and proof['independent_training_performed'] and len(proof['prefix_keys'])==13
+    proof=json.loads((root/'out'/'FORECAST_VALIDATION.json').read_text())
+    assert proof['passed'] and proof['independent_training_performed']==(not fixed_only) and len(proof['prefix_keys'])==13
+    assert (root/'out'/'TRAIN_VALIDATION.json').exists()==(not fixed_only)
+    assert proof['full_prediction_comparison_passed']==(not fixed_only)
     assert len(proof['delivery_keys'])==54 and proof['current_Y_reads']==0 and not proof['quality']
 
 
@@ -127,6 +131,7 @@ def main():
     clock_case()
     with tempfile.TemporaryDirectory() as temporary:
         root=Path(temporary);end_to_end(root/'valid');end_to_end(root/'bad_native',corrupt=True)
+        end_to_end(root/'fixed_no_train',fixed_only=True)
     print('PASS invented13/18/54 full TRAIN+forecast mapping; strict clock/native/tail; default before reads; no actual source/Y/fit')
 
 

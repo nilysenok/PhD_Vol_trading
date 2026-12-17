@@ -27,7 +27,8 @@
     "future/current update poison invariance",
     "strict forecast absolute AND relative rejection",
     "primary and own certified tail bounds",
-    "delivery metadata fit-prefix link checked in addition to packet prefix"
+    "delivery metadata fit-prefix link checked in addition to packet prefix",
+    "fixed-theta-only full54 with nonexistent TRAIN path; no TRAIN proof/no training claim"
   ],
   "before_actual_fixes": [
     "toy N1 theta shape corrected from8 to6",
@@ -37,10 +38,23 @@
   "command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_forecast_pure",
   "pending": "Actual root GO after both independent all13 training and new complete POLISH1 forecast receipt",
   "files": {
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast.py": "236538ce819b4992621afac0cf99df05cb9ef0064aa8acabb6cf357f78bd3d7f",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast.py": "39fb27b871e3725c2cd47717d7f47334eb40063eba8cda8202846e554281ca71",
     "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_core.py": "965283dc6f54b9cde5a727ffddebe346a642b61a2fc55a09ce22a84bc4ebf863",
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_io.py": "3ef1e580581e51ad77575f31bbd05f3d21cedac039e610e22842e49f5c2bd0f0",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_io.py": "27f18c2c49259c5075782228841a784bdcb7a68a9d68e2c13a62db2867338c24",
     "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_source.py": "cfaf7b07e273c5242a759477e094d654f99c32706791866a6590ca1351b41753",
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_pure.py": "b6f48031cc064c9f2dc82b1e0b95e2eaab4c0bd3a42e997008a93c4f8b838e29"
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_pure.py": "876800e4e5cedffc6cec23b219f4497416898c69806e8b81d9a20f442f49d847"
+  },
+  "previous_preparation_sha256": "452c0ff1f3c8d0861e3722af46891986dc19a71e149837beb7c4e99383aee634",
+  "fixed_theta_only_mode": {
+    "flag": "--fixed-theta-only",
+    "training_receipt_required": false,
+    "no_training_result_read": true,
+    "outputs": [
+      "FORECAST_VALIDATION.json"
+    ],
+    "independent_training_performed": false,
+    "full_prediction_comparison_passed": false,
+    "TRAIN_VALIDATION_written": false,
+    "quality_remains_blocked": true
   }
 }

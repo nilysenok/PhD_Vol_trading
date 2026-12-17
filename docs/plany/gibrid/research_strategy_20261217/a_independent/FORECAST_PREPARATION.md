@@ -11,3 +11,5 @@ A first failed comparison writes its report and STOP without changing tolerances
 ```sh
 python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_forecast --root-authorized --out NEW_OUT --train-receipt OWN_TRAIN_RECEIPT --train-sha256 OWN_TRAIN_SHA --fit-receipt NEW_POLISH1_FIT_RECEIPT --fit-sha256 NEW_FIT_SHA --forecast-receipt NEW_POLISH1_FORECAST_RECEIPT --forecast-sha256 NEW_FORECAST_SHA
 ```
+
+The optional `--fixed-theta-only` mode uses no TRAIN receipt or independent trained theta. It runs the same complete 13-prefix / 18-civil / 54-native primary-theta state/forecast checks and writes only FORECAST_VALIDATION.json with independent_training_performed=false and full_prediction_comparison_passed=false. It cannot certify training or release quality. Omit the train-receipt/train-sha256 arguments in that mode. The invented test uses a nonexistent TRAIN path to verify the separation.

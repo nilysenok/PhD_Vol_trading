@@ -25,9 +25,10 @@ def state_compare(actual,expected):
 
 def run(args):
     binding,training,fit,issued,models,own,links,packets=io.snapshot(args)
+    fixed_only=getattr(args,'fixed_theta_only',False) is True
     out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
-    store(out/'RUN_INTENT.json',dict(scope='INDEPENDENT_ALL13_TRAIN_AND_ALL54_FORECAST_COMPARISON',files=binding,
-          train_receipt_sha256=args.train_sha256,fit_receipt_sha256=args.fit_sha256,
+    store(out/'RUN_INTENT.json',dict(scope='INDEPENDENT_ALL54_FIXED_THETA_ONLY' if fixed_only else 'INDEPENDENT_ALL13_TRAIN_AND_ALL54_FORECAST_COMPARISON',files=binding,
+          train_receipt_sha256=None if fixed_only else args.train_sha256,fit_receipt_sha256=args.fit_sha256,
           forecast_receipt_sha256=args.forecast_sha256,current_Y_reads=0,quality=False,final=False))
     reports=[]
     try:
@@ -40,8 +41,9 @@ def run(args):
                 prefix=prepare(frame,np.datetime64(cut,'D'))
                 if prefix.status!='READY' or prefix.past_digest!=models[key]['prefix']['past_digest']:
                     raise ValueError('independent FIT prefix source changed')
-                np.testing.assert_array_equal(prefix.location,own[key]['location'])
-                np.testing.assert_array_equal(prefix.pi,own[key]['pi'])
+                if not fixed_only:
+                    np.testing.assert_array_equal(prefix.location,own[key]['location'])
+                    np.testing.assert_array_equal(prefix.pi,own[key]['pi'])
                 np.testing.assert_allclose(prefix.location,models[key]['result']['location'],rtol=2e-15,atol=2e-15)
                 np.testing.assert_array_equal(prefix.counts,models[key]['prefix']['counts'])
                 np.testing.assert_allclose(prefix.pi,models[key]['prefix']['pi'],rtol=2e-15,atol=2e-15)
@@ -64,9 +66,9 @@ def run(args):
             if live.status!='READY':raise ValueError('independent STATE9 source domain failure')
             updates=tuple(batch for batch in live.batches if batch[0]>=cut)
             primary=block(models[key]['result'],prefix.location,prefix.pi,prefix.batches,updates,civil)
-            learned=block(own[key]['result'],prefix.location,prefix.pi,prefix.batches,updates,civil)
+            learned=None if fixed_only else block(own[key]['result'],prefix.location,prefix.pi,prefix.batches,updates,civil)
             fixed=compare(primary['forecasts'],packet['forecasts'])
-            trained=compare(learned['forecasts'],packet['forecasts'])
+            trained=None if fixed_only else compare(learned['forecasts'],packet['forecasts'])
             means=state_compare(primary['state_mean'].transpose(1,0,2),packet['state_mean'])
             covariance=state_compare(primary['state_covariance'].transpose(1,0,2,3),packet['state_covariance'])
             projection=[]
@@ -80,15 +82,15 @@ def run(args):
                 if (at>=len(civil)).any() or not np.array_equal(civil[at],n['s']):raise ValueError('native civil projection')
                 np.testing.assert_array_equal(packet['forecasts'][:,:,:,hi][:,at,:],n['forecasts'])
                 projection.append(dict(key=delivery,rows=len(at),fixed=compare(primary['forecasts'][:,:,:,hi][:,at,:],n['forecasts']),
-                      trained=compare(learned['forecasts'][:,:,:,hi][:,at,:],n['forecasts'])))
+                      trained=None if fixed_only else compare(learned['forecasts'][:,:,:,hi][:,at,:],n['forecasts'])))
             counters=[dict(origin=str(s),last_state_day=str(s-np.timedelta64(1,'D')),
                   raw_keys_seen=sum(record[0]<int(s.astype(int)) for record in live.keys),
                   positive_seen=sum(len(ids) for d,ids,_ in live.batches if d<int(s.astype(int)))) for s in civil]
-            passed=(fixed['passed'] and trained['passed'] and means['passed'] and covariance['passed']
-                    and all(p['fixed']['passed'] and p['trained']['passed'] for p in projection))
+            passed=(fixed['passed'] and (fixed_only or trained['passed']) and means['passed'] and covariance['passed']
+                    and all(p['fixed']['passed'] and (fixed_only or p['trained']['passed']) for p in projection))
             report=dict(tag=tag,block=label,prefix_key=key,old_prefix_key=row['old_prefix_key'],cut=cut,
                   passed=passed,civil_rows=len(civil),fixed_theta=fixed,independently_trained=trained,
-                  own_selected=own[key]['result']['selected'],primary_selected=models[key]['result']['selected'],
+                  own_selected=None if fixed_only else own[key]['result']['selected'],primary_selected=models[key]['result']['selected'],
                   state_mean=means,state_covariance=covariance,native=projection,counters=counters)
             store(out/(tag+'_'+label+'.json'),report);reports.append(report)
             print('INDEPENDENT_FORECAST',tag,label,'PASS' if passed else 'FAIL',trained,flush=True)
@@ -97,13 +99,14 @@ def run(args):
         keys=sorted(models);deliveries=sorted(issued['files'])
         if len(reports)!=18 or len(keys)!=13 or len(deliveries)!=54:raise ValueError('complete independent forecast scope')
         proof=dict(passed=True,fit_receipt_sha256=args.fit_sha256,forecast_receipt_sha256=args.forecast_sha256,
-              prefix_keys=keys,delivery_keys=deliveries,independent_training_performed=True,training_receipt_sha256=args.train_sha256,
-              old_training_prefix_keys=sorted(training['prefixes']),scope='DEV2016_2018_TRAIN_AND_FORECAST_ONLY',
-              full_prediction_comparison_passed=True,fixed_theta_filter_and_forecast_passed=True,
+              prefix_keys=keys,delivery_keys=deliveries,independent_training_performed=not fixed_only,training_receipt_sha256=None if fixed_only else args.train_sha256,
+              old_training_prefix_keys=[] if fixed_only else sorted(training['prefixes']),scope='DEV2016_2018_FIXED_THETA_FORECAST_ONLY' if fixed_only else 'DEV2016_2018_TRAIN_AND_FORECAST_ONLY',
+              full_prediction_comparison_passed=not fixed_only,fixed_theta_filter_and_forecast_passed=True,
               forecast_absolute_and_relative_tolerance=1e-11,state_absolute_tolerance=1e-11,
               source_scope='date/ticker/rv 2014-06-09..<2019-01-01; STATE9 raw date<origin',
               current_Y_reads=0,quality=False,final_admission=False,source_model_admission=False)
-        store(out/'TRAIN_VALIDATION.json',proof);store(out/'FORECAST_VALIDATION.json',proof)
+        if not fixed_only:store(out/'TRAIN_VALIDATION.json',proof)
+        store(out/'FORECAST_VALIDATION.json',proof)
         return 0
     except BaseException as error:
         store(out/'STOP.json',dict(status='FIRST_FORECAST_CHECKER_FAILURE',reason=str(error),kind=type(error).__name__,completed_scopes=len(reports)))
@@ -111,10 +114,10 @@ def run(args):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root-authorized',action='store_true');p.add_argument('--out')
+    p=argparse.ArgumentParser();p.add_argument('--root-authorized',action='store_true');p.add_argument('--out');p.add_argument('--fixed-theta-only',action='store_true')
     for key in ('train-receipt','train-sha256','fit-receipt','fit-sha256','forecast-receipt','forecast-sha256'):p.add_argument('--'+key)
     a=p.parse_args()
     if not a.root_authorized:print('DEFAULT DENY: all13 TRAIN/all54 forecast preparation only')
-    elif any(getattr(a,k) is None for k in ('out','train_receipt','train_sha256','fit_receipt','fit_sha256','forecast_receipt','forecast_sha256')):
+    elif any(getattr(a,k) is None for k in (('out','fit_receipt','fit_sha256','forecast_receipt','forecast_sha256') if a.fixed_theta_only else ('out','train_receipt','train_sha256','fit_receipt','fit_sha256','forecast_receipt','forecast_sha256'))):
         p.error('explicit immutable artifacts and fresh out required')
     else:raise SystemExit(run(a))
