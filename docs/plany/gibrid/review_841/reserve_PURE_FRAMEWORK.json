@@ -2,12 +2,15 @@
   "final_admission": false,
   "framework_sha256": {
     "reserve_basis.py": "ebad2474422adfa28524f57206cf9b3eb6569dd5d0d0379ad9d174f63ce999af",
-    "reserve_check.py": "23e45cc95a502cf3753a28567f28ef57b8c02442d4cced54ab979b77a725ac35",
+    "reserve_check.py": "7425043aca2f9dd18feb69c21d36f6e3f6d43147e52ab720bd65b250ea796dd7",
     "reserve_geometry.py": "2a6419d14f51ae2751e938170874f7fc5154d3ecd44462ca1e2922cb46b0476d",
     "reserve_objective.py": "3bd00a14f3f23b45d549e98fb5545bfce3ab246b94194e63d5ea6810594c96d9",
     "reserve_synthetic.py": "2cd3aef6891a69b46a49ab6fdeab449bbd4c9d4a48ad97a0f93e0c8201141d58"
   },
+  "framework_version": 2,
   "historical_source_reads": 0,
+  "historical_v1_commit": "7eb4c5beb53de7c8e6afa8951366d831e49b51d3",
+  "historical_v1_proof_sha256": "4fe64e94ddff329aad4b7742fe1db266c753ce13a8ffcedb559fe17f5815744d",
   "model_inputs": 0,
   "optimizers": 0,
   "passed": true,

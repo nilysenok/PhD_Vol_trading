@@ -50,8 +50,14 @@ def snapshot():
     require(proof['passed'] is True and proof['files'] == 54 and proof['bitwise_matrices'] == 216
             and proof['raw_DEV_physical_calendar'] is True
             and proof['immutable_teacher_denominators_checked'] is True, 'native_proof')
+    require(proof['scope'] == 'CIVIL_DEV_ENGINEERING_PARITY_ONLY' and
+            not any(proof[k] for k in ('metrics_computed', 'oracle_as_input',
+                                      'source_model_admission', 'final_admission')), 'native_proof_scope')
     require(support['passed'] is True and support['primary_manifest_sha256'] ==
             digest(ROOT/'civil_provider_dev/data/manifest.json'), 'ledger_support')
+    require(support['scope'] == 'DEV_LEDGER_SUPPORT_ONLY' and
+            not any(support[k] for k in ('extra_civil_scoring', 'final_reads', 'metrics_computed')),
+            'ledger_support_scope')
     require(not any(native[k] for k in ('final_panels_read', 'metrics_computed', 'oracle_as_input')),
             'civil_numeric_scope')
     keys = docs['source_s01_canonical_keys/KEYS_VERDICT.json']
@@ -82,6 +88,9 @@ def snapshot():
     parent = docs['early_837/manifest.json']['native_source']
     civil = {r['key']: r for r in native['records']}
     require(set(parent) == set(civil) == expected and len(native['records']) == 54, 'exact54')
+    checked = {r['key']: r['sha256'] for r in proof['artifacts']}
+    require(len(proof['artifacts']) == 54 and checked ==
+            {key: row['sha256'] for key, row in civil.items()}, 'native_proof_artifacts')
     records = {}
     for key in sorted(expected):
         rows = {}
@@ -97,6 +106,7 @@ def snapshot():
         rows['legacy_private_active']['allowed_fields'] = ['active']
         records[key] = rows
     ledgers = {}
+    require(len(native['branches']) == 2, 'exact2branch_headers')
     for branch in native['branches']:
         tag = branch['branch']
         require((tag, branch['endpoint']) in (('full', '2016-12-31'), ('T2019', '2018-12-31')),

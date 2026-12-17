@@ -1,0 +1,55 @@
+{
+  "JSONL_rows_decoded": 0,
+  "actual_arrays": 0,
+  "actual_input_read_authorized": false,
+  "actual_source_API_value_loads": 0,
+  "component_scope": "OPTIONS841_INPUT_AUTHORITY_METADATA_ONLY",
+  "final_admission": false,
+  "passed": true,
+  "predictor_admission": false,
+  "preparation_only": true,
+  "primary_sha256": {
+    "docs/plany/gibrid/prospective_841/INPUT_AUTHORITY_PLAN.md": "96e4e21c771bfd8d1826e9a72a50d83fe982e6679edab4d6483ab598ad792cf3",
+    "models_v2/gl3v/gibrid/options_guard841.py": "b2b6764bc12b97329a1d1f65343b2c98275ecf9d1ca7a684d538bc1a6143f469",
+    "models_v2/gl3v/gibrid/options_lineage841.py": "88d74871ffc2e249f9e34e0fc74e49e285cb9b3818cbc8d8a9c606f45a244399"
+  },
+  "process_caller_implementation_review_separate": true,
+  "review_code_sha256": {
+    "reserve_input_guard_DEFAULT_AUTH.json": "289e221e327b71b92cc14097139efa7ebc46c9a01d3ee76c1ca7c1c9c4c271a1",
+    "reserve_input_guard_check.py": "25d8932c4d3d53deda1befbfb412746eb7691c1e3600fcee5e428a90cbbd6230",
+    "reserve_input_guard_default.py": "c780302ba48fe222f934e91cf11a0ace46a90414be5708de58b530e59f4504c3",
+    "reserve_input_guard_lineage.py": "4c0d245ed8fb8ff96f616d87f400ca1b104b03f23401024659766dac10a39e6f",
+    "reserve_input_guard_mutations.py": "bb1b339adb65c8369e7812754f61048ed3875fefa6fccd9a00d08d0778e930d5"
+  },
+  "source_model_admission": false,
+  "tests": {
+    "default": {
+      "JSONL_rows": 0,
+      "actual_arrays": 0,
+      "before_numerical_lineage_provider_imports": true,
+      "fresh_interpreter": true,
+      "passed": true,
+      "source_values": 0
+    },
+    "guard": {
+      "JSONL_rows": 0,
+      "actual_arrays": 0,
+      "actual_metadata_fixture_only": true,
+      "negative_mutations": 34,
+      "passed": true,
+      "source_API_value_loads": 0
+    },
+    "lineage": {
+      "JSONL_rows_decoded": 0,
+      "actual_arrays": 0,
+      "invented_records": 54,
+      "legacy_Q_allowed_fields": [
+        "active"
+      ],
+      "negative_mutations": 19,
+      "opaque_classes": 3,
+      "passed": true,
+      "source_values": 0
+    }
+  }
+}
