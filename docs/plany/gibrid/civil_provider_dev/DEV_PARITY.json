@@ -1,0 +1,16 @@
+{
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "bitwise_matrices": 216,
+  "feature_checks": 432,
+  "final_read": false,
+  "historical_ingestion_evidence": false,
+  "matrices": 216,
+  "max_abs": 0.0,
+  "max_relative": 0.0,
+  "metrics_computed": 0,
+  "passed": true,
+  "scalars": 308040,
+  "scope": "CIVIL_DEV_PARITY_ONLY",
+  "state_checks": 918,
+  "teacher_key_checks": 432
+}

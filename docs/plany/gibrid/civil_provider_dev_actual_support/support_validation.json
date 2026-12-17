@@ -1,0 +1,21 @@
+{
+  "civil_issue_counts": {
+    "T2019": 74511,
+    "full": 37281
+  },
+  "extra_civil_scoring": false,
+  "final_reads": 0,
+  "historical_ingestion_evidence": false,
+  "ledger_sha256": {
+    "T2019": "68804e887d1ef44b5cf06c997797a08a3a4b7cd7df2ee8c33c36f053821869b7",
+    "full": "f301af3d775fc1d80eba412f4981334aa49e7f8f506f26eb0531b5d355ac7c18"
+  },
+  "metrics_computed": 0,
+  "native_denominator_scalars": 77010,
+  "passed": true,
+  "primary_manifest_sha256": "42435120e1b0a65695babb3dd956343ddb162eaae16dfebc76c37d31398cfece",
+  "raw_or_oracle_payload_reads": 0,
+  "scope": "DEV_LEDGER_SUPPORT_ONLY",
+  "teacher_journal_checks": 16,
+  "vector_hash_checks": 9060
+}

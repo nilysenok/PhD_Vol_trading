@@ -1,0 +1,29 @@
+{
+  "primary_transport_metadata_complete": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "work_hashes": {
+    "RUN_INTENT.json": "c24af6aa71b8b8fd19637a4f55b4fafd41eee60e2b852327169b7cae836fcba8",
+    "RUN_RESULT.json": "883e4c5738bcaa47084419c624ce22cb170560558607e7a8bf9407409ae57260",
+    "REUSED_MANIFEST.json": "6ff4f07c32197dbc6ba4ab1729e15f7c95efea1b26ea884daa7f56b83624ba5a",
+    "RETRY_OUTCOME.json": "aa09f78240b53d8bc37c3bc9c1ba01813256cd26613d1b08934e679b8d8ebb99",
+    "budget.json": "ab69c9b0c6ade4b27dd237ec67987c6e23d140c4d93895ec9b0d14f9e7501bcc"
+  },
+  "result": {
+    "carriers": 28,
+    "derived_keys": 3334,
+    "http_attempts": 31,
+    "inflight_reserved": {},
+    "inherited_http_attempts": 10,
+    "inherited_observed_body_bytes": 648308,
+    "new_carriers": 21,
+    "new_http_attempts": 21,
+    "new_observed_body_bytes": 53479,
+    "numeric_values_parsed": false,
+    "observed_body_bytes": 701787,
+    "predictor_admission": false,
+    "reused_carriers": 7,
+    "source_model_admission": false,
+    "transport_metadata_complete": true
+  }
+}
