@@ -1,0 +1,14 @@
+{
+  "actual_head_authorized": false,
+  "base_process_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
+  "files": {
+    "docs/plany/gibrid/prospective_840_A1/HEAD_CALLER_PLAN.md": "473cd13b4589f2921653555c492a548db516af98ac8a1103082ee041785272f5",
+    "docs/plany/gibrid/prospective_840_A1/head_guard_synthetic.py": "f75e7acb7a1cf465599745af68cc83616231eda3ff78d0739dd3aac867dc345d",
+    "docs/plany/gibrid/prospective_840_A1/head_synthetic.py": "3efbb57c0a306a5ef10b761960e3d414562e9b00be01716a7d976c51add4de3d",
+    "models_v2/gl3v/gibrid/a1_fit840.py": "4e11e8eb850cf6e6e33ae325fc6dcf48ba3982f9b4f0ce0d651e2c4c5df50b7b",
+    "models_v2/gl3v/gibrid/a1_fit_math840.py": "7b70cc886816b7c385eabde906875b7aa9c5c4aaf230b741dd0a40f7cfdeaf91",
+    "models_v2/gl3v/gibrid/a1_head_guard840.py": "113a77e3db1eb27cb58fe89628a0666fc83cac5efab4ec5ec350f9a0cbd81213",
+    "models_v2/gl3v/gibrid/a1_head_io840.py": "63d7a96972b1119d3654180c501ad284acf77ae7be560590647425ef6c132dd5"
+  },
+  "scope": "A1_HEAD_CALLER_ONLY"
+}
