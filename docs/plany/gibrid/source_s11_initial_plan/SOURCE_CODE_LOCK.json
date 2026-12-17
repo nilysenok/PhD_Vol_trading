@@ -1,0 +1,20 @@
+{
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "files": {
+    "docs/plany/gibrid/source_s11_initial_plan/.gitignore": "e138ca829d938927384c82d7f176eaa6c61a82bd28ba28320ddd736a505c3b4f",
+    "docs/plany/gibrid/source_s11_initial_plan/CONTRACT.md": "85d337c321eb152b0b9d2e9eb29e69dc49fae3f17da2d33829e38bc12cf79f33",
+    "docs/plany/gibrid/source_s11_initial_plan/PLAN.md": "2bfce02b365999c71f00f24d8d26b75890fb22880d496fd69a1a92acf47122bd",
+    "docs/plany/gibrid/source_s11_initial_plan/UNIVERSE.json": "ae14538b2d9baf589d0aad6bde95003662a9c7f556f18d54e9643f4216513096",
+    "docs/plany/gibrid/source_s11_initial_plan/collector.py": "b95ec51dac7325217c141a080e1ae926c34ae908e7be549cb52aa24f7b1d428c",
+    "docs/plany/gibrid/source_s11_initial_plan/guard.py": "8de9469e39a4ac902faee68e7e5d554cebc66380efab5a0efd48bf6c25877a8a",
+    "docs/plany/gibrid/source_s11_initial_plan/parser.py": "68ff34b1e2fc0076c6a7bce3918865ae0bff74d35fcd26e4ef2eb738a8f83559",
+    "docs/plany/gibrid/source_s11_initial_plan/text.py": "7e498d42d45eb60f33b41edf68037ff6f40c0f358dd15be657c013a5ae9d0b6e",
+    "docs/plany/gibrid/source_s11_initial_plan/toy.py": "69e3b97d60358ae19b42f40226da75c90b2a065b29f7cf03c4653dc268c6e94d",
+    "docs/plany/gibrid/source_s11_initial_plan/transport.py": "c770436b3ece6518572aa2060f045b02bde82cc79e1cebce360ed7fa750440f8",
+    "docs/plany/gibrid/source_s11_initial_plan/transport_toy.py": "fb786d11ef04a0d722f93a99cca0a3c3229e4eae3e376f3a1d9d52debdae6f5c"
+  },
+  "preparation_only": true,
+  "actual_HTTP_requests": 0,
+  "source_admission": false,
+  "model_features_allowed": false
+}

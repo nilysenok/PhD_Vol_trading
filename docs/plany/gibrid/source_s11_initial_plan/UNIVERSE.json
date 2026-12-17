@@ -1,0 +1,12 @@
+{
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "host": "www.federalreserve.gov",
+  "documents": [
+    {"plan_year": 2014, "stated_publication_date": "2013-04-05", "last_update": "2013-04-05", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20130405a.htm"},
+    {"plan_year": 2015, "stated_publication_date": "2014-06-05", "last_update": "2014-06-05", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20140605b.htm"},
+    {"plan_year": 2016, "stated_publication_date": "2015-05-11", "last_update": "2015-05-11", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150511a.htm"},
+    {"plan_year": 2017, "stated_publication_date": "2016-06-28", "last_update": "2016-06-28", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160628a.htm"},
+    {"plan_year": 2018, "stated_publication_date": "2017-05-11", "last_update": "2017-05-11", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170511b.htm"},
+    {"plan_year": 2019, "stated_publication_date": "2018-05-25", "last_update": "2018-05-25", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180525a.htm"}
+  ]
+}

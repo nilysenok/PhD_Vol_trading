@@ -1,0 +1,10 @@
+docs/plany/gibrid/review_841/architecture_deep_guard.py
+docs/plany/gibrid/review_841/architecture_deep_io.py
+docs/plany/gibrid/review_841/architecture_deep_math.py
+docs/plany/gibrid/review_841/architecture_deep_rich.py
+docs/plany/gibrid/review_841/architecture_deep_summary.py
+docs/plany/gibrid/review_841/architecture_deep_verify.py
+docs/plany/gibrid/review_841/architecture_deep_pure.py
+docs/plany/gibrid/review_841/architecture_deep_guard_pure.py
+docs/plany/gibrid/review_841/architecture_DEEP_PREPARATION.json
+docs/plany/gibrid/review_841/architecture_DEEP_FILES.txt

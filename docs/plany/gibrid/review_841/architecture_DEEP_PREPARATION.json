@@ -1,0 +1,31 @@
+{
+  "actual_HEAD_reads_during_preparation": 0,
+  "actual_Y_reads_during_preparation": 0,
+  "actual_deep_reads": 0,
+  "actual_source_reads_during_preparation": 0,
+  "contrasts": 7,
+  "extra_quality_candidates": 0,
+  "final": 0,
+  "groupings": 6,
+  "guard_mutations": 8,
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "passed": true,
+  "preparation_only": true,
+  "prior_registered_HEAD_exposure_preserved": true,
+  "same_existing_QUALITY_auth": true,
+  "scope": "PURE_INDEPENDENT841_DEEP_PREPARATION",
+  "significance_computed": 0,
+  "source_sha256": {
+    "review_841/REVIEW_DEEP_REFERENCE.py": "bef865bcc893b31f7410d07767886a4eaa472f10e960b7e8a7e3eff8b821c9ee",
+    "review_841/architecture_deep_guard.py": "34dceb69270cfd21a31feaddd81f1042c171b6134abf13e72cc79663025f351a",
+    "review_841/architecture_deep_guard_pure.py": "a5bf6738c7bcd425dc378e2128d8ce645756f33bb3989454958696c8a5130b78",
+    "review_841/architecture_deep_io.py": "e2a171625e268942fc8178476545010df8b1fb87f8a779333bc6273b348dab3f",
+    "review_841/architecture_deep_math.py": "0abe7d5101d6e54cc8fe518e67c19ea97aaed730a1df41c18b92b1cee2c155da",
+    "review_841/architecture_deep_pure.py": "3a6e6de3a01d2ff40546c0ef4ae1d5c3af1352b82830b74ba9ba0d0cd90bcfe8",
+    "review_841/architecture_deep_rich.py": "44ba0ea798a4f354b07c3293e4dd4b7dc54a2d8d32fb4351ef1e895046284c46",
+    "review_841/architecture_deep_summary.py": "037c89af949fb93724cfeb30a496b2c51d910ae5bdedf2d243690798f78fd4c9",
+    "review_841/architecture_deep_verify.py": "0d2ec35a7a69f6c7d648a0e9b3c22eb2b02f398039685954f3d0c367576ba37e"
+  },
+  "whole54_summary": true
+}
