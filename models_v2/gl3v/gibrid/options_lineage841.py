@@ -79,6 +79,9 @@ def snapshot():
     require(keys['source_identity_receipt_sha256'] == digest(ROOT/'source_s01_canonical_keys/BYTE_IDENTITY.json')
             and identity['source_path'] == keys['source_path']
             and identity['source_file_sha256'] == keys['source_file_sha256'], 'raw_identity')
+    source_metadata = REPO/keys['source_metadata']
+    frozen(source_metadata)
+    require(digest(source_metadata) == keys['source_metadata_sha256'], 'raw_source_metadata')
     for relative, expected in identity['sealed_code_chain_sha256'].items():
         path = REPO/relative
         frozen(path)

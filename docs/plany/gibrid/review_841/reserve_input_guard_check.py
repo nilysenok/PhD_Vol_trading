@@ -11,7 +11,7 @@ def sha(p):return sha256(p.read_bytes()).hexdigest()
 def check():
     with patch.object(socket,'socket',side_effect=AssertionError('network forbidden')):
         tests={n:m.check() for n,m in [('default',D),('guard',G),('lineage',L)]}
-    return dict(passed=True,preparation_only=True,component_scope='OPTIONS841_INPUT_AUTHORITY_METADATA_ONLY',actual_input_read_authorized=False,
+    return dict(passed=True,preparation_only=True,review_version=2,historical_v1_proof_sha256=sha(HERE/'reserve_input_guard_PREPARATION_v1.json'),historical_v1_commit='668069808765004fb0bba191b9e3977c518c066e',component_scope='OPTIONS841_INPUT_AUTHORITY_METADATA_ONLY',actual_input_read_authorized=False,
         primary_sha256={str(p.relative_to(REPO)):sha(p) for p in FILES},review_code_sha256={n:sha(HERE/n) for n in OWN},tests=tests,
         actual_arrays=0,actual_source_API_value_loads=0,JSONL_rows_decoded=0,source_model_admission=False,predictor_admission=False,final_admission=False,
         process_caller_implementation_review_separate=True)

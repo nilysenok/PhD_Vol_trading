@@ -38,3 +38,15 @@ history, or grant transformations on the strength of the source-only grant.
 A future input-purpose grant must separately permit the registered logs.
 
 Check: `python3 -W error -m docs.plany.gibrid.review_841.reserve_input_guard_check --check`.
+
+## Component review version 2
+
+The transitive non-Python source dependency is now explicitly frozen and
+hashed: keys.source_metadata is checked against source_metadata_sha256
+before opening numerical source data. Three new invented cases reject a
+wrong CSV hash, changed CSV path and uncommitted CSV. Total negative cases
+are now 56 (34 guard and 22 lineage). The original 53-case preparation is
+preserved byte for byte as reserve_input_guard_PREPARATION_v1.json and by
+commit 668069808765004fb0bba191b9e3977c518c066e. This is a new proof version,
+not a claim that the earlier component bytes remain identical. No source
+CSV, numerical array, provider value or JSONL row was decoded by this review.

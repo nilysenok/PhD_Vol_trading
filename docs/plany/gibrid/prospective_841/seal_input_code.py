@@ -57,12 +57,18 @@ def seal():
     roots = [REPO/'models_v2/gl3v/gibrid'/name for name in
              ('options_input841.py', 'options_guard841.py', 'options_lineage841.py')]
     roots.append(Path(__file__).resolve())
+    roots.extend(DOC/name for name in ('input_pure.py', 'input_flow_pure.py', 'kge_prefix_pure.py'))
     files = dependencies(roots)
     identity = json.loads((BASE/'source_s01_canonical_keys/BYTE_IDENTITY.json').read_text())
     files.update(REPO/relative for relative in identity['sealed_code_chain_sha256'])
+    keys = json.loads((BASE/'source_s01_canonical_keys/KEYS_VERDICT.json').read_text())
+    source_metadata = REPO/keys['source_metadata']
+    if sha(source_metadata) != keys['source_metadata_sha256']:
+        raise ValueError('841_SOURCE_METADATA_CHECKSUM_CHANGED')
+    files.add(source_metadata)
     for folder in ('source_cboe_dated_close_api', 'source_cboe_dated_close_dev'):
         files.update((BASE/folder).glob('*.py'))
-    files.update(DOC/name for name in ('INPUT_SCHEMA.md', 'INPUT_AUTHORITY_PLAN.md',
+    files.update(DOC/name for name in ('INPUT_SCHEMA.md', 'INPUT_PLAN.md', 'INPUT_AUTHORITY_PLAN.md',
                                      'NUMERICAL_FREEZE.json', 'NATIVE_LINEAGE_IDENTITY.json',
                                      'NUMERICAL_REPRESENTATION.md'))
     numerical = json.loads((DOC/'NUMERICAL_FREEZE.json').read_text())
