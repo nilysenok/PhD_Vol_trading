@@ -1,0 +1,11 @@
+{
+  "previous": 225302,
+  "new_quality_rows": 864,
+  "total": 226166,
+  "round": 839,
+  "rule_count": 16,
+  "block_count": 54,
+  "invalid_830_retained": true,
+  "ledger_sha256": "9ee5a7d6eb6d0438926331b53c9406e16f90f556479a1ecb589403b9f93bed4c",
+  "independently_verified": true
+}
