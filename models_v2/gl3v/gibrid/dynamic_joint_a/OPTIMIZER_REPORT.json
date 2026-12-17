@@ -1,0 +1,30 @@
+{
+  "actual_numerical_card": false,
+  "code_digest": "a533a801c542b59d9d52d7ef8ba2c5142f78c15020f49fe77f925f7f1a8259e5",
+  "fixed_core_forward_RTS_PY_unchanged": true,
+  "global_minimum_claimed": false,
+  "historical_fit_runs": 0,
+  "independent_result": "docs/plany/gibrid/research_strategy_20261217/a_independent/SOLVER_RESULT.json",
+  "independent_result_sha256": "526e6bbb94b6a8e84c40d07d17eeba1ba792a9842a766b50c6cd71b82f5cb669",
+  "local_minimum_claimed": false,
+  "optimizer": "BFGS",
+  "options_required_argument": true,
+  "passed": true,
+  "primary_command": "python3 -W error -m models_v2.gl3v.gibrid.dynamic_joint_a.optimizer_synthetic",
+  "primary_fixture_statuses": {
+    "N1": "PASSED_DIAGONAL_WINNER",
+    "N17_maxiter1": "EXPECTED_DIAGONAL_FAILED_MAXITER",
+    "N3": "PASSED_DIAGONAL_WINNER"
+  },
+  "scope": "SYNTHETIC_OPTIMIZER_WRAPPER_ONLY",
+  "source_adapter": false,
+  "source_model_admission": false,
+  "source_reads": 0,
+  "source_sha256": {
+    "optimizer.py": "de5fc7add78b4948e3cf3e66d309afed67772259d04ae389b794ac9d1092c0bf",
+    "optimizer_start.py": "1aa2cdb3440ede6f57e697cf7c7a2bae39c27ca4c5310029bfbc2d94e94affe4",
+    "optimizer_step.py": "98226732897b23fd338b0a49563fd43aecd5d4ceffb7e28cae66c87d7aba99ba",
+    "optimizer_synthetic.py": "fa7f13390a67a0334a7efa7821e56596bd4ac915e47ef189cee4091bebd224d1"
+  },
+  "tau_required_argument": true
+}

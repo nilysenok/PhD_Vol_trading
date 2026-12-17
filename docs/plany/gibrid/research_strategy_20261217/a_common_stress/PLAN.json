@@ -1,0 +1,35 @@
+{
+  "scope": "ONE_SYNTHETIC_STRONG_PERSISTENT_COMMON_EXERCISE_ONLY",
+  "seed": 20261217,
+  "names": 17,
+  "civil_days": 80,
+  "domain_start": 0,
+  "cut": 80,
+  "truth": {
+    "phi_common": 0.96,
+    "lambda_linspace": [0.65, 1.25],
+    "alpha_linspace": [-0.5, 0.5],
+    "phi_private": 0.15,
+    "q_private": 0.004,
+    "measurement_variance": 0.012,
+    "common_stationary_variance": 1.0
+  },
+  "tau_test_only": 2.0,
+  "options_test_only": {
+    "gtol": 0.00001,
+    "maxiter": 1000,
+    "xrtol": 0.0,
+    "c1": 0.0001,
+    "c2": 0.9,
+    "certificate_atol": 0.000000002,
+    "certificate_rtol": 0.000000002
+  },
+  "wall_budget_seconds": 180,
+  "max_model_solves": 2,
+  "restarts": 0,
+  "retuning_after_outcome": false,
+  "parameter_recovery_claimed": false,
+  "global_minimum_claimed": false,
+  "historical_source_reads": 0,
+  "historical_trial_counter_changed": false
+}

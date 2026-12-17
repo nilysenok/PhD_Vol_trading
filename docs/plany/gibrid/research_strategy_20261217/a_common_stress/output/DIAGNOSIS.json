@@ -1,0 +1,51 @@
+{
+  "result_sha256": "5f5f60b0e4e9dd79303b9a269af7cbb0a24ca9a8cb52477a86a3f650a8a413e8",
+  "R_min_eigenvalue": 6.2572292262057405e-12,
+  "R_max_eigenvalue": 17.238121231749584,
+  "R_condition_number": 2754912854967.028,
+  "innovation_min_eigenvalue": 0.005827408496330455,
+  "innovation_max_condition_number": 2959.4276480599256,
+  "J_difference": 6.821210263296962e-13,
+  "original_gradient_inf": 215.18476078447418,
+  "fisher_gradient_inf": 864947.3145837653,
+  "gradient_gap_inf": 865031.9832264207,
+  "largest_gaps": [
+    {
+      "coordinate": 70,
+      "original": 84.66864265537181,
+      "fisher": -864947.3145837653,
+      "gap": 865031.9832264207
+    },
+    {
+      "coordinate": 69,
+      "original": 25.311540781105133,
+      "fisher": 434717.9139030989,
+      "gap": 434692.6023623178
+    },
+    {
+      "coordinate": 72,
+      "original": -92.03770370712438,
+      "fisher": 316884.3496827157,
+      "gap": 316976.38738642284
+    },
+    {
+      "coordinate": 75,
+      "original": 87.32334133136247,
+      "fisher": -110382.39888555725,
+      "gap": 110469.72222688861
+    },
+    {
+      "coordinate": 90,
+      "original": 47.74752498042564,
+      "fisher": -59847.22135297079,
+      "gap": 59894.968877951214
+    }
+  ],
+  "solver_rerun": false,
+  "threshold_changed": false,
+  "frozen_code_changed": false,
+  "cause_hypothesis": "FISHER_R_INVERSE_CANCELLATION; independent verification pending",
+  "earlier_ad_hoc_diagnostic_matmul_warnings": true,
+  "current_diagnostic_uses_stable_einsum_and_Werror": true,
+  "source_reads": 0
+}

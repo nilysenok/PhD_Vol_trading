@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": "SYNTHETIC_COMPONENT_A_OPTIMIZER_ONLY",
+  "successful_fake_names": [
+    1,
+    3
+  ],
+  "n17_resource_stop": "MAXITER_DIAGONAL_FAILED",
+  "fake_tau": 1.37,
+  "original_j_atol_rtol": 2e-11,
+  "original_gradient_atol_rtol": 2e-09,
+  "actual_source_reads": 0,
+  "historical_fits": 0,
+  "independent_optimizer_grid": false,
+  "prior_rts_result_sha256": "4aaa88597c862b636e5dff716f30b7bf24b592ea688bcbb92f2c147183a622ad",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/solver_reference.py": "20d357ea20a3360a9f2dad202c928bc689feb44c1eff279e057fa739697964c0",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/solver_check.py": "02504ca774c5ab3d1543b97c2a67c3280f52cfb252f4c18ee3f4526482a25b43",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/optimizer.py": "de5fc7add78b4948e3cf3e66d309afed67772259d04ae389b794ac9d1092c0bf",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/optimizer_start.py": "1aa2cdb3440ede6f57e697cf7c7a2bae39c27ca4c5310029bfbc2d94e94affe4",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/optimizer_step.py": "98226732897b23fd338b0a49563fd43aecd5d4ceffb7e28cae66c87d7aba99ba",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/optimizer_synthetic.py": "fa7f13390a67a0334a7efa7821e56596bd4ac915e47ef189cee4091bebd224d1"
+  }
+}
