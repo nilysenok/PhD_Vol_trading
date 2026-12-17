@@ -377,3 +377,43 @@ QLIKE physical mean. При верном law это совместимо; при
 внешний full-versus-λ0 contrast и исходные цели. Условное одобрение design
 возможно после закрытия перечисленных определений; нынешний oracle budget
 не выбирает знак или размер ожидаемого эффекта A.
+
+### A_ESTIMATION: математический допуск только synthetic core
+
+Прочитаны A_ESTIMATION.md и точечный A_NOVELTY.md. Фундаментального
+математического препятствия для минимального SYNTHETIC-only core не найдено.
+Это не допуск actual данных/fit и не numerical card; τ остаётся символическим.
+
+Coercivity доказана корректно. Для выбранных строк I матрицы L один член
+Cauchy–Binet использует те же столбцы I, давая det(R_II)≥Π_i∈I L_ii².
+S≽R_II>0 означает logdetS≥2Σ_i∈I ℓ_i. Gaussian residual quadratic
+неотрицательна, Jacobian positive-RV density конечен и постоянен по θ.
+Поэтому J≥||θ||²/(2τ²)+ΣN_iℓ_i−C непрерывно и coercive на R^p:
+существует finite minimizer. Это доказывает корректность задачи, не качество
+приближения и не нахождение global optimum выбранным optimizer.
+
+Gaussian penalty задаётся именно на фиксированных θ координатах; empirical
+past c_i не является независимым prior. Дизайн это объявляет. Не следует
+требовать отсутствующей invariant posterior coverage, запрещая честно заданный
+point-MAP. Редукция iid state сохраняет observable law/F при выбранном θ,
+но не обязана сохранять этот coordinate-prior objective; исходныеθ/J остаются.
+При конечном θ и stable A conditional state-variance и point-mean конечны;
+параметрический posterior не интегрируется, поэтому проблема бесконечного
+E_parameter exp(variance) не возникает в заявленном алгоритме.
+
+Максимум два model solves с выбором по одному past J — определённая local
+процедура, а не утверждение global MAP. Важная тонкость сертификата:
+embedded diagonal λ=0 обычно stationary в full, поскольку marginal law
+меняется по λ с квадратичного порядка. Он может быть saddle. Поэтому
+конечный малый gradient не даёт local-minimum certificate; если процедура
+сохраняет embedded point, статус stationary/curvature должен быть честным.
+Не нужен искусственный запрет такого воспроизводимого возврата к control,
+не нужен поиск дополнительных seeds после внешнего результата.
+
+Novelty audit правильно признаёт прежние state592 forecast/Jensen и729
+Schur filter. Новое в рассмотренном пуле — именно совместно обученный
+17-name temporal law с persistent common posterior, а не сам Kalman,
+raw RV или получение всехh из одного state. Этого достаточно для предметного
+synthetic прототипа objective/filter/mean/null embedding/tail bound без
+нового approval framework. Числа HP, source boundary и actual карточка
+фиксируются отдельно до настоящего опыта; внешний успех ещё не подтверждён.
