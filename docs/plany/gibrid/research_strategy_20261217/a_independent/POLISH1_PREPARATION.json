@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "scope": "INDEPENDENT_FIRSTCUT_POLISH1_ONLY",
+  "actual_source_reads": 0,
+  "actual_model_fits": 0,
+  "old_outputs_untouched": true,
+  "direct_post_convergence_refine": true,
+  "fake_previous_scipy2": false,
+  "target_gtol": 1e-09,
+  "total_per_branch_iterations": 2000,
+  "old_full_start_preserved": true,
+  "pure_command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_polish_pure",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish.py": "e547e78d120771baaefde243bd09c127e288417926456ed1e68acb3aeb086921",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish_first.py": "1f90b7ce307f83f77c2d85a71451f3fda47b552476c364e54e327d7a4c13773c",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish_pure.py": "db72177ad41387e3c4b56d4ed92055b7cb17ca19d76e8460b45252e14cd424d1",
+    "docs/plany/gibrid/prospective_842/CONFIG842_POLISH1.json": "b68a53f318ff43ad3d1c41f470569dd2e94230420c3a77e0f5f53a1a9338cd54"
+  }
+}
