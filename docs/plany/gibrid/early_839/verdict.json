@@ -1,0 +1,9 @@
+{
+  "C_forecasts_decoded": true,
+  "actual_support_passed": true,
+  "currentY": false,
+  "historical_selected_responses_read": true,
+  "next_phase": "WAIT_INDEPENDENT_AND_SCORER_FREEZE",
+  "old_coefficients_read": false,
+  "quality": false
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "files": 54,
+  "arrays": 5724,
+  "forecast_values": 308040,
+  "C_immutable_bitwise": true,
+  "certificate_rows": 108,
+  "fitted": 96,
+  "actual_support_gates": 6,
+  "currentY": false,
+  "quality": false,
+  "scope": "array-manifest and C comparison only; independent numerical replay pending"
+}
