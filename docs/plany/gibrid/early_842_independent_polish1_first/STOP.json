@@ -1,0 +1,5 @@
+{
+  "status": "FIRST_POLISH1_STOP",
+  "reason": "only integer scalar arrays can be converted to a scalar index",
+  "kind": "TypeError"
+}
