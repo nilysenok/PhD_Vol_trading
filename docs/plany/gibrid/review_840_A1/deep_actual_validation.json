@@ -1,0 +1,242 @@
+{
+  "additional_quality_candidates": 0,
+  "all55_output_hashes_verified": true,
+  "blocks": [
+    {
+      "key": "T2019_2015Q1_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q1_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q1_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q2_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q2_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q2_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q3_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q3_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q3_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q4_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q4_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2015Q4_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q1_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q1_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q1_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q2_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q2_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q2_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q3_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q3_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q3_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q4_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q4_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2016Q4_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q1_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q1_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q1_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q2_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q2_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q2_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q3_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q3_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q3_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q4_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q4_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2017Q4_5",
+      "passed": true
+    },
+    {
+      "key": "T2019_2018_1",
+      "passed": true
+    },
+    {
+      "key": "T2019_2018_22",
+      "passed": true
+    },
+    {
+      "key": "T2019_2018_5",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q1_1",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q1_22",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q1_5",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q2_1",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q2_22",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q2_5",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q3_1",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q3_22",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q3_5",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q4_1",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q4_22",
+      "passed": true
+    },
+    {
+      "key": "full_2015Q4_5",
+      "passed": true
+    },
+    {
+      "key": "full_2016_1",
+      "passed": true
+    },
+    {
+      "key": "full_2016_22",
+      "passed": true
+    },
+    {
+      "key": "full_2016_5",
+      "passed": true
+    }
+  ],
+  "concentration": true,
+  "contrasts": [
+    "SH",
+    "SK",
+    "CLJ"
+  ],
+  "exact_released_DEV_Y_and_HEAD_read": true,
+  "files": 54,
+  "final_admission": false,
+  "final_reads": 0,
+  "independent_stationary_mixing_components": true,
+  "new_forecasts": 0,
+  "new_model_fits": 0,
+  "no_cross_h_pooled_loss": true,
+  "origin_target_profiles_scale": true,
+  "passed": true,
+  "raw_source_reads": 0,
+  "receipt_sha256": "81c89c54d2440f9e65b7c8e8431e20db7ca0d0ad06e97683a4268c01eb059301",
+  "source_model_admission": false,
+  "target_episode_records": 76032
+}

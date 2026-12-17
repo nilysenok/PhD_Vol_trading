@@ -1,0 +1,45 @@
+{
+  "all3_target_identities": 18918,
+  "all6_outer_mechanisms_independently_reduced": true,
+  "compact_manifest_sha256": "708bb1232a9421a23971e8dd6a47db4120b7ab5ad45b7008bf04abb6bdadbf51",
+  "compact_outputs_verified": 5,
+  "concentration_rows": 162,
+  "description_claims": {
+    "1": {
+      "C_LJ_delta": 0.0055473069846466916,
+      "C_LJ_profile": 0.00126059305296416,
+      "C_LJ_scale": 0.004286713931682526,
+      "SH_best_origin": "2018-04-06",
+      "SH_best_target": "2018-04-09",
+      "SH_episode_names": 17
+    },
+    "22": {
+      "C_LJ_delta": 0.020920802564461227,
+      "C_LJ_profile": 0.007152590480606411,
+      "C_LJ_scale": 0.0137682120838548,
+      "SH_best_origin": "2018-03-07",
+      "SH_best_target": "2018-04-09",
+      "SH_episode_names": 17
+    },
+    "5": {
+      "C_LJ_delta": 0.006868815766699821,
+      "C_LJ_profile": 0.0029985448854422106,
+      "C_LJ_scale": 0.003870270881257617,
+      "SH_best_origin": "2018-04-02",
+      "SH_best_target": "2018-04-09",
+      "SH_episode_names": 17
+    }
+  },
+  "final_reads": 0,
+  "horizon_members": 68382,
+  "independent_deep_validation_sha256": "36cb54509bcca55c28cde74cb46666eec854aadfa2b3fad60c8c3be00b7a91f5",
+  "name_rows": 2754,
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "passed": true,
+  "receipt_sha256": "81c89c54d2440f9e65b7c8e8431e20db7ca0d0ad06e97683a4268c01eb059301",
+  "scope": "POST_RELEASE_FIXED_DEEP_COMPACT_DESCRIPTION_AUDIT",
+  "source_raw_reads": 0,
+  "transfer_rows": 324,
+  "unique_branch_name_target": 25344
+}

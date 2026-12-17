@@ -4,8 +4,8 @@
 
 Профильные проверки objective/rank/joins/solver/forecasts/quality и fixed deep
 проведены отдельно; actual QUALITY независимый PASS подтверждает отрицательный
-допуск0/6, а не достижение целей. Deep independent actual verification ещё
-в работе. Primary stable deep complete54, исходный STOP/partial сохранён.
+допуск0/6, а не достижение целей. Deep independent actual verification завершена PASS54; compact/ANALIZ
+claims независимо подтверждены. Primary stable deep complete54, исходный STOP/partial сохранён.
 Production DEV independent54/216/308040 bitwisePASS, clock/teacherPASS;
 это отдельная инженерная проверка, без утверждения о качестве гибрида.
 

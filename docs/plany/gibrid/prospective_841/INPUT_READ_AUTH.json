@@ -1,0 +1,22 @@
+{
+  "scope": "OPTIONS841_DEV_INPUT_ONLY",
+  "input_read_allowed": false,
+  "source_log_features_allowed": false,
+  "past_native_features_allowed": false,
+  "current_Y_allowed": false,
+  "head_fit_allowed": false,
+  "quality_allowed": false,
+  "significance_allowed": false,
+  "final_allowed": false,
+  "test2019_allowed": false,
+  "OOS_allowed": false,
+  "closed_retrain_allowed": false,
+  "endpoints": ["2016-12-31", "2018-12-31"],
+  "source_availability": "CBOE_CANONICAL_DATED_CLOSE_REPLAY_V1",
+  "raw_availability": "DATED_AS_STORED_CONDITIONAL_REPLAY",
+  "source_code_lock_sha256": null,
+  "numerical_freeze_sha256": null,
+  "lineage_identity_sha256": null,
+  "source_api_grant_sha256": null,
+  "independent_actual_review": null
+}
