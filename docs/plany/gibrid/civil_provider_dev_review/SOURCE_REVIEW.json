@@ -1,0 +1,29 @@
+{
+  "scope": "CIVIL_OWN_LJ_DEV_PARITY_ONLY",
+  "source_code_review_passed": true,
+  "read_allowed": false,
+  "source_code_lock_sha256": "cb0a4049353dba3bdf6a1ccd960f6da3bcbd4d02b622e3d073dfa1fe9a431750",
+  "authorization_sha256": "b2ced1ce6e00144d381dba2aa5c6d5c6ccbf805de06dc849ef4ca2c4ad635459",
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "source_model_admission": false,
+  "final_admission": false,
+  "historical_values_read": 0,
+  "actual_model_imports": 0,
+  "code_sha256": {
+    "docs/plany/gibrid/civil_provider_dev/PASPORT.md": "2e45efafc63f5fe6a86506273ca6ce3a8840a42d82e81d31abf2d6b05d82445c",
+    "docs/plany/gibrid/civil_provider_dev/PLAN.md": "82548d15d0a5fc69bc7cc7c21817818c944647171d408444fcdad1d3f9f3e243",
+    "docs/plany/gibrid/civil_provider_dev/adapter.py": "e80fd4076c633c2a33cc728b61d0a6c3c8592ed50c19aeb51136068a76e0f1e1",
+    "docs/plany/gibrid/civil_provider_dev/guard.py": "3a2a7cb80021db84d39296eb95fd29192a8c50e71a78158d79d6e7c054e74f2e",
+    "docs/plany/gibrid/civil_provider_dev/run.py": "8a7a3349a669695c93bd7b87212732e4e1a7407cf4f2713304e8fbbbfcca039e",
+    "docs/plany/gibrid/civil_provider_dev/seal.py": "e41e642e54bf4d75feee55eef12ac477bfae4d4bd1e5814eb23ca92deb05baee",
+    "docs/plany/gibrid/civil_provider_dev/self_test.py": "e4c809d329535fbbf69894484f33de521deb57698aa9729a006b05378cff481a",
+    "docs/plany/gibrid/civil_provider_dev/validate.py": "9da1f063e2b414eec535a31bcec72ad15a649a269c09b46da19fd4fcd1c7d5c2"
+  },
+  "guard_pure_passed": true,
+  "positive_mock_passed": true,
+  "validator_bounds_passed": true
+}

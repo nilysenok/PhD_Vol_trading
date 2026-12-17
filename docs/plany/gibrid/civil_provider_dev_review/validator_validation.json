@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "separate_abs_relative": true,
+  "generic_native_key_mismatch_STOP": true,
+  "historical_values_read": 0
+}

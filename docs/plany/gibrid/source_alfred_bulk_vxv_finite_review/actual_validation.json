@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "actual_source_only": true,
+  "reference_windows": [
+    {
+      "vintage": "2014-06-07",
+      "full_window": [
+        "2014-05-17",
+        "2014-06-07"
+      ],
+      "finite_dates": 13,
+      "bulk_raw_rows": 15,
+      "solo_raw_rows": 14,
+      "projection_status": "KNOWN_FINITE",
+      "observation_date": "2014-06-05",
+      "age_at_vintage_days": 2
+    },
+    {
+      "vintage": "2018-01-03",
+      "full_window": [
+        "2017-12-13",
+        "2018-01-03"
+      ],
+      "finite_dates": 14,
+      "bulk_raw_rows": 16,
+      "solo_raw_rows": 16,
+      "projection_status": "KNOWN_FINITE",
+      "observation_date": "2018-01-03",
+      "age_at_vintage_days": 0
+    }
+  ],
+  "raw_missing_trace": [
+    {
+      "vintage": "2014-06-07",
+      "observation_date": "2014-05-26",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    },
+    {
+      "vintage": "2014-06-07",
+      "observation_date": "2014-06-06",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "ABSENT_ROW"
+      },
+      "raw_status_equal": false
+    },
+    {
+      "vintage": "2018-01-03",
+      "observation_date": "2017-12-25",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    },
+    {
+      "vintage": "2018-01-03",
+      "observation_date": "2018-01-01",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    }
+  ],
+  "independent_Decimal_calls": 54,
+  "primary_Decimal_calls": 108,
+  "exact_finite_maps_equal": true,
+  "selected_states_equal": true,
+  "full_reference_windows": true,
+  "original_strict_FALSE_preserved": true,
+  "original_strict_sha256": "8f864f7e94bc7c05473a54f7419f0215083797ff5b8ac6e41032c569d656ae84",
+  "primary_result_sha256": "7495ef905b6726eb835534ee629e2ed4401d73723117afb2311ad5cda379a83a",
+  "ZIP_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+  "code_digest": "73f7c434c0a5c38e69d1ba1ae4eb6a2f17b8eabbe48ccfcc1db1cd7a0e7dfe82",
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_requests": 0,
+  "RussianY_or_forecast_reads": 0,
+  "outside_reference_numeric_values_parsed": false
+}

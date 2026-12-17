@@ -1,0 +1,14 @@
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/SYNTHETIC_REPORT.json
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/admission.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/contract.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/runner.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite/synthetic.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/REVIEW.md
+docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/check.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/guards.py
+docs/plany/gibrid/source_alfred_bulk_vxv_finite_review/validation.json
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/resume_metadata.json
+docs/plany/gibrid/source_alfred_bulk_vxv_resume_review/metadata_check.py
+docs/plany/gibrid/source_alfred_bulk_vxv_resume_review/metadata_validation.json

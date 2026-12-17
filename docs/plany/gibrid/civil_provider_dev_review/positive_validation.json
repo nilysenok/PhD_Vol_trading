@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "positive_closes": 4,
+  "nextfit_checks": 4,
+  "rows": 3805,
+  "partial_name": true,
+  "actual_source_imports": 0,
+  "historical_values_read": 0
+}

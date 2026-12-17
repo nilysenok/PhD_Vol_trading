@@ -1,0 +1,32 @@
+{
+  "actual_dev_reads": 0,
+  "code_lock_check": {
+    "command": "python3 docs/plany/gibrid/civil_provider_dev/seal.py --check",
+    "passed": true
+  },
+  "final_reads": 0,
+  "historical_values_read": 0,
+  "new_model_fits": 0,
+  "preflight": {
+    "exit_code": 1,
+    "expected_stop": true,
+    "reason": "STOP_CIVIL_DEV_READ_NOT_AUTHORIZED"
+  },
+  "qualified_candidate_changed": false,
+  "scope": "CODE_AND_PURE_MOCKS_ONLY",
+  "self_test": {
+    "command": "python3 -W error docs/plany/gibrid/civil_provider_dev/run.py --self-test",
+    "generic_native_key_audit": true,
+    "nonempty_bank": true,
+    "partial_personal_origin": true,
+    "passed": true,
+    "positive_warm_teachers": true,
+    "project_model_source_imports": 0,
+    "quarter_close_before_model": true,
+    "separate_forecast_tolerance": true,
+    "synthetic_civil_days": 731,
+    "synthetic_keys": 15
+  },
+  "source_code_lock_sha256": "cb0a4049353dba3bdf6a1ccd960f6da3bcbd4d02b622e3d073dfa1fe9a431750",
+  "static_review_pending": true
+}

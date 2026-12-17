@@ -1,0 +1,10 @@
+{
+  "scope": "CIVIL_OWN_LJ_DEV_PARITY_ONLY",
+  "read_allowed": false,
+  "endpoints": ["2016-12-31", "2018-12-31"],
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "metrics_allowed": false,
+  "final_panels_allowed": false,
+  "oracle_as_input_allowed": false,
+  "independent_verdict": "docs/plany/gibrid/civil_provider_dev/SOURCE_REVIEW.json"
+}

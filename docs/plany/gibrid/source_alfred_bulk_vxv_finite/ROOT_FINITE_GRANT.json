@@ -1,0 +1,13 @@
+{
+  "scope": "VXVCLS_FINITE_STATE_EQUIVALENCE_OFFLINE_ONLY",
+  "offline_numeric_certificate_admission": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "73f7c434c0a5c38e69d1ba1ae4eb6a2f17b8eabbe48ccfcc1db1cd7a0e7dfe82",
+  "zip_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+  "reference_bindings_sha256": "9f2d4ba6fd9eeb5f2fc7af2406d2351fbea346c7b2d61cdc9d987986903cc891",
+  "metadata_sha256": "9a4312bee3069b4f7fa5de3ab78710940ad1858597c753190bae6cf3055adb68",
+  "metadata_review_sha256": "4d8a0ecfd36e00f7cf2da3ece8c7d49db9f802623ef5dc15618f106ef00b6a0e",
+  "finite_review_sha256": "67b5cd1b2bec220c2cdeea3f25eba20a3d47153cb5049a42ab5cc2db467645dc",
+  "root_commit": "b04d568490df3211e3e9922262045a369760e68b"
+}

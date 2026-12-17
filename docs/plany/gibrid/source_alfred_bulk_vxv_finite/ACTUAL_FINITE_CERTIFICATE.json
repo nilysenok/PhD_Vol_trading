@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "certificate": "FINITE_STATE_EQUIVALENCE_LAST_KNOWN_FINITE_21D",
+  "strict_grid_parity": false,
+  "raw_statuses_equated": false,
+  "exact_finite_date_sets": true,
+  "exact_decimal_values": true,
+  "full_reference_windows": true,
+  "future_cells_missing_tokens": true,
+  "selected_state_api_equal": true,
+  "reference_windows": [
+    {
+      "vintage": "2014-06-07",
+      "full_window": [
+        "2014-05-17",
+        "2014-06-07"
+      ],
+      "finite_dates": 13,
+      "bulk_raw_rows": 15,
+      "solo_raw_rows": 14,
+      "projection_status": "KNOWN_FINITE",
+      "observation_date": "2014-06-05",
+      "age_at_vintage_days": 2
+    },
+    {
+      "vintage": "2018-01-03",
+      "full_window": [
+        "2017-12-13",
+        "2018-01-03"
+      ],
+      "finite_dates": 14,
+      "bulk_raw_rows": 16,
+      "solo_raw_rows": 16,
+      "projection_status": "KNOWN_FINITE",
+      "observation_date": "2018-01-03",
+      "age_at_vintage_days": 0
+    }
+  ],
+  "raw_missing_trace": [
+    {
+      "vintage": "2014-06-07",
+      "observation_date": "2014-05-26",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    },
+    {
+      "vintage": "2014-06-07",
+      "observation_date": "2014-06-06",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "ABSENT_ROW"
+      },
+      "raw_status_equal": false
+    },
+    {
+      "vintage": "2018-01-03",
+      "observation_date": "2017-12-25",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    },
+    {
+      "vintage": "2018-01-03",
+      "observation_date": "2018-01-01",
+      "bulk": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "solo": {
+        "status": "CELL_MISSING_TOKEN",
+        "raw_token": ""
+      },
+      "raw_status_equal": true
+    }
+  ],
+  "outside_reference_numeric_cells_parsed": false,
+  "fill_performed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "scope": "VXVCLS_FINITE_STATE_EQUIVALENCE_OFFLINE_ONLY",
+  "series": "VXVCLS",
+  "vintages": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "bulk_window": [
+    "2014-05-17",
+    "2018-01-03"
+  ],
+  "code_digest": "73f7c434c0a5c38e69d1ba1ae4eb6a2f17b8eabbe48ccfcc1db1cd7a0e7dfe82",
+  "zip_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+  "reference_bindings_sha256": "9f2d4ba6fd9eeb5f2fc7af2406d2351fbea346c7b2d61cdc9d987986903cc891",
+  "numeric_decimal_calls": 108,
+  "network_requests": 0,
+  "russian_target_reads": 0,
+  "forecast_value_reads": 0,
+  "quote_transforms": 0,
+  "audit_only": true
+}

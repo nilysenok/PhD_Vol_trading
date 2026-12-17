@@ -1,0 +1,12 @@
+{
+  "scope": "CIVIL_OWN_LJ_DEV_PARITY_ONLY",
+  "source_code_review_passed": false,
+  "read_allowed": false,
+  "source_code_lock_sha256": null,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "authorization_sha256": null
+}
