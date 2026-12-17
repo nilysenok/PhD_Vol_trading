@@ -148,3 +148,11 @@ Primary toy и независимый fake authorized-flow PASS: future2019 NaN/
 Ни настоящие Parquet/NPZ, ни численные значения этим review не открывались; нет metric/producer вызовов. Это CURRENT_BYTES_ONLY identity purpose, не историческая signature или quality-допуск.
 Общий LATE conditional benchmark не означает H15209. Backend page/decompression isolation не заявлена; интерфейс выдаёт только разрешённую проекцию2018.
 Проверенные SHA256: h152_values2018.py=155ba5dedef6643bdb54ab359267f42bf07b4796c7bf5d550ae987fcf0480e23; h152_values2018_toy.py=d6568a7c65e99ed0608661ca79d3616c6e67f57d5ee0cf1c2d6aa2dc8b65ecfd; H152_VALUE_READ_PLAN.md=f9805d22822bf6a1fcadc47158196f62698691345b3c123c9133172929483c23.
+
+## H152 descriptive2018: static/pure ACK
+
+Формулы PASS: независимые NumPy sums на invented unequal-n подтверждают scalar QLIKE, equal17M17, per51 и явно pooled RMSE/MAE, три несуммируемых hindsight oracle classes. Строки не фильтруются по ошибке; исходный valid grid неизменен.
+Fake full-flow PASS: defaultdeny, все5 SHA до numerical CSV parsing, exposure+flush до каждого из3 metrics, exclusive/nooverwrite и receipt3/51. Найденные4 ResourceWarnings устранены двумя with-чтениями; независимый повтор -Werror без warnings, формулы/пороги неизменны.
+Actual values/metrics reviewer не читал. CURRENT archive full2018 не T2019-validation/09MSK; historical accepted signature не подтверждена. Нельзя выбирать A hyperparameters/families по этому full-result; formal admission/progress false.
+Учёт: 3 новых descriptive baseline evaluations, candidate procedures0, counter228542→228545 только через receipt; старые841 receipts неизменны. Готово для root commit/одного actual run, не нового source/fit purpose.
+Проверенные SHA256: h152_descriptive_math.py=064eeafc3c22d33a26eb5b2a7a5e5f6623e6c4f1dc633ee17fe54f2a6e954352; h152_descriptive2018.py=62c9ef3e8b3497cad370b0211c4cbc608e78c35fe82bad41f29084a6edaceb7c; h152_descriptive_toy.py=1fa7360b7d05baaccb01a7f8a83587f3a54b9ec238c941e7a71e5e05e9e0cdc0; H152_DESCRIPTIVE_PLAN.md=3e61b597a059aa62f12ff3228d8586935ccf49021d83f54aafd0b9406a14d403.

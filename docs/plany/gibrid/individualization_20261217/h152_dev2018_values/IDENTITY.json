@@ -1,0 +1,108 @@
+{
+  "columns": [
+    "ticker",
+    "date",
+    "tp",
+    "H152_P22",
+    "rv"
+  ],
+  "forecast_issue_clock_equality": false,
+  "h152_source_sha256": {
+    "1": "cb7bafa0bb54a07bb4eeefe708d4847307b0cec92e6c947eb4336491acb7f0c7",
+    "5": "51885a966784ddca64f35bec6bbae99ce42056ae697621c7603ea81e7bc35cc2",
+    "22": "41cfdd0b8548cea381d5da05a43b4fa67114a0e0640c1ab5eadbacde82074370"
+  },
+  "historical_accepted_signature": "CURRENT_BYTES_ONLY",
+  "lineage_sha256": "e955d5273c6883a879b110570f361b0e072843164965578e8fd2fdd66b305938",
+  "metadata_sha256": "dc9661063d210e8356c83050ac6396815e78a3d17cea9a4f05c6a0ede50e306e",
+  "metrics": false,
+  "native_source_sha256": {
+    "1": "d679d6df291b91ed244d29ce9045c18dbad360f079b063576779e19035f4da17",
+    "5": "9c71a4c90fdc7cde934d905cae15c3e7affd077163597c94bb981f1c2a3f7320",
+    "22": "f8be7e0cc8fe862f7b765d219d320d210ad3cf920ce3a2bdafbe66cee9136893"
+  },
+  "passed": true,
+  "physical_byte_isolation_claim": false,
+  "records": {
+    "1": {
+      "counts": {
+        "AFLT": 253,
+        "ALRS": 253,
+        "HYDR": 253,
+        "IRAO": 253,
+        "LKOH": 253,
+        "LSRG": 253,
+        "MGNT": 253,
+        "MOEX": 253,
+        "MTLR": 253,
+        "MTSS": 253,
+        "NVTK": 253,
+        "OGKB": 253,
+        "PHOR": 253,
+        "RTKM": 253,
+        "SBER": 253,
+        "TATN": 253,
+        "VTBR": 253
+      },
+      "key_sha256": "a2bcc7a7d024e40eb79b15ce11a43ec667e2746753364f8d5d85ee3b68b0dff0",
+      "no_rescaling": true,
+      "rows": 4301,
+      "rv_Y_exact_identity": true,
+      "target_identity": true
+    },
+    "22": {
+      "counts": {
+        "AFLT": 232,
+        "ALRS": 232,
+        "HYDR": 232,
+        "IRAO": 232,
+        "LKOH": 232,
+        "LSRG": 232,
+        "MGNT": 232,
+        "MOEX": 232,
+        "MTLR": 232,
+        "MTSS": 232,
+        "NVTK": 232,
+        "OGKB": 232,
+        "PHOR": 232,
+        "RTKM": 232,
+        "SBER": 232,
+        "TATN": 232,
+        "VTBR": 232
+      },
+      "key_sha256": "3794122c00ee7737c6d0a5d4eb40315e42bc36ffbe62246e74d945ef6f6f8530",
+      "no_rescaling": true,
+      "rows": 3944,
+      "rv_Y_exact_identity": true,
+      "target_identity": true
+    },
+    "5": {
+      "counts": {
+        "AFLT": 249,
+        "ALRS": 249,
+        "HYDR": 249,
+        "IRAO": 249,
+        "LKOH": 249,
+        "LSRG": 249,
+        "MGNT": 249,
+        "MOEX": 249,
+        "MTLR": 249,
+        "MTSS": 249,
+        "NVTK": 249,
+        "OGKB": 249,
+        "PHOR": 249,
+        "RTKM": 249,
+        "SBER": 249,
+        "TATN": 249,
+        "VTBR": 249
+      },
+      "key_sha256": "b827fba9551bd2c00622e159773736a25a1d4d631cf81ae9fc3ede7ef6fe20f9",
+      "no_rescaling": true,
+      "rows": 4233,
+      "rv_Y_exact_identity": true,
+      "target_identity": true
+    }
+  },
+  "scope": "H152_DEV2018_VALUES_IDENTITY_ONLY",
+  "unit": "same raw daily return-squared RV as released nativeY"
+}

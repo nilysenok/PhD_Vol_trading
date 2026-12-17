@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "ticker",
+    "date",
+    "tp",
+    "H152_P22",
+    "rv"
+  ],
+  "forecast_issue_clock_equality": false,
+  "historical_accepted_signature": "CURRENT_BYTES_ONLY",
+  "metrics": false,
+  "physical_byte_isolation_claim": false,
+  "scope": "H152_DEV2018_VALUES_IDENTITY_ONLY"
+}
