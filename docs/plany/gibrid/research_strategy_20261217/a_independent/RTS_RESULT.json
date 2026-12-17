@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "SYNTHETIC_RTS_FISHER_SAME_OBJECTIVE_ONLY",
+  "direct_mvn_coordinates": 469,
+  "direct_mvn_gradient_max_abs": 3.4139358007223564e-15,
+  "long_days": 1000,
+  "long_forward_rts_gradient_max_abs": 5.684341886080801e-13,
+  "j_atol_rtol": 2e-11,
+  "gradient_atol_rtol": 2e-09,
+  "filtered_state_atol_rtol": 2e-11,
+  "actual_reads": 0,
+  "optimizer_runs": 0,
+  "prior_gradient_result_sha256": "512e89189fd35aa7af3fd0e60c8557a34b594e714146f8ba2d3f4454c9dbaff4",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/rts_check.py": "f9a37aeaa4b492a96fc07fed4f984021b9212de73a0db9af9b46250bb068f8cf",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/rts_filter.py": "08b24873c579d05877bffe97b8ccc4ab064917a14b210e1a78c9966a02e5b2bb",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/rts_gradient.py": "171511bb3aa521b0c750e6847ccfe478fadd9b0143d05315500ed19c331012f1",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/rts_synthetic.py": "ce1a762170147710281d970ecd006152611fb351058b8bc77355b9b219c44efe"
+  }
+}

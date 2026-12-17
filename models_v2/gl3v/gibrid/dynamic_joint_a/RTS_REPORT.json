@@ -1,0 +1,37 @@
+{
+  "code_digest": "5eb783722a3198f81754c432318a0687b5db0105dc450b6700c8a8c486c0daee",
+  "fixed_six_core_PY_unchanged": true,
+  "forward_four_PY_unchanged": true,
+  "historical_fit_runs": 0,
+  "independent_coordinates": 469,
+  "independent_result": "docs/plany/gibrid/research_strategy_20261217/a_independent/RTS_RESULT.json",
+  "independent_result_sha256": "4aaa88597c862b636e5dff716f30b7bf24b592ea688bcbb92f2c147183a622ad",
+  "maxabs_long1000_forward_gradient_difference": 5.684e-13,
+  "maxabs_stacked_gradient_difference": 3.414e-15,
+  "optimizer_runs": 0,
+  "passed": true,
+  "primary_command": "python3 -W error -m models_v2.gl3v.gibrid.dynamic_joint_a.rts_synthetic --profile",
+  "random_target_tail_validated": false,
+  "returned_state": "FINAL_FILTER_NOT_SMOOTHER",
+  "scope": "SYNTHETIC_RTS_FISHER_COMPUTATIONAL_EQUIVALENCE_ONLY",
+  "single_local_toy_profile_seconds": {
+    "1000days": {
+      "fisher": 0.163975541,
+      "forward": 6.657477292
+    },
+    "100days": {
+      "fisher": 0.01587375,
+      "forward": 0.660144416
+    }
+  },
+  "smoother_scope": "PAST_FIT_LIKELIHOOD_ONLY",
+  "source_adapter_validated": false,
+  "source_model_admission": false,
+  "source_reads": 0,
+  "source_sha256": {
+    "rts_filter.py": "08b24873c579d05877bffe97b8ccc4ab064917a14b210e1a78c9966a02e5b2bb",
+    "rts_gradient.py": "171511bb3aa521b0c750e6847ccfe478fadd9b0143d05315500ed19c331012f1",
+    "rts_synthetic.py": "ce1a762170147710281d970ecd006152611fb351058b8bc77355b9b219c44efe"
+  },
+  "timing_is_forecast_gain": false
+}

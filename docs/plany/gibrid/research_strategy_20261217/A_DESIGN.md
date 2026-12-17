@@ -24,12 +24,12 @@ E[r_i,d | x_d]=exp(α_i+H_i x_d).
 Условная RV — наблюдаемый mark, не объявленная истинная latent volatility.
 
 Наблюдается только доступная на receipt подматрица строк H/R.
-В dated benchmark строки одной закрытой даты обрабатываются одним joint
-batch. Если части той же даты реально поступают раздельно, второй update
-нельзя считать независимой marginal R-плотностью: нужен conditional Gaussian
-с Schur covariance R_22−R_21 R_11^−1 R_12 и условным offset/H после первой
-части, либо эквивалентное сохранение same-day noise state. Иначе одна RV
-будет неявно учтена повторно. Поздний update не меняет старую issued запись. Каждая
+В DATED_DAILYBAR_REPLAY все valid names одной past даты обрабатываются
+ОДНИМ chronological joint batch до cut00. Реальный core не требует late/
+out-of-sequence update framework. Неожиданный late/revised physical date
+вне контракта — typed unsupported; issued state не переписывается. Только
+математическая split-consistency использует conditional Schur covariance
+R_22−R_21 R_11^−1 R_12: две независимые marginal R-плотности недопустимы. Каждая
 существующая положительная RV входит в joint innovation likelihood и
 обновление РОВНО ОДИН РАЗ, а не по одному разу за h1/h5/h22. Непришедшие
 записи не заменяются нулём. Плохой mark сохраняет key и typed quality-status;

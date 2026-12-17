@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "names": 1,
+      "constant_days": 111,
+      "deterministic_days": 72,
+      "target_offsets": [
+        [
+          1,
+          15,
+          72
+        ]
+      ]
+    },
+    {
+      "names": 17,
+      "constant_days": 112,
+      "deterministic_days": 72,
+      "target_offsets": [
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          3,
+          7,
+          32
+        ],
+        [
+          1,
+          15,
+          72
+        ]
+      ]
+    }
+  ],
+  "source_reads": 0,
+  "actual_fits": 0,
+  "statement": "synthetic model tail bounds; floating point parity is not directed-rounding certification"
+}

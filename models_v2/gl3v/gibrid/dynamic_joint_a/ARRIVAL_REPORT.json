@@ -1,0 +1,27 @@
+{
+  "NB_reference": true,
+  "actual_fits": 0,
+  "actual_source_reads": 0,
+  "exact_count_enumeration_days": 8,
+  "fixed_horizons": [
+    1,
+    5,
+    22
+  ],
+  "log_tail_underflow_guard": true,
+  "names17": true,
+  "parameter_posterior_integrated": false,
+  "passed": true,
+  "point_mark_not_accumulation": true,
+  "resource_STOP_not_partial": true,
+  "scope": "SYNTHETIC_ONLY_RANDOM_PERSONAL_TARGET",
+  "source_adapter": false,
+  "source_sha256": {
+    "arrival.py": "c5a0089ec56abea14591d8efcbb66bbf6afcfa3485c3b1792af61b194a1a0a30",
+    "arrival_synthetic.py": "8c6de9cbc1e3b5c2098729bb9aa8fd0105b0b4c8b6c0243654536e77aba364c6",
+    "tail.py": "7e732aa55576db58b5821b4d4ca70f995f49f5fa53a4c77147b2f1a39570bc93"
+  },
+  "strict_after_origin": true,
+  "today_key_not_counted": true,
+  "uniform_log_sup_bound": true
+}
