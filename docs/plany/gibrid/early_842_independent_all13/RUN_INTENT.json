@@ -1,0 +1,31 @@
+{
+  "scope": "INDEPENDENT_ALL13_TRAIN_ONLY",
+  "source_start": "2014-06-09",
+  "source_stop_exclusive": "2018-01-01",
+  "workers": 3,
+  "per_cut_seconds": 1800.0,
+  "primary_receipt_sha256": "005dc751711948150059b8f2424e85eff8641d9313f8be621d6beb51a8eb5ae6",
+  "reused_first_result_sha256": "7cf02fd1b16aa9250a556b4ef58126c4e4d3f6182c3b58c6dff9924da01b057c",
+  "first_parity_sha256": "bba8ed4780b15794e0238f9d899239b5055b2cf2f524d8651448b94c714c4aa1",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/reference.py": "6bd92d53f4ecba2c15c4df043d47074ef09a7a614b1bfef71c2872df00b5e961",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/solver_reference.py": "20d357ea20a3360a9f2dad202c928bc689feb44c1eff279e057fa739697964c0",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/gradient_reference.py": "b1c4b377b7dcf64025ea8935a81e64b48c0b4861af5f2fb2646d921ed730022c",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_ad.py": "44012e87f9b058c83cecccbd430e98ce9721bef9664251670d18217f264f947d",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_filter.py": "68df575d83a7a183c9def8821acb6ba66c9eb73e8d59e65819d982fbf79c9d7e",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_source.py": "612574b9e8a2057a9596712cf62117fec466c5682d40ff28709442e877ff4709",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_solver.py": "967bfd09551069a38623ef5169f1a7a02ca9d2a0e7dd2bbe77bd8a3e8378d577",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_refine.py": "37e5dce8c48d7146b8d6e1ca45b577d1a17e97f71133c2b2a17f299e106cfda4",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_delta.py": "ab9ca11a837afc1629552ad2ccf260604cc32ccd035ba8214cf469e7fb689dd6",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_predict.py": "138e98204add898e3c60a450217830f2789491cdc0269335e2c0d0c5b06dc147",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_complex.py": "371f5812ac6dbdf792a97629be7796bd1014346d03e9056aeb7924c54e669957",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_audit.py": "5a0036c86638cef12d75f55864e4a2ee8074965262942b52b26ef8df33367a9a",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_firstcut.py": "5f80449bbdfbfbe85997257396abe0a3dc0a8c95d780bbee05bc7f4406210f83",
+    "docs/plany/gibrid/prospective_842/CONFIG842_CENTERED1.json": "404422165346be6826b166768dbcd10f1c7e04445069ea68a3ba75dd91218d07",
+    "docs/plany/gibrid/prospective_842/NUMERICAL_CARD.md": "92c3d26e6473294756e152008d3a1535cfe61979a1cd2513c75dfce4d11759f9",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts.py": "0ae1e4868a1153a15cfdf9d14e59d92e61b1aff6c9ac4f68a419611ef29ed552",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_expand_source.py": "98aae484fc0c0355b2116d9c848f4164229d109c34f564f8460e7575d475a022",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish.py": "9f3d304675b8f6958ad78075d8bc7248c731cf568c73831c246657469e10d256",
+    "docs/plany/gibrid/prospective_842/CONFIG842_POLISH1.json": "b68a53f318ff43ad3d1c41f470569dd2e94230420c3a77e0f5f53a1a9338cd54"
+  }
+}
