@@ -1,0 +1,19 @@
+{
+  "scope": "DEV2016_2018_HISTORICAL_SELECTED_FIT_ONLY",
+  "root_authorization": "after complete54 and frozen primary48cac3826",
+  "session": 58383,
+  "recorded_utc": "2026-12-17T00:09:12.145198+00:00",
+  "source_bytes_unchanged_since_replay_start": true,
+  "currentY": false,
+  "quality": false,
+  "replay_files": {
+    "docs/plany/gibrid/review_839/fit_verify.py": "8d77021badaefbdd7e31b91310f1ec1928fa152817e438ce393ef993af5b46a3",
+    "docs/plany/gibrid/review_839/model.py": "25f4b0d1ab66127b82c6e926821177e58ab4511cfb095b7144f6894d61c75c6f",
+    "docs/plany/gibrid/review_839/precision.py": "32238b67d5227f2ae9860d04d38a2c014f5d815a360302be00703e645b661974"
+  },
+  "prepared_quality_file": {
+    "file": "docs/plany/gibrid/review_839/quality.py",
+    "sha256": "ead425c10c9e7f64018b34ff391278fdb31ef3ab6fe09d85e26d56875bad08fd",
+    "executed": false
+  }
+}
