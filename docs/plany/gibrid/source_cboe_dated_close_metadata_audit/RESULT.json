@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "actual_metadata_only": true,
+  "requests": 2,
+  "observed_body_bytes": 697244,
+  "series": [
+    {
+      "series": "VIX",
+      "body_sha256": "b562a62eac4b495fc226e14267767f17cf675e7d1c7a8937ad5eb7ca66760930",
+      "bytes": 475981,
+      "DEV_rows": 1258,
+      "DEV_first": "2014-01-02",
+      "DEV_last": "2018-12-31",
+      "DEV_dates_sha256": "b6e7625e6b703252ebab677b2823dfb3098d5ac1b48092142f71c4dd5e957cbd",
+      "metadata_record_sha256": "816104b80e93fce540a551dd7b0534047c321098b483f0866e1c8dedc5b0d3f4",
+      "protected_tail_sha256": "0205d5b3e3e0a9c16a26a9edc4bfd80a9e357792c91e751b4db1064307fa8bf8"
+    },
+    {
+      "series": "VIX3M",
+      "body_sha256": "f0f4d2a86683840e5d789350224598b9c41f27c018e915952278d4f8cecec715",
+      "bytes": 221263,
+      "DEV_rows": 1258,
+      "DEV_first": "2014-01-02",
+      "DEV_last": "2018-12-31",
+      "DEV_dates_sha256": "b6e7625e6b703252ebab677b2823dfb3098d5ac1b48092142f71c4dd5e957cbd",
+      "metadata_record_sha256": "5608f13b19aa230531a03e06c84909483a511bcbbe58055f3a6d1f2de640ae51",
+      "protected_tail_sha256": "d395600a2a30ca7733777dba9b7a182a925510152a75982302f56bb54867f782"
+    }
+  ],
+  "price_columns_decoded": false,
+  "source_value_conversions": 0,
+  "later_numerical_fields_opaque": true,
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "ALFRED_failed_gates_unchanged": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_calls": 0,
+  "run_result_sha256": "a4d49cb408be54987a303f91c305afd9298fdff9a59b19e8e7b6b81eac6eaeea"
+}

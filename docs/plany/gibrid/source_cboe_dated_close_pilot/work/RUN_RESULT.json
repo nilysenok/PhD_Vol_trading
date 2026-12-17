@@ -1,0 +1,15 @@
+{
+  "ALFRED_failed_gates_unchanged": true,
+  "accepted": 2,
+  "canonical_EOD_may_revise": true,
+  "first_print_certified": false,
+  "full_static_artifacts_private": true,
+  "later_numerical_fields_opaque": true,
+  "metadata_complete": true,
+  "observed_body_bytes": 697244,
+  "predictor_admission": false,
+  "price_columns_decoded": false,
+  "requests": 2,
+  "source_model_admission": false,
+  "source_value_conversions": 0
+}
