@@ -5,7 +5,8 @@ Concept design до code/HP/data/fit. DYN842 остаётся ОДНИМ нов�
 private hierarchy/competence/robust shrink наследует H152, EWA/FEEDBACK618,
 BAND589/SHRINK784 и не объявляется новой. Новое содержание bank — совместный
 temporal expert DYN842, если его источник/алгоритм/численная реализация допущены.
-Новых экспертов, grid, actual candidate или source purpose записка не создаёт.
+Новых source purposes/grid/actual quality записка не создаёт. Ниже заранее
+добавлена ОДНА own error-calibration action как reuse, не новая architecture.
 
 ## Объект выбора и одинаковая задача
 
@@ -49,6 +50,13 @@ quality/known flags и допустимую compatibility group историче
 выданное число/состояние. Кодовая/source смена не получает старую competence
 автоматически; несовместимая версия cold до отдельно разрешённой истории.
 
+**Bank-критерий фиксируется ДО первой DYN842 quality.** DYN842 source/clock,
+математическая/численная корректность и delivered fixed-theta outputs обязательны;
+failed optimizer/source/technical STOP не eligible. Но standalone predictive
+all24/all6 verdict НЕ является фильтром bank-entry и НЕ feature controller.
+Это не меняет DYN842 numerical card/его standalone verdict: новый hybrid
+отдельно обязан пройти прежние цели. No posthoc waiver after DYN quality.
+Если этот критерий не принят до её вскрытия, он не применяется ретроспективно.
 Technical/source qualification отличается от standalone aggregate victory.
 Эксперт, корректный, но не лучший сразу во всех51 задачах, концептуально может
 быть полезен подмножеству; это не объявляет его прежний0/6 положительным.
@@ -122,7 +130,11 @@ C должно быть finite positive либо явно UNAVAILABLE с anchor 
 Оценить одну скалярную задачу
 Q_j,a=min_(0≤w<1) sup_(r∈C_j) {r[exp(−w b_j,a)−1]+w b_j,a+p_j(w)},
 где p_j(w)=λ_j[−log(1−w)−w], λ_j>0 — личная shrink strength из той же
-past hierarchy. Для baseline Q=0,w=0. Выбрать минимальный СТРОГО отрицательный
+past hierarchy. К eligible actions заранее добавляется OWN_ERROR: b_j,error=log rhat_j,
+то есть F_H152*rhat_j с ТЕМ ЖЕ uncertainty shrink/action rule. Это старая
+conditional calibration619/835/BAND, не новый model family/источник.
+Она не вычисляется при cold/invalid C и не требует нового closed read.
+Для baseline Q=0,w=0. Выбрать минимальный СТРОГО отрицательный
 Q; иначе anchor. Точная ничья — anchor, затем фиксированный profile-ID порядок.
 Ни thresholds, λ, uncertainty rule, ни bank не выбираются по внешнему году.
 
@@ -140,9 +152,31 @@ F_hybrid=F_H152^(1−w) F_a^w. Прямые K14/LG profiles позволяют �
 прогнозная опция DYN может расширить достижимое действие, но не обязательно
 улучшает ни одну задачу. Это reuse competence/BAND, а не новая теорема.
 
+## Envelope: ограничение, которое нельзя скрывать словом selector
+
+Без OWN_ERROR output лежит в hull имеющихся expert forecasts. При истинном
+μ оптимальный hull-прогноз clip(μ,min F,max F) оставляет необратимый excess
+μ/f_clip−1+log(f_clip/μ). Если все experts занижают уровень, один selector
+не исправит его. Эти формулы — capacity bound, не вычисленные closed metrics.
+OWN_ERROR допускает выход за hull; shrink оставляет H152 anchor. Его польза
+зависит от переносимости rhat, а не от названия family. При одном и том же
+μ relative competence всех experts определяется μ; profile-choice не является
+экономической идентификацией «лучшего алгоритма». Novel research question —
+даёт ли DYN-информация плюс личный error learner переносимый сигнал,
+а не воспроизведение старого error-wrapper с новыми названиями.
+
 ## Cold, отсутствующий H152 и неизменные цели
 
 Cold controller сохраняет accepted H152, когда он квалифицирован и доступен.
+Known accepted full H152 начинается2017; это не ранняя2016/T-val2018 bridge.
+Допустимое ограничение пула по Г006:716 фиксируется явно: learning map/hyper-
+procedure замораживается на own DEV, но own L_J-feedback НЕ превращается
+в H152-feedback. При появлении accepted H152 relative history пуста: cold
+выдаёт baseline, затем учится лишь по новым matured issued H152 pairs
+под уже frozen rule. Нельзя выбирать rule/hyper/family по2017+ архивным
+winners. Такой warm-start-after-availability причинно определён, но НЕ
+доказывает H152-relative improvement на раннем DEV. Missing archive —
+ограничение свидетельства, а не математический запрет самого controller.
 UNAVAILABLE_H1522016, неподтверждённая T2019-val2018 ветвь и clock mismatch
 не заполняются собственным L_J, не исчезают из request log/denominator и
 не становятся победами hybrid. Допустимая own-component выдача в такой

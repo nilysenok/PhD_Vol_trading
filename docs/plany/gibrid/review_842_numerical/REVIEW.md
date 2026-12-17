@@ -99,3 +99,14 @@ Root-owned actual endpoint проверяется исходным forward backe
 - `run842_fit_centered.py`: `aec4efeea7bab829c76b896630bb6471aa7ad537f7844509fa40d4918306d0fb`.
 - `CONFIG842_CENTERED1.json`: `404422165346be6826b166768dbcd10f1c7e04445069ea68a3ba75dd91218d07`.
 - `pure.py`: `923a948a5c872e6d45168abd5c53d0c04560a44873a1eac87a2b983bd4f3ac18`.
+
+
+## Efficiency correction для следующего actual certificate
+
+Root уточнил: повтор того же production forward сам по себе не даёт
+достаточно новой независимости (он уже проверяет каждый primary endpoint).
+Нового такого checker reviewer не создаёт. Saved theta/J/gradient проверяет
+reserve own AD `a_independent/train_filter.evaluate` на том же qualified
+past prefix перед own TRAIN. Fixed-theta replay явно отличать от независимого
+переобучения; будущая forecast сверка переиспользует own `train_predict`
+и тонкую проверку provenance/clock/projection, без повторного math backend.
