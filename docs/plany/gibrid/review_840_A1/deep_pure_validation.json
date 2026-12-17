@@ -1,0 +1,23 @@
+{
+  "actual_HEAD_reads": 0,
+  "actual_Y_reads": 0,
+  "actual_loss_reads": 0,
+  "actual_source_reads": 0,
+  "code_digest": "8ad17c37c7618036ccf2db5915ece6f6bd1b747e987b4bfb7bacd11f29b2ae10",
+  "code_lock_sha256": "b220d4a46257b4a4c0a827774b56915880e864134ceade3663ada86ce54c4dc0",
+  "final_admission": false,
+  "model_fits": 0,
+  "new_forecasts": 0,
+  "passed": true,
+  "preparation_only": true,
+  "primary_pure_passed": true,
+  "source_model_admission": false,
+  "source_sha256": {
+    "docs/plany/gibrid/deep_840_A1/attribution.py": "fd4f48138ccb097c6aa8008b37fded11aea7347edad7d6f0356d40c4cd86e9fd",
+    "docs/plany/gibrid/deep_840_A1/block.py": "10f47565bccb0eb7cffcb867f34bd9589034b1cecefddd67efba7178b3188224",
+    "docs/plany/gibrid/deep_840_A1/losses.py": "d3c5eb6877e6ee75cc00740977c8d08e5e3d22df0e1dadfc30724fe27fd9f4ce",
+    "docs/plany/gibrid/deep_840_A1/mixing.py": "30af7b64c69857cf97584e4c52585b58c689f3820dd65407f4018f89195f2c3a",
+    "docs/plany/gibrid/deep_840_A1/stationary.py": "5bcd1c5c20d5c48aabbc280470b988cce33673dc764f5dd0242cf89be57b9491",
+    "docs/plany/gibrid/deep_840_A1/synthetic.py": "fe2bd539ea62334c76ed5025ca46b5c57bbf5b6dac967d0a6c2d0cb26e35cec1"
+  }
+}
