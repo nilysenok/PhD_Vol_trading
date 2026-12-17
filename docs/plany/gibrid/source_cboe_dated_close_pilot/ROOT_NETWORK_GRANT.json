@@ -1,0 +1,24 @@
+{
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_METADATA_PILOT_ONLY",
+  "network_collection_authorized": true,
+  "source_numeric_parsing_authorized": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "eafb5ca194d2ccd8531e558e118dbdae04442e4ab10f6b6a0d6789755f4740ee",
+  "review_sha256": "bccd5e91c4d85731aff829e2c2f2d9664fdb7e314b75e7edf644bc32761031ad",
+  "discovery_sha256": "dee90de650162caa95876cedd6a0604fb587ff59fa8f53f8a95884c0b74891f7",
+  "scope_decision_sha256": "8f3b94413254c933742147337b30ed1fa0956660c4d820ad128440f4c8f13a06",
+  "maximum_requests": 2,
+  "body_cap_per_artifact": 1000000,
+  "maximum_observed_body_bytes": 2000002,
+  "workers": 2,
+  "timeout_seconds": 30,
+  "automatic_retry": false,
+  "prefix_start": "2014-01-01",
+  "prefix_end": "2018-12-31",
+  "artifact_urls": {
+    "VIX": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "VIX3M": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
+  },
+  "root_commit": "0eeb3c77b9f3e2a9d4bdba3a420c3d421c214e45"
+}
