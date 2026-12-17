@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "endpoints": {
+    "diagonal": {
+      "original_J": -16547.634989474416,
+      "original_free_gradient_inf": 8.886042934808103e-08,
+      "gradient_max_abs": 3.1752378504279477e-13
+    },
+    "full": {
+      "original_J": -16644.710114618294,
+      "original_free_gradient_inf": 8.344372870450201e-08,
+      "gradient_max_abs": 1.4194201369832626e-13
+    }
+  },
+  "scope": "FIXED_PRIMARY_THETA_ENDPOINT_AUDIT_NOT_TRAIN",
+  "optimizer_initialization_from_saved_primary": false
+}

@@ -1,3 +1,33 @@
+## 2026-12-17 10:22 MSK - independent first TRAIN done; primary still RUNNING
+
+NO interim final, continue to goals. Primary actual PTY13635 remains RUNNING,
+11/13 unique prefixes passed, currently2017Q4 then2018outer. Do not duplicate.
+First independent PTY51617 EXIT0, total91.2s. Raw first-cut artifacts saved in
+early_842_independent_firstcut. Own D/FULL converged, J differences0;
+theta maxdiff3.40e-14/3.207e-11. Own AD audit primary endpoint gradient gaps
+3.18e-13/1.42e-13. This is actual own TRAIN for ONE prefix, not full13 PASS.
+Cut-origin forecast comparison waits primary civil2015Jan1; no newsource read
+needed. Reserve prepares all13 expansion/reusefirst, optional3worker budget;
+NO expansion actual GO yet. Quality counter228545 unchanged; H152 unchanged.
+
+Forecast caller committed6a54cb3d4, requires completed/committed FIT18 receipt
+and13 fit artifacts; root run842_forecast --run --root-source-read once after
+primary completion. Quality/support wrapper and fixed deep adapter frozen
+e15fef420; template authorityfalse/proofsnull. Support target-free may precede
+full TRAIN; QUALITY requires full13 TRAIN +fixedtheta54 proofs +support.
+Counter anchor dc931b2c H152 descriptive RECEIPT.counter_after228545, +1404 only
+on actual26x54 release, no increments on fit/forecast/support/deepfixed.
+Bank entry is prequality technical proof, separate from standalone support and
+all24/all6 verdict; never relabel a failed standalone qualification as PASS.
+
+Per-task prototype committed4eb06cea6 and independent ACK; maps still GIVEN.
+Exact full-peer learned-kernel evaluator only synthetic, quadratic cost remains.
+Architecture prepares explicit finite-rank positive-kernel alternative with
+per(j,donor,feature) sufficient stats, private memory/features/pooling. Equal-task
+mass is new declared statistical choice, not an owner constraint or equivalent
+to old unit-row kernel. No actual learner/source/HP. Review handles math;
+never call this learned51 optimum or mask missing H1522016/T-val2018.
+
 ## 2026-12-17 09:59 MSK - DYN842 CENTERED1 ACTUAL RUNNING
 
 DO NOT send interim final or wait for owner between rounds. Goals unmet,

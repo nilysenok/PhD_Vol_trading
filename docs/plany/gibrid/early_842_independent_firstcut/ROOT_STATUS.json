@@ -1,0 +1,28 @@
+{
+  "status": "FIRST_CUT_TRAIN_COMPLETE_COMPARISON_PENDING",
+  "independent_training_performed": true,
+  "full13_train_passed": false,
+  "fixed_theta_forecast_parity": false,
+  "quality": false,
+  "counter_unchanged": 228545,
+  "primary_path": "docs/plany/gibrid/early_842_fit_centered1/fits/465122d9a46b2f8edc18e233487a57952e6bc4ecc2ac3bbb327474e4dcfa954b.json",
+  "primary_sha256": "7c6c97178f97dc98936cb769f8d630388bd128395b2f126aa96d91b416518a9c",
+  "firstcut_wall_seconds": 91.201,
+  "fixed_primary_endpoint_audit_passed": true,
+  "branches": {
+    "diagonal": {
+      "status": "CONVERGED",
+      "gradient_inf": 8.885556852800125e-08,
+      "iterations": 317,
+      "J_difference": 0.0,
+      "theta_max_difference": 3.397282455352979e-14
+    },
+    "full": {
+      "status": "CONVERGED",
+      "gradient_inf": 7.797243743029592e-08,
+      "iterations": 308,
+      "J_difference": 0.0,
+      "theta_max_difference": 3.20727888691863e-11
+    }
+  }
+}
