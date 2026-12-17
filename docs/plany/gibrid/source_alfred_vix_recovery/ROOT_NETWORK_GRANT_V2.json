@@ -1,0 +1,17 @@
+{
+  "scope": "DENSE_VIX_ASOF_2014_2018_CONTROLLED_RECOVERY_V2",
+  "network_admission": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "original_request_plan_sha256": "cdb7acfae59e6c98c4fb75e80b1fd870051bc3f0e22e522f03da319a75711403",
+  "recovery_plan_sha256": "91633b78257502d61bdc0a5e9ee5536b9cae0d9507dab8204325532ffed404ce",
+  "old_seal_sha256": "a417e61590a60508627e4f8e0f20e8694449eb15d760666f68b42e06a3730131",
+  "original_failure_result_sha256": "befab8611795b45391bad7241c2d8e2f80dc9ea30da3abf0435dbee542b7bd3a",
+  "controlled_retry_key": "VXVCLS_2015-03-02",
+  "max_new_network_attempts": 1933,
+  "max_total_network_attempts": 2303,
+  "code_digest": "1ff301ff26bd3f7d48fb39f6658b36aa4bbf45db8d1c73973e13bbf2834467de",
+  "review_sha256": "41f20176eb4011370e81b8d66b4915b5e398f754c20d24ff98f766f1944870aa",
+  "root_commit": "ef51812363e25edd379c2a9aa138b68e2e7957d8",
+  "authorization": "Ongoing user research instruction; one explicit recovery attempt plus exact untouched schedule. Original error cause remains UNKNOWN; current verified TLS and neighboring HTTP200 documented. No automatic retries or model admission."
+}
