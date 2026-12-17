@@ -1,10 +1,14 @@
 docs/plany/gibrid/review_840_A1_quality/ACTUAL_CHECKER_LOCK.json
 docs/plany/gibrid/review_840_A1_quality/ACTUAL_QUALITY_SOURCE_REVIEW.json
+docs/plany/gibrid/review_840_A1_quality/ACTUAL_REVIEW.md
+docs/plany/gibrid/review_840_A1_quality/ACTUAL_VALIDATION.json
 docs/plany/gibrid/review_840_A1_quality/DEFAULT_QUALITY_READ_AUTH.json
 docs/plany/gibrid/review_840_A1_quality/FIRST_SYNTHETIC_STOP.md
 docs/plany/gibrid/review_840_A1_quality/PREPARATION.json
 docs/plany/gibrid/review_840_A1_quality/REVIEW.md
 docs/plany/gibrid/review_840_A1_quality/actual.py
+docs/plany/gibrid/review_840_A1_quality/actual_attempt0.stderr.log
+docs/plany/gibrid/review_840_A1_quality/actual_attempt0.stdout.log
 docs/plany/gibrid/review_840_A1_quality/actual_inputs.py
 docs/plany/gibrid/review_840_A1_quality/attempt.py
 docs/plany/gibrid/review_840_A1_quality/check.py

@@ -4824,3 +4824,28 @@ statusNone/body0, original reasonUNKNOWN. STOP_ORIGINAL_7.json сохраняе�
 hashes безсекретов. Architecture/reserve готовят отдельное controlled
 continuation, old work/code не меняются. Full source model admissionfalse.
 H152_P22 прежняя, счётчик226166; цели пока открыты. Работа продолжается.
+
+
+## 2026-12-17 06:28 MSK · круг840 A1: независимый QUALITY0/6
+
+Semi-Markov age-dependent physical transition/reward law прошёл process,
+HEAD и actualsupport6/6; это не подтверждает качество. Root QUALITY
+ac371d0c3, frozen code920045c75, immutable outputs e8a12069f, independent
+checker65d8284a7. Все54blocks/20rules/1080ledger и6decisions независимо
+сверены: допуск0/6. Счётчик227246=226166+1080, invalid830 остаётся учтён.
+Независимо проверены3440ticker/month groups и27324daily contrasts;
+t-группы проверены только по conservation, без новогоrawRVread.
+
+На DEV2018 общий C840 хужеLJ наh1/5/22. S840/H840 gain положителен,
+но лишь .00009706/.00002483/.00008993. S840/K840 gain наh1 .00003225,
+наh5/h22 отрицателен −.00003222/−.00005492. Поэтому улучшение2016 не
+переносится; нельзя объявить ни полезность динамического сигнала, ни
+выполнение целей. Никаких новых full2017–25/test2019/OOS/R22/DM просмотров.
+Основная H152_P22 не изменена. Root readonly replay совпал.
+
+Deep fixedpure code8ad17c37… independentlyPASS; exact54 actualIO/review
+готовятся под SAMEQUALITYauth. После freeze разложить stationary/residual,
+profile/scale, linear/convex/cap и targetepisodes безrefit/новых кандидатов.
+Следующий841 — подготовка нового conditionalCBOE SPX30d/3m канала;
+только math/card, не косметическая смена возрастных параметров A1.
+Работа продолжается до результата.

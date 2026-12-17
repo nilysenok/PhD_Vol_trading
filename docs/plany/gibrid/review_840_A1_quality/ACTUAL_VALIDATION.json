@@ -1,0 +1,18 @@
+{
+  "actual_quality_replay": true,
+  "actual_signature_sha256": "eba3560e57256f690f75b13cfbc162d6776b5dabe089d8bba87effa190fef6d6",
+  "admission": 0,
+  "daily_gains_verified": 27324,
+  "decisions": 6,
+  "files": 54,
+  "final": 0,
+  "ledger": 1080,
+  "network": 0,
+  "new_rules": 0,
+  "passed": true,
+  "primary_receipt_sha256": "fb31a5c0c19590105c4793ef5bb713bac9fb3fb815ba84f294429fcdc17e881a",
+  "refits": 0,
+  "scope": "A1_DEV_QUALITY_ONLY",
+  "t_groups_conservation_only": true,
+  "ticker_month_groups_verified": 3440
+}

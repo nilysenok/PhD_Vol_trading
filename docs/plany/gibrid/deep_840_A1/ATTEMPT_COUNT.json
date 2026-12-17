@@ -1,9 +1,16 @@
 {
-  "previous": 226166,
   "added": 1080,
-  "total": 227246,
-  "scope": "A1_DEV_QUALITY_ONLY",
-  "receipt_sha256": "fb31a5c0c19590105c4793ef5bb713bac9fb3fb815ba84f294429fcdc17e881a",
+  "block_count": 54,
+  "final_views": 0,
+  "independently_verified": true,
+  "invalid_830_retained": true,
+  "ledger_sha256": "3d263333a8fc9140fe441c95c8bad75f12e6ecefaaca5579533be663c3364a91",
+  "new_quality_rows": 1080,
   "passed": 0,
-  "final_views": 0
+  "previous": 226166,
+  "receipt_sha256": "fb31a5c0c19590105c4793ef5bb713bac9fb3fb815ba84f294429fcdc17e881a",
+  "round": 840,
+  "rule_count": 20,
+  "scope": "A1_DEV_QUALITY_ONLY",
+  "total": 227246
 }

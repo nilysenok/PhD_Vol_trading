@@ -1,0 +1,5 @@
+docs/plany/gibrid/review_840_A1_quality/ACTUAL_VALIDATION.json
+docs/plany/gibrid/review_840_A1_quality/ACTUAL_REVIEW.md
+docs/plany/gibrid/review_840_A1_quality/actual_attempt0.stdout.log
+docs/plany/gibrid/review_840_A1_quality/actual_attempt0.stderr.log
+docs/plany/gibrid/review_840_A1_quality/FILES_PUBLIC.txt
