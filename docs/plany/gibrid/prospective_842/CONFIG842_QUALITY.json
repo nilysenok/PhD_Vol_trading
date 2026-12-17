@@ -3,8 +3,8 @@
   "counter_before": null,
   "current_Y_allowed": false,
   "final_admission": false,
-  "fit_root": "docs/plany/gibrid/early_842_fit_centered1",
-  "forecast_root": "docs/plany/gibrid/early_842_forecasts",
+  "fit_root": "docs/plany/gibrid/early_842_fit_polish1",
+  "forecast_root": "docs/plany/gibrid/early_842_forecasts_polish1",
   "independent_forecast": null,
   "independent_train": null,
   "metadata": {
@@ -29,7 +29,7 @@
       "sha256": "e67fb87e5414627c234ad8ef0f2d32a6acc2b843ae95220b0daf727f85a0a7db"
     }
   },
-  "quality_output": "docs/plany/gibrid/deep_842/data",
+  "quality_output": "docs/plany/gibrid/deep_842/data_polish1",
   "quality_read_allowed": false,
   "runtime_sha256": {
     "docs/plany/gibrid/g006/parts/a558/sources.csv": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
@@ -225,7 +225,7 @@
     "T2019": "2018-12-31",
     "full": "2016-12-31"
   },
-  "support_output": "docs/plany/gibrid/early_842_support",
+  "support_output": "docs/plany/gibrid/early_842_support_polish1",
   "support_read_allowed": true,
-  "support_sha256": "291634a5f627fbd03575bb8d72704d8ff151cecc09edf54c841ec214a052701a"
+  "support_sha256": null
 }
