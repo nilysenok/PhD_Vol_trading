@@ -1,0 +1,24 @@
+{
+  "HEAD_reads": 0,
+  "Y_reads": 0,
+  "actual0_pure_passed": true,
+  "actual_execution_authorized": false,
+  "exact_scope": "RELEASED_RECOVERY1_DEV54_SH_SK_CLJ_FIXED_DIAGNOSTICS",
+  "fixed_receipt_sha256": "81c89c54d2440f9e65b7c8e8431e20db7ca0d0ad06e97683a4268c01eb059301",
+  "loss_reads": 0,
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "passed": true,
+  "preparation_only": true,
+  "prior_fixture_representation_stop": "docs/plany/gibrid/review_840_A1/STOP_DEEP_VERIFY_SYNTHETIC0.md",
+  "source_reads": 0,
+  "source_sha256": {
+    "docs/plany/gibrid/review_840_A1/deep_verify_gate.py": "d5b4631f3779907e260a795ea4e2322779c32968b595f10706812a8943b92328",
+    "docs/plany/gibrid/review_840_A1/deep_verify_losses.py": "eb22bf72d6997bd346ebc2d72af17551949c0c93974ef5dc266f4afe7e3ea44b",
+    "docs/plany/gibrid/review_840_A1/deep_verify_registry.py": "a2e0a404bb417b01700d174c0d41dfc0d27e3aa73ab35980f0ed7eaed26bc277",
+    "docs/plany/gibrid/review_840_A1/deep_verify_run.py": "6e17becda8acceb4fc84465e69ebf80d80c1b6e6f96833b39ef609bdc9428f62",
+    "docs/plany/gibrid/review_840_A1/deep_verify_science.py": "651513c6e54d067dbef9acb01e26012ba3660966d36c2ed430ec88cb573a176c",
+    "docs/plany/gibrid/review_840_A1/deep_verify_synthetic.py": "99426544eb3b337eab7d24e3c756c03da07815ebd0f41666d6fbe70c4fcd5c12"
+  },
+  "unflagged_closed_before_reader": true
+}
