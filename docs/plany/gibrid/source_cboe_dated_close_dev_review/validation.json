@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_CLOSE_numeric_authorized": false,
+  "actual_CLOSE_numeric_reads": 0,
+  "network_calls": 0,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "other_OHLC_decoded": false,
+  "pre2014_or_post2018_CLOSE_decoded": false,
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "ALFRED_failed_gates_unchanged": true,
+  "code_digest": "6c24fe5e9adbe4e0167d24a76d2677af2fa8136740aa9f4b22fd3a9889a8f5fb",
+  "source_sha256": {
+    "admission.py": "dc02dd185a2395d64e363a59779f28e8c1209cc05ffa521f5f976730129b32ba",
+    "reader.py": "09f211d4b7f4d8a7862e9e5f88c8d905913df2dae9fb9c21c4e449102e471a2c",
+    "runner.py": "99d739250d9bfb01d85b53ff1c692315fc1ea5d8fa7a186ca9fd82b48478f4b3",
+    "states.py": "10e5e2063747a240dfe022ac4e2b37f03effe017b47a718b4d5475d497200ddd",
+    "synthetic.py": "024c6c133e5b71d3a045f24deca9b4a48e116a09d1be45e4af744e56d5cdb2bc"
+  },
+  "plan_sha256": "16b42fc99e2f803f9eb81a9fee0c17eba2a2bda7c91798aba54dcbbbac24e11d",
+  "inputs_sha256": "f3cf0ddca588bed8e14ed93c1dc9365d0456b60c5b368caa3274c19109a11f98",
+  "guards": {
+    "passed": true,
+    "metadata_paths_sealed": 15,
+    "negative_fields": 12,
+    "root_grant_HEAD_bound": true,
+    "ancestor_required": true,
+    "source_value_reads": 0,
+    "network_calls": 0
+  },
+  "pure": {
+    "passed": true,
+    "exactDecimal": true,
+    "other_OHLC_and_outside_prefix_opaque": true,
+    "no_older_positive_fill": true,
+    "no_older_common_date_search": true,
+    "strict_lag2_clock": true,
+    "source_value_reads": 0,
+    "actual_price_reads": 0
+  },
+  "phase_order": {
+    "passed": true,
+    "artificial_two_body_pipeline": true,
+    "second_SHA_before_either_price_parser": true,
+    "all_statuses_retained": true,
+    "no_literal_prices_in_public": true,
+    "actual_CLOSE_numeric_reads": 0,
+    "network_calls": 0
+  }
+}

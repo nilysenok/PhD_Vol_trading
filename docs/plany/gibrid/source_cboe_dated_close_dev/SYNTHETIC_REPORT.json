@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_CLOSE_numeric_reads": 0,
+  "network_calls": 0,
+  "other_OHLC_decoded": false,
+  "pre2014_or_post2018_CLOSE_decoded": false,
+  "code_digest": "6c24fe5e9adbe4e0167d24a76d2677af2fa8136740aa9f4b22fd3a9889a8f5fb",
+  "source_model_admission": false,
+  "predictor_admission": false
+}

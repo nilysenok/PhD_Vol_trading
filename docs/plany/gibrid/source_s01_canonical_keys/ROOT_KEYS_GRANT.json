@@ -1,0 +1,13 @@
+{
+  "scope": "S01_CANONICAL_KEYS_AS_STORED_DEV_ONLY",
+  "keys_projection_allowed": true,
+  "byte_hash_verification_allowed": true,
+  "numeric_read_authorized": false,
+  "model_admission": false,
+  "code_digest": "b3a713167bff37873dbb0758ab7765cbb48f3a3a4ce00964f3d304c765d8d82e",
+  "authorization_sha256": "0e16bb3118fbce3d10dd819de821f9ba80114c98a7d87ae91bfaf045d8676164",
+  "identity_sha256": "18309cf4f904724fb00bc2c9e61ccb90d0cd521c5e17d373ddfe164bf37e32f2",
+  "universe_sha256": "ff03b2c2d50e6de0a5f90036afea1a7a4b8c9e044f338d455302e5c04b675319",
+  "independent_review_sha256": "232c0a6a0cea5ba249e7134aabe7b23dd015a5d0491641366b1933ca05db3b0a",
+  "root_commit": "b634139b94b43743651abc534cf380e28984dad9"
+}
