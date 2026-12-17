@@ -1,0 +1,16 @@
+{
+  "code_lock_sha256": "8f993e7838a87ba0b69f185e3de61e185a7a76a53d13426d48205960e8f4da02",
+  "final_allowed": false,
+  "independent_review_sha256": "d1d24b756ceb76816a273266081210865e9a7e8462b1a02014dad85c356f6173",
+  "new_fit_allowed": false,
+  "original_stop_snapshot_sha256": "79e094f027a4bde5c0ca52dad65d2fe730adf4901d0cd815a66b0f9becc74d34",
+  "output": "docs/plany/gibrid/deep_840_A1/diagnostics_recovery1",
+  "root_basis": "Owner continuation request and independently verified finite-operand arithmetic equivalence; unchanged fixed diagnostics",
+  "same_quality_auth_sha256": "bcb907d94db105bcfeb11df8dd5cae48c7b7e9b3d5692cc7c69b21627decdf90",
+  "scientific_rule_change": false,
+  "scope": "A1_DEEP_TECHNICAL_MATMUL_RECOVERY1",
+  "source_model_admission": false,
+  "technical_recovery_allowed": true,
+  "tolerance_change_allowed": false,
+  "warning_suppression_allowed": false
+}

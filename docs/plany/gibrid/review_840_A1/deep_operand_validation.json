@@ -1,0 +1,47 @@
+{
+  "issued_raw_S_H_K_identity": true,
+  "key": "T2019_2015Q2_1",
+  "loss_reads": 0,
+  "matrix_products": [
+    {
+      "finite": true,
+      "old_matmul_warning": "divide by zero encountered in matmul",
+      "scalar_einsum_maxabs": 0.0,
+      "shape": [
+        1037,
+        2
+      ]
+    },
+    {
+      "finite": true,
+      "old_matmul_warning": "divide by zero encountered in matmul",
+      "scalar_einsum_maxabs": 0.0,
+      "shape": [
+        1037,
+        2
+      ]
+    },
+    {
+      "finite": true,
+      "old_matmul_warning": "divide by zero encountered in matmul",
+      "scalar_einsum_maxabs": 8.673617379884035e-19,
+      "shape": [
+        1037,
+        3
+      ]
+    }
+  ],
+  "new_forecasts": 0,
+  "new_model_fits": 0,
+  "passed": true,
+  "recovery": "NEW_VERSION_AND_OUTPUT_ONLY; preserve original frozen pure/IO and STOP/partial outputs",
+  "scope": "ONE_FAILING_HEAD_OPERAND_ENGINEERING_AUDIT",
+  "selected_rows": 1037,
+  "source_files_sha256": [
+    "d5369b755718414707f47ab0dc12deec80cfe5261b2c050903c4ffb39a310c54",
+    "7cc466fe22f979d284a2f5ea58703d3ec31163791de2cb1d019a1b40526b20f4"
+  ],
+  "source_raw_RV_reads": 0,
+  "target_Y_reads": 0,
+  "threshold_or_mask_changes": false
+}
