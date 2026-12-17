@@ -63,7 +63,8 @@ def seal():
     for folder in ('source_cboe_dated_close_api', 'source_cboe_dated_close_dev'):
         files.update((BASE/folder).glob('*.py'))
     files.update(DOC/name for name in ('INPUT_SCHEMA.md', 'INPUT_AUTHORITY_PLAN.md',
-                                     'NUMERICAL_FREEZE.json', 'NATIVE_LINEAGE_IDENTITY.json'))
+                                     'NUMERICAL_FREEZE.json', 'NATIVE_LINEAGE_IDENTITY.json',
+                                     'NUMERICAL_REPRESENTATION.md'))
     numerical = json.loads((DOC/'NUMERICAL_FREEZE.json').read_text())
     files.update(REPO/relative for relative in numerical['files_sha256'])
     hashes = {}
