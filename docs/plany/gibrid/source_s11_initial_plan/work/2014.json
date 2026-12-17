@@ -1,0 +1,89 @@
+{
+  "actual_first_delivery": null,
+  "available_from_kind": "CONDITIONAL_PLAN_YEAR_JAN1_09_MOSCOW",
+  "body_bytes": 84998,
+  "body_sha256": "8e5764d3d96dd5cf24bf662124c6e1f0658f65810b33b592cb9c9e14897ac849",
+  "content_type": "text/html",
+  "eligible_from": "2014-01-01T09:00:00 Europe/Moscow",
+  "eligible_origin_year": 2014,
+  "header_sha256": "f3d285cddd2c2adf55f5350307678ac302116ef115bf49cc082c0e3fa9574677",
+  "historical_bytes_certified": false,
+  "http_status": 200,
+  "intervals": [
+    {
+      "announced_text": "January 28-29 (Tuesday-Wednesday)",
+      "end": "2014-01-29",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-01-28"
+    },
+    {
+      "announced_text": "March 18-19 (Tuesday-Wednesday)",
+      "end": "2014-03-19",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-03-18"
+    },
+    {
+      "announced_text": "April 29-30 (Tuesday-Wednesday)",
+      "end": "2014-04-30",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-04-29"
+    },
+    {
+      "announced_text": "June 17-18 (Tuesday-Wednesday)",
+      "end": "2014-06-18",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-06-17"
+    },
+    {
+      "announced_text": "July 29-30 (Tuesday-Wednesday)",
+      "end": "2014-07-30",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-07-29"
+    },
+    {
+      "announced_text": "September 16-17 (Tuesday-Wednesday)",
+      "end": "2014-09-17",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-09-16"
+    },
+    {
+      "announced_text": "October 28-29 (Tuesday-Wednesday)",
+      "end": "2014-10-29",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-10-28"
+    },
+    {
+      "announced_text": "December 16-17 (Tuesday-Wednesday)",
+      "end": "2014-12-17",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2014-12-16"
+    },
+    {
+      "announced_text": "January 27-28, 2015 (Tuesday-Wednesday)",
+      "end": "2015-01-28",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-01-27"
+    }
+  ],
+  "last_update": "2013-04-05",
+  "latest_actual_schedule": false,
+  "no_event_claim": false,
+  "plan_year": 2014,
+  "publication_instruction": "For immediate release",
+  "publication_precision": "DATE_ONLY",
+  "request_number": 1,
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "source_status": "PENDING_INDEPENDENT_VALIDATION",
+  "source_text": "April 05, 2013 Federal Open Market Committee announces tentative meeting schedule for 2014 For immediate release Share The Federal Open Market Committee on Friday announced its tentative meeting schedule for 2014: January 28-29 (Tuesday-Wednesday) March 18-19 (Tuesday-Wednesday) April 29-30 (Tuesday-Wednesday) June 17-18 (Tuesday-Wednesday) July 29-30 (Tuesday-Wednesday) September 16-17 (Tuesday-Wednesday) October 28-29 (Tuesday-Wednesday) December 16-17 (Tuesday-Wednesday) January 27-28, 2015 (Tuesday-Wednesday) The Chairman's quarterly news conferences will take place following the March, June, September, and December meetings.",
+  "stated_publication_date": "2013-04-05",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20130405a.htm"
+}

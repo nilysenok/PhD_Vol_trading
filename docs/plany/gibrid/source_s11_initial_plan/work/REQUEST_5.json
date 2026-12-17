@@ -1,0 +1,9 @@
+{
+  "auth": false,
+  "method": "GET",
+  "number": 5,
+  "purpose": "INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "redirects": false,
+  "retry": false,
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170511b.htm"
+}

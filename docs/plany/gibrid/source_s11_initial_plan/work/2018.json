@@ -1,0 +1,89 @@
+{
+  "actual_first_delivery": null,
+  "available_from_kind": "CONDITIONAL_PLAN_YEAR_JAN1_09_MOSCOW",
+  "body_bytes": 84414,
+  "body_sha256": "3e18c2f19d0add7b5455fe9a18dacf68b232a2b0b8dbb73791a60a34ec005f0b",
+  "content_type": "text/html",
+  "eligible_from": "2018-01-01T09:00:00 Europe/Moscow",
+  "eligible_origin_year": 2018,
+  "header_sha256": "b7dca609f5157b8ed304018f7be576111426e236effca068a90dc48ea790e62a",
+  "historical_bytes_certified": false,
+  "http_status": 200,
+  "intervals": [
+    {
+      "announced_text": "January 30-31 (Tuesday-Wednesday)",
+      "end": "2018-01-31",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-01-30"
+    },
+    {
+      "announced_text": "March 20-21 (Tuesday-Wednesday)",
+      "end": "2018-03-21",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-03-20"
+    },
+    {
+      "announced_text": "May 1-2 (Tuesday-Wednesday)",
+      "end": "2018-05-02",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-05-01"
+    },
+    {
+      "announced_text": "June 12-13 (Tuesday-Wednesday)",
+      "end": "2018-06-13",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-06-12"
+    },
+    {
+      "announced_text": "July 31-August 1 (Tuesday-Wednesday)",
+      "end": "2018-08-01",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-07-31"
+    },
+    {
+      "announced_text": "September 25-26 (Tuesday-Wednesday)",
+      "end": "2018-09-26",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-09-25"
+    },
+    {
+      "announced_text": "November 7-8 (Wednesday-Thursday)",
+      "end": "2018-11-08",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-11-07"
+    },
+    {
+      "announced_text": "December 18-19 (Tuesday-Wednesday)",
+      "end": "2018-12-19",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2018-12-18"
+    },
+    {
+      "announced_text": "January 29-30, 2019 (Tuesday-Wednesday)",
+      "end": "2019-01-30",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2019-01-29"
+    }
+  ],
+  "last_update": "2017-05-11",
+  "latest_actual_schedule": false,
+  "no_event_claim": false,
+  "plan_year": 2018,
+  "publication_instruction": "For release at 2:00 p.m. EDT",
+  "publication_precision": "RELEASE_INSTRUCTION_EDT",
+  "request_number": 5,
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "source_status": "PENDING_INDEPENDENT_VALIDATION",
+  "source_text": "May 11, 2017 Federal Open Market Committee announces its tentative meeting schedule for 2018 For release at 2:00 p.m. EDT Share The Federal Open Market Committee on Thursday announced its tentative meeting schedule for 2018: January 30-31 (Tuesday-Wednesday) March 20-21 (Tuesday-Wednesday) May 1-2 (Tuesday-Wednesday) June 12-13 (Tuesday-Wednesday) July 31-August 1 (Tuesday-Wednesday) September 25-26 (Tuesday-Wednesday) November 7-8 (Wednesday-Thursday) December 18-19 (Tuesday-Wednesday) January 29-30, 2019 (Tuesday-Wednesday) The Chair's quarterly news conferences will take place following the March, June, September, and December meetings.",
+  "stated_publication_date": "2017-05-11",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170511b.htm"
+}

@@ -1,0 +1,89 @@
+{
+  "actual_first_delivery": null,
+  "available_from_kind": "CONDITIONAL_PLAN_YEAR_JAN1_09_MOSCOW",
+  "body_bytes": 84892,
+  "body_sha256": "2ba2228786203f81a3c8c10f9f2d067670cdf0a2ec9d27bfb1e9cae4710f27ec",
+  "content_type": "text/html",
+  "eligible_from": "2015-01-01T09:00:00 Europe/Moscow",
+  "eligible_origin_year": 2015,
+  "header_sha256": "7b39c2160bda08509697671ddad6cbae9ad192daf54c750ddd77c66e478208bb",
+  "historical_bytes_certified": false,
+  "http_status": 200,
+  "intervals": [
+    {
+      "announced_text": "January 27-28 (Tuesday-Wednesday)",
+      "end": "2015-01-28",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-01-27"
+    },
+    {
+      "announced_text": "March 17-18 (Tuesday-Wednesday)",
+      "end": "2015-03-18",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-03-17"
+    },
+    {
+      "announced_text": "April 28-29 (Tuesday-Wednesday)",
+      "end": "2015-04-29",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-04-28"
+    },
+    {
+      "announced_text": "June 16-17 (Tuesday-Wednesday)",
+      "end": "2015-06-17",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-06-16"
+    },
+    {
+      "announced_text": "July 28-29 (Tuesday-Wednesday)",
+      "end": "2015-07-29",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-07-28"
+    },
+    {
+      "announced_text": "September 16-17 (Wednesday-Thursday)",
+      "end": "2015-09-17",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-09-16"
+    },
+    {
+      "announced_text": "October 27-28 (Tuesday-Wednesday)",
+      "end": "2015-10-28",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-10-27"
+    },
+    {
+      "announced_text": "December 15-16 (Tuesday-Wednesday)",
+      "end": "2015-12-16",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2015-12-15"
+    },
+    {
+      "announced_text": "January 26-27, 2016 (Tuesday-Wednesday)",
+      "end": "2016-01-27",
+      "future_statement_time": null,
+      "precision": "DATE_INTERVAL",
+      "start": "2016-01-26"
+    }
+  ],
+  "last_update": "2014-06-05",
+  "latest_actual_schedule": false,
+  "no_event_claim": false,
+  "plan_year": 2015,
+  "publication_instruction": "For release at 2:00 p.m. EDT",
+  "publication_precision": "RELEASE_INSTRUCTION_EDT",
+  "request_number": 2,
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "source_status": "PENDING_INDEPENDENT_VALIDATION",
+  "source_text": "June 05, 2014 Federal Open Market Committee announces its tentative meeting schedule for 2015 For release at 2:00 p.m. EDT Share The Federal Open Market Committee on Thursday announced its tentative meeting schedule for 2015: January 27-28 (Tuesday-Wednesday) March 17-18 (Tuesday-Wednesday) April 28-29 (Tuesday-Wednesday) June 16-17 (Tuesday-Wednesday) July 28-29 (Tuesday-Wednesday) September 16-17 (Wednesday-Thursday) October 27-28 (Tuesday-Wednesday) December 15-16 (Tuesday-Wednesday) January 26-27, 2016 (Tuesday-Wednesday) The Chair's quarterly news conferences will take place following the March, June, September, and December meetings.",
+  "stated_publication_date": "2014-06-05",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20140605b.htm"
+}

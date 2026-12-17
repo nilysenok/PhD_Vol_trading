@@ -1,0 +1,242 @@
+{
+  "H30_ownpast_CDF_FULLXL_original_XS_tau": true,
+  "admission_gate_changed": false,
+  "artifacts": [
+    {
+      "file": "T2019_2015Q1_1.npz",
+      "sha256": "661f71a3aa5472ab7e40d7bbb267148d9e08ca2d191d835b745c2e4b26fcbf4c"
+    },
+    {
+      "file": "T2019_2015Q1_22.npz",
+      "sha256": "8d6ae919802e761ff56bd8648714ba9362f69cb479a8d32bb125743a0f142142"
+    },
+    {
+      "file": "T2019_2015Q1_5.npz",
+      "sha256": "c9bdaef400992dd5e9d211d00b3583d4c16ebd0ffac2dbc553182c1580d2851e"
+    },
+    {
+      "file": "T2019_2015Q2_1.npz",
+      "sha256": "0b7004aa3db617264012c178e880840bb93ed1d58107199c6cc7aa8f4703fafb"
+    },
+    {
+      "file": "T2019_2015Q2_22.npz",
+      "sha256": "50ba833128933bee4d27a975ffe9606ed567b5e9e5755c78fed164a3c53264ed"
+    },
+    {
+      "file": "T2019_2015Q2_5.npz",
+      "sha256": "521d0c814d570c80d1615f2d13b91dec10f187ab9030576a05125ab5edac00e2"
+    },
+    {
+      "file": "T2019_2015Q3_1.npz",
+      "sha256": "267f72fa82d611c3c50c72e5b6115fb8bc00a7fa477631aad380070f06cfcd88"
+    },
+    {
+      "file": "T2019_2015Q3_22.npz",
+      "sha256": "497e1a809b181688ccade1bbda0788e62030bc72f71e6456a4bd10dcb073ee41"
+    },
+    {
+      "file": "T2019_2015Q3_5.npz",
+      "sha256": "fd8f5d93cafb2a66823198731680d40e9d37e04c61aa781322c746c709ada921"
+    },
+    {
+      "file": "T2019_2015Q4_1.npz",
+      "sha256": "8d3b8485cbc680628260af8d71ec0e8289e9d1f8da23f2be7c0a897db9d25c90"
+    },
+    {
+      "file": "T2019_2015Q4_22.npz",
+      "sha256": "90847eb4d4c8ed6910f1178f774f8d409e10b46693908dc3660c07cd58d3a932"
+    },
+    {
+      "file": "T2019_2015Q4_5.npz",
+      "sha256": "6e9219b44cec702b62e5a79d839f208f14dd186a9fc288e93f1e0841d8f52995"
+    },
+    {
+      "file": "T2019_2016Q1_1.npz",
+      "sha256": "d06765700610d5870fae4de7772835a542d0d77d83d3d7ef996c2ab8703272b6"
+    },
+    {
+      "file": "T2019_2016Q1_22.npz",
+      "sha256": "a01747d6ffff96e4c136bccdcd36f534aaa8493d2036bb237adc6da5d9350c66"
+    },
+    {
+      "file": "T2019_2016Q1_5.npz",
+      "sha256": "a9223ac807ae56a804ad6188853acda6620282b66075400098c07809063d47ea"
+    },
+    {
+      "file": "T2019_2016Q2_1.npz",
+      "sha256": "cf90990ff83a8a1cb36db90013449d65be73de482b480876e6ddb74671d06874"
+    },
+    {
+      "file": "T2019_2016Q2_22.npz",
+      "sha256": "943d23c7b9e34185431c2cf354391f9352bcbfe4dbf903f865116cccf9fd1980"
+    },
+    {
+      "file": "T2019_2016Q2_5.npz",
+      "sha256": "a2dcba562a1b8baef56aa731d67ce992c09542abbb652ac97f7fc3bdfc06e783"
+    },
+    {
+      "file": "T2019_2016Q3_1.npz",
+      "sha256": "6ec7ae3e48d06a8818e1c1bca236a012bfa0d6a277d2998460ddb50d7c860a8c"
+    },
+    {
+      "file": "T2019_2016Q3_22.npz",
+      "sha256": "0c6f07205add9ce37ff3ee09791b555f12a43a14a55f586f1e394aaa84119ce4"
+    },
+    {
+      "file": "T2019_2016Q3_5.npz",
+      "sha256": "622b359b5617c89151912e9673892edbb264a2c8963f3d3952e7526409c9b8bc"
+    },
+    {
+      "file": "T2019_2016Q4_1.npz",
+      "sha256": "4d5c24b2463ceb41499878e10b1afb1e840e8189cdc08911c374baed29dd3fdd"
+    },
+    {
+      "file": "T2019_2016Q4_22.npz",
+      "sha256": "ba0e3ce13f4cf762965c3e05b7b0592059dd424efad851bb35f401cc3a4af77f"
+    },
+    {
+      "file": "T2019_2016Q4_5.npz",
+      "sha256": "f90f0e97ffe06285979306ccd1d47864966128de9aa4282d64e0423245c14b19"
+    },
+    {
+      "file": "T2019_2017Q1_1.npz",
+      "sha256": "f8ca64bd6da97f09aabf9c84d567274f2698d255ab645cc01add9a1aed96ca09"
+    },
+    {
+      "file": "T2019_2017Q1_22.npz",
+      "sha256": "11219de87eb14bae4e0807de1b3b95efa10f7fd282cc8a5084a5e915363eb955"
+    },
+    {
+      "file": "T2019_2017Q1_5.npz",
+      "sha256": "a6557cab8e97020f758566a0b735226b5e6356e55f3492ffd50e1c4c73c0e170"
+    },
+    {
+      "file": "T2019_2017Q2_1.npz",
+      "sha256": "bec8a3d7e0e31d137cd68cade7f8972c241f75c97a7825f4c14a8ca22a61cc1f"
+    },
+    {
+      "file": "T2019_2017Q2_22.npz",
+      "sha256": "73dadf968cad90641e6cc194069e58becf4beb48701382690717ed06e298917c"
+    },
+    {
+      "file": "T2019_2017Q2_5.npz",
+      "sha256": "2371d12e0c503b71edf3d201a889184d3c6f4301228c9bbf799a5b0bf6a390c4"
+    },
+    {
+      "file": "T2019_2017Q3_1.npz",
+      "sha256": "4b11c5e93f5d0e0a1c00d4f4260782e249bc7921194cba50f62191646fb8b922"
+    },
+    {
+      "file": "T2019_2017Q3_22.npz",
+      "sha256": "78d7334446711b1e19e3ae898099c0f76fb8bb51430cec847b1fdf08f6dbc7e8"
+    },
+    {
+      "file": "T2019_2017Q3_5.npz",
+      "sha256": "8028dfbe870dc2f0986e032f7d548418ad7c10b419a51dc9a694c7c833965ca8"
+    },
+    {
+      "file": "T2019_2017Q4_1.npz",
+      "sha256": "b423837ac0f59d7b23bdcb20bbd10de9b55cd3ee5023b1184f2b6ea8a1d3e039"
+    },
+    {
+      "file": "T2019_2017Q4_22.npz",
+      "sha256": "adf0280677e686946c6392c3fc40ef53af9ac29aceb0aa7003786553ea0e16ca"
+    },
+    {
+      "file": "T2019_2017Q4_5.npz",
+      "sha256": "0bd3ab6b215c7b4e603ab57decc33437edd72ae095bd0f8db2649761b25cc489"
+    },
+    {
+      "file": "T2019_2018_1.npz",
+      "sha256": "e964e9982be4e6857b2231478ebfe8d95254180ec7bd7209fe8dfcdbec6b756a"
+    },
+    {
+      "file": "T2019_2018_22.npz",
+      "sha256": "08eee03819dd4f55bceae0c5ff8cefc0d108d632d5c2b6a673fcad881110f760"
+    },
+    {
+      "file": "T2019_2018_5.npz",
+      "sha256": "93e51182d2e6e4a8dfd82025077516d1bef9f161b2c5107c2e09e3577a19c32d"
+    },
+    {
+      "file": "full_2015Q1_1.npz",
+      "sha256": "5b96ba47b727b7d10eb14e1077cb00e5ac051dcf9dd9c17593cf3c55eabf6579"
+    },
+    {
+      "file": "full_2015Q1_22.npz",
+      "sha256": "18ab4b4b61da90f16005ed6160265a09c122a941d5984b838a766dde7f360378"
+    },
+    {
+      "file": "full_2015Q1_5.npz",
+      "sha256": "2ef3c4e453a7c50758810664bb3e9848ee1a70e1f78fdc25bce321e550ed551d"
+    },
+    {
+      "file": "full_2015Q2_1.npz",
+      "sha256": "4780b8dade83192adff31960980a82ffecb9977497336d3f04eecef2ed0ea432"
+    },
+    {
+      "file": "full_2015Q2_22.npz",
+      "sha256": "02557c6adc7fc7609c8532b00bd351225c18dcfa8f1546c57c8e9a0479b2ee02"
+    },
+    {
+      "file": "full_2015Q2_5.npz",
+      "sha256": "c937a71dd6106416c284369b73548cae5f3d95d54071a7d986f98dbe02b22b49"
+    },
+    {
+      "file": "full_2015Q3_1.npz",
+      "sha256": "e5a9862d126f5c0ed212a02eba5df7b79bac8d26d2d416b732290313e5f06110"
+    },
+    {
+      "file": "full_2015Q3_22.npz",
+      "sha256": "3d579ae023f5c4071289728975e69ef2c45e05f133d009828dd12a1264ee4ee6"
+    },
+    {
+      "file": "full_2015Q3_5.npz",
+      "sha256": "8929019356519957110ee4de9e31bf17b01a0f1cf826fcd0b67cba8b66a1d1dc"
+    },
+    {
+      "file": "full_2015Q4_1.npz",
+      "sha256": "8b108fe0278711a008be5c65c94dc3e604e0c3c915a22b15a268db0aa75f18a1"
+    },
+    {
+      "file": "full_2015Q4_22.npz",
+      "sha256": "8c948ae8c3aa6c799938cb3d4f580d7cb0e37730bfe5c67824f1ffa7de54229a"
+    },
+    {
+      "file": "full_2015Q4_5.npz",
+      "sha256": "3c51c8aed0cd640fb7edf577532bde001c43bf99b5ccb562552e36913caa20c6"
+    },
+    {
+      "file": "full_2016_1.npz",
+      "sha256": "25cd106b468fca96c454e012dc382e716c8848c5177c179a015d7d3f10ce3685"
+    },
+    {
+      "file": "full_2016_22.npz",
+      "sha256": "58db1fc16596f88221a9dfc7f2c522254792ecc3f706b27e7f35ba5503990cf3"
+    },
+    {
+      "file": "full_2016_5.npz",
+      "sha256": "86ccdb8f17bed641a66ad0e2650db6d553effe2672330e217657269f435fd613"
+    }
+  ],
+  "concentration": true,
+  "contrasts": 7,
+  "deep_receipt_sha256": "d40f5228a179e29f9b548f1490a4a9b9cc6c94aef65c613cd525dc29d5a12d91",
+  "extra_fits": 0,
+  "extra_quality_candidates": 0,
+  "files": 54,
+  "final_panels_read": 0,
+  "groupings": 6,
+  "io_code_lock_sha256": "fc35c914757abb37e7b470548bb80b25d5b36636746a2e65d32d7b6e4d0c7b07",
+  "new_forecasts": 0,
+  "original_M17_coverage": true,
+  "passed": true,
+  "profile_scale_linear_convex": true,
+  "quality_auth_sha256": "d59c05c14aae2c8ce6a90ac7192015fcd1ed7f8a68fded930b5edc9cc1bbbdfa",
+  "quality_receipt_sha256": "d133fe5231d510ddc13b8b1bbfe449f9695dfdb7e543533ef2e986bb6d43c4a2",
+  "refit_cap_identity": true,
+  "scope": "OPTIONS841_FIXED_DEEP_DIAGNOSTICS_ONLY",
+  "significance_computed": 0,
+  "source_target_episode_identity": true,
+  "summary_sha256": "58499e2861b4f873290613f098d5ad05283040e193a60739f0ebe559e218927f"
+}

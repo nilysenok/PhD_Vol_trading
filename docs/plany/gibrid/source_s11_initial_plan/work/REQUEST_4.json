@@ -1,0 +1,9 @@
+{
+  "auth": false,
+  "method": "GET",
+  "number": 4,
+  "purpose": "INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "redirects": false,
+  "retry": false,
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160628a.htm"
+}
