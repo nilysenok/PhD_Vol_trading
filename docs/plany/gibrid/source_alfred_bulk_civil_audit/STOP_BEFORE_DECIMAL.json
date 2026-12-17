@@ -1,0 +1,15 @@
+{
+  "status": "STOP_FUTURE_NONMISSING_BEFORE_DECIMAL",
+  "passed": false,
+  "numeric_conversion_phase_reached": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "russian_target_reads": 0,
+  "forecast_value_reads": 0,
+  "code_digest": "607a1ec06ba7e850f05f3a8fbde3268de0d326b74c9c4569d8acf92785108f2b",
+  "evidence_sha256": {
+    "ROOT_OFFLINE_GRANT.json": "cda44fb910afafb2f4b6e77dc54555dc0cab973f843798af829ed248e984dec2",
+    "ACTUAL_RUN.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ACTUAL_RUN.stderr.log": "982e7afd2dfd18587bae077885a52c4991ec63f9c8ddf634b33816587e29cd8c"
+  }
+}

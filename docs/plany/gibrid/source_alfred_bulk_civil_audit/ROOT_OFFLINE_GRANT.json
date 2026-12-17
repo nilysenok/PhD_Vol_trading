@@ -1,0 +1,13 @@
+{
+  "scope": "FULL_CIVIL_SOURCE_NUMERICAL_AUDIT_ONLY",
+  "offline_source_numeric_audit": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "607a1ec06ba7e850f05f3a8fbde3268de0d326b74c9c4569d8acf92785108f2b",
+  "review_sha256": "cd902caad8f90f0db2102e30a783867e5fb4b8f81076d0e96db855bb514a41e6",
+  "root_commit": "fdc46112c5e99419ebe754c773c09d8c8405f317",
+  "bank_snapshot": "docs/plany/gibrid/source_alfred_bulk_civil_audit/BANK_CHECKPOINT_REVIEWED.json",
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "v2_snapshot": "docs/plany/gibrid/source_alfred_bulk_civil_audit/V2_CHECKPOINT_LOCAL.json",
+  "v2_snapshot_sha256": "b59e84157506fb5b78bfa3943009c15830679ca93f95295b9c0188943948d552"
+}
