@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward_origin/civil_provider_review/engine_check.py", line 32, in <module>
+    else:assert len(p.snapshot_receipts())==1,'generator silently discarded a positive receipt'
+AssertionError: generator silently discarded a positive receipt

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "one_pass_arrivals": true,
+  "ratio_overflow_typed_absorbing_STOP": true,
+  "payload_sign_not_presence": true,
+  "zero_target_known_not_trained": true,
+  "ratio_underflow_STOP": true,
+  "default_clock_closed": true,
+  "same_value_revision_STOP": true,
+  "historical_values_read": 0,
+  "source_model_imports": 0,
+  "manifest_sha256": "338f89177827539eb6fe086c3f7492aef7824db0d19208be7662b1c7b5b7d260"
+}

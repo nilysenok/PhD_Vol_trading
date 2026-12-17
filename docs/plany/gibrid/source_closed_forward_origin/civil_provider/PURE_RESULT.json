@@ -1,0 +1,16 @@
+{
+  "civil_days": 90,
+  "current_bar_unavailable": true,
+  "duplicate_noop": true,
+  "equal_receipt_states_on_native": true,
+  "equal_teacher_bank": true,
+  "extra_civil_days": 25,
+  "historical_market_values_read": 0,
+  "late_delivery_detected": true,
+  "names": 17,
+  "native_days": 65,
+  "passed": true,
+  "revision_and_late_insertion_stop": true,
+  "synthetic_only": true,
+  "unchanged_native_h_targets": true
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "UNKNOWN_never_ABSENT": true,
+  "positive_only_equal_teachers": true,
+  "unsettled_targets_excluded": true,
+  "immutable_issue_ledger": true,
+  "same_value_new_version_STOP": true,
+  "historical_values_read": false
+}

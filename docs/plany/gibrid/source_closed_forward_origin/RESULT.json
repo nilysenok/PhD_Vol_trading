@@ -1,0 +1,16 @@
+{
+  "closed_payload_reads": 0,
+  "concrete_provider_proved": false,
+  "final_admission": false,
+  "metadata_projections": 0,
+  "raw_numeric_reads": 0,
+  "source_code_sha256": {
+    "docs/plany/gibrid/own_lj_production/PASPORT.md": "bfb98e40733cd5b3c7b9fa89834c599798e5a448abebb615daea723a5ae44fc5",
+    "models_v2/gl3v/gibrid/bv558.py": "5068492479b2354a07c0b67d296ce2a4bd442f61e47e435b97c8599094d5c6e4",
+    "models_v2/gl3v/gibrid/krug39_41_core.py": "3009b8172075c4dd2990d54a26f734dd6c6ce44b8b6e68604c60d6a91abc1e6b",
+    "models_v2/gl3v/gibrid/own_lj_core.py": "6e5c24c27d76606df6404bfe1b9f1b560d4264af8cb787ebc3b3b3aa547b72ca",
+    "models_v2/gl3v/gibrid/own_lj_prod_driver.py": "76bd5e3dd49bffd219879b756900b2ebb9efc502aef8410b3aa7a87d1f6d7255",
+    "models_v2/gl3v/gibrid/screen591.py": "11a40593ac68bb2262173b709135c334dc52a7e4fad4c06e3be7159dad2d0cd5"
+  },
+  "status": "STOP_MORNING_QUERY_AXIS_UNKNOWN"
+}

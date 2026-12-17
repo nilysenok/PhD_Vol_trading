@@ -1,0 +1,14 @@
+{
+  "BLUEPRINT.md": {
+    "bytes": 13917,
+    "sha256": "66f143658ba30ee8ad11dd7c913bd6cf77e2090a4160b24ffc95481d87a8c111"
+  },
+  "PURE_RESULT.json": {
+    "bytes": 416,
+    "sha256": "ac1d97d5ee4b3c8e43d112e2580a6e37c70caaa73f2bfc06bf9274f129bb9a8e"
+  },
+  "pure.py": {
+    "bytes": 5588,
+    "sha256": "613eb6b518972cae2896bf4d695b852507a368855b1abfc7b32f2aa110d2ee79"
+  }
+}

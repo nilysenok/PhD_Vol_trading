@@ -1,0 +1,35 @@
+{
+  "actual_final_read_allowed": false,
+  "files": {
+    "ENGINE_CONTRACT.md": {
+      "bytes": 7720,
+      "sha256": "4e9da95e9a6244eb9783cad98019ddf7b26fdab7275be3014b9eabe0f1a307d8"
+    },
+    "ENGINE_RESULT.json": {
+      "bytes": 772,
+      "sha256": "ad2031d827f1fe540f31a5664023362741eab8fe9b15a2016eff2c36e9ca9195"
+    },
+    "engine_fixtures.py": {
+      "bytes": 9160,
+      "sha256": "4e993a43327ea87e3d3f4c1aa09371eb012031074eef58fd1dd6db58154a2547"
+    },
+    "engine_ledger.py": {
+      "bytes": 4814,
+      "sha256": "0a8835ab1f6209cb205a1d60c5e36dfc3ba961b66bb380b5466361533124aaa7"
+    },
+    "engine_provider.py": {
+      "bytes": 6155,
+      "sha256": "688b33660ce6a94ee60d93d64c6cf6069170cf78d179fb82cdc659f186e5a8d9"
+    },
+    "engine_regressions.py": {
+      "bytes": 2787,
+      "sha256": "7a6fe7b87aa5a89a6d5d1c42543663fff932caba6c80d7e014f9954cbf6b22b9"
+    },
+    "engine_teachers.py": {
+      "bytes": 6425,
+      "sha256": "1f0b1d407a77112623e183d6c60936ef00150ba23ad380a264d7a81f34fffcfb"
+    }
+  },
+  "historical_values_read": 0,
+  "scope": "PURE_ONLY_NO_DEV_OR_FINAL_ADAPTER"
+}
