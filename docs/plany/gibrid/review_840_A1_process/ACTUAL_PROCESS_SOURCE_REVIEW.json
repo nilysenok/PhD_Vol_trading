@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "A1_OWN_RAW_DEV_ONLY",
+  "read_allowed": true,
+  "stage": "PROCESS_AND_PRECONTROL_ONLY",
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "availability_kind": "DATED_AS_STORED_CONDITIONAL_REPLAY",
+  "source_code_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
+  "auth_sha256": "aff7bc495c1fd6af6273bbd895d7671b08da971b3371436c9eb2d9d82c5ca2d4",
+  "keys_verdict_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+  "keys_independent_review_sha256": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a",
+  "native_manifest_sha256": "42435120e1b0a65695babb3dd956343ddb162eaae16dfebc76c37d31398cfece",
+  "static_preparation": "docs/plany/gibrid/review_840_A1_process/PREPARATION.json",
+  "static_preparation_sha256": "3363cccaa0822deca8dceac1619c3acabd603936b0047840bb40637378e4017f",
+  "static_review_sha256": "1adadcc4b44ad424bfc15c583e4bef43b9379dfb6d9e925f4771df09d226bbeb",
+  "frozen_preparation_commit": "e4070878aa1999fc2186bf4921c81310bb8d36c7",
+  "process_fit_and_precontrol_allowed": true,
+  "head_fit_allowed": false,
+  "current_Y_or_loss_allowed": false,
+  "quality_allowed": false,
+  "final_allowed": false,
+  "closed_retrain_allowed": false,
+  "true_market_completeness_claim": false,
+  "actual_ingestion_or_first_delivery_claim": false,
+  "historical_source_NPZ_or_currentY_reads_by_reviewer": 0,
+  "source_model_or_final_qualification": false
+}

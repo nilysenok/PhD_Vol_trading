@@ -1,6 +1,6 @@
 {
   "scope": "A1_OWN_RAW_DEV_ONLY",
-  "read_allowed": false,
+  "read_allowed": true,
   "head_fit_allowed": false,
   "quality_allowed": false,
   "final_allowed": false,
@@ -11,7 +11,7 @@
   ],
   "availability_kind": "DATED_AS_STORED_CONDITIONAL_REPLAY",
   "keys_verdict": "docs/plany/gibrid/source_s01_canonical_keys/KEYS_VERDICT.json",
-  "independent_static_review": null,
-  "source_code_lock_sha256": null,
+  "independent_static_review": "docs/plany/gibrid/review_840_A1_process/ACTUAL_PROCESS_SOURCE_REVIEW.json",
+  "source_code_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
   "keys_independent_review": "docs/plany/gibrid/source_s01_canonical_keys_review/actual_validation.json"
 }
