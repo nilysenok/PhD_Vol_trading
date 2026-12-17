@@ -1,0 +1,14 @@
+docs/plany/gibrid/source_cboe_dated_close_pilot/.gitignore
+docs/plany/gibrid/source_cboe_dated_close_pilot/DISCOVERY.json
+docs/plany/gibrid/source_cboe_dated_close_pilot/DISCOVERY.md
+docs/plany/gibrid/source_cboe_dated_close_pilot/DOCUMENTARY_CHECK.json
+docs/plany/gibrid/source_cboe_dated_close_pilot/EXPOSURE_NOTE.md
+docs/plany/gibrid/source_cboe_dated_close_pilot/FILES_PUBLIC.txt
+docs/plany/gibrid/source_cboe_dated_close_pilot/PLAN.md
+docs/plany/gibrid/source_cboe_dated_close_pilot/SYNTHETIC_REPORT.json
+docs/plany/gibrid/source_cboe_dated_close_pilot/admission.py
+docs/plany/gibrid/source_cboe_dated_close_pilot/contract.py
+docs/plany/gibrid/source_cboe_dated_close_pilot/discovery_check.py
+docs/plany/gibrid/source_cboe_dated_close_pilot/runner.py
+docs/plany/gibrid/source_cboe_dated_close_pilot/synthetic.py
+docs/plany/gibrid/source_cboe_dated_close_pilot/transport.py

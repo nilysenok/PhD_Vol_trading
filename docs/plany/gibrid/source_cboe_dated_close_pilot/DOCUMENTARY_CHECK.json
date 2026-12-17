@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "documentary_metadata_only": true,
+  "local_document_bodies_SHA_verified": true,
+  "official_artifact_links_verified": true,
+  "ticker_bridge_date": "2017-09-18",
+  "dataset_HTTP_requests": 0,
+  "quote_fields_decoded": false,
+  "CSV_header_verified": false,
+  "source_model_admission": false,
+  "predictor_admission": false
+}

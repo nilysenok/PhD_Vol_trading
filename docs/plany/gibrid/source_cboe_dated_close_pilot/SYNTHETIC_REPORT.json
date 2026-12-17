@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "dataset_HTTP_requests": 0,
+  "source_value_conversions": 0,
+  "price_columns_decoded": false,
+  "later_numerical_fields_opaque": true,
+  "code_digest": "eafb5ca194d2ccd8531e558e118dbdae04442e4ab10f6b6a0d6789755f4740ee",
+  "source_model_admission": false,
+  "predictor_admission": false
+}

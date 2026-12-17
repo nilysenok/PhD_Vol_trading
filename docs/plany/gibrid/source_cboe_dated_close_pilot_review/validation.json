@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_collection_authorized": false,
+  "dataset_HTTP_requests": 0,
+  "numeric_values_parsed": false,
+  "OHLC_fields_decoded": false,
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "ALFRED_failed_gates_unchanged": true,
+  "code_digest": "eafb5ca194d2ccd8531e558e118dbdae04442e4ab10f6b6a0d6789755f4740ee",
+  "primary_sha256": {
+    "admission.py": "e7474605dff2d4aaa1a99495cd73d61fb90c1c1524acc001a750d2cb12dbe330",
+    "contract.py": "59e28304c722f55181d1edea98e9d4daffb087f1d18c06d7a9b7f598ab124578",
+    "discovery_check.py": "ecc30bb140b0479d0d8d3743915d9195d439884edc79588e558f46102e947799",
+    "runner.py": "622f77fa1c1032b10b900d2fe0ca283f243e8ed6a00d60255f5dbfde1495609d",
+    "synthetic.py": "78bccd675353b5a02e1296e9e6cef4b29702c02c2b6631b238f7009ca48af95c",
+    "transport.py": "6e8433665856dc86dbcbec14d9fedcb8eb18d93c1b06b6757f74dd8696983f22"
+  },
+  "plan_sha256": "cced3f70f0510197d3679a6313e565b3bc2079802b77d420f00cdc686d1ab403",
+  "dependency_sha256": {
+    "docs/plany/gibrid/source_cboe_dated_close_review/DECISION.json": "8f3b94413254c933742147337b30ed1fa0956660c4d820ad128440f4c8f13a06",
+    "docs/plany/gibrid/source_cboe_dated_close/DOC_CONTRACT.md": "1b5591d685444d53e0b8ab6ce98639e602afc6e94c6f7662f629585441e30c2b",
+    "docs/plany/gibrid/source_cboe_dated_close_pilot/DISCOVERY.json": "dee90de650162caa95876cedd6a0604fb587ff59fa8f53f8a95884c0b74891f7",
+    "docs/plany/gibrid/source_cboe_dated_close_pilot/DISCOVERY.md": "a57704f0de339207947beece02e1b8a90287457e25d7c1142fe509a0d405e6f8",
+    "docs/plany/gibrid/source_cboe_dated_close_pilot/EXPOSURE_NOTE.md": "1c6ae6bba688e17cbc24d9cd958b14f4af0e517fa0a6384f977daf30867da40e",
+    "docs/plany/gibrid/source_cboe_dated_close_pilot/.gitignore": "460217b021192e571e2f12a5597cebeee6c172670eda0b0e7f191843640e34a1"
+  },
+  "documentary": {
+    "passed": true,
+    "documentary_metadata_only": true,
+    "local_document_bodies_SHA_verified": true,
+    "official_artifact_links_verified": true,
+    "ticker_bridge_date": "2017-09-18",
+    "dataset_HTTP_requests": 0,
+    "quote_fields_decoded": false,
+    "CSV_header_verified": false,
+    "source_model_admission": false,
+    "predictor_admission": false
+  },
+  "pure": {
+    "passed": true,
+    "price_and_tail_opaque": true,
+    "changed_future_tail_invariant": true,
+    "header_dates_only": true,
+    "all_workers_drained": true,
+    "no_reentry_or_retry": true,
+    "partials_counted": true,
+    "HTTP_requests": 0,
+    "numeric_values_parsed": false
+  },
+  "guards": {
+    "passed": true,
+    "sealed_input_mutations": 15,
+    "capability_mutations": 13,
+    "root_grant_HEAD_bound": true,
+    "ancestor_required": true,
+    "HTTP_requests": 0
+  }
+}

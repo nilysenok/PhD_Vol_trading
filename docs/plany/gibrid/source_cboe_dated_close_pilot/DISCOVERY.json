@@ -1,0 +1,44 @@
+{
+  "metadata_only": true,
+  "dataset_HTTP_requests": 0,
+  "source_values_parsed": 0,
+  "historical_page": {
+    "url": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
+    "bytes": 414289,
+    "sha256": "b606d49aa02875d800b700c15b1903c8c7bd0f69f98bb468faebf24aaaa356d9"
+  },
+  "index_page": {
+    "url": "https://www.cboe.com/us/indices/dashboard/vix3m/",
+    "bytes": 617926,
+    "sha256": "94e4da807365d72d3eb782671efef97d36d8933d458f817316cc2b8adf74d429"
+  },
+  "ticker_bridge": {
+    "old": "VXV",
+    "new": "VIX3M",
+    "effective_date": "2017-09-18",
+    "proof": "explicit documentary sentence on official VIX3M index page"
+  },
+  "artifacts": [
+    {
+      "series": "VIX",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "document": "historical_page"
+    },
+    {
+      "series": "VIX3M",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+      "document": "index_page"
+    }
+  ],
+  "expected_header_candidate": [
+    "DATE",
+    "OPEN",
+    "HIGH",
+    "LOW",
+    "CLOSE"
+  ],
+  "expected_date_format_candidate": "MM/DD/YYYY",
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "ALFRED_failed_gates_unchanged": true
+}
