@@ -187,3 +187,22 @@ filter replay сама этого не заменяет. При разных д�
 оптимальную индивидуализацию. Все прежние DEV критерии и отрицательные
 результаты сохранены. Этот ACK не открывает source read: только root freeze
 и уже предусмотренный purpose дают следующую фактическую authority.
+
+## ACK pure deep842 adapter
+
+Static/fake PASS: deep_842/adapter.py SHA f779fce5d5166fb7b423de67d71bf29030fc699e9a7bb1d3febc1196abbeee45,
+synthetic.py SHA069dd7cf4e5d19b00be62b98f8492e44e9ac7f464bffa878d253e37583cc0b9e,
+PLAN.md SHA51f9dddf868cf4e8c62087ad816bf024f7a86cc022ff364d74ddacb007d7ac2f.
+Existing841losses reused, three fixed contrasts, original positive-target M17
+weights/no mask renormalization. Primary fake PASS; own invented-array checks
+PASS for each missing train/quality flag, unequal valid counts,17×personal
+normalization and repeated physical episodes acrossh without pooled gain.
+HPH decomposition matches direct multiplication including signed covariance;
+stationary latent moments produce neither scored counterfactual nor forecast.
+No duplicate independent mathematical framework or actual reads introduced.
+Actual caller still owns immutable54 scope, Y/native/civil exact joins and
+cryptographic release bindings; pure proof flags do not replace them.
+Mechanism also requires the caller's declared actual-purpose/read scope and
+valid fixed-fit covariance, not new θ readers. No source/fit/forecast/Y read
+performed in this review. Approved for integration; actual scored execution
+continues to require independent TRAIN and QUALITY releases.
