@@ -1,6 +1,6 @@
 # K843 A1 final numerical-design verdict: PASS for freeze
 
-17.12.2026. **The single corrected joint-prior design is mathematically and
+Original v1 numerical review, retained below. 17.12.2026. **The single corrected joint-prior design is mathematically and
 causally coherent; no remaining design blocker to card/code freeze.**
 Exact reviewed normative bytes are bound by numeric_validation.json.
 This is freeze-only permission, not source projection, process fitting,
@@ -93,3 +93,33 @@ estimator, coefficients, HP, objective, cap and numerical tolerances are
 unchanged. No old output/parameter or source values exist to select these
 amendments by outcomes. The current exact hashes replace only the current
 seal; original evidence is not rewritten. This remains freeze-only PASS.
+
+## A1v2 reseal: after shared key metadata, before process
+
+PASS for the single registered C_ONLY policy. The original v1 report and
+JSON remain byte-exact in *_before_A1v2.* and in the earlier git seal.
+Shared S01 key metadata had ALREADY been projected and independently signed
+(10955/full and19557/T2019 rows). This amendment is not before-key-projection
+or an all-data-unseen change. No A1 RV/process/kernel/pi/head/loss outcomes
+have been read or computed. The trigger was the statically undefined branch
+left by permitting unsupported quarters under the global3/4 and9/12 gates.
+
+For m>=9, either training residual rank failing fixes ONE C_ONLY branch:
+fit C only, issue H=S=K=C bitwise, fitted_H/S=false, C certificate only.
+This applies even when H is identifiable but S is not; no H_ONLY alternative.
+Invalid/nonfinite anchored scale or SVD errors remain a technical STOP.
+For m<9 the unchanged no-fit L_J branch applies. Current query contrast
+shortage affects qualification only; it cannot choose the cut-time model.
+All priors, HP, objective, cap, anchored tolerance, full M17, outer/all-six
+and original support/quality criteria are unchanged. This is a pre-process
+policy registration, not a claim that the copied H/S solve their objectives.
+
+Independent own-design fixtures covered all four rank outcomes [1,1],
+[0,0], [0,1], [1,0]; C_ONLY bitwise issuance including cap, inactive and
+unknown queries; cold no-fit; query-shortage FULL policy; invalid-scale STOP.
+The current guard also binds the exact independent shared-key receipt and
+AS_STORED completeness without turning source metadata into numerical consent.
+The separate runtime caller/lock still requires freeze and root process grant.
+
+CHECK: python3 -W error -m docs.plany.gibrid.review_840_A1.fallback_check --check
+Current numerical hash CHECK remains numeric_check --check as above.

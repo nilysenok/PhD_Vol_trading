@@ -1,0 +1,19 @@
+{
+  "actual_process_verification": false,
+  "historical_reads": 0,
+  "passed": true,
+  "scope": "PURE_INDEPENDENT_PROCESS_FRAMEWORK_ONLY",
+  "source_sha256": {
+    "PROCESS_PREPARATION.md": "2e72a3366de1a4902b7facebdde6f3ce639b779566a265a1a05e3de5c8ee7a9d",
+    "bank_reference.py": "cbaf5482a42950988c7af9cf4660105efbba8d7eeb38eada0680185460932f9b",
+    "head_reference.py": "4bdaeda3aab82e03efdff95298ad76c3d8e4ed985fef92cd66ce4ad0e70dcf6c",
+    "kernel_reference.py": "fb65265a1ebb0cf471bba4074e0118bcf6de6060518deaaae2628a8b7ce4c4e3",
+    "process_compare.py": "5810477bd7088c7b3fe1248abb08c1ccae5a0f41babae3cb622ea9df799150d9",
+    "process_guard.py": "8b4a6f1ec62c67b5403fef8c8f18c68fe5b3c2df265ccfec34a64a6582000ef6",
+    "process_guard_synthetic.py": "0d412b812e6f95f632b2a0073641e6cde2602a243f1f95a325861332e1ee6a4d",
+    "process_preparation.json": "bd215f67ded92a967878515dbfb25945faf232b424839ee75b289b3830328fb0",
+    "process_reference.py": "d777dfc619bcf8f79e0653734700d843001dc13acaaa526b1cbd938d90f85486",
+    "process_synthetic.py": "f278b468dcd9b5ca603a478a529a1b0a4304e79517e00831d456534c5ecbf76c",
+    "process_verify.py": "dcb4e1487b9ef7ec9f3f3bb72be79c0afdf8ab61646bd5c0b0c90b5558a0fbd3"
+  }
+}

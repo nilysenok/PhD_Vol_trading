@@ -104,3 +104,40 @@ def predict(parameters, anchor, index, x, ready):
     if not (np.isfinite(out).all() and (out > 0).all()):
         raise ArithmeticError('NONFINITE_ISSUED_HEAD')
     return out, eta
+
+
+def policy(active_count, ranks):
+    ranks = np.asarray(ranks, int)
+    if not 0 <= active_count <= 17 or ranks.shape != (2,) or not np.isin(ranks, (0, 1)).all():
+        raise ValueError('HEAD_POLICY_SCHEMA')
+    if active_count < 9:
+        return 'COLD_LJ'
+    return 'FULL' if (ranks == 1).all() else 'C_ONLY'
+
+
+def predict_with_policy(choice, parameters, anchor, index, x, ready):
+    if choice == 'FULL':
+        return predict(parameters, anchor, index, x, ready)
+    anchor, index, x, ready = map(np.asarray, (anchor, index, x, ready))
+    if anchor.ndim != 1 or index.shape != anchor.shape or ready.shape != anchor.shape or x.shape != (len(anchor), 3):
+        raise ValueError('QUERY_HEAD_SCHEMA')
+    if ready.dtype != bool or np.any((index < 0) | (index >= 17)) or not np.isfinite(x[ready]).all():
+        raise ValueError('READY_WITH_UNKNOWN_FEATURE')
+    if not (np.isfinite(anchor).all() and (anchor > 0).all()):
+        raise ValueError('BASE_ALWAYS_POSITIVE')
+    out = np.broadcast_to(anchor, (4, len(anchor))).copy()
+    eta = np.zeros_like(out)
+    if choice == 'COLD_LJ':
+        return out, eta
+    if choice != 'C_ONLY':
+        raise ValueError('UNKNOWN_HEAD_POLICY')
+    private, shared = parameters['C']
+    take = np.flatnonzero(ready)
+    b = private[index[take]]+shared[0]+np.einsum('ij,j->i', x[take, :1], shared[1:], optimize=False)
+    if not np.isfinite(b).all():
+        raise ArithmeticError('NONFINITE_C_ONLY')
+    eta[:, take] = b
+    out[:, take] *= np.exp(np.clip(b, -.5, .5))
+    if not (np.isfinite(out).all() and (out > 0).all()):
+        raise ArithmeticError('NONFINITE_C_ONLY_QUOTE')
+    return out, eta

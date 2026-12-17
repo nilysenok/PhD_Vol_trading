@@ -1,0 +1,41 @@
+{
+  "C_ONLY_bitwise": true,
+  "RV_reads": 0,
+  "cold_no_fit": true,
+  "head_fit": 0,
+  "historical_reads": 0,
+  "invalid_scale_STOP": true,
+  "key_metadata_already_exposed": true,
+  "no_H_ONLY": true,
+  "passed": true,
+  "pi_fit": 0,
+  "policies": [
+    "FULL",
+    "C_ONLY",
+    "C_ONLY",
+    "C_ONLY"
+  ],
+  "process_fit": 0,
+  "quality": 0,
+  "query_shortage_not_policy": true,
+  "rank_cases": [
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "scope": "A1_V2_PRE_PROCESS_STATIC_FALLBACK",
+  "unknown_common_mask": true
+}

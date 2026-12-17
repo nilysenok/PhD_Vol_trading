@@ -1,0 +1,19 @@
+{
+  "free_coordinates": 90,
+  "head_fits": 6,
+  "head_unionD": true,
+  "historical_fit": 0,
+  "inactive_n0_fixed17": true,
+  "independent_source_reads": 0,
+  "joint_prior_direct_R": true,
+  "kernel_state_process_presence": true,
+  "max_beta_abs_error": 9.495182418106651e-14,
+  "own_root_mp55_head_minima": true,
+  "passed": true,
+  "physical_prefix_query": true,
+  "primary_source_reads": 0,
+  "quality": 0,
+  "rank_geometry": true,
+  "samefit_K_cap_commononly": true,
+  "scope": "PURE_INDEPENDENT_NUMERICAL_A1_REFERENCES"
+}

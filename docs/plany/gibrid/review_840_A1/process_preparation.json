@@ -1,0 +1,16 @@
+{
+  "default_STOP": true,
+  "head_fit": 0,
+  "historical_reads": 0,
+  "issue_before_target_metadata": true,
+  "own_kernel_bridge_features": true,
+  "own_teacherbank_potential": true,
+  "passed": true,
+  "quality": 0,
+  "quarters": 2,
+  "quote_version_hash": true,
+  "quotes_checked": 6,
+  "response_field_allowlist": true,
+  "scope": "INDEPENDENT_PROCESS_FRAMEWORK_PURE",
+  "source_reads": 0
+}

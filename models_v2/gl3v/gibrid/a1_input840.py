@@ -68,7 +68,10 @@ def preflight(stage='process', caller=None):
     keys_path = REPO/auth['keys_verdict']
     frozen(keys_path)
     keys = json.loads(keys_path.read_text())
-    if not (keys['passed'] and keys['keys_metadata_admitted'] and
+    if not (keys['passed'] is True and keys['keys_metadata_admitted'] is True and
+            keys['source_completeness_admitted'] is True and keys['source_quality_drop'] is False and
+            keys['fixed17'] == ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX',
+                               'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'] and
             keys['scope'] == 'S01_CANONICAL_KEYS_AS_STORED_DEV_ONLY' and
             keys['columns'] == ['date', 'ticker'] and keys['endpoints'] == list(ENDS) and
             keys['completeness'] == 'AS_STORED_ONLY' and
@@ -78,6 +81,13 @@ def preflight(stage='process', caller=None):
         raise ValueError('A1_KEYS_SCOPE_WIDENING')
     if review['keys_verdict_sha256'] != digest(keys_path):
         raise ValueError('A1_REVIEW_KEYS_BINDING')
+    independent_keys_path = REPO/auth['keys_independent_review']
+    frozen(independent_keys_path)
+    independent_keys = json.loads(independent_keys_path.read_text())
+    if not (independent_keys['passed'] and independent_keys['keys_projection_verified'] and
+            independent_keys['source_verdict_sha256'] == digest(keys_path) and
+            review['keys_independent_review_sha256'] == digest(independent_keys_path)):
+        raise ValueError('A1_INDEPENDENT_CANONICAL_KEYS_BINDING')
     identity_path = keys_path.parent/'BYTE_IDENTITY.json'
     frozen(identity_path)
     identity = json.loads(identity_path.read_text())
@@ -96,7 +106,8 @@ def preflight(stage='process', caller=None):
         raise ValueError('A1_REVIEW_NATIVE_BINDING')
     return dict(scope=SCOPE, endpoints=list(ENDS), auth_sha256=digest(auth_path),
                 source_code_lock_sha256=digest(lock_path), keys_verdict_sha256=digest(keys_path),
-                source_path=keys['source_path'], source_file_sha256=keys['source_file_sha256'])
+                source_path=keys['source_path'], source_file_sha256=keys['source_file_sha256'],
+                keys_prefixes=keys['prefixes'])
 
 
 if __name__ == '__main__':

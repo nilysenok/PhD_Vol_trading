@@ -1,4 +1,4 @@
-# A1: одна native-LJ связка и неизменная процедура допуска
+# A1 v2: native-LJ связка и предварительно заданный C_ONLY
 
 Нормативно вместе с ESTIMATOR.md. Frozen own civil DEV replay — источник
 as-issued L_J_h и independent parity, не новый fit закрытых компонентов.
@@ -62,7 +62,13 @@ Query precontrol дополнительно: >=9 ACTIVE имен, каждое >
 query и >=22 разных |x_H|>1e-12, >=22 |x_S|>1e-12. Во всех6 branch/h
 >=3/4 full либо>=9/12 T2019 warm quarters и outer potential. Если хотя бы
 одна пара fail — вся проба STOP до head fit/quality, сохранить counts.
-Никакого удаления столбцов, имён или prior изменения по этому результату.
+Никакого адаптивного удаления столбцов/имён или prior изменения. При m>=9
+и (rank_H!=1 ИЛИ rank_S!=1) действует ОДНА зарегистрированная cut-causal
+ветвь C_ONLY: fit только C, H=S=K=C побитово, fitted_H/S=false, certificate
+только C, potential=false. Это не минимум unrestricted H/S. Даже при
+rank_H=1/rank_S=0 нет H_ONLY. Nonfinite scale/SVD error — technical STOP.
+Query-contrast shortage влияет только на qualification, не runtime policy.
+Хронология/мотивировка: PRE_PROCESS_AMENDMENT_2.md; старый v1 сохранён.
 
 После fit actual support: >=9 тех же ACTIVE имён с >=22 ready queries,
 каждое >=22 post-cap отличий S/H и S/K по |logratio|>1e-12; прежние3/4,

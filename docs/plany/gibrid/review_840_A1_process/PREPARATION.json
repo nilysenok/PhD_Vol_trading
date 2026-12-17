@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "scope": "A1_OWN_RAW_DEV_PROCESS_PRECONTROL_STATIC_REVIEW",
+  "read_allowed": false,
+  "actual_source_NPZ_or_currentY_reads": 0,
+  "head_fits": 0,
+  "current_losses": 0,
+  "source_code_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
+  "locked_files": 77,
+  "spec_sha256": {
+    "ESTIMATOR.md": "73769a7ea19e08825f4a764dc8260a3f2245f8d0e40dc8055529d1646a530466",
+    "HEAD.md": "85acb7c1523fccfa8b041223c42ecd80a453487b2053347be58bb46f2549358f",
+    "DEEP_PLAN.md": "ea462cf69b73a2aff55ad707d430712d8aae9b284e9150445e5cbb2584103072",
+    "PRE_DATA_AMENDMENT.md": "59e174551a6b6bd362a42bc3e326f205d8d942e10d6c0629c7bc7c2d8ad8cb07",
+    "PRE_PROCESS_AMENDMENT_2.md": "9fce8a639e3d3cf5637a5a5f669e56e6d04a1b38cf213c368132c8621c04a7b8"
+  },
+  "source_binding_sha256": {
+    "docs/plany/gibrid/source_s01_canonical_keys/KEYS_VERDICT.json": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+    "docs/plany/gibrid/source_s01_canonical_keys_review/actual_validation.json": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a",
+    "docs/plany/gibrid/source_s01_canonical_keys/BYTE_IDENTITY.json": "18309cf4f904724fb00bc2c9e61ccb90d0cd521c5e17d373ddfe164bf37e32f2",
+    "docs/plany/gibrid/civil_provider_dev/data/manifest.json": "42435120e1b0a65695babb3dd956343ddb162eaae16dfebc76c37d31398cfece",
+    "docs/plany/gibrid/civil_provider_dev_review/actual_validation.json": "f8d7120de20cc7f36051958a9b5d071f6844488ce1d04d50779bd4fc2173c19c",
+    "docs/plany/gibrid/civil_provider_dev_actual_support/support_validation.json": "7cd83f0ed21344a7bd55f001dde1b1024264784b003e8fe855ac6542bb188032"
+  },
+  "numerical_math_reference_separate": true,
+  "C_ONLY_v2_after_shared_keys_disclosed": true,
+  "planned_stage": "process/precontrol only",
+  "keys_scope": "AS_STORED_CONDITIONAL_NO_TRUE_MARKET_COMPLETENESS",
+  "default_false_auth_snapshot_sha256": "ec71a42ff6c8998c9e7db10357ff29bc1b0e2aeb61e78a487794253a20a00e48",
+  "source_model_or_final_admission": false,
+  "checks": {
+    "guards": {
+      "passed": true,
+      "fake_positive_metadata_only": true,
+      "sealed_path_mutations": 85,
+      "capability_mutations": 24,
+      "actual_source_NPZ_or_target_reads": 0
+    },
+    "native": {
+      "passed": true,
+      "cold_current_arrays_only": true,
+      "warm_metadata_v_mask19_only": true,
+      "no_Y_field_access": true,
+      "three_distinct_horizon_anchors": true,
+      "hash_before_decode": true,
+      "exact54_keys": true,
+      "actual_NPZ_reads": 0
+    },
+    "pipeline": {
+      "passed": true,
+      "artificial_only": true,
+      "issued_before_target_metadata": true,
+      "joint_horizon_quality_and_purge": true,
+      "no_h1_anchor_broadcast": true,
+      "as_issued_features_and_LJ_retained": true,
+      "immutable_teacher_copy": true,
+      "fixed17_matched_measures": true,
+      "actual_source_or_target_reads": 0
+    },
+    "caller": {
+      "passed": true,
+      "fake54_and_six_precontrols": true,
+      "quarter_thresholds_3of4_9of12": true,
+      "outer_failure_not_admitted": true,
+      "read_only_check_deterministic": true,
+      "attempt_before_first_source": true,
+      "failed_before_first_NPZ_no_retry": true,
+      "actual_source_NPZ_or_currentY_reads": 0
+    },
+    "asof": {
+      "passed": true,
+      "cut_frozen_scale": true,
+      "future_value_mutation_invariant": true,
+      "physical_query_prefix_invariant": true,
+      "zero_measurement_keeps_canonical_presence": true,
+      "untrimmed_fit_rejected": true,
+      "actual_raw_or_target_reads": 0
+    },
+    "policy": {
+      "passed": true,
+      "all_rank_failures_one_C_ONLY": true,
+      "C_H_S_K_bitwise_equal": true,
+      "cold_and_not_ready_baseline_retained": true,
+      "query_support_never_selects_runtime_policy": true,
+      "rank_failed_block_not_counted_as_potential": true,
+      "actual_source_or_target_reads": 0
+    },
+    "fresh": {
+      "passed": true,
+      "fresh_entrypoint_false_grant": true,
+      "source_model_numpy_imports": 0,
+      "actual_source_reads": 0
+    },
+    "key_join": {
+      "passed": true,
+      "signed_key_hash_count_checked": true,
+      "RV_quality_not_key_selector": true,
+      "key_loss_and_duplication_rejected": true,
+      "actual_source_or_target_reads": 0
+    }
+  }
+}
