@@ -1,0 +1,14 @@
+{
+  "stage": "opaque_metadata_only",
+  "exit_code": 1,
+  "error": "OPTIONS841_LINEAGE:ledger_bytes",
+  "code_commit": "7fe3826f9",
+  "code_sha256": "7ba421a216e386fdb90fd74a02f854be5c99be1dc086488be42b1a2e2f36aa32",
+  "cause": "Whole JSONL byte SHA was incorrectly compared with canonical key/seal map SHA",
+  "independent_code_finding": "research",
+  "arrays_decoded": 0,
+  "JSONL_rows_decoded": 0,
+  "source_values_decoded": 0,
+  "model_inputs_created": 0,
+  "identity_created": false
+}

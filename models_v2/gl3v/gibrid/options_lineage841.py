@@ -103,8 +103,10 @@ def snapshot():
                 'ledger_endpoint')
         relative = f'civil_provider_dev/data/{tag}_civil_issues.jsonl'
         value = opaque(ROOT/relative)
-        require(value == branch['issue_ledger_sha256'] == support['ledger_sha256'][tag], 'ledger_bytes')
-        ledgers[tag] = dict(path=relative, sha256=value, request_count=branch['request_count'])
+        require(value == branch['append_log_sha256'], 'ledger_bytes')
+        require(branch['issue_ledger_sha256'] == support['ledger_sha256'][tag], 'ledger_key_seal_digest')
+        ledgers[tag] = dict(path=relative, sha256=value,
+            key_seal_digest=branch['issue_ledger_sha256'], request_count=branch['request_count'])
     require(set(ledgers) == {'full', 'T2019'}, 'exact2ledgers')
     return dict(scope='OPTIONS841_DEV_OPAQUE_LINEAGE_ONLY', records=records, ledgers=ledgers,
         metadata_sha256={relative: digest(ROOT/relative) for relative in METADATA},
