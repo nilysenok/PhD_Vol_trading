@@ -1,7 +1,7 @@
 {
   "scope": "A1_OWN_RAW_DEV_ONLY",
-  "read_allowed": false,
-  "head_fit_allowed": false,
+  "read_allowed": true,
+  "head_fit_allowed": true,
   "quality_allowed": false,
   "final_allowed": false,
   "closed_retrain_allowed": false,
@@ -11,10 +11,10 @@
   ],
   "availability_kind": "DATED_AS_STORED_CONDITIONAL_REPLAY",
   "keys_verdict": "docs/plany/gibrid/source_s01_canonical_keys/KEYS_VERDICT.json",
-  "independent_static_review": null,
-  "source_code_lock_sha256": null,
+  "independent_static_review": "docs/plany/gibrid/review_840_A1/ACTUAL_HEAD_SOURCE_REVIEW.json",
+  "source_code_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
   "keys_independent_review": "docs/plany/gibrid/source_s01_canonical_keys_review/actual_validation.json",
-  "head_caller_code_lock_sha256": null,
+  "head_caller_code_lock_sha256": "728b257d2f6b5ee18c29223f3eb37c047143c4ac81f09686a2bceb997f07d420",
   "process_independent_review": "docs/plany/gibrid/review_840_A1/process_validation.json",
-  "process_independent_review_sha256": null
+  "process_independent_review_sha256": "16741df96c3e2b212a5fd5e3b4efae14080b1744b964f20dccf72091d8d76cc0"
 }

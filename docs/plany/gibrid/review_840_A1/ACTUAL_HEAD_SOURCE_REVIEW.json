@@ -1,0 +1,51 @@
+{
+  "actual_HEAD_run_by_reviewer": false,
+  "actual_ingestion_or_first_delivery_claim": false,
+  "auth_sha256": "d9647e4faca1d1b2cd9875e2f6405f002af06dc01b3a6ed5d57d7336d2d25e9f",
+  "availability_kind": "DATED_AS_STORED_CONDITIONAL_REPLAY",
+  "closed_retrain_allowed": false,
+  "current_outer_Y_or_loss_allowed": false,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "final_allowed": false,
+  "frozen_preparation_commit": "4dc6aa6a0f14d95e989c4d5c77a65889eed83902",
+  "head_caller_code_lock_sha256": "728b257d2f6b5ee18c29223f3eb37c047143c4ac81f09686a2bceb997f07d420",
+  "head_fit_allowed": true,
+  "head_rules": [
+    "C840",
+    "H840",
+    "S840",
+    "K840"
+  ],
+  "historical_source_NPZ_or_target_reads_by_reviewer": 0,
+  "keys_independent_review_sha256": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a",
+  "keys_verdict_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+  "maturity": "v22<cut AND v22<=origin_quarter_end; native_mask19; exact_branch_block_h_origin_name_target_join",
+  "native_manifest_sha256": "42435120e1b0a65695babb3dd956343ddb162eaae16dfebc76c37d31398cfece",
+  "oracle_as_model_input_allowed": false,
+  "passed": true,
+  "policies": [
+    "COLD_LJ_NO_RESPONSES",
+    "C_ONLY_CERTIFICATE_C_ONLY",
+    "FULL_C_H_S_K_SAME_S_FIT"
+  ],
+  "potential_gates_verified": 6,
+  "process_independent_passed": true,
+  "process_independent_review_sha256": "16741df96c3e2b212a5fd5e3b4efae14080b1744b964f20dccf72091d8d76cc0",
+  "process_manifest_sha256": "30f79c70637a44cc8e11c50267edc358280900b21138bb281420565698d0b794",
+  "quality_allowed": false,
+  "read_allowed": true,
+  "reason": "Frozen HEAD static/pure PASS and independently verified process54/personal918/six potential gates; separate root-scoped mature-warm HEAD authorization. Current outer responses, scoring and final stay closed.",
+  "scope": "A1_OWN_RAW_DEV_ONLY",
+  "selected_response_scope": "ACTIVE_WARM_QUARTER_Y_h_OVER_EXACT_AS_ISSUED_LJ_h_ONLY",
+  "source_code_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
+  "source_model_or_final_qualification": false,
+  "source_of_issued_anchor": "VERIFIED_OWN_NATIVE_AND_CIVIL_DEV_ISSUE_LEDGER_ONLY",
+  "stage": "MATURE_WARM_HEAD_FIT_ISSUE_SUPPORT_ONLY",
+  "static_preparation_sha256": "e52d276dabedb256fe7fe4e9a7c58e14711aa0de86a3e0af0b66c7e19711488f",
+  "static_review": "docs/plany/gibrid/review_840_A1/HEAD_CALLER_REVIEW.md",
+  "static_review_sha256": "6eb50d4047592f6272725f0ded92ee457309e4245deae81675d2b348f951402f",
+  "true_market_completeness_claim": false
+}
