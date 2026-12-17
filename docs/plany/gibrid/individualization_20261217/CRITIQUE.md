@@ -206,3 +206,33 @@ Mechanism also requires the caller's declared actual-purpose/read scope and
 valid fixed-fit covariance, not new θ readers. No source/fit/forecast/Y read
 performed in this review. Approved for integration; actual scored execution
 continues to require independent TRAIN and QUALITY releases.
+
+## NUMERICAL_POLISH1 · условная математическая оценка
+
+По переданному root первому actual TRAIN сравнению learned-forecast error J
+2.17e−11 превышает прежний1e−11, тогда как fixed-θ state/arrival replay
+имеет relative error1.8e−15. Старый FAIL сохраняется. Более строгий original
+free-gradient target1e−9 при прежних J/τ/forecast tolerance может быть честной
+численной поправкой, а не новым predictor/ослаблением проверки. Конкретный
+новый caller на момент этой оценки ещё не проверен.
+
+Правильная последовательность: сначала оба прежних CENTERED D и FULL по
+старому правилу, FULL start из прежнего D; лишь затем каждый endpoint
+polish из СОБСТВЕННОЙ сохранённой точки. Primary и independent implementation
+не копируют друг у друга θ и не выбирают лучшего по внешней потере. Сохраняются
+исходные statuses, честная причина polish и общий оставшийся iteration budget
+на каждый model solve; успешно завершённый endpoint нельзя обозначить fake
+scipy2 ради запуска recovery helper. Победитель заново определяется только
+original past J, без сравнения прогнозов с фактом или попыток сменить seed.
+
+Меньшая норма градиента НЕ гарантирует малую разность θ/прогнозов при плохой
+conditioning. Первый2015Q1 тест должен проверить фактический прежний learned-
+forecast abs AND rel tolerance и различить endpoint/gauge/selection/filter/
+arrival источник расхождения. Полезно показать изменение original gradients,
+J и δθ/δforecast; матричную обусловленность — если она нужна для объяснения,
+а не как новый admission gate. При повторном несовпадении не снижать1e−11.
+Даже смена past-J winner после точного polish не нарушает модель, но означает
+новые forecast/proof identities. Старые receipts нельзя переносить на новые θ.
+Первый чистый paired PASS допустимо расширить на прежние13 prefixes тем же
+алгоритмом. До этого нет ни одобрения фактического нового кода, ни TRAIN PASS,
+ни actual QUALITY/source authority из одного этого замечания.

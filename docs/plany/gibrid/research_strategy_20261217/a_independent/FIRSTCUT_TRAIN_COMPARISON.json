@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "scope": "INDEPENDENT_FIRSTCUT_TRAIN_COMPARISON_ONLY",
+  "independent_training_performed": true,
+  "cut": 16436,
+  "endpoints": {
+    "diagonal": {
+      "J_difference": 0.0,
+      "own_free_gradient_inf": 8.885556852800125e-08,
+      "primary_free_gradient_inf": 8.88604436144469e-08,
+      "canonical_theta_max_abs": 3.397282455352979e-14
+    },
+    "full": {
+      "J_difference": 0.0,
+      "own_free_gradient_inf": 7.797243743029592e-08,
+      "primary_free_gradient_inf": 8.344372293134228e-08,
+      "canonical_theta_max_abs": 3.20727888691863e-11
+    }
+  },
+  "winner_match": true,
+  "forecast_comparison_passed": false,
+  "forecast": {
+    "D": {
+      "max_absolute": 9.8879238130678e-17,
+      "max_relative": 2.368030491658097e-14,
+      "passed": true
+    },
+    "J": {
+      "max_absolute": 7.311165561851851e-14,
+      "max_relative": 2.1686121137997797e-11,
+      "passed": false
+    }
+  },
+  "full_all13_passed": false,
+  "quality_admission": false,
+  "source_reads_in_comparison": 0,
+  "input_sha256": {
+    "docs/plany/gibrid/early_842_independent_firstcut/TRAIN_RESULT.json": "09ccc93f19f0eabbd3a005e90f96dea8d9840dacf6ba817187d3a0c8ba3b6421",
+    "docs/plany/gibrid/early_842_fit_centered1/fits/465122d9a46b2f8edc18e233487a57952e6bc4ecc2ac3bbb327474e4dcfa954b.json": "7c6c97178f97dc98936cb769f8d630388bd128395b2f126aa96d91b416518a9c",
+    "docs/plany/gibrid/early_842_forecasts/civil/T2019_2015Q1.npz": "42cd17acec02ca408e0481e0bdbe5fdfead5d9aaa40026bc4d766ac39c7b3c4d",
+    "docs/plany/gibrid/early_842_forecasts/FORECAST_RECEIPT.json": "7cb368a6a2728feeb67a02c606acb1702a73beb204aaaf347e396f46144d6313"
+  },
+  "decoded_numeric_origin_only": "2015-01-01",
+  "other_civil_numeric_rows_decoded": false
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "FIRSTCUT_FIXED_THETA_FORECAST_ONLY_NOT_TRAIN_EQUIVALENCE",
+  "forecast": {
+    "D": {
+      "max_absolute": 6.071532165918825e-18,
+      "max_relative": 2.3467182912297023e-15,
+      "passed": true
+    },
+    "J": {
+      "max_absolute": 1.214306433183765e-17,
+      "max_relative": 1.8022039979319503e-15,
+      "passed": true
+    }
+  },
+  "source_reads": 0,
+  "numeric_origin_only": "2015-01-01",
+  "full_all13_passed": false,
+  "trained_forecast_comparison_still_failed": true,
+  "input_civil_sha256": "42cd17acec02ca408e0481e0bdbe5fdfead5d9aaa40026bc4d766ac39c7b3c4d"
+}

@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "scope": "INDEPENDENT_FIRSTCUT_TRAIN_COMPARISON_ONLY",
+  "independent_training_performed": true,
+  "cut": 16436,
+  "endpoints": {
+    "diagonal": {
+      "J_difference": 0.0,
+      "own_free_gradient_inf": 8.885556852800125e-08,
+      "primary_free_gradient_inf": 8.88604436144469e-08,
+      "canonical_theta_max_abs": 3.397282455352979e-14
+    },
+    "full": {
+      "J_difference": 0.0,
+      "own_free_gradient_inf": 7.797243743029592e-08,
+      "primary_free_gradient_inf": 8.344372293134228e-08,
+      "canonical_theta_max_abs": 3.20727888691863e-11
+    }
+  },
+  "winner_match": true,
+  "forecast_comparison_passed": false,
+  "forecast": {},
+  "full_all13_passed": false,
+  "quality_admission": false,
+  "source_reads_in_comparison": 0,
+  "input_sha256": {
+    "docs/plany/gibrid/early_842_independent_firstcut/TRAIN_RESULT.json": "09ccc93f19f0eabbd3a005e90f96dea8d9840dacf6ba817187d3a0c8ba3b6421",
+    "docs/plany/gibrid/early_842_fit_centered1/fits/465122d9a46b2f8edc18e233487a57952e6bc4ecc2ac3bbb327474e4dcfa954b.json": "7c6c97178f97dc98936cb769f8d630388bd128395b2f126aa96d91b416518a9c"
+  }
+}
