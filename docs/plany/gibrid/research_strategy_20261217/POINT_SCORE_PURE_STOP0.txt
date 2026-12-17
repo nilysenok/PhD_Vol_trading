@@ -1,0 +1,1 @@
+Synthetic-only first STOP: generic einsum t..., ...->t did not reduce all tensor dimensions under installed NumPy. Replaced with explicit reshape(t,-1)/ravel contraction; no model/data/HP change or actual reads. Original pure traceback reported before numerical comparison.
