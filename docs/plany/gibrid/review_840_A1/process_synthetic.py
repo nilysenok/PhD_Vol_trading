@@ -4,7 +4,7 @@ import json,sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from . import process_guard as guard,process_reference as process,process_compare as check,bank_reference as bank
+from . import process_guard as guard,process_reference as process,process_compare as check,bank_reference as bank,native_clock
 from models_v2.gl3v.gibrid import a1_quotes840 as pipeline,a1_native840 as native
 
 DOC=Path(__file__).resolve().parent
@@ -58,7 +58,7 @@ def main():
             for k,v in bank.gather(libraries[h],cut).items():check.same(a[k],v)
             for k,v in bank.potential(a).items():check.same(a[k],v)
         rows=fake({},'full',block,True);target=np.stack([r['v'] for r in rows],axis=2)
-        for h,row in zip((1,5,22),rows):check.same(row['v'],check.targets(dates,row['s'],h))
+        for h,row in zip((1,5,22),rows):check.same(row['v'],native_clock.targets(dates,row['s'],h,end))
         for hi,h in enumerate((1,5,22)):
             key,a=received[offset+hi]
             bank.append(libraries[h],a,target,[r['mask'] for r in rows],end,key)

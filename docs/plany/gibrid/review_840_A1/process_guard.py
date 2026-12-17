@@ -27,7 +27,7 @@ def authorize(args,caller):
     from models_v2.gl3v.gibrid.a1_input840 import preflight,frozen
     permit=preflight('process',caller)
     for name in ('process_guard.py','process_verify.py','process_compare.py','process_reference.py',
-                 'kernel_reference.py','head_reference.py','bank_reference.py'):
+                 'kernel_reference.py','head_reference.py','bank_reference.py','native_clock.py'):
         frozen(Path(__file__).resolve().parent/name)
     frozen(REPO/'models_v2/gl3v/gibrid/own_lj_io.py')
     bound={ROOT/'prospective_840_A1/READ_AUTH.json':args.grant_sha256,

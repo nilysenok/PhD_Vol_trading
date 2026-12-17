@@ -1,0 +1,33 @@
+{
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_MODEL_DEV_PAIR_SOURCE_V1",
+  "upstream_inputs": "docs/plany/gibrid/source_cboe_dated_close_dev/INPUTS.json",
+  "upstream_inputs_sha256": "f3cf0ddca588bed8e14ed93c1dc9365d0456b60c5b368caa3274c19109a11f98",
+  "source_records": [
+    {
+      "series": "VIX",
+      "body": "docs/plany/gibrid/source_cboe_dated_close_pilot/work/local_raw/VIX.body",
+      "body_sha256": "b562a62eac4b495fc226e14267767f17cf675e7d1c7a8937ad5eb7ca66760930",
+      "metadata_record": "docs/plany/gibrid/source_cboe_dated_close_pilot/work/results/VIX.json",
+      "metadata_record_sha256": "816104b80e93fce540a551dd7b0534047c321098b483f0866e1c8dedc5b0d3f4",
+      "DEV_dates_sha256": "b6e7625e6b703252ebab677b2823dfb3098d5ac1b48092142f71c4dd5e957cbd",
+      "DEV_rows": 1258
+    },
+    {
+      "series": "VIX3M",
+      "body": "docs/plany/gibrid/source_cboe_dated_close_pilot/work/local_raw/VIX3M.body",
+      "body_sha256": "f0f4d2a86683840e5d789350224598b9c41f27c018e915952278d4f8cecec715",
+      "metadata_record": "docs/plany/gibrid/source_cboe_dated_close_pilot/work/results/VIX3M.json",
+      "metadata_record_sha256": "5608f13b19aa230531a03e06c84909483a511bcbbe58055f3a6d1f2de640ae51",
+      "DEV_dates_sha256": "b6e7625e6b703252ebab677b2823dfb3098d5ac1b48092142f71c4dd5e957cbd",
+      "DEV_rows": 1258
+    }
+  ],
+  "source_validation": "docs/plany/gibrid/source_cboe_dated_close_dev/ACTUAL_DEV_SOURCE_VALIDATION.json",
+  "source_validation_sha256": "332b7c9e7db49290e15168a34e91bbad852d4105a0e4899a0df83412938f9928",
+  "independent_numeric_validation": "docs/plany/gibrid/source_cboe_dated_close_dev_review/actual_validation.json",
+  "independent_numeric_validation_sha256": "c7791f42a28383ccadc69055d57615baeac7dee480f451d2eb24e512b5ec8be6",
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "actual_delivery_claim": false,
+  "ALFRED_failed_gates_unchanged": true
+}

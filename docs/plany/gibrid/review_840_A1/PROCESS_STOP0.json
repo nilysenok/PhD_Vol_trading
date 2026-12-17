@@ -1,0 +1,23 @@
+{
+  "assertion": "native v_h NaT mask differs from complete raw-key ordinal reconstruction",
+  "block": "2015Q1",
+  "branch": "full",
+  "cells": 1003,
+  "completed": [
+    "full_2015Q1_1",
+    "full_2015Q1_5",
+    "full_2015Q1_22"
+  ],
+  "current_Y_reads": 0,
+  "exit_code": 1,
+  "frozen_reference_modified": false,
+  "h": 1,
+  "head_fit": 0,
+  "manifest_sha256": "30f79c70637a44cc8e11c50267edc358280900b21138bb281420565698d0b794",
+  "mismatches": 27,
+  "passed": false,
+  "primary_modified": false,
+  "quality": 0,
+  "session": 11177,
+  "stage": "warm_raw_personal_target_clock"
+}

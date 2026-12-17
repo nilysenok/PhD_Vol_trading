@@ -1,0 +1,16 @@
+{
+  "artifact_arrays_read": 0,
+  "final_allowed": false,
+  "head_caller_code_lock_sha256": "728b257d2f6b5ee18c29223f3eb37c047143c4ac81f09686a2bceb997f07d420",
+  "head_fit_authorized": false,
+  "historical_targets_read": 0,
+  "independent_synthetic_minima": 6,
+  "passed": true,
+  "preparation_only": true,
+  "primary_fixtures": [
+    "head_guard_synthetic",
+    "head_synthetic"
+  ],
+  "quality_allowed": false,
+  "source_reads": 0
+}

@@ -1,19 +1,26 @@
 {
   "actual_process_verification": false,
+  "first_STOP_sha256": "953d2b49fc51ac12d90745ae8eb25940b77ad3a615054f4d216d7b17138edf9f",
   "historical_reads": 0,
+  "old_checker_sha256": "dcb4e1487b9ef7ec9f3f3bb72be79c0afdf8ab61646bd5c0b0c90b5558a0fbd3",
   "passed": true,
+  "schema_fix": "NATIVE_ORIGIN_AND_ORIGINAL_BLOCK_END_CENSOR_AFTER_STOP0",
   "scope": "PURE_INDEPENDENT_PROCESS_FRAMEWORK_ONLY",
   "source_sha256": {
+    "NATIVE_CLOCK_SCHEMA_FIX.md": "4502128e209adc8600c630e9841b6078c62c62f258a10693506aa83dd956a3cf",
     "PROCESS_PREPARATION.md": "2e72a3366de1a4902b7facebdde6f3ce639b779566a265a1a05e3de5c8ee7a9d",
     "bank_reference.py": "cbaf5482a42950988c7af9cf4660105efbba8d7eeb38eada0680185460932f9b",
     "head_reference.py": "4bdaeda3aab82e03efdff95298ad76c3d8e4ed985fef92cd66ce4ad0e70dcf6c",
     "kernel_reference.py": "fb65265a1ebb0cf471bba4074e0118bcf6de6060518deaaae2628a8b7ce4c4e3",
+    "native_clock.py": "23697947f8c7294be888876f90a8e082249d02b50120d53054da3321c2e25d3a",
+    "native_clock_synthetic.py": "eb40ee5f1737aaed0552a7b77ec38a33f2a6a266bd23ca523f783b6cf8c308e2",
+    "native_clock_validation.json": "4482cc43bad8bb80083fa65cc4c0aae27abd5b4207f700960252ac05f281330b",
     "process_compare.py": "5810477bd7088c7b3fe1248abb08c1ccae5a0f41babae3cb622ea9df799150d9",
-    "process_guard.py": "8b4a6f1ec62c67b5403fef8c8f18c68fe5b3c2df265ccfec34a64a6582000ef6",
+    "process_guard.py": "981a9b23464bfaf08dd844365496a64e67c057321982b341a9ab43fb7b48c599",
     "process_guard_synthetic.py": "0d412b812e6f95f632b2a0073641e6cde2602a243f1f95a325861332e1ee6a4d",
     "process_preparation.json": "bd215f67ded92a967878515dbfb25945faf232b424839ee75b289b3830328fb0",
     "process_reference.py": "d777dfc619bcf8f79e0653734700d843001dc13acaaa526b1cbd938d90f85486",
-    "process_synthetic.py": "f278b468dcd9b5ca603a478a529a1b0a4304e79517e00831d456534c5ecbf76c",
-    "process_verify.py": "dcb4e1487b9ef7ec9f3f3bb72be79c0afdf8ab61646bd5c0b0c90b5558a0fbd3"
+    "process_synthetic.py": "e576d08d830043507ffa8e464b564c3e0213832d5fab50f2d60dbdba08b25246",
+    "process_verify.py": "0afbc3b6bc49b69180f08ec8000535529cc919e93715ff2f1a46194f463c17f6"
   }
 }

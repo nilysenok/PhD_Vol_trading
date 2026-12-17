@@ -1,0 +1,48 @@
+{
+  "ALFRED_failures_unchanged": true,
+  "actual_API_loads": 0,
+  "actual_CLOSE_reads": 0,
+  "code_digest": "7c0c1cea52895ebbb5f00af03fa4b732951ec28c7aa03bbbb2641e8df6c8c2ce",
+  "conditional_canonical_EOD": true,
+  "final_admission": false,
+  "first_print_certified": false,
+  "guard_checks": {
+    "actual_source_reads": 0,
+    "capability_mutations": 11,
+    "network_calls": 0,
+    "passed": true,
+    "prior_numeric_grant_denied": true,
+    "sealed_paths_tested": 19
+  },
+  "model_DEV_source_allowed": false,
+  "model_runs": 0,
+  "network_calls": 0,
+  "passed": true,
+  "predictor_admission": false,
+  "preparation_only": true,
+  "primary_sha256": {
+    "docs/plany/gibrid/source_cboe_dated_close_api/INPUTS.json": "85ee7ae957f2cb89804b6cabb40920ebdeea29b648892c8ba8a4f445a52ec36a",
+    "docs/plany/gibrid/source_cboe_dated_close_api/MODEL_READ_AUTH.json": "2c691f47dd68ef07b36a3bd63838a173c4bd71ae9be42f0862b5c729b4983a27",
+    "docs/plany/gibrid/source_cboe_dated_close_api/PLAN.md": "46fe56de0dc84f863a945690ba2b1ca5a0aa73956964dabe61b1ff0bd119172d",
+    "docs/plany/gibrid/source_cboe_dated_close_api/api.py": "16b699ab8f6d2273c2462214259005c697553e7f7a16ebfb99f3d1c113337329",
+    "docs/plany/gibrid/source_cboe_dated_close_api/core.py": "4df0d91809abca0dcad1c31b47c2f282f5ee8e477541b7be65e307a9c1634a17",
+    "docs/plany/gibrid/source_cboe_dated_close_api/guard.py": "322edd0e3580dbb62905f80c701c503e25d86458cbff649fd34a2b14dbbd0af0",
+    "docs/plany/gibrid/source_cboe_dated_close_api/synthetic.py": "fa70e1d56462fdefbb2d3bf7779d298199d0d4ca490be3d7572555dee80ff4e5",
+    "docs/plany/gibrid/source_cboe_dated_close_dev/admission.py": "dc02dd185a2395d64e363a59779f28e8c1209cc05ffa521f5f976730129b32ba",
+    "docs/plany/gibrid/source_cboe_dated_close_dev/reader.py": "09f211d4b7f4d8a7862e9e5f88c8d905913df2dae9fb9c21c4e449102e471a2c",
+    "docs/plany/gibrid/source_cboe_dated_close_dev/runner.py": "99d739250d9bfb01d85b53ff1c692315fc1ea5d8fa7a186ca9fd82b48478f4b3",
+    "docs/plany/gibrid/source_cboe_dated_close_dev/states.py": "10e5e2063747a240dfe022ac4e2b37f03effe017b47a718b4d5475d497200ddd",
+    "docs/plany/gibrid/source_cboe_dated_close_dev/synthetic.py": "024c6c133e5b71d3a045f24deca9b4a48e116a09d1be45e4af744e56d5cdb2bc"
+  },
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_MODEL_DEV_PAIR_SOURCE_V1",
+  "source_model_admission": false,
+  "state_checks": {
+    "actual_source_reads": 0,
+    "early_window_partial": true,
+    "future_scope_denied_before_source": true,
+    "no_positive_or_common_fallback": true,
+    "passed": true,
+    "standing_22_civil_dates": true,
+    "typed_nonpositive_preserved": true
+  }
+}

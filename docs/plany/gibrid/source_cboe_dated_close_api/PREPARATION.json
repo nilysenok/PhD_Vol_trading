@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_CLOSE_reads": 0,
+  "actual_model_or_Y_reads": 0,
+  "network_calls": 0,
+  "model_DEV_source_allowed": false,
+  "log_or_ratio_computed": false,
+  "model_parameters": false,
+  "code_digest": "7c0c1cea52895ebbb5f00af03fa4b732951ec28c7aa03bbbb2641e8df6c8c2ce"
+}

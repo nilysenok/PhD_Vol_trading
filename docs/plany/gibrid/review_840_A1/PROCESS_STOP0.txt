@@ -1,0 +1,10 @@
+First independent actual replay session11177 exited1.
+PASS full_2015Q1_1
+PASS full_2015Q1_5
+PASS full_2015Q1_22
+Trace: process_verify.py run line87 -> check.same(value,check.targets(dates,current[0]['s'],h))
+process_compare.py same line19 -> np.testing.assert_array_equal(np.isnat(left),np.isnat(right))
+AssertionError: Arrays are not equal; Mismatched elements27/1003 (2.69%).
+No primary/reference code or artifact modified; no head/currentY/loss read.
+This is not yet a scientific clock failure verdict: producer NaT eligibility semantics require code-only inspection.
+No replay retry authorized or executed.

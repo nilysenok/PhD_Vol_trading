@@ -1,0 +1,12 @@
+{
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_MODEL_DEV_PAIR_SOURCE_V1",
+  "model_DEV_source_allowed": false,
+  "prefix": [
+    "2014-01-01",
+    "2018-12-31"
+  ],
+  "source_model_fit_allowed": false,
+  "final_read_authorized": false,
+  "log_ratio_authorized": false,
+  "model_parameters_allowed": false
+}

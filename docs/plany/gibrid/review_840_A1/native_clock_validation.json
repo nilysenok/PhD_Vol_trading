@@ -1,0 +1,16 @@
+{
+  "HP_unchanged": true,
+  "absent_personal_origin_NaT": true,
+  "block_right_censor_NaT": true,
+  "historical_reads": 0,
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "no_replay_retry": true,
+  "passed": true,
+  "primary_unchanged": true,
+  "scope": "CHECKER_ONLY_NATIVE_DATE_SCHEMA",
+  "strict_ordinal": true
+}

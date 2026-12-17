@@ -14,7 +14,7 @@ def run(args):
     permit,manifest,native_rows=authorize(args,__file__)
     import numpy as np
     import pandas as pd
-    from . import process_reference as process,bank_reference as bank,process_compare as check
+    from . import process_reference as process,bank_reference as bank,process_compare as check,native_clock
     from models_v2.gl3v.gibrid.own_lj_io import packet
     reports=[];summaries=[];physical=0
     for tag,year in (('full',2016),('T2019',2018)):
@@ -84,7 +84,7 @@ def run(args):
                     key=f'{tag}_{block}_{h}'
                     with np.load(ROOT/'civil_provider_dev/data'/native_rows[key]['file'],allow_pickle=False) as native:
                         value=native['v'].copy()
-                        check.same(value,check.targets(dates,current[0]['s'],h))
+                        check.same(value,native_clock.targets(dates,current[0]['s'],h,end))
                         targets.append(value);masks.append(native['mask19'].copy())
                 joint=np.stack(targets,axis=2)
                 for h,quote in zip((1,5,22),current):
