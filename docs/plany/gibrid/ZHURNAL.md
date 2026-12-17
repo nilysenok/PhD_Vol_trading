@@ -4675,6 +4675,47 @@ HYBRID_COMPATIBILITY_PENDING остаётся. Research_route840 фиксиру�
 разных направления и ограниченный April information audit, без нового
 предиктора/исходов. Новый full/test2019/OOS/R22/DM не открывался.
 Общий agent-check повторён: те же124 прежних line-limit ошибок;
-изменённые файлы и секреты PASS. Хук .claude/pole.sh остаётся неисправен.
+изменённые файлы и секреты PASS. Хук .claude/kanon/pole.sh остаётся неисправен.
 
+
+
+## 2026-12-17 03:13 MSK · 839 fit готов, независимый replay идёт
+
+Продолжать до результата без финального ответа на промежуточном круге.
+H152_P22 прежняя, цели открыты; счётчик225302, 839quality ещё0.
+Fit839 завершён:54NPZ/96solvers/108cert/308040C-I-S-K values,
+918personal/actualsupport6/6, maxgradient8.2158e-12. First attempt0
+без stderr сохранён. Root5724arraySHA/manifest и C838bitwise54 PASS.
+Артефакты frozen48cac3826, фактического quality ещё нет.
+
+Independent fit58383 пересчитывает каждый I/S root+mpmath55 и выдачи:
+последний progress29/54 PASS, без STOP. Replay/model/precision/quality
+checker frozenbdfe639a9; precision cache введён ДО первого historical
+run, root core_check повторён, core_validation byte-identical.
+Не менять код внутри run и не запускать дублирующий полный primarysolve.
+
+Scorer/deep15tables и independentpure frozen286fd554c. Root all16M17,
+independent scorer/deep preparation PASS. Historicaldeep READ_AUTH=false.
+ПослеfitreviewPASS: зафиксироватьreview, rootразрешает864quality;
+послеindependentqualityPASS: rootauth+actualdeep и независимаясверка.
+Ни quality, ни deep на истории пока не запускались.
+
+Forwardclosed audit research:26exports только schema/date/ticker/version/
+opaqueSHA, source_closed_forward/*; forecast/Y/metric payload не открыт.
+Positive adapters/joins определены, numerical/causal admission pending;
+reserve сверит отдельно. Family postselection caveat не равен доказанному
+future-fitted HP; эти причины не смешивать. LGk1 иnon-k1 раздельно.
+Conditionalavailability route принята math-only0e93e7a34, source/domain/
+qualifiedF/certificate ещё не готовы, HYBRID_COMPATIBILITY_PENDING.
+
+Collector13434 продолжает frozen2302new requests: checkpoint104dates,
+213accepted/rejected0/62278bytes на последнем отчёте. D+2/no retry/
+2workers/2MB прежние. Cookies local/untracked, source-model false.
+Options840 math draft безquotes/839quality: reserve иarchitecture
+выбирают ОДИН logcontrast с общим own-past centering и matched level
+controls, не два numericalкандидата. HP/card/fit840 ещё не назначены.
+April audit только selected-case information diagnostics, не predictor.
+Новые численные full/test2019/OOS/R22/DM не считались и не открывались.
+Общийagent-check124 прежних ошибок; новые changed/secrets PASS;
+неисправен .claude/kanon/pole.sh, .claude не менять.
 

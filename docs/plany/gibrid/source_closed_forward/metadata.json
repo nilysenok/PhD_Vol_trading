@@ -1,0 +1,2099 @@
+{
+  "files": [
+    {
+      "branch": "full",
+      "bytes": 856259,
+      "component": "harj",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-05 00:00:00",
+        "minimum": "2017-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253045,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "e058c9e44fee62e4d039f1afb934ce2964448602b92b6aabcc03b926c01ed899",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-05 00:00:00",
+        "minimum": "2017-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253045,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "e058c9e44fee62e4d039f1afb934ce2964448602b92b6aabcc03b926c01ed899",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-05 00:00:00",
+        "minimum": "2017-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 856956,
+      "component": "lgbm_h1",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "bc27d994ba88d223f9805b434eba203004025ad17f8e81862a1ce956ac966731",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-05 00:00:00",
+        "minimum": "2017-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 187653,
+      "component": "harj",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 8602,
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "b8b659c39e48bd96dc3c033eeeb9c6e0c84ccdc9a6ed527c6de80e292a5b5ffc",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-03 00:00:00",
+        "minimum": "2019-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133858,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "bae0ad01450ce0f75f8c9570fd259fd204e647b6e28b6c2d8296a28423dc04e2",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-03 00:00:00",
+        "minimum": "2019-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133858,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "bae0ad01450ce0f75f8c9570fd259fd204e647b6e28b6c2d8296a28423dc04e2",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-03 00:00:00",
+        "minimum": "2019-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 187755,
+      "component": "lgbm_h1",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 8602,
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "e57cdd6f4db090bb500ef1e13cdb05c6ac9a6105416ec9ddb3e59c7e6376c500",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-03 00:00:00",
+        "minimum": "2019-01-04 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 856835,
+      "component": "harj",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-12 00:00:00",
+        "minimum": "2017-01-10 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253064,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "9de15f5127e0e2232e8c61c8e284ec52a08ff66db9f77571003605ae89575bed",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-12 00:00:00",
+        "minimum": "2017-01-10 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253064,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "9de15f5127e0e2232e8c61c8e284ec52a08ff66db9f77571003605ae89575bed",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-12 00:00:00",
+        "minimum": "2017-01-10 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 856946,
+      "component": "lgbm_h5",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "ac2c426c59b3788a0e815dd3ff78de707f3a3db87e2e0cf993c87230561cbfb1",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-12 00:00:00",
+        "minimum": "2017-01-10 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 187650,
+      "component": "harj",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 8602,
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "ecc0afd418a9aaf5afd48e831b30275785bd85ec90b6e6aa39d51c1c1523b948",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-10 00:00:00",
+        "minimum": "2019-01-11 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133866,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "4b6acf72acdd399f6afc93d49ff7b0576ec55f50f7b66f819c8aa9953a713781",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-10 00:00:00",
+        "minimum": "2019-01-11 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133866,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "4b6acf72acdd399f6afc93d49ff7b0576ec55f50f7b66f819c8aa9953a713781",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-10 00:00:00",
+        "minimum": "2019-01-11 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 197221,
+      "component": "lgbm_h5",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 8517,
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h5.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "1de6d4db785542996df072f22e5f6e021d913c7481787fbf64be58848b4ec2b8",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-01-10 00:00:00",
+        "minimum": "2019-01-11 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 857024,
+      "component": "harj",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-29 00:00:00",
+        "minimum": "2017-02-02 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253040,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "30206709db0eb22be0ba85f16cdb995522b510671a1073dff8900ec8e1ae19f0",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-29 00:00:00",
+        "minimum": "2017-02-02 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 1253040,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39492,
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39492,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "30206709db0eb22be0ba85f16cdb995522b510671a1073dff8900ec8e1ae19f0",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-29 00:00:00",
+        "minimum": "2017-02-02 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 854908,
+      "component": "lgbm_h22",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39488,
+      "h": 22,
+      "metadata_key_sha256": "543c2e51cf1d9a0f8a5269039a9a91c468c5670afcfb47b87449ce43a8011844",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39488,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "e03e2c0c23a8d252aa44a8edf9c53a3205f97984d4018d7b6450e3b26c4e4e95",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-29 00:00:00",
+        "minimum": "2017-02-02 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "full",
+      "bytes": 854923,
+      "component": "lgbm_h22k1",
+      "date": {
+        "maximum": "2025-12-30 00:00:00",
+        "minimum": "2017-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 39488,
+      "h": 22,
+      "metadata_key_sha256": "543c2e51cf1d9a0f8a5269039a9a91c468c5670afcfb47b87449ce43a8011844",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22k1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step"
+      ],
+      "projected_rows": 39488,
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "dff30fefac26ac2791e61ba6918c96abcf88d8399829fc813713b3bfae39fec3",
+      "step": {
+        "maximum": "2025",
+        "minimum": "2017",
+        "nulls": 0,
+        "unique": [
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2026-01-29 00:00:00",
+        "minimum": "2017-02-02 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 187649,
+      "component": "harj",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 8602,
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "299d60a4f33ab67273ada9da2f724c0970459b2a9a8ab19d8ab958ca7d296041",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-02-04 00:00:00",
+        "minimum": "2019-02-05 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133865,
+      "component": "xgb_x026",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "8bd8010605af588be526b2bbe970ccbb4f1eb406025699c4ca03cfe4ea3ebe10",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-02-04 00:00:00",
+        "minimum": "2019-02-05 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 133865,
+      "component": "xgb_x032",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "opora": "double",
+        "repl": "bool",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]"
+      },
+      "sha256": "8bd8010605af588be526b2bbe970ccbb4f1eb406025699c4ca03cfe4ea3ebe10",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-02-04 00:00:00",
+        "minimum": "2019-02-05 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 92163,
+      "component": "lgbm_h22",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "5c47add9005f5e9f53b845f00d71e02d5d167edd9f3b38f979d4ea2383ba6148",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-02-04 00:00:00",
+        "minimum": "2019-02-05 00:00:00",
+        "nulls": 0
+      }
+    },
+    {
+      "branch": "T2019",
+      "bytes": 92178,
+      "component": "lgbm_h22k1",
+      "date": {
+        "maximum": "2019-12-30 00:00:00",
+        "minimum": "2019-01-03 00:00:00",
+        "nulls": 0
+      },
+      "duplicate_ticker_origin": 0,
+      "exists": true,
+      "footer_rows": 4284,
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22k1.parquet",
+      "projected_columns": [
+        "ticker",
+        "date",
+        "tp",
+        "step",
+        "rol"
+      ],
+      "projected_rows": 4284,
+      "rol": {
+        "maximum": "test2019",
+        "minimum": "test2019",
+        "nulls": 0,
+        "unique": [
+          "test2019"
+        ]
+      },
+      "row_groups": 1,
+      "schema": {
+        "date": "timestamp[ns]",
+        "f": "double",
+        "rol": "string",
+        "rv": "double",
+        "step": "int64",
+        "ticker": "string",
+        "tp": "timestamp[ns]",
+        "versiya": "string"
+      },
+      "sha256": "f60e9198e980e6f5cda1079aa9565e57f3a51fc7b578f8da64ef83165a5baf7b",
+      "step": {
+        "maximum": "2019",
+        "minimum": "2019",
+        "nulls": 0,
+        "unique": [
+          "2019"
+        ]
+      },
+      "ticker": {
+        "maximum": "VTBR",
+        "minimum": "AFLT",
+        "nulls": 0,
+        "unique": [
+          "AFLT",
+          "ALRS",
+          "HYDR",
+          "IRAO",
+          "LKOH",
+          "LSRG",
+          "MGNT",
+          "MOEX",
+          "MTLR",
+          "MTSS",
+          "NVTK",
+          "OGKB",
+          "PHOR",
+          "RTKM",
+          "SBER",
+          "TATN",
+          "VTBR"
+        ]
+      },
+      "tp": {
+        "maximum": "2020-02-04 00:00:00",
+        "minimum": "2019-02-05 00:00:00",
+        "nulls": 0
+      }
+    }
+  ],
+  "forecast_target_metrics_read": false,
+  "numerical_payload_columns_read": [],
+  "scope": "METADATA_ONLY_NOT_ADMISSION"
+}

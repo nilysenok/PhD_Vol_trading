@@ -1,0 +1,291 @@
+{
+  "actual_final_read_allowed": false,
+  "candidate": null,
+  "closed_refit_allowed": false,
+  "domain_failure_policy": {
+    "lgbm_h22_missing_keys": "unclassified; no silent inner join or implicit fallback",
+    "missing_expected_row": "STOP_EXPECTED_DELIVERY_FAILURE",
+    "unregistered_scope": "DOMAIN_INELIGIBLE only under prospective independent source/version rule"
+  },
+  "files": [
+    {
+      "branch": "full",
+      "component": "harj",
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "47d116e8df1411688f7ed97e592d9fe83dbbbd46298faea74a03608b974577c2",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet",
+      "sha256": "e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "47d116e8df1411688f7ed97e592d9fe83dbbbd46298faea74a03608b974577c2",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h1.parquet",
+      "sha256": "e058c9e44fee62e4d039f1afb934ce2964448602b92b6aabcc03b926c01ed899"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "47d116e8df1411688f7ed97e592d9fe83dbbbd46298faea74a03608b974577c2",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h1.parquet",
+      "sha256": "e058c9e44fee62e4d039f1afb934ce2964448602b92b6aabcc03b926c01ed899"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h1",
+      "h": 1,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "47d116e8df1411688f7ed97e592d9fe83dbbbd46298faea74a03608b974577c2",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h1.parquet",
+      "sha256": "bc27d994ba88d223f9805b434eba203004025ad17f8e81862a1ce956ac966731"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "35519da834358582b7188bc6c2f5e77e615f016fcb88764a28fe74ae44f7e836",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet",
+      "sha256": "b8b659c39e48bd96dc3c033eeeb9c6e0c84ccdc9a6ed527c6de80e292a5b5ffc"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "35519da834358582b7188bc6c2f5e77e615f016fcb88764a28fe74ae44f7e836",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h1.parquet",
+      "sha256": "bae0ad01450ce0f75f8c9570fd259fd204e647b6e28b6c2d8296a28423dc04e2"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "35519da834358582b7188bc6c2f5e77e615f016fcb88764a28fe74ae44f7e836",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h1.parquet",
+      "sha256": "bae0ad01450ce0f75f8c9570fd259fd204e647b6e28b6c2d8296a28423dc04e2"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h1",
+      "h": 1,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "35519da834358582b7188bc6c2f5e77e615f016fcb88764a28fe74ae44f7e836",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h1.parquet",
+      "sha256": "e57cdd6f4db090bb500ef1e13cdb05c6ac9a6105416ec9ddb3e59c7e6376c500"
+    },
+    {
+      "branch": "full",
+      "component": "harj",
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "779066cd6b485df5976ce1b5b1acf51840e6024cdf17b2a01ff5c10fc49f9a1d",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet",
+      "sha256": "4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "779066cd6b485df5976ce1b5b1acf51840e6024cdf17b2a01ff5c10fc49f9a1d",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h5.parquet",
+      "sha256": "9de15f5127e0e2232e8c61c8e284ec52a08ff66db9f77571003605ae89575bed"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "779066cd6b485df5976ce1b5b1acf51840e6024cdf17b2a01ff5c10fc49f9a1d",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h5.parquet",
+      "sha256": "9de15f5127e0e2232e8c61c8e284ec52a08ff66db9f77571003605ae89575bed"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h5",
+      "h": 5,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "779066cd6b485df5976ce1b5b1acf51840e6024cdf17b2a01ff5c10fc49f9a1d",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h5.parquet",
+      "sha256": "ac2c426c59b3788a0e815dd3ff78de707f3a3db87e2e0cf993c87230561cbfb1"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8aba72494af277f593e450c3641bc10d3b49cee35a6fff5ea2f3b13c32bdb01c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet",
+      "sha256": "ecc0afd418a9aaf5afd48e831b30275785bd85ec90b6e6aa39d51c1c1523b948"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8aba72494af277f593e450c3641bc10d3b49cee35a6fff5ea2f3b13c32bdb01c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h5.parquet",
+      "sha256": "4b6acf72acdd399f6afc93d49ff7b0576ec55f50f7b66f819c8aa9953a713781"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8aba72494af277f593e450c3641bc10d3b49cee35a6fff5ea2f3b13c32bdb01c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h5.parquet",
+      "sha256": "4b6acf72acdd399f6afc93d49ff7b0576ec55f50f7b66f819c8aa9953a713781"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h5",
+      "h": 5,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8aba72494af277f593e450c3641bc10d3b49cee35a6fff5ea2f3b13c32bdb01c",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h5.parquet",
+      "sha256": "1de6d4db785542996df072f22e5f6e021d913c7481787fbf64be58848b4ec2b8"
+    },
+    {
+      "branch": "full",
+      "component": "harj",
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "878bd2244643e5bff1f685dd090630c1fddf5e57836fe4d0d0058652e97824cc",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet",
+      "sha256": "99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "878bd2244643e5bff1f685dd090630c1fddf5e57836fe4d0d0058652e97824cc",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h22.parquet",
+      "sha256": "30206709db0eb22be0ba85f16cdb995522b510671a1073dff8900ec8e1ae19f0"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "h": 22,
+      "metadata_key_sha256": "89bc7f7743c3b9c87c8ddc928997f27a8ad1634d2d68ce651a70edb465b7815c",
+      "metadata_target_key_sha256": "878bd2244643e5bff1f685dd090630c1fddf5e57836fe4d0d0058652e97824cc",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h22.parquet",
+      "sha256": "30206709db0eb22be0ba85f16cdb995522b510671a1073dff8900ec8e1ae19f0"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h22",
+      "h": 22,
+      "metadata_key_sha256": "543c2e51cf1d9a0f8a5269039a9a91c468c5670afcfb47b87449ce43a8011844",
+      "metadata_target_key_sha256": "ffa5ac4ac8d3f32ce8e543ccd2ae6d4c677350343c3aa9028d5ff43ad1f44a32",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22.parquet",
+      "sha256": "e03e2c0c23a8d252aa44a8edf9c53a3205f97984d4018d7b6450e3b26c4e4e95"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h22k1",
+      "h": 22,
+      "metadata_key_sha256": "543c2e51cf1d9a0f8a5269039a9a91c468c5670afcfb47b87449ce43a8011844",
+      "metadata_target_key_sha256": "ffa5ac4ac8d3f32ce8e543ccd2ae6d4c677350343c3aa9028d5ff43ad1f44a32",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22k1.parquet",
+      "sha256": "dff30fefac26ac2791e61ba6918c96abcf88d8399829fc813713b3bfae39fec3"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8c322faeeab9f7f71490025e6f4fd11657d07501a064ab03a7c1c0f08514d6f8",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet",
+      "sha256": "299d60a4f33ab67273ada9da2f724c0970459b2a9a8ab19d8ab958ca7d296041"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8c322faeeab9f7f71490025e6f4fd11657d07501a064ab03a7c1c0f08514d6f8",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h22.parquet",
+      "sha256": "8bd8010605af588be526b2bbe970ccbb4f1eb406025699c4ca03cfe4ea3ebe10"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8c322faeeab9f7f71490025e6f4fd11657d07501a064ab03a7c1c0f08514d6f8",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h22.parquet",
+      "sha256": "8bd8010605af588be526b2bbe970ccbb4f1eb406025699c4ca03cfe4ea3ebe10"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h22",
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8c322faeeab9f7f71490025e6f4fd11657d07501a064ab03a7c1c0f08514d6f8",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22.parquet",
+      "sha256": "5c47add9005f5e9f53b845f00d71e02d5d167edd9f3b38f979d4ea2383ba6148"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h22k1",
+      "h": 22,
+      "metadata_key_sha256": "71322391353b3ee717efc56142cc9772287ca6306b671a900f8898646b8d3bef",
+      "metadata_target_key_sha256": "8c322faeeab9f7f71490025e6f4fd11657d07501a064ab03a7c1c0f08514d6f8",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22k1.parquet",
+      "sha256": "f60e9198e980e6f5cda1079aa9565e57f3a51fc7b578f8da64ef83165a5baf7b"
+    }
+  ],
+  "forecast_column_if_later_admitted": "f",
+  "join_key": [
+    "component_version",
+    "branch",
+    "h",
+    "ticker",
+    "date"
+  ],
+  "numeric_opora_is_not_id": true,
+  "payload_columns_read": [],
+  "qualified_six_of_six": false,
+  "required_before_actual_read": [
+    "qualified_candidate_six_of_six",
+    "production_card_and_source_allowlist",
+    "independent_full_and_T2019_fit_HP_clocks",
+    "exact_composition_and_availability_certificate",
+    "raw_units_and_horizon_binding",
+    "common_closed_stream_mask_for_all_controls",
+    "independent_code_and_artifact_hash_review"
+  ],
+  "scope": {
+    "T2019": {
+      "origin_end_exclusive": "2020-01-01",
+      "origin_start": "2019-01-01",
+      "required_rol": "test2019"
+    },
+    "full": {
+      "origin_end_exclusive": "2026-01-01",
+      "origin_start": "2017-01-01"
+    }
+  },
+  "source_semantics": {
+    "harj_T2019": "separate run_test fit tp<=Dec2017",
+    "lgbm_h22_k1": "separate version; excluded from causal proposal until independent exact proof",
+    "lgbm_h5": "geometric seed forecast versus historical mean seed-loss benchmark differ",
+    "xgb_T2019": "year_slice annual full model, final_train tp<Jan2019; not HARJ frozen2017"
+  },
+  "status": "METADATA_DOMAIN_DEFINED_CAUSAL_ADMISSION_PENDING",
+  "target_join": "tp matches separately admitted raw target-date oracle for h; no future averaging",
+  "units": {
+    "quantity": "realized variance of the single target session",
+    "raw_target_unit_id": null,
+    "raw_unit_binding_passed": false,
+    "scale_conversion": "none"
+  }
+}

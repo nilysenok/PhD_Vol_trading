@@ -1,10 +1,13 @@
 """Independent artificial M17, reference breadth, and release-gate checks."""
 from pathlib import Path
-import sys, hashlib, json
+import sys, hashlib, json, ast
 import numpy as np
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[4]))
 from models_v2.gl3v.gibrid import evaluate839 as m
+tree=ast.parse(Path(__file__).with_name('quality.py').read_text())
+constants={node.targets[0].id:ast.literal_eval(node.value) for node in tree.body if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name) and node.targets[0].id in ('FINAL','REFS')}
+assert constants['FINAL']==m.RULES and constants['REFS']==m.REFS
 rng=np.random.default_rng(839)
 s=np.arange('2016-01-04','2016-01-13',dtype='datetime64[D]')
 y=np.exp(rng.normal(size=(len(s),17))); y[0,:8]=np.nan; y[1,:4]=0

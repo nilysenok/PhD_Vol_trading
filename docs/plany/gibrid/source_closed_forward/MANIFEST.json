@@ -1,0 +1,42 @@
+{
+  "ADAPTER_CONTRACT.json": {
+    "bytes": 14894,
+    "sha256": "f8c5069e7bab84f2375d124efb17171f6009619118dca7b4735c42b186e7ac86"
+  },
+  "PLAN.md": {
+    "bytes": 5014,
+    "sha256": "2d15f8a900e45416efba33133d7c581b7735390c24f95b366980e365e05dc3a6"
+  },
+  "REPORT.md": {
+    "bytes": 14828,
+    "sha256": "133640e20162d835a276da5fddec4c4c5ab267fdc0f5cd1f1805a4fed08e6a9b"
+  },
+  "check.py": {
+    "bytes": 1091,
+    "sha256": "79809b5f797a62054a268b35d6e76f9af2963a32df6a03980adc17172f07ba35"
+  },
+  "join_metadata.json": {
+    "bytes": 327,
+    "sha256": "112dc647303100d1aa4008a52613e15723731d361ac3e7560eb46db58dd1915d"
+  },
+  "metadata.json": {
+    "bytes": 49309,
+    "sha256": "b8f16d258d741390c264276dff14a8d40612d91fb0c6aabf580d1a3b30464f9e"
+  },
+  "metadata.py": {
+    "bytes": 4425,
+    "sha256": "2dbd6cfb62357b8b2da73fc14ada8148c3371d8034b360729c992a4c3e913aee"
+  },
+  "metadata_path_attempt.json": {
+    "bytes": 6002,
+    "sha256": "38fbfef661e4b5eb9224941c4fb17ac367f04ab7e21b32142ec242e5fadf50ad"
+  },
+  "metadata_v2.json": {
+    "bytes": 53552,
+    "sha256": "965adc5bc4f70ea90e7b406c45b44700130828b8c00694c9c3ecba1ebbc4d713"
+  },
+  "xgb_selection_metadata.json": {
+    "bytes": 361,
+    "sha256": "18a462ef7d4476008ae3060e8accf8524875dfd5852bc6411e33d6d4b60c92bc"
+  }
+}

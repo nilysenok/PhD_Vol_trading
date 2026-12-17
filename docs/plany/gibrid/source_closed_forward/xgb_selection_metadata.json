@@ -1,0 +1,25 @@
+{
+  "source": "../PhD_Vol_trading_gl3v_xgb/docs/plany/xgb/tik/krug_11/VYBOR_K11.csv",
+  "columns_read": [
+    "h",
+    "stupen",
+    "forma"
+  ],
+  "metadata": {
+    "h": [
+      1,
+      5,
+      22
+    ],
+    "stupen": [
+      "T28lxc62gv100",
+      "T28lxc62gv25",
+      "T28lxc62gv25"
+    ],
+    "forma": [
+      "T2v",
+      "T2a",
+      "T2a"
+    ]
+  }
+}

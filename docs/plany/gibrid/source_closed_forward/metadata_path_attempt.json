@@ -1,0 +1,189 @@
+{
+  "files": [
+    {
+      "branch": "full",
+      "component": "harj",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h1.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h1.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h1",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h1.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h1.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h1.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h1",
+      "exists": false,
+      "h": 1,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h1.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "harj",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h5.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h5.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h5",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h5.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h5.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h5.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h5",
+      "exists": false,
+      "h": 5,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h5.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "harj",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_h22.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_h22.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h22",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22.parquet"
+    },
+    {
+      "branch": "full",
+      "component": "lgbm_h22k1",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_full_h22k1.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "harj",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x026",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x026/XGB_X026_T2019_h22.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "xgb_x032",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/ryady_x032/XGB_BAZA_T2019_h22.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h22",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22.parquet"
+    },
+    {
+      "branch": "T2019",
+      "component": "lgbm_h22k1",
+      "exists": false,
+      "h": 22,
+      "path": "/Users/nilysenok/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/nh/ryady/LGBM_NH_T2019_h22k1.parquet"
+    }
+  ],
+  "forecast_target_metrics_read": false,
+  "numerical_payload_columns_read": [],
+  "scope": "METADATA_ONLY_NOT_ADMISSION"
+}

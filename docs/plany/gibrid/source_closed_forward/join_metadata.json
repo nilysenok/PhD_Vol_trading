@@ -1,0 +1,22 @@
+{
+  "scope": "METADATA_ONLY",
+  "lgbm_h22_missing_origin_keys": [
+    [
+      "AFLT",
+      "2025-07-22 00:00:00"
+    ],
+    [
+      "MOEX",
+      "2025-03-04 00:00:00"
+    ],
+    [
+      "RTKM",
+      "2025-03-20 00:00:00"
+    ],
+    [
+      "VTBR",
+      "2025-03-04 00:00:00"
+    ]
+  ],
+  "lgbm_h22_extra_origin_keys": []
+}
