@@ -1,0 +1,18 @@
+{
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_DEV_VALUE_VALIDATION_ONLY",
+  "DEV_CLOSE_validation_authorized": true,
+  "network_collection_authorized": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "6c24fe5e9adbe4e0167d24a76d2677af2fa8136740aa9f4b22fd3a9889a8f5fb",
+  "review_sha256": "3915eb8a2239fe4ee24f4c400cf23fdce1652342b196e12ac9f771ae24b04608",
+  "inputs_sha256": "f3cf0ddca588bed8e14ed93c1dc9365d0456b60c5b368caa3274c19109a11f98",
+  "field": "CLOSE",
+  "series": [
+    "VIX",
+    "VIX3M"
+  ],
+  "prefix_start": "2014-01-01",
+  "prefix_end": "2018-12-31",
+  "root_commit": "be71bbf636523273b0999b86b42a824973b18258"
+}
