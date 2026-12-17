@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "historical_values_read": 0,
+  "actual_source_imports": 0,
+  "calendar_masks_B": true,
+  "state_path_index": true,
+  "teacher_target_denominator": true,
+  "separate_forecast_bounds": true,
+  "complete54_before_readers": true
+}
