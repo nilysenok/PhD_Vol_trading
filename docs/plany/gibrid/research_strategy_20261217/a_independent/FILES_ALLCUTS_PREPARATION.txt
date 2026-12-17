@@ -1,0 +1,6 @@
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_expand_source.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts_pure.py
+docs/plany/gibrid/research_strategy_20261217/a_independent/ALLCUTS_PREPARATION.json
+docs/plany/gibrid/research_strategy_20261217/a_independent/ALLCUTS_PREPARATION.md
+docs/plany/gibrid/research_strategy_20261217/a_independent/FILES_ALLCUTS_PREPARATION.txt

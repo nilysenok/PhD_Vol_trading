@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_source_reads": 0,
+  "actual_model_fits": 0,
+  "protocol": "NUMERICAL_POLISH1",
+  "source_window": "2014-06-09 <= date < 2018-01-01",
+  "source_columns": [
+    "date",
+    "ticker",
+    "rv"
+  ],
+  "tau": 1.0,
+  "old_gradient_limit": 1e-07,
+  "polished_gradient_limit": 1e-09,
+  "max_total_iterations_per_branch": 2000,
+  "max_workers": 3,
+  "original_first_cut_reused": true,
+  "new_prefixes": 12,
+  "schedule_prefixes": 13,
+  "branch_cut_scopes": 18,
+  "delivery_keys": 54,
+  "training_primary_authority": "OLD completed FIT_RECEIPT schedule and past digests only; no primary theta initialization",
+  "pending": "Actual root GO and all13 training; new primary POLISH1/forecast receipt rebinding plus strict all54 prediction proof",
+  "pure_cases": [
+    "default deny before source/preflight",
+    "13/18/54 complete invented schedule",
+    "one source load",
+    "first reuse without optimizer",
+    "12 distinct remaining jobs",
+    "3-worker failure batch prevents next dispatch",
+    "false first parity blocks source",
+    "old1e-7 then both polish1e-9",
+    "three-column physical stop before 2018",
+    "raw/csv/qualified-lock mutation before parser"
+  ],
+  "command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_allcuts_pure",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts.py": "0ae1e4868a1153a15cfdf9d14e59d92e61b1aff6c9ac4f68a419611ef29ed552",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_expand_source.py": "98aae484fc0c0355b2116d9c848f4164229d109c34f564f8460e7575d475a022",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts_pure.py": "a7bbc62c8c51d33d57d6b75c6510a0e9e769e156cfe70051f6714b5096de5743"
+  }
+}
