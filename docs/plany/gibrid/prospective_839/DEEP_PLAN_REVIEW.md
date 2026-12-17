@@ -35,3 +35,7 @@ Exact target identities между h считать зависимым эпиз�
 
 С этим уточнением DEEP_PLAN соответствует V2 и не расширяет admission.
 Полезность, причинность и конечные цели этим текстом не устанавливаются.
+
+Повторный fixed-pass: обновлённый DEEP_PLAN прочитан текстом. Counterexample,
+geometric/M17-scale различие, exact clipped difference и rankfallbackrule
+внесены корректно. Замечание устранено; исторические839 данные не читались.

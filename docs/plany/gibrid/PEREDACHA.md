@@ -1,3 +1,38 @@
+## 2026-12-17 03:02 MSK · 839 fit идёт, источники и final route отдельно
+
+Поручение продолжать до результата действует. H152_P22 прежняя, цели
+открыты, счётчик225302; 839quality ещё0. Метаданные54/918 независимо
+и root повторно PASS, potential6/6; frozen1c42753f9. Fit caller frozen
+78453be9f после pure/independent: schema835h исправлена до истории.
+Реальный fit/support запущен агентом architecture в16755, первый stdout/
+stderr в early_839_attempts/attempt0.*. Последний progress33/54,
+stderr0; при STOP сохранять, не менять frozen solver/пороги.
+Independent review готовит сверку54/96solvers/308040C-I-S-K values,
+918personal/6gates и exact Decimal certificate; currentY ещё закрыт.
+
+Scorer evaluate839 и deep839 подготовлены только на synthetic, не frozen
+и не запускались на истории. Deep plan frozen519beb9cb; важная поправка:
+sum-zero личных slopes не означает zeroQLIKEscale даже full/equal/nocap.
+Reserve готовит независимый deep checker. Quality только после полного
+fit review, root проверки и фиксации scorer. Ожидается864ledger.
+
+DailyVIX collector+review frozen1c42753f9; root grant4c8dce397 разрешил
+только2302новых source-only requests, no retry/redirect,2workers,2MB.
+Archive_source ведёт PTY13434, checkpoint52dates:104new+2reuse accepted,
+rejected0. Cookies только local_headers, НЕ stage каталог целиком.
+Ни модельного допуска, ни добавления VIX в839 нет.
+
+AVAILABILITY_SCOPE_REVIEW + независимая математика нашли условный
+исполнимый путь: заранее заданный usage domain/fallback, независимыйF,
+bounded closedhead и uniform certificate; expected delivery failure STOP.
+Параметры/численный certificate/forward source proof ещё отсутствуют,
+HYBRID_COMPATIBILITY_PENDING остаётся. Research_route840 фиксирует три
+разных направления и ограниченный April information audit, без нового
+предиктора/исходов. Новый full/test2019/OOS/R22/DM не открывался.
+Общий agent-check повторён: те же124 прежних line-limit ошибок;
+изменённые файлы и секреты PASS. Хук .claude/pole.sh остаётся неисправен.
+
+
 ## 2026-12-17 02:48 MSK · 839: metadata этап, новые источники отдельно
 
 Продолжается поручение довести до результата без остановки. H152_P22
