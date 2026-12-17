@@ -1,0 +1,5 @@
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/.gitignore
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/driver.py
+docs/plany/gibrid/source_alfred_bulk_vxv_resume/synthetic.py

@@ -71,7 +71,7 @@ def form_contract(body):
     assert action==URL and f['method'].lower()=='post', 'form action/method drift'
     assert not f['hidden'] and not f['duplicates'] and set(f['fields'])==FIELDS, 'unexpected fields/hidden values: STOP before POST'
     assert f['fields']['form[selected_vintage_dates][]']['multiple'], 'multiselect schema drift'
-    for key, value, label in (('form[units]', 'lin', 'Levels'),
+    for key, value, label in (('form[units]', 'lin', 'Index'),
             ('form[file_type]', '2', 'Observations by Vintage Date, All Observations'),
             ('form[file_format]', 'csv', 'Zipped CSV')):
         matches=[o for o in f['options'].get(key, []) if o['value']==value]

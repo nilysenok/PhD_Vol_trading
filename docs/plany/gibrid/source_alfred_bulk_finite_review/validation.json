@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_numeric_admission": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_calls": 0,
+  "actual_CSV_numeric_reads": 0,
+  "model_or_Y_reads": 0,
+  "code_digest": "33eb76869174edfe94365f809866b86319baaf8ef72e64f46bc55c421f628490",
+  "original_strict_result_sha256": "8f864f7e94bc7c05473a54f7419f0215083797ff5b8ac6e41032c569d656ae84",
+  "original_strict_result_still_FALSE": true,
+  "prefix_invariance": true,
+  "certificate_scope": "FULL21D_FINITE_MAP_AND_LAST_FINITE21_ONLY",
+  "raw_snapshots_equated": false,
+  "latest_row_status_forbidden_for_model": true,
+  "pure": {
+    "passed": true,
+    "actual_numeric_reads": 0,
+    "prefix_invariance": true,
+    "later_columns_removed_changed_reordered": true,
+    "NA_union_rows_invariant": true,
+    "full_finite_support_not_just_latest": true,
+    "strict_failure_not_rewritten": true,
+    "raw_statuses_kept_distinct": true,
+    "empty_not_NO_COLLECTION": true,
+    "finite_zero_negative_retained": true,
+    "future_nonmissing_before_Decimal": true,
+    "carrier_features_absent": true,
+    "age_reference": "VINTAGE_D"
+  },
+  "guards": {
+    "passed": true,
+    "no_grant_before_bodies": true,
+    "no_overwrite_before_bodies": true,
+    "sealed_path_mutations": 19,
+    "grant_mutations": 14,
+    "positive_case_metadata_only": true
+  },
+  "code_sha256": {
+    "source_alfred_bulk_finite/admission.py": "df1da04850be47ed8443dd364fe44a3165bd6b5e392780e7c9ec425803c30373",
+    "source_alfred_bulk_finite/finite.py": "4ee831ff457b0ea56d26f7e8893f94e4fa2869d1e1a65e5e06790bf81947bbb5",
+    "source_alfred_bulk_finite/runner.py": "866b1edb4687488da6ecbee55a786662e27f962d1e17d9614267ff325685b260",
+    "source_alfred_bulk_finite/state.py": "d6344f1a5fd7dcb1748a33e0225e2bc2bbba9316aa03e54546d83defff281838",
+    "source_alfred_bulk_finite/synthetic.py": "54b6d4705eac4f2f60e881fffda1fa51efbca0b73381bc7716fe0ed6dc305060",
+    "source_alfred_bulk_parity/admission.py": "ccb78cdb1ab25348ae83314c12fe00b41e35107ce2610279e98890da33f726de",
+    "source_alfred_bulk_parity/contract.py": "18950fc32f118bd871f2bafce84d34f9d53759dd88321403b707b713be631425",
+    "source_alfred_bulk_parity/metadata.py": "38951905239d964489fcfb0083127eb6973b98f0155ce26a0e18ce773cf4cc56",
+    "source_alfred_bulk_parity/parity.py": "db464c5bc7c82e3afbb2b905ca47436dddb6f654ea3bfa5b4f97b84671a8ca54",
+    "source_alfred_bulk_parity/runner.py": "e752306362e52a661ef4382317750d2421e07336eab7fe4f484fc03511726c21",
+    "source_alfred_bulk_parity/synthetic.py": "9b28a9ff84282a34f70f54a642b5613e3e25262f293a42dc9f110f98569b65d9"
+  }
+}

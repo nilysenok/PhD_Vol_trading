@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "http_requests": 0,
+  "numeric_values_parsed": false,
+  "payload_changed": false,
+  "original_STOP_preserved": true,
+  "actual_lin_label": "Index",
+  "fresh_GET_only": true,
+  "POST_requests_observed": 0,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "contract_sha256": "c596969002916dbafeead3a64549ff591a38a3619d7112fd5cdc064f3abb69e7",
+  "html_sha256": "837a33bd230356b3cb4a45f9f1eed95621ffdeab27636ed9d1601064e580abf0",
+  "first_stop_sha256": "079cd7f9ff92b020700fb742a990b5866145c3274fad76fbcd6cedadf2774db8"
+}

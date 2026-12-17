@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "network_calls": 0,
+  "numeric_values_parsed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "source_sha256": {
+    "docs/plany/gibrid/source_alfred_bulk_vxv_resume/PLAN.md": "f9e838c47381acf256f400e50c573926a17a40f449745debfa9b110cf7a376c4",
+    "docs/plany/gibrid/source_alfred_bulk_vxv_resume/driver.py": "df44d1874bd427399317dfeca23e5c065b36c35c1b5b7faffdd5281e43d404d3",
+    "docs/plany/gibrid/source_alfred_bulk_vxv_resume/synthetic.py": "a5329c810500de78dcf152ecac6b7387a8aad87935a713419e94dcd8af1d5cb5",
+    "docs/plany/gibrid/source_alfred_bulk_vxv_pilot/contract.py": "c596969002916dbafeead3a64549ff591a38a3619d7112fd5cdc064f3abb69e7",
+    "docs/plany/gibrid/source_alfred_bulk_vxv_pilot/transport.py": "7185ed27334473f507efc73f9cdd121e3f01b5843a5888a17b9c4631077f448f",
+    "docs/plany/gibrid/source_alfred_bulk_vxv_label/input_bindings.json": "820c72ed3aa29744686f9ac5466776b7806e37749bef1cb44e7b7c5a50e0ddbf"
+  },
+  "POST_first": true,
+  "old_GET_referenced_not_reissued": true,
+  "old_GET_bytes": 282102,
+  "maximum_total_requests": 3,
+  "context_failures_no_GET": true,
+  "mixed_expired_STOP": true,
+  "original_STOP_retained": true
+}

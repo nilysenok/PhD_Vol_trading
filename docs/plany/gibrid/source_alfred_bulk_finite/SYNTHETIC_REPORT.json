@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_numeric_reads": 0,
+  "HTTP": 0,
+  "original_strict_result_unchanged": true,
+  "last_finite_not_latest_row": true,
+  "absent_not_provider_missing": true,
+  "full_windows": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_sha256": {
+    "admission.py": "df1da04850be47ed8443dd364fe44a3165bd6b5e392780e7c9ec425803c30373",
+    "finite.py": "4ee831ff457b0ea56d26f7e8893f94e4fa2869d1e1a65e5e06790bf81947bbb5",
+    "runner.py": "866b1edb4687488da6ecbee55a786662e27f962d1e17d9614267ff325685b260",
+    "state.py": "d6344f1a5fd7dcb1748a33e0225e2bc2bbba9316aa03e54546d83defff281838",
+    "synthetic.py": "54b6d4705eac4f2f60e881fffda1fa51efbca0b73381bc7716fe0ed6dc305060"
+  }
+}

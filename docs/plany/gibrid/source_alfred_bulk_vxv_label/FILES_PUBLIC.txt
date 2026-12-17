@@ -1,0 +1,5 @@
+docs/plany/gibrid/source_alfred_bulk_vxv_label/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_vxv_label/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_vxv_label/input_bindings.json
+docs/plany/gibrid/source_alfred_bulk_vxv_label/replay.py
+docs/plany/gibrid/source_alfred_bulk_vxv_label/label_metadata.json

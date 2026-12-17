@@ -1,0 +1,42 @@
+{
+  "passed": false,
+  "stop_reason": "full old-window date grid mismatch; absent-row is not NA",
+  "details": {
+    "stage": "FULL_OLD_WINDOW_GRID",
+    "vintage": "2014-06-07",
+    "window": [
+      "2014-05-17",
+      "2014-06-07"
+    ],
+    "missing_from_bulk": [],
+    "extra_in_bulk": [
+      "2014-06-06"
+    ],
+    "extra_row_kinds": {
+      "2014-06-06": "PROVIDER_MISSING"
+    }
+  },
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "series": "VIXCLS",
+  "vintages": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "bulk_window": [
+    "2014-05-17",
+    "2018-01-03"
+  ],
+  "exact_decimal_na": true,
+  "no_fill": true,
+  "no_tolerances": true,
+  "scope": "VIXCLS_TWO_VINTAGE_OFFLINE_PARITY_ONLY",
+  "zip_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306",
+  "reference_bindings_sha256": "3ee1bcd691c0649fb37eb82bdab3a0c9d1296c9de216308deec7ecb94f191982",
+  "code_digest": "481368673e6bbdd23d3907e9265677b277cd6fab41cf2d07f4c8f2027d5326b8",
+  "numeric_decimal_calls": 0,
+  "network_requests": 0,
+  "russian_target_reads": 0,
+  "forecast_value_reads": 0,
+  "quote_transforms": 0
+}

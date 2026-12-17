@@ -1,0 +1,34 @@
+{
+  "dense_recovery_budget_modified": false,
+  "error_reason": "required public mode/label drift",
+  "error_type": "AssertionError",
+  "numeric_values_parsed": false,
+  "passed": false,
+  "predictor_admission": false,
+  "request_count": 1,
+  "requests": [
+    {
+      "body_cap": 500000,
+      "body_sha256": "837a33bd230356b3cb4a45f9f1eed95621ffdeab27636ed9d1601064e580abf0",
+      "bytes": 282102,
+      "content_type": "text/html; charset=utf-8",
+      "elapsed_seconds": 0.950534584,
+      "error_type": null,
+      "final_url_matches_requested": true,
+      "method": "GET",
+      "oversize": false,
+      "path": "/series/downloaddata",
+      "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+      "query_field_names": [
+        "seid"
+      ],
+      "slot": 1,
+      "status": 200
+    }
+  ],
+  "source_model_admission": false,
+  "this_pilot_body_cap": 1028387,
+  "this_pilot_observed_body_bytes": 282102,
+  "unrelated_prior_probe_bytes_not_borrowed": true,
+  "verdict": "STOP_NO_RETRY_NO_NUMERIC_PARSE"
+}
