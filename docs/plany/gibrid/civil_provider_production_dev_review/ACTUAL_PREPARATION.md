@@ -1,6 +1,9 @@
 # Independent production-router DEV actual checker prepared
 
-Actual numerical validation has NOT run. The default actual_check CLI stops
+This production-router numerical validation has NOT run. Earlier authorized
+A1 verification did expose the same DEV raw source; this is not a new model
+design or an all-data-unseen claim. New production outputs remain unopened.
+The default actual_check CLI stops
 before model/source/NPZ imports. It uses the existing ROOT_DEV_GRANT and
 requires root's explicit actual flag plus exact primary-manifest/grant SHA
 pins. No additional auth JSON or permission flow. All54 primary and54 oracle
