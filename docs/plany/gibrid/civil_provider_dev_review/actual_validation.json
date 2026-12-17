@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "scope": "CIVIL_DEV_ENGINEERING_PARITY_ONLY",
+  "files": 54,
+  "forecast_matrices": 216,
+  "forecast_values": 308040,
+  "bitwise_matrices": 216,
+  "physical_label_cases": 54,
+  "state_checks": 918,
+  "teacher_rows": 472820,
+  "max_abs": 0.0,
+  "max_relative": 0.0,
+  "raw_DEV_physical_calendar": true,
+  "immutable_teacher_denominators_checked": true,
+  "availability_kind": "SIMULATED_REPLAY_CONTRACT",
+  "historical_ingestion_admission": false,
+  "source_model_admission": false,
+  "final_admission": false,
+  "metrics_computed": 0,
+  "oracle_as_input": false,
+  "artifacts": [
+    {
+      "key": "T2019_2015Q1_1",
+      "sha256": "2d3597d33d450db942c20e5479f4a2af2a2d11ae1734f21e9c0e117118609389"
+    },
+    {
+      "key": "T2019_2015Q1_22",
+      "sha256": "b445ab8f2ee2fc57ee2f4002621ce39309405a86c89d7c035dea53a6c8cc71b3"
+    },
+    {
+      "key": "T2019_2015Q1_5",
+      "sha256": "5df61d9f85bd485cc0e0f93fb5c805860482e7ec4333541c80635ee5f6d54c16"
+    },
+    {
+      "key": "T2019_2015Q2_1",
+      "sha256": "fac35a938ba138c965e5248ab5f114465e64488156f609b1a2e98823c8f28d74"
+    },
+    {
+      "key": "T2019_2015Q2_22",
+      "sha256": "881f785b81f2d2187f1a882700f40967b78b47bdb53ddd73576944da621e0c3c"
+    },
+    {
+      "key": "T2019_2015Q2_5",
+      "sha256": "7d8a4cabf70e26ac8d78f94256e422187aced387b1bedc429ad9f8aa9fa48251"
+    },
+    {
+      "key": "T2019_2015Q3_1",
+      "sha256": "c75ad0c678929d5c10115470d153c52ffc70663d783139a839beb318e729c030"
+    },
+    {
+      "key": "T2019_2015Q3_22",
+      "sha256": "bb67ee87d7c534ab812a0270754c27d66ebe3d9eeb4a81c1dd8260af8c9d7f62"
+    },
+    {
+      "key": "T2019_2015Q3_5",
+      "sha256": "09a844ca763984c3ff0aeb8bab8baaf0f853b74c7662cffebb0ad8b463837210"
+    },
+    {
+      "key": "T2019_2015Q4_1",
+      "sha256": "d24cc4c85d12f1902430b97e02a72037b8fcffd980a5e7ee079e91e1110b0aa2"
+    },
+    {
+      "key": "T2019_2015Q4_22",
+      "sha256": "d966971dcf288fa3a08518091722e601e2eef43f2d626b81f70fec7431686f49"
+    },
+    {
+      "key": "T2019_2015Q4_5",
+      "sha256": "fe3914f984f6b39f313d2617f5669cd5e62bdb9807a59a362874313f54124009"
+    },
+    {
+      "key": "T2019_2016Q1_1",
+      "sha256": "931332cf1ee65b5de895e6e90c9dca18db656e2384421b090f9779cf6da8defd"
+    },
+    {
+      "key": "T2019_2016Q1_22",
+      "sha256": "f8a8adbc2af48a76f6c2e0dabba473453f5fad4672201a153c42b613345b48ee"
+    },
+    {
+      "key": "T2019_2016Q1_5",
+      "sha256": "6cfa223250186eec2ed99ab6522c42b985cd21ad3ed7ed91801fe932f62873a3"
+    },
+    {
+      "key": "T2019_2016Q2_1",
+      "sha256": "a737ffaa5b1833f1975f06a6d25ea7ed26de2a96b04f2a6b4b7eb2c20898c3d7"
+    },
+    {
+      "key": "T2019_2016Q2_22",
+      "sha256": "8f7814314ba00c3d37b2d0f4bb63e1459b78af579d8c09f61db7917981e76224"
+    },
+    {
+      "key": "T2019_2016Q2_5",
+      "sha256": "f846c4fcc3ebd53ab25fca454706495a7a4387b91c450b56c2792ffb723db487"
+    },
+    {
+      "key": "T2019_2016Q3_1",
+      "sha256": "3640355cc0e479be699fc2ae309074ac6429d0c1ed43410920b49f529d019246"
+    },
+    {
+      "key": "T2019_2016Q3_22",
+      "sha256": "bcde0360baba3a499bd4d781207ae4e5a5fe99265826fe3bca6946c0876caefd"
+    },
+    {
+      "key": "T2019_2016Q3_5",
+      "sha256": "357232785831ad81e3b44895ac41e96ba802ca3309c649b8f371a277e33c7f6b"
+    },
+    {
+      "key": "T2019_2016Q4_1",
+      "sha256": "57858e5c6d75baeaa204fcbc028b15693b6e6b646e561b213ba738ebb9366ead"
+    },
+    {
+      "key": "T2019_2016Q4_22",
+      "sha256": "2e574049d64ec59caa72bcc11393871b3ca086a3358ecb9c1d4c56008f7bd65a"
+    },
+    {
+      "key": "T2019_2016Q4_5",
+      "sha256": "a4fc12390ede4f8cbca6584f6c4485ed957154ee28b85933bdc461b555af41c7"
+    },
+    {
+      "key": "T2019_2017Q1_1",
+      "sha256": "9bf7c12a12195f6ccd3b88ae29e629b45689a5c3ce7fe753394bd1f43b99cdef"
+    },
+    {
+      "key": "T2019_2017Q1_22",
+      "sha256": "51235c3e1cbc971187cc99485521091866ac8370731e7fab90dd2af0c828a8be"
+    },
+    {
+      "key": "T2019_2017Q1_5",
+      "sha256": "bb2828454b763468d56ecffb3ad15da9ca232e84f4206cd80a766a6f138ea37a"
+    },
+    {
+      "key": "T2019_2017Q2_1",
+      "sha256": "ec3de7686b165395d17c28ac3bd974dc5d51c055125d430574962ad8726f0441"
+    },
+    {
+      "key": "T2019_2017Q2_22",
+      "sha256": "f17b03b0c31086c3da4f5fa5e75aa4942415bfe1e3e59d4667700365618f268c"
+    },
+    {
+      "key": "T2019_2017Q2_5",
+      "sha256": "2807c8b3a7f9c2bdf0fc071c5df333c99797b93898afacbdc5460ba962185aa0"
+    },
+    {
+      "key": "T2019_2017Q3_1",
+      "sha256": "022005c6e2f0b4477a30c87977ef2702fa7acbb4eca0f63a5da947d8df38c7a3"
+    },
+    {
+      "key": "T2019_2017Q3_22",
+      "sha256": "f0335847b103d2d9b1fc16df4ae571f92a45e54a5c1a256772e3bc58688e21e3"
+    },
+    {
+      "key": "T2019_2017Q3_5",
+      "sha256": "10308a81b491b4dc0369ba82e3675579d40c1ef964d3f6e9b71c91031267afc4"
+    },
+    {
+      "key": "T2019_2017Q4_1",
+      "sha256": "ad0ff2776d1b1ab99272e6cee611350ccc9a30089bfecde545522626300d16ea"
+    },
+    {
+      "key": "T2019_2017Q4_22",
+      "sha256": "18c57365cead81dc56b0677f744871802bea25d77c1900413cef71e35aff36b9"
+    },
+    {
+      "key": "T2019_2017Q4_5",
+      "sha256": "ecf6a25b7f2d0efc3429314d57356f551c14380781bb0b99aed072b63dc7f56a"
+    },
+    {
+      "key": "T2019_2018_1",
+      "sha256": "d679d6df291b91ed244d29ce9045c18dbad360f079b063576779e19035f4da17"
+    },
+    {
+      "key": "T2019_2018_22",
+      "sha256": "f8be7e0cc8fe862f7b765d219d320d210ad3cf920ce3a2bdafbe66cee9136893"
+    },
+    {
+      "key": "T2019_2018_5",
+      "sha256": "9c71a4c90fdc7cde934d905cae15c3e7affd077163597c94bb981f1c2a3f7320"
+    },
+    {
+      "key": "full_2015Q1_1",
+      "sha256": "2c172d9999f14719d4b79b5215510379def24e9494e7984d7f100624087c0a8b"
+    },
+    {
+      "key": "full_2015Q1_22",
+      "sha256": "b8247c1c3aa825abd153d362f13c2fd9040de09f55e8d31212de77cc95ffc0d5"
+    },
+    {
+      "key": "full_2015Q1_5",
+      "sha256": "8bb3830203af53c234f700aeb1cb79ffd25e50e304995d36925ee5b140dd2adb"
+    },
+    {
+      "key": "full_2015Q2_1",
+      "sha256": "eb84f0e7e2ee37d71ed6df02214faecd3b1a02fc0c10fd5f4a2523c6c59b2f65"
+    },
+    {
+      "key": "full_2015Q2_22",
+      "sha256": "80cb580ef4a99190293ded3ae8557b07025ed2c52e70ab76d13af6a753fcbc8a"
+    },
+    {
+      "key": "full_2015Q2_5",
+      "sha256": "b23ff700cca2013d30e1e167416ea873268428f57ffec21d8de057c96edf4980"
+    },
+    {
+      "key": "full_2015Q3_1",
+      "sha256": "4a6b4b03a5c8753a1cc4c857b5e5a101037dc8b276e8438c933d2773ddb4bf78"
+    },
+    {
+      "key": "full_2015Q3_22",
+      "sha256": "93df4d5300b1285ee5996267fdce6d615be036d553e2ae781d593abf29f15067"
+    },
+    {
+      "key": "full_2015Q3_5",
+      "sha256": "69f35de9d58e6588e7c6c1e24b879536ec12f8a76ab7bf412b49391ca5b1f55b"
+    },
+    {
+      "key": "full_2015Q4_1",
+      "sha256": "eead6a41932a93e8ac4a19b8b3a0537c0f510eecfe0cc85cefe668560956098c"
+    },
+    {
+      "key": "full_2015Q4_22",
+      "sha256": "7e38abab5d602ea478c28bb9dbd19ec81e16589c6487397172ad81c6a92a5564"
+    },
+    {
+      "key": "full_2015Q4_5",
+      "sha256": "85038b17b665a8232d08935cc2087da59e71f7ff36f902467ea7cabb73deb538"
+    },
+    {
+      "key": "full_2016_1",
+      "sha256": "cca08200f490bced2ce8295eece7e354395d6183bbe50c7ce1b71d36e8ab3bbc"
+    },
+    {
+      "key": "full_2016_22",
+      "sha256": "68041b9965aadc71f6f0ad3f7bb646aab346785c8850c7fc508e3e1b1eca3f47"
+    },
+    {
+      "key": "full_2016_5",
+      "sha256": "61ee22cdb0c8f7cfa4ba59dcdcc4dc5bfcf86e7a6447edb1593b052f1e210a41"
+    }
+  ]
+}

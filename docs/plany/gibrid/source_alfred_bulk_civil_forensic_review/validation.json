@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "actual_numeric_authorized": false,
+  "forensic_only": true,
+  "wholebank_passed": false,
+  "source_semantic_admission": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_calls": 0,
+  "actual_source_numeric_reads": 0,
+  "production_states_emitted": 0,
+  "code_digest": "09850eed68a15349a9decc3724f1e216f3a92100e25655e336341a4da6c9041d",
+  "code_sha256": {
+    "source_alfred_bulk_civil_audit/admission.py": "2827f43033b31be9a127cd5d9be18d3874dc5850aeba6cc61452713c5897725e",
+    "source_alfred_bulk_civil_audit/diagnostics.py": "38322d31e6ac350b7722964ac12d8b82f3d5714eac4010eac7189c65d8333d3b",
+    "source_alfred_bulk_civil_audit/provenance.py": "b5a3f227a418c3ed16968551706871302a53070516966a88d44f8bf15957b5f8",
+    "source_alfred_bulk_civil_audit/reader.py": "fd268fad6f286565203e4ddb7d905d706899bdf25468c7ac17e36ee72cd40a3b",
+    "source_alfred_bulk_civil_audit/runner.py": "cd32463fdb4543d8cab6d8f29898168c2723a9ce711942e57265f6b9e915b690",
+    "source_alfred_bulk_civil_audit/snapshot.py": "66eae82f6a8594e77c7dc6cf4383055497246a389d4722c89ad3bbcc969805a4",
+    "source_alfred_bulk_civil_audit/synthetic.py": "447d405bf58c52da77d9695a61ab948afb4682b445e91e30e24e85c29fb8ec28",
+    "source_alfred_bulk_civil_forensic/admission.py": "fb9cd4c114eeec0f29fb14a62a27c7cd6f6c3492ce42c8b0072a108cf48c085d",
+    "source_alfred_bulk_civil_forensic/reader.py": "0e55851309e3ca69464e4871b0381d12f6503f24780f1ae4ebe6ca6218a5f4a6",
+    "source_alfred_bulk_civil_forensic/runner.py": "9fedb502b3ac9b243b08c737523568e78485b18aa49c658fe7959f026499caed",
+    "source_alfred_bulk_civil_forensic/synthetic.py": "cbe0599288b23e62ca029f48a38042d9d6fb165e0a8d8e6dd89f5f899ff9dd4d",
+    "source_alfred_bulk_parity/metadata.py": "38951905239d964489fcfb0083127eb6973b98f0155ce26a0e18ce773cf4cc56",
+    "source_alfred_bulk_parity/parity.py": "db464c5bc7c82e3afbb2b905ca47436dddb6f654ea3bfa5b4f97b84671a8ca54"
+  },
+  "original_stop_sha256": "077e7fa1f2be526068f4e08f956753ab964010a21caa1b9df5e0ec3e539a4cb7",
+  "future_diagnosis_sha256": "857d330e0dbcd98ade3412da4913d9584e3a1a32c7e20519ef783ee877a7d3d7",
+  "original_future_criterion_remains_FALSE": true,
+  "pure": {
+    "passed": true,
+    "forensic_only": true,
+    "future_trace_preserved": true,
+    "no_future_token_Decimal": true,
+    "full_past_maps_exact": true,
+    "original_generic_gate_still_FAIL": true,
+    "no_production_states": true,
+    "actual_source_numeric_reads": 0,
+    "network_calls": 0
+  },
+  "guards": {
+    "passed": true,
+    "sealed_path_mutations": 26,
+    "grant_mutations": 13,
+    "no_grant_before_bodies": true,
+    "no_overwrite_before_bodies": true,
+    "positive_case_metadata_only": true
+  }
+}
