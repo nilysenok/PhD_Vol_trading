@@ -236,3 +236,24 @@ J и δθ/δforecast; матричную обусловленность — ес
 Первый чистый paired PASS допустимо расширить на прежние13 prefixes тем же
 алгоритмом. До этого нет ни одобрения фактического нового кода, ни TRAIN PASS,
 ни actual QUALITY/source authority из одного этого замечания.
+
+## POLISH1 · concrete static/fake CODE ACK
+
+PASS для run842_fit_polish.py SHA
+64652518ea1258c85f29fa1deecf70b2b739a25ad7c4624e23de90e638ef4cad;
+CONFIG842_POLISH1.json b68a53f318ff43ad3d1c41f470569dd2e94230420c3a77e0f5f53a1a9338cd54;
+polish1_synthetic.py cdc543655d3c9948532ea41153fdcabb1a8ffc7766ffdbdbbb5a5ced745e702b;
+NUMERICAL_POLISH1.md c54eba5d181c0f3fb479fe86dfdbb311897fcc01a55eb78f47e2d5d0c9ac212a.
+Actual CARD frozen/digest проверка добавлена до source; собственная fake
+подмена CARD отклонена до чтения oldconfig/receipt/source. Primary pure
+-Werror PASS: own D/FULL endpoints и original FULL start, remaining total
+budget, terminal mean/covariance/day, first1prefix/2scopes/6keys и отдельный
+full13/18/54. CLI defaultdeny PASS. All-cuts flag остаётся FALSE.
+Original J/gradient, location, past-prefix/source/version bindings проверяются;
+старый FAIL и outputs не меняются, fake scipy2 не создаётся. Terminal state
+экспортируется из уже проверенного original evaluate с фактическим последним
+prepared day, без дополнительного source reader или нового прогноза.
+Математический ACK выше теперь дополнен проверкой конкретного caller;
+root может freeze/run ONLY первый тест, без нового framework. Actual source/
+fit/proof payloads не читались. Strict learned-forecast1e−11 gate и последующее
+независимое обучение остаются обязательными; новый код не доказывает их PASS.
