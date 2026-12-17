@@ -1,0 +1,15 @@
+{
+  "duplicate_roundoff_source_scale": true,
+  "frozen_prefix_geometry": true,
+  "historical_source_values_read": 0,
+  "model_fit_performed": false,
+  "natural_linear_tails": true,
+  "nested_zero_coefficient_identity": true,
+  "numeric_hp_registered": false,
+  "passed": true,
+  "ridge_coercive": true,
+  "roughness_psd": true,
+  "scope": "MATH_ONLY_INVENTED_FIXTURES",
+  "tied_knots_stop": true,
+  "unit_invariance": true
+}

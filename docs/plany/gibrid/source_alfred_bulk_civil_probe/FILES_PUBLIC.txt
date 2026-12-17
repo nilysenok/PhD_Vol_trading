@@ -1,0 +1,8 @@
+docs/plany/gibrid/source_alfred_bulk_civil_probe/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil_probe/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_civil_probe/SYNTHETIC_REPORT.json
+docs/plany/gibrid/source_alfred_bulk_civil_probe/admission.py
+docs/plany/gibrid/source_alfred_bulk_civil_probe/contract.py
+docs/plany/gibrid/source_alfred_bulk_civil_probe/runner.py
+docs/plany/gibrid/source_alfred_bulk_civil_probe/synthetic.py
+docs/plany/gibrid/source_alfred_bulk_civil_probe/transport.py

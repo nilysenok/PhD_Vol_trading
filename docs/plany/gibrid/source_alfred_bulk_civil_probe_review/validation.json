@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_collection_authorized": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "network_calls": 0,
+  "actual_source_numeric_reads": 0,
+  "code_digest": "e6319a1e1c150e9d1b8fc87aed8089aad0f5feeceb8c30bc0cb49b5f7bfd676f",
+  "code_sha256": {
+    "source_alfred_bulk_civil_probe/admission.py": "3bc5d9ac74f7f9e5dac728fef65e0fad76e7170c6736ac60b959feb766d87116",
+    "source_alfred_bulk_civil_probe/contract.py": "89f9e434522c1e971ec0500f4ca0e6e72efac316aaca7b0c2d9482b48b9f91ba",
+    "source_alfred_bulk_civil_probe/runner.py": "abf5a1dc02b631301d603d7660b5a652515fb3db874b784b02d03bb7a7b9c7a6",
+    "source_alfred_bulk_civil_probe/synthetic.py": "2ea49b73016240b603d420fcd3be9b7d9e3b7f0e96387d7f5ee37eafa1728bd8",
+    "source_alfred_bulk_civil_probe/transport.py": "41eccbe0309bf38c57982c8294899b4adb37a032be763a2352c65772e90690d9",
+    "source_alfred_bulk_parity/metadata.py": "38951905239d964489fcfb0083127eb6973b98f0155ce26a0e18ce773cf4cc56",
+    "source_alfred_vix_recovery/reason.py": "0dc3224114f3db0b98abeb28764206e9056a0ff50d8651e68581e2ee9ceb64ca"
+  },
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "original_diagnosis_sha256": "857d330e0dbcd98ade3412da4913d9584e3a1a32c7e20519ef783ee877a7d3d7",
+  "maximum_requests": 12,
+  "maximum_body_bytes": 96012,
+  "workers": 2,
+  "timeout_is_socket_operation_not_wall_deadline": true,
+  "source_semantic_admission": false,
+  "normal_coed_D_not_validity_proof": true,
+  "original_full_bank_gate_remains_FALSE": true,
+  "pure": {
+    "passed": true,
+    "synthetic_only": true,
+    "actual_source_numeric_reads": 0,
+    "extended_future_anomaly_never_admitted": true,
+    "normal_window_not_semantic_proof": true,
+    "raw_token_values_not_serialized": true,
+    "network_calls": 0
+  },
+  "guards": {
+    "passed": true,
+    "sealed_path_mutations": 11,
+    "grant_mutations": 17,
+    "no_grant_before_HTTP": true,
+    "optional_extended_flag_explicit_boolean": true,
+    "positive_case_metadata_only": true
+  },
+  "flow": {
+    "passed": true,
+    "all_six_normal_before_optional_extended": true,
+    "first_reject_pair_drained_and_STOP": true,
+    "no_reentry": true,
+    "rejected_URL_private_only": true,
+    "network_calls": 0
+  }
+}

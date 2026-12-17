@@ -1,0 +1,20 @@
+{
+  "K": null,
+  "cap": null,
+  "family": "A nested L natural-cubic level nuisance nested S one shared centered log-ratio",
+  "files": {
+    "FINITE_PROPOSAL.md": "88b151ef087fa010aa85e0a02731c7e8e0728d85ce8dda6a965a8a17d9318ba4",
+    "FINITE_PURE.json": "e7b57f74cdbdf4e54d2766fe8406f8a761f5e006b58dc9a608ae82bd76089bd5",
+    "finite_basis.py": "f2d8c063f161aea781dfd4233efa1bfb85dedbfe52fbf118805d2cea19e5cc09"
+  },
+  "fit_enabled": false,
+  "frozen_839_modified": false,
+  "historical_source_values_read": 0,
+  "lambda_base": null,
+  "lambda_roughness": null,
+  "new_private_option_slopes": false,
+  "numeric_hp_registered": false,
+  "rank_tolerance": null,
+  "scope": "MATH_ONLY_NOT_A_CARD",
+  "source_admitted": false
+}

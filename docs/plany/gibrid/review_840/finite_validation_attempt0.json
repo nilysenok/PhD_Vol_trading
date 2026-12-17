@@ -1,0 +1,23 @@
+{
+  "C2_linear_tails": true,
+  "Y_reads": 0,
+  "anchored_rank_scale": true,
+  "common_weighted_center_unit_invariance": true,
+  "fixed17_private_ridge": true,
+  "interaction_gram_identity": true,
+  "model_fits": 0,
+  "nested_penalty_and_objective_identity": true,
+  "numerical_hp_chosen": false,
+  "passed": true,
+  "polynomial_curvature_integration": true,
+  "quality_839_reads": 0,
+  "scope": "INDEPENDENT_MATH_ONLY_ARTIFICIAL_INPUTS",
+  "source_quote_values_read": 0,
+  "source_sha256": {
+    "FINITE_MANIFEST.json": "f57f76d770b8ab2cc03240ab1c3ba2a39093c5445c7d0dd8ed4b5b56292d4af6",
+    "FINITE_PROPOSAL.md": "88b151ef087fa010aa85e0a02731c7e8e0728d85ce8dda6a965a8a17d9318ba4",
+    "FINITE_PURE.json": "e7b57f74cdbdf4e54d2766fe8406f8a761f5e006b58dc9a608ae82bd76089bd5",
+    "finite_basis.py": "f2d8c063f161aea781dfd4233efa1bfb85dedbfe52fbf118805d2cea19e5cc09"
+  },
+  "tied_knots_STOP": true
+}
