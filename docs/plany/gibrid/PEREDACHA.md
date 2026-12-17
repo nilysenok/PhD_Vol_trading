@@ -1,3 +1,68 @@
+## 2026-12-17 11:34 MSK - last3 independent TRAIN active; all54 fixed-math PASS
+
+CONTINUE WITHOUT INTERIM FINAL. Goals unmet/H152 unchanged/counter228545.
+All original numerical/scientific/source/clock/exposure limitations below remain.
+
+ONLY ACTIVE ROOT PTY68825: independent all13 TRAIN, output
+`early_842_independent_all13`. 10prefixes completed including carriedfirst;
+last3 cuts17348/17440/17532 (2017Q3/Q4/2018) started~11:31, max3workers,
+percut1800seconds. Do not duplicate/restart; failedbatch STOP preservesattempts.
+Source projectedonce date/ticker/rv2014Jun09..<2018Jan1, ownpastprefixes;
+oldfitreceipt005dc751 usedONLYschedule/pastauthority, notprimarytheta init.
+Code frozen d658e1e51. Firstownpolishedresult reused8086d6202. All13 TRAIN
+completion receipt deliberately `passed:false` pending fulltrainedforecasts.
+
+PRIMARY strongPOLISH1 ALL13/18 completed. Fits committed4778f6709:
+early_842_fit_polish1/FIT_RECEIPT.json SHA
+41a215e77647f5d779d81258779cee7ee4ebed1bce6fb52d28618ef9f822a599.
+Same J/tau1; oldD+FULL both1e-7 THENeachOWN endpoint1e-9, total2000/branch.
+Firstpointcarried, no redo. Newforecasts54native/18civil done40a395ac4:
+early_842_forecasts_polish1/FORECAST_RECEIPT.json SHA
+78e858338fe072a5b90a4f751cfbc9d61c21862cea6167410790b0ff394b2e36.
+Newtarget-freeSUPPORT6/6 Y0: early_842_support_polish1/SUPPORT.json SHA
+d9d1f466b631d2bb0999798c4df261a631cd75c7cda80a40acbc88115750bf7c.
+Old CENTERED1/forecasts/support/strictFAILandJSONloaderSTOP untouched.
+
+ACTUAL fixedtheta-only independent FULL54 succeeded EXIT0(24723), all18blocks:
+early_842_independent_fixedtheta54/FORECAST_VALIDATION.json andreports committed
+f538d2955. Independentfilter/state/arrival/nativeprojection matchatoldstrict
+absANDrel1e-11; independent_training_performed:false. ThisdoesNOTqualify
+all13training. Fixedmodeaddedbf0722696 toavoidartificialTRAINdependency.
+CurrentCONFIG842_QUALITY alreadypinsfixedFORECASTproof+newsupport, but
+independent_train:null /quality_read_allowed:false/current_Y_allowed:false,
+countersnull. No newQUALITY/full/test2019/OOS/significance reads.
+
+NEXT when68825 succeeds: collectTRAIN_RECEIPT+12TRAIN_RESULT bodies (io
+requirescommittedartifactbytes), thenroot actualfullchecker oncefreshoutput:
+python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_forecast
+--root-authorized --out docs/plany/gibrid/early_842_independent_trained54
+--train-receipt OWN_TRAIN_RECEIPT --train-sha256 ITS_SHA
+--fit-receipt NEW_FIT_RECEIPT --fit-sha256 41a215... --forecast-receipt NEW_FORECAST_RECEIPT
+--forecast-sha256 78e858... . NO --fixed-theta-only. ItmustcompareOWNtrained
+forecasts andfixedmathonall54/18 withstrict1e-11, notonlyfirstorigin.
+IfFAIL preservefirstSTOP; don'twaivetolerance/copyprimarytheta/selectbetterfit.
+AfterPASScommitTRAIN_VALIDATION, bindCONFIGquality/trainproof/counters:
+228545->229949 (+26x54=1404), sourceanchor H152descriptiveRECEIPTdc931b2c.
+EnableY/quality onlythen; run run842_evaluate --quality --root-read ONCE,
+exclusive deep_842/data_polish1. Firstpartialexposurepreserved/no blindretry.
+Thenfixeddeep842analysis3contrastsJ/D,J/LJ,D/LJ/51tasks/exactscale-profile/
+origin-targetconcentration. No extravariants/counters. H152notinold24controls;
+originalclosed-goalsnotprovedbyDEVstandaloneadmission.
+
+FUTURE boundedscientificstepsalreadycommitted, noactualoptimizers:
+finite-rankconditional-errorlearnerV2 math/pure7cf85a441,
+properpointQLIKEsame-processobjectivealignment+adjoints+derivativetailbounds
+ab3649817. Sensitivitynumericalenclosuresstillneeded; no productioncertclaim.
+Earlierallowed2014historyfoundmetadataonly: D24archive+bars for16names, OGKB
+notusablebeforeJun. Definitions/keys/sourceavailabilitynotyetqualified; no
+RVvaluesopened. Couldaddressestimationhistorytruncation, notpromisedgain.
+Current842actualquality/deepfirstbeforefuture source/model variations.
+
+Requiredagentcheck EXIT1/124preexistinglineerrors; /tmp/gibrid842-agentcheck.log.
+Changed/secretschecks PASS; wholeprojectacceptanceincomplete. Brokenhookunchanged.
+Use followup_task toWAKEcompletedagents; send_messagealonedoesnotstartreview.
+Keep commentary<=60s; avoidminutesofspeculationwhileworkers/resultsready.
+
 ## 2026-12-17 10:52 MSK - POLISH1 first strict paired PASS; bulk primary RUNNING
 
 CONTINUE TO GOALS WITHOUT INTERIM FINAL/OWNER WAIT. H152 unchanged, all goals
