@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "code_sha256": "f5fc74aa771c00cfb4bc9d91585e13bf944341f2eaeb3338db4cb8fa930a7ac0",
+  "pure_cases": [
+    "relative_import",
+    "absolute_import",
+    "namespace_subpackage",
+    "cyclic_import",
+    "parent_initializer",
+    "no_library_import"
+  ],
+  "data_readers_imported": 0,
+  "historical_inputs_read": 0,
+  "source_code_lock_created": false,
+  "initial_fixture_stop": "Temp directory used macOS /var alias while dependencies correctly resolves /private/var; fixture root resolved, source algorithm unchanged"
+}
