@@ -1,0 +1,83 @@
+{
+  "clocks": [
+    {
+      "key": "full_2016_1",
+      "origins": 251,
+      "pairs": 251,
+      "partitions_bijective": true,
+      "target_dates": 251
+    },
+    {
+      "key": "full_2016_5",
+      "origins": 247,
+      "pairs": 247,
+      "partitions_bijective": true,
+      "target_dates": 247
+    },
+    {
+      "key": "full_2016_22",
+      "origins": 230,
+      "pairs": 230,
+      "partitions_bijective": true,
+      "target_dates": 230
+    },
+    {
+      "key": "T2019_2018_1",
+      "origins": 253,
+      "pairs": 253,
+      "partitions_bijective": true,
+      "target_dates": 253
+    },
+    {
+      "key": "T2019_2018_5",
+      "origins": 249,
+      "pairs": 249,
+      "partitions_bijective": true,
+      "target_dates": 249
+    },
+    {
+      "key": "T2019_2018_22",
+      "origins": 232,
+      "pairs": 232,
+      "partitions_bijective": true,
+      "target_dates": 232
+    }
+  ],
+  "files": 6,
+  "final_reads": 0,
+  "groups": 15160,
+  "interpretation": "HINDSIGHT_CAPACITY_NOT_PREDICTABILITY_NONADDITIVE",
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "overlaps": [
+    {
+      "branch": "T2019",
+      "cell_members": "12478",
+      "max_horizon_multiplicity": "3",
+      "multiple_horizon_episodes": "4233",
+      "three_horizon_episodes": "3944",
+      "unique_name_target_episodes": "4301",
+      "unique_target_dates": "253"
+    },
+    {
+      "branch": "full",
+      "cell_members": "12376",
+      "max_horizon_multiplicity": "3",
+      "multiple_horizon_episodes": "4199",
+      "three_horizon_episodes": "3910",
+      "unique_name_target_episodes": "4267",
+      "unique_target_dates": "251"
+    }
+  ],
+  "passed": true,
+  "primary_receipt_sha256": "2fa281c464ab1f2c5705e7fb69d952145393eb7487a40d24b2c8563eb1b48210",
+  "source_files_sha256": {
+    "T2019_2018_1.npz": "e964e9982be4e6857b2231478ebfe8d95254180ec7bd7209fe8dfcdbec6b756a",
+    "T2019_2018_22.npz": "08eee03819dd4f55bceae0c5ff8cefc0d108d632d5c2b6a673fcad881110f760",
+    "T2019_2018_5.npz": "93e51182d2e6e4a8dfd82025077516d1bef9f161b2c5107c2e09e3577a19c32d",
+    "full_2016_1.npz": "25cd106b468fca96c454e012dc382e716c8848c5177c179a015d7d3f10ce3685",
+    "full_2016_22.npz": "58db1fc16596f88221a9dfc7f2c522254792ecc3f706b27e7f35ba5503990cf3",
+    "full_2016_5.npz": "86ccdb8f17bed641a66ad0e2650db6d553effe2672330e217657269f435fd613"
+  },
+  "summaries": 30
+}

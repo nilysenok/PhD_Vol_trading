@@ -38,3 +38,21 @@ four nonadditive partitions, same frozen deep decoder; full packet decode
 явно раскрыт, остальные поля не используются. Target-date oracle не runtime
 action; нет новой модели, окон/HP, causal attribution или final-domain bound.
 Math/static/pure ACK для root commit; фактическое исполнение остаётся root-owned.
+
+## Actual independent audit (root execution)
+
+После freeze `71e319925` root однократно исполнил независимый
+`REVIEW_BUDGET_ACTUAL.py --actual-root-authorized` (21775): EXIT0/PASS.
+Сверены все 6 packet SHA, 30 summary, 15160 групповых строк/полей,
+overlap counts и фактическое соответствие origin/target clocks.
+Proof: `REVIEW_BUDGET_ACTUAL_VALIDATION.json`; STOP/retry не было.
+Этот verifier не импортирует primary budget math: групповой gain пересчитан
+прямой суммой выигрыша оптимального постоянного log-action. Новых исходных
+источников, fit, прогнозов или final данных не использовано.
+
+Большая common-origin capacity остаётся hindsight резервом: она использует
+по коэффициенту на каждый issue-day, а name-only лишь 17 годовых констант.
+Разная гибкость/агрегация и будущие labels не позволяют приписать разницу
+«общей информации». Совпадение origin/target gains проверено через actual
+clock partitions, а не предположено как синхронный рыночный процесс.
+Ни causal allocation regime/estimation, ни перенос на 2019 не установлены.
