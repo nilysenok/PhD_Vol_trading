@@ -1,0 +1,25 @@
+{
+  "Y_payload_reads": 0,
+  "actual_numerical_validation": false,
+  "final_panels_read": 0,
+  "forecast_payload_reads": 0,
+  "historical_source_reads": 0,
+  "inherited_independent_raw_helper_sha256": "c68b4c2aebc43417c3f0dad2aa849fe353a357a13b835356b04be8874e0c45a7",
+  "metrics_computed": 0,
+  "original_independent_compare_sha256": "5ebe8bc7bb78f5d0c54495e72175a992ade83530d841a072f573af91a2bf1bb3",
+  "passed": true,
+  "pure_clock_router": true,
+  "pure_guard_7mutations": true,
+  "pure_raw_arrays_teacher": true,
+  "scope": "PRODUCTION_DATED_ROUTER_DEV_PARITY_ONLY",
+  "source_sha256": {
+    "ACTUAL_PREPARATION.md": "e978503b5f217f019ffa8af63f294baa260f406d2b30988d18448fcf1c955a4f",
+    "actual_array_pure.py": "183079e419ae5c3e88a01a9f952e7715f7e68877b25ad4b768c94cd2649fe085",
+    "actual_check.py": "ce9e63bb0dfcc5c7ceffc5cfb1194cfe9976a1f70fed6f2672a66e8ad276e67f",
+    "actual_clock.py": "922d479d77340ee54605dbc1763e5a2b3fa1748257cf9054514d9ee7d43195bf",
+    "actual_compare.py": "bd4b649406c93a2bf3777dfea5d16b8b22bcdb581a0c9f8103bda06433d2b6d3",
+    "actual_guard.py": "419ce98805e8525d279f98728a4274d2c136a153573f53d593136c4fd28cf30f",
+    "actual_guard_pure.py": "4b3db9bf3a4886a50fb50729eb54ce558a12d8109ef77c44c637d99ed6239291",
+    "actual_pure.py": "8f11a5bcf0c42054dc994f82ac689c951fc3f7f8921250cc59480cb0264cbcf1"
+  }
+}
