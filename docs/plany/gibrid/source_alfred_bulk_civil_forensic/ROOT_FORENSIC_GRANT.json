@@ -1,0 +1,13 @@
+{
+  "scope": "FORENSIC_FINITE_PREFIX_ONLY_NOT_SOURCE_ADMISSION",
+  "offline_numeric_forensic_authorized": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "09850eed68a15349a9decc3724f1e216f3a92100e25655e336341a4da6c9041d",
+  "review_sha256": "d1e3fa473a05cf6e6e3f402232b77d6fe058784c380db72132492f770a465372",
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "v2_snapshot_sha256": "b59e84157506fb5b78bfa3943009c15830679ca93f95295b9c0188943948d552",
+  "original_stop_sha256": "077e7fa1f2be526068f4e08f956753ab964010a21caa1b9df5e0ec3e539a4cb7",
+  "future_diagnosis_sha256": "857d330e0dbcd98ade3412da4913d9584e3a1a32c7e20519ef783ee877a7d3d7",
+  "root_commit": "fb6bfc786958d40ae9a4d354163a193d7d6f2e1f"
+}

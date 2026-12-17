@@ -1,0 +1,7 @@
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/SYNTHETIC_REPORT.json
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/admission.py
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/compare.py
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/runner.py
+docs/plany/gibrid/source_alfred_bulk_civil_forensic_v2/synthetic.py

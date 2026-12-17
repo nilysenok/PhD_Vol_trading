@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_bulk_civil_forensic/runner.py", line 68, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_bulk_civil_forensic/runner.py", line 66, in main
+    r=run(p.parse_args().offline_grant);print(json.dumps({k:v for k,v in r.items() if k not in ('prefix_audit','future_trace')},indent=2))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_bulk_civil_forensic/runner.py", line 50, in run
+    finite=parse_maps(raw);reference=parse_maps(solo);compared=compare_maps(finite,reference)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_bulk_civil_audit/reader.py", line 55, in compare_maps
+    need(set(bank[key])==set(finite),'FULL finite support mismatch: '+str(key))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_alfred_bulk_parity/metadata.py", line 12, in need
+    if not ok:raise ParityStop(why)
+docs.plany.gibrid.source_alfred_bulk_parity.metadata.ParityStop: FULL finite support mismatch: ('VXVCLS', '2014-11-17')

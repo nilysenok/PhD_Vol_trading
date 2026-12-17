@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "status": "STOP_FULL_FINITE_SUPPORT_MISMATCH",
+  "first_key": [
+    "VXVCLS",
+    "2014-11-17"
+  ],
+  "numeric_conversion_phase_reached": true,
+  "wholebank_future_criterion_passed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "russian_target_reads": 0,
+  "forecast_value_reads": 0,
+  "evidence_sha256": {
+    "ROOT_FORENSIC_GRANT.json": "b283745a8c43784fbec91ab410ef8b3aab96e8039290a6c4d860a34e93bf517f",
+    "ACTUAL_RUN.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ACTUAL_RUN.stderr.log": "954a91c857a6c0697e635c98ea6997ceec8460d02b7d96e6ea5d4f4a29bc4474"
+  }
+}

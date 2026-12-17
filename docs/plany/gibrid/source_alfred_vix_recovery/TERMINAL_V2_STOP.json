@@ -1,0 +1,46 @@
+{
+  "status": "TERMINAL_STOP_NO_RETRY",
+  "pty_session": 52648,
+  "exit_code": 1,
+  "results": 1196,
+  "accepted": 1194,
+  "rejected": [
+    {
+      "key": "VIXCLS_2016-10-19",
+      "status": 404,
+      "error": "HTTPError",
+      "reason_type": "builtins.str",
+      "reason_errno": null,
+      "reason_detail": "Not Found",
+      "bytes": 0,
+      "result_sha256": "d6c887ea1e1e725b58134ba4f474190ffd5a3a32df454032f90805de388ce7b2",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requested_url_sha256": "b8a912f43101bf1bebae98b728b06946a777f58513a3d1936606978661b91f83",
+      "final_url_matches_requested": true
+    },
+    {
+      "key": "VXVCLS_2016-10-19",
+      "status": 404,
+      "error": "HTTPError",
+      "reason_type": "builtins.str",
+      "reason_errno": null,
+      "reason_detail": "Not Found",
+      "bytes": 0,
+      "result_sha256": "551182e1b9708b16c804b6fa9396aa159245d21df40d01e4b67902fe23c9c172",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requested_url_sha256": "73240ffe32c7ab7b8cb3e1893f0bd4df6855e0faafc567608853f4e3aaba185d",
+      "final_url_matches_requested": true
+    }
+  ],
+  "observed_body_bytes": 341383,
+  "old_failure_observed_bytes": 0,
+  "all_network_attempts": 1195,
+  "exact_unique_keys": 1196,
+  "unattempted_keys": 1108,
+  "work_seal_sha256": "b239d930af69f257f2c248e1caa9bb8c3076151f8ca9f1cb9b36037894c3c0b1",
+  "work_files": 5265,
+  "original_failure_reason": "UNKNOWN",
+  "automatic_retry": false,
+  "source_model_admission": false,
+  "predictor_admission": false
+}
