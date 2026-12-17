@@ -1,0 +1,43 @@
+{
+  "scope": "FIRST_UNCHANGED_SYNTHETIC_RECOVERY_INSPECTION",
+  "actual_market_fit": false,
+  "strict_two_task_recovery_claim_passed": false,
+  "dataset_rows_per_task": 120,
+  "seed": 42,
+  "solver": {
+    "method": "SLSQP",
+    "maxiter": 500,
+    "gtol": 2e-06,
+    "ftol": 1e-13,
+    "starts": 1
+  },
+  "AFLT_h1": {
+    "J": 1.7417381937232148,
+    "initial_J": 1.83090542837243,
+    "relevant_arm": 0.372917542,
+    "projected_gradient_inf": 5.905131938988006e-10,
+    "iterations": 19,
+    "scipy_status": 0
+  },
+  "ALRS_h5": {
+    "J": 1.592191916995661,
+    "initial_J": 1.6418794496645843,
+    "relevant_arm": 6.98314552e-18,
+    "projected_gradient_inf": 2.4966235745438325e-09,
+    "iterations": 17,
+    "scipy_status": 0,
+    "theta": [
+      1.69168501,
+      3.75547708e-18,
+      6.98314552e-18,
+      3.41584358e-18,
+      0,
+      4.68262573e-18,
+      0,
+      7.19300379e-18,
+      3.73575411e-17,
+      1
+    ]
+  },
+  "precision_note": "theta/relevant-arm fields transcribed from printed diagnostic; scalar J/KKT are printed precision, not a byte-exact endpoint archive"
+}

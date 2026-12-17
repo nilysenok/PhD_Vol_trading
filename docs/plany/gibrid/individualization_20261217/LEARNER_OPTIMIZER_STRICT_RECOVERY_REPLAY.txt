@@ -1,0 +1,15 @@
+EXPECTED PRESERVED NEGATIVE CLAIM; synthetic inputs only
+exit=1
+STDOUT
+
+STDERR
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/per_task_hybrid/learner_optimizer_synthetic.py", line 100, in <module>
+    run(parser.parse_args().require_two_task_recovery)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/per_task_hybrid/learner_optimizer_synthetic.py", line 88, in run
+    assert all(recovered.values()), 'PRESERVED_STRICT_TWO_TASK_RECOVERY_CLAIM_FAILED'
+AssertionError: PRESERVED_STRICT_TWO_TASK_RECOVERY_CLAIM_FAILED
