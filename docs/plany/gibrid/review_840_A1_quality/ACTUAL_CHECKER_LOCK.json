@@ -1,0 +1,12 @@
+{
+  "actual_authorization_separate": true,
+  "files": {
+    "docs/plany/gibrid/review_840_A1_quality/actual.py": "b8089dcd181a2fc10d6887badb1ff12820a9943bf5de3e88ecd63044ca2ecc32",
+    "docs/plany/gibrid/review_840_A1_quality/actual_inputs.py": "306dbda071d6b71ba43ba39f37f8e25916a4a3bdaae7e6e45b53a184f0d86f58",
+    "docs/plany/gibrid/review_840_A1_quality/reference.py": "2f9fe4380d166a6e2e4b6bc821c2d9249f51b6e1930c1eef883d97a43ce752d5"
+  },
+  "new_rules": 0,
+  "refits": 0,
+  "scope": "A1_FROZEN_DEV_QUALITY_REPLAY_ONLY",
+  "t_diagnostic_membership": "Conservation only; ticker/month/days/metrics/decisions literal checked"
+}
