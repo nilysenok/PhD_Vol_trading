@@ -257,3 +257,25 @@ prepared day, без дополнительного source reader или нов�
 root может freeze/run ONLY первый тест, без нового framework. Actual source/
 fit/proof payloads не читались. Strict learned-forecast1e−11 gate и последующее
 независимое обучение остаются обязательными; новый код не доказывает их PASS.
+
+## Carry-FIRST и POLISH1 forecast routing · CODE ACK
+
+Static/fake PASS: run842_fit_carry.py SHA
+474488c2ce8cd9a2e9fd4a38f5b5ea4b2c7d47c501fa52786fb2fbeffe56ac72;
+run842_forecast_polish.py 268b7f74e4112122239a631020bfaa47228c11d0136181994f6ae81e216b56ec;
+CONFIG842_POLISH1_ALL.json b9ab587f494aa25fb427fe25b58291630693fa745cfbcf282838ca89d7f40948;
+CONFIG842_FORECAST_POLISH1.json 27d0be30b99fc85cf9d8106e539851311f1e62c6d2ae007592695ac255f0502f;
+carry_first_synthetic.py 6489bb23907e3fb18019638b2a8771eada68a6b59cff2463bcb349ba4ca83872.
+Primary fake -Werror PASS: один exact FIRST carry,12 polish calls, строгий
+gradient/defaultdeny. Own fake preflight PASS подтверждает exact FIRST-fit
+identity и отказы passed/forecast-pass/inputSHA; исходный temporary-path stub
+исправлен через resolved Mac path, это ошибка fixture, не model failure.
+Полные runtime/source/config/card/receipt bindings сохраняются. Carry source
+перепроверяется перед delayed decode, first prepared/prefix/θ совпадают;
+принятая первая точка не уточняется повторно, остальные используют прежние
+own endpoints. Прежние frozen wrappers не менялись. Forecast route проверяет
+complete18/54 и все certificates до emission, добавляя strict1e−9; существующая
+state/arrival математика не переписана. First-only parity PASS не превращается
+в all13 TRAIN PASS. No actual source/fit/proof/forecast payload reads.
+Root может freeze/разрешить следующий all13 fit; forecast_read_allowed остаётся
+FALSE до отдельного root release, QUALITY/final также не разрешены этим ACK.
