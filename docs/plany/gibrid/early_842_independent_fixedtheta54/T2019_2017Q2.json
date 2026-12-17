@@ -1,0 +1,605 @@
+{
+  "tag": "T2019",
+  "block": "2017Q2",
+  "prefix_key": "6803c4ba1f3e436d757193d64e0f83f93de0762908c6e53f27edb163ecef3f51",
+  "old_prefix_key": null,
+  "cut": 17257,
+  "passed": true,
+  "civil_rows": 91,
+  "fixed_theta": {
+    "passed": true,
+    "max_abs": 2.873135757086587e-17,
+    "max_relative": 4.663793603819543e-14
+  },
+  "independently_trained": null,
+  "own_selected": null,
+  "primary_selected": "FULL",
+  "state_mean": {
+    "passed": true,
+    "max_abs": 5.551115123125783e-16
+  },
+  "state_covariance": {
+    "passed": true,
+    "max_abs": 1.1102230246251565e-16
+  },
+  "native": [
+    {
+      "key": "T2019_2017Q2_1",
+      "rows": 61,
+      "fixed": {
+        "passed": true,
+        "max_abs": 5.204170427930421e-18,
+        "max_relative": 5.85812112462463e-15
+      },
+      "trained": null
+    },
+    {
+      "key": "T2019_2017Q2_5",
+      "rows": 61,
+      "fixed": {
+        "passed": true,
+        "max_abs": 6.938893903907228e-18,
+        "max_relative": 6.820601237330422e-15
+      },
+      "trained": null
+    },
+    {
+      "key": "T2019_2017Q2_22",
+      "rows": 61,
+      "fixed": {
+        "passed": true,
+        "max_abs": 2.873135757086587e-17,
+        "max_relative": 4.663793603819543e-14
+      },
+      "trained": null
+    }
+  ],
+  "counters": [
+    {
+      "origin": "2017-04-01",
+      "last_state_day": "2017-03-31",
+      "raw_keys_seen": 12009,
+      "positive_seen": 12008
+    },
+    {
+      "origin": "2017-04-02",
+      "last_state_day": "2017-04-01",
+      "raw_keys_seen": 12009,
+      "positive_seen": 12008
+    },
+    {
+      "origin": "2017-04-03",
+      "last_state_day": "2017-04-02",
+      "raw_keys_seen": 12009,
+      "positive_seen": 12008
+    },
+    {
+      "origin": "2017-04-04",
+      "last_state_day": "2017-04-03",
+      "raw_keys_seen": 12026,
+      "positive_seen": 12025
+    },
+    {
+      "origin": "2017-04-05",
+      "last_state_day": "2017-04-04",
+      "raw_keys_seen": 12043,
+      "positive_seen": 12042
+    },
+    {
+      "origin": "2017-04-06",
+      "last_state_day": "2017-04-05",
+      "raw_keys_seen": 12060,
+      "positive_seen": 12059
+    },
+    {
+      "origin": "2017-04-07",
+      "last_state_day": "2017-04-06",
+      "raw_keys_seen": 12077,
+      "positive_seen": 12076
+    },
+    {
+      "origin": "2017-04-08",
+      "last_state_day": "2017-04-07",
+      "raw_keys_seen": 12094,
+      "positive_seen": 12093
+    },
+    {
+      "origin": "2017-04-09",
+      "last_state_day": "2017-04-08",
+      "raw_keys_seen": 12094,
+      "positive_seen": 12093
+    },
+    {
+      "origin": "2017-04-10",
+      "last_state_day": "2017-04-09",
+      "raw_keys_seen": 12094,
+      "positive_seen": 12093
+    },
+    {
+      "origin": "2017-04-11",
+      "last_state_day": "2017-04-10",
+      "raw_keys_seen": 12111,
+      "positive_seen": 12110
+    },
+    {
+      "origin": "2017-04-12",
+      "last_state_day": "2017-04-11",
+      "raw_keys_seen": 12128,
+      "positive_seen": 12127
+    },
+    {
+      "origin": "2017-04-13",
+      "last_state_day": "2017-04-12",
+      "raw_keys_seen": 12145,
+      "positive_seen": 12144
+    },
+    {
+      "origin": "2017-04-14",
+      "last_state_day": "2017-04-13",
+      "raw_keys_seen": 12162,
+      "positive_seen": 12161
+    },
+    {
+      "origin": "2017-04-15",
+      "last_state_day": "2017-04-14",
+      "raw_keys_seen": 12179,
+      "positive_seen": 12178
+    },
+    {
+      "origin": "2017-04-16",
+      "last_state_day": "2017-04-15",
+      "raw_keys_seen": 12179,
+      "positive_seen": 12178
+    },
+    {
+      "origin": "2017-04-17",
+      "last_state_day": "2017-04-16",
+      "raw_keys_seen": 12179,
+      "positive_seen": 12178
+    },
+    {
+      "origin": "2017-04-18",
+      "last_state_day": "2017-04-17",
+      "raw_keys_seen": 12196,
+      "positive_seen": 12195
+    },
+    {
+      "origin": "2017-04-19",
+      "last_state_day": "2017-04-18",
+      "raw_keys_seen": 12213,
+      "positive_seen": 12212
+    },
+    {
+      "origin": "2017-04-20",
+      "last_state_day": "2017-04-19",
+      "raw_keys_seen": 12230,
+      "positive_seen": 12229
+    },
+    {
+      "origin": "2017-04-21",
+      "last_state_day": "2017-04-20",
+      "raw_keys_seen": 12247,
+      "positive_seen": 12246
+    },
+    {
+      "origin": "2017-04-22",
+      "last_state_day": "2017-04-21",
+      "raw_keys_seen": 12264,
+      "positive_seen": 12263
+    },
+    {
+      "origin": "2017-04-23",
+      "last_state_day": "2017-04-22",
+      "raw_keys_seen": 12264,
+      "positive_seen": 12263
+    },
+    {
+      "origin": "2017-04-24",
+      "last_state_day": "2017-04-23",
+      "raw_keys_seen": 12264,
+      "positive_seen": 12263
+    },
+    {
+      "origin": "2017-04-25",
+      "last_state_day": "2017-04-24",
+      "raw_keys_seen": 12281,
+      "positive_seen": 12280
+    },
+    {
+      "origin": "2017-04-26",
+      "last_state_day": "2017-04-25",
+      "raw_keys_seen": 12298,
+      "positive_seen": 12297
+    },
+    {
+      "origin": "2017-04-27",
+      "last_state_day": "2017-04-26",
+      "raw_keys_seen": 12315,
+      "positive_seen": 12314
+    },
+    {
+      "origin": "2017-04-28",
+      "last_state_day": "2017-04-27",
+      "raw_keys_seen": 12332,
+      "positive_seen": 12331
+    },
+    {
+      "origin": "2017-04-29",
+      "last_state_day": "2017-04-28",
+      "raw_keys_seen": 12349,
+      "positive_seen": 12348
+    },
+    {
+      "origin": "2017-04-30",
+      "last_state_day": "2017-04-29",
+      "raw_keys_seen": 12349,
+      "positive_seen": 12348
+    },
+    {
+      "origin": "2017-05-01",
+      "last_state_day": "2017-04-30",
+      "raw_keys_seen": 12349,
+      "positive_seen": 12348
+    },
+    {
+      "origin": "2017-05-02",
+      "last_state_day": "2017-05-01",
+      "raw_keys_seen": 12349,
+      "positive_seen": 12348
+    },
+    {
+      "origin": "2017-05-03",
+      "last_state_day": "2017-05-02",
+      "raw_keys_seen": 12366,
+      "positive_seen": 12365
+    },
+    {
+      "origin": "2017-05-04",
+      "last_state_day": "2017-05-03",
+      "raw_keys_seen": 12383,
+      "positive_seen": 12382
+    },
+    {
+      "origin": "2017-05-05",
+      "last_state_day": "2017-05-04",
+      "raw_keys_seen": 12400,
+      "positive_seen": 12399
+    },
+    {
+      "origin": "2017-05-06",
+      "last_state_day": "2017-05-05",
+      "raw_keys_seen": 12417,
+      "positive_seen": 12416
+    },
+    {
+      "origin": "2017-05-07",
+      "last_state_day": "2017-05-06",
+      "raw_keys_seen": 12417,
+      "positive_seen": 12416
+    },
+    {
+      "origin": "2017-05-08",
+      "last_state_day": "2017-05-07",
+      "raw_keys_seen": 12417,
+      "positive_seen": 12416
+    },
+    {
+      "origin": "2017-05-09",
+      "last_state_day": "2017-05-08",
+      "raw_keys_seen": 12417,
+      "positive_seen": 12416
+    },
+    {
+      "origin": "2017-05-10",
+      "last_state_day": "2017-05-09",
+      "raw_keys_seen": 12417,
+      "positive_seen": 12416
+    },
+    {
+      "origin": "2017-05-11",
+      "last_state_day": "2017-05-10",
+      "raw_keys_seen": 12434,
+      "positive_seen": 12433
+    },
+    {
+      "origin": "2017-05-12",
+      "last_state_day": "2017-05-11",
+      "raw_keys_seen": 12451,
+      "positive_seen": 12450
+    },
+    {
+      "origin": "2017-05-13",
+      "last_state_day": "2017-05-12",
+      "raw_keys_seen": 12468,
+      "positive_seen": 12467
+    },
+    {
+      "origin": "2017-05-14",
+      "last_state_day": "2017-05-13",
+      "raw_keys_seen": 12468,
+      "positive_seen": 12467
+    },
+    {
+      "origin": "2017-05-15",
+      "last_state_day": "2017-05-14",
+      "raw_keys_seen": 12468,
+      "positive_seen": 12467
+    },
+    {
+      "origin": "2017-05-16",
+      "last_state_day": "2017-05-15",
+      "raw_keys_seen": 12485,
+      "positive_seen": 12484
+    },
+    {
+      "origin": "2017-05-17",
+      "last_state_day": "2017-05-16",
+      "raw_keys_seen": 12502,
+      "positive_seen": 12501
+    },
+    {
+      "origin": "2017-05-18",
+      "last_state_day": "2017-05-17",
+      "raw_keys_seen": 12519,
+      "positive_seen": 12518
+    },
+    {
+      "origin": "2017-05-19",
+      "last_state_day": "2017-05-18",
+      "raw_keys_seen": 12536,
+      "positive_seen": 12535
+    },
+    {
+      "origin": "2017-05-20",
+      "last_state_day": "2017-05-19",
+      "raw_keys_seen": 12553,
+      "positive_seen": 12552
+    },
+    {
+      "origin": "2017-05-21",
+      "last_state_day": "2017-05-20",
+      "raw_keys_seen": 12553,
+      "positive_seen": 12552
+    },
+    {
+      "origin": "2017-05-22",
+      "last_state_day": "2017-05-21",
+      "raw_keys_seen": 12553,
+      "positive_seen": 12552
+    },
+    {
+      "origin": "2017-05-23",
+      "last_state_day": "2017-05-22",
+      "raw_keys_seen": 12570,
+      "positive_seen": 12569
+    },
+    {
+      "origin": "2017-05-24",
+      "last_state_day": "2017-05-23",
+      "raw_keys_seen": 12587,
+      "positive_seen": 12586
+    },
+    {
+      "origin": "2017-05-25",
+      "last_state_day": "2017-05-24",
+      "raw_keys_seen": 12604,
+      "positive_seen": 12603
+    },
+    {
+      "origin": "2017-05-26",
+      "last_state_day": "2017-05-25",
+      "raw_keys_seen": 12621,
+      "positive_seen": 12620
+    },
+    {
+      "origin": "2017-05-27",
+      "last_state_day": "2017-05-26",
+      "raw_keys_seen": 12638,
+      "positive_seen": 12637
+    },
+    {
+      "origin": "2017-05-28",
+      "last_state_day": "2017-05-27",
+      "raw_keys_seen": 12638,
+      "positive_seen": 12637
+    },
+    {
+      "origin": "2017-05-29",
+      "last_state_day": "2017-05-28",
+      "raw_keys_seen": 12638,
+      "positive_seen": 12637
+    },
+    {
+      "origin": "2017-05-30",
+      "last_state_day": "2017-05-29",
+      "raw_keys_seen": 12655,
+      "positive_seen": 12654
+    },
+    {
+      "origin": "2017-05-31",
+      "last_state_day": "2017-05-30",
+      "raw_keys_seen": 12672,
+      "positive_seen": 12671
+    },
+    {
+      "origin": "2017-06-01",
+      "last_state_day": "2017-05-31",
+      "raw_keys_seen": 12689,
+      "positive_seen": 12688
+    },
+    {
+      "origin": "2017-06-02",
+      "last_state_day": "2017-06-01",
+      "raw_keys_seen": 12706,
+      "positive_seen": 12705
+    },
+    {
+      "origin": "2017-06-03",
+      "last_state_day": "2017-06-02",
+      "raw_keys_seen": 12723,
+      "positive_seen": 12722
+    },
+    {
+      "origin": "2017-06-04",
+      "last_state_day": "2017-06-03",
+      "raw_keys_seen": 12723,
+      "positive_seen": 12722
+    },
+    {
+      "origin": "2017-06-05",
+      "last_state_day": "2017-06-04",
+      "raw_keys_seen": 12723,
+      "positive_seen": 12722
+    },
+    {
+      "origin": "2017-06-06",
+      "last_state_day": "2017-06-05",
+      "raw_keys_seen": 12740,
+      "positive_seen": 12739
+    },
+    {
+      "origin": "2017-06-07",
+      "last_state_day": "2017-06-06",
+      "raw_keys_seen": 12757,
+      "positive_seen": 12756
+    },
+    {
+      "origin": "2017-06-08",
+      "last_state_day": "2017-06-07",
+      "raw_keys_seen": 12774,
+      "positive_seen": 12773
+    },
+    {
+      "origin": "2017-06-09",
+      "last_state_day": "2017-06-08",
+      "raw_keys_seen": 12791,
+      "positive_seen": 12790
+    },
+    {
+      "origin": "2017-06-10",
+      "last_state_day": "2017-06-09",
+      "raw_keys_seen": 12808,
+      "positive_seen": 12807
+    },
+    {
+      "origin": "2017-06-11",
+      "last_state_day": "2017-06-10",
+      "raw_keys_seen": 12808,
+      "positive_seen": 12807
+    },
+    {
+      "origin": "2017-06-12",
+      "last_state_day": "2017-06-11",
+      "raw_keys_seen": 12808,
+      "positive_seen": 12807
+    },
+    {
+      "origin": "2017-06-13",
+      "last_state_day": "2017-06-12",
+      "raw_keys_seen": 12808,
+      "positive_seen": 12807
+    },
+    {
+      "origin": "2017-06-14",
+      "last_state_day": "2017-06-13",
+      "raw_keys_seen": 12825,
+      "positive_seen": 12824
+    },
+    {
+      "origin": "2017-06-15",
+      "last_state_day": "2017-06-14",
+      "raw_keys_seen": 12842,
+      "positive_seen": 12841
+    },
+    {
+      "origin": "2017-06-16",
+      "last_state_day": "2017-06-15",
+      "raw_keys_seen": 12859,
+      "positive_seen": 12858
+    },
+    {
+      "origin": "2017-06-17",
+      "last_state_day": "2017-06-16",
+      "raw_keys_seen": 12876,
+      "positive_seen": 12875
+    },
+    {
+      "origin": "2017-06-18",
+      "last_state_day": "2017-06-17",
+      "raw_keys_seen": 12876,
+      "positive_seen": 12875
+    },
+    {
+      "origin": "2017-06-19",
+      "last_state_day": "2017-06-18",
+      "raw_keys_seen": 12876,
+      "positive_seen": 12875
+    },
+    {
+      "origin": "2017-06-20",
+      "last_state_day": "2017-06-19",
+      "raw_keys_seen": 12893,
+      "positive_seen": 12892
+    },
+    {
+      "origin": "2017-06-21",
+      "last_state_day": "2017-06-20",
+      "raw_keys_seen": 12910,
+      "positive_seen": 12909
+    },
+    {
+      "origin": "2017-06-22",
+      "last_state_day": "2017-06-21",
+      "raw_keys_seen": 12927,
+      "positive_seen": 12926
+    },
+    {
+      "origin": "2017-06-23",
+      "last_state_day": "2017-06-22",
+      "raw_keys_seen": 12944,
+      "positive_seen": 12943
+    },
+    {
+      "origin": "2017-06-24",
+      "last_state_day": "2017-06-23",
+      "raw_keys_seen": 12961,
+      "positive_seen": 12960
+    },
+    {
+      "origin": "2017-06-25",
+      "last_state_day": "2017-06-24",
+      "raw_keys_seen": 12961,
+      "positive_seen": 12960
+    },
+    {
+      "origin": "2017-06-26",
+      "last_state_day": "2017-06-25",
+      "raw_keys_seen": 12961,
+      "positive_seen": 12960
+    },
+    {
+      "origin": "2017-06-27",
+      "last_state_day": "2017-06-26",
+      "raw_keys_seen": 12978,
+      "positive_seen": 12977
+    },
+    {
+      "origin": "2017-06-28",
+      "last_state_day": "2017-06-27",
+      "raw_keys_seen": 12995,
+      "positive_seen": 12994
+    },
+    {
+      "origin": "2017-06-29",
+      "last_state_day": "2017-06-28",
+      "raw_keys_seen": 13012,
+      "positive_seen": 13011
+    },
+    {
+      "origin": "2017-06-30",
+      "last_state_day": "2017-06-29",
+      "raw_keys_seen": 13029,
+      "positive_seen": 13028
+    }
+  ]
+}

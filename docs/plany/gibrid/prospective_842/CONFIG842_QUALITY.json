@@ -5,7 +5,10 @@
   "final_admission": false,
   "fit_root": "docs/plany/gibrid/early_842_fit_polish1",
   "forecast_root": "docs/plany/gibrid/early_842_forecasts_polish1",
-  "independent_forecast": null,
+  "independent_forecast": {
+    "path": "docs/plany/gibrid/early_842_independent_fixedtheta54/FORECAST_VALIDATION.json",
+    "sha256": "5baa37e7bb1a474baf9e8b808b76e125ac6e078dfce1ea4e6b006d0f2eae6c48"
+  },
   "independent_train": null,
   "metadata": {
     "bank_design": {
@@ -227,5 +230,5 @@
   },
   "support_output": "docs/plany/gibrid/early_842_support_polish1",
   "support_read_allowed": true,
-  "support_sha256": null
+  "support_sha256": "d9d1f466b631d2bb0999798c4df261a631cd75c7cda80a40acbc88115750bf7c"
 }
