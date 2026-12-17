@@ -1,6 +1,6 @@
 {
   "scope": "PRODUCTION_DATED_ROUTER_DEV_PARITY_ONLY",
-  "read_allowed": false,
+  "read_allowed": true,
   "endpoints": [
     "2016-12-31",
     "2018-12-31"
@@ -10,5 +10,5 @@
   "metrics_allowed": false,
   "final_panels_allowed": false,
   "oracle_as_input_allowed": false,
-  "independent_verdict": "docs/plany/gibrid/civil_provider_production_dev/SOURCE_REVIEW.json"
+  "independent_verdict": "docs/plany/gibrid/civil_provider_production_dev_review/ACTUAL_SOURCE_PURPOSE_REVIEW.json"
 }

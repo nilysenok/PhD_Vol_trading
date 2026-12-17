@@ -1,0 +1,27 @@
+{
+  "scope": "PRODUCTION_DATED_ROUTER_DEV_PARITY_ONLY",
+  "source_code_review_passed": true,
+  "read_allowed": true,
+  "authorization_sha256": "5d837e7c7cc123b34d99bd7452bd831313ae9bee52c5d3f896b18aa5cb12b1d5",
+  "source_code_lock_sha256": "f3aae5f89a5ddfe85b18dc245c391bb34ebb9033d400193c0cf101c23395cbe7",
+  "coverage_sha256": "23924d2b56ef1bc1371ea049877eb0769c9028413220a319b6e4e40e3136d86f",
+  "coverage_proof_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+  "coverage_signature_sha256": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a",
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "availability_policy": "DATED_DAILYBAR_REPLAY_V1",
+  "source_helper": "models_v2.gl3v.gibrid.screen591.source",
+  "metrics_allowed": false,
+  "final_panels_allowed": false,
+  "oracle_as_input_allowed": false,
+  "source_model_admission": false,
+  "final_admission": false,
+  "historical_ingestion_admission": false,
+  "signature_scope": "ROOT_AUTHORIZED_NEW_ROUTER_DEV_ENGINEERING_PARITY_ONLY",
+  "actual_source_or_model_reads_performed": 0,
+  "actual_new_router_parity_claimed": false,
+  "old_static_verdict_retained": true,
+  "prepared_after_code_commit": "18bdb4de2"
+}
