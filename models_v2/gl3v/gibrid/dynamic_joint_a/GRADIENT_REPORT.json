@@ -1,0 +1,27 @@
+{
+  "code_digest": "96e25826a3f8d6571147c763be3787c00684346b4983c0492e16675ffc24c303",
+  "fixed_core_code_digest": "c7fa2b4362822815729c67dac3ca4fb87648a28cf106140b301f17be01ea0a0e",
+  "fixed_six_PY_unchanged": true,
+  "full17_coordinates": 222,
+  "historical_fit_runs": 0,
+  "independent_gradient_coordinates": 247,
+  "independent_result": "docs/plany/gibrid/research_strategy_20261217/a_independent/GRADIENT_RESULT.json",
+  "independent_result_sha256": "512e89189fd35aa7af3fd0e60c8557a34b594e714146f8ba2d3f4454c9dbaff4",
+  "maxabs_independent_gradient_difference": 2.872702076e-15,
+  "optimizer_runs": 0,
+  "parameter_posterior_integration": false,
+  "passed": true,
+  "primary_command": "python3 -W error -m models_v2.gl3v.gibrid.dynamic_joint_a.gradient_synthetic",
+  "primary_maxabs_FD_toy_difference": 1.3890932848426019e-10,
+  "random_target_tail_validated": false,
+  "scope": "SYNTHETIC_ANALYTIC_MAP_GRADIENT_ONLY",
+  "source_adapter_validated": false,
+  "source_model_admission": false,
+  "source_reads": 0,
+  "source_sha256": {
+    "gradient.py": "3198dfa2ddd247205f67b86ba34f5caf80e86a83bf48ae7a0895b6989d01c3f4",
+    "gradient_data.py": "f6c183a1006bdca302624855ce374f7f7880528f570194ff8fe4915c367a51e3",
+    "gradient_synthetic.py": "0f264cb01b5d781e1c50bfc6878002544ebd2c38abb57867119053ac3625be2d",
+    "sensitivities.py": "7d6b144fa3f96f359eb08d72271a56836dbcbe6ba77b0f9736d1c728e288b99d"
+  }
+}

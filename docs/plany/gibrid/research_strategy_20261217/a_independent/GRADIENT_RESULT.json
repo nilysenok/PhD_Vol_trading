@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "SYNTHETIC_ORIGINAL_COORDINATE_MAP_GRADIENT_ONLY",
+  "regular_coordinates": 247,
+  "n17_coordinates": 222,
+  "additional_tests": [
+    "null_lambda_zero_not_minimum",
+    "allmissing_penalty_only",
+    "units",
+    "fixed_prefix_poison"
+  ],
+  "gradient_max_abs": 2.8727020762175925e-15,
+  "j_atol_rtol": 2e-11,
+  "gradient_atol_rtol": 2e-09,
+  "complex_step": 1e-24,
+  "tau": "invented argument 1.37, no registered HP",
+  "actual_reads": 0,
+  "optimizer_runs": 0,
+  "prior_core_result_sha256": "881d3c9eac60fb5afe15ea76a4fa1c5639104491a2d863a7a6bbc33275680794",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/gradient_reference.py": "b1c4b377b7dcf64025ea8935a81e64b48c0b4861af5f2fb2646d921ed730022c",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/gradient_pure.py": "bb549e85d9fddfd04c0554932f833d1e81eb7b0dd896fe26414d480cd658c612",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/gradient_primary_check.py": "0bb2d031e557a22d2a708d558ff5064a4ff78cb16ed711dd24bbc7b94234fb55",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/gradient.py": "3198dfa2ddd247205f67b86ba34f5caf80e86a83bf48ae7a0895b6989d01c3f4",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/gradient_data.py": "f6c183a1006bdca302624855ce374f7f7880528f570194ff8fe4915c367a51e3",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/sensitivities.py": "7d6b144fa3f96f359eb08d72271a56836dbcbe6ba77b0f9736d1c728e288b99d",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/gradient_synthetic.py": "0f264cb01b5d781e1c50bfc6878002544ebd2c38abb57867119053ac3625be2d"
+  }
+}

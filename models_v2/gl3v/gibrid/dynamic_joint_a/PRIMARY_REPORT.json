@@ -1,0 +1,24 @@
+{
+  "actual_RV_Y_reads": 0,
+  "actual_source_reads": 0,
+  "code_digest": "c7fa2b4362822815729c67dac3ca4fb87648a28cf106140b301f17be01ea0a0e",
+  "gradient_validated": false,
+  "independent_result": "docs/plany/gibrid/research_strategy_20261217/a_independent/RESULT.json",
+  "independent_result_sha256": "881d3c9eac60fb5afe15ea76a4fa1c5639104491a2d863a7a6bbc33275680794",
+  "optimizer_runs": 0,
+  "parameter_posterior_integration": false,
+  "passed": true,
+  "primary_command": "python3 -W error -m models_v2.gl3v.gibrid.dynamic_joint_a.synthetic",
+  "random_target_tail_validated": false,
+  "scope": "SYNTHETIC_FIXED_PARAMETER_A_CORE_ONLY",
+  "source_adapter_validated": false,
+  "source_model_admission": false,
+  "source_sha256": {
+    "__init__.py": "5bc394090964c1739e568e38e25b5359fd4d7d50790e67b8590a6e7cdda97f90",
+    "filter.py": "f9f55805c44716d7323130a1743a17b5b01a7291a50ba017140f545e028761be",
+    "maths.py": "f8d8d207f0976dd33c20dd9e8f9cb75a70558a8e3ff6fc099601f1ba3571b5a7",
+    "objective.py": "fc269289d6f379c4dc900c04682cc8dec21188f3fe414496dcab71b093cf7dab",
+    "parameters.py": "56a4ea064bd2513950ebcfd0157cdfb4e56deef98f482d09dfb393b4731612a1",
+    "synthetic.py": "27f28ba07ef0d0aaaab7b01409275ae06f2ef2bee05cf513284e1272426d813b"
+  }
+}

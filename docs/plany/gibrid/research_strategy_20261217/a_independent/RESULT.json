@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "SYNTHETIC_FIXED_PARAMETER_CORE_ONLY",
+  "independent_groups": 13,
+  "primary_comparison_cases": 12,
+  "names": 17,
+  "states": 18,
+  "actual_source_reads": 0,
+  "optimizer_runs": 0,
+  "tau": "invented caller argument 1.37, no registered HP",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/check.py": "3cdab0590211cf8e1a89c7ec5389ea85d565b8186060f518dab8f453eb236b13",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/primary_check.py": "53aa97ccb02aede3c7cd43cbe9820b44cb43cb4f10aecf2ba726919709c2caf8",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/reference.py": "6bd92d53f4ecba2c15c4df043d47074ef09a7a614b1bfef71c2872df00b5e961",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/__init__.py": "5bc394090964c1739e568e38e25b5359fd4d7d50790e67b8590a6e7cdda97f90",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/filter.py": "f9f55805c44716d7323130a1743a17b5b01a7291a50ba017140f545e028761be",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/maths.py": "f8d8d207f0976dd33c20dd9e8f9cb75a70558a8e3ff6fc099601f1ba3571b5a7",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/objective.py": "fc269289d6f379c4dc900c04682cc8dec21188f3fe414496dcab71b093cf7dab",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/parameters.py": "56a4ea064bd2513950ebcfd0157cdfb4e56deef98f482d09dfb393b4731612a1",
+    "models_v2/gl3v/gibrid/dynamic_joint_a/synthetic.py": "27f28ba07ef0d0aaaab7b01409275ae06f2ef2bee05cf513284e1272426d813b"
+  }
+}
