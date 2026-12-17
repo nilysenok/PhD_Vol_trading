@@ -1,0 +1,9 @@
+{
+  "body_sha256": "eee05bbaa511a9021929c1f16e0b0d25291354b666ff412548051b8beb4530a6",
+  "data_exports": false,
+  "http_requests": 0,
+  "literal_endpoint_paths": [],
+  "literal_paths_are_not_proven_complete_workflows": true,
+  "query_field_names": [],
+  "scripts_executed": false
+}

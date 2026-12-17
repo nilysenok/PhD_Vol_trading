@@ -1,0 +1,6 @@
+docs/plany/gibrid/source_alfred_bulk_form/.gitignore
+docs/plany/gibrid/source_alfred_bulk_form/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_form/RESULT.md
+docs/plany/gibrid/source_alfred_bulk_form/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_form/one_get.py
+docs/plany/gibrid/source_alfred_bulk_form/response.json

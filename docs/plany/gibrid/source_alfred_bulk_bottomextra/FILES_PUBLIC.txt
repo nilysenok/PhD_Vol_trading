@@ -1,0 +1,8 @@
+docs/plany/gibrid/source_alfred_bulk_bottomextra/.gitignore
+docs/plany/gibrid/source_alfred_bulk_bottomextra/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_bottomextra/RESULT.md
+docs/plany/gibrid/source_alfred_bulk_bottomextra/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_bottomextra/one_get.py
+docs/plany/gibrid/source_alfred_bulk_bottomextra/response.json
+docs/plany/gibrid/source_alfred_bulk_bottomextra/fields_offline.py
+docs/plany/gibrid/source_alfred_bulk_bottomextra/fields_offline.json

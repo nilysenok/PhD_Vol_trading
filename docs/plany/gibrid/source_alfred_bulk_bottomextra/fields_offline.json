@@ -1,0 +1,10 @@
+{
+  "body_sha256": "318e846616f75bedebea4b6570af8cfac5ae5f45af5e739e64b9f6cb88860421",
+  "http_requests": 0,
+  "identifiers_are_not_proven_request_fields": true,
+  "related_identifiers": [
+    "download",
+    "ppt_download"
+  ],
+  "scripts_executed": false
+}

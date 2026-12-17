@@ -1,0 +1,274 @@
+{
+  "body_sha256": "464dfdf0a9a795fd77ed42437cb35e2a333add36b273c76dbec0387a822fae7d",
+  "classification": "STRUCTURE_MATCHES_SERIES_UI_NO_ERROR_HEADINGS",
+  "data_exports": false,
+  "error_headings": [],
+  "forms": [
+    {
+      "action": "/search",
+      "id": "head-search-form",
+      "method": "GET"
+    },
+    {
+      "action": "",
+      "id": null,
+      "method": "post"
+    }
+  ],
+  "h1": [
+    "CBOE Volatility Index: VIX (VIXCLS)"
+  ],
+  "http_requests": 0,
+  "iframe_src": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PRNMX7Z"
+  ],
+  "relevant_elements": [
+    {
+      "attributes": {
+        "class": "col-lg-12 flex-grow-1 flex-lg-grow-0 graph-button-container",
+        "id": "download-button-container"
+      },
+      "omitted_attribute_names": [],
+      "tag": "div"
+    },
+    {
+      "attributes": {
+        "class": "share-twitter social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "omitted_attribute_names": [
+        "data-bs-placement",
+        "data-bs-toggle",
+        "data-share-type",
+        "target",
+        "title"
+      ],
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "share-facebook social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "omitted_attribute_names": [
+        "data-bs-placement",
+        "data-bs-toggle",
+        "data-share-type",
+        "target",
+        "title"
+      ],
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "fab fa-facebook-f fa-3x fg-share-gtm fg-download-share-gtm fg-social-share-gtm"
+      },
+      "omitted_attribute_names": [],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "share-reddit social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "omitted_attribute_names": [
+        "data-bs-placement",
+        "data-bs-toggle",
+        "data-share-type",
+        "target",
+        "title"
+      ],
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "fab fa-reddit fa-3x fg-share-gtm fg-download-share-gtm fg-social-share-gtm"
+      },
+      "omitted_attribute_names": [],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "share-linkedin social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "omitted_attribute_names": [
+        "data-bs-placement",
+        "data-bs-toggle",
+        "data-share-type",
+        "target",
+        "title"
+      ],
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "fab fa-linkedin-in fa-3x fg-share-gtm fg-download-share-gtm fg-social-share-gtm"
+      },
+      "omitted_attribute_names": [],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "readonly form-control fg-share-embed-gtm fg-share-gtm fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "embed-code",
+        "type": "text"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "readonly",
+        "value"
+      ],
+      "tag": "input"
+    },
+    {
+      "attributes": {
+        "class": "btn btn-default fg-share-gtm input-group-btn input-group-text copy-to-clipboard fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "copy-embed-code"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "data-clipboard-target",
+        "tabindex"
+      ],
+      "tag": "span"
+    },
+    {
+      "attributes": {
+        "class": "far fa-copy fg-download-share-gtm fg-share-link-gtm"
+      },
+      "omitted_attribute_names": [
+        "data-original-title",
+        "title"
+      ],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "readonly form-control fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "embed-code-responsive",
+        "type": "text"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "readonly"
+      ],
+      "tag": "input"
+    },
+    {
+      "attributes": {
+        "class": "btn btn-default btn-response fg-share-gtm float-start input-group-btn input-group-text copy-to-clipboard fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "copy-embed-code-responsive"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "data-clipboard-target",
+        "tabindex"
+      ],
+      "tag": "span"
+    },
+    {
+      "attributes": {
+        "class": "far fa-copy fg-download-share-gtm fg-share-link-gtm"
+      },
+      "omitted_attribute_names": [
+        "data-original-title",
+        "title"
+      ],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "form-control fg-download-share-gtm fg-share-link-gtm fg-share-gtm",
+        "id": "link-code",
+        "type": "text"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "readonly",
+        "value"
+      ],
+      "tag": "input"
+    },
+    {
+      "attributes": {
+        "class": "btn btn-default fg-share-gtm input-group-text copy-to-clipboard fg-download-share-gtm fg-share-link-gtm",
+        "id": "copy-link-code"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "data-clipboard-target",
+        "tabindex"
+      ],
+      "tag": "span"
+    },
+    {
+      "attributes": {
+        "class": "far fa-copy fg-download-share-gtm fg-share-link-gtm"
+      },
+      "omitted_attribute_names": [
+        "data-original-title",
+        "title"
+      ],
+      "tag": "i"
+    },
+    {
+      "attributes": {
+        "class": "readonly form-control fg-share-image-gtm fg-share-gtm fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "image-code",
+        "type": "text"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "readonly",
+        "value"
+      ],
+      "tag": "input"
+    },
+    {
+      "attributes": {
+        "class": "btn btn-default fg-share-gtm input-group-text input-group-btn copy-to-clipboard fg-download-share-gtm fg-share-link-gtm hover-focus",
+        "id": "copy-image-code"
+      },
+      "omitted_attribute_names": [
+        "aria-label",
+        "data-clipboard-target",
+        "tabindex"
+      ],
+      "tag": "span"
+    },
+    {
+      "attributes": {
+        "class": "far fa-copy fg-download-share-gtm fg-share-link-gtm"
+      },
+      "omitted_attribute_names": [
+        "data-original-title",
+        "title"
+      ],
+      "tag": "i"
+    }
+  ],
+  "script_src": [
+    "/js/fed.js",
+    "/assets/bootstrap/dist/js/1797432704.bootstrap.bundle.min.js",
+    "//www.google.com/jsapi?key=%5BREDACTED%5D",
+    "/assets/jquery/dist/1797432704.jquery.min.js",
+    "/assets/popperjs/dist/umd/1797432704.popper.min.js",
+    "/assets/select2/dist/js/1797432704.select2.min.js",
+    "/assets/jquery-hoverintent/1797432704.jquery.hoverIntent.min.js",
+    "/js/common.js",
+    "/assets/dompurify/dist/1797432704.purify.min.js",
+    "/js/1797265115.banner.js",
+    "//accounts.google.com/gsi/client",
+    "/assets/bootstrap-datepicker/dist/1797432704.bootstrap-datepicker.min.js",
+    "/assets/clipboard.js/dist/1797432704.clipboard.min.js",
+    "/assets/coloris/dist/1797265115.coloris.min.js",
+    "/assets/stlrch-fred/fred-graph-react/1797432704.bottomextra.min.js",
+    "/assets/stlrch-fred/fred-graph-react/1797432704.fred-graph-react.umd.js",
+    "[OPAQUE_NON_ASSET_SCRIPT_PATH_SHA256:9f1fe3a24e3082bd0ff43278c662a513b4dfbc4c5cd93eb2e68b08ef3cd84594]"
+  ],
+  "scripts_executed": false,
+  "titles": [
+    "CBOE Volatility Index: VIX | ALFRED | St. Louis Fed"
+  ]
+}

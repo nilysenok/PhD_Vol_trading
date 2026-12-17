@@ -1,0 +1,23 @@
+{
+  "body_sha256": "318e846616f75bedebea4b6570af8cfac5ae5f45af5e739e64b9f6cb88860421",
+  "byte_budget": 1000000,
+  "bytes": 34644,
+  "data_exports": false,
+  "elapsed_seconds": 0.358320625,
+  "endpoint_paths": [
+    "/graph/api/ppt_download"
+  ],
+  "field_names": [
+    "ppt_download"
+  ],
+  "final_url": "https://alfred.stlouisfed.org/assets/stlrch-fred/fred-graph-react/1797432704.bottomextra.min.js",
+  "metadata_sha256": "b331f48929992f48bfe432973a4e02f05c69c56ee71d30b2d9082393cae29fff",
+  "redirects_followed": 0,
+  "requests_attempted": 1,
+  "scripts_executed": false,
+  "status": 200,
+  "timeout_seconds": 30,
+  "truncated": false,
+  "url": "https://alfred.stlouisfed.org/assets/stlrch-fred/fred-graph-react/1797432704.bottomextra.min.js",
+  "verdict": "STATIC_PATH_FIELD_METADATA_ONLY"
+}

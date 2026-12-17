@@ -1,0 +1,62 @@
+{
+  "authentication": false,
+  "body_sha256": "464dfdf0a9a795fd77ed42437cb35e2a333add36b273c76dbec0387a822fae7d",
+  "byte_budget": 250000,
+  "bytes": 65222,
+  "data_export": false,
+  "download_elements": [
+    {
+      "attributes": {
+        "class": "share-twitter social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "share-facebook social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "share-reddit social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "tag": "a"
+    },
+    {
+      "attributes": {
+        "class": "share-linkedin social-links-focus tooltips social-share-link fg-download-share-gtm fg-social-share-gtm",
+        "href": "/graph/share.php"
+      },
+      "tag": "a"
+    }
+  ],
+  "elapsed_seconds": 1.352860416,
+  "final_url": "https://alfred.stlouisfed.org/series?seid=VIXCLS",
+  "followup_requests": 0,
+  "post": false,
+  "public_headers": {
+    "Alt-Svc": "h3=\":443\"; ma=93600",
+    "Connection": "Transfer-Encoding",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Date": "Thu, 17 Dec 2026 00:23:45 GMT",
+    "Expires": "Thu, 17 Dec 2026 00:33:45 GMT",
+    "Server": "Apache",
+    "Strict-Transport-Security": "max-age=86400",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Akamai-Transformed": "0 - 0 -",
+    "X-location": "cfs",
+    "x-frame-options": "SAMEORIGIN"
+  },
+  "redirects_followed": 0,
+  "requests_attempted": 1,
+  "status": 200,
+  "timeout_seconds": 30,
+  "truncated": false,
+  "url": "https://alfred.stlouisfed.org/series?seid=VIXCLS",
+  "verdict": "DOWNLOAD_UI_METADATA_ONLY"
+}

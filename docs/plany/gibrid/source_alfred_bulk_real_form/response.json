@@ -1,0 +1,189 @@
+{
+  "body_sha256": "3afa139ac1feb16d3886cf9adf67ae90885c7524c884d41e8e10959ac28ca75b",
+  "byte_budget": 500000,
+  "bytes": 347459,
+  "content_type": "text/html; charset=utf-8",
+  "data_exports": false,
+  "elapsed_seconds": 1.449570834,
+  "final_url": "https://alfred.stlouisfed.org/series/downloaddata?seid=VIXCLS",
+  "followup_requests": 0,
+  "forms": [
+    {
+      "action": "/search",
+      "fields": [
+        {
+          "multiple": false,
+          "name": "head-search",
+          "options": [
+            {
+              "label": "",
+              "value": null
+            }
+          ],
+          "tag": "select"
+        },
+        {
+          "name": "st",
+          "tag": "input",
+          "type": "hidden"
+        }
+      ],
+      "id": "head-search-form",
+      "method": "GET"
+    },
+    {
+      "action": "",
+      "fields": [
+        {
+          "multiple": false,
+          "name": "form[units]",
+          "options": [
+            {
+              "label": "Levels",
+              "value": "lin"
+            },
+            {
+              "label": "Change",
+              "value": "chg"
+            },
+            {
+              "label": "Change from Year Ago",
+              "value": "ch1"
+            },
+            {
+              "label": "Percent Change",
+              "value": "pch"
+            },
+            {
+              "label": "Percent Change from Year Ago",
+              "value": "pc1"
+            },
+            {
+              "label": "Compounded Annual Rate of Change",
+              "value": "pca"
+            },
+            {
+              "label": "Continuously Compounded Rate of Change",
+              "value": "cch"
+            },
+            {
+              "label": "Continuously Compounded Annual Rate of Change",
+              "value": "cca"
+            },
+            {
+              "label": "Natural Log",
+              "value": "log"
+            }
+          ],
+          "tag": "select"
+        },
+        {
+          "name": "form[obs_start_date]",
+          "tag": "input",
+          "type": "text"
+        },
+        {
+          "name": "form[obs_end_date]",
+          "tag": "input",
+          "type": "text"
+        },
+        {
+          "multiple": true,
+          "name": "form[selected_vintage_dates][]",
+          "tag": "select",
+          "vintage_dates_metadata": {
+            "count": 3995,
+            "first": "2010-11-22",
+            "first_three": [
+              "2010-11-22",
+              "2010-11-23",
+              "2010-11-24"
+            ],
+            "last": "2026-12-15",
+            "last_three": [
+              "2026-12-11",
+              "2026-12-14",
+              "2026-12-15"
+            ]
+          }
+        },
+        {
+          "name": "form[entered_vintage_dates]",
+          "tag": "input",
+          "type": "text"
+        },
+        {
+          "multiple": false,
+          "name": "form[file_type]",
+          "options": [
+            {
+              "label": "Observations by Vintage Date, All Observations",
+              "value": "2"
+            },
+            {
+              "label": "Observations by Vintage Date, New and Revised Observations Only",
+              "value": "3"
+            },
+            {
+              "label": "Observations by Real-Time Period",
+              "value": "1"
+            },
+            {
+              "label": "Observations, Initial Release Only",
+              "value": "4"
+            }
+          ],
+          "tag": "select"
+        },
+        {
+          "multiple": false,
+          "name": "form[file_format]",
+          "options": [
+            {
+              "label": "Excel",
+              "value": "xlsx"
+            },
+            {
+              "label": "Zipped CSV",
+              "value": "csv"
+            }
+          ],
+          "tag": "select"
+        },
+        {
+          "name": "form[download_data]",
+          "tag": "button",
+          "type": "submit"
+        }
+      ],
+      "id": null,
+      "method": "post"
+    },
+    {
+      "action": "",
+      "fields": [
+        {
+          "name": "email",
+          "tag": "input",
+          "type": "text"
+        },
+        {
+          "name": null,
+          "tag": "button",
+          "type": "submit"
+        }
+      ],
+      "id": null,
+      "method": "post"
+    }
+  ],
+  "post": false,
+  "redirects_followed": 0,
+  "requests_attempted": 1,
+  "scripts_executed": false,
+  "status": 200,
+  "timeout_seconds": 30,
+  "truncated": false,
+  "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=VIXCLS",
+  "verdict": "FORM_STRUCTURE_ONLY_NO_SUBMIT"
+}

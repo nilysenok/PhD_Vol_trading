@@ -1,0 +1,11 @@
+docs/plany/gibrid/source_alfred_bulk_series/.gitignore
+docs/plany/gibrid/source_alfred_bulk_series/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_series/RESULT.md
+docs/plany/gibrid/source_alfred_bulk_series/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_series/one_get.py
+docs/plany/gibrid/source_alfred_bulk_series/response.json
+docs/plany/gibrid/source_alfred_bulk_series/parse_buttons.py
+docs/plany/gibrid/source_alfred_bulk_series/button_metadata.json
+docs/plany/gibrid/source_alfred_bulk_series/inspect_offline.py
+docs/plany/gibrid/source_alfred_bulk_series/offline_structure.json
+docs/plany/gibrid/source_alfred_bulk_series/OFFLINE_RESULT.md

@@ -1,0 +1,20 @@
+{
+  "body_sha256": "eee05bbaa511a9021929c1f16e0b0d25291354b666ff412548051b8beb4530a6",
+  "data_exports": false,
+  "download_context_metadata": [
+    {
+      "context_sha256": "484e29117952c4dea8a5ca08b233700a5965e2ff5d9458dfdbde7ba0d1399f53",
+      "nearby_allowed_field_names": [
+        "href",
+        "series_id",
+        "seid"
+      ],
+      "path_like_tokens": [
+        "/series/downloaddata"
+      ]
+    }
+  ],
+  "http_requests": 0,
+  "no_request_semantics_inferred": true,
+  "scripts_executed": false
+}
