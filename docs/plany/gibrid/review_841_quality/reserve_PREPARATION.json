@@ -1,0 +1,53 @@
+{
+  "actual_HEAD_arrays": 0,
+  "actual_Y_reads": 0,
+  "actual_quality_evaluations": 0,
+  "actual_quality_release_authorized": false,
+  "actual_source_reads": 0,
+  "competitors": 22,
+  "component": "OPTIONS841_LITERAL_QUALITY_MATH_ONLY",
+  "counter_after_if_full_release": 228542,
+  "counter_before": 227246,
+  "counter_updated": false,
+  "final_admission": false,
+  "head_fit_authorized": false,
+  "integrated_guard_caller_review_separate": true,
+  "passed": true,
+  "planned_ledger": 1296,
+  "preparation_only": true,
+  "primary_math_sha256": "7b1ecac00c4387af6dadbc1c2cde40075b6c05a9c5cb52bb2265c2f043b023a5",
+  "protocol_sha256": {
+    "docs/plany/gibrid/kartochki/K844_krug841.md": "b0096e2879063afaa484dfcda490aa7429f52a69d5f8b6242fef6294e576398e",
+    "docs/plany/gibrid/prospective_841/HEAD.md": "160575393192a5975ed9d0143210aaec98038ed30b6eed489c24cfd5434b81c4"
+  },
+  "reference_sha256": {
+    "reserve_check.py": "af6e779a89e3b3457765da53ef6f363bf47665f0d661280c391ace86555621a2",
+    "reserve_parity.py": "566bd3648b1c1a448dac4e99ac231be68274d51347f60aad20ad0b093ae3a7f7",
+    "reserve_reference.py": "98c6e0d0d6c09c40d3c2e0be1d403ce22b8d538affa56b8d811285b0399de4fb",
+    "reserve_synthetic.py": "6cacbfa4d164e08956e1a1a1eb7ae730235825ab81bcec8f44d9c5215a670ecc"
+  },
+  "rules": 24,
+  "tests": {
+    "literal": {
+      "actual_source_label_ref_reads": 0,
+      "competitors": 22,
+      "contribution_identity": true,
+      "fixed17_macro_metrics": true,
+      "passed": true,
+      "quarter_3of4_9of12": true,
+      "rules": 24,
+      "strict_threshold_and_common_nine": true,
+      "unequal_denominators": true
+    },
+    "primary_comparison": {
+      "competitors": 22,
+      "currentY_reads": 0,
+      "decisions": 6,
+      "ledger_rows": 1296,
+      "metric_rules": 24,
+      "passed": true,
+      "reference_artifact_reads": 0,
+      "synthetic_only": true
+    }
+  }
+}

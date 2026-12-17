@@ -1,0 +1,34 @@
+{
+  "actual_HEAD_reads": 0,
+  "actual_quality_rows": 0,
+  "actual_source_reads": 0,
+  "base_head_lock_sha256": "3ed32f431fd0d9bbf037a6bdc4f5aab08b924e6f3a197dbfea319bec4cfd44a8",
+  "checks": [
+    "literal840_function_AST_same_except_S841_and24",
+    "masked_macro_M17",
+    "22_controls_and_breadth_intersection",
+    "quarter_and_outer_thresholds",
+    "RMSE_MAE_controls",
+    "default_false_before_readers",
+    "HEAD_proof_metadata_mutations",
+    "fake54_release_and_readonly_check",
+    "flushed_fsynced_exposure_before_score",
+    "partial_failure_preserved",
+    "exclusive_no_overwrite"
+  ],
+  "code_digest": "da9a987743b1361cabcf99c64478f5d910f758fffcfa61788956223c1a79be34",
+  "current_Y_reads": 0,
+  "default_auth_sha256": "f4a3f1038deaaaea335778dba0805984fe7c871c713a0ef8a58efa8e11740cb3",
+  "files": 33,
+  "passed": true,
+  "planned": {
+    "competitors": 22,
+    "counter_after": 228542,
+    "counter_before": 227246,
+    "keys": 54,
+    "ledger": 1296,
+    "rules": 24
+  },
+  "quality_caller_code_lock_sha256": "f8757133495cc171d26c752022c892f2ef9444bfe8b61feac4a48b8e92e16938",
+  "scope": "OPTIONS841_QUALITY_PREPARATION_ONLY"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "OPTIONS841_DEV_QUALITY_ONLY",
+  "read_allowed": false,
+  "quality_allowed": false,
+  "current_Y_allowed": false,
+  "head_fit_allowed": false,
+  "significance_allowed": false,
+  "final_allowed": false,
+  "test2019_allowed": false,
+  "OOS_allowed": false,
+  "closed_retrain_allowed": false,
+  "endpoints": ["2016-12-31", "2018-12-31"],
+  "counter_before": 227246,
+  "planned_ledger": 1296,
+  "counter_after": 228542,
+  "quality_caller_code_lock_sha256": null,
+  "head_independent_review": "docs/plany/gibrid/review_841/head_validation.json",
+  "head_independent_review_sha256": null,
+  "reference_identity_sha256": null,
+  "independent_actual_review": "docs/plany/gibrid/review_841_quality/ACTUAL_QUALITY_SOURCE_REVIEW.json",
+  "root_code_freeze_commit": null,
+  "root_basis": "Fixed K844 DEV scoring; actual purpose remains closed until root release"
+}
