@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "scope": "EXACT26_METADATA_CODE_ONLY",
+  "files": 26,
+  "projections": 26,
+  "aliases_bitwise": 6,
+  "missing_LG_full_h22": [
+    [
+      "AFLT",
+      "2025-07-22 00:00:00"
+    ],
+    [
+      "MOEX",
+      "2025-03-04 00:00:00"
+    ],
+    [
+      "RTKM",
+      "2025-03-20 00:00:00"
+    ],
+    [
+      "VTBR",
+      "2025-03-04 00:00:00"
+    ]
+  ],
+  "forecast_values_read": false,
+  "target_values_read": false,
+  "metrics_read": false,
+  "closed_refit": false,
+  "actual_final_admission": false,
+  "causal_admission": "PENDING",
+  "source_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/PLAN.md": "2d15f8a900e45416efba33133d7c581b7735390c24f95b366980e365e05dc3a6",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/REPORT.md": "133640e20162d835a276da5fddec4c4c5ab267fdc0f5cd1f1805a4fed08e6a9b",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/metadata.py": "2dbd6cfb62357b8b2da73fc14ada8148c3371d8034b360729c992a4c3e913aee",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/metadata_v2.json": "965adc5bc4f70ea90e7b406c45b44700130828b8c00694c9c3ecba1ebbc4d713",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/ADAPTER_CONTRACT.json": "f8c5069e7bab84f2375d124efb17171f6009619118dca7b4735c42b186e7ac86",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/join_metadata.json": "112dc647303100d1aa4008a52613e15723731d361ac3e7560eb46db58dd1915d",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/source_closed_forward/xgb_selection_metadata.json": "18a462ef7d4476008ae3060e8accf8524875dfd5852bc6411e33d6d4b60c92bc",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/puti.py": "90f67db109fe6b4d0092df6a3037266025bd753a92067a054832886bd0784a5f",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/chtenie.py": "4664f306da81daf47e00f1eb2e9ed2a41ef07c88755caec3710cc25c3da9df21",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nhry/build.py": "ce3ec72a17c4810849b1eb23875acead2b5b5b5e8cf4c952e402671dbc55d54c",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nhry/spec.py": "c85feff24052e1478a5d46f23b340ef15ff6bb138d3435b1796b5c68576b202a",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/models_v2/gl3v/lgbm_nh1/steps.py": "b4eb5f44db77cee73319cf63cc11bb16c945d91c60b75112689bae24485e5c78",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_centr/ct_spec.py": "473234b85aefa4b44cd001e7c1ed1d8eecf4fe8d0698ebbb0392839903db9065",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_centr/ct_dvizhok.py": "2a2609285fd317d6782c3d47f4c149aac0d8129712c6ff966f506ce7e6bde268",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_pod/pd_dvizhok.py": "76a4f43909a8f6eceac7f3149717f44422aeb48db8e32873ee4858512baa3ace",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st38_ryad.py": "b3a487e05d1179754f3a04996475b9b2038d28eb2af1170855e67536d24ebe5c",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/windows.py": "776713d9006c886794eab7b94b7190e058307f7cdb30ea71bd9719a9b0adaf68",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st29_group.py": "e793c192d5901efac4f8a1f09f87ae1a57994fc302e4e3ed9c3ce002d56adc25",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st6_pick.py": "f7a7885b91f40bc4730f4b98087ec20e1cb7908578b0f057f2e8df8fcde00125",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st35_stages.py": "534ba446a967dddbc317006e5fa82fa47b6f2161ba26d1bd7856ac50229d53fa",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/models_v2/gl3v/xgbtik/st35_derive.py": "f0fd02e39a3c2ec42aa6f2d983e083beb7a67893e3c9f819f7ee0992a5080384"
+  }
+}

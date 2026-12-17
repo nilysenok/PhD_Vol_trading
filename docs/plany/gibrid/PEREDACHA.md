@@ -1,3 +1,49 @@
+## 2026-12-17 03:29 MSK · 839 закрыт 0/6, новые источники продолжаются
+
+Поручение «доводи до результата и не останавливайся» действует.
+H152_P22 прежняя, конечные цели открыты. Счётчик226166=225302+864;
+invalid830 сохранён. 839 fit96/308040values/54exports независимо PASS,
+затем864quality/1232160SHA/21252daily/2944groups/6decisions PASS0/6.
+Code286fd554c, numericalproof4f99941a3, qualitye9e7ee05d.
+Root primaryquality--check и report--check PASS, indep15deepтаблиц/
+85986строк и SHA всехтаблиц/54exports PASS. Технический checkerSTOP
+pinv сохранён, исправлен только explicit SVD contraction с прежним tau.
+
+S/K хуже всех6, linear gain отрицателен всех6; S/I улучшает2016,
+ухудшает2018 всехh. Для этих фиксированных направлений положительный
+log-ray шаг не поможет на данных срезах; новых scaledforecasts нет.
+S/I2018h1/h5 профиль лучше, масштаб хуже; h22 оба хуже. Outer17active,
+rank32/32,52source states/year,fallback0. Это не отсутствие данных/rank.
+КарточкаK842 и MECHANISMS обновлены, основнаямодель не продвигается.
+
+840 math-only frozen6814d6774: один logcontrast+loglevel с общим
+own-past Wcenter и конечным нелинейным level-only контролем. H moment
+только диагностика, не новый admission barrier. HP/card/fit ещё нет;
+quotes/839quality не использовались для выбора формы. Source admissionfalse.
+
+DailyVIX collector13434 ОСТАНОВЛЕН, exit1: VXVCLS20150302 URLError,
+HTTPNone/emptybody, точный reason потерян.372results=371accepted+
+1rejected,107581bytes,0orphans;144warmup origins2014 полностью покрыты.
+Archive_source готовит V2 error trace и append-only recovery ledger,
+reserve проверяет exactoldfileset/noorphanrepeat/globalbudget. DataHTTP
+пока закрыты: нужен rootfreeze/newgrant на1явныйretry+1932freshkeys.
+Старыйrejected immutable, причинаUNKNOWN. Rawheaders/local_raw НЕ stage.
+
+Bulk docs подтверждают multi-vintage textZIP/real-time-period format,
+но рабочая machineform не доказана. Одна docformGET дала404; official
+seriesGET дала200HTML, сейчас только offline UI metadatainspection.
+Новыхbulkdata/JS/POST нет, основнойsourceplan не менялся.
+
+Forwardclosed metadata26exports: первичный+независимый CHECK PASS,
+numeric/causal admissionpending. Origin audit STOP доrawprojection:
+конкретного before-morningprovider нет. Research делает blueprint
+deterministiccivilrequests/oldteacherpath equivalence; нельзя молча
+сдвигатьh или менять asofbar-origin наissue-date. Толькотекст/synthetic.
+Conditional boundedclosedhead route остаётсяpending доqualifiedF,
+source clocks/domain/certificate/композиции. Новых численныхfull/
+test2019/OOS/R22/DM нет. Общийagent-check124 прежних line-limit ошибок;
+changed/secrets PASS. .claude не менять, старыйhook неисправен.
+
 ## 2026-12-17 03:13 MSK · 839 fit готов, независимый replay идёт
 
 Продолжать до результата без финального ответа на промежуточном круге.

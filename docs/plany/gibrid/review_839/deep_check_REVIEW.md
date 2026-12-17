@@ -1,6 +1,6 @@
-# Deep839: независимый checker подготовлен, исторический запуск закрыт
+# Deep839: запись подготовки и последующая фактическая сверка
 
-Только static/synthetic. Никакие839 forecast, coefficient, current target
+Первоначальная стадия ниже — только static/synthetic. Никакие839 forecast, coefficient, current target
 или quality payload не открывались. READ_AUTH=false; guard останавливает
 historical path до чтения independent quality verdict и source imports.
 Подготовка не означает сверку будущих таблиц или подтверждение результата839.
@@ -59,9 +59,14 @@ CHECK: `python3 -W error -m docs.plany.gibrid.review_839.deep_check_preparation 
 
 ## Следующая разрешаемая стадия
 
-Root отдельно разрешит фактическую проверку после quality release:
+Первоначально планировалось: root отдельно разрешит фактическую проверку после quality release:
 изменит deep_check_READ_AUTH.json и зафиксирует scope. Только затем
 `python3 -W error -m docs.plany.gibrid.review_839.deep_check --historical`
 сверит полный набор54 immutable exports и все15 опубликованных таблиц.
 Independent quality/fit PASS обязательны до payload reader. Текущий текст
 не открывает их и не снимает HYBRID_COMPATIBILITY_PENDING.
+
+Позднее root разрешил DEV2016/2018 actual replay после quality PASS.
+Он завершён; актуальный результат — deep_check_VERDICT.md и
+deep_check_validation.json. Первоначальный READ_AUTH=false теперь
+заменён отдельным root commit на true того же узкого scope.

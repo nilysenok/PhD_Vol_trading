@@ -50,3 +50,13 @@ Reserve deep-only static/synthetic preparation PASS с code/schema bindings;
 реальные839 payload до quality не читает. Report/analysis/narrative/schema
 не менять без уведомления reserve. Uniform head proof accepted math-only;
 HYBRID_COMPATIBILITY_PENDING остаётся, никакого own-only final grant.
+## Завершение 17.12.2026
+
+Fit, quality и fixed deep независимо подтверждены. Допуск0/6;
+864новыхоценки, общийсчётчик226166. Root quality--check/report--check
+PASS и SHA54exports/15таблиц сверены. Независимый checker после
+сохранённого backendSTOP исправил только pinv contraction, без
+изменений anchored rank/модели/forecast. S/K linear gain отрицателен
+всех6 внешних срезов; S/I2018 всех3. Новый шаг/знак не подбирался.
+H152_P22 прежняя, final composition pending. Продолжение — новый
+daily options source840 после отдельного source admission.

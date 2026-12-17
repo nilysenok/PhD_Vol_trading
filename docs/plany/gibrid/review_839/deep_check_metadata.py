@@ -7,8 +7,9 @@ def rank_spectra(xI,xS,weight,delta_slice):
     root=np.sqrt(weight)[:,None];a=root*xI;d=root*xS[:,delta_slice]
     aug=np.column_stack((a,d));sa=np.linalg.svd(aug,compute_uv=False)
     assert len(sa) and np.isfinite(sa).all() and sa[0]>0
-    tolerance=1.e-12*sa[0];si=np.linalg.svd(a,compute_uv=False)
-    inv=np.linalg.pinv(a,rcond=tolerance/si[0])
+    tolerance=1.e-12*sa[0];u,si,vt=np.linalg.svd(a,full_matrices=False)
+    inverse=np.zeros_like(si);inverse[si>tolerance]=1./si[si>tolerance]
+    inv=np.einsum('ij,j,kj->ik',vt.T,inverse,u,optimize=False)
     projection=np.einsum('ij,jk->ik',inv,d,optimize=False)
     residual=d-np.einsum('ij,jk->ik',a,projection,optimize=False);sr=np.linalg.svd(residual,compute_uv=False)
     rank=int((sr>tolerance).sum())

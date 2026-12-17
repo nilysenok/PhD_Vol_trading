@@ -75,8 +75,11 @@ def historical():
     cross=crossh_groups(events)
     result=dict(passed=True,tables=counts,artifacts=artifacts,new_forecasts=False,fit=False,
         independent_literal_profile_scale=True,exact_crossh_target_groups=len(cross),
-        source_model_admission=False,predictor_admission=False)
-    (HERE/'deep_check_validation.json').write_text(json.dumps(result,indent=2)+'\n')
+        source_model_admission=False,predictor_admission=False,
+        table_sha256={name:hashlib.sha256((BASE/'deep_839'/f'{name}.csv').read_bytes()).hexdigest() for name in counts})
+    target=HERE/'deep_check_validation.json'
+    if '--check' in sys.argv:assert json.loads(target.read_text())==result
+    else:target.write_text(json.dumps(result,indent=2)+'\n')
     print('PASS: independent fixed839 deep tables; no new forecasts or fit')
 
 
