@@ -9,7 +9,8 @@ as-issued L_J_h и independent parity, не новый fit закрытых ко
 Выпуски kernel C/H/S и L_J каждой исторической warm-quarter версии сохраняются
 до доступа к target. Teacher eligibility: native PRESENT origin, все
 s<v1<v5<v22<=origin-quarter-end, max(v22)<currentcut, прежняя target quality
-Y_h>0/finite и IRAO exception, все три исторические kernel/LJ quotes finite>0,
+Y_h>0/finite, IRAO exception и прежний as-issued ready19, все три
+исторические kernel/LJ quotes finite>0,
 историческое состояние/scale ready. Origin teacher row не восстанавливается
 поздним refit. Внешний scored год никогда не append в свою teacher library.
 Для следующей допустимой границы общие clocks/teacher masks сохраняются.

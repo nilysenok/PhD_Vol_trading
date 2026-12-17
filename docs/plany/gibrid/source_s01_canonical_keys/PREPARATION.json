@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_key_projections": 0,
+  "actual_RV_jump_Y_decodes": 0,
+  "keys_projection_allowed": false,
+  "numeric_read_authorized": false,
+  "model_admission": false,
+  "code_digest": "b3a713167bff37873dbb0758ab7765cbb48f3a3a4ce00964f3d304c765d8d82e"
+}

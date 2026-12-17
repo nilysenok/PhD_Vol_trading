@@ -5,6 +5,7 @@
   "historical_source_reads": 0,
   "joint_count_reward_prior_consistent": true,
   "numerical_design_fixed": true,
+  "original_numeric_validation_sha256": "4e73c0df3d43028fae005279a46fe2f8b98b91aec5ef62d00270bbb368ebd1d4",
   "passed": true,
   "primary_pure_checks": 21,
   "process_fit": 0,
@@ -15,13 +16,14 @@
     "docs/plany/gibrid/kartochki/K843_krug840_A1.md": "729bb31f0d01228af50c563a3096bbff06bde7d8931278dabee5164c4f9488cf",
     "docs/plany/gibrid/prospective_840_A1/DEEP_PLAN.md": "ea462cf69b73a2aff55ad707d430712d8aae9b284e9150445e5cbb2584103072",
     "docs/plany/gibrid/prospective_840_A1/ESTIMATOR.md": "73769a7ea19e08825f4a764dc8260a3f2245f8d0e40dc8055529d1646a530466",
-    "docs/plany/gibrid/prospective_840_A1/HEAD.md": "0ed8183f9194f60b75fd8cb3f73c8968fd4b4ce9d32627922a805c8f5c391e66",
+    "docs/plany/gibrid/prospective_840_A1/HEAD.md": "a30f22bfa791883ec04339e974a46075a111bd0cae5f3d23b45b3810ffc5b1ca",
     "docs/plany/gibrid/prospective_840_A1/synthetic.py": "e5125b0f70e6fa3efffe96225b76eb7a2ac686e1d7cd39306e71302fb9424ac6",
     "models_v2/gl3v/gibrid/a1_head840.py": "3b0ea1a29f979bbc8c9a9f15f15ca42982bf1b2215061a71d58ba1edac5ea696",
-    "models_v2/gl3v/gibrid/a1_input840.py": "61804e83ccb6fa8eea433dd3fd3adcd8e7fb8eeedf1d06690cbccf8ec75bd6ea",
+    "models_v2/gl3v/gibrid/a1_input840.py": "40f3927735438c6692d77d1ed038c629bf9e36343b2c462eb32b178d650a184c",
     "models_v2/gl3v/gibrid/a1_kernel840.py": "b87f9019940e6dea5a44604fe3a817bae3a62d8be1dc77e52edf65ca9c0fc941",
     "models_v2/gl3v/gibrid/a1_process840.py": "61d374afeb74ce5e8092cc82c58f63e647c25fa35bf11b9c366a5ac4aba933bb",
     "models_v2/gl3v/gibrid/core839.py": "e354a53b898a3c1465673b4ebdff174e1158c99c0851b42d9e679b09d6656e26",
     "models_v2/gl3v/gibrid/ordinary839.py": "d299c57a9e1997b90a556690641485f03efec3d5a83dd90b14092a2d8d693bad"
-  }
+  },
+  "technical_reseal": "AFTER_2834fbb36_BEFORE_DATA"
 }

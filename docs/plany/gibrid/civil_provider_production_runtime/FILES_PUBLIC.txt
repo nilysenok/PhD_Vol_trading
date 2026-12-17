@@ -1,0 +1,16 @@
+docs/plany/gibrid/civil_provider_production_runtime/FILES_PUBLIC.txt
+docs/plany/gibrid/civil_provider_production_runtime/PASPORT.md
+docs/plany/gibrid/civil_provider_production_runtime/PREPARATION.json
+docs/plany/gibrid/civil_provider_production_runtime/SYNTHETIC_REPORT.json
+docs/plany/gibrid/civil_provider_production_runtime/adapter.py
+docs/plany/gibrid/civil_provider_production_runtime/backbone_fixtures.py
+docs/plany/gibrid/civil_provider_production_runtime/check.py
+docs/plany/gibrid/civil_provider_production_runtime/clock.py
+docs/plany/gibrid/civil_provider_production_runtime/clock_fixtures.py
+docs/plany/gibrid/civil_provider_production_runtime/engine.py
+docs/plany/gibrid/civil_provider_production_runtime/fixtures.py
+docs/plany/gibrid/civil_provider_production_runtime/provider.py
+docs/plany/gibrid/civil_provider_production_runtime/pure.py
+docs/plany/gibrid/civil_provider_production_runtime/sessions.py
+docs/plany/gibrid/civil_provider_production_runtime/source.py
+docs/plany/gibrid/civil_provider_production_runtime/teachers.py

@@ -33,7 +33,7 @@ def preflight(stage='process', caller=None):
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip()
     if Path(top).resolve() != REPO or branch != 'gl3-v-gibrid':
         raise ValueError('A1_WORKTREE')
-    auth_path = DOC/'READ_AUTH.json'
+    auth_path = DOC/('READ_AUTH.json' if stage == 'process' else 'HEAD_READ_AUTH.json')
     auth = json.loads(auth_path.read_text())
     if auth['scope'] != SCOPE or auth['read_allowed'] is not True:
         raise ValueError('A1_PROCESS_READ_NOT_GRANTED')
@@ -78,6 +78,22 @@ def preflight(stage='process', caller=None):
         raise ValueError('A1_KEYS_SCOPE_WIDENING')
     if review['keys_verdict_sha256'] != digest(keys_path):
         raise ValueError('A1_REVIEW_KEYS_BINDING')
+    identity_path = keys_path.parent/'BYTE_IDENTITY.json'
+    frozen(identity_path)
+    identity = json.loads(identity_path.read_text())
+    if keys['source_identity_receipt_sha256'] != digest(identity_path):
+        raise ValueError('A1_SOURCE_IDENTITY_BINDING')
+    if identity['source_path'] != keys['source_path'] or identity['source_file_sha256'] != keys['source_file_sha256']:
+        raise ValueError('A1_SOURCE_PATH_BINDING')
+    for relative, expected in identity['sealed_code_chain_sha256'].items():
+        path = REPO/relative
+        frozen(path)
+        if digest(path) != expected:
+            raise ValueError('A1_PATH_RESOLVER_CHAIN_CHANGED')
+    native = ROOT/'civil_provider_dev/data/manifest.json'
+    frozen(native)
+    if review['native_manifest_sha256'] != digest(native):
+        raise ValueError('A1_REVIEW_NATIVE_BINDING')
     return dict(scope=SCOPE, endpoints=list(ENDS), auth_sha256=digest(auth_path),
                 source_code_lock_sha256=digest(lock_path), keys_verdict_sha256=digest(keys_path),
                 source_path=keys['source_path'], source_file_sha256=keys['source_file_sha256'])

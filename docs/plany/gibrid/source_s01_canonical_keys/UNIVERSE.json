@@ -1,0 +1,31 @@
+{
+  "kind": "REGISTERED_S01_A558_UNIVERSE_BEFORE_SOURCE_READER",
+  "names": [
+    "AFLT",
+    "ALRS",
+    "HYDR",
+    "IRAO",
+    "LKOH",
+    "LSRG",
+    "MGNT",
+    "MOEX",
+    "MTLR",
+    "MTSS",
+    "NVTK",
+    "OGKB",
+    "PHOR",
+    "RTKM",
+    "SBER",
+    "TATN",
+    "VTBR"
+  ],
+  "order": "sorted registered ticker metadata",
+  "universe_sha256": "063bd5baa95bed5cb480dddf878718b5c8de1b3a1598b005cc4f09eab6b2f9b5",
+  "source_metadata": "docs/plany/gibrid/g006/parts/a558/sources.csv",
+  "source_metadata_sha256": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
+  "scope_endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "actual_bar_values_read": 0
+}

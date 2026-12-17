@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_final_raw_reads": 0,
+  "actual_forecast_reads": 0,
+  "actual_Y_reads": 0,
+  "no_network": true,
+  "final_admission": false,
+  "source_admission": false,
+  "code_sha256": {
+    "adapter.py": "cd060462078e00ae9b5ff239fd92711b8723324d8a90c226a038b6bb4bab6e54",
+    "backbone_fixtures.py": "531e244ff5a7d077e40ce9f97014d72bc1cb1669bb733dc6aaa3e93d674bc430",
+    "check.py": "068518d6c1e23e0d60d3eecec227d6daba554502ab41cacabebb68b91e2f65b9",
+    "clock.py": "644d99e01d4ca0fdd9f540d6ce03885e7b469425f6a1535badec2cdaf30f366b",
+    "clock_fixtures.py": "f96ce8d6695102bad9043c94a7a6edfe6a8f67246c45c268df9791ac0cadc0a9",
+    "engine.py": "23f2775303d01222233db3a59b1dd51897409a789c1a5b113c1233ba48294719",
+    "fixtures.py": "e99185dcfb81bc1ed724a600fd8d4b0201204bbcb209f64fc328aa154c5b95a7",
+    "provider.py": "dbd43a87db2d45ec926309a096520784d85062fa6a37abd2c00ca533aedcccfe",
+    "pure.py": "0c0efc97540d97eb01e052a3345a7d3871f563433efdf6f5bbb12e18c07fc3e7",
+    "sessions.py": "c17d8ffda3989f2e86146c112d3e0c224f07c7ece304e077d6f939eddc69ba16",
+    "source.py": "5a6c1112f111132ac917196af4de6bdbbd82cc90f816f96d71c3bd45b02fe340",
+    "teachers.py": "7d44ce5a27d827391f3a928a65663d85ac10febbdca723af642d2ed8069ecc73"
+  }
+}

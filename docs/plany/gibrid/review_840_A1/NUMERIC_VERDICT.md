@@ -81,3 +81,15 @@ No additional approval question or alteration of G006 is needed here.
 
 CHECK: python3 -W error -m docs.plany.gibrid.review_840_A1.numeric_check --check
 Primary pure: python3 -W error -m docs.plany.gibrid.prospective_840_A1.synthetic
+
+## Technical reseal after freeze2834fbb36, before source projection
+
+Original report/JSON bytes are retained as *_freeze2834fbb36.*. Two reviewed
+amendments clarify existing constraints: HEAD explicitly requires original
+as-issued ready19 (native mask19 intersection plus joint maturity), and
+a1_input separates the later head authorization while binding the source
+identity/path-resolver chain and immutable native manifest. Current kernels,
+estimator, coefficients, HP, objective, cap and numerical tolerances are
+unchanged. No old output/parameter or source values exist to select these
+amendments by outcomes. The current exact hashes replace only the current
+seal; original evidence is not rewritten. This remains freeze-only PASS.

@@ -1,0 +1,14 @@
+{
+  "scope": "S01_CANONICAL_KEYS_AS_STORED_DEV_ONLY",
+  "keys_projection_allowed": true,
+  "columns": [
+    "date",
+    "ticker"
+  ],
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "numeric_read_authorized": false,
+  "model_admission": false
+}
