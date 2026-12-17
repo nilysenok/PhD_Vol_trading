@@ -1,3 +1,42 @@
+## 2026-12-17 09:59 MSK - DYN842 CENTERED1 ACTUAL RUNNING
+
+DO NOT send interim final or wait for owner between rounds. Goals unmet,
+accepted H152_P22 unchanged, quality counter228545 unchanged. Scientific
+quality/full/test2019/OOS/significance have NOT been evaluated again.
+
+Root froze numerical correction ff8fcbe40 after independent ACK. One actual
+command run842_fit_centered --run --root-source-read is running in PTY13635.
+Do not duplicate/restart. Output early_842_fit_centered1, firstfailure STOP.
+First2015Q1 PASS: Dg8.886e-8/317iter, FULLg8.344e-8/308iter, FULL selected.
+2015Q2 PASS: Dg9.243e-8/356iter, FULLg9.248e-8/333iter. Currently2015Q3.
+All6 source gates and13 distinct actual past prefixes verified before fit.
+Original early_842_fit STOP preserved, original endpoint20KB now committed.
+CENTERED_AMENDMENT.md permits one scipy2-triggered same-J continuation,
+same tau1/gtol1e-7/total2000 iterations perD/full; no threshold relaxation.
+
+Reserve prepares own reverse-mode independent TRAIN (pure469 and stable
+MP delta passed), actualsource0 so far. Need commit/review then root GO for
+one bounded2015Q1 cut before expanding. Archive prepares forecast caller;
+primary forecasts may be emitted after FIT completion/endpoint certificates,
+with independent_ACTUALTRAIN=PENDING. Independent TRAIN gates QUALITY and
+final acceptance, not computing primary forecasts. Independent fixed-theta
+forecast replay alone NEVER implies independent TRAIN PASS.
+
+Architecture built pure per_task_hybrid prototype; review found semantic
+issue duplicates/context shape/I09_HELD clock/immutability gaps, fixes pending.
+TaskPolicy maps are supplied; full feature/memory learning is NOT completed.
+Design adds preregistered OWN_ERROR action outside expert hull and explicitly
+separates technical bank-entry from DYN standalone all24/all6 verdict BEFORE
+DYN quality. It does not alter frozen DYN card or accepted model. Missing
+H1522016/T2019-val2018 remains UNAVAILABLE; cold future relative feedback is
+allowed only from matured issued accepted H152, no2017+ rule selection.
+
+CME source feasibility CURRENT_ACCESS_UNAVAILABLE: no local archive, official
+account/license/order needed, no market values read. Raw component code audit
+finds path information beyond RV but direct old predecessors; no new model
+novelty established just by renaming decomposition. Three reports committed
+ff8fcbe40; no further source fetch/account/purchase authorized or needed.
+
 ## 2026-12-17 09:46 MSK · DYN842: первая историческая попытка STOP
 
 Runner/config/адаптер заморожены 63d81a3eb. Root запустил один раз
