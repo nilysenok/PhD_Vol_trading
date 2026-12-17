@@ -1,14 +1,15 @@
 {
-  "round": 841,
-  "previous": 227246,
-  "new_quality_rows": 1296,
-  "total": 228542,
-  "rule_count": 24,
   "block_count": 54,
+  "final_views": 0,
+  "independent_validation_sha256": "8b29309113d00d4824db4406ba373334db1332b9042542452598a5ee9d8d6dd1",
+  "independently_verified": true,
   "invalid_830_retained": true,
-  "passed": 0,
-  "independently_verified": false,
   "ledger_sha256": "19b7bf31d24a1c085a80f5c4bf042be980751f74db1335797f316d3779aba451",
+  "new_quality_rows": 1296,
+  "passed": 0,
+  "previous": 227246,
   "receipt_sha256": "d133fe5231d510ddc13b8b1bbfe449f9695dfdb7e543533ef2e986bb6d43c4a2",
-  "final_views": 0
+  "round": 841,
+  "rule_count": 24,
+  "total": 228542
 }
