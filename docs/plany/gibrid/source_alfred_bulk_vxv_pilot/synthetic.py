@@ -11,7 +11,7 @@ from .transport import Transport, Stop
 
 
 def form(extra='', label='Observations by Vintage Date, All Observations'):
-    return ('''<form method="post" action=""><select name="form[units]"><option value="lin">Levels</option></select>
+    return ('''<form method="post" action=""><select name="form[units]"><option value="lin">Index</option></select>
 <input name="form[obs_start_date]"><input name="form[obs_end_date]">
 <select multiple name="form[selected_vintage_dates][]"><option selected value="2026-12-15">CURRENT</option></select>
 <input name="form[entered_vintage_dates]"><select name="form[file_type]"><option value="2">'''+label+'''</option></select>
@@ -68,7 +68,7 @@ def main():
     assert parsed['form[entered_vintage_dates]']==['2014-06-07 2018-01-03']
     assert 'form[selected_vintage_dates][]' not in parsed
     c.form_contract(form())
-    for changed in (form('<input name="form[units]">'),form('<input type="hidden">'),form(label='New and Revised Observations Only')):
+    for changed in (form('<input name="form[units]">'),form('<input type="hidden">'),form(label='New and Revised Observations Only'),form().replace(b'>Index</option>',b'>Levels</option>')):
         expect_stop([Response(200,changed,'text/html')],1)
     good=archive(); metadata=c.zip_metadata(good)
     assert metadata['numeric_values_parsed'] is False  # ARTIFICIAL_UNREAD proves no numeric parser

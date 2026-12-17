@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "schema_only": true,
+  "HTTP_requests": 0,
+  "numeric_rows_decoded": false,
+  "numeric_values_parsed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "ZIP_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+  "ZIP_bytes": 5153,
+  "Index": true,
+  "Daily_Close": true,
+  "FULL_snapshot": true,
+  "exact_two_vintages": true,
+  "original_STOP_retained": true
+}

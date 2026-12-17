@@ -1,0 +1,7 @@
+{
+  "max_new_requests": 2,
+  "new_form_GETs": 0,
+  "old_STOP_sha256": "079cd7f9ff92b020700fb742a990b5866145c3274fad76fbcd6cedadf2774db8",
+  "old_get_sha256": "837a33bd230356b3cb4a45f9f1eed95621ffdeab27636ed9d1601064e580abf0",
+  "payload_sha256": "787aaebb2e4a29f66d21ef458ac3ece00a46af19714813d8c1c696a19f806f06"
+}

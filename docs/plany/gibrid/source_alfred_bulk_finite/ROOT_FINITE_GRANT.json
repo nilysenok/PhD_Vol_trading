@@ -1,0 +1,15 @@
+{
+  "scope": "VIXCLS_FINITE_STATE_EQUIVALENCE_OFFLINE_ONLY",
+  "offline_numeric_certificate_admission": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "33eb76869174edfe94365f809866b86319baaf8ef72e64f46bc55c421f628490",
+  "zip_sha256": "9770f550c0f0f95134801f62fc0d2b2fd3cfda3d2f58c742da78f3d2a5a7c306",
+  "reference_bindings_sha256": "3ee1bcd691c0649fb37eb82bdab3a0c9d1296c9de216308deec7ecb94f191982",
+  "primary_schema_sha256": "9d2b410b3006e8095f4a72b522c227235deb30d8c31059d061a3899aa972050a",
+  "schema_review_sha256": "e1aae42a1927fdc37a04ea229b0319d5474c18260313f10f8e139afb2d89467f",
+  "finite_review_sha256": "6e42c0b8588b7ec52f6fd818b568fcdaf1eaa073afa6a1be8f8219ceed973b92",
+  "original_strict_result_sha256": "8f864f7e94bc7c05473a54f7419f0215083797ff5b8ac6e41032c569d656ae84",
+  "root_commit": "518be7e716ee8df5b519f4686181e7cae6adcffc",
+  "authorization": "Root permits offline full finite-information certificate on two VIX source windows only. Original strict snapshot comparison remains FALSE. No HTTP, Russian targets, forecasts or source/model admission."
+}

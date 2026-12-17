@@ -1,0 +1,78 @@
+{
+  "aggregate_cap": 1028387,
+  "aggregate_observed_body_bytes": 287255,
+  "anonymous_cookie_context_restored": true,
+  "artifact_body_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+  "artifact_slot": 2,
+  "csv_header": [
+    "observation_date",
+    "VXVCLS_20140607",
+    "VXVCLS_20180103"
+  ],
+  "data_member": "vintages_starting_2014-06-07.csv",
+  "member_names": [
+    "README.txt",
+    "vintages_starting_2014-06-07.csv"
+  ],
+  "new_HTTP_requests": 1,
+  "numeric_values_parsed": false,
+  "old_GET_bytes": 282102,
+  "old_GET_count": 1,
+  "original_STOP_retained": true,
+  "original_STOP_sha256": "079cd7f9ff92b020700fb742a990b5866145c3274fad76fbcd6cedadf2774db8",
+  "passed": true,
+  "predictor_admission": false,
+  "readme_sha256": "8a93dfa9a7767baa7ea37b3f6b2859ae72cdffc5b32d4a255261e3187b838c05",
+  "readme_vintages": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "request_count_total": 2,
+  "requests": [
+    {
+      "body_cap": 500000,
+      "body_sha256": "837a33bd230356b3cb4a45f9f1eed95621ffdeab27636ed9d1601064e580abf0",
+      "bytes": 282102,
+      "content_type": "text/html; charset=utf-8",
+      "elapsed_seconds": 0.950534584,
+      "error_type": null,
+      "evidence_kind": "REFERENCE_OLD_GET_NOT_REISSUED",
+      "final_url_matches_requested": true,
+      "method": "GET",
+      "oversize": false,
+      "path": "/series/downloaddata",
+      "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+      "query_field_names": [
+        "seid"
+      ],
+      "slot": 1,
+      "status": 200
+    },
+    {
+      "body_cap": 512000,
+      "body_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e",
+      "bytes": 5153,
+      "content_type": "application/zip",
+      "elapsed_seconds": 0.7354956669999999,
+      "error_type": null,
+      "final_url_matches_requested": true,
+      "method": "POST",
+      "oversize": false,
+      "path": "/series/downloaddata",
+      "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+      "query_field_names": [
+        "seid"
+      ],
+      "slot": 2,
+      "status": 200
+    }
+  ],
+  "source_model_admission": false,
+  "uncompressed_bytes": 18658,
+  "verdict": "METADATA_ONLY_WAIT_SEPARATE_PARITY_GRANT",
+  "vintage_order": [
+    "2014-06-07",
+    "2018-01-03"
+  ],
+  "zip_sha256": "83926c51f4721a8456b995340cc7abe12624c32e9a670571881341624ef34a0e"
+}
