@@ -1,0 +1,21 @@
+{
+  "Decimal40_certificates": true,
+  "actual_head_fit": 0,
+  "civil_native_projection": true,
+  "common_only_unknown_cap": true,
+  "historical_reads": 0,
+  "max_beta_error": 4.949166076961831e-15,
+  "max_true_gradient": 2.3217071256702593e-13,
+  "own_root_mp55": true,
+  "passed": true,
+  "policies": [
+    "FULL9",
+    "FULL17",
+    "C_ONLY",
+    "COLD_LJ"
+  ],
+  "quality": 0,
+  "scope": "PURE_INDEPENDENT_A1_HEAD_REPLAY",
+  "support_formula": true,
+  "synthetic_solvers": 7
+}

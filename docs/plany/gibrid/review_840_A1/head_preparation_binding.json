@@ -1,0 +1,19 @@
+{
+  "actual_HEAD_payload_reads": 0,
+  "current_Y_reads": 0,
+  "historical_process_already_verified": true,
+  "passed": true,
+  "quality": 0,
+  "scope": "PURE_INDEPENDENT_HEAD_PREPARATION",
+  "source_sha256": {
+    "HEAD_PREPARATION.md": "25250b0f6391241a6ceb2e2d7493bd4fb3e5f85abc63e9fa624412c369d17e8e",
+    "head_guard_synthetic.py": "2d84fdd5258b74f865e109745c7f66c8b775f3af854aa72e2d51b4700764ae0a",
+    "head_io_synthetic.py": "a6fc85c227fa636ef7dc80e264ec5c1f0783ec0ad6e0a6a05266ad7164c186ab",
+    "head_preparation.json": "405b98663ac909c5b98d7c7de1458423f624868dfab18e95b2e65cd67007ef29",
+    "head_verify.py": "e60ebe547a649e19bef72ac64ac470f1b6957e589996326ce0e77e9531e26723",
+    "head_verify_guard.py": "e3b9cc04d8958aa54e2f884448833b56710f8bf0c1251f4c5e5d11e41d70f06e",
+    "head_verify_io.py": "ca055b8d783cc6b74a4fa593ef8f705ba6d8a44316981b219518625a45433625",
+    "head_verify_math.py": "01c73cd48960714c3cf9c639f902c6dada85cc1c60dffb4f347136b0ed41a32d",
+    "head_verify_synthetic.py": "3f359588dce9a1052248d4581b2058762dbc7ce5fac75b2eda04655ad62b3ded"
+  }
+}
