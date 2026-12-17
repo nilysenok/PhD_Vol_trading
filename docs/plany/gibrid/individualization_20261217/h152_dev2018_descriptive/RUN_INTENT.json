@@ -1,0 +1,11 @@
+{
+  "candidate_procedures": 0,
+  "clock": "archived current-session information; not09MSK",
+  "counter_after": 228545,
+  "counter_before": 228542,
+  "diagnostic_baseline_evaluations": 3,
+  "formal_admission": false,
+  "historical_signature": "CURRENT_BYTES_ONLY",
+  "progress_to_goals": false,
+  "scope": "DESCRIPTIVE_H152_FULL_BRANCH_2018_NOT_T2019_VALIDATION"
+}

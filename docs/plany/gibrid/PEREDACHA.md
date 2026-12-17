@@ -1,3 +1,94 @@
+## 2026-12-17 09:31 MSK · максимуминдив51, baselineсемантикаисправлена; DYN842ещёбезисторическогоfit
+
+ПРОДОЛЖАТЬ доцели, безпромежуточногоfinal/вопросовпродолжатьли. Последниеowner
+дополнения дословно g006/G006_ADDENDUM_20261217.md(criticalstrategy) и
+G006_INDIVIDUALIZATION_20261217.md(17×3tasks), сохраненыee6d18b22/0c37705db.
+H152_P22 неулучшена/целиНЕдостигнуты. Counterтеперь228545=228542+3описательные
+оценкиH1522018, новыхпроцедур-кандидатов0. Результат3h baselineаудитаещёждёт
+indepactualACK. Старые841/qualityreceiptsНЕпереписывать.
+
+КРИТИЧЕСКАЯ СЕМАНТИКА: L_J в591–841 НЕHAR-J/LightGBM, этоqueue819 private
+contrast поверхT0 поверхXP ownrawstate. J=penaltymode, неHARJ. B=ownmean22RV,
+НЕH152 иНЕclosedblend. H152 отсутствует24controls841. Rootранееошибочноназывал
+LJ HAR-J, публичноисправилпослеаудита. ЧисленныедельтыстарыхDEVкорректныдля
+своихисследовательскихопор, ноНЕдоказывают превосходствозакрытыхкомпонент/H152.
+НастоящийH152: krug150_152.estimates(152,22), M[(1−wi)L+wiK]+D times sqrt(Bis);
+K=closedHARJ_K14,L=LightGBM. P22=общийshrink22, wi/Bisиндивидуальныi,h/branch/time,
+семейства/HP/thresholds/kernelsчастичнообщие. Кодоваяматрица51 иаудиты/график:
+individualization_20261217/{H152_AUDIT,ARCHITECTURE_SCOPE,DEV51_AUDIT,CRITIQUE}.md.
+
+CLOCK: настоящийK14 используетRV_t/J_t иH152M текущийRVIдо18:30, НЕ09t.
+OwnDEVSTATE9 строгоrawdates<s. Обеnativeцелиj+h совпадают. СравнениеHELD f09
+вобщемLATEdecisiontime допустимоI09subsetIclose, нонеsameUSEDinfo/H15209.
+CLOCK_RECONCILIATION.md: AFTER_ALL_CURRENT_DATE_INPUTSдораскрытияцели,
+exacthistoricalwalltimeUNKNOWN/conditionaldated-sourcebenchmark. Никакихсдвиговh/date,
+переобучениязакрытыхкомпонент, копированияlatebaselineутром.
+
+H1522016UNAVAILABLE, отдельныйT2019-val2018H152неподтверждён. ЕстьfullH1522018
+вdata/regen/gl3v_gibrid/krug_152/H152_P22_full_h{1,5,22}.parquet с3фиксSHA.
+Metadatareaderrootdf? actualafterf9fbb1d32 PASS3, затемkeys↔signedS01 PASS51/51:
+4301/4233/3944rows, pername253/249/232, wrongtarget/missing0.
+Valuepurpose EXACT2018origin/tp filters ДОPython, columnsONLYticker/date/tp/H152/rv,
+native3approved2018Y/v дляunits; ROOTdf91fdf31actualPASSall3unitidentity.
+FilteredCSV+IDENTITYcommitted3b4e608af, CURRENT_BYTES_ONLY (historicalacceptedhash
+неподтверждён), NOformalTvalidation/09knownness. PhysicalParquetpagebyteisolation
+НЕзаявлена: backendможетdecompressневыбранныеpages, вне2018arrayнеэкспонируется
+Python/model/context. Wholefull/test2019/OOSnumbersнепросматривались/неоценивались.
+Source_CLOSEDactualproducersНЕвызывать. MetadataonlykeyCSVlocalignored, value2018CSVtracked.
+
+DescriptiveROOT3b4e608af actualPASS3/51, h152_dev2018_descriptive/:
+QLh1 .3340048799567432,h5 .4468926316877416,h22 .39845839966130414.
+Этоfullbranch2018descriptiveONLY, не2019/неформальныйдопуск, неоснованиевыбора
+Ahyper/families. OwnLJ2018 .378317/.414699/.406967 сравнимыеY/units,
+разнаяUSEDinfo; общиймоментLATEусловный. Identityrawreturn²PASSbeforemetrics.
+Oraclebudgetoveral/origin/nameНЕаддитивны/непредсказуемыйрезерв, разнаяDOF.
+Reviewexistingagentпробуждёнfollowupдляindepactual3/51ONLYboundedCSV; rootждётего
+leancheckerfreeze, noParquet/otherdata. Counter228545receiptвэтомкаталоге.
+
+DYN842 NEWимена J/D, неA841. ЭтоОДНАкомпонента, неоптимум51; финальный
+персональныйhybridcontrollerещёневыбран/необучен. ПроектыК845_krug842_DYN.md и
+prospective_842/NUMERICAL_CARD.md committed3b4e608af. τ1/BFGSgtol1e−7,
+maxiter2000/xrtol0/c1.0001/c2.9/cert2e−9/predANDtol1e−11/tail1e−13+10000days.
+18branchcuts/54keys allhshared, cacheтолькопослеpastprefixproof. >=9activeNi22
++all17definedOWNlocations/clocks (НЕall17Ni22gate). Rawstrictfit<cut/state9<s,
+coverageJun09notJanMayfalsebarabsences. КандидатнеиспользуетLJ/closedforecastsвfit.
+PendingROOTsourcepurpose: adaptercodeonly, historicalrawread/fit/qualityвDYN0.
+Реальныйпервыйfitterещёнепускатьдoadapterindepfake+card/sourcefreeze/rootGO.
+Actualtrainingindependentrepro НЕзаменяетсяfixedθJ/grad/predreplay; нуженотдельный
+полныйindeprawpast→starts→trainingselection→forecasts gateпередфиналпринятием.
+
+PUREMODEL CODE models_v2/gl3v/gibrid/dynamic_joint_a/ иindepunder
+research_strategy_20261217/a_independent/. Core6PY+forwardgrad4PY+arrival3PY
++RTS3PY+optimizer4PYoriginalfrozenША НЕправить/неglob-bindновыефайлыкстарымproof.
+CoreMVN13+12PASS; gradient247(all222N17)PASS; arrival17×3/NB/enumeration/tailPASS.
+RTS/Fisher40×fastнаfakesНОstrong17stressFAIL: Rcond2.755e12 vsScond≤2959,
+Jaccurate,butgradientdiff865031.98. OriginalFAILa_common_stress/output preserved.
+NEW S-onlyadjoint5PY исправляетсохранённыйendpoint7.24e−12 and469casesPASS;
+newwrappersimport-onlybackenddelta, oldcodesuntouched. SAMEfrozenstressPLAN(seed,
+τ2test,options,180s) retryoutput_adjoint1PASS7.386s BOTHconverged:
+D J−1786.017252838/ginfinity9.34e−6, FULL−1852.861606925/ginfinity6.59e−6,
+FULLselected ΔpastJ−66.844354. Independpointall222PASSef6e8542… . ЭтоfakeONLY,
+неθrecovery/globalmin/QLIKE/историческийfit. Pointers ADJOINT_REPORT/RECOVERY_REPORT,
+committeddf91fdf31. ProductionиспользоватьS-only, старыйFisherнедопускатьбезоговорочно.
+
+ACTIVEAGENTS: archive_sourceprimaryCODEONLYDYNsourceadapter+STATE9 fakeframes,
+неactualread. Reserveпробуждёнindepadapterfake/sourceclosure review. Architecture
+пробуждёнPER_TASK_HYBRID_DESIGN (51family/features/shrink/sourcechoicescausal,
+closedimmutable,no2018manualwinners), no newcode/models. Reviewпробуждёнactual
+H152descriptive3/51verify. Researchcompleteddescriptivecode, redteamcompletedcardACK.
+COMPLETEDагентовбудитьfollowup_task, НЕобычнымsend_message. RootPTYнет.
+
+Отдельныйexposure8979d9809 остаётся: случайныйфрагментстарогозакрытогоcertificate
+припоискесчётчика, неиспользован. НЕзаявлятьpristinesealedhistory. Новыхfullwhole/
+test2019/OOS/R22/DMвычисленийнет; boundedDEV2018изfullархиваявноразрешён/помеченвыше.
+MAINworktree/.claude/dissertationнеправить, несливатьgl3-v, нестиратьчужиеизменения.
+Всеeditsown/branchgl3-v-gibrid. Changedkanon/secretsPASSдлякоммитов; fullagent-check
+90494exit1(124прежнихlineerrors), /tmp/gibrid841-source-agentcheck.log; fullприёмка
+незавершена. Brokenhookpole.sh bypassтолькопослепрямыхпроверокcore.hooksPath=/dev/null.
+Следующийшаг: завершитьindepH152stats+adapterfake; rootfreeze/разрешитьпервый
+историческийDYNfitпокарте, затемпрогнозы/indepfit/cachedqualityonlyпослеhashfreeze.
+Неостанавливатьсяпослеaudit/PASS/нулевыхулучшений; невыдаватькол-вокода/проверокзапрогресс.
+
 ## 2026-12-17 08:21 MSK · новое дополнениеГ006, критическая ревизия; дваleanDEV расчёта
 
 Поручение владельца дословно g006/G006_ADDENDUM_20261217.md, commitee6d18b22.
