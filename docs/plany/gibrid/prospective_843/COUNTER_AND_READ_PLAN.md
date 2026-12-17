@@ -59,7 +59,7 @@ LJ(immutable re-evaluated control1). Это НЕ162 новые модели и �
 последний exact exposure receipt, связывает его SHA и current counter_after;
 после успешной полной release after=before+162. Если842 QUALITY уже выполнен,
 используется его новый receipt; если нет, не добавляется воображаемый1404.
-RUN_INTENT до первого открытия labels, EXPOЅURE по каждому key сinputSHA и
+RUN_INTENT до первого открытия labels, EXPOSURE по каждому key сinputSHA и
 счётчиком+3, частичный STOP/реальные открытия сохраняются, автоматического
 повторного открытия нет. Новых full/test2019/OOS/DM вычислений не разрешается.
 
