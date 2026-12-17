@@ -1,0 +1,23 @@
+{
+  "actual_root_command_required": true,
+  "competitors": 22,
+  "counter_updated": false,
+  "files": {
+    "docs/plany/gibrid/review_841_quality/reserve_actual.py": "988696a67ba59296e0af87755ac4c8c5e7b2c27b479d645721762f74a5778687",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_default_pure.py": "fa46cc0e3d184ded27471b1d8cc50a5c3250177046585154b33d28a797da9c4e",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_flow_pure.py": "70292e6e1685f18680c8c56acb12e1c99cc8d5f97c194fe242d8722d2061132e",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_gate.py": "90ab842011ad2fb03043bc1bb09551d5b5efc7af506bc27d513e7869fa384a80",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_gate_pure.py": "ae36934f9f94db4531ab8abcde44144aeecd9ba6bcda3f0f39ea820edd8faccf",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_inputs.py": "7c714ab41b1853fde72dd89805445ac9cbb59df686e95ab17ad647a0819e9059",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_packet_pure.py": "cddd2d5a81b5582649e85c22c399fa3e95c36827a29647dfb4e8013a6b0335a9",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_prep.py": "6f9e516e6f869ef3582b0bb57c9377118fc4be428b43e19bd3b9c2e6d65766aa",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_t.py": "46ad0cc266900cb6cb479bc76e2fb56a0e1eb071f8c9ef712e01b3172bdab80c",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_t_pure.py": "fc295fbf544ec3501ea199a9fc9ba265a4f424c69270dcc94a713a5d60309f64",
+    "docs/plany/gibrid/review_841_quality/reserve_actual_tables.py": "f5be37f62c12dc8131693411e5bfa8102ead6751dd85f18cb0c88dbaa4ed8b93",
+    "docs/plany/gibrid/review_841_quality/reserve_reference.py": "98c6e0d0d6c09c40d3c2e0be1d403ce22b8d538affa56b8d811285b0399de4fb"
+  },
+  "planned_ledger": 1296,
+  "production_metrics_imported": false,
+  "raw_t_projection": "date,ticker,rv; 2014 prefix to2016/2018 only under same raw_t_diagnostic_allowed QUALITY grant",
+  "scope": "INDEPENDENT_FROZEN_QUALITY841_AUDIT_ONLY"
+}

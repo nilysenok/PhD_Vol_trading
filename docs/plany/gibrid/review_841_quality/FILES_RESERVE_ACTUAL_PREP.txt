@@ -1,0 +1,15 @@
+docs/plany/gibrid/review_841_quality/reserve_reference.py
+docs/plany/gibrid/review_841_quality/reserve_actual.py
+docs/plany/gibrid/review_841_quality/reserve_actual_gate.py
+docs/plany/gibrid/review_841_quality/reserve_actual_inputs.py
+docs/plany/gibrid/review_841_quality/reserve_actual_tables.py
+docs/plany/gibrid/review_841_quality/reserve_actual_t.py
+docs/plany/gibrid/review_841_quality/reserve_actual_prep.py
+docs/plany/gibrid/review_841_quality/reserve_actual_default_pure.py
+docs/plany/gibrid/review_841_quality/reserve_actual_gate_pure.py
+docs/plany/gibrid/review_841_quality/reserve_actual_t_pure.py
+docs/plany/gibrid/review_841_quality/reserve_actual_packet_pure.py
+docs/plany/gibrid/review_841_quality/reserve_actual_flow_pure.py
+docs/plany/gibrid/review_841_quality/reserve_ACTUAL_PREPARATION.json
+docs/plany/gibrid/review_841_quality/reserve_actual_PREPARATION_REVIEW.md
+docs/plany/gibrid/review_841_quality/reserve_ACTUAL_CHECKER_LOCK.json

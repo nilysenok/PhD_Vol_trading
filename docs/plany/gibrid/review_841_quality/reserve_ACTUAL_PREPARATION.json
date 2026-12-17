@@ -1,0 +1,73 @@
+{
+  "actual_HEAD_arrays": 0,
+  "actual_Y_reads": 0,
+  "actual_execution_authorized": false,
+  "actual_quality_reads": 0,
+  "actual_source_RV_reads": 0,
+  "component": "INDEPENDENT_FROZEN_QUALITY841_AUDITOR",
+  "counter_after_if_release": 228542,
+  "counter_before": 227246,
+  "counter_updated": false,
+  "passed": true,
+  "planned_ledger": 1296,
+  "preparation_only": true,
+  "production_metrics_imported": false,
+  "raw_t_authority": "same future QUALITY grant with raw_t_diagnostic_allowed true; DEV2014-2016/2018 only",
+  "runtime_sha256": {
+    "reserve_actual.py": "988696a67ba59296e0af87755ac4c8c5e7b2c27b479d645721762f74a5778687",
+    "reserve_actual_gate.py": "90ab842011ad2fb03043bc1bb09551d5b5efc7af506bc27d513e7869fa384a80",
+    "reserve_actual_inputs.py": "7c714ab41b1853fde72dd89805445ac9cbb59df686e95ab17ad647a0819e9059",
+    "reserve_actual_t.py": "46ad0cc266900cb6cb479bc76e2fb56a0e1eb071f8c9ef712e01b3172bdab80c",
+    "reserve_actual_tables.py": "f5be37f62c12dc8131693411e5bfa8102ead6751dd85f18cb0c88dbaa4ed8b93",
+    "reserve_reference.py": "98c6e0d0d6c09c40d3c2e0be1d403ce22b8d538affa56b8d811285b0399de4fb"
+  },
+  "test_sha256": {
+    "reserve_actual_default_pure.py": "fa46cc0e3d184ded27471b1d8cc50a5c3250177046585154b33d28a797da9c4e",
+    "reserve_actual_flow_pure.py": "70292e6e1685f18680c8c56acb12e1c99cc8d5f97c194fe242d8722d2061132e",
+    "reserve_actual_gate_pure.py": "ae36934f9f94db4531ab8abcde44144aeecd9ba6bcda3f0f39ea820edd8faccf",
+    "reserve_actual_packet_pure.py": "cddd2d5a81b5582649e85c22c399fa3e95c36827a29647dfb4e8013a6b0335a9",
+    "reserve_actual_prep.py": "6f9e516e6f869ef3582b0bb57c9377118fc4be428b43e19bd3b9c2e6d65766aa",
+    "reserve_actual_t_pure.py": "fc295fbf544ec3501ea199a9fc9ba265a4f424c69270dcc94a713a5d60309f64"
+  },
+  "tests": {
+    "default": {
+      "actual_decoders": 0,
+      "fresh_interpreter": true,
+      "invented_closed_auth": true,
+      "passed": true
+    },
+    "full_fake_flow": {
+      "actual_decoders": 0,
+      "audit_intent_exclusive": true,
+      "exact_exposure54": true,
+      "exact_full_daily": true,
+      "exact_full_groups": true,
+      "fake_files": 54,
+      "fake_ledger": 1296,
+      "passed": true,
+      "t_conservation_preserving_error_rejected": true
+    },
+    "metadata_gate": {
+      "actual_decoders": 0,
+      "future_gate_mutations": 22,
+      "invented_complete_keys": 54,
+      "passed": true
+    },
+    "packet": {
+      "actual_arrays": 0,
+      "invented_NPZ_only": true,
+      "loaded_bytes_SHA_before_decoder": true,
+      "negative_packet_cases": 6,
+      "passed": true
+    },
+    "physical_t": {
+      "IRAO_exception": true,
+      "actual_RV_reads": 0,
+      "endpoint2019_rejected": true,
+      "passed": true,
+      "physical22_no_bad_skip": true,
+      "rounded_integer_contrast": true,
+      "strict_before_origin": true
+    }
+  }
+}
