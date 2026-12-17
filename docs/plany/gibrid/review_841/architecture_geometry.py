@@ -17,6 +17,7 @@ def eligibility(index,observation_dates,v1,v2):
     index=np.asarray(index,int)
     assert index.ndim==1 and len(index)==len(observation_dates)==len(v1)==len(v2)
     assert ((index>=0)&(index<17)).all()
+    assert not np.isnat(np.asarray(observation_dates,dtype='datetime64[D]')).any()
     count=np.bincount(index,minlength=17);dates=np.zeros(17,int);ratios=np.zeros(17,int)
     identities=[ratio_identity(a,b) for a,b in zip(v1,v2)]
     for i in range(17):
@@ -28,6 +29,7 @@ def eligibility(index,observation_dates,v1,v2):
 
 
 def measure(index,origin,active):
+    assert len(set(zip(map(str,origin),map(int,index))))==len(index)
     count=Counter(map(int,index));take=np.array([j for j,i in enumerate(index) if i in active],int)
     D=len({str(origin[j]) for j in take})
     weights=np.array([D/(17*count[int(index[j])]) for j in take])
@@ -59,4 +61,13 @@ def point_targets(personal_dates,origins,h,end,native=False):
         valid=position<len(axis)
         if native:valid &= np.isin(origins,axis)
         output[valid,i]=axis[position[valid]]
+    return output
+
+
+def exact_common_weights(index,origin,active):
+    """Quantile CDF uses the declared rational measure, not rounded float w."""
+    take,w,D,common=measure(index,origin,active)
+    count=Counter(map(int,index));output={}
+    for j in take:
+        key=str(origin[j]);output[key]=output.get(key,Fraction(0))+Fraction(D,17*count[int(index[j])])
     return output

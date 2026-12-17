@@ -21,5 +21,7 @@ def check():
         else:np.testing.assert_allclose(value,primary['geometry'][key],rtol=1e-11,atol=1e-11)
     for g in (primary['geometry'],reference['geometry']):
         cc,q,u=R.transform(g,args[8][args[0]==args[0][0]][:1],args[9][args[0]==args[0][0]][:1]);assert q.shape==(1,15) and cc.shape==(1,4) and u.shape==(1,)
-    return dict(passed=True,pure_only=True,reference_schema_matches=True,active_names=9,historical_reads=0,optimizers=0,maximum_spec_difference=maximum)
+    empty=R.transform(reference['geometry'],np.empty((0,2)),np.empty((0,4)))
+    assert tuple(a.shape for a in empty)==((0,4),(0,15),(0,))
+    return dict(passed=True,empty_query_widths_verified=True,pure_only=True,reference_schema_matches=True,active_names=9,historical_reads=0,optimizers=0,maximum_spec_difference=maximum)
 if __name__=='__main__':print(check())

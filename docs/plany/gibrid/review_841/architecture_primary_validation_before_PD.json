@@ -1,0 +1,54 @@
+{
+  "actual_Y": 0,
+  "actual_inputs": 0,
+  "civil_issue_caps_masks": true,
+  "max_beta_error": 0.0,
+  "max_true_gradient": 8.078412666394752e-22,
+  "passed": true,
+  "quality": 0,
+  "records": [
+    {
+      "beta_error": 0.0,
+      "free": 32,
+      "m": 9,
+      "rule": "A",
+      "true_gradient": 1.5092498131375594e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 47,
+      "m": 9,
+      "rule": "L",
+      "true_gradient": 1.527208129345686e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 48,
+      "m": 9,
+      "rule": "S",
+      "true_gradient": 1.524961876055744e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 56,
+      "m": 17,
+      "rule": "A",
+      "true_gradient": 8.023378273713448e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 71,
+      "m": 17,
+      "rule": "L",
+      "true_gradient": 8.0579774154684055e-22
+    },
+    {
+      "beta_error": 0.0,
+      "free": 72,
+      "m": 17,
+      "rule": "S",
+      "true_gradient": 8.078412666394752e-22
+    }
+  ],
+  "scope": "PURE_PRIMARY841_VS_INDEPENDENT_CANONICAL_MP55"
+}

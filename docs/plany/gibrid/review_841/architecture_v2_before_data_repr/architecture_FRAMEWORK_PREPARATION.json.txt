@@ -1,0 +1,29 @@
+{
+  "actual_841_fit": 0,
+  "actual_841_inputs": 0,
+  "actual_841_responses": 0,
+  "actual_source_quotes_read": 0,
+  "passed": true,
+  "prior_commit": "7eb4c5beb",
+  "prior_proof_sha256": "57e99c4ff844f929b6a180853bb0bda322be411cd04b1b47e175c1e3ab627699",
+  "quality": 0,
+  "reader_caller_frozen": false,
+  "scope": "PURE_SUPPLIED_ARRAY_841_ARCHITECTURE",
+  "source_sha256": {
+    "architecture_FRAMEWORK.md": "2783d19e97eefa79b353c9cd122fff4599d0c23b5bb8f503311315b38c58dfac",
+    "architecture_LINEAGE_NOTE.md": "81d4cb565e88828229d60531bb539a7e9b5d7358f82f9c97be7c83983ee4f1be",
+    "architecture_NATIVE_PURE_STOP0.md": "d25730501494b77f253e99f99bf0f59e7d602df7adf559ed5b020f0daeff1cb9",
+    "architecture_PURE_STOP0.md": "e19cd879063f4b87ecf624030ea0773f80bacfe34bf248f7eb1409df90f40755",
+    "architecture_certificate_pure.py": "e64ef9292ae71d8b7ee9c9d130bf375c607400f388b6f62a2358fd97d4d22d41",
+    "architecture_geometry.py": "425624524dad9bd758e1253eca055b818b0d1224d782b5f0240d64a9b1ed5ff9",
+    "architecture_issue.py": "36b792e5ee031e25d6f30f8753375078857013394d73436d7adf115d477a4287",
+    "architecture_issue_pure.py": "4640fc829d5d7df781e77f8f4cfa95de830c89694b2d492e457400f471e4725f",
+    "architecture_lineage.py": "d34b9409bc3316444d3586f1cadeaecdee86521c7a933f013a75a839da76cbf3",
+    "architecture_lineage_pure.py": "e82b674d358dd4969edf1906d9805c709a384b90643cd0785404b9eecdb921d6",
+    "architecture_native.py": "041e46fe0b937b0fcf0cd2a61cbba2cbfbcb51c840e5ea534ceec3f91b8d1dc6",
+    "architecture_native_pure.py": "05193889cc9753a5b815208dbfbe2d8c341dab41d9e0bb87593015e4e0a205f0",
+    "architecture_preparation.json": "57e99c4ff844f929b6a180853bb0bda322be411cd04b1b47e175c1e3ab627699",
+    "architecture_pure.py": "f421e8af46c7fe4eaaf5f6525ac1380b2b97171d108b8eaeac6c19ce2eb94239",
+    "architecture_solver.py": "ed17c33ef1b61546ea1fa412e31fcac49390a521ac189282ad2b2993f6fb7a2d"
+  }
+}

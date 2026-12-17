@@ -43,4 +43,4 @@ def transform(g,coordinates,c):
     x=coordinates[:,0]-g['means'][0];u=coordinates[:,1]-g['means'][1];cc=c-g['c_mean']
     if not bool(g['knots_valid']):return cc,np.empty((len(x),0)),u
     pp=B.basis(x,g['knots'])-g['basis_mean']
-    return cc,np.column_stack((pp,np.array([np.outer(ci,pi).reshape(-1) for ci,pi in zip(cc,pp)]))),u
+    return cc,np.column_stack((pp,np.array([np.outer(ci,pi).reshape(-1) for ci,pi in zip(cc,pp)]).reshape(len(cc),12))),u

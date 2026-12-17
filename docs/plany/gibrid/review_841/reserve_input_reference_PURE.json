@@ -2,13 +2,16 @@
   "active_names": 9,
   "code_sha256": {
     "reserve_input_reference.py": "3ae564789a040e9cba05b34f3a548223112160d3a70223fb60faeedb5ea563ce",
-    "reserve_input_reference_geometry.py": "a5dfa6ff695c351b200a7913a967cfccc82c82edc679216a7e772f204c67417b",
-    "reserve_input_reference_pure.py": "ea422018413e34048d7a5f272f2d485e766d8348712c3bcb65992d03e4bc29be"
+    "reserve_input_reference_geometry.py": "0aab0c47116c9ef05cd9f92ecffd39eee11c9d1d53a0d9dadd936f71760936ac",
+    "reserve_input_reference_pure.py": "e0c64c60ebc98eb76bc4df0d6dec4517209aa85c92bb7ad1c71829a8f0aa3357"
   },
+  "corrective_version": 2,
+  "empty_query_widths_verified": true,
   "historical_reads": 0,
   "maximum_spec_difference": 8.881784197001252e-15,
   "optimizers": 0,
   "passed": true,
+  "prior_proof_sha256": "aa185571973581eff8b42a367bdead5c7eada5da1283ea6c41bb824b30043b17",
   "pure_only": true,
   "reference_schema_matches": true
 }

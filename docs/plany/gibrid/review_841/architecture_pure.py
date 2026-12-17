@@ -20,6 +20,8 @@ def main():
     v1=[Decimal(10+int(t)) for t in origin];v2=[Decimal(11+int(t)) for t in origin]
     eligible=geometry.eligibility(index,obs,v1,v2);np.testing.assert_array_equal(eligible['active'],np.arange(9))
     take,w,D,common=geometry.measure(index,origin,eligible['active'])
+    exactw=geometry.exact_common_weights(index,origin,eligible['active'])
+    assert all(abs(float(v)-common[k])<1e-14 for k,v in exactw.items())
     assert D==32 and D>24 and abs(sum(common.values())-D*9/17)<1e-12
     z=np.column_stack((np.sin(origin),np.cos(origin),np.sin(origin/3)))
     private=geometry.private_design(index,z,eligible['active']);assert private.shape==(216,27)
@@ -52,6 +54,10 @@ def main():
         check=original(X,rho,weights,P,[Decimal.from_float(float(v)) for v in arbitrary])
         # Reserve original is delta or raw according to its declared fields;
         # compare direct gradients, independent of the rho additive constant.
+        with mp.workdps(55):
+            raw_value=own_value+mp.fsum(mp.mpf(float(a))*mp.mpf(float(b)) for a,b in zip(weights,rho))
+            assert abs(float(raw_value)-float(check['objective']))<1e-10
+            assert abs(float(own_penalty)-float(check['penalty']))<1e-10
         expected=np.array([float(v) for v in check['gradient']])
         np.testing.assert_allclose(np.array(own_g,float),expected,atol=1e-10,rtol=1e-12)
         cases.append(dict(free=p,roughness_scale=scale,true_gradient=float(max(abs(x) for x in g))))

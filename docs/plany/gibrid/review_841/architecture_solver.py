@@ -40,7 +40,7 @@ class ExactOriginal:
 def solve(X,rho,w,P):
     X,rho,w,P=map(lambda a:np.asarray(a,float),(X,rho,w,P))
     assert X.shape==(len(rho),len(P)) and P.shape==(len(P),len(P)) and w.shape==rho.shape
-    assert np.isfinite(X).all() and np.isfinite(P).all() and (rho>0).all() and (w>0).all()
+    assert np.isfinite(X).all() and np.isfinite(P).all() and np.isfinite(rho).all() and np.isfinite(w).all() and (rho>0).all() and (w>0).all()
     symmetric=(P+P.T)/2
     np.linalg.cholesky(symmetric)
     start=np.zeros(len(P))
@@ -64,3 +64,19 @@ def solve(X,rho,w,P):
         _,g,_=exact.evaluate(precise)
         assert max(abs(x) for x in g)<mp.mpf('1e-20')
         return tuple(mp.nstr(x,55) for x in precise)
+
+
+def certify(strings,precision,X,rho,w,P):
+    from decimal import Decimal
+    if precision!=40:raise ValueError('CANONICAL_DECIMAL40_REQUIRED')
+    values=[Decimal(str(v)) for v in strings]
+    if not all(v.is_finite() and len(v.as_tuple().digits)<=40 and format(v,'E')==str(text) for v,text in zip(values,strings)):
+        raise ValueError('NONCANONICAL_OR_NONFINITE_BETA')
+    exact=ExactOriginal(X,rho,w,P)
+    with mp.workdps(55):
+        value,g,penalty=exact.evaluate([str(v) for v in values])
+        norm=max(abs(v) for v in g)
+        if norm>mp.mpf('1e-11'):raise ValueError('ORIGINAL_DENSE_GRADIENT_CERTIFICATE_FAIL')
+        offset=mp.fsum(mp.mpf(float(a))*mp.mpf(float(b)) for a,b in zip(w,rho))
+        return dict(original_delta=float(value),original_raw=float(value+offset),penalty=float(penalty),
+            original_gradient_inf=float(norm),original_gradient_l2=float(mp.sqrt(mp.fsum(v*v for v in g))))
