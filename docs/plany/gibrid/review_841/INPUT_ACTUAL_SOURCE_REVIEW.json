@@ -1,0 +1,55 @@
+{
+  "OOS_allowed": false,
+  "Q_allowed_fields": [
+    "active"
+  ],
+  "actual_ingestion_or_first_print_claim": false,
+  "actual_input_run_by_reviewer": false,
+  "closed_retrain_allowed": false,
+  "current_Y_allowed": false,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "exact_DEV_packets": 54,
+  "final_allowed": false,
+  "frozen_preparation_commit": "35657e25a6432bb2542dc80b0d6730996fc963d0",
+  "global_potential_required_before_any_head_fit": true,
+  "head_fit_allowed": false,
+  "input_auth_sha256": "6e77d3badb8889fa9374706bd69ef39497f444b29ec12794c2c279a311a167ce",
+  "input_read_allowed": true,
+  "lineage_identity_sha256": "e955d5273c6883a879b110570f361b0e072843164965578e8fd2fdd66b305938",
+  "native_NPZ_reads_by_reviewer_for_this_signature": 0,
+  "native_response_fields_allowed": [],
+  "numerical_freeze_sha256": "c382c6d75b61e915da510e9fd4b3fbfd445dd7d800ac1349573a29e005f1f8ad",
+  "passed": true,
+  "past_native_features_allowed": true,
+  "quality_allowed": false,
+  "raw_availability": "DATED_AS_STORED_CONDITIONAL_REPLAY",
+  "read_allowed": true,
+  "reason": "Root input-only authorization bound to frozen numerical841, exact113 dependency closure, source API grant and independent integrated static/pure proof. No responses, HEAD fit, quality or final access.",
+  "scope": "OPTIONS841_DEV_INPUT_ONLY",
+  "significance_allowed": false,
+  "source_api_grant_sha256": "fac72caf33c187936df432e6ec905266d0b84b0ae3db8dd04b3a1d946a87786a",
+  "source_availability": "CBOE_CANONICAL_DATED_CLOSE_REPLAY_V1",
+  "source_code_lock_sha256": "38db4c989d22aedc26fbdd4f73438050f3e742712b96121196264381e58daf8f",
+  "source_columns": [
+    "CLOSE"
+  ],
+  "source_log_features_allowed": true,
+  "source_model_or_final_qualification": false,
+  "source_query_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "source_reads_by_reviewer_for_this_signature": 0,
+  "stage": "TARGET_FREE_SOURCE_NATIVE_FEATURE_GEOMETRY_AND_GLOBAL_PRECONTROL_ONLY",
+  "static_report_sha256": "14be573cc2aee61e9ee60ac436591586f61ba2e150ca1d439f23403eee7e7666",
+  "static_review_sha256": "463036eafa794d6aa15472962fe4c9039f694bbd5b23a9a3858659bf6de0bc36",
+  "target_free_geometry_and_precontrol_allowed": true,
+  "targets_or_forecasts_read_by_reviewer_for_this_signature": 0,
+  "test2019_allowed": false
+}
