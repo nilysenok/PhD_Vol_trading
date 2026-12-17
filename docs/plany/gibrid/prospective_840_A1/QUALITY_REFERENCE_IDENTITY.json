@@ -1,0 +1,1203 @@
+{
+  "arrays": {
+    "T2019_2015Q1_1": {
+      "835": {
+        "path": "early_835/T2019_2015Q1_1.npz",
+        "sha256": "4cfe3735f787961cb34d0f6abbc6be6e167c5784de65d845859508737771386d"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q1_1.npz",
+        "sha256": "010337c1f8350767600113439c539e13b926416723b3ad77638825711d713d9d"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q1_1.npz",
+        "sha256": "dcd05feeab5d60d31e7b8cb04123a06f967f765b47b69f8204d2d7cdf2508fdc"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q1_1.npz",
+        "sha256": "af48f180b07ce697e8de0b3ab1b565dcc54a2090d38056fda55f00b5d7f73e68"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q1_1.npz",
+        "sha256": "d29c025c6fe018669bf9321d36a96885f7566c833efd00ddd8fc13a7fcf033c7"
+      }
+    },
+    "T2019_2015Q1_22": {
+      "835": {
+        "path": "early_835/T2019_2015Q1_22.npz",
+        "sha256": "d368ff20507767f1eff6872d06d8078f9b98c36081e4fe2a47da9aa2e895b05f"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q1_22.npz",
+        "sha256": "37ac5cc77897b573e2f31771ab7e78a0b24ac46d059e26d9a0659417048c7bcc"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q1_22.npz",
+        "sha256": "6d28519560319003f77036b078d054cd33be318312b3728438d1fae9989c2c61"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q1_22.npz",
+        "sha256": "7e1c00a4a2f9f1d42c94f908230290900d7d7889aa9fab86f34c1b483a0e2346"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q1_22.npz",
+        "sha256": "b6a8fa4055609df0339ba36d49304b7ea5eb38f66dffad8a3d16fb1267651114"
+      }
+    },
+    "T2019_2015Q1_5": {
+      "835": {
+        "path": "early_835/T2019_2015Q1_5.npz",
+        "sha256": "8a28887f04ac394e8a674a20612a80f0ad5b84cc859a1eccfcff96a5b128222a"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q1_5.npz",
+        "sha256": "a5aca7d1c4d4659b5cbcfa5586eec266c1413cc414a9fed2c0604415a9777669"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q1_5.npz",
+        "sha256": "b8067f2ba8e5a02a84136d76c1f9c0606068bdad6f4abb4910d8ca7958cb2c97"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q1_5.npz",
+        "sha256": "b417acee9b9e128699b61ed5246cad381d4334f2ff81e7456cc84f8502fbcb24"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q1_5.npz",
+        "sha256": "9a946c7658fcf925544894ed7958d926e827706771458b7b4dfd8f8c157cdf43"
+      }
+    },
+    "T2019_2015Q2_1": {
+      "835": {
+        "path": "early_835/T2019_2015Q2_1.npz",
+        "sha256": "55dc0accdc4e14127f4e21bda5714dc1f5ade38e6bd756d343b44f0f933035b3"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q2_1.npz",
+        "sha256": "6b009920c56b4a9a64a350cd4051d8cf6f7aaa087f4fbd3d68c936514e4527fa"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q2_1.npz",
+        "sha256": "44c4cdd1f52c8929378d20a496230f84608dba42b4412a377812fab2e391f03d"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q2_1.npz",
+        "sha256": "f7c91db16fd5ef8cc7e8a6ec6f0ed2a2e9afdf09bce332b4a2210d9d012c9c9a"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q2_1.npz",
+        "sha256": "9fb6afee4c2424c6d543f6fec2ee95535dad30878a9cf67be90589bbfe98832a"
+      }
+    },
+    "T2019_2015Q2_22": {
+      "835": {
+        "path": "early_835/T2019_2015Q2_22.npz",
+        "sha256": "72840550db0d9232ff9cdad9a0fd3f3fb14b7be2fe0ee0d161855e3d293decd6"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q2_22.npz",
+        "sha256": "de4ec39c75eb8080ef247847cd64f508ccc766e694bbf2a6b530f385fa8b6839"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q2_22.npz",
+        "sha256": "0809a00bbbe56d3d18596c04d42949b74fcc5a32ef6485a02f8b1f3599e66eab"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q2_22.npz",
+        "sha256": "344c034fc50914e4dd2309738183a0e6db49d44f725968e47698016c62dc3b64"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q2_22.npz",
+        "sha256": "59c00d9e44d80168eed1ccb5deaf086f69dfcef1d4918ba7c29af25cd8552f6f"
+      }
+    },
+    "T2019_2015Q2_5": {
+      "835": {
+        "path": "early_835/T2019_2015Q2_5.npz",
+        "sha256": "0e0975fda904f23fae2e46075750b3e23d723e54cac7013adc2bac7951148a6c"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q2_5.npz",
+        "sha256": "a7a6f79b76e23c2179941495edd423f37a2c8161b8e17890a6f4aaaff30360c1"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q2_5.npz",
+        "sha256": "2ad07e5c31506750b3c5af1d8474979fc4b6867c074bf2e0800190798550bcfa"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q2_5.npz",
+        "sha256": "1dfbc04df2bd8affc716e9550d2aac89a9e06fcf14cfb7c0b9a4cd3519aab6b0"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q2_5.npz",
+        "sha256": "b4a9f71f80b4b804fb5320049b8165de19bcbd57c78ad9cef8c84faccbcd4151"
+      }
+    },
+    "T2019_2015Q3_1": {
+      "835": {
+        "path": "early_835/T2019_2015Q3_1.npz",
+        "sha256": "72fe9a9cb6f06b5a5c0556e5eaf3d8b9362136a166a91f4e79f39034172ea3cc"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q3_1.npz",
+        "sha256": "1ad00e557069b06e0c6aedd8a9b29f02129472f44dfb4059f005d908a04ad6d7"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q3_1.npz",
+        "sha256": "646b1b818f79efa80c9d55e91b4609957b83b9acafa393438c31c9fe7ed7d954"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q3_1.npz",
+        "sha256": "db522b9bac14bbd3aaddea3b073ca8c59f3a96e8c1159e7b36797d9b78b4d65e"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q3_1.npz",
+        "sha256": "de3bbcabc3132cff59b19c95c227ac4bfe86978484182ea3bbd2378745b7fc0c"
+      }
+    },
+    "T2019_2015Q3_22": {
+      "835": {
+        "path": "early_835/T2019_2015Q3_22.npz",
+        "sha256": "0a09c520fa194e7551be5a8980dc86eb3b3334a7729d0b7c1158882a6701368c"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q3_22.npz",
+        "sha256": "ddc02fd8a66bddbb374e7c7579c9e0b1aced3316fed52fd846eb6f82b44bd552"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q3_22.npz",
+        "sha256": "ff8082d37c202372970db005d63761ba2657c4b2fdc3ea200855527d53686142"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q3_22.npz",
+        "sha256": "28ebbe5f881cb1408ad792cf7f5f994993e9654adc06e2756d3511d71e08e731"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q3_22.npz",
+        "sha256": "213bc208e7d5d408e7ba42f4ee525bf751943c8520727bdef80adb0194003c56"
+      }
+    },
+    "T2019_2015Q3_5": {
+      "835": {
+        "path": "early_835/T2019_2015Q3_5.npz",
+        "sha256": "8833316880a88f7ef4f0c807034e64f1795c5f9a56ddb64f225868a828840240"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q3_5.npz",
+        "sha256": "f1e6762e4e71e39d2092ce0846cc8e80bf89effbc27889c53f21edb4ffa4ccf1"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q3_5.npz",
+        "sha256": "98ad8129d20e1496ecd2aaf9fd4ec923420cd4539262895d4e5948141807049f"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q3_5.npz",
+        "sha256": "d9805d3dbd3e55926c5fe2ddaa0d9065b19fb48036c8e73253043c12a94970fd"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q3_5.npz",
+        "sha256": "9d0eef8fe9b3241c51b6c43ec3b808a85346e568674e06905a684a1770f1c306"
+      }
+    },
+    "T2019_2015Q4_1": {
+      "835": {
+        "path": "early_835/T2019_2015Q4_1.npz",
+        "sha256": "63cb6a3ed241c1dc3945ce0d180bbd4d6639174e9bef6c38f33c5e7484036bb0"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q4_1.npz",
+        "sha256": "3bcb96d496478e1acf383a10f01f770e57cb2852e0e0da26674b29427523e4ae"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q4_1.npz",
+        "sha256": "29e167398dbcfe37ad9e879a57f5785b11cb69e69c413ecf2f878584f8657cd8"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q4_1.npz",
+        "sha256": "eedb14279995ad9ce4f6baea7cc5f50002d2533711b5abf76d87aca5cc05890f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q4_1.npz",
+        "sha256": "9aa26a1cbcfc9b3ae61c4622f682ba60eb9b85fed5ce079ec5b2cf8c4064cc28"
+      }
+    },
+    "T2019_2015Q4_22": {
+      "835": {
+        "path": "early_835/T2019_2015Q4_22.npz",
+        "sha256": "76dde75020fd6eebf13d080a6158f271514d8615f164d6441e08f965ec498d39"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q4_22.npz",
+        "sha256": "57912faf1a31bd8a74b4ec751ae7f574fd831085aa0fd6f9d5dea075ccb20e59"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q4_22.npz",
+        "sha256": "51bcd15edd26ef5931d2b8efd5b9eb3231e8dba37d3a2bf3eb3afe18f94520b2"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q4_22.npz",
+        "sha256": "0202dac647a5c809b89bfa9d6f60524f8273fe70dd7566b9cbd65cd20444613f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q4_22.npz",
+        "sha256": "163ddf1f75bd049f2815e7903a53ac133f10f069ef2b28048550d8bba4695714"
+      }
+    },
+    "T2019_2015Q4_5": {
+      "835": {
+        "path": "early_835/T2019_2015Q4_5.npz",
+        "sha256": "b5d3d6add5e8b2eae0eccb96f9c693a279101cdba20eb36cf703bc9d896bf448"
+      },
+      "837": {
+        "path": "early_837/T2019_2015Q4_5.npz",
+        "sha256": "31b9d9ff8b248d5b528033b608723d2a68056c111ca56f602c4ed48d7d1850aa"
+      },
+      "838": {
+        "path": "early_838/T2019_2015Q4_5.npz",
+        "sha256": "45f289e3a86ed3a7d8354ee2c78060017b46a87f967945ffdec8b5e0efeb3353"
+      },
+      "839": {
+        "path": "early_839/T2019_2015Q4_5.npz",
+        "sha256": "09a8a783d32da8fea8025f97fa125380a69f47e151557d417e8b67643e5610a5"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2015Q4_5.npz",
+        "sha256": "c7cee9403fe972bdf20d6c4d227ba22152646c26428b04ad828ceabe97d67580"
+      }
+    },
+    "T2019_2016Q1_1": {
+      "835": {
+        "path": "early_835/T2019_2016Q1_1.npz",
+        "sha256": "41f84a806d0f079ee84cefdd139e7a8b19b870729c4e123446c204d2cb1fce08"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q1_1.npz",
+        "sha256": "4e27ec34955115e167781542e13b002620e07a45a3bd865dc7649bdfa973d512"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q1_1.npz",
+        "sha256": "e653c5ec0a022081d33ba5032a61f284b9acb9ca9a066427e579dbdabc373352"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q1_1.npz",
+        "sha256": "969a8103c5ba881699acbfc8950c76c612c01a0cddc2c0a6817d2f70e2e0444f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q1_1.npz",
+        "sha256": "decaca679ac3fdac91396aa550b4e4fd687cae17d0c5c70fb2e7550db6a4c1ab"
+      }
+    },
+    "T2019_2016Q1_22": {
+      "835": {
+        "path": "early_835/T2019_2016Q1_22.npz",
+        "sha256": "f724ef57fd4c7b0458fcf1a47bc670c011cda120e6fc4aad9dddb9419b2686d9"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q1_22.npz",
+        "sha256": "11de6e7b0a94404d5f4b63c65f0a40290982f376125faeeb144d51902550e4a9"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q1_22.npz",
+        "sha256": "3a7fca281207f0e2de3d4468a424b6abcc138fef4bcfce603c78bb4fe60067f1"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q1_22.npz",
+        "sha256": "56cf959720b8ef5c676991b5e1d78638f007430088f9c456b11e492e54c4f22b"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q1_22.npz",
+        "sha256": "81c103c3fcea9fd43dd5e15b1233282b86bbefc214246697ef10370b226fc2f6"
+      }
+    },
+    "T2019_2016Q1_5": {
+      "835": {
+        "path": "early_835/T2019_2016Q1_5.npz",
+        "sha256": "65ecc7486d47112395452bf50ef87bbbde3c4a15d355daf180cb25c2d7c73fdc"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q1_5.npz",
+        "sha256": "9890b4daa6379ffff66991434ba0e2bde969a6e136b0827cf113c663c3d8ff82"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q1_5.npz",
+        "sha256": "cf700cc298883a1f4543a0aadc0bdef046bbcbb1deb004b08627edcb39f7fa5f"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q1_5.npz",
+        "sha256": "a133a6c628c3b3067f01fc6490399fa2b050d2790679b6176d0b109a3f34b063"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q1_5.npz",
+        "sha256": "a21eea3ed843ea975aa2bdb249c273ec99d969449078c15a643830680d80b173"
+      }
+    },
+    "T2019_2016Q2_1": {
+      "835": {
+        "path": "early_835/T2019_2016Q2_1.npz",
+        "sha256": "a9cfbe601fc8873999116a86608d86fb309ac793806b9d5ab8e9619e913cc86c"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q2_1.npz",
+        "sha256": "07403167cb7b3b56b299e0083805811038a150f845c1e3fcdca7891558151171"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q2_1.npz",
+        "sha256": "2dde217da21f34fc0a973049ef7e584786b60d764862c9962d72f474a34a9e2c"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q2_1.npz",
+        "sha256": "f00cf29a86c1c6066c347ad1634e2143b779034dde59ac7055342692a7dc3f90"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q2_1.npz",
+        "sha256": "ba362f111b30abfaeea4c1ad4149c1e1a9d0ce747539711d67fb00c1da2dfdca"
+      }
+    },
+    "T2019_2016Q2_22": {
+      "835": {
+        "path": "early_835/T2019_2016Q2_22.npz",
+        "sha256": "3d17a684c548b417254353f0cb3e070db088c27a7a009c529f54020875bb2671"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q2_22.npz",
+        "sha256": "9abc011b7a8318871e2441f3865c1b0be8fa82c67a56ec4ddfced6655a643dec"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q2_22.npz",
+        "sha256": "909f89e6016e46285659a7544240d1b0496d62754b833460568af9026929ee51"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q2_22.npz",
+        "sha256": "7bc2352b421ced6d0ac0ff1d086204821137a27111ded605cf177dfa8cc7aa18"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q2_22.npz",
+        "sha256": "d5ae43d5da9c27d62c1d62a56ec55d7095ff5309c78b91018c772d44fa1678cc"
+      }
+    },
+    "T2019_2016Q2_5": {
+      "835": {
+        "path": "early_835/T2019_2016Q2_5.npz",
+        "sha256": "64df3298d5ab0ef04714ea05609d66280f5680623786deb38bde90544604d81d"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q2_5.npz",
+        "sha256": "fdc17e400c7d9ae5ebab3ed018ce687661108870006c90a8d2439cbbae43f020"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q2_5.npz",
+        "sha256": "e663aa79c3fabe52b1b53ab4256f5734121e30d1a4b652e4cd89207d20150d78"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q2_5.npz",
+        "sha256": "98e7189665b1f1d9be0ff481962d12c94ca167d28ff836c5f78d3cb2aeaf7c9d"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q2_5.npz",
+        "sha256": "a5568993008e2cae395d5cb9536f85e92acddd105027b23d082882cf62666c79"
+      }
+    },
+    "T2019_2016Q3_1": {
+      "835": {
+        "path": "early_835/T2019_2016Q3_1.npz",
+        "sha256": "c1c6ae0f2fd3e244dded44776a92d9581fc52d5d3ecdac8ecf0092ae365c4c3f"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q3_1.npz",
+        "sha256": "d5aa6e232265b22a4c2e51c4eb341fe246cb9f61fdb66f51811ee307403a1a04"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q3_1.npz",
+        "sha256": "6c9874de45bce56751f6b765e8cd266365442f1bf66ebb667948dbfd4c8988e6"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q3_1.npz",
+        "sha256": "c90b6ab9a555c3098c4dab200f97f5e17534d4e80bb40151509462c11c9fe0d6"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q3_1.npz",
+        "sha256": "644a2e553019fc72cd53c11cd09d406bae24979d114a2a8ce3e961205ba61df2"
+      }
+    },
+    "T2019_2016Q3_22": {
+      "835": {
+        "path": "early_835/T2019_2016Q3_22.npz",
+        "sha256": "ad5deca3c7d9f1fa5ba53a4f4483b3afbdf81c92ef19a49e17077d6b67bcf8d3"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q3_22.npz",
+        "sha256": "ea9fac38b09d3cf16b538adfbd921c02d783501f81274924edb48a2fe1247ad8"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q3_22.npz",
+        "sha256": "7109ffcb83710a9c954c2c61b25e97996f8ae32999698e872f0ea0596bf6a51f"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q3_22.npz",
+        "sha256": "07294b4b951b85657c21643a293a973864e902b47f55f3d5fb088006203ac130"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q3_22.npz",
+        "sha256": "29c2e82324f73888779f1f416964084c810f8a6b1366228dcbb693c75dd9b9bb"
+      }
+    },
+    "T2019_2016Q3_5": {
+      "835": {
+        "path": "early_835/T2019_2016Q3_5.npz",
+        "sha256": "8837a37174083d7e8f1509a7d345e760d3d5f1644b327818d0fc9fb11fa350af"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q3_5.npz",
+        "sha256": "d69d8c16d72a6e696aa6f171f6de398cc15d07ac1f849fcc6c26dabc25add78a"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q3_5.npz",
+        "sha256": "d9a1276c2458cace749d32fde0454df0b7a45f0739d583e513afc3f8893c798f"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q3_5.npz",
+        "sha256": "ba5d04ababd8c7beaf8c59ece3fb69753b0ba895437852ba23c3cea073f44420"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q3_5.npz",
+        "sha256": "a67b5907fcde9cb104e5e3c4ac970d08a24bba8fae255b73c3ccbe6ecab4f98c"
+      }
+    },
+    "T2019_2016Q4_1": {
+      "835": {
+        "path": "early_835/T2019_2016Q4_1.npz",
+        "sha256": "fc8cc679e5f83b0777461714a59eeea006885d9312a5c6813aab419875c9d226"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q4_1.npz",
+        "sha256": "ba1a10b1c6e77d215285ce235ad6833677f71afe3cfaf0cc0a7649c7d75be933"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q4_1.npz",
+        "sha256": "ce8c932844cfef469c14a07c6800281e52f80d9c6192ff28e36b68b35b1a00dd"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q4_1.npz",
+        "sha256": "58286425ba0cdfc634094726bbdd2baa8df131b781b1f9a87800cdcce411ff73"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q4_1.npz",
+        "sha256": "c55fb3d6374caf50f1cdb11184c1c81bfeb5d439b908b676ea22db9da16ca083"
+      }
+    },
+    "T2019_2016Q4_22": {
+      "835": {
+        "path": "early_835/T2019_2016Q4_22.npz",
+        "sha256": "105fc4be48694f7395d49f5f9c731aecb3ad503c30b186f202cd5e022844b897"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q4_22.npz",
+        "sha256": "ede66dcaeb37dc4ce84e9a69b698e5047875e02c51ba2e7608d6c835c66090a1"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q4_22.npz",
+        "sha256": "5bba97472d447004b37dd38f304245105ef716cb73e97118e03342b0c539c572"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q4_22.npz",
+        "sha256": "8637d0219ba5519f5f3c7479ec8fa97337d07eb0a747f18af0cc41abe7427cfc"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q4_22.npz",
+        "sha256": "d1639d07c72062388406fe868d57b3cf45db002d6b548a79432a506a557cdd2a"
+      }
+    },
+    "T2019_2016Q4_5": {
+      "835": {
+        "path": "early_835/T2019_2016Q4_5.npz",
+        "sha256": "34b42eadab9c47120590f2d667be4970b23c204626d90ee66e658fd8c2e60b2a"
+      },
+      "837": {
+        "path": "early_837/T2019_2016Q4_5.npz",
+        "sha256": "e16c81f107632744249d8de34adf2f66b935a094b4853c5b49def8200ffc7e39"
+      },
+      "838": {
+        "path": "early_838/T2019_2016Q4_5.npz",
+        "sha256": "962b6f70790151c1a7fa28f65ef42a2127b0196d5154b7c4c554b1952ff72b91"
+      },
+      "839": {
+        "path": "early_839/T2019_2016Q4_5.npz",
+        "sha256": "e497f05ed4b664b6a63978ebfca8388c629a2c85535be152b1a097830ae22da6"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2016Q4_5.npz",
+        "sha256": "855110fe2d0f9f83f5239e54d6a79452fcae496fb843e85136f3ca6f355a9546"
+      }
+    },
+    "T2019_2017Q1_1": {
+      "835": {
+        "path": "early_835/T2019_2017Q1_1.npz",
+        "sha256": "315ecefdef100b47d84ccc7a6dfaa88e66d28d98fbb1966416265d85f8ce4d7d"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q1_1.npz",
+        "sha256": "ba6202937f9b3261ef75450a450ef3146efd46f991a93dcd069248d2122b3f1e"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q1_1.npz",
+        "sha256": "4954aab47c1d6891ede7b864bfcfd5aeca2969ea9eb0bb0b7acf7c40cba7b736"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q1_1.npz",
+        "sha256": "84cdffff321fe0b0ab57282acd6b2694f6fb7a90eca1477f2c23b6ec7f344dd4"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q1_1.npz",
+        "sha256": "b9c18b5ee462ba17095fc8485c819d7af569736e679fc4c3353d7ac7cea20028"
+      }
+    },
+    "T2019_2017Q1_22": {
+      "835": {
+        "path": "early_835/T2019_2017Q1_22.npz",
+        "sha256": "3afb29ee5ff9ecf96ab30d04fdfb054db39560a3e91a5fb1d455eadc226c413c"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q1_22.npz",
+        "sha256": "022b2065c7efbfc4168f637db086f61e4938e6668bb3ea0e4eb7a44f5bbf9e14"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q1_22.npz",
+        "sha256": "06641e346a48abae7b00c364468b763829c59cba34253dc8754db39ddf76286b"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q1_22.npz",
+        "sha256": "4f84fb85b121754636d97b89547f8185b3d365a22aeff330912c6fdaccd68c35"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q1_22.npz",
+        "sha256": "30dd50a90630be2bffa0d0656ccf8adadbb593317fec76ea0f6a524c3d9932f9"
+      }
+    },
+    "T2019_2017Q1_5": {
+      "835": {
+        "path": "early_835/T2019_2017Q1_5.npz",
+        "sha256": "03992de4ef90e52ce411db4caf28be8be9ab6234d5d53876566ff7c572ac2f80"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q1_5.npz",
+        "sha256": "64ddf5307871fff4feefef67eb6fc93f879e3c91d2ab747caa0baa70ca4c2c53"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q1_5.npz",
+        "sha256": "24a57e69cb38ee268bd5856879770821d9d00791ee7e13892f70198a4d96bc9f"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q1_5.npz",
+        "sha256": "672b389d943cdfe99b602be0cd46edc6d76ee04d1cde38f92497175b77b3fed7"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q1_5.npz",
+        "sha256": "fac83ae28ad34076284407ad6f049d1ad97f9e515412977bf7336310f969c160"
+      }
+    },
+    "T2019_2017Q2_1": {
+      "835": {
+        "path": "early_835/T2019_2017Q2_1.npz",
+        "sha256": "e59afd5bdbd85267ca0b70bfbb45d259a9be6bbef17fb1105eef6a9939fb18b5"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q2_1.npz",
+        "sha256": "51283b369f2a7285cd823ed674469029a9f53a40483747d54b485677714ecfc1"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q2_1.npz",
+        "sha256": "91979b72fee9f3b4cd7bf82104fba1a4621c9a27a477df4fc7744e5761ec95fb"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q2_1.npz",
+        "sha256": "24eb1200b054a0aa1f33c0c618994c7dbb7822c28debb3751e80e1578a15e163"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q2_1.npz",
+        "sha256": "9d2bb7cf522d7dd883a8dc7f5332c4a6f9941fc54ffa3e6aeba66be8f5185114"
+      }
+    },
+    "T2019_2017Q2_22": {
+      "835": {
+        "path": "early_835/T2019_2017Q2_22.npz",
+        "sha256": "b322e1354a299b3bb440fd6d3875029690a21e6ac0310799341e5ff881a48b0e"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q2_22.npz",
+        "sha256": "9b1d9fab968cc0949c966e7c2f266a41f76b656786eaa153faf50dd59db9d073"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q2_22.npz",
+        "sha256": "101545381735bf0ecb42bc95e9e218ae98ddc2fbfb7592fa966222a835ea3292"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q2_22.npz",
+        "sha256": "2f7e5b6e0bb05eeaa81df365bdc6fcde57b668dee9f7874b3bf48942651c19f3"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q2_22.npz",
+        "sha256": "53e99050dff438a88864a110bfc96994a0e215889c7fa822318bb42eb6aa1dd7"
+      }
+    },
+    "T2019_2017Q2_5": {
+      "835": {
+        "path": "early_835/T2019_2017Q2_5.npz",
+        "sha256": "9fd9e2d280b9ad68db508ed0f4c7649ccad7ddbbf7ac3884bfc40823ff36ef04"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q2_5.npz",
+        "sha256": "3e6236fd38f5252a8fda1c79ad89658d74a3d54526fef22d7ea1cb1caa13a564"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q2_5.npz",
+        "sha256": "f940d2b726133987ad546df595d9d45c710087461c4db02dc1c299fcbeeb5ee7"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q2_5.npz",
+        "sha256": "b6bb738604d0510f43a0e2bd2d21e0060a14ccf86cfe280d4b9941066c5fead6"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q2_5.npz",
+        "sha256": "2c900d42ce3739d79bbb3060df6d59dc861dbec37ad7e8f9c9b77a5dbe8f35d7"
+      }
+    },
+    "T2019_2017Q3_1": {
+      "835": {
+        "path": "early_835/T2019_2017Q3_1.npz",
+        "sha256": "91d086c5cac121f7a1166b0b07eb077465d409c2d995989503af6bcad43b454a"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q3_1.npz",
+        "sha256": "386a9def2846397c291de072e04a39eead8048ef7e4f1594d1bb54e26ea97b08"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q3_1.npz",
+        "sha256": "e6dfbdb1390b4c0985fff5f2372e6f3a600742e42e88bb82db8fe9268b9874f1"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q3_1.npz",
+        "sha256": "07944601eb9c3aa32777b0309ee08c63425a5d6a125423aa15142fa028d29530"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q3_1.npz",
+        "sha256": "aaf1ac04ba9149c72265bc3a06a498760ac0afc6dbaec49db74eb1e2dfcbc859"
+      }
+    },
+    "T2019_2017Q3_22": {
+      "835": {
+        "path": "early_835/T2019_2017Q3_22.npz",
+        "sha256": "e392d86d22aaf3ad501589456cf0c56ab7321375d823854a70d04df87e3e5279"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q3_22.npz",
+        "sha256": "87c303f8a42ff554ab5cfdc0f4e01b43f9c4197fdd49c523c9f7a5e9e6228d84"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q3_22.npz",
+        "sha256": "2bca6cd5bd588f0658c20b09afe78dd26829c2759751e5373fcecc78a628a497"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q3_22.npz",
+        "sha256": "dd4a463c82892fbc5af33c2448b269ba44706429c744bc090ada4f8d53c03868"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q3_22.npz",
+        "sha256": "739cc3d5f91fa8798553b1782758892c792d018f430779dab91da62f36de79dd"
+      }
+    },
+    "T2019_2017Q3_5": {
+      "835": {
+        "path": "early_835/T2019_2017Q3_5.npz",
+        "sha256": "016685a10bedc6c544398c3da6960db2467c5c18183101d43c76f054c7a84b00"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q3_5.npz",
+        "sha256": "0d317e3e4a7758d33d3bda79fd43caaf80cbf4b362d1011d49f95e54b845d481"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q3_5.npz",
+        "sha256": "937a720fc8e9b002ef1bf844b1264f8109a3badfcbfa331f780aecda111c01f1"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q3_5.npz",
+        "sha256": "c00bbbc66c5f87cee7eba1400fa9565151b825dfbc142f54da2ba79fa6a981e6"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q3_5.npz",
+        "sha256": "b263bce1200cdeeaa33e64c3f8594c26150c2f7f386f3cf66131d380fb7c5eb5"
+      }
+    },
+    "T2019_2017Q4_1": {
+      "835": {
+        "path": "early_835/T2019_2017Q4_1.npz",
+        "sha256": "0b21441ffb86f609b0727a6e7bb057af2566efebf339d1639cbf45a7b1a78a06"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q4_1.npz",
+        "sha256": "43734471af83d607bdb7cf7deacfed9ded05b90107bc859c24056a4ef878122c"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q4_1.npz",
+        "sha256": "a8ee10709485239c83a321bf859315e62c4fd6abc1643395877ff47739b7cee0"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q4_1.npz",
+        "sha256": "d31d0f93d18238eba80f549187cd15275978982d2a1dd8b265f425a00e4f389d"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q4_1.npz",
+        "sha256": "0f1ed3f63ffefe30222f9e3b7f185774aa9b9d63b369bc3fc08540ac0e904787"
+      }
+    },
+    "T2019_2017Q4_22": {
+      "835": {
+        "path": "early_835/T2019_2017Q4_22.npz",
+        "sha256": "393ff5232179334030b73a017640da573bd32e6b48adf5146d60ee70df85cace"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q4_22.npz",
+        "sha256": "fde5b465109150fc931a9d318e1da7fd1a3f7bb7ec46a7561c7ad1e0943b29ab"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q4_22.npz",
+        "sha256": "9ec217d3accf23d56162566c946cf5aeff8f2cfb13fcf99cceba070acdb10024"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q4_22.npz",
+        "sha256": "ab07ceccc44d0f4f1b6bdd45ae948531fadd0740939eca83e82ac1ec9b20faec"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q4_22.npz",
+        "sha256": "9575bea1044690054a8c09b2fcc8d59da2f3c5a0ead26609b1cef51e823bc001"
+      }
+    },
+    "T2019_2017Q4_5": {
+      "835": {
+        "path": "early_835/T2019_2017Q4_5.npz",
+        "sha256": "c8b9256a613662f03dc911bfb14ed4192e170ae8eabd99e525ec1eaed7bca537"
+      },
+      "837": {
+        "path": "early_837/T2019_2017Q4_5.npz",
+        "sha256": "c65b2b9c80822c275c08d3e2515d544dd1e7a83cf67484bbca4be92f952d32b8"
+      },
+      "838": {
+        "path": "early_838/T2019_2017Q4_5.npz",
+        "sha256": "2160bcd5a509695e249031ec729622e26405f6b61445c694af7f32360ec61779"
+      },
+      "839": {
+        "path": "early_839/T2019_2017Q4_5.npz",
+        "sha256": "133dd393058a3ae41b6dde85226e13d05df7225840eede29f5d606637cb4942f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2017Q4_5.npz",
+        "sha256": "89f3570693c9e23bfccfdb95adaad685dfe1b1482721ed75ed8e145ac25b70d2"
+      }
+    },
+    "T2019_2018_1": {
+      "835": {
+        "path": "early_835/T2019_2018_1.npz",
+        "sha256": "1b94d522ec6c39e5606624cc0b8ea3f8f5c1e74787477bae5294de52a06600d8"
+      },
+      "837": {
+        "path": "early_837/T2019_2018_1.npz",
+        "sha256": "b997e3416cf8f0d19eddc6635ed4f22b8a5a0ddb21bea58e04f5743e3a5bb148"
+      },
+      "838": {
+        "path": "early_838/T2019_2018_1.npz",
+        "sha256": "8bee28e3f354bf1a996924ae23464f90b642e86bf4d75ad744ace18fdb12a85f"
+      },
+      "839": {
+        "path": "early_839/T2019_2018_1.npz",
+        "sha256": "1f8bf7959f4d4642d4f89d963d36bff8c703ff7e121556e1dcf5364afcfbf355"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2018_1.npz",
+        "sha256": "7040e0bf8d74187c534c46a33902633bdbf6300f2befe510f82580748c014800"
+      }
+    },
+    "T2019_2018_22": {
+      "835": {
+        "path": "early_835/T2019_2018_22.npz",
+        "sha256": "973ab8d31df13ce5798b548f691c7f85084579a4c7ef8e95f2e9643520066fe3"
+      },
+      "837": {
+        "path": "early_837/T2019_2018_22.npz",
+        "sha256": "9e65aeabdd952b4b9c1edfd22d544c810915712c5bd7f2da36f063de7c089e8c"
+      },
+      "838": {
+        "path": "early_838/T2019_2018_22.npz",
+        "sha256": "2f1c70ba84e49ff2e5ec06330031f9ffbcbd53cee9b2ee730937fec215e23d84"
+      },
+      "839": {
+        "path": "early_839/T2019_2018_22.npz",
+        "sha256": "37a99b696f2f7dfb9e81334e3b599ecbe48f7aad78652f2e1f6ea896fa780dc7"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2018_22.npz",
+        "sha256": "3d56e352c40b5b025233f96efa3715adb0d63ba044b7f4e8a0ced1cbde954998"
+      }
+    },
+    "T2019_2018_5": {
+      "835": {
+        "path": "early_835/T2019_2018_5.npz",
+        "sha256": "bd14a4863336c15f48dfd3771fc3b1fad9a82ec2f098aca764a7409425c37f3c"
+      },
+      "837": {
+        "path": "early_837/T2019_2018_5.npz",
+        "sha256": "db6cbe89e78065a3194c9b2c3f3c9bf4d4b9612a1b2932f96c0d9675828a7039"
+      },
+      "838": {
+        "path": "early_838/T2019_2018_5.npz",
+        "sha256": "d15f0616157126eafe905427a0792a70a8d2ec4c5a3e49df11a5eab0f2359eb2"
+      },
+      "839": {
+        "path": "early_839/T2019_2018_5.npz",
+        "sha256": "2d8fddfcb6a39d27a4ce7f028991cc9a674deb8c27510abc7b13ef0c3e5c70f1"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_T2019_2018_5.npz",
+        "sha256": "78543eccf9da8d6eeeb778d7c095b4d95e8b83dbd60d824934da47ba6861db19"
+      }
+    },
+    "full_2015Q1_1": {
+      "835": {
+        "path": "early_835/full_2015Q1_1.npz",
+        "sha256": "4cfe3735f787961cb34d0f6abbc6be6e167c5784de65d845859508737771386d"
+      },
+      "837": {
+        "path": "early_837/full_2015Q1_1.npz",
+        "sha256": "010337c1f8350767600113439c539e13b926416723b3ad77638825711d713d9d"
+      },
+      "838": {
+        "path": "early_838/full_2015Q1_1.npz",
+        "sha256": "dcd05feeab5d60d31e7b8cb04123a06f967f765b47b69f8204d2d7cdf2508fdc"
+      },
+      "839": {
+        "path": "early_839/full_2015Q1_1.npz",
+        "sha256": "af48f180b07ce697e8de0b3ab1b565dcc54a2090d38056fda55f00b5d7f73e68"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q1_1.npz",
+        "sha256": "d29c025c6fe018669bf9321d36a96885f7566c833efd00ddd8fc13a7fcf033c7"
+      }
+    },
+    "full_2015Q1_22": {
+      "835": {
+        "path": "early_835/full_2015Q1_22.npz",
+        "sha256": "d368ff20507767f1eff6872d06d8078f9b98c36081e4fe2a47da9aa2e895b05f"
+      },
+      "837": {
+        "path": "early_837/full_2015Q1_22.npz",
+        "sha256": "37ac5cc77897b573e2f31771ab7e78a0b24ac46d059e26d9a0659417048c7bcc"
+      },
+      "838": {
+        "path": "early_838/full_2015Q1_22.npz",
+        "sha256": "6d28519560319003f77036b078d054cd33be318312b3728438d1fae9989c2c61"
+      },
+      "839": {
+        "path": "early_839/full_2015Q1_22.npz",
+        "sha256": "7e1c00a4a2f9f1d42c94f908230290900d7d7889aa9fab86f34c1b483a0e2346"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q1_22.npz",
+        "sha256": "b6a8fa4055609df0339ba36d49304b7ea5eb38f66dffad8a3d16fb1267651114"
+      }
+    },
+    "full_2015Q1_5": {
+      "835": {
+        "path": "early_835/full_2015Q1_5.npz",
+        "sha256": "8a28887f04ac394e8a674a20612a80f0ad5b84cc859a1eccfcff96a5b128222a"
+      },
+      "837": {
+        "path": "early_837/full_2015Q1_5.npz",
+        "sha256": "a5aca7d1c4d4659b5cbcfa5586eec266c1413cc414a9fed2c0604415a9777669"
+      },
+      "838": {
+        "path": "early_838/full_2015Q1_5.npz",
+        "sha256": "b8067f2ba8e5a02a84136d76c1f9c0606068bdad6f4abb4910d8ca7958cb2c97"
+      },
+      "839": {
+        "path": "early_839/full_2015Q1_5.npz",
+        "sha256": "b417acee9b9e128699b61ed5246cad381d4334f2ff81e7456cc84f8502fbcb24"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q1_5.npz",
+        "sha256": "9a946c7658fcf925544894ed7958d926e827706771458b7b4dfd8f8c157cdf43"
+      }
+    },
+    "full_2015Q2_1": {
+      "835": {
+        "path": "early_835/full_2015Q2_1.npz",
+        "sha256": "55dc0accdc4e14127f4e21bda5714dc1f5ade38e6bd756d343b44f0f933035b3"
+      },
+      "837": {
+        "path": "early_837/full_2015Q2_1.npz",
+        "sha256": "6b009920c56b4a9a64a350cd4051d8cf6f7aaa087f4fbd3d68c936514e4527fa"
+      },
+      "838": {
+        "path": "early_838/full_2015Q2_1.npz",
+        "sha256": "44c4cdd1f52c8929378d20a496230f84608dba42b4412a377812fab2e391f03d"
+      },
+      "839": {
+        "path": "early_839/full_2015Q2_1.npz",
+        "sha256": "f7c91db16fd5ef8cc7e8a6ec6f0ed2a2e9afdf09bce332b4a2210d9d012c9c9a"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q2_1.npz",
+        "sha256": "9fb6afee4c2424c6d543f6fec2ee95535dad30878a9cf67be90589bbfe98832a"
+      }
+    },
+    "full_2015Q2_22": {
+      "835": {
+        "path": "early_835/full_2015Q2_22.npz",
+        "sha256": "72840550db0d9232ff9cdad9a0fd3f3fb14b7be2fe0ee0d161855e3d293decd6"
+      },
+      "837": {
+        "path": "early_837/full_2015Q2_22.npz",
+        "sha256": "de4ec39c75eb8080ef247847cd64f508ccc766e694bbf2a6b530f385fa8b6839"
+      },
+      "838": {
+        "path": "early_838/full_2015Q2_22.npz",
+        "sha256": "0809a00bbbe56d3d18596c04d42949b74fcc5a32ef6485a02f8b1f3599e66eab"
+      },
+      "839": {
+        "path": "early_839/full_2015Q2_22.npz",
+        "sha256": "344c034fc50914e4dd2309738183a0e6db49d44f725968e47698016c62dc3b64"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q2_22.npz",
+        "sha256": "59c00d9e44d80168eed1ccb5deaf086f69dfcef1d4918ba7c29af25cd8552f6f"
+      }
+    },
+    "full_2015Q2_5": {
+      "835": {
+        "path": "early_835/full_2015Q2_5.npz",
+        "sha256": "0e0975fda904f23fae2e46075750b3e23d723e54cac7013adc2bac7951148a6c"
+      },
+      "837": {
+        "path": "early_837/full_2015Q2_5.npz",
+        "sha256": "a7a6f79b76e23c2179941495edd423f37a2c8161b8e17890a6f4aaaff30360c1"
+      },
+      "838": {
+        "path": "early_838/full_2015Q2_5.npz",
+        "sha256": "2ad07e5c31506750b3c5af1d8474979fc4b6867c074bf2e0800190798550bcfa"
+      },
+      "839": {
+        "path": "early_839/full_2015Q2_5.npz",
+        "sha256": "1dfbc04df2bd8affc716e9550d2aac89a9e06fcf14cfb7c0b9a4cd3519aab6b0"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q2_5.npz",
+        "sha256": "b4a9f71f80b4b804fb5320049b8165de19bcbd57c78ad9cef8c84faccbcd4151"
+      }
+    },
+    "full_2015Q3_1": {
+      "835": {
+        "path": "early_835/full_2015Q3_1.npz",
+        "sha256": "72fe9a9cb6f06b5a5c0556e5eaf3d8b9362136a166a91f4e79f39034172ea3cc"
+      },
+      "837": {
+        "path": "early_837/full_2015Q3_1.npz",
+        "sha256": "1ad00e557069b06e0c6aedd8a9b29f02129472f44dfb4059f005d908a04ad6d7"
+      },
+      "838": {
+        "path": "early_838/full_2015Q3_1.npz",
+        "sha256": "646b1b818f79efa80c9d55e91b4609957b83b9acafa393438c31c9fe7ed7d954"
+      },
+      "839": {
+        "path": "early_839/full_2015Q3_1.npz",
+        "sha256": "db522b9bac14bbd3aaddea3b073ca8c59f3a96e8c1159e7b36797d9b78b4d65e"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q3_1.npz",
+        "sha256": "de3bbcabc3132cff59b19c95c227ac4bfe86978484182ea3bbd2378745b7fc0c"
+      }
+    },
+    "full_2015Q3_22": {
+      "835": {
+        "path": "early_835/full_2015Q3_22.npz",
+        "sha256": "0a09c520fa194e7551be5a8980dc86eb3b3334a7729d0b7c1158882a6701368c"
+      },
+      "837": {
+        "path": "early_837/full_2015Q3_22.npz",
+        "sha256": "ddc02fd8a66bddbb374e7c7579c9e0b1aced3316fed52fd846eb6f82b44bd552"
+      },
+      "838": {
+        "path": "early_838/full_2015Q3_22.npz",
+        "sha256": "ff8082d37c202372970db005d63761ba2657c4b2fdc3ea200855527d53686142"
+      },
+      "839": {
+        "path": "early_839/full_2015Q3_22.npz",
+        "sha256": "28ebbe5f881cb1408ad792cf7f5f994993e9654adc06e2756d3511d71e08e731"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q3_22.npz",
+        "sha256": "213bc208e7d5d408e7ba42f4ee525bf751943c8520727bdef80adb0194003c56"
+      }
+    },
+    "full_2015Q3_5": {
+      "835": {
+        "path": "early_835/full_2015Q3_5.npz",
+        "sha256": "8833316880a88f7ef4f0c807034e64f1795c5f9a56ddb64f225868a828840240"
+      },
+      "837": {
+        "path": "early_837/full_2015Q3_5.npz",
+        "sha256": "f1e6762e4e71e39d2092ce0846cc8e80bf89effbc27889c53f21edb4ffa4ccf1"
+      },
+      "838": {
+        "path": "early_838/full_2015Q3_5.npz",
+        "sha256": "98ad8129d20e1496ecd2aaf9fd4ec923420cd4539262895d4e5948141807049f"
+      },
+      "839": {
+        "path": "early_839/full_2015Q3_5.npz",
+        "sha256": "d9805d3dbd3e55926c5fe2ddaa0d9065b19fb48036c8e73253043c12a94970fd"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q3_5.npz",
+        "sha256": "9d0eef8fe9b3241c51b6c43ec3b808a85346e568674e06905a684a1770f1c306"
+      }
+    },
+    "full_2015Q4_1": {
+      "835": {
+        "path": "early_835/full_2015Q4_1.npz",
+        "sha256": "63cb6a3ed241c1dc3945ce0d180bbd4d6639174e9bef6c38f33c5e7484036bb0"
+      },
+      "837": {
+        "path": "early_837/full_2015Q4_1.npz",
+        "sha256": "3bcb96d496478e1acf383a10f01f770e57cb2852e0e0da26674b29427523e4ae"
+      },
+      "838": {
+        "path": "early_838/full_2015Q4_1.npz",
+        "sha256": "29e167398dbcfe37ad9e879a57f5785b11cb69e69c413ecf2f878584f8657cd8"
+      },
+      "839": {
+        "path": "early_839/full_2015Q4_1.npz",
+        "sha256": "eedb14279995ad9ce4f6baea7cc5f50002d2533711b5abf76d87aca5cc05890f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q4_1.npz",
+        "sha256": "9aa26a1cbcfc9b3ae61c4622f682ba60eb9b85fed5ce079ec5b2cf8c4064cc28"
+      }
+    },
+    "full_2015Q4_22": {
+      "835": {
+        "path": "early_835/full_2015Q4_22.npz",
+        "sha256": "76dde75020fd6eebf13d080a6158f271514d8615f164d6441e08f965ec498d39"
+      },
+      "837": {
+        "path": "early_837/full_2015Q4_22.npz",
+        "sha256": "57912faf1a31bd8a74b4ec751ae7f574fd831085aa0fd6f9d5dea075ccb20e59"
+      },
+      "838": {
+        "path": "early_838/full_2015Q4_22.npz",
+        "sha256": "51bcd15edd26ef5931d2b8efd5b9eb3231e8dba37d3a2bf3eb3afe18f94520b2"
+      },
+      "839": {
+        "path": "early_839/full_2015Q4_22.npz",
+        "sha256": "0202dac647a5c809b89bfa9d6f60524f8273fe70dd7566b9cbd65cd20444613f"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q4_22.npz",
+        "sha256": "163ddf1f75bd049f2815e7903a53ac133f10f069ef2b28048550d8bba4695714"
+      }
+    },
+    "full_2015Q4_5": {
+      "835": {
+        "path": "early_835/full_2015Q4_5.npz",
+        "sha256": "b5d3d6add5e8b2eae0eccb96f9c693a279101cdba20eb36cf703bc9d896bf448"
+      },
+      "837": {
+        "path": "early_837/full_2015Q4_5.npz",
+        "sha256": "31b9d9ff8b248d5b528033b608723d2a68056c111ca56f602c4ed48d7d1850aa"
+      },
+      "838": {
+        "path": "early_838/full_2015Q4_5.npz",
+        "sha256": "45f289e3a86ed3a7d8354ee2c78060017b46a87f967945ffdec8b5e0efeb3353"
+      },
+      "839": {
+        "path": "early_839/full_2015Q4_5.npz",
+        "sha256": "09a8a783d32da8fea8025f97fa125380a69f47e151557d417e8b67643e5610a5"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2015Q4_5.npz",
+        "sha256": "c7cee9403fe972bdf20d6c4d227ba22152646c26428b04ad828ceabe97d67580"
+      }
+    },
+    "full_2016_1": {
+      "835": {
+        "path": "early_835/full_2016_1.npz",
+        "sha256": "a241d735c7e9b08219f8b90b4109bf8743cd3a5bf5e04ab9dd43b4ec632658dd"
+      },
+      "837": {
+        "path": "early_837/full_2016_1.npz",
+        "sha256": "cf423a09efac96f7e5c13166a79f0ea1de9e9e707ba029206f6351eb825314e8"
+      },
+      "838": {
+        "path": "early_838/full_2016_1.npz",
+        "sha256": "757e205a35ceff70a43089b16042d75acf6d16e62935d0bed4dc15e5a1ab3fd2"
+      },
+      "839": {
+        "path": "early_839/full_2016_1.npz",
+        "sha256": "92514c3a782fa67496064e44277f9794576732bd581abdbe0ce5d6f9415b570b"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2016_1.npz",
+        "sha256": "80ac86054237953d368077f9d977e8d69047038831c2a26cf0ed29ff5b5d4886"
+      }
+    },
+    "full_2016_22": {
+      "835": {
+        "path": "early_835/full_2016_22.npz",
+        "sha256": "ae657a57860b135441c4fbde7036d9a7fa9de846196b703671cccf0fecf01bad"
+      },
+      "837": {
+        "path": "early_837/full_2016_22.npz",
+        "sha256": "a3d81c85c03e7ecf73f63584d02223e575ac0721cd5ee3a1d45c850876fa79e9"
+      },
+      "838": {
+        "path": "early_838/full_2016_22.npz",
+        "sha256": "194ba15a4b5bdc2f73aa4c5f31f51684743946b10bc6c8fd7a017d3c4f50b400"
+      },
+      "839": {
+        "path": "early_839/full_2016_22.npz",
+        "sha256": "26ee09928fc3c08c2e3a52f6631e54fc842cbb9d0855f59142421a339515f668"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2016_22.npz",
+        "sha256": "f0cf192e43ad47f7316aa2e3c7542d715d3dc6917a322bdc0141720e670327d8"
+      }
+    },
+    "full_2016_5": {
+      "835": {
+        "path": "early_835/full_2016_5.npz",
+        "sha256": "8a7b3a87dfafde154262bd4bef7db888d03de792d606c1cb136d0c8e099daafd"
+      },
+      "837": {
+        "path": "early_837/full_2016_5.npz",
+        "sha256": "0dd7ca822c317c084521997a5501f1ada367597c5ed44ef6958df2cad3231494"
+      },
+      "838": {
+        "path": "early_838/full_2016_5.npz",
+        "sha256": "bfa94a17732fdb887a53d7d4dec21adf5df4804887ddc990865ac9c0536ae3f1"
+      },
+      "839": {
+        "path": "early_839/full_2016_5.npz",
+        "sha256": "3ee6e575415da545c34393abbc1194e1e68a1d8ee1cfce9bfbdffece443add9a"
+      },
+      "legacy": {
+        "path": "early_828/evaluate_full_2016_5.npz",
+        "sha256": "1afabfa9a62ffdd9c4270cc7714c0c62a56817bedb910bf9fc60f7244bbe3474"
+      }
+    }
+  },
+  "current_Y_reads": 0,
+  "decoded_arrays": 0,
+  "final": 0,
+  "losses": 0,
+  "metadata_sha256": {
+    "r837": "e758f5244eb455a3d188eb8557cf07d383c5bddf11e2f1b3bb8e82971c8c3f3f",
+    "r838": "1222810ad0c2fadf1c63454160b1586ffbbf37ccc5b9934d37afac0093be23f9",
+    "r839": "7eb0af95ec96c157fbcf5d18194bc59abd176245968222f732ab109b87e08298",
+    "source835": "02b74ccfc2d3f8144deff027d0e0f6b1cfd7f046078f9c67607bc3c41100d341"
+  },
+  "scope": "A1_DEV_QUALITY_REFERENCE_BYTES_ONLY"
+}
