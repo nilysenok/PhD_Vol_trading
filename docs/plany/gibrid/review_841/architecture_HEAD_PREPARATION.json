@@ -1,0 +1,29 @@
+{
+  "actual_HEAD_inputs": 0,
+  "cold_A_ONLY_honest": true,
+  "current_Y_reads": 0,
+  "default_reader_closed": true,
+  "final": 0,
+  "guard_mutations": 8,
+  "method": "Independent root/trust-exact + mp55 original-coordinate minima/certificates from canonical Decimal40 binary Y/LJ, exact weights and dense penalty; raw selected warm responses only",
+  "native_civil_issue": true,
+  "passed": true,
+  "quality": 0,
+  "same_existing_HEAD_auth": true,
+  "scope": "PURE_INDEPENDENT841_HEAD_PREPARATION",
+  "source_sha256": {
+    "review_840_A1/head_verify_io.py": "ca055b8d783cc6b74a4fa593ef8f705ba6d8a44316981b219518625a45433625",
+    "review_840_A1/process_guard.py": "981a9b23464bfaf08dd844365496a64e67c057321982b341a9ab43fb7b48c599",
+    "review_841/architecture_canonical.py": "522b0caf239f6e45bc3de16784c2b79258e9cc7da38860bf31f806cd9d1ebad7",
+    "review_841/architecture_head_guard.py": "50523118890cca55c7e64cf6528b7766f93fd3488017722ffba06e6cf72be302",
+    "review_841/architecture_head_guard_pure.py": "963f6506a58fc4722f8dc8130c0054ac251540edd60d496182886188a3dfa045",
+    "review_841/architecture_head_io.py": "46200db3f0e930e6029b69e41041a90b4b14b60f166057446eb4550909bf3515",
+    "review_841/architecture_head_math.py": "19cb7fb022be62100c3785bd019f18757d09c99400304c21c25f2531dea1df8d",
+    "review_841/architecture_head_pure.py": "8076106c69b4e882eb624b303f2d846c162ca19bd21c47d2678b05871948bc69",
+    "review_841/architecture_head_verify.py": "9851885985b411bf18b9498e9d36fad745eae30b9169466dda2433d83db58b7d",
+    "review_841/architecture_input_guard.py": "56dd71802141ed68398d022d438b7fe010c699b588ffe43f7cb53e73c0525b2f",
+    "review_841/architecture_issue.py": "36b792e5ee031e25d6f30f8753375078857013394d73436d7adf115d477a4287",
+    "review_841/architecture_solver.py": "ed17c33ef1b61546ea1fa412e31fcac49390a521ac189282ad2b2993f6fb7a2d"
+  },
+  "whole54_hashes_before_decode": true
+}

@@ -1,0 +1,10 @@
+docs/plany/gibrid/review_841/architecture_head_guard.py
+docs/plany/gibrid/review_841/architecture_head_io.py
+docs/plany/gibrid/review_841/architecture_head_math.py
+docs/plany/gibrid/review_841/architecture_head_verify.py
+docs/plany/gibrid/review_841/architecture_head_pure.py
+docs/plany/gibrid/review_841/architecture_head_guard_pure.py
+docs/plany/gibrid/review_841/architecture_HEAD_PREPARATION.json
+docs/plany/gibrid/review_841/INPUT_ACTUAL_REVIEW.md
+docs/plany/gibrid/review_841/INPUT_ACTUAL_VALIDATION.json
+docs/plany/gibrid/review_841/architecture_HEAD_FILES.txt
