@@ -1,3 +1,30 @@
+## 2026-12-17 04:39 MSK · source numeric audit STOP:6 future cells
+
+Продолжать до результата. H152_P22 прежняя, счётчик226166; новых quality нет.
+Полный source collector metadata PASS НЕ равен model admission.
+
+Fullbank offline audit code/review sealed fdc46112c607a1ec..., rootgrant
+сохранён6578a9063. ACTUAL_RUN EXIT1 ещё ДО Decimal: future nonmissing.
+OriginalSTOP/логи/GRANT immutable, source_model/predictorfalse.
+Независимые metadata scans нашли ровно6 NUMBER_LIKE_STRING cells:
+VIXCLS_C13 и VXVCLS_C13, D2018-10-05/06/07, observed2018-10-08.
+SHA не совпали с prior<=D tokens; никаких численных преобразований.
+Причинаprovider UNKNOWN, holiday/alias/backfill объяснения не доказаны.
+Нельзя просто убратьguard, поменятьNA или объявитьknownfalse/fallback.
+
+Archive_source готовит отдельные bounded6same-D solo probes +extended
+endOct08 rawdiagnostic,max12HTTP/noauto retry; reserve независимыйreview
+доrootfreeze/grant. Ordinary window<=D в одиночку не доказывает asof;
+нужен separate source-semantic verdict доreplacement/admission. V2original
+PTY52648 работает,last1074accepted/306739bytes,failed0; не останавливать.
+
+Civil DEV primary exact54/216/308040 PASS,216bitwise/maxerror0; ledger
+111792requests integrityPASS. Независимый rawteacher checker97013 ещё
+работает (30/54на04:38), noSTOP. Productionpure draft предлагает условный
+DATED_DAILYBAR_REPLAY_V1, не выдуманныйactualingestion; двеcut00/issue09
+границы. Final/quality/rawproduction закрыты. Architecture теперьreview
+research840symbolic finite-spline proposal, source/HP/cardpending.
+
 ## 2026-12-17 04:36 MSK · civil DEV exact; полный source bank собран
 
 Работа продолжается до результата. H152_P22 не менялась, цели открыты,

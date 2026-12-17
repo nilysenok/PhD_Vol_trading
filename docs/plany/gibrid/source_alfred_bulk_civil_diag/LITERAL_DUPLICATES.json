@@ -1,0 +1,49 @@
+{
+  "matches": [
+    {
+      "batch_id": "VIXCLS_C13",
+      "vintage": "2018-10-05",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6",
+      "literal_prior_matching_dates": []
+    },
+    {
+      "batch_id": "VIXCLS_C13",
+      "vintage": "2018-10-06",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6",
+      "literal_prior_matching_dates": []
+    },
+    {
+      "batch_id": "VIXCLS_C13",
+      "vintage": "2018-10-07",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "d7ac70ace2929a3c0dd34c67d261384021ba19d435a6964679e5df05167e49b6",
+      "literal_prior_matching_dates": []
+    },
+    {
+      "batch_id": "VXVCLS_C13",
+      "vintage": "2018-10-05",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c",
+      "literal_prior_matching_dates": []
+    },
+    {
+      "batch_id": "VXVCLS_C13",
+      "vintage": "2018-10-06",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c",
+      "literal_prior_matching_dates": []
+    },
+    {
+      "batch_id": "VXVCLS_C13",
+      "vintage": "2018-10-07",
+      "observation_date": "2018-10-08",
+      "raw_token_sha256": "fa5e4bb126f4d5590762ecb12148d8355236c72b7326b8fafcd95ddd94bf3e2c",
+      "literal_prior_matching_dates": []
+    }
+  ],
+  "numeric_conversions": 0,
+  "historical_knowledge_inferred": false,
+  "provider_reason": "UNKNOWN"
+}
