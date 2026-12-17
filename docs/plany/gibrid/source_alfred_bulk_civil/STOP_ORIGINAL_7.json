@@ -1,0 +1,45 @@
+{
+  "status": "STOP_TRANSPORT_NO_AUTOMATIC_REENTRY",
+  "accepted_carriers": 7,
+  "derived_keys": 896,
+  "http_attempts": 10,
+  "observed_body_bytes": 648308,
+  "failed_request": "VIXCLS_C04_POST",
+  "error_type": "URLError",
+  "underlying_reason": "UNKNOWN_NOT_RECORDED_BY_ORIGINAL_COLLECTOR",
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "original_hashes": {
+    "work/RUN_INTENT.json": "68ab91f8ea7668ec12eaaaef741864eb3023134d4f2dfb66b26856b7ac237f0b",
+    "work/RUN_RESULT.json": "311b32737b15676d16d47c9f9f34551cb8108edcc4e384c0f3f573b718420c0d",
+    "work/budget.json": "e594cf702fa11479d5de41d1536912ebdce1d06777a973f314f0c2ece2ceb6ba",
+    "work/failures/VIXCLS.json": "ebff89108b294fdaae42e71fbad160a82c3bc270102bcc4026521b840f10d275",
+    "work/http_results/VIXCLS_C04_POST.json": "552165ee3f1620a8a9f531d3633be0e236a467c3b50f9ff3fa5f18eb3b6cc9ac"
+  },
+  "original_result": {
+    "carriers": 7,
+    "derived_keys": 896,
+    "http_attempts": 10,
+    "inflight_reserved": {},
+    "numeric_values_parsed": false,
+    "observed_body_bytes": 648308,
+    "orphan_policy": "NO_AUTOMATIC_REENTRY_OR_REPEAT; full remaining hold is possible-byte upper bound",
+    "predictor_admission": false,
+    "source_model_admission": false,
+    "transport_metadata_complete": false
+  },
+  "failed_result": {
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "elapsed_seconds": 0.01008391700000022,
+    "error_type": "URLError",
+    "method": "POST",
+    "path_sha256": "6b70cf4a8eeb1cbff8bad37b7d4d0eb0d22a9241620d90da6bbd937e93793058",
+    "query_field_names": [
+      "seid"
+    ],
+    "request_id": "VIXCLS_C04_POST",
+    "request_path": "/series/downloaddata",
+    "status": null
+  }
+}

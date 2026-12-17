@@ -4811,3 +4811,16 @@ overflow/underflow STOP безfloor. Nativebar<s; allcivil09×17×3 сохран
 только metadata. .claude не менять; общийagent-check124 прежних ошибок,
 новые changed/secrets PASS. Работа продолжается.
 
+
+## 2026-12-17 04:30 MSK · source finite proofs и civil continuation
+
+Primary+independent VIX/VXV finite-info certificates PASS,13/14 dates
+exactDecimal, old raw missing/absent distinction и strictFALSE сохранены.
+Evidence b04d56849/d3a68a1c9. Civil DEV static+grant0285efa32;
+PTY56090 actual DEV engineering replay, metrics/final/oracle inputsfalse.
+Civil source collector frozen8b0ed39e3,grantf00708497; original actual
+STOP после7carriers/896keys/10requests/648308bytes. URLError C04 POST,
+statusNone/body0, original reasonUNKNOWN. STOP_ORIGINAL_7.json сохраняет
+hashes безсекретов. Architecture/reserve готовят отдельное controlled
+continuation, old work/code не меняются. Full source model admissionfalse.
+H152_P22 прежняя, счётчик226166; цели пока открыты. Работа продолжается.
