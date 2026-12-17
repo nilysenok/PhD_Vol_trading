@@ -1,0 +1,44 @@
+{
+  "code_digest": "d7e1ed10ecd71c6ae7080f04f3246e24c9ad3f416848070b0b8b4505c88958f5",
+  "completed": true,
+  "config_sha256": "b68a53f318ff43ad3d1c41f470569dd2e94230420c3a77e0f5f53a1a9338cd54",
+  "current_Y_reads": 0,
+  "delivery_keys": 6,
+  "final": false,
+  "first_test_only": true,
+  "forecasts_emitted": 0,
+  "independent_ACTUALTRAIN_passed": false,
+  "independent_ACTUALTRAIN_required": true,
+  "old_fit_receipt_sha256": "005dc751711948150059b8f2424e85eff8641d9313f8be621d6beb51a8eb5ae6",
+  "quality": false,
+  "scope": "DYN842_SAME_OBJECTIVE_POST_CONVERGENCE_POLISH1",
+  "scopes": [
+    {
+      "block": "2015Q1",
+      "fit": {
+        "path": "fits/62125972ddf74680cd10856800b5ba9706d18fdf1af91b5761dc9592aa7d7e2b.json",
+        "sha256": "b898d16f7e0f9c423b15ecb2ed87c1d000fde8d267480aacc41b29e4566ba75a",
+        "status": "COMPLETED"
+      },
+      "fit_reused": false,
+      "prefix_key": "62125972ddf74680cd10856800b5ba9706d18fdf1af91b5761dc9592aa7d7e2b",
+      "reused": false,
+      "status": "READY",
+      "tag": "T2019"
+    },
+    {
+      "block": "2015Q1",
+      "fit": {
+        "path": "fits/62125972ddf74680cd10856800b5ba9706d18fdf1af91b5761dc9592aa7d7e2b.json",
+        "sha256": "b898d16f7e0f9c423b15ecb2ed87c1d000fde8d267480aacc41b29e4566ba75a",
+        "status": "COMPLETED"
+      },
+      "fit_reused": true,
+      "prefix_key": "62125972ddf74680cd10856800b5ba9706d18fdf1af91b5761dc9592aa7d7e2b",
+      "reused": true,
+      "status": "READY",
+      "tag": "full"
+    }
+  ],
+  "unique_prefixes": 1
+}
