@@ -1,0 +1,28 @@
+{
+  "code_chain_sha256": {
+    "models_v2/gl3v/gibrid/bv558.py": "5068492479b2354a07c0b67d296ce2a4bd442f61e47e435b97c8599094d5c6e4",
+    "models_v2/gl3v/gibrid/krug39_41_core.py": "3009b8172075c4dd2990d54a26f734dd6c6ce44b8b6e68604c60d6a91abc1e6b",
+    "models_v2/gl3v/gibrid/puti.py": "90f67db109fe6b4d0092df6a3037266025bd753a92067a054832886bd0784a5f",
+    "models_v2/gl3v/gibrid/screen591.py": "11a40593ac68bb2262173b709135c334dc52a7e4fad4c06e3be7159dad2d0cd5"
+  },
+  "coverage_start": "2014-06-09",
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "lineage_path": "docs/plany/gibrid/prospective_841/NATIVE_LINEAGE_IDENTITY.json",
+  "lineage_sha256": "e955d5273c6883a879b110570f361b0e072843164965578e8fd2fdd66b305938",
+  "native_payload_fields": [
+    "names",
+    "query_s"
+  ],
+  "qualified_reader_lock_path": "docs/plany/gibrid/prospective_841/SOURCE_CODE_LOCK.json",
+  "qualified_reader_lock_sha256": "38db4c989d22aedc26fbdd4f73438050f3e742712b96121196264381e58daf8f",
+  "quality_policy": "positive finite; known positive IRAO2015-01-20 skipped without KEY removal; new bad mark STOP",
+  "root_read_allowed": false,
+  "source_file_sha256": "95321bce688416eea91da83525a3694a168911108e29785bf07f542489abc66e",
+  "source_metadata": "docs/plany/gibrid/g006/parts/a558/sources.csv",
+  "source_metadata_sha256": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
+  "source_model_admission": false,
+  "source_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet"
+}

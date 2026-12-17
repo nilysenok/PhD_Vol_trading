@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "summaries": 3,
+  "per_name_rows": 51,
+  "counter_increment_this_replay": 0,
+  "candidate_procedures": 0,
+  "source_archive_reads": 0,
+  "result": [
+    {
+      "h": 1,
+      "n": 4301,
+      "m17_qlike": 0.3340048799567432,
+      "pooled_rmse": 0.0012467716627206184,
+      "pooled_mae": 0.0002528609312123856,
+      "overall_oracle_gain": 0.0016564606174993971,
+      "origin_oracle_gain": 0.1788994995507762,
+      "name_oracle_gain": 0.005132188194080038
+    },
+    {
+      "h": 5,
+      "n": 4233,
+      "m17_qlike": 0.4468926316877416,
+      "pooled_rmse": 0.0013070754377433014,
+      "pooled_mae": 0.00030820008011518175,
+      "overall_oracle_gain": 0.00033179446702657003,
+      "origin_oracle_gain": 0.259021032900225,
+      "name_oracle_gain": 0.016418622161155597
+    },
+    {
+      "h": 22,
+      "n": 3944,
+      "m17_qlike": 0.39845839966130414,
+      "pooled_rmse": 0.0013151166037314067,
+      "pooled_mae": 0.0002897389364559929,
+      "overall_oracle_gain": 0.0008386414547860363,
+      "origin_oracle_gain": 0.18557975889297385,
+      "name_oracle_gain": 0.019743456350242976
+    }
+  ],
+  "input_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/individualization_20261217/h152_dev2018_values/IDENTITY.json": "a5ec35d74a9ed09eba603502a1a1a33c0439a89bd674f0ef73fa1876020c38e4",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/individualization_20261217/h152_dev2018_values/H152_full_2018_h1.csv": "28db008fe7b11a4c77d57e67c3a39effcbf78b5b8673f3ec70a8b3b03ea30966",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/individualization_20261217/h152_dev2018_values/H152_full_2018_h5.csv": "754fea66313164afb1de3b8b858adceac11395e4317df72b704f26ffe4eaf786",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/individualization_20261217/h152_dev2018_values/H152_full_2018_h22.csv": "1c40110456735aa4958fd8dccca0c5bc0926e7d4a9b531b3e3c6426e223d232f",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/research_strategy_20261217/dev_oracle_budget/summary.csv": "297eefc4e4d3f104083e08485f315d6fdb00a0e6b9dd900f960a5fd736d9d42c"
+  },
+  "output_sha256": {
+    "RUN_INTENT.json": "82141716e8653eed0cd59cd91d018815c8232ca067dffef22165b4489c1bab61",
+    "EXPOSURE.jsonl": "1025c20cd4ba69b217f35763b69d11acbab0b0ae320463394e5508a48bdcb25d",
+    "summary.csv": "2fbebadf6925734d6a38e0dbeaf495c5cb8d845c03fe1a6df6abf05c2ef27a8f",
+    "per51.csv": "bf6e399a199924aece7b2420c3a4216b0f68c18b688a1a0f48f68f2553ee2a53",
+    "RECEIPT.json": "dc931b2cf85e265061d7c3744dfa5e7a2918f9e956861e7e70adced819788d43"
+  },
+  "scope": "DESCRIPTIVE_CURRENT_ARCHIVE_FULL2018_NOT_TVALIDATION_NOT09_NO_SELECTION"
+}

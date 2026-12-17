@@ -156,3 +156,9 @@ Fake full-flow PASS: defaultdeny, все5 SHA до numerical CSV parsing, exposu
 Actual values/metrics reviewer не читал. CURRENT archive full2018 не T2019-validation/09MSK; historical accepted signature не подтверждена. Нельзя выбирать A hyperparameters/families по этому full-result; formal admission/progress false.
 Учёт: 3 новых descriptive baseline evaluations, candidate procedures0, counter228542→228545 только через receipt; старые841 receipts неизменны. Готово для root commit/одного actual run, не нового source/fit purpose.
 Проверенные SHA256: h152_descriptive_math.py=064eeafc3c22d33a26eb5b2a7a5e5f6623e6c4f1dc633ee17fe54f2a6e954352; h152_descriptive2018.py=62c9ef3e8b3497cad370b0211c4cbc608e78c35fe82bad41f29084a6edaceb7c; h152_descriptive_toy.py=1fa7360b7d05baaccb01a7f8a83587f3a54b9ec238c941e7a71e5e05e9e0cdc0; H152_DESCRIPTIVE_PLAN.md=3e61b597a059aa62f12ff3228d8586935ccf49021d83f54aafd0b9406a14d403.
+
+## Independent actual descriptive ACK
+
+После freeze `255c5f403` root однократно выполнил мой `h152_descriptive_independent.py --actual-root-authorized`: EXIT0/PASS3 summary/51 per-name/oracles/receipt+counter; STOP/retry не было. Proof: `H152_DESCRIPTIVE_INDEPENDENT.json`. Повторных actual reads reviewer не делал; replay increment0, новых predictive procedures0.
+На этом current-archive2018 H152 QLIKE ниже опубликованной LJ на h1/h22 и выше на h5; это не2019, не formal T-validation и не общий09 benchmark. Historical accepted byte signature и availability09 не установлены; нельзя выбирать гиперпараметры/семейства A по этому full2018 сравнению.
+Annual name-constant и dynamic-origin oracle имеют разную гибкость и видят будущие исходы. Даже небольшой первый резерв не ограничивает весь динамический личный сигнал; больший второй не доказывает предсказуемость общего уровня или causal pooling benefit. Эти резервы несуммируемы и не задают достижимый выигрыш закрытого периода.
