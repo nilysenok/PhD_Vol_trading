@@ -1,0 +1,50 @@
+{
+  "actual_fit": 0,
+  "actual_inputs": 0,
+  "exact_fraction_updates": true,
+  "inactive_common_mask": true,
+  "native3KGE": true,
+  "original_dense_minima": [
+    {
+      "free": 32,
+      "roughness_scale": 0.0,
+      "true_gradient": 3.930872327388e-31
+    },
+    {
+      "free": 47,
+      "roughness_scale": 1.0,
+      "true_gradient": 3.835311420067993e-31
+    },
+    {
+      "free": 48,
+      "roughness_scale": 1.0,
+      "true_gradient": 6.633719197683714e-31
+    },
+    {
+      "free": 56,
+      "roughness_scale": 0.0,
+      "true_gradient": 6.085137831312142e-31
+    },
+    {
+      "free": 71,
+      "roughness_scale": 1.0,
+      "true_gradient": 5.935662573846727e-31
+    },
+    {
+      "free": 72,
+      "roughness_scale": 1.0,
+      "true_gradient": 6.4981250897074585e-31
+    },
+    {
+      "free": 72,
+      "roughness_scale": 10000.0,
+      "true_gradient": 2.406814574279818e-38
+    }
+  ],
+  "passed": true,
+  "quality": 0,
+  "sameorigin_point_targets": true,
+  "scope": "PURE_INDEPENDENT_841_NATIVE_DENSE_FRAMEWORK",
+  "source_reads": 0,
+  "unionD_fixed17": true
+}

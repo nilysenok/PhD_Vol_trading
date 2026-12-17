@@ -1,0 +1,8 @@
+docs/plany/gibrid/review_841/reserve_FIRST_SYNTHETIC_STOP.md
+docs/plany/gibrid/review_841/reserve_FRAMEWORK_REVIEW.md
+docs/plany/gibrid/review_841/reserve_PURE_FRAMEWORK.json
+docs/plany/gibrid/review_841/reserve_basis.py
+docs/plany/gibrid/review_841/reserve_check.py
+docs/plany/gibrid/review_841/reserve_geometry.py
+docs/plany/gibrid/review_841/reserve_objective.py
+docs/plany/gibrid/review_841/reserve_synthetic.py

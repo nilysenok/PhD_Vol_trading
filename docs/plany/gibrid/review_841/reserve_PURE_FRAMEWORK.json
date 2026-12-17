@@ -1,0 +1,37 @@
+{
+  "final_admission": false,
+  "framework_sha256": {
+    "reserve_basis.py": "ebad2474422adfa28524f57206cf9b3eb6569dd5d0d0379ad9d174f63ce999af",
+    "reserve_check.py": "23e45cc95a502cf3753a28567f28ef57b8c02442d4cced54ab979b77a725ac35",
+    "reserve_geometry.py": "2a6419d14f51ae2751e938170874f7fc5154d3ecd44462ca1e2922cb46b0476d",
+    "reserve_objective.py": "3bd00a14f3f23b45d549e98fb5545bfce3ab246b94194e63d5ea6810594c96d9",
+    "reserve_synthetic.py": "2cd3aef6891a69b46a49ab6fdeab449bbd4c9d4a48ad97a0f93e0c8201141d58"
+  },
+  "historical_source_reads": 0,
+  "model_inputs": 0,
+  "optimizers": 0,
+  "passed": true,
+  "predictor_admission": false,
+  "pure_only": true,
+  "reference_framework": true,
+  "source_model_admission": false,
+  "specification_sha256": {
+    "DEEP_PLAN.md": "d55f1acd277b596bb043c5765aedf9e0442e9c0809d1d531e8779bb69b1fd203",
+    "GATES.md": "83ef5ef91b2cd71598e0e9b67c89acb315b807ce829a804fc50564f1a704d728",
+    "HEAD.md": "160575393192a5975ed9d0143210aaec98038ed30b6eed489c24cfd5434b81c4",
+    "MATH_DRAFT.md": "f174b37bf1c302c12ad036aeb70d622e1c748f64b5d439391a7a560b1ab9991d"
+  },
+  "synthetic": {
+    "analytic_quadrature_agree": true,
+    "exact_ratio_context_invariant": true,
+    "full_augmented_rank": true,
+    "historical_reads": 0,
+    "inactive_private_no_nan_multiply": true,
+    "nested_common_objectives": true,
+    "optimizers": 0,
+    "original_dense_gradients_checked": 30,
+    "passed": true,
+    "synthetic_only": true,
+    "transformed_only_certificate_rejected": true
+  }
+}
