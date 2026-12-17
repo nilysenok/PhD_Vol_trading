@@ -1,0 +1,14 @@
+{
+  "active_names": 9,
+  "code_sha256": {
+    "reserve_input_reference.py": "3ae564789a040e9cba05b34f3a548223112160d3a70223fb60faeedb5ea563ce",
+    "reserve_input_reference_geometry.py": "a5dfa6ff695c351b200a7913a967cfccc82c82edc679216a7e772f204c67417b",
+    "reserve_input_reference_pure.py": "ea422018413e34048d7a5f272f2d485e766d8348712c3bcb65992d03e4bc29be"
+  },
+  "historical_reads": 0,
+  "maximum_spec_difference": 8.881784197001252e-15,
+  "optimizers": 0,
+  "passed": true,
+  "pure_only": true,
+  "reference_schema_matches": true
+}

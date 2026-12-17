@@ -18,7 +18,9 @@ def require(ok, reason):
 def gates_ok(gates):
     expected = {(tag, h) for tag in ('full', 'T2019') for h in (1, 5, 22)}
     return (len(gates) == 6 and {(r['branch'], r['h']) for r in gates} == expected
-            and all(r['passed'] is True and r['outer'] is True and
+            and all(type(r['h']) is int and type(r['quarters']) is int and type(r['total']) is int
+                    and 0 <= r['quarters'] <= r['total'] and
+                    r['passed'] is True and r['outer'] is True and
                     r['total'] == (4 if r['branch'] == 'full' else 12) and
                     4*r['quarters'] >= 3*r['total'] for r in gates))
 

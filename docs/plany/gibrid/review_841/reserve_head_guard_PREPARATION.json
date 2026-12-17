@@ -1,0 +1,43 @@
+{
+  "actual_HEAD_fit_authorized": false,
+  "actual_current_Y_allowed": false,
+  "actual_input_arrays": 0,
+  "actual_labels": 0,
+  "actual_minimizer_certificate": false,
+  "caller_implementation_review_separate": true,
+  "component": "OPTIONS841_HEAD_METADATA_AUTHORITY_ONLY",
+  "final_admission": false,
+  "passed": true,
+  "preparation_only": true,
+  "primary_guard_sha256": "8bdfa91360b061e6deb92fa64a63a5dea5d3573be0a465b5ad4808533ec84a48",
+  "quality_allowed": false,
+  "reference_sha256": {
+    "reserve_head_guard_DEFAULT_AUTH.json": "150dcd52d30b41cfe739e81dc6704683742172a0a9a39a17cc6ceaeacd71c52c",
+    "reserve_head_guard_check.py": "fca8a3acd4bc07b3a868f742bd45b1056190af768622412fb12ed1408ae660bb",
+    "reserve_head_guard_default.py": "95e9a01775bc27cb4ee5e4d848a982e90623e76a9d0c879cb41e9d36883cbfc3",
+    "reserve_head_guard_mutations.py": "9a1ab9cbbb9965871f80b54c5695ccf80dad9ecd5b0feb40a652c1d5ecfc0c23"
+  },
+  "tests": {
+    "default": {
+      "actual_arrays": 0,
+      "actual_labels": 0,
+      "before_input_numerical_source_imports": true,
+      "fresh_interpreter": true,
+      "passed": true
+    },
+    "mutations": {
+      "actual_arrays": 0,
+      "actual_labels": 0,
+      "exact54": true,
+      "gate_order_invariant": true,
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "negative_mutations": 55,
+      "passed": true,
+      "past_selected_Y_only": true
+    }
+  }
+}
