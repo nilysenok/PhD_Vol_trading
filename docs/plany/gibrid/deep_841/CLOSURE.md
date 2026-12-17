@@ -1,7 +1,9 @@
-# Предлагаемое закрытие К844 / круга841 для root
+# Закрытие К844 / круга841, принято root
 
 Статус: **закрыт, кандидат S841 не допущен на DEV:0/6**.
-Обновление общей карточки/registry выполняет root; здесь только предложение.
+Root подтвердил закрытие после независимых QUALITY/DEEP checks. Исходная
+карточка K844 сохранена неизменной в frozen input/IO lineage; статус записан
+здесь и в MECHANISMS. Новые знания добавлены без изменения старых протоколов.
 
 - Engineering/source/input: conditional canonical VIX/VIX3M DEV2014–18;
   exact54, global potential6/6, original Decimal40 minima и actual support6/6

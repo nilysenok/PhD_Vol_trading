@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "keys": 6,
+  "processes": 18,
+  "views": 2,
+  "daily_rows": 63840,
+  "summary_rows": 252,
+  "all_alarms_zero": true,
+  "asof_receipt_strict": true,
+  "terminal_stale_preserved": true,
+  "no_best_start_selection": true,
+  "original_M17_totals": true,
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "new_thresholds": 0,
+  "p_values": 0,
+  "final_reads": 0,
+  "input_pins": {
+    "early_834/cohorts.csv": "1c321c1d04938d2fcd9bb50df5f89faa3df1fd4738f08f5a44b9fd0e3073c038",
+    "early_834/statistics.csv": "e09b9b0247be401358712f713fde3541c7acbb0e4710967434409e021dc0a96e",
+    "deep_841/diagnostics/DEEP_RECEIPT.json": "d40f5228a179e29f9b548f1490a4a9b9cc6c94aef65c613cd525dc29d5a12d91",
+    "research_strategy_20261217/receipt834_output/RECEIPT.json": "e6990e1b95b4d60aab48bd5822cf282a95f45a585c839c58dbdc2b3176364838"
+  }
+}

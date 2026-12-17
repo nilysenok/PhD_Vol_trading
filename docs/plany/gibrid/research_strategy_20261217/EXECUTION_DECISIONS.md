@@ -31,7 +31,7 @@ JOINT, HMM, decomposition, feedback и conditional-error предшествен�
 самостоятельной задачей. Для новых диагностик — существующие квалифицированные
 данные, короткий фиксированный план, независимая математика и один проход.
 
-## Два ближайших различающих расчёта
+## Два завершённых различающих расчёта
 
 1. DEV oracle budget: шесть существующих outer841 packets, originalM17,
    baselineLJ/A/L/S/K. Идеальные постоянные масштабы по issue и имени,
@@ -47,6 +47,15 @@ JOINT, HMM, decomposition, feedback и conditional-error предшествен�
    источнику18:00 без доказательства. Отсутствие alarms опровергает полезность именно
    этого правила в проверенной задаче, не возможность любого раннего сигнала.
 
+Оба прохода завершены без STOP. Budget independently PASS6/30/15160groups,
+receipt834 independently PASS18×2/63840daily/252summary. В2018/h22 LJ
+constant global oracle0.002669, annualname0.008955, origin0.186917. Последний
+имеет около250 будущих коэффициентов против17 annualname: это разные классы
+гибкости, не доказанное преимущество common information. 834alarm0 при
+h22/start2018 valid-state coverage около0.90086; unusable terminal state
+не считается отрицательным operational evidence. Подробности и точные hashes
+в BUDGET_ANALYSIS.md и RECEIPT834_ANALYSIS.md. Модель/счётчик не изменились.
+
 ## Следующее архитектурное решение
 
 A — кандидат на предметную разработку одного совместного process likelihood
@@ -55,7 +64,14 @@ A — кандидат на предметную разработку одног
 noise отделён от state innovations; прогнозируется E[RV], не exp(E[logRV]);
 неизвестный текущий personal key и h-clock интегрируются причинно. Контроль
 должен быть буквальным nested diagonal law, не моделью с другими лагами.
-До этого не создавать новый большой pipeline или численную карточку.
+Точный A_DESIGN.md теперь задаёт один working lognormal18-state процесс.
+λ=0 при том же full R проверяет дополнительный persistent factor, сохраняя
+cross-name denoising; это узкий контраст, а не отсутствие любого sharing.
+До карточки остаются zero/quality law, finite ML/canonical boundaries,
+условные partial-receipt updates, clock/feed-initialization domain и честный
+lognormal mean misspecification falsifier. Ни oracle, ни новизна likelihood
+не гарантируют достижение цели. До закрытия этих вопросов не создавать
+новый большой pipeline или численную карточку.
 
 B/C/F остаются равноправными содержательными альтернативами с собственными
 фальсификаторами; D/E без новой информации рискуют повторить старую калибровку.
