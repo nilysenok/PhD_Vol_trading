@@ -1,0 +1,3 @@
+docs/plany/gibrid/review_841/head_validation.json
+docs/plany/gibrid/review_841/HEAD_ACTUAL_REVIEW.md
+docs/plany/gibrid/review_841/architecture_HEAD_RESULT_FILES.txt
