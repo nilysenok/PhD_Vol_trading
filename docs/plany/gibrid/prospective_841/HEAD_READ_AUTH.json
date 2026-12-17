@@ -1,18 +1,21 @@
 {
-  "scope": "OPTIONS841_HEAD_DEV_ONLY",
-  "read_allowed": false,
-  "head_fit_allowed": false,
-  "past_selected_Y_allowed": false,
-  "current_Y_allowed": false,
-  "quality_allowed": false,
-  "significance_allowed": false,
-  "final_allowed": false,
-  "test2019_allowed": false,
   "OOS_allowed": false,
   "closed_retrain_allowed": false,
-  "endpoints": ["2016-12-31", "2018-12-31"],
-  "head_caller_code_lock_sha256": null,
+  "current_Y_allowed": false,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "final_allowed": false,
+  "head_caller_code_lock_sha256": "3ed32f431fd0d9bbf037a6bdc4f5aab08b924e6f3a197dbfea319bec4cfd44a8",
+  "head_fit_allowed": true,
+  "independent_actual_review": "docs/plany/gibrid/review_841/HEAD_ACTUAL_SOURCE_REVIEW.json",
   "input_independent_review": "docs/plany/gibrid/review_841/INPUT_ACTUAL_VALIDATION.json",
-  "input_independent_review_sha256": null,
-  "independent_actual_review": null
+  "input_independent_review_sha256": "b7a734113831f348d17f2b295f399c32410d7aa1bf699543ef74989960780efc",
+  "past_selected_Y_allowed": true,
+  "quality_allowed": false,
+  "read_allowed": true,
+  "scope": "OPTIONS841_HEAD_DEV_ONLY",
+  "significance_allowed": false,
+  "test2019_allowed": false
 }

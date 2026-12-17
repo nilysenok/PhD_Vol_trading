@@ -1,0 +1,50 @@
+{
+  "OOS_allowed": false,
+  "actual_841_response_reads_by_reviewer": 0,
+  "actual_841_source_or_input_array_reads_by_reviewer_for_this_signature": 0,
+  "actual_HEAD_run_by_reviewer": false,
+  "actual_ingestion_or_first_print_claim": false,
+  "closed_retrain_allowed": false,
+  "current_Y_allowed": false,
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "final_allowed": false,
+  "frozen_preparation_commit": "3e489072034225e5e2f75dfbd7e8152d36f7c870",
+  "global_potential_gates_verified": 6,
+  "head_auth_sha256": "e896170b0b622bd22d972dac3943cfe8f11dcbbc5f856ed162026c757127dbc6",
+  "head_caller_code_lock_sha256": "3ed32f431fd0d9bbf037a6bdc4f5aab08b924e6f3a197dbfea319bec4cfd44a8",
+  "head_fit_allowed": true,
+  "independently_verified_input_packets": 54,
+  "input_code_lock_sha256": "38db4c989d22aedc26fbdd4f73438050f3e742712b96121196264381e58daf8f",
+  "input_independent_review_sha256": "b7a734113831f348d17f2b295f399c32410d7aa1bf699543ef74989960780efc",
+  "input_manifest_sha256": "cd5fc38e75adb6c63fbd64fd6843a0c7f963838eda52b8c2143865b10d8c30e0",
+  "lineage_identity_sha256": "e955d5273c6883a879b110570f361b0e072843164965578e8fd2fdd66b305938",
+  "no_Float64_quotient_before_original_Decimal_core": true,
+  "numerical_freeze_sha256": "c382c6d75b61e915da510e9fd4b3fbfd445dd7d800ac1349573a29e005f1f8ad",
+  "passed": true,
+  "past_selected_Y_allowed": true,
+  "policies": [
+    "COLD_LJ_NO_RESPONSES",
+    "A_ONLY_ONLY_A_CERTIFIED",
+    "FULL_A_L_S_AND_SAME_S_K"
+  ],
+  "quality_allowed": false,
+  "read_allowed": true,
+  "reason": "Root HEAD-only authorization bound to committed caller/core/guard static proofs and independently certified54 input packets/all6 potential gates; current labels/losses/quality/final stay closed. Only committed proof artifacts are used; optional untracked reserve_MATH_PARITY_PREPARATION is not a signature dependency.",
+  "scope": "OPTIONS841_HEAD_DEV_ONLY",
+  "selected_response": "Exact Y_h and immutable native L_J_h; warm quarter only, s<v1<v5<v22<cut, v22<=native end<cut, mask19",
+  "significance_allowed": false,
+  "source_API_grant_sha256": "fac72caf33c187936df432e6ec905266d0b84b0ae3db8dd04b3a1d946a87786a",
+  "source_model_or_final_qualification": false,
+  "stage": "MATURE_SELECTED_WARM_HEAD_FIT_ISSUE_SUPPORT_ONLY",
+  "static_proofs_sha256": {
+    "docs/plany/gibrid/review_841/REVIEW_HEAD_REPORT.md": "381a08621a78361d451bfc795e01764b779605f3548b4590a2d5f447797ca0df",
+    "docs/plany/gibrid/review_841/REVIEW_HEAD_VALIDATION.json": "154dfad0e3fb22a620b891d1f2ccf84d52986a94d52da72328fbc14259a5a310",
+    "docs/plany/gibrid/review_841/architecture_primary_validation.json": "56a549a57fb01fb01d300e1f47877df328a8f96bb7374f9ecab152c3565eeced",
+    "docs/plany/gibrid/review_841/reserve_head_guard_PREPARATION.json": "3d8117dbc8ee12039098663607e2b6d45273eb4b2380604b8f1ae5f5fbe77baf",
+    "models_v2/gl3v/gibrid/options_head_primary841.json": "b4490f3cc35c2708539d04c38056faa676994e79a3d853e451cad4da3ea0568a"
+  },
+  "test2019_allowed": false
+}
