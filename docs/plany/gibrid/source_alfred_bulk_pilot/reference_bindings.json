@@ -1,0 +1,27 @@
+{
+  "metadata_only": true,
+  "numeric_values_read": false,
+  "references": [
+    {
+      "body": "docs/plany/gibrid/source_alfred_vix_dense/work/bodies/VIXCLS_2014-06-07.csv",
+      "body_sha256": "cdd8265fa42e20d34ab483f3f3e7b2daa3dd43de81ac5528bba603765a01f8a2",
+      "observation_end": "2014-06-07",
+      "observation_start": "2014-05-17",
+      "series": "VIXCLS",
+      "source_metadata": "docs/plany/gibrid/source_alfred_vix_dense/work/results/VIXCLS_2014-06-07.json",
+      "source_metadata_sha256": "a51da6b7f6111c8768a1e17768e13322bdb9bc24b87726883a625e95f9b6a8cb",
+      "vintage": "2014-06-07"
+    },
+    {
+      "body": "docs/plany/gibrid/source_alfred_vix_dense/work/bodies/VIXCLS_2018-01-03.csv",
+      "body_sha256": "2265eaf2447c83b3cf569d64278edb41bf292045d003646280308096e8a03d81",
+      "observation_end": "2018-01-03",
+      "observation_start": "2017-12-13",
+      "series": "VIXCLS",
+      "source_metadata": "docs/plany/gibrid/source_alfred_vix_dense/work/results/VIXCLS_2018-01-03.json",
+      "source_metadata_sha256": "ef3300e7aba70ba67bb66819f88bf6550f16ee95f49402c1d1fd5bb80fe00bf5",
+      "vintage": "2018-01-03"
+    }
+  ],
+  "source_model_admission": false
+}

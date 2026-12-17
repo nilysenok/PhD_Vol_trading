@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "preparation_only": true,
+  "network_calls": 0,
+  "network_collection_authorized": false,
+  "numeric_values_parsed": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "anonymous_POST_transport_verified": false,
+  "form": {
+    "passed": true,
+    "saved_form_sha256": "3afa139ac1feb16d3886cf9adf67ae90885c7524c884d41e8e10959ac28ca75b",
+    "form_bytes": 347459,
+    "exact_public_POST_form": true,
+    "API_or_token_fields": false,
+    "default_selected_options": 0,
+    "allowed_field_names": [
+      "form[download_data]",
+      "form[entered_vintage_dates]",
+      "form[file_format]",
+      "form[file_type]",
+      "form[obs_end_date]",
+      "form[obs_start_date]",
+      "form[selected_vintage_dates][]",
+      "form[units]"
+    ],
+    "HTTP_requests": 0,
+    "form_submitted": false
+  },
+  "pure": {
+    "passed": true,
+    "default_selection_cleared": true,
+    "UI_not_API_payload": true,
+    "unexpected_form_fields_denied": true,
+    "header_only_tail_opaque": true,
+    "extra_current_vintage_denied": true,
+    "unsafe_zip_denied": true,
+    "compressed_member_caps": true,
+    "max3_request_flow": true,
+    "no_external_or_repeated_redirect": true,
+    "HTTP_requests": 0,
+    "numeric_values_parsed": false
+  },
+  "transport": {
+    "passed": true,
+    "mocked_requests": 6,
+    "partial_preserved": true,
+    "response_closed": true,
+    "no_false_EOF": true,
+    "sentinel_counted": true,
+    "public_cookie_token_redacted": true,
+    "HTTP_requests": 0
+  },
+  "guards": {
+    "passed": true,
+    "sealed_path_mutations": 7,
+    "review_mutations": 3,
+    "no_root_flag_denied_before_transport": true,
+    "positive_case_metadata_only": true
+  },
+  "references": {
+    "passed": true,
+    "single_csv_refs": 2,
+    "body_metadata_hashes": true,
+    "CSV_rows_parsed": false
+  },
+  "maximum_HTTP_requests": 3,
+  "maximum_observed_body_bytes": 1028387,
+  "old_V2_budget_unchanged": true,
+  "root_explicit_entry_required": true,
+  "primary_sha256": {
+    "PLAN.md": "d64ea0ee891df746be78a1aedb5b4417e96e58df0d9bd192e6a9ece3ba29fcf6",
+    "contract.py": "199aafec610d2df45cd98c9dcc749758b9f50b6a635ee5bfa2599ad64681cdbe",
+    "transport.py": "7185ed27334473f507efc73f9cdd121e3f01b5843a5888a17b9c4631077f448f",
+    "driver.py": "09df4b047c15a50c1ca4fd9caf1485ba5b695d1d349f09d8652008269dfdb37e",
+    "synthetic.py": "53cb75ff642191f3845cadb1660efc6da42e6fa3a64fbe089c51db39be536be7",
+    "reference_bindings.json": "3ee1bcd691c0649fb37eb82bdab3a0c9d1296c9de216308deec7ecb94f191982"
+  }
+}

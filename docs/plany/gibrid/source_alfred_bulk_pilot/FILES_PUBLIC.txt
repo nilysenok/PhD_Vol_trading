@@ -1,0 +1,8 @@
+docs/plany/gibrid/source_alfred_bulk_pilot/.gitignore
+docs/plany/gibrid/source_alfred_bulk_pilot/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_pilot/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_pilot/contract.py
+docs/plany/gibrid/source_alfred_bulk_pilot/transport.py
+docs/plany/gibrid/source_alfred_bulk_pilot/driver.py
+docs/plany/gibrid/source_alfred_bulk_pilot/synthetic.py
+docs/plany/gibrid/source_alfred_bulk_pilot/reference_bindings.json
