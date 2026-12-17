@@ -1,0 +1,12 @@
+docs/plany/gibrid/review_840_A1_quality/DEFAULT_QUALITY_READ_AUTH.json
+docs/plany/gibrid/review_840_A1_quality/FIRST_SYNTHETIC_STOP.md
+docs/plany/gibrid/review_840_A1_quality/PREPARATION.json
+docs/plany/gibrid/review_840_A1_quality/REVIEW.md
+docs/plany/gibrid/review_840_A1_quality/attempt.py
+docs/plany/gibrid/review_840_A1_quality/check.py
+docs/plany/gibrid/review_840_A1_quality/default_gate.py
+docs/plany/gibrid/review_840_A1_quality/guard.py
+docs/plany/gibrid/review_840_A1_quality/loader.py
+docs/plany/gibrid/review_840_A1_quality/parity.py
+docs/plany/gibrid/review_840_A1_quality/reference.py
+docs/plany/gibrid/review_840_A1_quality/synthetic.py

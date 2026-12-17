@@ -1,0 +1,79 @@
+{
+  "actual_currentY_reads": 0,
+  "actual_quality_evaluations": 0,
+  "actual_reference_array_reads": 0,
+  "base_head_lock_sha256": "728b257d2f6b5ee18c29223f3eb37c047143c4ac81f09686a2bceb997f07d420",
+  "base_process_lock_sha256": "d7d2fcb1aea26fe355441c1c3268bc2142e6bce6105c25199ce6ca8179cad50d",
+  "final": false,
+  "head_fit": false,
+  "network_calls": 0,
+  "passed": true,
+  "preparation_only": true,
+  "primary_files": {
+    "docs/plany/gibrid/prospective_840_A1/QUALITY_CALLER_PLAN.md": "341b144d727a6930c0a48a59cd4ef75314fa018980373213de5b4e68ac6c7e20",
+    "docs/plany/gibrid/prospective_840_A1/quality_guard_synthetic.py": "9328380f6dbebebeba5e07a2eb0b5ed366980bae4f897c3822b2af85b4def57b",
+    "docs/plany/gibrid/prospective_840_A1/quality_synthetic.py": "1013fbfe93dbdcb45883d4a43b0e24ba9d761268a0186a903f130a79ae9d5677",
+    "models_v2/gl3v/gibrid/a1_evaluate840.py": "4d97a67419c1f6a48cf73d3cd152056e4d9a2f30b3fa4083a15a9da928d76135",
+    "models_v2/gl3v/gibrid/a1_quality_guard840.py": "637cb25c0390685014e2194820dd19be4db7961921a9c9e6f3394676abe7463f",
+    "models_v2/gl3v/gibrid/a1_quality_io840.py": "082cb50df31cdc513d984915926698f466dd01ebff3a0a44a6a9ed482b09cd33",
+    "models_v2/gl3v/gibrid/a1_quality_math840.py": "034f7c933f56500675c303cdae8885c103e279ca3f1152b020e70796c9b7910b",
+    "models_v2/gl3v/gibrid/a1_quality_refs840.py": "ab66df332181abeb56bd14a6a13436f6c06302479c1da8566da085068fc4cde5"
+  },
+  "quality": false,
+  "quality_caller_code_lock_sha256": "5e16574f3235d58177eac97763f38b6bd91890aec3040c86ec4254eb419f17c6",
+  "read_allowed": false,
+  "scope": "A1_DEV_QUALITY_ONLY",
+  "significance": false,
+  "static_review_does_not_authorize_actual_release": true,
+  "tests": {
+    "attempt": {
+      "actual_currentY_reads": 0,
+      "actual_reference_reads": 0,
+      "intent_and_exposure_precede_score": true,
+      "nonempty_parent_preserved": true,
+      "partial_attempt_immutable": true,
+      "passed": true
+    },
+    "default_gate": {
+      "currentY_reads": 0,
+      "denied_before_numpy_pandas_source": true,
+      "fresh_interpreter": true,
+      "passed": true,
+      "reference_artifact_reads": 0
+    },
+    "guard": {
+      "currentY_reads": 0,
+      "negative_bindings": 27,
+      "passed": true,
+      "reference_artifact_reads": 0,
+      "synthetic_metadata_only": true
+    },
+    "loader": {
+      "currentY_reads": 0,
+      "identity_mutations": 21,
+      "np_load_replaced": true,
+      "passed": true,
+      "reference_artifact_reads": 0,
+      "synthetic_horizons": 3
+    },
+    "parity": {
+      "currentY_reads": 0,
+      "decisions": 6,
+      "metric_rules": 20,
+      "passed": true,
+      "reference_artifact_reads": 0,
+      "synthetic_only": true
+    },
+    "synthetic": {
+      "actual_source_label_ref_reads": 0,
+      "competitors": 18,
+      "contribution_identity": true,
+      "fixed17_macro_metrics": true,
+      "passed": true,
+      "quarter_3of4_9of12": true,
+      "rules": 20,
+      "strict_threshold_and_common_nine": true,
+      "unequal_denominators": true
+    }
+  }
+}
