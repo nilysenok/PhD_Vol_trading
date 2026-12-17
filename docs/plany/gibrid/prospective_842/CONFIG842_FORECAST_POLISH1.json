@@ -3,7 +3,7 @@
   "card_sha256": "92c3d26e6473294756e152008d3a1535cfe61979a1cd2513c75dfce4d11759f9",
   "final_admission": false,
   "fit_root": "docs/plany/gibrid/early_842_fit_polish1",
-  "forecast_read_allowed": false,
+  "forecast_read_allowed": true,
   "independent_ACTUALTRAIN": "PENDING",
   "numerical_version": "POLISH1",
   "output": "docs/plany/gibrid/early_842_forecasts_polish1",

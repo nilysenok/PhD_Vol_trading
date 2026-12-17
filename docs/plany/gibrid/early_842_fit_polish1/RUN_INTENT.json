@@ -1,0 +1,10 @@
+{
+  "Y_v_LJ_reads": false,
+  "all_cuts": true,
+  "code_digest": "a16d33711c78aa919c8fb20c180880f40285e589e3921affc34814c57b7cc86a",
+  "config_sha256": "b9ab587f494aa25fb427fe25b58291630693fa745cfbcf282838ca89d7f40948",
+  "fit_only": true,
+  "old_fit_receipt_sha256": "005dc751711948150059b8f2424e85eff8641d9313f8be621d6beb51a8eb5ae6",
+  "quality": false,
+  "scope": "DYN842_SAME_OBJECTIVE_POLISH1_ALL_CARRY_FIRST"
+}
