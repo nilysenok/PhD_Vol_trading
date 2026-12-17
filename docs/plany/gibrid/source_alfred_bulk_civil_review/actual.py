@@ -34,7 +34,13 @@ def verify():
         relative=Path(record['carrier_file']);assert not relative.is_absolute() and '..' not in relative.parts
         blob=(root/relative).read_bytes();metadata=inspect(blob,row)
         assert metadata==record['metadata'] and metadata['zip_sha256']==record['carrier_sha256']
+        source=G.OLD if batch in old_batches else root
+        post=source/'http_results'/(batch+'_POST.json')
+        receipt=json.loads(post.read_text())
+        if receipt['status']==302:receipt=json.loads((source/'http_results'/(batch+'_ARTIFACT_GET.json')).read_text())
+        assert receipt['status']==200 and receipt['body_sha256']==record['carrier_sha256']
         if batch in old_batches:
+            assert not (root/'http_results'/(batch+'_POST.json')).exists()
             assert sha256(actual[batch].read_bytes()).hexdigest()==binding['results/'+batch+'.json']
             assert sha256(blob).hexdigest()==binding[str(relative)]
         else:

@@ -6,6 +6,8 @@
   },
   "final_reads": 0,
   "historical_values_read": 0,
+  "independent_review_path": "docs/plany/gibrid/civil_provider_dev_review/SOURCE_REVIEW.json",
+  "independent_review_sha256": "4ca0d3db5ca1cc91c11e07a213ba9234273ee677be60655dfd27b8458b803b90",
   "new_model_fits": 0,
   "preflight": {
     "exit_code": 1,
@@ -28,5 +30,6 @@
     "synthetic_keys": 15
   },
   "source_code_lock_sha256": "cb0a4049353dba3bdf6a1ccd960f6da3bcbd4d02b622e3d073dfa1fe9a431750",
-  "static_review_pending": true
+  "static_review_passed": true,
+  "static_review_pending": false
 }

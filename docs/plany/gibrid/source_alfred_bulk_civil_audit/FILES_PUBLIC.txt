@@ -1,0 +1,13 @@
+docs/plany/gibrid/source_alfred_bulk_civil_audit/BANK_CHECKPOINT_REVIEWED.json
+docs/plany/gibrid/source_alfred_bulk_civil_audit/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil_audit/PLAN.md
+docs/plany/gibrid/source_alfred_bulk_civil_audit/SYNTHETIC_REPORT.json
+docs/plany/gibrid/source_alfred_bulk_civil_audit/V2_CHECKPOINT_LOCAL.json
+docs/plany/gibrid/source_alfred_bulk_civil_audit/V2_CHECKPOINT_LOCAL_MARKER.json
+docs/plany/gibrid/source_alfred_bulk_civil_audit/admission.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/diagnostics.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/provenance.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/reader.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/runner.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/snapshot.py
+docs/plany/gibrid/source_alfred_bulk_civil_audit/synthetic.py

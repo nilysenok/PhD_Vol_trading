@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_numeric_reads": 0,
+  "HTTP": 0,
+  "code_digest": "607a1ec06ba7e850f05f3a8fbde3268de0d326b74c9c4569d8acf92785108f2b",
+  "source_model_admission": false,
+  "predictor_admission": false
+}

@@ -1,3 +1,33 @@
+## 2026-12-17 04:36 MSK · civil DEV exact; полный source bank собран
+
+Работа продолжается до результата. H152_P22 не менялась, цели открыты,
+счётчик226166; новых модельных quality после839 нет.
+
+Civil DEV primary run56090 EXIT0, validate73157 PASS:54keys/216matrices/
+308040scalars,216bitwise,maxabs=maxrelative0.0. DEV ledger support PASS:
+37281+74511issues/77010native denominators/9060vectorhashes/16journals.
+Source/outputs только DEV2016/2018, simulatedclock; final/quality закрыты.
+Независимый actualreview session97013 ещё проверяет54keys по rawteachers;
+код frozen5efc37ab4, root scopegrant0285efa32. Не запускать повторныйfit.
+
+Civil bulk original STOP7accepted сохранён846a103d0. Recovery V2 code
+sealed dcb953a0e/grant b238bd3a2, root85299 EXIT0:28carriers/3334keys,
+7old byteexact+21new, combined31requests/701787bytes, holds0. Independent
+metadata/receipt/provenance PASS (fe2e2f262), source rows ещё не разобраны.
+Old strict-gridFALSE сохранён; отдельные VIX/VXV finite proofs PASS.
+
+Archive_source готовит source_alfred_bulk_civil_audit freeze: completebank
+BANK_CHECKPOINT +immutable V2 checkpoint prefix494dates+2reuse=990keys.
+Reserve проверяет audit code/pure; послеcommit/root offline grant проверить
+все3334finite maps и990oldfullmaps, source API/pairedsameobs/age. Никаких
+RussianY/model/forecast reads. Потом независимый actualsource audit и
+отдельное model input admission, НЕ считать collection/metadata успехом840.
+V2 PTY52648 пока работает, не останавливать до численной проверки fullbank.
+
+Research готовит math-only840 design; численныеHP/card ещё не назначены,
+source admission pending. Полный/test2019/OOS/R22/DM численно закрыты.
+.claude не менять; общийagent-check124 прежних проблем; changed/secretsPASS.
+
 ## 2026-12-17 04:29 MSK · обе конечные проекции проверены, civil DEV подготовлен
 
 Работа продолжается до результата по просьбе владельца. H152_P22 прежняя;
