@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_source_values": 0,
+  "model_reads": 0,
+  "fit": false,
+  "independent_common_weighted_center": true,
+  "constant_scale_invariance": true,
+  "penalized_intercept_absorption_insufficient": true,
+  "tanh_same_information": true,
+  "model_HP_or_tolerances_registered": false,
+  "source_model_admission": false,
+  "predictor_admission": false
+}
