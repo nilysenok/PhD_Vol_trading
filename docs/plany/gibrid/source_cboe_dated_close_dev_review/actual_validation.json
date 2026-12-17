@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "actual_DEV_CLOSE_only_verified": true,
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_REPLAY_V1",
+  "prefix": [
+    "2014-01-01",
+    "2018-12-31"
+  ],
+  "source_summary": {
+    "VIX": {
+      "rows": 1258,
+      "statuses": {
+        "POSITIVE_FINITE": 1258
+      },
+      "all_rows_positive_finite": true,
+      "numeric_domain_ok": true
+    },
+    "VIX3M": {
+      "rows": 1258,
+      "statuses": {
+        "POSITIVE_FINITE": 1258
+      },
+      "all_rows_positive_finite": true,
+      "numeric_domain_ok": true
+    }
+  },
+  "paired_status_counts": {
+    "PAIR_SOURCE_UNUSABLE": 3,
+    "PAIR_SAME_OBSERVATION": 1823
+  },
+  "row_audit_rows": 2516,
+  "civil_query_rows": 1826,
+  "prefix_counterfactuals": 3652,
+  "source_result_sha256": "332b7c9e7db49290e15168a34e91bbad852d4105a0e4899a0df83412938f9928",
+  "inputs_sha256": "f3cf0ddca588bed8e14ed93c1dc9365d0456b60c5b368caa3274c19109a11f98",
+  "source_body_sha256": {
+    "VIX": "b562a62eac4b495fc226e14267767f17cf675e7d1c7a8937ad5eb7ca66760930",
+    "VIX3M": "f0f4d2a86683840e5d789350224598b9c41f27c018e915952278d4f8cecec715"
+  },
+  "other_OHLC_decoded": false,
+  "pre2014_or_post2018_CLOSE_decoded": false,
+  "log_or_ratio_computed": false,
+  "network_calls": 0,
+  "RussianY_or_forecast_reads": 0,
+  "model_qualification": false,
+  "model_run_authorized": false,
+  "source_model_admission": false,
+  "final_admission": false,
+  "first_print_certified": false,
+  "canonical_EOD_may_revise": true,
+  "ALFRED_failed_gates_unchanged": true
+}

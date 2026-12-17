@@ -1,0 +1,38 @@
+{
+  "decision": "RECOMMEND_CONDITIONAL_DEV_MODEL_INPUT_ADMISSION",
+  "decision_scope": "INDEPENDENT_REVIEW_ASSESSMENT_NOT_RUNTIME_GRANT",
+  "conditional_DEV_model_input_admissible": true,
+  "source_scope": "CBOE_CANONICAL_DATED_CLOSE_REPLAY_V1",
+  "prefix": [
+    "2014-01-01",
+    "2018-12-31"
+  ],
+  "field": "CLOSE",
+  "series": [
+    "VIX",
+    "VIX3M"
+  ],
+  "lag_calendar_days": 2,
+  "same_latest_observation_required": true,
+  "older_positive_or_common_date_fallback": false,
+  "canonical_EOD_may_revise": true,
+  "strict_as_published_PIT_admission": false,
+  "first_print_certified": false,
+  "actual_ingestion_or_revision_delay_bound": false,
+  "source_version_fixed": true,
+  "actual_validation_sha256": "c7791f42a28383ccadc69055d57615baeac7dee480f451d2eb24e512b5ec8be6",
+  "source_result_sha256": "332b7c9e7db49290e15168a34e91bbad852d4105a0e4899a0df83412938f9928",
+  "inputs_sha256": "f3cf0ddca588bed8e14ed93c1dc9365d0456b60c5b368caa3274c19109a11f98",
+  "source_body_sha256": {
+    "VIX": "b562a62eac4b495fc226e14267767f17cf675e7d1c7a8937ad5eb7ca66760930",
+    "VIX3M": "f0f4d2a86683840e5d789350224598b9c41f27c018e915952278d4f8cecec715"
+  },
+  "root_model_DEV_source_grant_still_required": true,
+  "model_card_still_required": true,
+  "model_run_authorized": false,
+  "model_qualification": false,
+  "source_model_admission": false,
+  "final_admission": false,
+  "forward_2019plus_admission": false,
+  "ALFRED_failed_gates_unchanged": true
+}

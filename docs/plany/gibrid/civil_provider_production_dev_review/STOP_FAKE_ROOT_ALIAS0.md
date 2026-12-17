@@ -1,0 +1,1 @@
+Independent fake-purpose fixture first STOP_WORKTREE: macOS TemporaryDirectory path /var resolves to /private/var. EXPECTED_ROOT fixture must use root.resolve(), matching unchanged real guard. No source/model/oracle read occurred; primary code and thresholds unchanged.

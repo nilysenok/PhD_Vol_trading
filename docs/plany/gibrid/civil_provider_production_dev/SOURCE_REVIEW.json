@@ -1,0 +1,14 @@
+{
+  "scope": "PRODUCTION_DATED_ROUTER_DEV_PARITY_ONLY",
+  "status": "PENDING_INDEPENDENT_SOURCE_PURPOSE_REVIEW",
+  "source_code_review_passed": false,
+  "read_allowed": false,
+  "authorization_sha256": "376574d4b5feaef8ae838150722ec4b177835bdef390633bad5162553f5188ab",
+  "source_code_lock_sha256": "f3aae5f89a5ddfe85b18dc245c391bb34ebb9033d400193c0cf101c23395cbe7",
+  "coverage_sha256": "23924d2b56ef1bc1371ea049877eb0769c9028413220a319b6e4e40e3136d86f",
+  "coverage_proof_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+  "metrics_allowed": false,
+  "final_panels_allowed": false,
+  "oracle_as_input_allowed": false,
+  "coverage_signature_sha256": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a"
+}

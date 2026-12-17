@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "actual_DEV_raw_reads": 0,
+  "actual_forecast_reads": 0,
+  "actual_Y_reads": 0,
+  "oracle_payload_reads": 0,
+  "metrics_computed": 0,
+  "final_admission": false,
+  "read_allowed": false
+}

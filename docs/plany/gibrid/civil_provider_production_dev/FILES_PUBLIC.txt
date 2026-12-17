@@ -1,0 +1,17 @@
+docs/plany/gibrid/civil_provider_production_dev/FILES_PUBLIC.txt
+docs/plany/gibrid/civil_provider_production_dev/PLAN.md
+docs/plany/gibrid/civil_provider_production_dev/PURE_CHECKS.json
+docs/plany/gibrid/civil_provider_production_dev/READ_AUTH.json
+docs/plany/gibrid/civil_provider_production_dev/SOURCE_CODE_LOCK.json
+docs/plany/gibrid/civil_provider_production_dev/SOURCE_COVERAGE.json
+docs/plany/gibrid/civil_provider_production_dev/SOURCE_REVIEW.json
+docs/plany/gibrid/civil_provider_production_dev/UNIVERSE.json
+docs/plany/gibrid/civil_provider_production_dev/capture.py
+docs/plany/gibrid/civil_provider_production_dev/cli.py
+docs/plany/gibrid/civil_provider_production_dev/coverage.py
+docs/plany/gibrid/civil_provider_production_dev/coverage_fixture.py
+docs/plany/gibrid/civil_provider_production_dev/guard.py
+docs/plany/gibrid/civil_provider_production_dev/primary.py
+docs/plany/gibrid/civil_provider_production_dev/pure.py
+docs/plany/gibrid/civil_provider_production_dev/seal.py
+docs/plany/gibrid/civil_provider_production_dev/validate.py

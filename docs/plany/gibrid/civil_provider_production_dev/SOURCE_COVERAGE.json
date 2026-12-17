@@ -1,0 +1,34 @@
+{
+  "admitted": true,
+  "scope": "S01_CANONICAL_KEYS_AS_STORED_DEV_ONLY",
+  "completeness": "AS_STORED_ONLY",
+  "source_helper": "models_v2.gl3v.gibrid.screen591.source",
+  "availability_policy": "DATED_DAILYBAR_REPLAY_V1",
+  "required_prior_start": "2014-01-01",
+  "declared_coverage_start": "2014-01-01",
+  "declared_coverage_end": {
+    "full": "2016-12-31",
+    "T2019": "2018-12-31"
+  },
+  "endpoints": [
+    "2016-12-31",
+    "2018-12-31"
+  ],
+  "independent_verdict": "docs/plany/gibrid/source_s01_canonical_keys/KEYS_VERDICT.json",
+  "independent_verdict_sha256": "749f08694f6edf8fa3b560790420c955e5916f0778c6d9de8952b93e4d2f339b",
+  "independent_key_signature": "docs/plany/gibrid/source_s01_canonical_keys_review/actual_validation.json",
+  "independent_key_signature_sha256": "6593b16a42c37fbeb11a117877320688c65d3a7afac4c19a76cfb3329f6dc12a",
+  "source_metadata": "docs/plany/gibrid/g006/parts/a558/sources.csv",
+  "source_metadata_sha256": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
+  "universe_sha256": "063bd5baa95bed5cb480dddf878718b5c8de1b3a1598b005cc4f09eab6b2f9b5",
+  "source_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet",
+  "source_file_sha256": "95321bce688416eea91da83525a3694a168911108e29785bf07f542489abc66e",
+  "source_identity_receipt_sha256": "18309cf4f904724fb00bc2c9e61ccb90d0cd521c5e17d373ddfe164bf37e32f2",
+  "projected_row_scope": "STORED_DATED_KEYS_IN_STUDY_DOMAIN",
+  "true_market_completeness": false,
+  "market_absence_claim": false,
+  "actual_delivery_claim": false,
+  "numeric_read_authorized": false,
+  "model_admission": false,
+  "metadata_coverage_only": true
+}
