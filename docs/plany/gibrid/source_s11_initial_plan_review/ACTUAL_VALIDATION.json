@@ -1,0 +1,74 @@
+{
+  "actual_first_delivery_proven": false,
+  "conditional_clock_only": true,
+  "documents": 6,
+  "fit": 0,
+  "historical_PIT_proven": false,
+  "latest_actual_calendar": false,
+  "manifest_sha256": "6267e64b3571f4e25061d0f8c9daf89ab85c36671e2d41c3c6b416a08c6b00d4",
+  "metrics": 0,
+  "model_features_allowed": false,
+  "network_requests_by_validator": 0,
+  "no_event_claim": false,
+  "passed": true,
+  "planned_intervals": 54,
+  "price_RV_Y_reads": 0,
+  "records": [
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "8e5764d3d96dd5cf24bf662124c6e1f0658f65810b33b592cb9c9e14897ac849",
+      "conditional_eligible_local": "2014-01-01T09:00:00+04:00",
+      "header_sha256": "f3d285cddd2c2adf55f5350307678ac302116ef115bf49cc082c0e3fa9574677",
+      "intervals": 9,
+      "plan_year": 2014,
+      "publication_precision": "DATE_ONLY"
+    },
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "2ba2228786203f81a3c8c10f9f2d067670cdf0a2ec9d27bfb1e9cae4710f27ec",
+      "conditional_eligible_local": "2015-01-01T09:00:00+03:00",
+      "header_sha256": "7b39c2160bda08509697671ddad6cbae9ad192daf54c750ddd77c66e478208bb",
+      "intervals": 9,
+      "plan_year": 2015,
+      "publication_precision": "RELEASE_INSTRUCTION_EDT"
+    },
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "84b2670cbae51e05e8b2f15a14e5161eced913078e7c3e6228d9bd8a76f91734",
+      "conditional_eligible_local": "2016-01-01T09:00:00+03:00",
+      "header_sha256": "c109cb135ab142e109797f6f2fc61e52370e5e0715069ae1334e024251627641",
+      "intervals": 9,
+      "plan_year": 2016,
+      "publication_precision": "DATE_ONLY"
+    },
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "0b728d192baf59308831e73e7361bc855cc8c99f399cd67071dcf4c82c72bbd8",
+      "conditional_eligible_local": "2017-01-01T09:00:00+03:00",
+      "header_sha256": "9381b20859cb503eafe930f5982c51fa6165efae67c9db3a44758a86bc9037ae",
+      "intervals": 9,
+      "plan_year": 2017,
+      "publication_precision": "RELEASE_INSTRUCTION_EDT"
+    },
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "3e18c2f19d0add7b5455fe9a18dacf68b232a2b0b8dbb73791a60a34ec005f0b",
+      "conditional_eligible_local": "2018-01-01T09:00:00+03:00",
+      "header_sha256": "b7dca609f5157b8ed304018f7be576111426e236effca068a90dc48ea790e62a",
+      "intervals": 9,
+      "plan_year": 2018,
+      "publication_precision": "RELEASE_INSTRUCTION_EDT"
+    },
+    {
+      "actual_first_delivery": null,
+      "body_sha256": "61434d868f05e3e97abe78304bbfe4d2201ee9ecd134c86fe22482cd36491ba2",
+      "conditional_eligible_local": "2019-01-01T09:00:00+03:00",
+      "header_sha256": "f299cdcab6060a861f4dcd9625947a0188837763afbbce361de70e506fd587b9",
+      "intervals": 9,
+      "plan_year": 2019,
+      "publication_precision": "RELEASE_INSTRUCTION_EDT"
+    }
+  ],
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "source_bytes_headers_grammar_verified": true
+}

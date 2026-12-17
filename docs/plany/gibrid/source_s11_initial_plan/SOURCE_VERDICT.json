@@ -1,0 +1,19 @@
+{
+  "scope": "S11_INITIAL_ANNUAL_PLAN_AS_RECORDED",
+  "root_approved": true,
+  "status": "CONDITIONAL_SOURCE_CORPUS_VERIFIED_MODEL_PENDING",
+  "independent_validation_sha256": "d0d69a0c760e21b427b02a21c1250cffc53dc9801e640c176820c7f8138fb763",
+  "manifest_sha256": "6267e64b3571f4e25061d0f8c9daf89ab85c36671e2d41c3c6b416a08c6b00d4",
+  "code_lock_sha256": "cfe4f4b16c305c661227943fd54e21d07e56e64e20ef63101a6689248aa97c87",
+  "documents": 6,
+  "planned_intervals": 54,
+  "conditional_clock": "CONDITIONAL_PLAN_YEAR_JAN1_09_MOSCOW",
+  "historical_PIT_proven": false,
+  "actual_first_delivery_proven": false,
+  "latest_actual_calendar": false,
+  "no_event_claim": false,
+  "model_features_allowed": false,
+  "price_RV_Y_allowed": false,
+  "final_admission": false,
+  "research_priority": "No model implementation before transport, novelty and effect-capacity review under G006 addendum"
+}
