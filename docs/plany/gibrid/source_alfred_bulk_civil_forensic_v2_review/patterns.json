@@ -1,0 +1,440 @@
+{
+  "diagnosis_only": true,
+  "numeric_conversions": 0,
+  "by_series": {
+    "VIXCLS": {
+      "compared_keys": 495,
+      "mismatch_keys": 78,
+      "bank_only_dates": 80
+    },
+    "VXVCLS": {
+      "compared_keys": 495,
+      "mismatch_keys": 79,
+      "bank_only_dates": 81
+    }
+  },
+  "bank_only_vintage_minus_observation_days": {
+    "0": 93,
+    "1": 32,
+    "2": 32,
+    "3": 4
+  },
+  "bank_only_dates_per_mismatched_key": {
+    "1": 153,
+    "2": 4
+  },
+  "older_than_vintage": [
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-12",
+      "observation_date": "2015-09-11",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-13",
+      "observation_date": "2015-09-11",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-19",
+      "observation_date": "2015-09-18",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-20",
+      "observation_date": "2015-09-18",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-26",
+      "observation_date": "2015-09-25",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-09-27",
+      "observation_date": "2015-09-25",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-03",
+      "observation_date": "2015-10-02",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-04",
+      "observation_date": "2015-10-02",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-10",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-11",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-12",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 3
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-17",
+      "observation_date": "2015-10-16",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-18",
+      "observation_date": "2015-10-16",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-24",
+      "observation_date": "2015-10-23",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-25",
+      "observation_date": "2015-10-23",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-10-31",
+      "observation_date": "2015-10-30",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-01",
+      "observation_date": "2015-10-30",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-07",
+      "observation_date": "2015-11-06",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-08",
+      "observation_date": "2015-11-06",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-11",
+      "observation_date": "2015-11-10",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-14",
+      "observation_date": "2015-11-13",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-15",
+      "observation_date": "2015-11-13",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-21",
+      "observation_date": "2015-11-20",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-22",
+      "observation_date": "2015-11-20",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-28",
+      "observation_date": "2015-11-27",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-11-29",
+      "observation_date": "2015-11-27",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-05",
+      "observation_date": "2015-12-04",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-06",
+      "observation_date": "2015-12-04",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-12",
+      "observation_date": "2015-12-11",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-13",
+      "observation_date": "2015-12-11",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-19",
+      "observation_date": "2015-12-18",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-20",
+      "observation_date": "2015-12-18",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-26",
+      "observation_date": "2015-12-24",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VIXCLS",
+      "vintage": "2015-12-27",
+      "observation_date": "2015-12-24",
+      "vintage_minus_observation_days": 3
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-12",
+      "observation_date": "2015-09-11",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-13",
+      "observation_date": "2015-09-11",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-19",
+      "observation_date": "2015-09-18",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-20",
+      "observation_date": "2015-09-18",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-26",
+      "observation_date": "2015-09-25",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-09-27",
+      "observation_date": "2015-09-25",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-03",
+      "observation_date": "2015-10-02",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-04",
+      "observation_date": "2015-10-02",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-10",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-11",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-12",
+      "observation_date": "2015-10-09",
+      "vintage_minus_observation_days": 3
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-17",
+      "observation_date": "2015-10-16",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-18",
+      "observation_date": "2015-10-16",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-24",
+      "observation_date": "2015-10-23",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-25",
+      "observation_date": "2015-10-23",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-10-31",
+      "observation_date": "2015-10-30",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-01",
+      "observation_date": "2015-10-30",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-07",
+      "observation_date": "2015-11-06",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-08",
+      "observation_date": "2015-11-06",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-11",
+      "observation_date": "2015-11-10",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-14",
+      "observation_date": "2015-11-13",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-15",
+      "observation_date": "2015-11-13",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-21",
+      "observation_date": "2015-11-20",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-22",
+      "observation_date": "2015-11-20",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-28",
+      "observation_date": "2015-11-27",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-11-29",
+      "observation_date": "2015-11-27",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-05",
+      "observation_date": "2015-12-04",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-06",
+      "observation_date": "2015-12-04",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-12",
+      "observation_date": "2015-12-11",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-13",
+      "observation_date": "2015-12-11",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-19",
+      "observation_date": "2015-12-18",
+      "vintage_minus_observation_days": 1
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-20",
+      "observation_date": "2015-12-18",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-26",
+      "observation_date": "2015-12-24",
+      "vintage_minus_observation_days": 2
+    },
+    {
+      "series": "VXVCLS",
+      "vintage": "2015-12-27",
+      "observation_date": "2015-12-24",
+      "vintage_minus_observation_days": 3
+    }
+  ],
+  "shared_mismatch_vintages": 78,
+  "no_provider_mechanism_inferred": true,
+  "source_model_admission": false,
+  "predictor_admission": false
+}

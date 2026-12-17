@@ -1,0 +1,17 @@
+{
+  "scope": "FORENSIC_ALL990_MISMATCH_DIAGNOSTIC_V2_ONLY",
+  "offline_numeric_forensic_authorized": true,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "code_digest": "79ff0e8593a555d36f5ac73e741411da29b072c27766fd11f278933be83cb356",
+  "review_sha256": "ef9406bb4391452e44940000770e2369a0980820c1d6a5203e53c1b72d2caec0",
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "v2_snapshot_sha256": "b59e84157506fb5b78bfa3943009c15830679ca93f95295b9c0188943948d552",
+  "original_stop_sha256": "077e7fa1f2be526068f4e08f956753ab964010a21caa1b9df5e0ec3e539a4cb7",
+  "future_diagnosis_sha256": "857d330e0dbcd98ade3412da4913d9584e3a1a32c7e20519ef783ee877a7d3d7",
+  "raw_support_diagnosis_sha256": "a89edd46119118665b6295d5f293dfa8d30436183e2311729cf77bb48f80931b",
+  "prior_forensic_grant_sha256": "b283745a8c43784fbec91ab410ef8b3aab96e8039290a6c4d860a34e93bf517f",
+  "prior_forensic_stderr_sha256": "954a91c857a6c0697e635c98ea6997ceec8460d02b7d96e6ea5d4f4a29bc4474",
+  "prior_forensic_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "root_commit": "21aeac68ad781e95dc31bb3e151f1f152be6dcb5"
+}

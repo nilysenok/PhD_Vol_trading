@@ -1,0 +1,24 @@
+{
+  "decision": "ACCEPT_CONDITIONAL_DATED_CLOSE_SCOPE_METADATA_PREPARATION_ONLY",
+  "scope": "CBOE_CANONICAL_DATED_CLOSE_REPLAY_V1",
+  "documentary_feasibility": true,
+  "conditional_scope_accepted": true,
+  "network_authorized": false,
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "final_admission": false,
+  "data_HTTP_requests": 0,
+  "source_numeric_reads": 0,
+  "model_or_Y_reads": 0,
+  "official_document_requests": 3,
+  "first_print_or_as_published_certified": false,
+  "ALFRED_failed_gates_unchanged": true,
+  "source_sha256": {
+    "docs/plany/gibrid/source_cboe_dated_close/DOC_CONTRACT.md": "1b5591d685444d53e0b8ab6ce98639e602afc6e94c6f7662f629585441e30c2b",
+    "docs/plany/gibrid/g006/G006.md": "2de5944fa0fcfff61839cae1c238ae14a6ca48b3b2013683f5f48d3d7be38dc7",
+    "docs/plany/gibrid/g006/calendar/CONTRACT.md": "621cc0ca9ded33bdcc1d3e5e467db893e80c37871b6935e83f083b1fe737f134",
+    "docs/plany/gibrid/civil_provider_dev/PLAN.md": "82548d15d0a5fc69bc7cc7c21817818c944647171d408444fcdad1d3f9f3e243",
+    "docs/plany/gibrid/civil_provider_dev/PASPORT.md": "2e45efafc63f5fe6a86506273ca6ce3a8840a42d82e81d31abf2d6b05d82445c",
+    "docs/plany/gibrid/source_closed_forward_origin/civil_provider/BLUEPRINT.md": "66f143658ba30ee8ad11dd7c913bd6cf77e2090a4160b24ffc95481d87a8c111"
+  }
+}

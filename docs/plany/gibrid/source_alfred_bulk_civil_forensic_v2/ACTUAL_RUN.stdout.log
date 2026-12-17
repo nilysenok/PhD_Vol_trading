@@ -1,0 +1,17 @@
+{
+  "forensic_prefix_equality": false,
+  "forensic_only": true,
+  "wholebank_passed": false,
+  "original_future_criterion_passed": false,
+  "keys": 3334,
+  "V2_full_map_compared": 990,
+  "bank_snapshot_sha256": "9355caef379d7ed7a1d05505dcfb5d553cf6734b028917c6ec209ca869a52bbe",
+  "v2_snapshot_sha256": "b59e84157506fb5b78bfa3943009c15830679ca93f95295b9c0188943948d552",
+  "original_stop_sha256": "077e7fa1f2be526068f4e08f956753ab964010a21caa1b9df5e0ec3e539a4cb7",
+  "source_model_admission": false,
+  "predictor_admission": false,
+  "production_states_emitted": 0,
+  "network_requests": 0,
+  "russian_target_reads": 0,
+  "forecast_value_reads": 0
+}

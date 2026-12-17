@@ -1,0 +1,88 @@
+{
+  "bulk_backend_next_nearest_floor_rule": "UNKNOWN",
+  "forms": {
+    "VIXCLS": {
+      "bulk_custom_date_resolution_javascript_identified": false,
+      "entered_field": {
+        "event_attribute_names": [],
+        "maxlength": "500",
+        "name": "form[entered_vintage_dates]",
+        "type": "text"
+      },
+      "october2018_listed_revision_dates": [
+        "2018-10-01",
+        "2018-10-02",
+        "2018-10-03",
+        "2018-10-04",
+        "2018-10-05",
+        "2018-10-09",
+        "2018-10-10",
+        "2018-10-11",
+        "2018-10-12",
+        "2018-10-15",
+        "2018-10-16",
+        "2018-10-17",
+        "2018-10-18",
+        "2018-10-19",
+        "2018-10-22",
+        "2018-10-23",
+        "2018-10-24",
+        "2018-10-25",
+        "2018-10-26",
+        "2018-10-29",
+        "2018-10-30",
+        "2018-10-31"
+      ]
+    },
+    "VXVCLS": {
+      "bulk_custom_date_resolution_javascript_identified": false,
+      "entered_field": {
+        "event_attribute_names": [],
+        "maxlength": "500",
+        "name": "form[entered_vintage_dates]",
+        "type": "text"
+      },
+      "october2018_listed_revision_dates": [
+        "2018-10-01",
+        "2018-10-02",
+        "2018-10-03",
+        "2018-10-04",
+        "2018-10-05",
+        "2018-10-09",
+        "2018-10-10",
+        "2018-10-11",
+        "2018-10-12",
+        "2018-10-15",
+        "2018-10-16",
+        "2018-10-17",
+        "2018-10-18",
+        "2018-10-19",
+        "2018-10-22",
+        "2018-10-23",
+        "2018-10-24",
+        "2018-10-25",
+        "2018-10-26",
+        "2018-10-29",
+        "2018-10-30",
+        "2018-10-31"
+      ]
+    }
+  },
+  "graph_action_and_reducer_assign_original_date": true,
+  "graph_code_proves_bulk_backend_resolution": false,
+  "graph_handler_sha256": "2d51857bf2cab32744371c8769cafefc48de8bb1494a6e6892b92f0b342be7eb",
+  "graph_handler_validates_date_and_passes_original_text": true,
+  "graph_setter_sha256": "f6074996bf5ae14d803de66160e42abc7aeb3e0b42b8be40981b8d5d920764c8",
+  "input_sha256": {
+    "VIXCLS": "3afa139ac1feb16d3886cf9adf67ae90885c7524c884d41e8e10959ac28ca75b",
+    "VXVCLS": "837a33bd230356b3cb4a45f9f1eed95621ffdeab27636ed9d1601064e580abf0",
+    "react": "eee05bbaa511a9021929c1f16e0b0d25291354b666ff412548051b8beb4530a6"
+  },
+  "new_HTTP": 0,
+  "passed": true,
+  "quote_rows_read": 0,
+  "requested_header_proves_internal_actual_vintage": false,
+  "scope": "SAVED_FIRST_PARTY_UI_METADATA_ONLY",
+  "scripts_executed": false,
+  "source_admission": false
+}

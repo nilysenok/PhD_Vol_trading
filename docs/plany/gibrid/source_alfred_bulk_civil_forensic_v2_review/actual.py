@@ -110,7 +110,7 @@ def verify(grant_path):
     assert primary['production_states_emitted']==0
     assert primary['source_model_admission'] is False and primary['predictor_admission'] is False
     stop=json.loads(A.STOP.read_text());assert stop['passed'] is False and stop['numeric_conversion_phase_reached'] is False
-    return dict(passed=True,forensic_only=True,keys=3334,exact_full_reference_maps=990,
+    return dict(passed=True,forensic_only=True,keys=3334,full_reference_maps_compared=990,all_reference_maps_equal=comparison['any_mismatch_keys']==0,
         independent_Decimal_calls=calls,future_nonmissing_retained=6,future_tokens_converted=0,
         prefix_fingerprints_equal=True,comparison_counts={k:v for k,v in comparison.items() if k!='details'},wholebank_passed=False,original_future_criterion_passed=False,
         source_semantic_admission=False,source_model_admission=False,predictor_admission=False,

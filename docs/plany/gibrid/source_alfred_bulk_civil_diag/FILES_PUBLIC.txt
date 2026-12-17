@@ -1,0 +1,10 @@
+docs/plany/gibrid/source_alfred_bulk_civil_diag/ALL990_RAW_PREFIX.json
+docs/plany/gibrid/source_alfred_bulk_civil_diag/DIAGNOSIS.md
+docs/plany/gibrid/source_alfred_bulk_civil_diag/FILES_PUBLIC.txt
+docs/plany/gibrid/source_alfred_bulk_civil_diag/FUTURE_CELLS.json
+docs/plany/gibrid/source_alfred_bulk_civil_diag/LITERAL_DUPLICATES.json
+docs/plany/gibrid/source_alfred_bulk_civil_diag/RAW_SUPPORT_PATTERN.json
+docs/plany/gibrid/source_alfred_bulk_civil_diag/SOURCE_FINDINGS.md
+docs/plany/gibrid/source_alfred_bulk_civil_diag/all_prefix_raw.py
+docs/plany/gibrid/source_alfred_bulk_civil_diag/future_cells.py
+docs/plany/gibrid/source_alfred_bulk_civil_diag/literal_duplicates.py

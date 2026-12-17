@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "pure_only": true,
+  "counts": {
+    "full": 204918,
+    "T2019": 93126
+  },
+  "annual809d9_consistent": true,
+  "midnight_vs09_distinct": true,
+  "strict_cut_equality": true,
+  "UNKNOWN_not_ABSENT": true,
+  "registered_universe_drift_denied": true,
+  "source_model_admission": false,
+  "final_admission": false,
+  "historical_values_read": 0,
+  "verdict": "CONDITIONAL_CONTRACT_ACCEPT_CODE_PREPARATION",
+  "source_sha256": {
+    "CONTRACT_DRAFT.md": "2b797be5cdd946d6e391907ec0b768440d2cfac149035ea11ce5ac4d454a6bab",
+    "calendar.py": "b4ac6046654f89ac5a8bb77774e5604db3a96c9e7994087f44c0319e6c69c8ce",
+    "pure.py": "4dc87b1f6842584208814ae9a6b61deed7c0ba072177bf03a817f8b20d68190a"
+  },
+  "historical_machine_ingestion_required_for_DATED_scope": false,
+  "dated_before_midnight_assumption_must_be_explicit": true,
+  "actual_read_allowed": false
+}
