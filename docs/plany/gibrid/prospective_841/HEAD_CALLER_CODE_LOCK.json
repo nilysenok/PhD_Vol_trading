@@ -1,0 +1,28 @@
+{
+  "base_input_code_lock_sha256": "38db4c989d22aedc26fbdd4f73438050f3e742712b96121196264381e58daf8f",
+  "files": {
+    "docs/plany/gibrid/prospective_841/HEAD_CALLER_PLAN.md": "0666ee74c560dc59b7888da7841829fba7ff064e8ccc6e28e9fe6b1eeae9ae98",
+    "docs/plany/gibrid/prospective_841/head_caller_pure.py": "12e4678d30c7c106bd58d3b94dae0c3aabbd44d85a8a709197e3396128378e18",
+    "docs/plany/gibrid/prospective_841/head_entry_pure.py": "f768a43af9ae5ade85d2d5f59b64015a64f6644d6a8d2d60853d35dfa20e3f71",
+    "docs/plany/gibrid/prospective_841/head_loader_pure.py": "a4f5c4368f2a06df60cb5f3760a2cbaf0cdc56106e5a3aa1cf0029dede8bc3de",
+    "docs/plany/gibrid/prospective_841/head_run_mock.py": "a9259d7750cea98b0cc997c0d251e07cf377fcd4f3be38d250da1acd7b2bf7df",
+    "docs/plany/gibrid/prospective_841/seal_head_code.py": "b33b594669502cbf1130668329d9d1ff44eb3019eef932f3a58f5e405a19d032",
+    "models_v2/gl3v/gibrid/options_fit841.py": "32cb0777cdcfb12c4e524e51298c440d81cf1eecec0f412b11375f0bea96877a",
+    "models_v2/gl3v/gibrid/options_fit_call841.py": "1da6c92199df67a633d71f67587ae45566adcf6a2c17c6e865027383737438fd",
+    "models_v2/gl3v/gibrid/options_head841.py": "4facdb1a38358e9d7de1ad4b6a887b0f1a0cd8f700c63a2a4a95061be945590a",
+    "models_v2/gl3v/gibrid/options_head_guard841.py": "8bdfa91360b061e6deb92fa64a63a5dea5d3573be0a465b5ad4808533ec84a48",
+    "models_v2/gl3v/gibrid/options_head_io841.py": "87d266597336ba0d2a58bf67445f2a32307c3700243d2f5c441fe6988c053ff3",
+    "models_v2/gl3v/gibrid/options_head_issue841.py": "bf951d7482b1955a1e951c7cefcb66d33f2e0ccdaecfd7329ce62cbf0cf97a0f",
+    "models_v2/gl3v/gibrid/options_head_primary841.json": "b4490f3cc35c2708539d04c38056faa676994e79a3d853e451cad4da3ea0568a",
+    "models_v2/gl3v/gibrid/options_head_synthetic841.py": "1eb5ff9551c2f2cdb12fa9459726e8144ffad6006bae83eb3772e6adcc79a77a",
+    "models_v2/gl3v/gibrid/options_objective841.py": "6039c0d4b5e9f7eb6aee29be5e5d44406ccdf43b088686942eb14f6e1954f7d0",
+    "models_v2/gl3v/gibrid/options_predict841.py": "281f7a9804c8caa138f34aff7e9cc65b2d2e0408e2a0f68d0ac7cf273386361c",
+    "models_v2/gl3v/gibrid/options_solve841.py": "8b84fc6274d6e0ab17dffbfda16fce4c2245bec6d3f14b07f50c063f6f73ce89"
+  },
+  "head_fit": 0,
+  "numerical_representation_sha256": "5b6be1951ab87cc1c4d48dfdc12f7177bd9530921ef2a3cfabf3060bc28eb5c0",
+  "quality": 0,
+  "scope": "OPTIONS841_HEAD_CALLER_ONLY",
+  "selected_Y_read": 0,
+  "source_data_read": 0
+}
