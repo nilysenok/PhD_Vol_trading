@@ -1,0 +1,16 @@
+{
+  "Y_reads": 0,
+  "affine_destination_support_counterexample": true,
+  "exact_terminal_reward_path_enumeration": true,
+  "historical_data_reads": 0,
+  "native_vs_extra_civil_horizon_counterexample": true,
+  "no_cumulative_h_reward": true,
+  "no_survival_normalization": true,
+  "nonlinear_hazard_firstmoment_nonclosure": true,
+  "numerical_HP_registered": false,
+  "passed": true,
+  "probability_mass_preserved": true,
+  "quality_reads": 0,
+  "reentry_age_reset": true,
+  "scope": "PURE_ARTIFICIAL_FINITE_REWARD_AND_COUNTEREXAMPLES"
+}

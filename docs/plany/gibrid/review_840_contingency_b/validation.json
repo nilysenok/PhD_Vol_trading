@@ -1,0 +1,18 @@
+{
+  "Y_reads": 0,
+  "historical_quote_reads": 0,
+  "irregular_calendar_not_elapsed_days": true,
+  "late_present_gate": true,
+  "numerical_HP_registered": false,
+  "offbyone_wrongtarget23_rejected": true,
+  "parameter_versions_retained": true,
+  "passed": true,
+  "quality_reads": 0,
+  "receipt_at_cut_not_eligible": true,
+  "retrieves_issued_t17_not_current_t18": true,
+  "samecohort_WLS_exact_direct_precision_identity": true,
+  "scope": "PURE_ARTIFICIAL_ORDINAL_AND_MOMENT_ALGEBRA",
+  "t17_morning_only16_closed_postorigin": true,
+  "training_positive_query_negative_counterexample": true,
+  "weekend_no_present_rejected": true
+}

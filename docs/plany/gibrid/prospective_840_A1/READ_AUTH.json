@@ -1,0 +1,13 @@
+{
+  "scope": "A1_OWN_RAW_DEV_ONLY",
+  "read_allowed": false,
+  "head_fit_allowed": false,
+  "quality_allowed": false,
+  "final_allowed": false,
+  "closed_retrain_allowed": false,
+  "endpoints": ["2016-12-31", "2018-12-31"],
+  "availability_kind": "DATED_AS_STORED_CONDITIONAL_REPLAY",
+  "keys_verdict": "docs/plany/gibrid/source_s01_canonical_keys/KEYS_VERDICT.json",
+  "independent_static_review": null,
+  "source_code_lock_sha256": null
+}
