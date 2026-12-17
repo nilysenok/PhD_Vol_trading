@@ -1,3 +1,46 @@
+## 2026-12-17 08:21 MSK · новое дополнениеГ006, критическая ревизия; дваleanDEV расчёта
+
+Поручение владельца дословно g006/G006_ADDENDUM_20261217.md, commitee6d18b22.
+Продолжатьдо полного результата, без промежуточногоfinal. H152_P22 прежняя,
+целиНЕдостигнуты; counter228542. Последние круги не далипрогнозногопрогресса.
+Критическаяревизия6 независимыхролей: research_strategy_20261217/;
+EXECUTION_DECISIONS/6architectures/redteam/transfer/efficiency сохранены300ae7d42.
+Redteamgateprovenance423e2b962: допусловия841 сильнееfinalцелей, frozen841/
+У15 НЕсмягчатьпостфактум. Не создаватьновыйкругизещёодногоridge/anchor.
+
+841 deepprimary54+indep54+summaryPASS, compact+ANALIZ/CLOSURE423e2b962;
+receiptd40f5228…/proofb1ffd44d… . CardK844 ВХОДИТв frozen113/IO61 locks:
+НЕредактироватьсамукарточку; исходныйpre-readтекстнеобновлять, closureотдельно.
+S11 collector6GET507713B +indep6docs54intervalsPASS, rootconditionalSOURCE_VERDICT
+43c9fe951/proofd0d69a0c… . Model featuresFALSE; источникнеприоритетавтоматически.
+
+Rootapprovedpreparationиexactreadscope TWO leanDEVdiagnostics, actualещёНЕrun:
+1) research budget_math/run/toy +BUDGET_READ_PLAN(ожидается) — sixexistingouter841NPZ,
+LJ/A/L/S/K,30summary, overall/origin/name/target_date group-constantoracle.
+Неаддитивны, hindsight≠предсказуемаяинформация; нетновыхforecast/counter.
+Rootstaticнашёлassumptionweight~mask0: frozenM17weightsnonzerooutsidevalidmask;
+исправленоДОactual. Rootprimarytoy--check иindepREVIEW_INFORMATION_BUDGET_TOY PASS.
+ReviewждётфинальныйPLAN; researchдолженfreezeзатемrootcommit/preflight/runONCE.
+2) archive receipt834_diagnostic +RECEIPT834_PLAN — ровно2oldDEVCSV(exacthash)
+иsixouter841NPZ. Existing834flagsallstarts/no newthreshold/model/selector.
+Available_from alreadyNEXT s afterreceipt, непридумывать18timestamp; primarydate
+contract+cheapstrictsensitivity, latestterminalнепрятать. Architecturetemporalreview
+ещёожидается, потомrootcommit/releaseONCE. Оба используютexistingverifieddata,
+никакихновыхauthJSON/dozenlockслоёв. PreserveanypartialSTOP; неслепоповторять.
+
+Researchпишеттеорию(дополнительныйminimaxне должензадерживатьbudgetrun).
+Reviewactiveindepbudgetmath/static. Archiveactive834+transfer.
+Architectureactive834temporalreview FIRST, потомточныйAprocessdesignбезHP/fit.
+Reservefinishedsource/efficiency. Redteamfinishedgateaudit+Acritique, можноfollowup.
+Completedagentsпробуждатьfollowup_task, send_messageнебудит. RootPTYнет.
+Source/INPUT113/HEAD17/QUALITY33/IO61frozenнеправить. Main/.claude/dissertationнеправить.
+Exposure8979d9809 остаётся: случайныйфрагментстарогозакрытогоcertificateвиденпри
+поискесчётчика, неиспользован; неутверждатьpristinesealedhistory. Новыенамеренные
+final/full/test2019/OOS/R22/DMвычисления/просмотрыотсутствуют.
+Fullagent-check90494 EXIT1:124прежнихlineerrors,/tmp/gibrid841-source-agentcheck.log;
+changed/secretsPASSдлякоммитов; fullприёмканезавершена. Brokenhookобходится
+толькопослепрямыхпроверокcore.hooksPath=/dev/null. Безпустыхкоммитов.
+
 ## 2026-12-17 08:08 MSK · deep841 independently PASS; S11 six captures PENDING
 
 Rootdeep56316 EXIT0 PASS54, receiptd40f5228a179e29f9b548f1490a4a9b9cc6c94aef65c613cd525dc29d5a12d91

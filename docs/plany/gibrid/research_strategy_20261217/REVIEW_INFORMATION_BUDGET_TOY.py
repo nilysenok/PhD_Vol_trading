@@ -1,4 +1,5 @@
 """Independent artificial-array identities; no project readers/model imports."""
+import argparse
 import math
 
 import numpy as np
@@ -109,10 +110,14 @@ def main():
         expected = float(weights[mask] @ loss(effective))
         close(row['overall_oracle_gain'], expected)
         close(row['origin_oracle_gain'], expected)
+        close(row['target_date_oracle_gain'], expected)
         close(row['name_oracle_gain'], expected)
         close(row['baseline_loss'], expected)
     print('PASS: independent identities and concrete primary toy/missing-mask; artificial arrays only')
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    parser.parse_args()
     main()

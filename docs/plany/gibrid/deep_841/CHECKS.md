@@ -9,8 +9,8 @@ SHA b1ffd44d5daa42df1c67edfc12062b62a62f2dc08466bb0db55261eedf6d7ed2.
 
 S11 source preparation: independent static/pure + root readonly --check PASS.
 Коллектор выполнил ровно6GET,507713bodybytes,54announced date intervals.
-Это complete collection, а не source admission; actual независимая квалификация
-ещё ожидается. Source clock условный, historical-byte-PIT/first-delivery не доказан.
+Независимая source квалификация затем PASS6/54, proofd0d69a0c…
+и root conditional SOURCE_VERDICT43c9fe951. Model features остаются закрытыми. Source clock условный, historical-byte-PIT/first-delivery не доказан.
 
 Changed-file kanon-check и secrets-check для коммитов пройдены.
 Полный agent-check, session90494, exit1:124 прежних превышения лимита строк;
