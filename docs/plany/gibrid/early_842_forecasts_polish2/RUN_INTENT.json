@@ -1,0 +1,9 @@
+{
+  "config_sha256": "d2d9c8e15767db8cdba4dca697229f7ec38bf2d70cbef57a32fc94f9e1c36532",
+  "final_admission": false,
+  "fit_receipt_sha256": "e56ac41d31deb011106bf918585f9a579dd8188862a72f2ed13d12ef9ac86272",
+  "independent_ACTUALTRAIN": "PENDING",
+  "numerical_version": "POLISH2",
+  "quality_authorized": false,
+  "scope": "DYN842_PRIMARY_FORECAST_ONLY"
+}
