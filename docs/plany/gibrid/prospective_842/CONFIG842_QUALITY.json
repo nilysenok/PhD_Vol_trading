@@ -1,7 +1,7 @@
 {
-  "counter_after": null,
-  "counter_before": null,
-  "current_Y_allowed": false,
+  "counter_after": 229949,
+  "counter_before": 228545,
+  "current_Y_allowed": true,
   "final_admission": false,
   "fit_root": "docs/plany/gibrid/early_842_fit_polish2",
   "forecast_root": "docs/plany/gibrid/early_842_forecasts_polish2",
@@ -36,7 +36,7 @@
     }
   },
   "quality_output": "docs/plany/gibrid/deep_842/data_polish2",
-  "quality_read_allowed": false,
+  "quality_read_allowed": true,
   "runtime_sha256": {
     "docs/plany/gibrid/g006/parts/a558/sources.csv": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
     "docs/plany/gibrid/kartochki/K844_krug841.md": "b0096e2879063afaa484dfcda490aa7429f52a69d5f8b6242fef6294e576398e",
@@ -233,5 +233,5 @@
   },
   "support_output": "docs/plany/gibrid/early_842_support_polish2",
   "support_read_allowed": true,
-  "support_sha256": null
+  "support_sha256": "2970c33ff15dad46f64458130f6176c82174e3c976adadceec832aa201fdbd93"
 }
