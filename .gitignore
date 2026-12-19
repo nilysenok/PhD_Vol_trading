@@ -108,3 +108,6 @@ data/server_wf/
 catboost_info/
 .pytest_cache/
 /target/
+
+# Журналы обучения и сравнения моделей генерируются при запуске.
+/moex_volatility/results/*.log
