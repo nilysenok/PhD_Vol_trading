@@ -1,0 +1,25 @@
+{
+  "blocks": 54,
+  "completed": true,
+  "contrasts": 3,
+  "counter_after": 229949,
+  "counter_before": 229949,
+  "cross_h_loss_pooled": false,
+  "extra_fits": 0,
+  "final_admission": false,
+  "mechanism": "NOT_AVAILABLE_NO_ADDITIONAL_FIT_STATE_READ",
+  "new_candidates": 0,
+  "outer_task_rows": 306,
+  "outputs_sha256": {
+    "ANALIZ.md": "cbca9be1723e03abb1366b4049442996d43412488884416b6b38bedcf385d61e",
+    "concentration.csv": "029e22fe0e285e7e92c029ec142d3449924cc528c56a850cec33b92166c0c612",
+    "profiles.csv": "0892b13304af4dcbf20c2d85a51a1a195b16d6f55dc5b3d815d88ab1ad70722e",
+    "target_episodes.json": "1fa12ce9123bb0073affc2dcd3b348122188cf678eeff27c39d8ee011442f6ea",
+    "tasks.csv": "53411d257f7a3039dc7f1ef52ef57c5d375b5ba6aa114d261f03a0b572aadf69",
+    "tasks_outer.csv": "03c0107a556f9fda2051d698747fbc042d240d45a41973427d5b6e81c3157fa6",
+    "transport.csv": "56c2b449cd308ad14570d905d0d52d7b86b61355adbd7a5c71b97e12556da89b"
+  },
+  "partitions_additive": false,
+  "quality_receipt_sha256": "08571bccb8d4011b48693b07cc80613806e0f9dbb7987c82d4626cf37d92901a",
+  "transport_rows": 162
+}
