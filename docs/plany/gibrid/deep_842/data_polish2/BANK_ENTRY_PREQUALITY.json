@@ -1,0 +1,12 @@
+{
+  "bank_design_sha256": "d52dbb53929da5c2b91c585d871bd74d89146865d123dfb5764ffbee9f1f9bcc",
+  "control_only": "DYN842_D",
+  "independent_proofs": {
+    "independent_forecast": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a",
+    "independent_train": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a"
+  },
+  "profile": "DYN842_J",
+  "quality_not_yet_read": true,
+  "standalone_all24_all6_used_as_entry_filter": false,
+  "technical_entry": true
+}

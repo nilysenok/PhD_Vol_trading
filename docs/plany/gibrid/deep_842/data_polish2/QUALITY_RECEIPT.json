@@ -1,0 +1,22 @@
+{
+  "H152_compared": false,
+  "bank_entry_independent_of_standalone": true,
+  "counter_after": 229949,
+  "counter_before": 228545,
+  "exposure_sha256": "97cd779795a5ab8de3d49581cb702079c23c13fd7021fd4f0420e781de1cc37e",
+  "final_panels_read": 0,
+  "independent_proofs": {
+    "independent_forecast": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a",
+    "independent_train": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a"
+  },
+  "ledger_rows": 1404,
+  "outputs_sha256": {
+    "days.csv": "b33101adc29c1c3e5ba49ccee39eb12af3b622779cd4bb6dec404153d4bf6a08",
+    "decision.csv": "aae284aa70f3338ef63a11c61c45067219890d7f750016a5fb067d726c734e1b",
+    "groups.csv": "75edbb86c1a3d5822ffd3685da538186ff1d32692f3b8621527275b4b194f0e8",
+    "ledger.csv": "60840a85d62072189d34e0149069360bfd62520a6061be34c1048c1e1f9dada7"
+  },
+  "passed": 0,
+  "scope": "DYN842_DEV_QUALITY_ONLY",
+  "significance_computed": 0
+}
