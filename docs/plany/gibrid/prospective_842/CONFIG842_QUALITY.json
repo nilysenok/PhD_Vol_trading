@@ -3,13 +3,16 @@
   "counter_before": null,
   "current_Y_allowed": false,
   "final_admission": false,
-  "fit_root": "docs/plany/gibrid/early_842_fit_polish1",
-  "forecast_root": "docs/plany/gibrid/early_842_forecasts_polish1",
+  "fit_root": "docs/plany/gibrid/early_842_fit_polish2",
+  "forecast_root": "docs/plany/gibrid/early_842_forecasts_polish2",
   "independent_forecast": {
-    "path": "docs/plany/gibrid/early_842_independent_fixedtheta54/FORECAST_VALIDATION.json",
-    "sha256": "5baa37e7bb1a474baf9e8b808b76e125ac6e078dfce1ea4e6b006d0f2eae6c48"
+    "path": "docs/plany/gibrid/early_842_independent_trained54_polish2/FORECAST_VALIDATION.json",
+    "sha256": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a"
   },
-  "independent_train": null,
+  "independent_train": {
+    "path": "docs/plany/gibrid/early_842_independent_trained54_polish2/TRAIN_VALIDATION.json",
+    "sha256": "1120fe8652104d57bc61341d08507585b27231fb95cf0fd58994caf3e227c03a"
+  },
   "metadata": {
     "bank_design": {
       "path": "docs/plany/gibrid/individualization_20261217/PER_TASK_HYBRID_DESIGN.md",
@@ -32,7 +35,7 @@
       "sha256": "e67fb87e5414627c234ad8ef0f2d32a6acc2b843ae95220b0daf727f85a0a7db"
     }
   },
-  "quality_output": "docs/plany/gibrid/deep_842/data_polish1",
+  "quality_output": "docs/plany/gibrid/deep_842/data_polish2",
   "quality_read_allowed": false,
   "runtime_sha256": {
     "docs/plany/gibrid/g006/parts/a558/sources.csv": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
@@ -228,7 +231,7 @@
     "T2019": "2018-12-31",
     "full": "2016-12-31"
   },
-  "support_output": "docs/plany/gibrid/early_842_support_polish1",
+  "support_output": "docs/plany/gibrid/early_842_support_polish2",
   "support_read_allowed": true,
-  "support_sha256": "d9d1f466b631d2bb0999798c4df261a631cd75c7cda80a40acbc88115750bf7c"
+  "support_sha256": null
 }
