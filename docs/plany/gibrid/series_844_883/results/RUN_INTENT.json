@@ -1,0 +1,14 @@
+{
+  "code": {
+    "PLAN.md": "b6c65b0f7672efd458dbd8324db64ecafe0049a1beabbe4f2ca775bc81f1cdb5",
+    "model.py": "00fd7c6c6df0d84b544639734afd8d69d547e3ac735eb9cc4a3be02a294c7b2e",
+    "run.py": "495dabfa69474068be9be0f44940c07856524c1bde509cb262e978bf3677083f",
+    "score.py": "384662bee90c90638192153f9c85c3cf3d05567b3842db884fdc2ed00f5c2aef",
+    "verify.py": "f3ff2bac01f09b2f34816c364cbedc7d76ac2b087bf293f4e5328a16d01c9f3c"
+  },
+  "config": "cbf540ba3e11c164df8e6720248fa10d8a7ff0652a0a5be59a9e4615490575e0",
+  "counter_before": 229949,
+  "planned": 2160,
+  "prior": "08571bccb8d4011b48693b07cc80613806e0f9dbb7987c82d4626cf37d92901a",
+  "scope": "DEV_2015_2016_and_2015_2018"
+}

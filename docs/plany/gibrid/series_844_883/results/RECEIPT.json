@@ -1,0 +1,27 @@
+{
+  "all6": [],
+  "completed": true,
+  "counter_after": 232109,
+  "counter_before": 229949,
+  "evaluated": 2735280,
+  "final_admission": false,
+  "final_panels_read": 0,
+  "issued": 3080400,
+  "ledger": 2160,
+  "max_forecast_abs": 3.469446951953614e-17,
+  "max_forecast_rel": 3.6193270602780103e-14,
+  "max_metric_abs": 4.440892098500626e-16,
+  "max_metric_rel": 1.3640211570514397e-15,
+  "outputs": {
+    "EXPOSURE.jsonl": "688dfc5ea69c50039866bd243f7289a69f7684377e8b319991f296658ca799ec",
+    "FORECAST_LOCK.json": "f8f9958cd33255773a355b667d1a0ded17f954e7f7f79009e59b2e71df7ec704",
+    "RUN_INTENT.json": "49e0343d20dd825eb5774114f2b4022a762ce6375f93192a274c89c9aea1f3f7",
+    "decision.csv": "dfccc6b6af6255ee4ead2ba8b42802432cbc30227b4190376ded9bb3c67e4e72",
+    "diagnostics.csv": "5a6295195e65fd697a6297fc555e63e104696d959aee938dca63aa2f808200f7",
+    "ledger.csv": "a83dacb827f107d519fdcc9b623e3231dcb4ed86531d41bf6e255e3fb8f448e8",
+    "tasks.csv": "6665ba0b262ba78caf0ed0566a70a854dd7e5202926f37740667ef3301f7bd5e"
+  },
+  "passed": 0,
+  "personal": 4080,
+  "scores": 6480
+}
