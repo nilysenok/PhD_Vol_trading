@@ -1,0 +1,14 @@
+{
+  "all6": [],
+  "control_count": 25,
+  "counter_increment": 0,
+  "decisions": 240,
+  "forecasts": 3080400,
+  "independent_decisions": true,
+  "metrics": 6480,
+  "outer_block_wins": 3,
+  "passed": 0,
+  "personal": 4080,
+  "shared_input_loader": true,
+  "valid": 2735280
+}
