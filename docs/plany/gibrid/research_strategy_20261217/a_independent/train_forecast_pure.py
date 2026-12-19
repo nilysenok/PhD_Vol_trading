@@ -45,16 +45,19 @@ def clock_case():
     assert not compare([1e-12],[1.1e-12])['passed']  # absolute alone cannot pass.
 
 
-def end_to_end(root,corrupt=False,fixed_only=False):
+def end_to_end(root,corrupt=False,fixed_only=False,version='POLISH1'):
     frame=pd.DataFrame([(d,name,.01+.00001*i) for d in pd.date_range('2014-06-09','2018-01-02',freq='7D')
                         for i,name in enumerate(NAMES)],columns=['date','ticker','rv'])
+    config_file=io.base.REPO/'__fake_POLISH2_config.json'
+    config_body=json.dumps(dict(tau=1.,options=dict(json.loads((io.base.REPO/'docs/plany/gibrid/prospective_842/CONFIG842_CENTERED1.json').read_text())['options'],gtol=1e-10))).encode()
+    config_sha=sha256(config_body).hexdigest()
     expected=scopes();fitrows=[];trainrows=[];fitmodels={};independent={};files={};civils={};native={}
     for (tag,label),cut in expected.items():
         identifier='new_'+str(cut);old='old_'+str(cut);prefix=prepare(frame,np.datetime64(cut,'D'))
         theta=np.zeros(222);point=dict(theta=theta.tolist(),J=-2.,passed=True)
         fitted=dict(passed=True,selected='DIAGONAL',diagonal=point,full=point,location=prefix.location.tolist())
         meta=dict(cut=cut,past_digest=prefix.past_digest,pi=prefix.pi.tolist(),counts=prefix.counts.tolist())
-        fp=root/'primary'/'fits'/(identifier+'.json');fitsha=put(fp,dict(prefix_key=identifier,prefix=meta,result=fitted))
+        fp=root/'primary'/'fits'/(identifier+'.json');fitsha=put(fp,dict(prefix_key=identifier,prefix=meta,result=fitted,config_sha256=config_sha))
         fitrows.append(dict(tag=tag,block=label,prefix_key=identifier,fit=dict(path='fits/'+fp.name,sha256=fitsha)))
         trained=json.loads(json.dumps(fitted));trained['diagonal']['theta'][0]=1e-14;trained['full']['theta'][0]=1e-14
         own=root/'own'/(old+'.json');ownsha=put(own,dict(cut=cut,past_digest=prefix.past_digest,
@@ -78,20 +81,22 @@ def end_to_end(root,corrupt=False,fixed_only=False):
             p=root/'issued'/'native'/(key+'.npz')
             files[key]=dict(file='native/'+p.name,sha256=packet(p,dict(common,s=axis_h,h=np.array(h),forecasts=values)),fit_prefix_key=identifier)
             native[key]=SimpleNamespace(s=axis_h)
-    fit=root/'primary'/'FIT_RECEIPT.json';fitsha=put(fit,dict(completed=True,unique_prefixes=13,delivery_keys=54,scopes=fitrows))
+    fit=root/'primary'/'FIT_RECEIPT.json';fitsha=put(fit,dict(completed=True,unique_prefixes=13,delivery_keys=54,scopes=fitrows,config_sha256=config_sha))
     train=root/'own'/'TRAIN_RECEIPT.json';trainsha=put(train,dict(completed=True,independent_training_performed=True,
-          prefixes=independent,delivery_keys=sorted(files),scopes=trainrows))
+          prefixes=independent,delivery_keys=sorted(files),scopes=trainrows,protocol='NUMERICAL_POLISH2',optimization_gtol=1e-10))
     issued=root/'issued'/'FORECAST_RECEIPT.json';issuedsha=put(issued,dict(completed=True,files=files,civil_files=civils,
-          fit_receipt_sha256=fitsha,current_Y_reads=0,quality=False,final_admission=False,numerical_version='POLISH1'))
-    args=Namespace(root_authorized=True,fixed_theta_only=fixed_only,out=str(root/'out'),
+          fit_receipt_sha256=fitsha,current_Y_reads=0,quality=False,final_admission=False,numerical_version=version))
+    args=Namespace(root_authorized=True,numerical_version=version,numerical_config=str(config_file),numerical_config_sha256=config_sha,fixed_theta_only=fixed_only,out=str(root/'out'),
           train_receipt='/missing/DO_NOT_READ_TRAIN' if fixed_only else str(train),train_sha256=None if fixed_only else trainsha,
           fit_receipt=str(fit),fit_sha256=fitsha,forecast_receipt=str(issued),forecast_sha256=issuedsha)
+    original_read=Path.read_bytes
+    def body(path):return config_body if path==config_file else original_read(path)
     def git(command,**kwargs):return (io.base.REPO/command[2].split(':',1)[1]).read_bytes()
     from models_v2.gl3v.gibrid.dynamic_joint_a.adapter842 import readers
     def last(label):
         year=int(label[:4]);month=3*int(label[-1])-2 if 'Q' in label else 1
         return np.datetime64(f'{year}-{month:02d}-02','D')
-    with patch.object(io.base,'preflight',return_value=({},{})),patch.object(io.subprocess,'check_output',side_effect=git),\
+    with patch.object(Path,'read_bytes',body),patch.object(io.base,'preflight',return_value=({},{})),patch.object(io.subprocess,'check_output',side_effect=git),\
          patch.object(source,'load',return_value=frame),patch.object(readers,'native_metadata',side_effect=lambda key,**kwargs:native[key]),\
          patch.object(caller,'end_day',side_effect=last):
         if corrupt:
@@ -110,6 +115,13 @@ def end_to_end(root,corrupt=False,fixed_only=False):
             except ValueError:pass
             else:raise AssertionError('last packet SHA mutation accepted')
             decoder.assert_not_called()
+        if version=='POLISH2':
+            args.numerical_config_sha256='0'*64
+            with patch.object(io.np,'load') as decoder:
+                try:io.snapshot(args)
+                except ValueError:pass
+                else:raise AssertionError('wrong POLISH2 config hash accepted')
+                decoder.assert_not_called()
     proof=json.loads((root/'out'/'FORECAST_VALIDATION.json').read_text())
     assert proof['passed'] and proof['independent_training_performed']==(not fixed_only) and len(proof['prefix_keys'])==13
     assert (root/'out'/'TRAIN_VALIDATION.json').exists()==(not fixed_only)
@@ -132,6 +144,7 @@ def main():
     with tempfile.TemporaryDirectory() as temporary:
         root=Path(temporary);end_to_end(root/'valid');end_to_end(root/'bad_native',corrupt=True)
         end_to_end(root/'fixed_no_train',fixed_only=True)
+        end_to_end(root/'polish2',version='POLISH2')
     print('PASS invented13/18/54 full TRAIN+forecast mapping; strict clock/native/tail; default before reads; no actual source/Y/fit')
 
 

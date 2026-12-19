@@ -1,0 +1,39 @@
+{
+  "scope": "INDEPENDENT_ALL13_NUMERICAL_POLISH2",
+  "old_train_receipt_sha256": "d8ced312c9a2d8deb99790b781533e09a4fc635ba1c80d71d132a1d6537f4e5a",
+  "files": {
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/reference.py": "6bd92d53f4ecba2c15c4df043d47074ef09a7a614b1bfef71c2872df00b5e961",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/solver_reference.py": "20d357ea20a3360a9f2dad202c928bc689feb44c1eff279e057fa739697964c0",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/gradient_reference.py": "b1c4b377b7dcf64025ea8935a81e64b48c0b4861af5f2fb2646d921ed730022c",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_ad.py": "44012e87f9b058c83cecccbd430e98ce9721bef9664251670d18217f264f947d",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_filter.py": "68df575d83a7a183c9def8821acb6ba66c9eb73e8d59e65819d982fbf79c9d7e",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_source.py": "612574b9e8a2057a9596712cf62117fec466c5682d40ff28709442e877ff4709",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_solver.py": "967bfd09551069a38623ef5169f1a7a02ca9d2a0e7dd2bbe77bd8a3e8378d577",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_refine.py": "37e5dce8c48d7146b8d6e1ca45b577d1a17e97f71133c2b2a17f299e106cfda4",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_delta.py": "ab9ca11a837afc1629552ad2ccf260604cc32ccd035ba8214cf469e7fb689dd6",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_predict.py": "138e98204add898e3c60a450217830f2789491cdc0269335e2c0d0c5b06dc147",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_complex.py": "371f5812ac6dbdf792a97629be7796bd1014346d03e9056aeb7924c54e669957",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_audit.py": "5a0036c86638cef12d75f55864e4a2ee8074965262942b52b26ef8df33367a9a",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_firstcut.py": "5f80449bbdfbfbe85997257396abe0a3dc0a8c95d780bbee05bc7f4406210f83",
+    "docs/plany/gibrid/prospective_842/CONFIG842_CENTERED1.json": "404422165346be6826b166768dbcd10f1c7e04445069ea68a3ba75dd91218d07",
+    "docs/plany/gibrid/prospective_842/NUMERICAL_CARD.md": "92c3d26e6473294756e152008d3a1535cfe61979a1cd2513c75dfce4d11759f9",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_allcuts_polish2.py": "6aae048ad3dbb2c90be8cbf990c56cb51a89257d357808c76d6224dca5368b44",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_polish2.py": "6d4f70b01f4864ab37e7d71facc89dea6729146c0c1ea8702d2bddfdb1043635",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_expand_source.py": "98aae484fc0c0355b2116d9c848f4164229d109c34f564f8460e7575d475a022"
+  },
+  "tau": 1.0,
+  "options": {
+    "c1": 0.0001,
+    "c2": 0.9,
+    "certificate_atol": 2e-09,
+    "certificate_rtol": 2e-09,
+    "gtol": 1e-10,
+    "maxiter": 2000,
+    "xrtol": 0.0
+  },
+  "source_window": "2014-06-09..<2018-01-01",
+  "workers": 3,
+  "per_cut_seconds": 1800.0,
+  "optimizer_restart": false,
+  "quality": false
+}

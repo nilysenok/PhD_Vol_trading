@@ -20,6 +20,8 @@ def snapshot(args):
         if subprocess.check_output(['git','show','HEAD:'+relative],cwd=base.REPO)!=p.read_bytes():
             raise ValueError('committed independent all54 forecast code required')
         binding[relative]=sha256(p.read_bytes()).hexdigest()
+    version=getattr(args,'numerical_version','POLISH1')
+    if version not in ('POLISH1','POLISH2'):raise ValueError('registered numerical version required')
     fixed=getattr(args,'fixed_theta_only',False) is True
     train=None if fixed else artifact(args.train_receipt,args.train_sha256)
     fit=artifact(args.fit_receipt,args.fit_sha256);issued=artifact(args.forecast_receipt,args.forecast_sha256)
@@ -30,7 +32,17 @@ def snapshot(args):
     if (issued['completed'] is not True or len(issued['files'])!=54 or len(issued['civil_files'])!=18
             or issued['fit_receipt_sha256']!=args.fit_sha256 or issued['current_Y_reads']!=0
             or issued['quality'] is not False or issued['final_admission'] is not False
-            or issued['numerical_version']!='POLISH1'):raise ValueError('new primary complete POLISH1 forecast receipt')
+            or issued['numerical_version']!=version):raise ValueError('new primary complete POLISH1 forecast receipt')
+    if version=='POLISH2':
+        p=path(args.numerical_config).resolve();numerical=artifact(p,args.numerical_config_sha256)
+        relative=str(p.relative_to(base.REPO))
+        if subprocess.check_output(['git','show','HEAD:'+relative],cwd=base.REPO)!=p.read_bytes():raise ValueError('committed POLISH2 config required')
+        original=json.loads((base.REPO/'docs/plany/gibrid/prospective_842/CONFIG842_CENTERED1.json').read_text())
+        if numerical['tau']!=1. or numerical['options']!={**original['options'],'gtol':1e-10} or fit['config_sha256']!=args.numerical_config_sha256:
+            raise ValueError('same objective tighter POLISH2 config required')
+        if not fixed and (train.get('protocol')!='NUMERICAL_POLISH2' or train.get('optimization_gtol')!=1e-10):
+            raise ValueError('own completed POLISH2 TRAIN required')
+        binding[relative]=args.numerical_config_sha256
     expected=scopes();old_schedule={} if fixed else {(r['tag'],r['block']):r['prefix_key'] for r in train['scopes']}
     if not fixed and set(expected)!=set(old_schedule):raise ValueError('independent18-scope schedule')
     models={};old={};links=[];fitroot=Path(args.fit_receipt).parent
@@ -40,6 +52,7 @@ def snapshot(args):
         if not p.is_relative_to(fitroot.resolve()):raise ValueError('fit artifact path containment')
         record=artifact(p,row['fit']['sha256'])
         if record['prefix_key']!=identifier or record['prefix']['cut']!=cut:raise ValueError('new primary cut link')
+        if version=='POLISH2' and record['config_sha256']!=args.numerical_config_sha256:raise ValueError('POLISH2 per-fit configuration link')
         independent=None
         if not fixed:
             reference=train['prefixes'][old_schedule[key]];independent=artifact(path(reference['path']),reference['sha256'])

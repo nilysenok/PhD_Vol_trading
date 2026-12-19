@@ -26,10 +26,11 @@ def state_compare(actual,expected):
 def run(args):
     binding,training,fit,issued,models,own,links,packets=io.snapshot(args)
     fixed_only=getattr(args,'fixed_theta_only',False) is True
+    version=getattr(args,'numerical_version','POLISH1')
     out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
     store(out/'RUN_INTENT.json',dict(scope='INDEPENDENT_ALL54_FIXED_THETA_ONLY' if fixed_only else 'INDEPENDENT_ALL13_TRAIN_AND_ALL54_FORECAST_COMPARISON',files=binding,
           train_receipt_sha256=None if fixed_only else args.train_sha256,fit_receipt_sha256=args.fit_sha256,
-          forecast_receipt_sha256=args.forecast_sha256,current_Y_reads=0,quality=False,final=False))
+          forecast_receipt_sha256=args.forecast_sha256,current_Y_reads=0,quality=False,final=False,numerical_version=version))
     reports=[]
     try:
         from .train_forecast_source import load
@@ -104,7 +105,7 @@ def run(args):
               full_prediction_comparison_passed=not fixed_only,fixed_theta_filter_and_forecast_passed=True,
               forecast_absolute_and_relative_tolerance=1e-11,state_absolute_tolerance=1e-11,
               source_scope='date/ticker/rv 2014-06-09..<2019-01-01; STATE9 raw date<origin',
-              current_Y_reads=0,quality=False,final_admission=False,source_model_admission=False)
+              current_Y_reads=0,quality=False,final_admission=False,source_model_admission=False,numerical_version=version)
         if not fixed_only:store(out/'TRAIN_VALIDATION.json',proof)
         store(out/'FORECAST_VALIDATION.json',proof)
         return 0
@@ -115,9 +116,13 @@ def run(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--root-authorized',action='store_true');p.add_argument('--out');p.add_argument('--fixed-theta-only',action='store_true')
+    p.add_argument('--numerical-version',choices=('POLISH1','POLISH2'),default='POLISH1')
+    p.add_argument('--numerical-config');p.add_argument('--numerical-config-sha256')
     for key in ('train-receipt','train-sha256','fit-receipt','fit-sha256','forecast-receipt','forecast-sha256'):p.add_argument('--'+key)
     a=p.parse_args()
     if not a.root_authorized:print('DEFAULT DENY: all13 TRAIN/all54 forecast preparation only')
     elif any(getattr(a,k) is None for k in (('out','fit_receipt','fit_sha256','forecast_receipt','forecast_sha256') if a.fixed_theta_only else ('out','train_receipt','train_sha256','fit_receipt','fit_sha256','forecast_receipt','forecast_sha256'))):
         p.error('explicit immutable artifacts and fresh out required')
+    elif a.numerical_version=='POLISH2' and (a.numerical_config is None or a.numerical_config_sha256 is None):
+        p.error('POLISH2 requires exact committed numerical config and SHA')
     else:raise SystemExit(run(a))

@@ -28,7 +28,9 @@
     "strict forecast absolute AND relative rejection",
     "primary and own certified tail bounds",
     "delivery metadata fit-prefix link checked in addition to packet prefix",
-    "fixed-theta-only full54 with nonexistent TRAIN path; no TRAIN proof/no training claim"
+    "fixed-theta-only full54 with nonexistent TRAIN path; no TRAIN proof/no training claim",
+    "full invented13/18/54 POLISH2 version with exact numericconfig binding",
+    "wrong POLISH2 config SHA rejects before decoder"
   ],
   "before_actual_fixes": [
     "toy N1 theta shape corrected from8 to6",
@@ -38,13 +40,13 @@
   "command": "python3 -W error -m docs.plany.gibrid.research_strategy_20261217.a_independent.train_forecast_pure",
   "pending": "Actual root GO after both independent all13 training and new complete POLISH1 forecast receipt",
   "files": {
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast.py": "39fb27b871e3725c2cd47717d7f47334eb40063eba8cda8202846e554281ca71",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast.py": "2425ed365f07d5103efe4641b37f5270131e35be22c2aae0597264778f1fe573",
     "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_core.py": "965283dc6f54b9cde5a727ffddebe346a642b61a2fc55a09ce22a84bc4ebf863",
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_io.py": "27f18c2c49259c5075782228841a784bdcb7a68a9d68e2c13a62db2867338c24",
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_io.py": "fbf16560a4093b8c36ecfa7f221ea692f347b1d9816901bd021381b7421f69ed",
     "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_source.py": "cfaf7b07e273c5242a759477e094d654f99c32706791866a6590ca1351b41753",
-    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_pure.py": "876800e4e5cedffc6cec23b219f4497416898c69806e8b81d9a20f442f49d847"
+    "docs/plany/gibrid/research_strategy_20261217/a_independent/train_forecast_pure.py": "4ae15003354c9e88000b6c70b836f3a38abebac73f32e70e829048ed5db7e9f1"
   },
-  "previous_preparation_sha256": "452c0ff1f3c8d0861e3722af46891986dc19a71e149837beb7c4e99383aee634",
+  "previous_preparation_sha256": "d77be676aaf4cb6f5075279f48a5b5aa7a1eac0144ad0415f616aa0c67a6409f",
   "fixed_theta_only_mode": {
     "flag": "--fixed-theta-only",
     "training_receipt_required": false,
@@ -56,5 +58,16 @@
     "full_prediction_comparison_passed": false,
     "TRAIN_VALIDATION_written": false,
     "quality_remains_blocked": true
+  },
+  "numerical_versions": {
+    "default": "POLISH1",
+    "explicit_POLISH2": "--numerical-version POLISH2 --numerical-config PATH --numerical-config-sha256 SHA",
+    "POLISH2_configuration_bound_to": [
+      "committed exact config bytes/SHA",
+      "fit receipt config_sha256",
+      "each fit record config_sha256"
+    ],
+    "own_POLISH2_requirement": "TRAIN protocol NUMERICAL_POLISH2 and optimization_gtol1e-10",
+    "old_POLISH1_behavior_preserved": true
   }
 }
