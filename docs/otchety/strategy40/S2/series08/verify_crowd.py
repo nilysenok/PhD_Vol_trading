@@ -39,7 +39,7 @@ def snapshot(p,sig,choose):
                 for a in paid:
                     j=int(a['j'])
                     assert a['review_at']==now
-                    for label,group in zip(('owners','ready','kept'),(active,eligible,selected)):
+                    for label,group in zip(('owners','ready','kept'),(active,set(eligible),selected)):
                         assert set(h for h in range(17) if int(a[label])>>h&1)==group
                     p.decisions[k,i,j]=440 if j in selected else 224
     p.snapshot=inspect
