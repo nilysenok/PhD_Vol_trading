@@ -232,3 +232,17 @@ def test_fixed_and_rolling_anchors_only_after_extended_morning():
     r=deadlines(p,d)
     assert [r[k][120,0] for k in 'ABC']==[154,100,154]
     assert all(v[120,0]==56 for v in deadlines(p,order(p,y,y,e,56)).values())
+
+
+def test_exit_depends_on_actual_delayed_entry():
+    from .rules194 import response
+    p,e=example()
+    y=p.close[:,:,45]
+    y[120:125,0]=[95,94,94,91,92]
+    p.open[120,0,47]=92
+    p.execute=response
+    u=order(p,y,y,e,278)
+    for k,expected in [('A',[100,209]),('B',[154,278])]:
+        for delay,stamp in enumerate(expected):
+            b=trade(p,{k:u},Scenario(delay=delay),[(k,)])[k]
+            assert b['sell'][0]==stamp

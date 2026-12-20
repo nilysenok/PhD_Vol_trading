@@ -71,6 +71,9 @@ def exact(row,funds,p,cfg,sig,key,k):
         return None
     assert row['status']=='carry' and row['q']==q and row['o']==opening and row['side']==1
     request=int(sig[key+'anchor'][d,j])
+    if hasattr(p,'expected'):
+        paid=amount(opening,q,cfg.bp)
+        request=p.expected(key,i,j,opening,q,integer(paid)+integer(paid/2000),cfg,request)
     h=request//54
     due=request%54+cfg.delay*int(request%54 in {1,2,46})
     t=next(t for t in range(due,53) if np.isfinite(p.open[i+h,j,t]))

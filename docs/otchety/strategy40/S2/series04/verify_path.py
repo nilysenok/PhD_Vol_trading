@@ -244,3 +244,36 @@ def verify193(p,sig):
         for k,r in due.items():
             assert sig[k+'anchor'][t-p.first,j]==r
     return {k:46 for k in 'ABCD'}
+
+
+def conditional(p,sig,method):
+    e=extended(p,sig)
+    for i,j in zip(*np.where(e)):
+        bound=278 if p.close[i+1,j,1]<p.close[i+1,j,0] else 56
+        for k in 'ABCD':
+            assert sig[k+'anchor'][i-p.first,j]==bound
+    p.expected=method
+    return {k:46 for k in 'ABCD'}
+
+
+def verify194(p,sig):
+    def expected(k,t,j,opening,q,pay,cfg,bound):
+        if k=='D' or bound==56:
+            return bound
+        y=p.close[:,:,45]
+        r=y[t:t+5,j]/p.market[t:t+5,45,3]
+        low=r[0]
+        group=next(([h for h in g if h!=j] for g in sectors() if j in g),[])
+        for i in range(t+1,t+5):
+            n=i-t
+            if k=='A' and y[i,j]<opening and r[n]<low:
+                return 54*n+46
+            if k=='B' and n>1 and all(a<opening for a in y[i-1:i+1,j]):
+                return 54*n+46
+            if k=='C' and group:
+                m=np.prod(y[i,group]/y[t,group])**(1/len(group))
+                if m>1 and y[i,j]/y[t,j]/m<=y[t,j]/y[t-1,j]:
+                    return 54*n+46
+            low=min(low,r[n])
+        return bound
+    return conditional(p,sig,expected)

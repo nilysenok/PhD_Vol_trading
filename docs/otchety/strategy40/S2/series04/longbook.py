@@ -21,7 +21,7 @@ def order(p,z,s,e,deadline,entry=46):
                 np.broadcast_to(deadline,z.shape),entry,52,'multi')
 
 
-def fill(p,row,rule,cfg,wallet,turn,weight):
+def fill(p,row,rule,cfg,wallet,turn,weight,key):
     d,j=int(row['day']),int(row['j'])
     i=d+p.first
     k=rule.entry+cfg.delay
@@ -48,7 +48,10 @@ def fill(p,row,rule,cfg,wallet,turn,weight):
         return
     debit,buy_fee=charge(q,paid)
     assert debit+buy_fee<=wallet
-    h,t=divmod(int(rule.anchor[i,j]),54)
+    limit=int(rule.anchor[i,j])
+    due=p.execute(p,key,i,j,opening,q,debit+buy_fee,cfg,limit) if hasattr(p,'execute') else limit
+    assert due<=limit
+    h,t=divmod(due,54)
     assert 1<=h<=10
     due=t+cfg.delay if t in (1,2,46) else t
     row['due']=54*h+due
@@ -115,7 +118,7 @@ def trade(p,rules,cfg,groups):
             for k,row in jobs:
                 if rules[k].accept[d+p.first,j]:
                     assert last[k][j]<d
-                fill(p,row,rules[k],cfg,money,turns[k],weights[k])
+                fill(p,row,rules[k],cfg,money,turns[k],weights[k],k)
                 if row['q']:
                     last[k][j]=d+int(row['sell'])//54
                     pending[k,j]=int(row['net'])
