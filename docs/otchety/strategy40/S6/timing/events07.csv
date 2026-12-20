@@ -82,3 +82,8 @@ msk,category,action,id,detail
 2026-12-20T16:47:39+0300,independent,start,S607_holds,positive two synthetic holds 0 CALL
 2026-12-20T16:48:00+0300,independent,elapsed,S607_holds,0.310
 2026-12-20T16:48:00+0300,independent,end,S607_holds,102 distinct over six weekdays; no censor
+2026-12-20T16:52:18+0300,independent,elapsed,S607_mock_core,1.06
+2026-12-20T16:52:18+0300,independent,elapsed,S607_mock_all,8.63
+2026-12-20T16:53:22+0300,independent,elapsed,S607_mock_quantile,7.38
+2026-12-20T16:53:35+0300,independent,elapsed,S607_mock_core_pass,7.53
+2026-12-20T16:53:35+0300,docs,mark,S607_analysis_method,82 tests passed; percentage scale fixed for weighted quantiles
