@@ -64,3 +64,5 @@ msk,category,action,id,detail
 2026-12-20T16:28:30+0300,calc,start,S607_load01,one synthetic storage trial after act 623df9487
 2026-12-20T16:32:07+0300,calc,end,S607_load01,PASS 1096 SHA and two interrupted workers
 2026-12-20T16:32:07+0300,calc,elapsed,S607_load01,207.88
+2026-12-20T16:32:28+0300,docs,start,S607_load_note,separate both forecasts and charges from observations
+2026-12-20T16:33:07+0300,docs,end,S607_load_note,forecast physical measurement and recovery verified
