@@ -437,3 +437,8 @@ def verify403(p,sig):
 def verify404(p,sig):
     from .verify_morning import verify404
     return verify404(p,sig)
+
+
+def verify405(p,sig):
+    from .verify_offer import verify405
+    return verify405(p,sig)
