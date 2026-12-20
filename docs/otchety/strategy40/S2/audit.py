@@ -27,6 +27,8 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         return
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
+    if mode=='reopen' and anchor==0:
+        events.append((8,'time'))
     if mode=='two_terms' and anchor==0:
         events.append((9,'time'))
     if mode == 'moving':
@@ -274,7 +276,10 @@ def audit(name, output, folder=HERE, extra=None):
             check_later.same(books,[(k,'D') for k in 'ABC'])
         if result['number']==78:
             check_later.same(books,[('A','D'),('B','T'),('C','D')])
-        if result['number']==76:
+        if result['number']==107:
+            first=books['C'][sig['Canchor'][books['C']['day'],books['C']['j']]==1]
+            assert np.array_equal(first,books['D'])
+        if result['number'] in (76,107):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
@@ -296,6 +301,11 @@ def audit(name, output, folder=HERE, extra=None):
         for key,b in books.items():
             prior = np.zeros((len(p.days), M), dtype=np.int64)
             prior[b['day'], b['j']] = b['net']
+            carry=b[b['sell']>=54]
+            if len(carry):
+                d,j=carry['day'],carry['j']
+                prior[d,j]-=carry['next_net']
+                prior[d+1,j]+=carry['next_net']
             history[key] = np.vstack([np.zeros((1, M), dtype=int), prior.cumsum(axis=0)[:-1]])
         money = {}
         reconciled = {}

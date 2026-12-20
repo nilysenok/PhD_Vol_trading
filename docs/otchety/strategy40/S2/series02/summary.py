@@ -34,7 +34,9 @@ def review():
             for k,book in b.items():
                 a=np.zeros(len(days),np.int64)
                 np.add.at(a,book['day'],book['net'])
-                assert (book['sell']<54).all()
+                for r in book[book['sell']>=54]:
+                    a[r['day']]-=r['next_net']
+                    a[r['day']+1]+=r['next_net']
                 assert a.sum()==round(s['base']['arms'][k]['net']*100)
                 money[k]=a
         for k,r,offset in result['pairs']:

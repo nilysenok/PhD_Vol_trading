@@ -177,3 +177,27 @@ def verify106(p,sig):
     for k,m in masks.items():
         assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
         assert np.array_equal(m[p.first-1:-1],sig[k+'accept'])
+
+
+def verify107(p,sig):
+    raw=history(p)['C']
+    l=np.log(pd.DataFrame(p.close[:,:,51]).div(p.market[:,51,3],axis=0))
+    h=l.shift(2).rolling(50)
+    cutoff=(h.mean()-h.std()*2.5).to_numpy()
+    p.hold=np.zeros_like(raw)
+    p.calm=np.zeros_like(raw)
+    for j in range(17):
+        skip=-1
+        for t in np.flatnonzero(raw[p.first-1:-2,j])+p.first:
+            if skip==t:
+                continue
+            p.hold[t,j]=True
+            skip=t+1
+            p.calm[t,j]=np.log(p.close[t,j,41]/p.market[t,41,3])<cutoff[t,j]
+    for k in 'ABCD':
+        event=p.hold.copy()
+        if k=='C':
+            event[1:] |= p.hold[:-1]
+            assert np.array_equal(p.hold[p.first:],sig['Canchor'])
+        for attr in ('signal','accept'):
+            assert np.array_equal(event[p.first:],sig[k+attr])

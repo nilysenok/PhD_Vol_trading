@@ -27,7 +27,10 @@ def breakdown(output,data,p):
             active=np.zeros(len(live),bool)
             np.add.at(net,b['day'],b['net'])
             active[b['day'][b['q']>0]]=True
-            assert np.all(b['sell']<54)
+            c=b[b['sell']>=54]
+            np.add.at(net,c['day'],-c['next_net'])
+            np.add.at(net,c['day']+1,c['next_net'])
+            active[c['day']+1]=True
             assert net.sum()==round(a['net']*100)
             common=active&live
             own=active&~live
@@ -52,6 +55,11 @@ def check_extra(output,n):
             b=books[k]
             cash=pd.Series(b['net']/100,index=b['day'])
             dates=set(b['day'][b['q']>0])
+            carry=b[b['sell']>=54]
+            if len(carry):
+                dates.update(carry['day']+1)
+                legs=pd.Series(carry['next_net']/100,index=carry['day'])
+                cash=pd.concat([cash,-legs,legs.set_axis(legs.index+1)])
             common=dates.intersection(np.flatnonzero(live))
             assert len(common)==row['dates'] and len(dates-common)==row['additional']
             assert abs(sum(ref[d] for d in common)-row['bi'])<1e-6

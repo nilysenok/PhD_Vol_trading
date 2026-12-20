@@ -100,7 +100,9 @@ def metrics(p, rule, b, cfg, parts=None):
         fill_limit=b['debit'].sum() / max(1, b['limit'].sum()),
         status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > np.where(b['sell']>=54,62,
                     np.where(rule.anchor[b['day']+p.first,b['j']]>0,19,9)
-                    if rule.exit=='two_terms' else rule.end)).sum(),
+                    if rule.exit=='two_terms' else
+                    np.where(rule.anchor[b['day']+p.first,b['j']]>0,rule.end,8)
+                    if rule.exit=='reopen' else rule.end)).sum(),
         crossed=(b['o'][hit] >= rule.target[i, j]).sum(),
         gross=b['gross'].sum()/100, fee=b['fee'].sum()/100, net=b['net'].sum()/100,
         impact=(b['gross'] - b['net'] - b['fee']).sum()/100,
@@ -176,6 +178,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(main['shared']['dates'])>=20
         if number in (82,87):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
+        if number==107 and left in 'AB':
+            t['powered'] &= bool(min(main['extra'][left]['halves'])>=20)
         if number == 76 and left in 'AB':
             t['powered'] &= bool(min(main['night'][left]['halves'])>=20)
         if number in (73,78) and left=='C':

@@ -98,3 +98,20 @@ def test_auction_breadth():
     assert r['B'].accept[120,0] and not r['C'].accept[120,0]
     p.close[120,10:,0]=np.nan
     assert not rules(p)['D'].signal[120,0]
+
+
+def test_mark_and_reopen():
+    from series02.rules107 import rules,starts
+    from book import Scenario,matrices,execute
+    e=np.ones((7,1),bool)
+    assert np.flatnonzero(starts(e,1)).tolist()==[1,3,5]
+    p=daily_fixture()
+    p.open[121,0,8]=120
+    cfg=Scenario()
+    r=rules(p)
+    a=execute(p,r['A'],cfg)
+    c=execute(p,r['C'],cfg)
+    assert list(c[c['j']==0]['sell'])==[43,8]
+    arr=matrices(p,a,cfg)
+    assert arr['active'][:,0].all() and arr['net'][1,0]>0
+    assert a['net'].sum()==arr['net'].sum()
