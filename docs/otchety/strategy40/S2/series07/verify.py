@@ -29,6 +29,9 @@ def audit(p,name,n,output,folder):
     if n>=304:
         from . import verify_dusk
         methods=vars(verify_dusk)
+    if n>=307:
+        from . import verify_across
+        methods=vars(verify_across)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}

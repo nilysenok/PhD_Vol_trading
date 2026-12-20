@@ -10,7 +10,7 @@ FOLDER=HERE/'series07'
 
 
 def sources(n,module):
-    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_wait.py','verify_wait.py','verify_dusk.py','orders.py',
+    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_wait.py','test_across.py','at_open.py','across.py','verify_across.py','verify_wait.py','verify_dusk.py','orders.py',
             '../series06/publish.py','../series06/at_open.py','../series06/verify_day.py',
             '../series06/PROTOCOL.md','../series06/rules267.py','../series06/rules268.py',
             '../series03/rules153.py','../series04/rules180.py',
@@ -36,7 +36,7 @@ def main(action,n,name,other=None):
         if action=='run':
             p.rights=rights(p)
             if getattr(module,'VARIABLE',False):
-                from series06.at_open import calculate as run
+                from .at_open import calculate as run
             else:
                 run=calculate
             run(p,enriched(module),output,n)
