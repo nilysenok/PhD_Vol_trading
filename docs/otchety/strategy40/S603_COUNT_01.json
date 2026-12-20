@@ -1,0 +1,63 @@
+{
+  "N": 20696,
+  "current": {
+    "S5": 9539,
+    "S6": 11157
+  },
+  "event": "PASS",
+  "previous": "0a5982aada72482d7b3756f9463c37a569ce55ee015c076cf03711bc6c5f8d0d",
+  "publications": [
+    {
+      "charged": 369709056,
+      "files": 307,
+      "grant": "b9b0ad700f8a2bf5c7d48c981ba1545af9a4b163c54f450d74bbeae785460567",
+      "ids": [
+        "5029385c850e42748c4eb30715eac34b",
+        "48cc391ee92a4e0e8f7232653ae96c05",
+        "0c170f920d3b49389b02565bddb0ccaf",
+        "6d40947bc393437ea2b68d44fd373b5c",
+        "6845fa975e874c18aaf339dd84edb269",
+        "11e263b47cc74037b552b9d3473513d2",
+        "fa7691f4db27442c9ea38cc962fc8a69",
+        "b75e37257fc74fcc9d2ba2b515bf3ece",
+        "8790c9fd73b2416483e5defd847f8e74",
+        "dc3e48125eda400fac934db4da181354",
+        "166328a207b14693901de8f38cb5348f",
+        "6787ee63009341a2b28e0dad5c76b9e3"
+      ],
+      "lifecycle": "dae27ccc97c7b6c220aed178420711b068339209a4fe25471a1f6406527d7218",
+      "proof": "c0cd1b3cb97367472dfdc2d167852784ffefdb7e5921a30aacd51fa28351f80a",
+      "receipt": "b3fe3fb04aad073e4353a0b85cfa64b6d8632e6003b0d981e5dc66c88ef91b01",
+      "registry": "295a8ad052ddd2476c1d5eafa8fbf22d28585109c2e10d9778f3197747e41edc",
+      "role": "author",
+      "run": "a4bb8cc9535b49abbdcaabc4ab66b548",
+      "strategy": "S6"
+    },
+    {
+      "charged": 460718080,
+      "files": 307,
+      "grant": "54a3a441f943215bab48f70b49238b0b1de62fc4c0c7f1272af93cf8ff889e62",
+      "ids": [
+        "aff9788450554c629c1c0fa3a3bbd181",
+        "1bf1e300780f4e6e8983ee4d8747ad05",
+        "c66c8c23f7cf4e2e8454dc6cb93a70d7",
+        "236e2c4d6c404cb7a37118c921af0e87",
+        "c8fa3f149535442c8adbbcb83b264dc5",
+        "4fb60815f5624f1f921775eeb21426fb",
+        "1b0a0fa61260479aa8055ffa15db6cb8",
+        "c9201cbf75154024813e46697aae40e0",
+        "16168feaa3cb48879def0115e4e9b094",
+        "ffa0dd27752343e8a5dd13c0947b505c",
+        "73834fca9aa440cc91de46d032e27e38",
+        "fd75628fae964193890004be00974783"
+      ],
+      "lifecycle": "f50f8e5972420568bc81af6e0cc5fdaf25ef91bd13f8576e78a15ea1464db572",
+      "proof": "c0cd1b3cb97367472dfdc2d167852784ffefdb7e5921a30aacd51fa28351f80a",
+      "receipt": "448477cf3f3fe53835848e8b7a25aae24cbc78edad039794c279be9191182e65",
+      "registry": "4d79904f9cc68cb8cfa6d502ff4385e4696aa2b828ca2b05bf26b4431a68224c",
+      "role": "independent",
+      "run": "0ec017fec08b4509b9412da42ce00341",
+      "strategy": "S6"
+    }
+  ]
+}
