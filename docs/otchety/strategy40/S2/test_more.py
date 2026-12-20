@@ -91,3 +91,12 @@ def test_third_strict_tie_and_age():
     q=third(x)
     assert q[60,0]==q[120,0]==2
     assert np.isnan(q[59,0]) and np.isnan(q[121,0])
+
+
+def test_beta_vs_cash():
+    from rules88 import allocations
+    z=np.arange(-8.,9.)[None,:]
+    beta=np.ones_like(z)
+    beta[0,0]=3
+    w=allocations(z,z,beta)
+    assert w['A'][0,0]==1 and w['B'][0,0]==.25 and w['C'][0,0]==.5

@@ -68,6 +68,8 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==88:
+            summary[scenario]['risk']=module.risk(p,books)
         if number==86:
             summary[scenario]['calendar']=module.calendar(p,arrays)
         if number in (84,85):
@@ -115,6 +117,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n==88:
+        sources.extend(['rules68.py','rules72.py'])
     if n==85:
         sources.extend(['rules84.py'])
     if n >= 82:

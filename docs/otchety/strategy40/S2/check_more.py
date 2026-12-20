@@ -142,3 +142,37 @@ def verify87(p,sig):
         w=a[np.isfinite(a)][-60:]
         tests=(x[i,j]<median(w)-2*s[i,j],(w<=x[i,j]).sum()<3,r[i,j] < -2*t[i,j],e[i,j])
         assert all(sig[k+'signal'][d,j]==a for k,a in zip('ABCD',tests))
+
+
+def verify88(p,sig):
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    m=np.log(p.market[:,2,3]/p.market[:,1,0])
+    beta=np.full_like(x,np.nan)
+    for j in range(len(NAMES)):
+        seq=[]
+        for i in np.flatnonzero(np.isfinite(x[:,j])):
+            t=seq[-60:]
+            if len(t)==60 and i-t[0]<=120 and m[t]@m[t]>0:
+                beta[i,j]=(x[t,j]@m[t])/(m[t]@m[t])
+            seq.append(i)
+    r=np.where(beta>0,x-beta*m[:,None],np.nan)
+    s=robust(r)
+    for d in range(len(p.days)):
+        i=p.first+d
+        z={j:r[i,j]/s[i,j] for j in range(len(NAMES)) if s[i,j]>0 and np.isfinite(r[i,j])}
+        w=np.zeros((4,len(NAMES)))
+        if len(z)>=13 and min(z.values()) < -1.5 and max(z.values())>0:
+            a,b=min(z,key=z.get),max(z,key=z.get)
+            w[3,a]=1
+            w[2,[a,b]]=.5
+            w[0,a]=len(z)<=3*sum(x[i,h]<0 for h in z)<=2*len(z)
+            if z[b]>1.5:
+                w[1,a]=1/(1+beta[i,a]/beta[i,b])
+                w[1,b]=1-w[1,a]
+        for k,v in zip('ABCD',w):
+            assert np.array_equal(w[2]>0,sig[k+'signal'][d])
+            assert np.array_equal(v>0,sig[k+'accept'][d])
+            assert np.allclose(v,sig[k+'weight'][d])
+            assert np.array_equal(r[i,v>0]>0,sig[k+'shock'][d,v>0]>0)

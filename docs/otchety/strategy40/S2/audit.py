@@ -241,6 +241,11 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==88:
+            for k in 'ABCD':
+                rows=books[k][books[k]['q']>0]
+                z=sig[k+'shock'][rows['day'],rows['j']]
+                assert np.array_equal(rows['side'],np.where(z>0,-1,1))
         if result['number']==85:
             check_later.same(books,[(k,'D') for k in 'ABC'])
         if result['number']==78:
