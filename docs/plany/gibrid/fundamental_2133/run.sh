@@ -16,6 +16,8 @@ case "${1:-audit}" in
 esac
 for s in history derivatives liquidity figure; do python3 -B -W error "$F/$s.py"; done
 module audit
+module process
+module verify_support
 if [ "${1:-audit}" = full ]; then
     if [ -z "${GIBRID_CACHE:-}" ]; then
         scratch=$(mktemp -d "${TMPDIR:-/tmp}/g006curve.XXXXXXXX")
@@ -28,5 +30,5 @@ if [ "${1:-audit}" = full ]; then
     module limits 0
     module limits 1
     module release --replay
-    for s in effects verify_effects verify_bands separate regime verify_regime; do module "$s"; done
+    for s in effects verify_effects verify_bands separate regime verify_regime support; do module "$s"; done
 fi
