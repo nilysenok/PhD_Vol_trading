@@ -31,6 +31,8 @@ def run(p,k,rule,cfg):
     width=4 if k=='X' else 8
     cols=calendar(stream.shape)
     out=np.zeros(stream.sum(),dtype=FIELDS+EXTRA+p.meta)
+    if 'last_paid' in out.dtype.names:
+        out['last_paid']=-1
     weight=np.ones_like(rule.reference)
     wallet=[cfg.reserve]*M
     previous={}

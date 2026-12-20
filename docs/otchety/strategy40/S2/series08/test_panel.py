@@ -40,3 +40,21 @@ def test369_losses_and_older_owners(delay):
     p.last[124:]=5.
     p.open[128,a,8]=50.
     assert sim('A')[0][0]['posted']==x[0]['posted']
+
+
+def test370_only_paid_before_review():
+    from .rules370 import decision
+    p,_,a,b=market()
+    p.months=np.array([11,11,11,12,12,12])
+    p.paid=np.array([[0,a,100,100],[1,b,200,100],[2,a,150,100],[3,a,0,500],[4,b,10,90]])
+    x=dict(last_paid=-1)
+    def go(k,d):
+        return decision(p,k,d,a,None,x,None)
+    assert not go('A',1) and x['training']==1 and x['result']==0
+    assert go('A',3) and x['result']==50 and x['last_paid']==2
+    assert go('B',3) and x['training']==1 and x['result']==100 and x['last_paid']==1
+    assert go('C',3) and x['result']==150
+    p.paid[3:,2]=123456
+    assert go('C',3) and x['result']==150
+    assert go('C',1) and x['training']==0
+    assert not go('B',1)
