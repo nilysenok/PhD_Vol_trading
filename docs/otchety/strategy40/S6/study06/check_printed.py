@@ -11,7 +11,7 @@ import traceback
 ROOT=Path(__file__).resolve().parent
 OLD="d47ac4e4f736808b7e1198e249c75ac9e209945815f7f69e3cbb53236ce8e1b7"
 FILES="""aggregate_s606.py audit_fields.py check_totals.py check_totals02.py report_numbers.py report_path.py
-report_risk.py test_report_s606.py check_printed.py UNITS.md HEADERS.md LABELS.md""".split()
+report_risk.py report_cells.py test_print_s606.py test_report_s606.py check_printed.py UNITS.md HEADERS.md LABELS.md""".split()
 
 
 def need(ok,name):
@@ -67,7 +67,7 @@ def main(commit,pin):
             frows,grows=frontier(data,previous()),screens(data)
             need(len(frows)==63 and len(grows)==25,"frontier coverage")
             printed=tables(data)
-            need(len(printed)>=25 and signatures()==code,"presentation")
+            need(len(printed)==35 and signatures()==code,"presentation")
             emit("READY",printed={k:digest(x.encode()) for k,x in printed.items()})
             save("frontier",frows)
             save("gates",grows)

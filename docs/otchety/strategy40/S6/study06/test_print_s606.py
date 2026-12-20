@@ -62,7 +62,7 @@ def invented():
                 for g in ("before","kept","weighted"):
                     add("means","buys dates papers",**kw,side=s,stage=g,net="")
                     for v in ("j8","earlier"):
-                        add("boundaries","buys dates papers mass",**kw,side=s,stage=g,tag=v)
+                        add("boundaries","buys dates papers mass",**kw,side=s,stage=g,tag=v,net="")
     for i,j in combinations(range(25),2):
         for p in ("R",*BOTH):
             for field in ("overlap","common"):
@@ -77,5 +77,22 @@ def test_presentation():
     n,worst=extra(t)
     assert n>1000 and not worst
     out=tables(t)
-    assert len(out)==30 and all(len(r.splitlines())>=3 for r in out.values())
+    assert len(out)==35 and all(len(r.splitlines())>=3 for r in out.values())
     assert len(out["pairs"].splitlines())==45 and len(out["breaks"].splitlines())==18
+
+
+def test_concentration():
+    from report_cells import mass_summary,marked
+    rows=[dict(ticker=k,weight=str(w)) for k,w in (("x",2),("x",1),("y",1),("z",0))]
+    assert mass_summary(rows)==["4","x","75,00","1,60"]
+    assert mass_summary([])==["—"]*4
+    assert marked([],"before","H_ge_U","buys")=="0"
+
+
+def test_boundary_mass():
+    from report_cells import cells
+    t=invented()
+    from report_path import clock
+    r=next(x for x in t["boundaries"] if x["a"]=="B" and x["stage"]=="weighted")
+    r.update(net="1.25",mass="25.5")
+    assert "1,250" in cells(t)["earlier"] and "25,50" in clock(t)["breaks"]

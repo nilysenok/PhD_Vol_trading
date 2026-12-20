@@ -164,8 +164,9 @@ def matched(t):
 def tables(t):
     from report_path import path,clock
     from report_risk import risk
+    from report_cells import cells
     out={}
-    for fn in (books,costs,matched,path,clock,risk):
+    for fn in (books,costs,matched,path,clock,risk,cells):
         for k,table in fn(t).items():
             require(k not in out,"duplicate print")
             out[k]=table
