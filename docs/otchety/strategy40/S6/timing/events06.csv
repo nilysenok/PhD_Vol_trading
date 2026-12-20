@@ -23,3 +23,11 @@ msk,category,action,id,detail
 2026-12-20T13:42:02+0300,docs,end,S606_load,draft
 2026-12-20T13:42:02+0300,docs,start,S506_levels,derive
 2026-12-20T13:42:32+0300,docs,end,S506_levels,draft
+2026-12-20T13:42:58+0300,docs,start,S506_prepare03,tests
+2026-12-20T13:43:21+0300,docs,end,S506_prepare03,60 tests
+2026-12-20T13:43:44+0300,docs,start,S606_method,proposal
+2026-12-20T13:46:50+0300,docs,end,S606_method,proposal
+2026-12-20T13:46:50+0300,wait,end,S506_decision03,approval
+2026-12-20T13:46:50+0300,independent,start,S506_peer03,38 signatures
+2026-12-20T13:46:55+0300,independent,end,S506_peer03,STOP fee
+2026-12-20T13:47:01+0300,wait,start,S506_decision04,fees
