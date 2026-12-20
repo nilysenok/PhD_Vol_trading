@@ -66,13 +66,13 @@ def test_grid_activity():
 
 def test_support():
     tests = {(a,j):True for a,n in [('A',62),('B',70),('C',70)] for j in range(n)}
-    rows = {k:{'d':'20.0','t':'5','ok':'True'} for k in support_keys()}
+    rows = {k:{'d':'20.0','t':'5','ok':'PASS'} for k in support_keys()}
     groups(rows, tests)
     for key in [('A','T','R1','left'),('B','T','R2','both')]:
-        rows[key].update({'d':'19' if key[0]=='A' else '21','t':'4' if key[0]=='B' else '6','ok':'False'})
+        rows[key].update({'d':'19' if key[0]=='A' else '21','t':'4' if key[0]=='B' else '6','ok':'INSUFFICIENT'})
     counts, rejected = support_result(rows, 'd', 't', 'ok')
     assert counts == {'A':85,'B':101,'C':102} and len(rejected)==2
-    rows[rejected[0]]['ok']='True'
+    rows[rejected[0]]['ok']='PASS'
     with pytest.raises(ValueError):
         support_result(rows, 'd', 't', 'ok')
 

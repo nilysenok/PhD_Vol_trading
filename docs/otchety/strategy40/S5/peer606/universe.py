@@ -53,7 +53,7 @@ TABLES = {
     'amounts': 'path part group', 'evening': 'path part', 'sales': 'path part sale',
     'support': 'center control part group', 'tests': 'center key',
     'sensitivity': 'a control part omission', 'matched': 'a control part',
-    'means': 'a control part side stage', 'boundaries': 'a control part tag',
+    'means': 'a control part side stage', 'boundaries': 'a control part side stage tag',
     'strata': 'a control part side ticker band',
 }
 COUNTS = {'scores':29, 'drawdown':425, 'loss_counts':450, 'loss_pairs':425,

@@ -93,7 +93,8 @@ def support_result(rows, day_field, ticker_field, passed_field):
     rejected = []
     for key, row in rows.items():
         ok = coverage(row[day_field], row[ticker_field])
-        require(flag(row[passed_field]) == ok, 'support decision', key)
+        expected = 'PASS' if ok else 'INSUFFICIENT'
+        require(row[passed_field] == expected, 'support decision', key)
         if ok:
             result[key[0][-1]] += 1
         else:
