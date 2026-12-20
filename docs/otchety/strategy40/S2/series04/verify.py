@@ -1,0 +1,206 @@
+"""Fractional cash replay independent of longbook. Verify prices and each mark."""
+import json
+from fractions import Fraction
+from statistics import median
+import numpy as np
+from audit import integer,amount,check_metrics,sampling
+from k12dev import TEMP,sha,write,M,NAMES
+from book import SCENARIOS
+from series02.reference import read
+from series03.verify_orders import recovery
+from series03.verify import check
+from rules65 import read as payouts
+
+
+def reserve(p,e,h):
+    ok=np.zeros_like(e)
+    for j in range(e.shape[1]):
+        first=p.first
+        for d in np.flatnonzero(e[:-h,j]):
+            if d>=first:
+                ok[d,j]=True
+                first=d+h+1
+    return ok
+
+
+def verify178(p,sig):
+    z,s,u,_=recovery(p)
+    e=reserve(p,u,5)
+    v=np.log(p.close[:,:,45]/p.market[:,45,3,None])
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(e)):
+        target=(v[i-50:i,j].mean()+v[i,j])/2
+        w=v[i:i+5,j]
+        dates=[5*54+8,next((54*a+46 for a in range(1,5) if w[a]>=target),278),
+               next((54*a+46 for a in range(1,5) if w[a]<=w[a-1]),278),62]
+        for k,r in zip('ABCD',dates):
+            assert sig[k+'anchor'][i-p.first,j]==r
+    return {k:46 for k in 'ABCD'}
+
+
+def exact(row,funds,p,cfg,sig,key,k):
+    d,j=int(row['day']),int(row['j'])
+    i=d+p.first
+    assert row['buy']==k
+    if not sig[key+'accept'][d,j]:
+        assert row['status']=='filter'
+        return None
+    lot=int(np.gcd.reduce(p.daily[i-20:i,j]))*cfg.multiple
+    if min(p.daily[i-20:i,j])==0:
+        lot=0
+    assert row['lot']==lot
+    x=p.high if cfg.upper else p.low
+    prev=[x[t,j,k]*p.volume[t,j,k] for t in range(i-40,i)
+          if np.isfinite(x[t,j,k]) and np.isfinite(p.close[t,j,-1])]
+    cap=Fraction(str(median(prev[-20:]))) if len(prev)>=20 else 0
+    money=min(Fraction(max(0,funds-2)*20,2001),cap*cfg.participation/100 if cap else 0)
+    money=money*Fraction(str(sig[key+'weight'][d,j]))*cfg.fraction/100
+    assert row['limit']==integer(money)
+    if not lot or not money:
+        assert row['status']=='no_budget'
+        return None
+    opening=p.open[i,j,k]
+    if not np.isfinite(opening):
+        assert row['status']=='no_open'
+        return None
+    q=(money//amount(opening,lot,cfg.bp))*lot
+    if not q:
+        assert row['status']=='sub_lot'
+        return None
+    assert row['status']=='carry' and row['q']==q and row['o']==opening and row['side']==1
+    request=int(sig[key+'anchor'][d,j])
+    h=request//54
+    due=request%54+cfg.delay*int(request%54 in {1,2,46})
+    t=next(t for t in range(due,53) if np.isfinite(p.open[i+h,j,t]))
+    close=p.open[i+h,j,t]
+    assert (row['due'],row['sell'],row['x'])==(54*h+due,54*h+t,close)
+    a=amount(opening,q,cfg.bp)
+    b=amount(close,q,-cfg.bp)
+    pay,bill=integer(a)+integer(a/2000),integer(b)-integer(b/2000)
+    assert pay<=funds
+    assert (row['debit'],row['credit'],row['fee'],row['net'])==(
+        integer(a),integer(b),integer(a/2000)+integer(b/2000),bill-pay)
+    gain=amount(close,q,0)-amount(opening,q,0)
+    assert row['gross']==(1 if gain>=0 else -1)*integer(abs(gain))
+    assert row['over_in']==(q*100>p.volume[i,j,k]*cfg.participation)
+    assert row['over_out']==(q*100>p.volume[i+h,j,t]*cfg.participation)
+    marked=[p.close[l,j,np.flatnonzero(np.isfinite(p.close[l,j]))[-1]] for l in range(i,i+h)]
+    assert np.array_equal(row['marks'][:h],marked) and not row['marks'][h:].any()
+    assert row['mark']==marked[0]
+    net=np.diff([pay]+[integer(amount(m,q,0)) for m in marked]+[bill])
+    assert np.array_equal(net[1:],row['future_net'][:h]) and not row['future_net'][h:].any()
+    assert row['next_net']==net[1:].sum() and net.sum()==bill-pay
+    bars=np.isfinite(p.close[i:i+h+1,j])
+    span=bars.copy()
+    span[0,:k]=False
+    span[-1,t:]=False
+    held=span.sum(axis=1)
+    assert held[0]==row['bars'] and np.array_equal(held[1:],row['future_bars'][:h])
+    assert not row['future_bars'][h:].any() and row['next_bars']==held[1]
+    exp=held/bars.sum(axis=1)*integer(a)/cfg.reserve
+    v=p.market[i,k,0]
+    exit_price=p.market[i+h,t,0]
+    index_gain=(exit_price/v-1)*integer(a)
+    return net,exp,bill-pay-index_gain
+
+
+def replay(p,sig,b,key,cfg,entry,funds):
+    shape=len(p.days),M
+    net=np.zeros(shape,np.int64)
+    exp=np.zeros(shape)
+    live=np.zeros(shape,bool)
+    residual=np.full(shape,np.nan)
+    days,js=np.nonzero(sig[key+'signal'])
+    assert np.array_equal(b['day'],days) and np.array_equal(b['j'],js)
+    interest=claims=0
+    for row in b:
+        d,j=int(row['day']),int(row['j'])
+        ans=exact(row,int(funds[d,j]),p,cfg,sig,key,entry+cfg.delay)
+        if ans is None:
+            assert all(row[k]==0 for k in ('q','debit','credit','net','next_net','fee'))
+            assert not row['future_net'].any() and row['sell']==-1
+            continue
+        cash,time,value=ans
+        span=slice(d,d+len(cash))
+        assert not live[span,j].any()
+        net[span,j]=cash
+        exp[span,j]=time
+        live[span,j]=True
+        residual[d,j]=value
+        interest+=row['debit']*p.rf[d+1:d+len(cash)].sum()/100
+        for i in range(d+1,d+len(cash)):
+            claims+=integer(p.payouts.get((i,j),Fraction(0))*int(row['q']))
+    return net,exp,live,residual,interest,claims
+
+
+def settled(book,cfg,days):
+    moves=np.zeros((days+1,M),np.int64)
+    for r in book[book['q']>0]:
+        moves[r['day']+r['sell']//54+1,r['j']]+=r['net']
+    return cfg.reserve+moves[:-1].cumsum(axis=0)
+
+
+def audit(p,name,n,output,folder):
+    records=[x for x in map(json.loads,(folder/'journal.jsonl').read_text().splitlines()) if x['id']==name]
+    assert [x['state'] for x in records]==['START','COMPLETE']
+    loc=TEMP/name
+    for k,v in records[1]['output'].items():
+        assert sha(loc/k)==v
+    result=json.loads((loc/'summary.json').read_text())
+    assert result['number']==n and result['reference_sha']==sha(TEMP/'calendar02a'/'reference.npz')
+    with np.load(loc/'signals.npz') as data:
+        sig=dict(data)
+    assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
+    entry=globals()['verify'+str(n)](p,sig)
+    active_ref,ref=read(p.days)
+    p.payouts={}
+    for v in payouts().itertuples():
+        d=(p.calendar<=v.last_cum_date).sum()-p.first
+        key=d,NAMES.index(v.ticker)
+        p.payouts[key]=p.payouts.get(key,Fraction(0))+Fraction(str(v.dps_rub))
+    totals,errors,checks={},[],{}
+    for sc,cfg in SCENARIOS.items():
+        report=result['scenarios'][sc]
+        with np.load(loc/(sc+'.npz')) as file:
+            books=dict(file)
+        wallets={k:settled(b,cfg,len(p.days)) for k,b in books.items()}
+        totals[sc]={}
+        money={}
+        indexed={}
+        for k,b in books.items():
+            group,=[g for g in result['groups'] if k in g]
+            funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
+            net,exp,active,r,cost,claims=replay(p,sig,b,k,cfg,entry[k],funds)
+            errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
+            v=report['extra'][k]
+            assert abs(cost-v['interest'])<1.e-6 and claims==round(100*v['claims'])
+            assert np.allclose(v['market'],[np.nansum(x)/100 for x in np.split(r,[p.split])],atol=1.e-6,rtol=0)
+            totals[sc][k]=[len(b),active.sum(),net.sum()]
+            money[k]=net
+            indexed[k]=r
+            if sc=='base':
+                a=result['attribution'][k]
+                same=active.any(1)&active_ref
+                own=active.any(1)&~active_ref
+                assert (a['dates'],a['additional'])==(same.sum(),own.sum())
+                assert net[same].sum()==round(100*a['net']) and net[own].sum()==round(100*a['outside'])
+                assert abs(ref[same].sum()-a['bi'])<1.e-6
+                assert abs(ref[~active.any(1)].sum()-a['bi_only'])<1.e-6
+        for k,d,shift in result['pairs']:
+            daily=(money[k]-money[d]).sum(axis=1)
+            t=report['tests'][k]
+            unit=cfg.capital//100
+            assert np.allclose([a.mean()/unit for a in np.split(daily,[p.split])],t['halves'])
+            if sc=='base':
+                checks[k]={}
+                for size in (10,21,42):
+                    lb,pv=sampling(daily+round(shift*unit),p.split,size)
+                    checks[k][size]=(lb/unit,pv)
+                    other=t['blocks'][str(size)]
+                    assert abs(lb/unit-other['lb'])<1.e-10 and pv==other['p']
+    record=dict(source=name,summary=sha(loc/'summary.json'),max_error=max(errors),totals=totals,
+                bootstrap=checks,comparisons=len(errors)*4)
+    write(output/'audit.json',record)
+    print(name,record['comparisons'],max(errors),totals['base'])

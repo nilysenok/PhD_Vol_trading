@@ -1,0 +1,72 @@
+"""Small complete-session examples. No external files."""
+from types import SimpleNamespace
+import numpy as np
+import pytest
+from book import Scenario,matrices
+from .longbook import trade,block,order
+from .verify import replay
+from .rules178 import deadlines
+
+
+def example():
+    a=np.full((139,17,54),100.)
+    v=np.full_like(a,100000.)
+    c=a.copy()
+    p=SimpleNamespace(days=range(19),first=120,open=a,high=a.copy(),low=a.copy(),volume=v,
+                      close=c,present=np.isfinite(a),med={},lot=np.ones(a.shape[:2],int),
+                      market=np.full((139,54,4),100.),nbars=np.isfinite(a).sum(2),
+                      daily=np.ones(a.shape[:2],int),payouts={},rf=np.full(19,.0001))
+    e=np.zeros((139,17),bool)
+    e[120,0]=True
+    p.close[120,0,-1]=95.
+    p.close[121,0,-1]=98.
+    p.close[122,0,-1]=98.
+    return p,e
+
+
+@pytest.mark.parametrize('h',[1,3,5,10])
+def test_marks_and_cash_at_each_horizon(h):
+    p,e=example()
+    p.open[120+h,0,8]=104.
+    cfg=Scenario()
+    r=order(p,np.zeros_like(e,float),np.ones_like(e,float),e,54*h+8)
+    b=trade(p,dict(A=r),cfg,[('A',)])['A']
+    m=matrices(p,b,cfg)
+    assert m['active'].sum()==h+1 and m['net'].sum()==b['net'].sum()
+    assert m['exp'][0,0]<.16 and m['exp'][h,0]<.16
+    if h>2:
+        assert m['net'][2,0]==0 and m['active'][2,0]
+        assert m['net'][1,0]==3*100*b['q'][0]
+    sig=dict(Asignal=e[120:],Aaccept=e[120:],Aweight=np.ones_like(e[120:],float),Aanchor=r.anchor[120:])
+    n,x,l,*_=replay(p,sig,b,'A',cfg,46,np.full(m['net'].shape,cfg.reserve))
+    assert np.array_equal(n,m['net']) and np.array_equal(l,m['active']) and np.allclose(x,m['exp'])
+    b['future_net'][0,h-1]+=1
+    with pytest.raises(AssertionError):
+        replay(p,sig,b,'A',cfg,46,np.full(m['net'].shape,cfg.reserve))
+
+
+def test_calendar_lock_and_sale_delay():
+    p,e=example()
+    assert np.flatnonzero(block(p,np.ones_like(e),5)[:,0]).tolist()==[120,126,132]
+    v=np.full_like(e,2.,dtype=float)
+    v[120,0]=0
+    v[121:124,0]=[.2,.1,1]
+    z=np.full_like(v,-2.)
+    r=deadlines(v,z,e)
+    assert r['B'][120,0]==3*54+46 and r['C'][120,0]==2*54+46
+    u=order(p,v,z,e,r['C'])
+    b=trade(p,dict(A=u),Scenario(delay=1),[('A',)])['A']
+    assert b['sell'][0]==2*54+47 and b['buy'][0]==47
+
+
+def test_reentry_block_and_cash_after_realized_loss():
+    p,e=example()
+    u=order(p,p.close[:,:,45],p.high[:,:,45],e,3*54+8)
+    e[123,0]=True
+    with pytest.raises(AssertionError):
+        trade(p,dict(A=u),Scenario(),[('A',)])
+    e[123,0]=False
+    e[124,0]=True
+    p.open[123,0,8]=85.
+    b=trade(p,dict(A=u),Scenario(),[('A',)])['A']
+    assert b['q'][0]>b['q'][1]>0 and b['net'][0]<0

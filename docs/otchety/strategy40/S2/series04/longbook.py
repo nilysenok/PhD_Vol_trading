@@ -1,0 +1,122 @@
+"""One position per stock, no cash reuse through the liquidation date."""
+from decimal import Decimal
+import numpy as np
+from k12dev import cap,M
+from book import FIELDS,allowance,price,cents,charge,Rule
+
+EXTRA=[('future_net','i8',(10,)),('future_bars','i2',(10,)),('marks','f8',(10,)),('due','i2')]
+GROUPS=[tuple('ABCD')]
+PAIRS=[(k,'D',0.) for k in 'ABC']
+
+
+def block(p,events,horizon):
+    use=np.zeros_like(events)
+    for i in range(p.first,len(events)-horizon):
+        use[i]=events[i]&~use[max(0,i-horizon):i].any(0)
+    return use
+
+
+def order(p,z,s,e,deadline,entry=46):
+    return Rule(p.close[:,:,45],z,s,e,e,np.full_like(z,np.inf),
+                np.broadcast_to(deadline,z.shape),entry,52,'multi')
+
+
+def fill(p,row,rule,cfg,wallet,turn,weight):
+    d,j=int(row['day']),int(row['j'])
+    i=d+p.first
+    k=rule.entry+cfg.delay
+    row['buy']=k
+    row['sell']=-1
+    if not rule.accept[i,j]:
+        row['status']='filter'
+        return
+    lot=int(p.lot[i,j])*cfg.multiple
+    row['lot']=lot
+    budget=allowance(wallet,turn[i,j],cfg,weight[i,j])
+    row['limit']=cents(budget)
+    if not lot or not budget:
+        row['status']='no_budget'
+        return
+    if not p.present[i,j,k]:
+        row['status']='no_open'
+        return
+    opening=p.open[i,j,k]
+    paid=price(opening,cfg.bp)
+    q=int(budget//(paid*lot))*lot
+    if not q:
+        row['status']='sub_lot'
+        return
+    debit,buy_fee=charge(q,paid)
+    assert debit+buy_fee<=wallet
+    h,t=divmod(int(rule.anchor[i,j]),54)
+    assert 1<=h<=10
+    due=t+cfg.delay if t in (1,2,46) else t
+    row['due']=54*h+due
+    available=np.flatnonzero(p.present[i+h,j,due:53])
+    if len(available)==0:
+        raise ValueError(('missing sale',d,j,h,due))
+    sale=due+int(available[0])
+    closing=p.open[i+h,j,sale]
+    credit,sell_fee=charge(q,price(closing,-cfg.bp))
+    row['q'],row['side'],row['status'],row['route']=q,1,'carry','market'
+    row['o'],row['x'],row['sell']=opening,closing,h*54+sale
+    row['gross']=cents(q*(Decimal(str(closing))-Decimal(str(opening))))
+    row['net']=credit-sell_fee-debit-buy_fee
+    row['fee'],row['debit'],row['credit']=buy_fee+sell_fee,debit,credit
+    row['over_in']=q*100>p.volume[i,j,k]*cfg.participation
+    row['over_out']=q*100>p.volume[i+h,j,sale]*cfg.participation
+    row['bars']=p.present[i,j,k:].sum()
+    prior=None
+    for night in range(h):
+        last=p.close[i+night,j,p.present[i+night,j]][-1]
+        row['marks'][night]=last
+        mark=cents(q*Decimal(str(last)))
+        if night:
+            row['future_net'][night-1]=mark-prior
+            row['future_bars'][night-1]=p.nbars[i+night,j]
+        else:
+            row['mark']=last
+            first=mark-debit-buy_fee
+        prior=mark
+    row['future_net'][h-1]=credit-sell_fee-prior
+    row['future_bars'][h-1]=p.present[i+h,j,:sale].sum()
+    row['next_net']=row['future_net'].sum()
+    row['next_bars']=row['future_bars'][0]
+    assert first+row['next_net']==row['net']
+
+
+def trade(p,rules,cfg,groups):
+    books={}
+    weights={}
+    turns={}
+    for k,u in rules.items():
+        assert u.side==1 and u.budget=='past' and u.exit=='multi'
+        d,j=np.where(u.signal[p.first:])
+        books[k]=np.zeros(len(d),dtype=FIELDS+EXTRA)
+        books[k]['day'],books[k]['j']=d,j
+        weights[k]=np.broadcast_to(u.weight,u.signal.shape)
+        assert np.all((weights[k]>=0)&(weights[k]<=1))
+        turns[k]=cap(p,u.entry+cfg.delay,cfg.upper)
+    assert sorted(k for g in groups for k in g)==sorted(rules)
+    for group in groups:
+        schedule={}
+        for k in group:
+            for row in books[k]:
+                key=int(row['day']),int(row['j'])
+                schedule.setdefault(key,[]).append((k,row))
+        wallets={k:[cfg.reserve]*M for k in group}
+        last={k:[-1]*M for k in group}
+        pending={}
+        for (d,j),jobs in sorted(schedule.items()):
+            for k in group:
+                if (k,j) in pending and last[k][j]<d:
+                    wallets[k][j]+=pending.pop((k,j))
+            money=min(cfg.reserve,*(a[j] for a in wallets.values()))
+            for k,row in jobs:
+                if rules[k].accept[d+p.first,j]:
+                    assert last[k][j]<d
+                fill(p,row,rules[k],cfg,money,turns[k],weights[k])
+                if row['q']:
+                    last[k][j]=d+int(row['sell'])//54
+                    pending[k,j]=int(row['net'])
+    return books

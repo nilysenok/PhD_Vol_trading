@@ -332,6 +332,19 @@ def matrices(p, book, cfg):
             arrays['exp'][i,h]*=1-(row['partial']/row['q'])*n/row['bars']
     carry=book[book['sell']>=54]
     arrays['active']=arrays['q']>0
+    if 'future_net' in book.dtype.names:
+        arrays['net'][d,j]-=book['next_net']
+        assert np.array_equal(book['future_net'].sum(1),book['next_net'])
+        for h in range(1,11):
+            use=book['sell']>=54*h
+            a,b=d[use]+h,j[use]
+            assert not arrays['active'][a,b].any()
+            arrays['active'][a,b]=True
+            arrays['net'][a,b]=book['future_net'][use,h-1]
+            arrays['exp'][a,b]=(book['debit'][use]/cfg.reserve*book['future_bars'][use,h-1]
+                                /p.nbars[p.first+a,b])
+        assert arrays['net'].sum()==book['net'].sum()
+        return arrays
     if len(carry):
         d,j=carry['day'],carry['j']
         again=arrays['active'][d+1,j]
