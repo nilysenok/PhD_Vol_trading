@@ -255,3 +255,13 @@ def test_gain_must_cover_both_fees_and_already_elapsed_interest():
     y[119:125,0]=[110,99,100.14,100.2,100.1,105]
     deadlines=[response(p,k,120,0,100,100,1000700,Scenario(),278) for k in 'ABCD']
     assert deadlines==[154,262,208,278]
+
+
+def test_earlier_recovery_for_full_previous_week():
+    from .rules196 import limits
+    p,_=example()
+    p.market[120:123,45,3]=[95,97,100]
+    p.close[120:123,0,45]=[95,100,102]
+    assert limits(p,120,0)[:2]==[154,100]
+    p.close[117,0,45]=np.nan
+    assert limits(p,120,0)[1]==278

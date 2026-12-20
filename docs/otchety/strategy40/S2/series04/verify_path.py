@@ -300,3 +300,31 @@ def verify195(p,sig):
             last.append(net)
         return bound
     return conditional(p,sig,expected)
+
+
+def verify196(p,sig):
+    e=extended(p,sig)
+    y=p.close[:,:,45]
+    i=p.market[:,45,3]
+    v=np.log(y/i[:,None])
+    for t,j in zip(*np.where(e)):
+        due=dict.fromkeys('ABCD',56)
+        if p.close[t+1,j,1]<p.close[t+1,j,0]:
+            due=dict.fromkeys('ABCD',278)
+            level=v[t-20:t,j].mean()
+            group=next((g for g in sectors() if j in g),[])
+            prev=y[t-5:t,j]
+            high=i[t-5:t].max()
+            def spread(h):
+                r=y[h,group]/y[t-1,group]
+                return r.max()/r.min() if group else np.nan
+            for q in range(t+1,t+5):
+                boundary=54*(q-t)+46
+                triggers=[i[t]<high<=i[q],y[t,j]<prev.min()<=y[q,j]<=prev.max(),
+                          spread(t)>1 and spread(q)<spread(q-1),False]
+                for k,ok in zip('ABCD',triggers):
+                    if ok or v[t,j]<level<=v[q,j]:
+                        due[k]=min(due[k],boundary)
+        for k,r in due.items():
+            assert sig[k+'anchor'][t-p.first,j]==r
+    return {k:46 for k in 'ABCD'}
