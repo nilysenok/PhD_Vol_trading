@@ -16,6 +16,26 @@ for tree in ('S2','S5'):
 collect_ignore = ['S6/market/test_market.py']
 
 
+def isolate_rules(folder, patch):
+    patch.syspath_prepend(str(folder))
+    for path in folder.glob('rules[0-9]*.py'):
+        existing = sys.modules.get(path.stem)
+        if existing is not None and Path(existing.__file__).resolve() != path:
+            patch.delitem(sys.modules,path.stem)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_make_collect_report(collector):
+    # Top-level imports in a test bind their module before any fixture runs.
+    # S2 series03 and S3 both import rules76, with different meanings.
+    with pytest.MonkeyPatch.context() as patch:
+        if isinstance(collector,pytest.Module):
+            for name in ('S2','S3'):
+                if HERE/name in collector.path.parents:
+                    isolate_rules(HERE/name,patch)
+        yield
+
+
 def fixture_reader(reader, panel):
     """Prevent synthetic S3 tests from asking pandas to open the development panel."""
     def load(source, *args, **kwargs):
@@ -50,10 +70,4 @@ def local_rules(request, monkeypatch):
         panel = HERE.parents[2]/'data/run/strategy40/s3-70'
         monkeypatch.setattr(pd,'read_parquet',fixture_reader(pd.read_parquet,panel))
     if folder in (HERE/'S2', HERE/'S3'):
-        # Both trees use bare imports such as "rules72", also during test runs.
-        monkeypatch.syspath_prepend(str(folder))
-        for path in folder.glob('rules[0-9]*.py'):
-            name = path.stem
-            existing = sys.modules.get(name)
-            if existing is not None and Path(existing.__file__).resolve() != path:
-                monkeypatch.delitem(sys.modules, name)
+        isolate_rules(folder,monkeypatch)

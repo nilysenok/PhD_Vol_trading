@@ -187,6 +187,8 @@ def summary(folder):
 
 
 def goals(folder):
+    require((folder/'GOALS.csv').is_file(),
+            'пока нет GOALS.csv с подтверждёнными результатами шести версий на двух интервалах')
     rows = table(folder / 'GOALS.csv', GOAL)
     expected = {(s, w) for s in TARGETS for w in WINDOWS}
     versions = FROZEN.copy()

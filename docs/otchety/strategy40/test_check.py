@@ -129,6 +129,10 @@ class Registry(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'series03'):
             check.series(self.d,check.plan)
 
+    def test_no_evaluation_from_development_only(self):
+        with self.assertRaisesRegex(ValueError,'нет GOALS.csv'):
+            check.goals(self.root)
+
     def test_nested_windows(self):
         rows = []
         for s, vals in check.TARGETS.items():

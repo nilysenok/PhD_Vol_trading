@@ -113,18 +113,26 @@ def calendar_breakdown(book, ref, exposure):
 
 
 def registry(stop):
-    for folder, first in [(S2,58),(S2/'series02',98)]:
+    require(58<=stop<=177,'S2 round outside the registered plans')
+    previous = None
+    for folder, first in [(S2,58),(S2/'series02',98),(S2/'series03',138)]:
         if first>stop:
             break
+        if previous is not None:
+            review=(previous/'REVIEW.md').read_text()
+            link='../REVIEW.md' if previous==S2 else '../'+previous.name+'/REVIEW.md'
+            require(sha256((previous/'RESULTS.csv').read_bytes()).hexdigest() in review and
+                    link in (folder/'ANALYSIS.md').read_text(),'missing prior review')
         count = min(stop-first+1,40)
         with (folder/'RESULTS.csv').open() as f:
-            rows = list(csv.DictReader(f))[:count]
-        require(len(rows)==count,'incomplete round')
+            rows = list(csv.DictReader(f))
+        require(count<=len(rows)<=40,'incomplete round')
         journal = list(map(json.loads, (folder/'journal.jsonl').read_text().splitlines()))
-        for n,row in enumerate(rows,first):
+        for n,row in enumerate(rows[:count],first):
             require(int(row['round'])==n-first+1 and row['report']==f'REPORT{n}.md'
                     and row['verification']==f'VERIFY{n}.md', 'plan order')
             yield n,row,journal,folder
+        previous = folder
 
 
 def audit(stop, emit):
@@ -192,7 +200,7 @@ def audit(stop, emit):
 
 if __name__ == '__main__':
     end, target = int(sys.argv[1]), sys.argv[2]
-    require(58<=end<=137 and re.fullmatch(r'reversal'+str(end)+r'_[0-9]{2}\.jsonl', target), 'scope')
+    require(58<=end<=177 and re.fullmatch(r'reversal'+str(end)+r'_[0-9]{2}\.jsonl', target), 'scope')
     with (HERE/target).open('x') as out:
         def record(event,**items):
             print(json.dumps(dict(event=event,utc=datetime.now(timezone.utc).isoformat(),**items),
