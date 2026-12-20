@@ -343,6 +343,16 @@ def matrices(p, book, cfg):
             arrays['net'][a,b]=book['future_net'][use,h-1]
             arrays['exp'][a,b]=(book['debit'][use]/cfg.reserve*book['future_bars'][use,h-1]
                                 /p.nbars[p.first+a,b])
+        if 'trim_q' in book.dtype.names:
+            arrays['early_qty']=np.zeros(shape,dtype=np.int64)
+            for row in book[book['trim_q']>0]:
+                i,j=int(row['day']),int(row['j'])
+                arrays['early_qty'][i,j]=row['trim_q']
+                t=i+row['trim_sell']//54
+                ratio=row['trim_q']/row['q']
+                bars=p.nbars[t+p.first,j]
+                arrays['exp'][t,j]*=1-ratio*(1-row['trim_bars']/bars)
+                arrays['exp'][t+1:i+1+row['sell']//54,j]*=1-ratio
         assert arrays['net'].sum()==book['net'].sum()
         return arrays
     if len(carry):

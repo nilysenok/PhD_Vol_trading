@@ -70,6 +70,8 @@ def exact(row,funds,p,cfg,sig,key,k):
         assert row['status']=='sub_lot'
         return None
     assert row['q']==q and row['o']==opening and row['side']==1
+    if hasattr(p,'special_replay'):
+        return p.special_replay(row,funds,p,cfg,key,i,j,k,opening,q,lot)
     early=0
     if hasattr(p,'attempted') and p.attempted(key,i,j,opening,q,cfg):
         early=51+cfg.delay
@@ -143,9 +145,12 @@ def replay(p,sig,b,key,cfg,entry,funds):
         exp[span,j]=time
         live[span,j]=True
         residual[d,j]=value
-        interest+=row['debit']*p.rf[d+1:d+len(cash)].sum()/100
         for i in range(d+1,d+len(cash)):
-            claims+=integer(p.payouts.get((i,j),Fraction(0))*int(row['q']))
+            qty=int(row['q'])
+            if 'trim_q' in b.dtype.names and i-d>row['trim_sell']//54:
+                qty-=int(row['trim_q'])
+            interest+=row['debit']*p.rf[i]*(qty/int(row['q']))/100
+            claims+=integer(p.payouts.get((i,j),Fraction(0))*qty)
     return net,exp,live,residual,interest,claims
 
 

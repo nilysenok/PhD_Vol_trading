@@ -47,3 +47,13 @@ def verify200(p,sig):
             assert np.all(sig[k+'anchor']==278)
     p.allow_next=True
     return {k:46 for k in 'ABCD'}
+
+
+def verify201(p,sig):
+    from .verify_path import extended
+    from .verify_trim import replay
+    extended(p,sig)
+    for k in 'ABCD':
+        assert np.all(sig[k+'anchor']==278)
+    p.special_replay=replay
+    return {k:46 for k in 'ABCD'}

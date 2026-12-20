@@ -39,6 +39,11 @@ def info(p,b):
     length=h['sell']//54
     entry=p.market[i,h['buy'],0]
     exit_price=p.market[i+length,h['sell']%54,0]
+    if 'trim_q' in h.dtype.names:
+        m=h['trim_q']>0
+        stamp=h['trim_sell'][m]
+        earlier=p.market[i[m]+stamp//54,stamp%54,0]
+        exit_price[m]+=(earlier-exit_price[m])*h['trim_q'][m]/h['q'][m]
     resid=h['net']-h['debit']*(exit_price/entry-1)
     actual=np.isfinite(resid)
     value=np.full((len(p.days),len(NAMES)),np.nan)
@@ -49,12 +54,16 @@ def info(p,b):
     for r in h:
         d,m,q=int(r['day']),int(r['j']),int(r['q'])
         t=d+p.first
+        trim=int(r['trim_q']) if 'trim_q' in h.dtype.names else 0
         for a in range(1,1+int(r['sell'])//54):
-            cash[d+a]+=r['debit']/100
+            if trim and a==1+r['trim_sell']//54:
+                q-=trim
+            cash[d+a]+=r['debit']/100*q/int(r['q'])
             claims+=cents(p.rights.get((t+a,m),Decimal(0))*q)
             first=p.open[t+a,m,p.present[t+a,m]][0]
             gap+=cents((Decimal(str(first))-Decimal(str(r['marks'][a-1])))*q)
-        issues+=int(q%p.daily[t+r['sell']//54,m]!=0)
+        issues+=int(q%p.daily[t+r['sell']//54,m]!=0 or
+                    (trim and trim%p.daily[t+r['trim_sell']//54,m]!=0))
     return dict(count=len(h),halves=[len(np.unique(h['day'][m])) for m in mask],
                 missing=(~actual).sum(),indices=[(actual&m).sum() for m in mask],
                 market=[np.nansum(resid[m])/100 for m in mask],peak=cash.max(),

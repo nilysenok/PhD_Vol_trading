@@ -328,3 +328,35 @@ def test_missing_evening_has_observable_due_and_continues_next_day():
     sig=dict(Csignal=e[120:],Caccept=e[120:],Cweight=np.ones_like(e[120:],float),Canchor=due[120:])
     n,x,l,*_=replay(p,sig,b,'C',cfg,46,np.full((19,17),cfg.reserve))
     assert n.sum()==b['net'].sum() and l.sum()==3
+
+
+@pytest.mark.parametrize('lots,delay,missing',[(1,0,False),(3,0,False),(5,1,False),(5,0,True)])
+def test_trim_mark_remaining_and_release_on_sale_only(lots,delay,missing):
+    from .trim import FIELDS,fill
+    from .verify_trim import replay as audit_sale
+    p,e=example()
+    p.extra_fields=FIELDS
+    p.special_fill,p.special_replay=fill,audit_sale
+    cfg=Scenario(capital=17*(lots*101),delay=delay)
+    p.close[121,0,45]=102
+    p.open[121,0,46:48]=101.255
+    p.open[125,0,8]=101.625
+    if missing:
+        p.open[121,0,46:53]=p.close[121,0,46:53]=np.nan
+        p.present[121,0,46:53]=False
+        p.nbars=p.present.sum(2)
+    u=order(p,p.close[:,:,45],p.high[:,:,45],e,278)
+    b=trade(p,dict(A=u),cfg,[('A',)])['A']
+    assert b['q'][0]==lots and b['trim_q'][0]==(0 if missing else lots//2)
+    assert b['trim_miss'][0]==missing
+    m=matrices(p,b,cfg)
+    sig=dict(Asignal=e[120:],Aaccept=e[120:],Aweight=np.ones_like(e[120:],float),Aanchor=u.anchor[120:])
+    def run():
+        return replay(p,sig,b,'A',cfg,46,np.full(m['net'].shape,cfg.reserve))
+    n,x,l,*_=run()
+    assert np.array_equal(n,m['net']) and np.allclose(x,m['exp']) and np.array_equal(m['active'],l)
+    if lots>1 and not missing:
+        assert b['trim_sell'][0]==100+delay and x[1,0]>x[2,0]
+        b['trim_credit'][0]+=1
+        with pytest.raises(AssertionError):
+            run()

@@ -49,6 +49,9 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         return
     debit,buy_fee=charge(q,paid)
     assert debit+buy_fee<=wallet
+    if hasattr(p,'special_fill'):
+        p.special_fill(p,key,row,cfg,i,j,k,opening,q,lot,debit,buy_fee)
+        return
     if hasattr(p,'early') and p.early(p,key,i,j,opening,q,cfg):
         row['early_due']=51+cfg.delay
         assert k<row['early_due']<=52
@@ -111,7 +114,7 @@ def trade(p,rules,cfg,groups):
     for k,u in rules.items():
         assert u.side==1 and u.budget=='past' and u.exit=='multi'
         d,j=np.where(u.signal[p.first:])
-        books[k]=np.zeros(len(d),dtype=FIELDS+EXTRA)
+        books[k]=np.zeros(len(d),dtype=FIELDS+EXTRA+getattr(p,'extra_fields',[]))
         books[k]['day'],books[k]['j']=d,j
         weights[k]=np.broadcast_to(u.weight,u.signal.shape)
         assert np.all((weights[k]>=0)&(weights[k]<=1))
