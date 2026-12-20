@@ -1,0 +1,1202 @@
+{
+ "178A": {
+  "base": 85,
+  "common": 85,
+  "delayed": 85,
+  "entry": 18258.71,
+  "loss": 13200.93,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -5057.78
+ },
+ "178B": {
+  "base": 85,
+  "common": 85,
+  "delayed": 85,
+  "entry": 18258.71,
+  "loss": 10668.13,
+  "sale": -1932.79,
+  "unmatched": 0.0,
+  "volume": -5657.79
+ },
+ "178C": {
+  "base": 85,
+  "common": 85,
+  "delayed": 85,
+  "entry": 18258.71,
+  "loss": -8116.83,
+  "sale": -20560.7,
+  "unmatched": 0.0,
+  "volume": -5814.84
+ },
+ "179A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38649.89,
+  "loss": -50293.92,
+  "sale": -23420.81,
+  "unmatched": 0.0,
+  "volume": -65523.0
+ },
+ "179B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38649.89,
+  "loss": 62400.45,
+  "sale": 93599.44,
+  "unmatched": 0.0,
+  "volume": -69848.88
+ },
+ "179C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38649.89,
+  "loss": -79167.88,
+  "sale": -27100.54,
+  "unmatched": 0.0,
+  "volume": -90717.23
+ },
+ "180A": {
+  "base": 237,
+  "common": 237,
+  "delayed": 237,
+  "entry": 43316.2,
+  "loss": 44603.69,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 1287.49
+ },
+ "180B": {
+  "base": 258,
+  "common": 258,
+  "delayed": 259,
+  "entry": 13779.29,
+  "loss": 46287.39,
+  "sale": 0.0,
+  "unmatched": 23.03,
+  "volume": 32485.07
+ },
+ "180C": {
+  "base": 1810,
+  "common": 1802,
+  "delayed": 1808,
+  "entry": 2148.63,
+  "loss": 46236.59,
+  "sale": 0.0,
+  "unmatched": 1239.25,
+  "volume": 42848.71
+ },
+ "181A": {
+  "base": 539,
+  "common": 539,
+  "delayed": 541,
+  "entry": -54300.02,
+  "loss": -61247.02,
+  "sale": 0.0,
+  "unmatched": -527.03,
+  "volume": -6419.97
+ },
+ "181B": {
+  "base": 487,
+  "common": 486,
+  "delayed": 487,
+  "entry": -43855.58,
+  "loss": 29064.94,
+  "sale": 0.0,
+  "unmatched": -174.06,
+  "volume": 73094.58
+ },
+ "181C": {
+  "base": 133,
+  "common": 133,
+  "delayed": 133,
+  "entry": 9743.28,
+  "loss": 32489.82,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 22746.54
+ },
+ "182A": {
+  "base": 97,
+  "common": 97,
+  "delayed": 97,
+  "entry": 1275.37,
+  "loss": -8990.03,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -10265.4
+ },
+ "182B": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -45490.91,
+  "loss": -86163.17,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -40672.26
+ },
+ "182C": {
+  "base": 86,
+  "common": 86,
+  "delayed": 86,
+  "entry": 14603.41,
+  "loss": 2244.04,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -12359.37
+ },
+ "183A": {
+  "base": 471,
+  "common": 471,
+  "delayed": 471,
+  "entry": -30629.09,
+  "loss": -6764.56,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 23864.53
+ },
+ "183B": {
+  "base": 747,
+  "common": 747,
+  "delayed": 747,
+  "entry": -41708.69,
+  "loss": -16742.83,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 24965.86
+ },
+ "183C": {
+  "base": 229,
+  "common": 229,
+  "delayed": 229,
+  "entry": -4263.09,
+  "loss": 31586.48,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 35849.57
+ },
+ "184A": {
+  "base": 339,
+  "common": 339,
+  "delayed": 339,
+  "entry": -3251.3,
+  "loss": 3938.54,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 7189.84
+ },
+ "184B": {
+  "base": 174,
+  "common": 174,
+  "delayed": 174,
+  "entry": 8569.08,
+  "loss": -26074.63,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -34643.71
+ },
+ "184C": {
+  "base": 210,
+  "common": 210,
+  "delayed": 210,
+  "entry": 13582.84,
+  "loss": 11938.18,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -1644.66
+ },
+ "185A": {
+  "base": 255,
+  "common": 255,
+  "delayed": 255,
+  "entry": 24920.75,
+  "loss": 115941.74,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 91020.99
+ },
+ "185B": {
+  "base": 70,
+  "common": 70,
+  "delayed": 70,
+  "entry": 19358.39,
+  "loss": 38273.06,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 18914.67
+ },
+ "185C": {
+  "base": 105,
+  "common": 105,
+  "delayed": 105,
+  "entry": -6305.43,
+  "loss": 13897.04,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 20202.47
+ },
+ "186A": {
+  "base": 298,
+  "common": 298,
+  "delayed": 298,
+  "entry": 15135.53,
+  "loss": 56395.62,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 41260.09
+ },
+ "186B": {
+  "base": 155,
+  "common": 154,
+  "delayed": 154,
+  "entry": -6246.18,
+  "loss": 3942.39,
+  "sale": 0.0,
+  "unmatched": -27.15,
+  "volume": 10215.72
+ },
+ "186C": {
+  "base": 282,
+  "common": 281,
+  "delayed": 281,
+  "entry": 16657.75,
+  "loss": 94046.83,
+  "sale": 0.0,
+  "unmatched": -27.15,
+  "volume": 77416.23
+ },
+ "187A": {
+  "base": 172,
+  "common": 172,
+  "delayed": 172,
+  "entry": 17704.97,
+  "loss": 108822.16,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 91117.19
+ },
+ "187B": {
+  "base": 144,
+  "common": 144,
+  "delayed": 144,
+  "entry": 15136.65,
+  "loss": 110835.5,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 95698.85
+ },
+ "187C": {
+  "base": 166,
+  "common": 166,
+  "delayed": 166,
+  "entry": 48691.4,
+  "loss": 119120.89,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 70429.49
+ },
+ "188A": {
+  "base": 110,
+  "common": 110,
+  "delayed": 110,
+  "entry": 31386.88,
+  "loss": 46536.98,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 15150.1
+ },
+ "188B": {
+  "base": 79,
+  "common": 79,
+  "delayed": 79,
+  "entry": -3920.27,
+  "loss": 55937.9,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 59858.17
+ },
+ "188C": {
+  "base": 168,
+  "common": 168,
+  "delayed": 168,
+  "entry": -5401.6,
+  "loss": 98144.59,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 103546.19
+ },
+ "189A": {
+  "base": 137,
+  "common": 137,
+  "delayed": 137,
+  "entry": 27267.01,
+  "loss": 33071.31,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 5804.3
+ },
+ "189B": {
+  "base": 160,
+  "common": 160,
+  "delayed": 161,
+  "entry": -12906.45,
+  "loss": -2200.54,
+  "sale": 0.0,
+  "unmatched": 14.24,
+  "volume": 10691.67
+ },
+ "189C": {
+  "base": 153,
+  "common": 152,
+  "delayed": 152,
+  "entry": 3271.7,
+  "loss": 40678.52,
+  "sale": 0.0,
+  "unmatched": -183.18,
+  "volume": 37590.0
+ },
+ "190A": {
+  "base": 99,
+  "common": 99,
+  "delayed": 99,
+  "entry": -10046.39,
+  "loss": 3413.17,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 13459.56
+ },
+ "190B": {
+  "base": 56,
+  "common": 56,
+  "delayed": 56,
+  "entry": -10784.24,
+  "loss": -12373.09,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -1588.85
+ },
+ "190C": {
+  "base": 22,
+  "common": 22,
+  "delayed": 22,
+  "entry": 5609.31,
+  "loss": -6398.16,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -12007.47
+ },
+ "191A": {
+  "base": 364,
+  "common": 364,
+  "delayed": 364,
+  "entry": -1934.59,
+  "loss": 131212.12,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 133146.71
+ },
+ "191B": {
+  "base": 28,
+  "common": 28,
+  "delayed": 28,
+  "entry": -8538.83,
+  "loss": -4.59,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 8534.24
+ },
+ "191C": {
+  "base": 130,
+  "common": 130,
+  "delayed": 130,
+  "entry": -14474.0,
+  "loss": 42369.99,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 56843.99
+ },
+ "192A": {
+  "base": 110,
+  "common": 109,
+  "delayed": 109,
+  "entry": -20203.06,
+  "loss": 10790.73,
+  "sale": 0.0,
+  "unmatched": 37.73,
+  "volume": 30956.06
+ },
+ "192B": {
+  "base": 420,
+  "common": 420,
+  "delayed": 420,
+  "entry": 14867.92,
+  "loss": 143748.51,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 128880.59
+ },
+ "192C": {
+  "base": 195,
+  "common": 195,
+  "delayed": 195,
+  "entry": -15553.11,
+  "loss": 41265.96,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 56819.07
+ },
+ "193A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40019.56,
+  "loss": 77273.01,
+  "sale": 92302.95,
+  "unmatched": 0.0,
+  "volume": -55049.5
+ },
+ "193B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40019.56,
+  "loss": 80540.41,
+  "sale": 95504.11,
+  "unmatched": 0.0,
+  "volume": -54983.26
+ },
+ "193C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40019.56,
+  "loss": 81481.8,
+  "sale": 84826.7,
+  "unmatched": 0.0,
+  "volume": -43364.46
+ },
+ "194A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40654.67,
+  "loss": 67417.49,
+  "sale": 69089.25,
+  "unmatched": 0.0,
+  "volume": -42326.43
+ },
+ "194B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40654.67,
+  "loss": 11421.09,
+  "sale": 24877.84,
+  "unmatched": 0.0,
+  "volume": -54111.42
+ },
+ "194C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40654.67,
+  "loss": 59615.95,
+  "sale": 94312.8,
+  "unmatched": 0.0,
+  "volume": -75351.52
+ },
+ "195A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39989.37,
+  "loss": 163829.73,
+  "sale": 150011.89,
+  "unmatched": 0.0,
+  "volume": -26171.53
+ },
+ "195B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39989.37,
+  "loss": 123089.04,
+  "sale": 120802.78,
+  "unmatched": 0.0,
+  "volume": -37703.11
+ },
+ "195C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39989.37,
+  "loss": 22145.0,
+  "sale": 45980.1,
+  "unmatched": 0.0,
+  "volume": -63824.47
+ },
+ "196A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39654.39,
+  "loss": 110638.75,
+  "sale": 110055.86,
+  "unmatched": 0.0,
+  "volume": -39071.5
+ },
+ "196B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39654.39,
+  "loss": 70933.24,
+  "sale": 88286.71,
+  "unmatched": 0.0,
+  "volume": -57007.86
+ },
+ "196C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39654.39,
+  "loss": 68626.35,
+  "sale": 78973.39,
+  "unmatched": 0.0,
+  "volume": -50001.43
+ },
+ "197A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39304.7,
+  "loss": 73626.53,
+  "sale": 91776.36,
+  "unmatched": 0.0,
+  "volume": -57454.53
+ },
+ "197B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39304.7,
+  "loss": 42400.57,
+  "sale": 68451.18,
+  "unmatched": 0.0,
+  "volume": -65355.31
+ },
+ "197C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 39304.7,
+  "loss": 37440.6,
+  "sale": 52496.14,
+  "unmatched": 0.0,
+  "volume": -54360.24
+ },
+ "198A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40279.94,
+  "loss": 143031.69,
+  "sale": 102966.88,
+  "unmatched": 0.0,
+  "volume": -215.13
+ },
+ "198B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40279.94,
+  "loss": 46527.87,
+  "sale": 49076.91,
+  "unmatched": 0.0,
+  "volume": -42828.98
+ },
+ "198C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 40279.94,
+  "loss": 142215.11,
+  "sale": 103000.35,
+  "unmatched": 0.0,
+  "volume": -1065.18
+ },
+ "199A": {
+  "base": 515,
+  "common": 515,
+  "delayed": 516,
+  "entry": -31278.15,
+  "loss": -53125.9,
+  "sale": 0.0,
+  "unmatched": -315.94,
+  "volume": -21531.81
+ },
+ "199B": {
+  "base": 539,
+  "common": 539,
+  "delayed": 541,
+  "entry": -55191.29,
+  "loss": -56265.6,
+  "sale": -16916.02,
+  "unmatched": -527.03,
+  "volume": 16368.74
+ },
+ "199C": {
+  "base": 246,
+  "common": 246,
+  "delayed": 248,
+  "entry": 23933.85,
+  "loss": 88380.52,
+  "sale": 0.0,
+  "unmatched": -154.42,
+  "volume": 64601.09
+ },
+ "200A": {
+  "base": 528,
+  "common": 528,
+  "delayed": 529,
+  "entry": -56968.4,
+  "loss": -50113.81,
+  "sale": 0.0,
+  "unmatched": -211.09,
+  "volume": 7065.68
+ },
+ "200B": {
+  "base": 509,
+  "common": 509,
+  "delayed": 509,
+  "entry": -56448.78,
+  "loss": -50211.78,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 6237.0
+ },
+ "200C": {
+  "base": 539,
+  "common": 539,
+  "delayed": 541,
+  "entry": -56791.88,
+  "loss": -49554.67,
+  "sale": -40.46,
+  "unmatched": -303.18,
+  "volume": 7580.85
+ },
+ "201A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38271.52,
+  "loss": 4511.94,
+  "sale": 26974.15,
+  "unmatched": 0.0,
+  "volume": -60733.73
+ },
+ "201B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38271.52,
+  "loss": -7320.67,
+  "sale": 9269.51,
+  "unmatched": 0.0,
+  "volume": -54861.7
+ },
+ "201C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 38271.52,
+  "loss": 69529.22,
+  "sale": 45234.38,
+  "unmatched": 0.0,
+  "volume": -13976.68
+ },
+ "202A": {
+  "base": 189,
+  "common": 189,
+  "delayed": 189,
+  "entry": 6736.02,
+  "loss": 8201.41,
+  "sale": 41788.05,
+  "unmatched": 0.0,
+  "volume": -40322.66
+ },
+ "202B": {
+  "base": 436,
+  "common": 436,
+  "delayed": 436,
+  "entry": 38098.46,
+  "loss": 68572.9,
+  "sale": 88824.39,
+  "unmatched": 0.0,
+  "volume": -58349.95
+ },
+ "202C": {
+  "base": 213,
+  "common": 213,
+  "delayed": 213,
+  "entry": 18807.94,
+  "loss": 50094.68,
+  "sale": 43167.87,
+  "unmatched": 0.0,
+  "volume": -11881.13
+ },
+ "203A": {
+  "base": 733,
+  "common": 733,
+  "delayed": 735,
+  "entry": -50698.85,
+  "loss": -15922.97,
+  "sale": 0.0,
+  "unmatched": -527.03,
+  "volume": 35302.91
+ },
+ "203B": {
+  "base": 743,
+  "common": 742,
+  "delayed": 744,
+  "entry": -48392.59,
+  "loss": -14103.87,
+  "sale": 0.0,
+  "unmatched": -538.01,
+  "volume": 34826.73
+ },
+ "203C": {
+  "base": 178,
+  "common": 178,
+  "delayed": 178,
+  "entry": -10076.81,
+  "loss": -26693.7,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -16616.89
+ },
+ "204A": {
+  "base": 445,
+  "common": 445,
+  "delayed": 447,
+  "entry": -43449.45,
+  "loss": -92663.27,
+  "sale": 0.0,
+  "unmatched": -527.03,
+  "volume": -48686.79
+ },
+ "204B": {
+  "base": 539,
+  "common": 539,
+  "delayed": 541,
+  "entry": -55405.08,
+  "loss": -47863.93,
+  "sale": 0.0,
+  "unmatched": -527.03,
+  "volume": 8068.18
+ },
+ "204C": {
+  "base": 463,
+  "common": 463,
+  "delayed": 464,
+  "entry": -35565.23,
+  "loss": -75881.2,
+  "sale": 0.0,
+  "unmatched": -315.94,
+  "volume": -40000.03
+ },
+ "205A": {
+  "base": 538,
+  "common": 538,
+  "delayed": 541,
+  "entry": -39389.17,
+  "loss": -35624.77,
+  "sale": 0.0,
+  "unmatched": -356.64,
+  "volume": 4121.04
+ },
+ "205B": {
+  "base": 539,
+  "common": 539,
+  "delayed": 541,
+  "entry": -56238.87,
+  "loss": -54926.09,
+  "sale": 0.0,
+  "unmatched": -527.03,
+  "volume": 1839.81
+ },
+ "205C": {
+  "base": 319,
+  "common": 312,
+  "delayed": 328,
+  "entry": -5196.82,
+  "loss": -74501.74,
+  "sale": 0.0,
+  "unmatched": -19605.14,
+  "volume": -49699.78
+ },
+ "206A": {
+  "base": 79,
+  "common": 79,
+  "delayed": 79,
+  "entry": -3967.54,
+  "loss": -8609.44,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -4641.9
+ },
+ "206B": {
+  "base": 120,
+  "common": 120,
+  "delayed": 120,
+  "entry": 16338.22,
+  "loss": 15622.8,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -715.42
+ },
+ "206C": {
+  "base": 32,
+  "common": 32,
+  "delayed": 32,
+  "entry": 12568.53,
+  "loss": 10718.59,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -1849.94
+ },
+ "207A": {
+  "base": 249,
+  "common": 249,
+  "delayed": 249,
+  "entry": 49588.06,
+  "loss": 51312.58,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 1724.52
+ },
+ "207B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 30787.63,
+  "loss": -67012.92,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -97800.55
+ },
+ "207C": {
+  "base": 274,
+  "common": 274,
+  "delayed": 274,
+  "entry": 30890.4,
+  "loss": 45720.63,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 14830.23
+ },
+ "208A": {
+  "base": 401,
+  "common": 380,
+  "delayed": 380,
+  "entry": -36070.65,
+  "loss": 160079.63,
+  "sale": 92284.27,
+  "unmatched": 163874.46,
+  "volume": -60008.45
+ },
+ "208B": {
+  "base": 358,
+  "common": 261,
+  "delayed": 266,
+  "entry": 0.0,
+  "loss": 167361.6,
+  "sale": 83024.97,
+  "unmatched": 108102.41,
+  "volume": -23765.78
+ },
+ "208C": {
+  "base": 401,
+  "common": 380,
+  "delayed": 380,
+  "entry": -32639.84,
+  "loss": 175666.62,
+  "sale": 88104.52,
+  "unmatched": 163874.46,
+  "volume": -43672.52
+ },
+ "209A": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -54081.9,
+  "loss": -92277.08,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -38195.18
+ },
+ "209B": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -235777.11,
+  "loss": -41560.22,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 194216.89
+ },
+ "209C": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -99765.12,
+  "loss": -7129.17,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 92635.95
+ },
+ "210A": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -101236.13,
+  "loss": -58242.21,
+  "sale": -7569.31,
+  "unmatched": 0.0,
+  "volume": 50563.23
+ },
+ "210B": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -101236.13,
+  "loss": -26504.93,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 74731.2
+ },
+ "210C": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -101236.13,
+  "loss": -78591.85,
+  "sale": -13394.31,
+  "unmatched": 0.0,
+  "volume": 36038.59
+ },
+ "211A": {
+  "base": 372,
+  "common": 372,
+  "delayed": 372,
+  "entry": -80988.7,
+  "loss": -21360.24,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 59628.46
+ },
+ "211B": {
+  "base": 253,
+  "common": 253,
+  "delayed": 253,
+  "entry": -117863.53,
+  "loss": -33474.46,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 84389.07
+ },
+ "211C": {
+  "base": 330,
+  "common": 330,
+  "delayed": 330,
+  "entry": -105206.87,
+  "loss": -51704.67,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 53502.2
+ },
+ "212A": {
+  "base": 123,
+  "common": 123,
+  "delayed": 123,
+  "entry": -19689.26,
+  "loss": -30323.48,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -10634.22
+ },
+ "212B": {
+  "base": 168,
+  "common": 168,
+  "delayed": 168,
+  "entry": -13043.13,
+  "loss": -11137.54,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 1905.59
+ },
+ "212C": {
+  "base": 119,
+  "common": 119,
+  "delayed": 119,
+  "entry": 15621.2,
+  "loss": 54404.14,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": 38782.94
+ },
+ "213A": {
+  "base": 240,
+  "common": 240,
+  "delayed": 240,
+  "entry": 53363.46,
+  "loss": 115693.99,
+  "sale": 74577.73,
+  "unmatched": 0.0,
+  "volume": -12247.2
+ },
+ "213B": {
+  "base": 271,
+  "common": 251,
+  "delayed": 251,
+  "entry": 39561.11,
+  "loss": 36273.4,
+  "sale": 34166.97,
+  "unmatched": 19645.52,
+  "volume": -57100.2
+ },
+ "213C": {
+  "base": 187,
+  "common": 167,
+  "delayed": 167,
+  "entry": 32159.2,
+  "loss": 155482.29,
+  "sale": 87897.07,
+  "unmatched": 43848.04,
+  "volume": -8422.02
+ },
+ "214A": {
+  "base": 238,
+  "common": 238,
+  "delayed": 238,
+  "entry": 28532.0,
+  "loss": 89860.79,
+  "sale": 78149.57,
+  "unmatched": 0.0,
+  "volume": -16820.78
+ },
+ "214B": {
+  "base": 249,
+  "common": 249,
+  "delayed": 249,
+  "entry": 26931.56,
+  "loss": -27983.76,
+  "sale": 678.68,
+  "unmatched": 0.0,
+  "volume": -55594.0
+ },
+ "214C": {
+  "base": 275,
+  "common": 218,
+  "delayed": 218,
+  "entry": 32350.91,
+  "loss": 199374.45,
+  "sale": 36204.46,
+  "unmatched": 178577.18,
+  "volume": -47758.1
+ },
+ "215A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 43199.79,
+  "loss": 93516.67,
+  "sale": 86822.36,
+  "unmatched": 0.0,
+  "volume": -36505.48
+ },
+ "215B": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 36806.04,
+  "loss": 113082.62,
+  "sale": 85413.08,
+  "unmatched": 0.0,
+  "volume": -9136.5
+ },
+ "215C": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 45308.75,
+  "loss": 103253.82,
+  "sale": 98088.73,
+  "unmatched": 0.0,
+  "volume": -40143.66
+ },
+ "216A": {
+  "base": 427,
+  "common": 427,
+  "delayed": 427,
+  "entry": -64892.75,
+  "loss": -96385.43,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -31492.68
+ },
+ "216B": {
+  "base": 424,
+  "common": 424,
+  "delayed": 424,
+  "entry": -64518.5,
+  "loss": -95360.29,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -30841.79
+ },
+ "216C": {
+  "base": 422,
+  "common": 422,
+  "delayed": 422,
+  "entry": -63893.35,
+  "loss": -94436.45,
+  "sale": 0.0,
+  "unmatched": 0.0,
+  "volume": -30543.1
+ },
+ "217A": {
+  "base": 401,
+  "common": 401,
+  "delayed": 401,
+  "entry": 33930.82,
+  "loss": 66447.68,
+  "sale": 86259.41,
+  "unmatched": 0.0,
+  "volume": -53742.55
+ },
+ "217B": {
+  "base": 699,
+  "common": 699,
+  "delayed": 699,
+  "entry": -24060.06,
+  "loss": -33152.26,
+  "sale": 96120.32,
+  "unmatched": 0.0,
+  "volume": -105212.52
+ },
+ "217C": {
+  "base": 748,
+  "common": 748,
+  "delayed": 748,
+  "entry": -35711.0,
+  "loss": -45459.32,
+  "sale": 96120.32,
+  "unmatched": 0.0,
+  "volume": -105868.64
+ }
+}
