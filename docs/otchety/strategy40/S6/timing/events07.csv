@@ -123,3 +123,9 @@ msk,category,action,id,detail
 2026-12-20T17:21:14+0300,docs,start,S607_dictionary,51 names by method 17efea8a9 and fabricated rows
 2026-12-20T17:21:39+0300,independent,elapsed,S607_print_fake_names,10.060
 2026-12-20T17:23:24+0300,docs,end,S607_dictionary,51 records compared to expected names from verify_samples
+2026-12-20T17:23:32+0300,wait,start,S607_window_after_S5_2,until S5 independent terminal and window confirmation
+2026-12-20T17:27:41+0300,wait,end,S607_window_after_S5_2,S5 independent terminal and reserve confirmed
+2026-12-20T17:27:51+0300,calc,start,S607_analysis_synthetic01,77 code pins three artificial pairs zero calls
+2026-12-20T17:34:07+0300,calc,end,S607_analysis_synthetic01,terminal 17:33:59 PASS receipt 12357c9c...6d9b
+2026-12-20T17:34:07+0300,calc,elapsed,S607_analysis_synthetic01,368.56
+2026-12-20T17:34:07+0300,independent,mark,S507_COUNT_01,17:33:10-17:33:24 concurrent two acts verified 104 distinct ids
