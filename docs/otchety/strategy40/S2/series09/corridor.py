@@ -53,13 +53,17 @@ def preparation(p,k,a,cfg,earlier):
     p.current=a
 
 
-def install(p,events,decide,slots=TIMES):
+def install(p,events,decide,slots=TIMES,all_days=False):
     p.extra_fields=FIELDS.copy()
     p.market_only,p.submit,p.prepare=True,submit,preparation
     p.entries,p.band={},{}
     out={}
     for k,times in events.items():
         use=block(p,times>0,1)
+        if all_days:
+            use=times>0
+            use[:p.first]=False
+            use[-1]=False
         p.entries[k]=np.where(use,times,2)
         low,mid,high,c=[np.full(use.shape,np.nan) for _ in range(4)]
         for h in slots:

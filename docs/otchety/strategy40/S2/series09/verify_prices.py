@@ -39,11 +39,15 @@ def close_hit(p,i,j,h,mid):
     return next((t for t in range(h,51) if p.close[i,j,t]>=mid),-1)
 
 
-def prepare(p,sig,calendar,exit_order,reference=None,approved=None):
+def prepare(p,sig,calendar,exit_order,reference=None,approved=None,all_days=False):
     entries={}
     bounds={}
     for k,times in calendar.items():
         use=reserve(p,times>0,1)
+        if all_days:
+            use=times>0
+            use[:p.first]=False
+            use[-1]=False
         h=entries[k]=np.where(use,times,2)[p.first:]
         assert np.array_equal(h,sig[k+'entry'])
         mask=use[p.first:]
@@ -82,7 +86,9 @@ def prepare(p,sig,calendar,exit_order,reference=None,approved=None):
             for a in r:
                 d,j=int(a['day']),a['j']
                 t=entries[k][d,j]
-                assert (a['known_at'],a['release'])==(54*d+t,d+1)
+                assert a['known_at']==54*d+t
+                if not all_days:
+                    assert a['release']==d+1
                 expected=np.array([x[d,j] for x in bounds[k]])
                 assert np.allclose([a['floor'],a['center'],a['roof']],expected,
                                    equal_nan=True,rtol=0,atol=1.e-12)
@@ -462,3 +468,8 @@ def verify408(p,sig):
 def verify409(p,sig):
     from .verify_capacity import verify409
     return verify409(p,sig)
+
+
+def verify410(p,sig):
+    from .verify_capacity import verify410
+    return verify410(p,sig)

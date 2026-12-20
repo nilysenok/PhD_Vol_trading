@@ -70,3 +70,32 @@ def test409_owner(delay):
     p.close[120,11,18]=97.
     p.open[120,11,19+delay]=97.
     assert run()['C'][11]['q']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test410_reset(delay):
+    from .rules410 import trade,rules,GROUPS
+    p=shock()
+    cfg=Scenario(delay=delay)
+    for t in (121,122):
+        p.close[t,0,9]=98.
+        p.open[t,0,10+delay]=98.
+    def run():
+        return trade(p,rules(p),cfg,GROUPS)
+    p.close[120,0,51]=100.
+    z=run()
+    assert [a['day'] for a in z['A']]==[0,2]
+    assert len(z['B'])==len(z['C'])==1 and len(z['U'])==3
+    p.close[120,0,51]=101.
+    p.market[121,1:7,3]=101.
+    b=run()
+    assert b['B'][1]['day']==b['C'][1]['day']==1
+    p.open[120,0,10+delay]=100.
+    c=run()
+    assert all(v[0]['status']=='guard' for v in c.values())
+    assert c['T'][1]['day']==2 and c['A'][1]['day']==1 and c['A'][1]['previous']==-1
+    p.open[120,0,10+delay]=98.
+    p.present[120,0,16+delay:53]=False
+    p.open[120,0,16+delay:53]=p.close[120,0,16+delay:53]=np.nan
+    a=run()
+    assert a['U'][0]['sell']==62 and a['U'][1]['day']==2

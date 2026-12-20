@@ -166,3 +166,74 @@ def verify409(p,sig):
                 flow_check(p,x,b[z],v[k][z],cfg)
     p.snapshot,p.prove_pairs=snapshot,prove
     return entry
+
+
+def verify410(p,sig):
+    from series07.verify_final import flow_check
+    h=assignment(p,standard)
+    entry=prepare(p,sig,dict.fromkeys('ABCTU',h),lambda p,k,i,j,b,t,cfg:b+6,all_days=True)
+    old=p.prove_pairs
+    def calendar(b,cfg,masks):
+        p.mapped={}
+        for k,r in b.items():
+            pos={(int(a['day']),int(a['j'])):a for a in r}
+            code=p.mapped[k]=np.zeros_like(entry[k])
+            prior=np.full_like(code,-1)
+            for j in range(17):
+                paid=None
+                release=-1
+                for day in np.flatnonzero(sig[k+'signal'][:,j]):
+                    d=int(day)
+                    t=entry[k][d,j]
+                    if paid is not None:
+                        prior[d,j]=paid['day']
+                    if release>=d:
+                        code[d,j]=2
+                        continue
+                    accept=True
+                    if paid is not None:
+                        date=int(paid['day'])
+                        i=p.first+date
+                        if k=='A' and d==date+int(paid['sell'])//54+1:
+                            accept=any(p.close[i+s//54,j,s%54]>=paid['center']
+                                       for s in range(paid['buy'],paid['sell']))
+                        if k=='B':
+                            accept=any(p.close[i+s//54,j,s%54]>paid['roof']
+                                       for s in range(paid['buy'],54*(d-date)+t))
+                        if k=='C':
+                            def values(d):
+                                s=entry[k][d,j]
+                                return sorted(p.market[p.first+d,z,3] for z in range(s-9,s-3))
+                            a,y=values(date),values(d)
+                            centre=(y[2]+y[3])/2
+                            accept=np.isfinite(a+y).all() and not a[0]<=centre<=a[-1]
+                    if not accept:
+                        code[d,j]=3
+                        continue
+                    code[d,j]=1
+                    x=pos[d,j]
+                    if x['q']:
+                        paid=x
+                    release=d+int(k=='T' or x['sell']>=54)
+                    assert x['previous']==prior[d,j] and x['release']==release
+            assert np.array_equal(code,masks[k+'_reason'])
+            assert np.array_equal(prior,masks[k+'_previous'])
+            assert np.array_equal(code==1,masks[k+'_accepted'])
+            assert np.array_equal(np.argwhere(code==1),np.column_stack((r['day'],r['j'])))
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            x=b[k]
+            assert np.array_equal(np.bincount(p.mapped[k].ravel(),minlength=4),v[k]['orders'])
+            for ref in 'UT':
+                flow_check(p,x,b[ref],v[k][ref],cfg)
+                early=earliest_net(x,p.split)-earliest_net(b[ref],p.split)
+                assert [early/100,(x['net'].sum()-b[ref]['net'].sum()-early)/100]==v[k][ref]['cash']
+            z=np.zeros((2,2),np.int64)
+            for a in b['U']:
+                if a['q'] and p.mapped[k][a['day'],a['j']]==3:
+                    z[int(a['day']>=p.split)]+=[1,a['net']]
+            assert np.array_equal(z/[1,100],v[k]['declined'])
+    p.calendar_proof,p.prove_pairs=calendar,prove
+    p.reschedule=lambda k,b,cfg,funds,sig:(dict(sig,**{k+'signal':p.mapped[k]==1}),entry[k])
+    return entry
