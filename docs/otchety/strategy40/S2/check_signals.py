@@ -353,3 +353,42 @@ def verify68(p,sig):
                 vals['C'][i,j]=v-peers[i]+b*market[i]
                 consent[i,j]=market[i]*peers[i]>0
     residuals(p,sig,vals,x<0,{'B':consent})
+
+
+def verify69(p,sig):
+    from k12dev import NAMES
+    y=p.close[:,:,2]
+    ref=np.roll(p.close[:,:,53],1,axis=0)
+    ref[0]=np.nan
+    x=np.log(y/ref)
+    s=robust(x)
+    masked=np.where(np.isfinite(p.close[:,:,1:4]).all(2),x,np.nan)
+    data=pd.DataFrame(masked,columns=NAMES)
+    group=lambda a: data[a.split()].mean(axis=1,skipna=False).to_numpy()
+    diff=group('SBER VTBR MOEX')-group('LKOH NVTK TATN')
+    sd=robust(diff[:,None])[:,0]
+    benchmark=np.isfinite(p.market[:,1:4,0]).all(1)
+    pause=abs(np.log(p.market[:,3,3]/p.market[:,2,3]))
+    for j,key in enumerate(NAMES):
+        rest=data.drop(columns=key)
+        cnt=rest.count(axis=1).to_numpy()
+        neg=(rest<0).sum(axis=1).to_numpy()
+        med=rest.median(axis=1).to_numpy()
+        valid=benchmark & np.isfinite(masked[:,j]) & (cnt>=12)
+        d=valid & (s[:,j]>0) & (x[:,j]<-2*s[:,j]) & (p.close[:,j,3]<np.sqrt(ref[:,j]*y[:,j]))
+        b=d&(neg*3>=cnt*2)&(x[:,j]<med-s[:,j])&(4*pause<=s[:,j])
+        mult=1 if key in ['SBER','MOEX','VTBR'] else -1 if key in ['TATN','NVTK','LKOH'] else 0
+        c=valid & (abs(mult*diff)>2*sd) & (sd>0)
+        for k,r in zip('ABCDL',(d&(neg*3<=cnt),b,c,d,c&(diff*mult<0))):
+            assert np.array_equal(sig[k+'accept'][:,j],r[p.first:])
+            assert np.array_equal(sig[k+'signal'][:,j],(c if k in 'CL' else d)[p.first:])
+
+
+def match69(books,sig):
+    for k in 'AB':
+        mask=books[k]['q']>0
+        assert np.array_equal(books[k][mask],books['D'][mask])
+    c=books['C']
+    assert np.array_equal(c[c['side']==1],books['L'][books['L']['q']>0])
+    active=c[c['q']>0]
+    assert np.array_equal(active['side'],-np.sign(sig['Cshock'][active['day'],active['j']]))

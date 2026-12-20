@@ -250,3 +250,15 @@ def test_sector():
     assert np.array_equal(before,after[2][:,j])
     assert np.array_equal(prices[3][:,j],after[3][:,j])
     assert np.isnan(rules68.rules(p)['A'].shock[:,0]).all()
+
+
+def test_groups():
+    from rules69 import IDS,rules,GROUPS
+    p=fixture()
+    p.market=np.full((len(p.open),54,4),100.)
+    p.close[:120,IDS[0],2]=p.close[:120,0,1]
+    p.close[120,IDS[:3],2]=92
+    r=rules(p)
+    assert r['L'].accept[120].sum()==3 and r['C'].signal[120].sum()==6
+    b=paired(p,r,GROUPS,Scenario())
+    assert (b['C']['side']==1).sum()>=3 and (b['C']['side']==-1).sum()>=3

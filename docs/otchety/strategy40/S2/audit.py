@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from book import SCENARIOS
-from k12dev import HERE, M, TEMP, attempt, panel, sha, write
+from k12dev import HERE, NAMES, M, TEMP, attempt, panel, sha, write
 
 
 def integer(x):
@@ -69,6 +69,10 @@ def verify_signals_58(p, signals):
 def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
     k = b['buy']
     v = p.high if cfg.upper else p.low
+    if budget == 'groups':
+        values = [recalc_limit(p,i,NAMES.index(key),b,cfg,fund,'past',weight)
+                  for key in 'MOEX SBER VTBR NVTK LKOH TATN'.split()]
+        return min(values)
     if budget == 'current':
         t = k - cfg.delay - 1
         turn = v[i, j, t] * p.volume[i, j, t]
@@ -196,6 +200,8 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==69:
+            check_signals.match69(books,sig)
         if result['number'] in (67,68):
             check_signals.common_orders(books)
         if result["number"] in (61,64,65):
@@ -214,6 +220,11 @@ def audit(name, output):
             group = next((g for g in groups if key in g), [key])
             ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
             spec = result['spec'][key]
+            if spec[3]=='groups':
+                js=[NAMES.index(k) for k in 'MOEX SBER VTBR NVTK LKOH TATN'.split()]
+                minimum=np.min(ceiling[:,js],axis=1)
+                for j in js:
+                    ceiling[:,j]=minimum
             if result['number'] == 62 and key in 'XYZ':
                 net,exp,active = check_signals.verify_random(p,key,b,books,reconciled)
             elif spec[3] == 'split':

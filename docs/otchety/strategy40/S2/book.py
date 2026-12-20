@@ -106,7 +106,10 @@ def execute(p, rule, cfg, ceiling=None):
     buy = rule.entry + cfg.delay
     assert 2 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
-    if rule.budget == 'unlimited':
+    if rule.budget == 'groups':
+        from rules69 import IDS
+        med = np.broadcast_to(np.min(med[:,IDS],axis=1,keepdims=True),med.shape)
+    elif rule.budget == 'unlimited':
         med = np.full_like(med, 1.e15)
     elif rule.budget == 'current':
         med = (p.high if cfg.upper else p.low)[:, :, rule.entry-1] * p.volume[:, :, rule.entry-1]

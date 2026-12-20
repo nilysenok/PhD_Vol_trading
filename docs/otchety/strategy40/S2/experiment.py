@@ -18,6 +18,9 @@ def paired(p, rules, groups, cfg):
             for key in group:
                 prior = matrices(p, books[key], cfg)['net'].cumsum(0)[:-1]
                 bound[1:] = np.minimum(bound[1:], cfg.reserve + prior)
+            if rules[group[0]].budget == 'groups':
+                from rules69 import IDS
+                bound[:,IDS]=bound[:,IDS].min(1,keepdims=True)
             updates = {k: execute(p, rules[k], cfg, bound) for k in group}
             if all(np.array_equal(books[k], updates[k]) for k in group):
                 break
@@ -67,6 +70,8 @@ def calculate(p, module, dest, number):
         if number == 67:
             for a,b in [('A','C'),('S','B')]:
                 summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
+        if number == 69:
+            summary[scenario]['breadth']=module.examine(p,books,cfg)
         if number == 66:
             summary[scenario]['charges'] = module.cost(p,books,cfg)
         if number == 65 and scenario == 'base':
@@ -91,7 +96,7 @@ if __name__ == '__main__':
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
     if n >= 67:
         sources.extend(['market.py','check_signals.py'])
-    with attempt(name, sources + (['rules59.py'] if n == 63 else [])) as output:
+    with attempt(name, sources + (['rules59.py'] if n in (63,69) else [])) as output:
         result = calculate(panel(), module, output, n)
         print(result['decision'])
         for key, values in result['scenarios']['base']['tests'].items():
