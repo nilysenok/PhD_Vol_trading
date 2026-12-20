@@ -125,6 +125,8 @@ def tables(t):
     out["activity"]=render(["Путь","Первый","Прочие","Тело","Выплаты","Активных дат","Потери ≥3","Смена знака"],rows)
     from report_actions import actions
     out.update(actions(t,show,scaled,divided,render))
+    from report_evidence import evidence
+    out.update(evidence(t,show,scaled,divided,render))
     return out
 
 
