@@ -290,3 +290,27 @@ def verify182(p,sig):
         b[i,j]=len(loss)>=4
         c[i,j]=v[-1]<min(v[1:4])<v[-2]<v[0]
     return fixed_filters(p,sig,z,s,reserve(p,u,5),(a,b,c))
+
+
+def verify183(p,sig):
+    v=np.log(p.close[:,:,45]/p.market[:,45,3,None])
+    z=np.full_like(v,np.nan)
+    s=z.copy()
+    for i in range(50,len(v)):
+        w=v[i-50:i:5]
+        z[i]=v[i]-np.mean(w,axis=0)
+        s[i]=np.std(w,axis=0,ddof=1)
+    masks={k:np.zeros_like(v,bool) for k in 'ABCD'}
+    for t,j in zip(*np.where(z< -2*s)):
+        y=z[t-4:t+1,j]
+        q=s[t-4:t+1,j]
+        if np.all(q>0) and np.isfinite(y).all():
+            low=np.flatnonzero(y[:-1]< -2*q[:-1])
+            masks['A'][t,j]=len(low)==0
+            masks['B'][t,j]=max(y)<0
+            masks['C'][t,j]=len(low)>0 and max(low)<3
+            masks['D'][t,j]=True
+    for k,w in masks.items():
+        check(p,sig,k,z,s,reserve(p,w,5))
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
+    return {k:46 for k in 'ABCD'}

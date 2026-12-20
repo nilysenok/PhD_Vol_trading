@@ -114,3 +114,18 @@ def test_multiple_declines_and_false_recovery():
     assert a[-1].tolist()==[True,False,False] and b[-1].tolist()==[False,True,True]
     assert c[-1].tolist()==[False,False,True]
     assert m[-1].all() and not m[:-1].any()
+
+
+def test_weekly_levels_shift_and_repeat():
+    from .rules183 import phases
+    y=np.tile(np.sin(np.arange(70)[:,None]),(1,3))
+    y[65:69,0]=1.
+    y[65:69,1]=-1.
+    y[66,2]=-10.
+    y[68,2]=1.
+    y[-1]=-8.
+    a,b,c,d=phases(y)[2]
+    assert a[-1,0] and b[-1,1] and c[-1,2] and d[-1].all()
+    assert not c[-1,0] and not a[-1,2]
+    y[60,0]=np.nan
+    assert not phases(y)[2][-1][-1,0]
