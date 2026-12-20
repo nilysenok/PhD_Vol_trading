@@ -70,8 +70,22 @@ def ledger(book, size):
             delta = book['next_net']
             require(delta.dtype.kind == 'i' and (delta[~held]==0).all(), 'unmatched overnight leg')
             d, j = day[held], stock[held]
-            require((d+1 < size).all() and active[d,j].all() and not active[d+1,j].any(),
+            require((d+1 < size).all() and active[d,j].all() and (book['sell'][held]<108).all(),
                     'invalid overnight interval')
+            # A position carried into the next morning may close before a
+            # separate order in the same security. Compare actual fill slots.
+            reopened = active[d+1,j]
+            if reopened.any():
+                require('buy' in book.dtype.names and book['buy'].dtype.kind in 'iu'
+                        and book['sell'].dtype.kind in 'iu','unproven overnight interval')
+                index = np.full((size,17),-1,dtype=int)
+                index[day,stock] = np.arange(len(book))
+                later = book[index[d[reopened]+1,j[reopened]]]
+                sold = book['sell'][held][reopened]-54
+                require(((sold<later['buy']) & (later['buy']<54) &
+                         (later['buy']<later['sell'])).all(),'overlapping overnight interval')
+            # Separate updates also work for consecutive carry days. Mark
+            # activity once even when both cash contributions cancel out.
             net[d,j] -= delta[held]
             net[d+1,j] += delta[held]
             active[d+1,j] = True
@@ -90,7 +104,10 @@ def rollup(book, calendar):
     from_zero = np.maximum(dd, -cumulative.min(axis=0))
     scale = 10_000_000
     years = int((calendar[-1]-calendar[0])/np.timedelta64(1,'D')+1)/365.25
-    return dict(cents=int(daily.sum()), carry=int(active.sum()-(book['q']>0).sum()),
+    carry = int((book['sell']>=54).sum()) if 'sell' in book.dtype.names else 0
+    reopened = carry+int((book['q']>0).sum())-int(active.sum())
+    require(0<=reopened<=carry,'activity count')
+    return dict(cents=int(daily.sum()), carry=carry, reopened=reopened,
                 first=int(daily[first].sum()), second=int(daily[~first].sum()),
                 no2020=int(daily[yr!=2020].sum()), no_top3=int(np.sort(daily)[:-3].sum()),
                 positive_pct=float(np.mean((net>0).sum(axis=0)/np.maximum(1,count))*100),
@@ -175,6 +192,8 @@ def audit(stop, emit):
             with np.load(BytesIO(read(scenario+'.npz')), allow_pickle=False) as data:
                 for tag in result:
                     calc = rollup(data[tag],days)
+                    if n<166 or (n==166 and tag!='C'):
+                        require(not calc['reopened'],(n,tag,'unexpected reentry'))
                     if n>=98 and scenario=='base':
                         split = calendar_breakdown(data[tag],ref,exposure)
                         baseline = report['attribution'][tag]

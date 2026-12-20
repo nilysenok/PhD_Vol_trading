@@ -45,7 +45,10 @@ def comparison(a,b):
 
 def fills(book, parts, days):
     """Keep simultaneous duplicate legs. Reconcile both the entry ledger and settlement dates."""
-    require(len(parts)>=2,'missing legs')
+    # S2-163 and 166A use the same archive format even for an undivided order.
+    # A sole record is sufficient only when it reproduces the book verbatim.
+    require(len(parts)>=2 or (len(parts)==1 and parts[0].dtype==book.dtype
+            and parts[0].shape==book.shape and parts[0].tobytes()==book.tobytes()),'missing legs')
     expected,active = ledger(book,days)
     total = np.zeros_like(expected)
     occupied = np.zeros_like(active)

@@ -38,6 +38,13 @@ def test_leg_multiplicity_and_next_day_ledger():
     leg=np.array([(0,2,1,1,2,58,100,102,10000,10200,200,10,190,20,0)],
                  dtype=[(k,'i8') for k in fields.split()])
     book=leg.copy()
+    assert sum(fills(book,[leg.copy()],3).values())==1
+    with pytest.raises(ValueError,match='missing legs'):
+        fills(book,[],3)
+    wrong = leg.copy()
+    wrong['buy'] += 1
+    with pytest.raises(ValueError,match='missing legs'):
+        fills(book,[wrong],3)
     for k in ('q','debit','credit','gross','fee','net','next_net'):
         book[k]*=2
     pair=fills(book,[leg,leg],3)
