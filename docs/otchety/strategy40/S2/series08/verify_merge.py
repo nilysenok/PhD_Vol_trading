@@ -101,3 +101,8 @@ def verify375(p,sig):
 def verify376(p,sig):
     from .verify_join import verify376
     return verify376(p,sig)
+
+
+def verify377(p,sig):
+    from .verify_join import verify377
+    return verify377(p,sig)

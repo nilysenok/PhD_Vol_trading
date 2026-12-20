@@ -175,3 +175,71 @@ def verify376(p,sig):
         assert np.array_equal(v['C']['removed'],p.cut_peer/[1,100])
     p.prove_pairs=prove
     return entries
+
+
+def verify377(p,sig):
+    from series05.verify_loss import hits
+    from series06.verify_pause import original_group
+    strong=original_group(p,hits(p)[2])[p.first:]
+    class Response:
+        @staticmethod
+        def events(k,j,day,late,m,lag):
+            if k=='W':
+                return range((-7*j)%24,len(day)-8,24)
+            if k=='X':
+                return np.flatnonzero(day[:,j])
+            if k=='U':
+                return np.flatnonzero(m[:,j])
+            return np.union1d(np.where(m[:,j])[0],np.where((lag if k=='B' else day)[:,j]|late[:,j])[0])
+
+        @staticmethod
+        def choose(k,d,j,day,h,late,m,first,lag):
+            if k=='W':
+                t=(d+7*j)%96
+                flag,slot,span={0:(3,2,1),24:(4,8,4),48:(1,25,8),72:(2,51,4)}[t]
+                return flag,slot,-1,d+span
+            schedule=[]
+            if k!='X' and m[d,j]:
+                schedule.append((2,3,d-1,d+4))
+            if k=='B' and lag[d,j]:
+                schedule.append((8,4,d-4,d+4))
+            if k in 'XAC' and day[d,j]:
+                schedule.append((int(h[d,j]),1,-1,d+(4 if k=='X' or d>=len(day)-8 else 8)))
+            if k in 'ABC' and late[d,j]:
+                schedule.append((51,2,-1,d+4))
+            slot,flag,src,end=min(schedule)
+            return flag,slot,src,end
+
+        @staticmethod
+        def short(flag):
+            return 4-3*int(flag==3)
+
+        @staticmethod
+        def exit(p,k,d,j,n,m,day,late,peers,flag,end,a):
+            if k=='W':
+                return end-d,-1
+            if flag==3 and not strong[d,j]:
+                return 1,-1
+            if end==d+4:
+                return 4,-1
+            nday=np.flatnonzero(n[d:d+4,j])
+            if nday.size:
+                return 4,d+int(nday[0])
+            if k=='C':
+                early=m[d+1:d+5,j]|p.lag[d+1:d+5,j]
+                orders=[(d+int(h)+1,2,1) for h in np.flatnonzero(early)]
+                orders.extend((d+int(h),51,0) for h in np.flatnonzero(late[d:d+4,j]))
+                if orders:
+                    t,slot,label=min(orders)
+                    p.cut_peer[int(d>=p.split),label]+=[1,a['net']]
+                    return 4,t
+            return 8,-1
+    with np.load(p.archive/'rights.npz') as data:
+        p.lag=data['L']
+    entries=verify(p,sig,'ABCXUWHIJ',Response,dict(A='HXUW',B='IXUW',C='JXUWA'))
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        assert np.array_equal(v['C']['competition'],p.cut_peer/[1,100])
+    p.prove_pairs=prove
+    return entries

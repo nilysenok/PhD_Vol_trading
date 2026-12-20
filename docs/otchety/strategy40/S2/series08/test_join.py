@@ -63,3 +63,38 @@ def test376_own_wallet_mirror():
     b=trade(p,r,cfg,GROUPS)
     z=detail(p,b,{k:matrices(p,x,cfg) for k,x in b.items()},cfg)
     assert z['C']['actions'][0].tolist()==[1,1,0,0]
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test377_clock_conflict_and_no_same_day_retry(delay):
+    from .rules377 import Policy,KEYS
+    p,r=example_join(KEYS,Policy)
+    p.strong=np.zeros_like(p.rights_m)
+    p.rights_m[0,0]=p.rights_l[0,0]=True
+    r['C'].signal[120,0]=True
+    p.late[120,0]=True
+    p.open[120,0,2+delay]=110.
+    cfg=Scenario(delay=delay)
+    def sim(key):
+        return run(p,key,r[key],cfg)[0][0]
+    for k in 'ABC':
+        a=sim(k)
+        assert a['status']=='guard' and a['release']==4 and a['origin']==3
+    p.late[120,0]=False
+    assert sim('B')['origin']==3
+    p.rights_m[0,0]=False
+    assert sim('B')['origin']==4
+    p.rights_l[0,0]=False
+    p.late[124,0]=True
+    a=sim('C')
+    assert a['due']==440
+    p.rights_l[4,0]=True
+    b=sim('C')
+    assert b['due']==224 and b['nday']==4 and a['posted']==b['posted']
+    p.late[120,0]=True
+    assert sim('C')['nday']==0 and sim('A')['due']==440
+    p.n[123,0]=True
+    assert sim('C')['nday']==3 and sim('A')['nday']==3
+    assert sim('W')['status']=='guard'
+    p.open[120,0,2+delay]=100.
+    assert sim('W')['due']==62
