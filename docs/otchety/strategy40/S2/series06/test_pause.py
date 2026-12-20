@@ -97,3 +97,25 @@ def test_turnover_uses_complete_intervals_and_known_morning():
     v,m,q=resources(p)
     assert v[-1,0]==3 and m[-1,0]<m[-2,0]
     assert q[-2,0] and not q[-1,0] and not q[59,0]
+
+
+def test_quantity_and_payment_bounds_are_set_before_the_second_open():
+    from .rules265 import prepare,submit
+    from decimal import Decimal
+    from book import SCENARIOS
+    cfg=SCENARIOS['base']
+    initial=np.zeros((4,1),bool)
+    initial[0]=True
+    a=np.full((4,1,6),10.)
+    p=SimpleNamespace(first=0,initial=initial,present=np.isfinite(a),open=a)
+    history=np.array([(0,0,13,62,20.,15.)],
+                     dtype=[('day','i4'),('j','i4'),('q','i4'),('sell','i4'),('o','f8'),('x','f8')])
+    for k,qty in zip('ABC',(25,15,10)):
+        r=dict(day=3,j=0,bound_cash=0,bound_q=0)
+        prepare(p,k,r,cfg,history)
+        assert submit(p,k,3,0,2,Decimal(1000),5,cfg,r)[2]==qty
+        p.open[3,0,2]=200.
+        check=dict(day=3,j=0,bound_cash=0,bound_q=0)
+        prepare(p,k,check,cfg,history)
+        assert r==check
+        p.open[3,0,2]=10.

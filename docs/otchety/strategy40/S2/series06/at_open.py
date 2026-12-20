@@ -59,7 +59,7 @@ def mixed(p,rules,cfg,groups):
     for k,r in rules.items():
         days,js=np.nonzero(r.signal[p.first:])
         assert r.side==1 and r.exit=='multi' and r.budget=='past' and r.weight==1
-        b=np.zeros(len(days),dtype=FIELDS+EXTRA)
+        b=np.zeros(len(days),dtype=FIELDS+EXTRA+getattr(p,"extra_fields",[]))
         b['day'],b['j']=days,js
         books[k]=b
         for row in b:
@@ -78,7 +78,11 @@ def mixed(p,rules,cfg,groups):
             assert 2<=slot<=52-cfg.delay
             rule=replace(rules[k],entry=slot)
             turn=cap(p,slot+cfg.delay,cfg.upper)
+            if hasattr(p,'prepare'):
+                p.prepare(p,k,row,cfg,books[k][books[k]['day']<d])
             fill(p,row,rule,cfg,money,turn,weights,k)
+            if row['q'] and getattr(p,'market_only',False):
+                row['route']='market' 
             if row['q']:
                 assert row['buy']==slot+cfg.delay and row['sell']>row['buy']
                 blocked[k,j]=(d+row['sell']//54,int(row['net']))

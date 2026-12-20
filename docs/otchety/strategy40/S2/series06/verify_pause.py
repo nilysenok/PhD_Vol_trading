@@ -216,3 +216,54 @@ def verify264(p,sig):
             return move(i)*v[r,j]>move(r)*v[i,j]
         return k=='D' or w[r-1,j]>=high[r-1,j]
     return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],ok)
+
+
+def verify265(p,sig):
+    from fractions import Fraction
+    from audit import amount,integer
+    _,_,e=hits(p)
+
+    def pay(r,k,i,j,t,money,step,cfg):
+        if not e[i,j]:
+            if r['bound_q']==0 and r['bound_cash']==0:
+                assert r['status']=='filter'
+                return None
+            if k in 'AB':
+                money=min(money,Fraction(20*max(0,int(r['bound_cash'])-2),2001))
+        o=p.open[i,j,t]
+        if not np.isfinite(o):
+            assert r['status']=='no_open'
+            return None
+        lots=money//amount(o,step,cfg.bp)
+        if k=='C' and not e[i,j]:
+            lots=min(lots,int(r['bound_q'])//step)
+        return o,step*lots
+
+    def prove(k,b,report):
+        cfg=p.scenario
+        latest={}
+        for r in b:
+            d,j=int(r['day']),int(r['j'])
+            cash=q=0
+            if e[p.first+d,j]:
+                latest[j]=r
+            elif k!='D':
+                before=latest[j]
+                assert d-int(before['day']) in (2,3)
+                prev=int(before['q'])
+                if prev:
+                    assert int(before['sell'])<54*(d-before['day'])
+                    if k=='C':
+                        q=prev
+                    else:
+                        value=amount(before['o' if k=='A' else 'x'],prev,cfg.bp if k=='A' else -cfg.bp)
+                        cash=integer(value)+(1 if k=='A' else -1)*integer(value/2000)
+            assert (q,cash)==(r['bound_q'],r['bound_cash'])
+            if r['q']:
+                assert r['route']=='market'
+                if cash:
+                    bill=amount(r['o'],int(r['q']),cfg.bp)
+                    assert integer(bill)+integer(bill/2000)<=cash
+    p.proof,p.submitted=prove,pay
+    verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],lambda *args:True)
+    return dict.fromkeys('ABCDT',np.full(e[p.first:].shape,2))
