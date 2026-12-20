@@ -118,3 +118,8 @@ msk,category,action,id,detail
 2026-12-20T17:20:09+0300,independent,elapsed,S507_codec_receipt,1.00
 2026-12-20T17:20:09+0300,independent,elapsed,S507_codec_commit,1.03
 2026-12-20T17:20:09+0300,docs,end,S507_peer_archive,217 passed no publication access
+2026-12-20T17:20:34+0300,wait,start,S607_window_after_S5,S5 independent in progress no input access
+2026-12-20T17:21:14+0300,wait,end,S607_window_after_S5,dictionary code approved
+2026-12-20T17:21:14+0300,docs,start,S607_dictionary,51 names by method 17efea8a9 and fabricated rows
+2026-12-20T17:21:39+0300,independent,elapsed,S607_print_fake_names,10.060
+2026-12-20T17:23:24+0300,docs,end,S607_dictionary,51 records compared to expected names from verify_samples
