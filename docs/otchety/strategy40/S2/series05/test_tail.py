@@ -187,3 +187,8 @@ def test_repeated_symbol_must_keep_unique_dates_and_signed_cash():
     b['day'][1]=5
     with pytest.raises(AssertionError):
         keyed(filled(b))
+
+
+def test_absolute_slot_uses_full_integer_width():
+    from .attribution import absolute_slot
+    assert absolute_slot(dict(day=np.int16(1703),sell=np.int16(224)))==92186

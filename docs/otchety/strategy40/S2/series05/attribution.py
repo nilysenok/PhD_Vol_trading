@@ -22,6 +22,10 @@ def keyed(b):
     return rows
 
 
+def absolute_slot(r):
+    return int(r['day'])*54+int(r['sell'])
+
+
 def part(values):
     return [len(values),int(sum(int(r['net']) for r in values))/100]
 
@@ -76,7 +80,7 @@ def analyse(p,books,totals):
         assert key not in names and prior[key]['sell']//54==1
         names.add(key)
         assert i+r['sell']//54==key[0]+4
-        fresh.append((r,key in cohort,key in cohort and i*54+r['sell']==key[0]*54+cohort[key]['sell']))
+        fresh.append((r,key in cohort,key in cohort and absolute_slot(r)==absolute_slot(cohort[key])))
     assert len(names)+len(prior)==len(new)
     added=np.array([r for r,_,_ in fresh],dtype=new.dtype)
     assert added['net'].sum()==new['net'].sum()-books['251D']['net'].sum()
