@@ -4,9 +4,11 @@
 Для стратегий по парам остаются **BG11 / BI03**, **131**, **1734 / 355**.
 Это результаты исследования. Допуск к реальной торговле здесь не установлен.
 
-[Серии по 40 кругов для С2, С3, С5 и С6](docs/otchety/strategy40/README.md) начаты.
-В [70-м круге С3](docs/otchety/strategy40/S3/REPORT70.md) все три замены сигнала
-уступили контролю в обеих частях разработки. С1 и С4 зафиксированы.
+В [параллельных сериях](docs/otchety/strategy40/README.md) завершены первые 40 кругов
+у [С2](docs/otchety/strategy40/S2/REVIEW.md) и [С3](docs/otchety/strategy40/S3/REVIEW.md).
+Из 120 вариантов каждой стратегии все четыре порога на разработке прошли 0 и 81
+соответственно. Ни один не прошёл [проверку устойчивости](docs/otchety/strategy40/DEVELOPMENT.md).
+С1 и С4 зафиксированы, выбранные версии С2 и С3 сохраняются.
 
 ## На чём остановились
 
@@ -40,10 +42,11 @@
 | S3 и S4 · тренд | Открытие 131, S3h / G50A-a2+dv. 15 из 16 условий. За 2022–2025 у S3 15,786% годовых при цели 16,40%. | [Параметры и ряды](../PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/round50/README.md) · [код](../PhD_Vol_trading_gl3v_trend/scripts/trend/) |
 | S5 и S6 · диапазон | Строки 1734 и 355, открытия 39 и 13. Мера пары R / V / V25 равна 10,6 / 130,6 / 127,8% при порогах 3 / 0 / 1%. Цель открыта. | [S5](../PhD_Vol_trading_gl3v_diap/docs/plany/diap/cel/vorota/39/opisanie.json) · [S6](../PhD_Vol_trading_gl3v_diap/docs/plany/diap/cel/vorota/13/opisanie.json) · [итог](../PhD_Vol_trading_gl3v_diap/docs/plany/diap/cel/luchshij.md) · [код](../PhD_Vol_trading_gl3v_diap/scripts/diap/) |
 
-**Следующий этап S6.** [C131](../PhD_Vol_trading_gl3v_diap/docs/plany/diap/kartochki/C131.md)
-прошёл 388 синтетических проверок и обе парные сверки. Исторический запуск закрыт.
-До него нужны проверка хранения полной волны и отдельная проверка учёта.
-Счётчик R — 9459/11075, открытий V — 39. Старые попытки повторно не считать.
+**Разработка С5 и С6.** В [C131](docs/otchety/strategy40/S6/market/REPORT.md)
+дневные покупки С6 не окупили добавочных комиссий. Переходная гипотеза отклонена.
+[Обе контрольные версии С5](docs/otchety/strategy40/S5CTRL_REVIEW.md) воспроизведены.
+Перед началом новых серий [счётчики R](docs/otchety/strategy40/S5CTRL_COUNT_01.json)
+составляли 9 463 и 11 091. Расчёты на разработке идут по [общему порядку](docs/otchety/strategy40/WORK.md).
 
 **Отдельные результаты основной папки.** [V6](docs/otchety/s1_s6_full_redevelopment_v6/TICKER_FINAL_CONFIGURATIONS.csv)
 содержит 102 решения по 17 бумагам, у S6 прошли 0 из 17. Общий портфель в V6 не считали.

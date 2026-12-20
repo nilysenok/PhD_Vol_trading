@@ -10,8 +10,8 @@
 
 | Направление | До экспериментов | Проверенные материалы |
 |---|---|---|
-| С2, контртренд | [История](S2/ANALYSIS.md) · [40 кругов](S2/PLAN.csv) | [Решения](S2/RESULTS.csv) · [Разбор истории и первой серии](S2/REVIEW.md) · [Новый анализ С2](S2/series02/ANALYSIS.md) · [План 98–137](S2/series02/PLAN.csv) · [Новые решения](S2/series02/RESULTS.csv) · [Независимая сверка 58–107](REVERSAL_AUDIT.md) |
-| С3, тренд | [История](S3/ANALYSIS.md) · [40 кругов](S3/PLAN.csv) | [Решения](S3/RESULTS.csv) · [Шесть показателей, сходство и поправка на поиск за 70–109](TREND_AUDIT.md) · [Разбор 102–105](S3/BLOCK09.md) |
+| С2, контртренд | [История](S2/ANALYSIS.md) · [40 кругов](S2/PLAN.csv) | [Решения](S2/RESULTS.csv) · [Разбор истории и первой серии](S2/REVIEW.md) · [Новый анализ С2](S2/series02/ANALYSIS.md) · [План 98–137](S2/series02/PLAN.csv) · [Новые решения](S2/series02/RESULTS.csv) · [Независимая сверка 58–110](REVERSAL_AUDIT.md) |
+| С3, тренд | [История](S3/ANALYSIS.md) · [40 кругов](S3/PLAN.csv) | [Решения](S3/RESULTS.csv) · [Шесть показателей, сходство и поправка на поиск за 70–109](TREND_AUDIT.md) · [Разбор истории и первой серии](S3/REVIEW.md) · [Новый анализ С3](S3/series02/ANALYSIS.md) |
 | С5, Pivot и диапазон | [История](S5/ANALYSIS.md) · [40 кругов](S5/PLAN.csv) | [Проверка капитала](S5/CAPITAL_PEER.md) · [Два контроля](S5CTRL_REVIEW.md) · [Результаты](S5/S5CTRL.md) · [Календарь](S5_CONDITIONAL_REVIEW.md) · [Цены и группы сравнения](S5_METHOD_REVIEW.md) · [Проверка двух реализаций](S5/candidate/RECEIPT.md) · [Восстановление позиций](S5_STORAGE_REVIEW.md) · [Контрольная волна](S5_RELEASE.md) · [Проверка С5‑01](S5/candidate/CHECK.md) |
 | С6, диапазон и VWAP | [История](S6/ANALYSIS.md) · [40 кругов](S6/PLAN.csv) | [Переходный C131](C131_REVIEW.md) · [Причины отказа](S6/market/REPORT.md) · [Рецензия](S5/C131_PEER.md) · [Разбор трёх опытов](S6/REVISION131.md) · [Проверка числовых весов](S6_CONDITIONAL_REVIEW.md) · [Три искусственных сценария](S6/WAVE01.md) · [Сверка файлов](S6_BUDGET01.md) · [Нагрузка и аварийная запись](S6_STORAGE_REVIEW.md) · [Восстановление контрольных таблиц](R_RESTORE.md) · [Первый круг С6](S601_RELEASE.md) |
 
