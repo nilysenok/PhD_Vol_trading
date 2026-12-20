@@ -1,0 +1,2 @@
+{"calls": 0, "code": "904432a428b1b30b0466a6200db8502aa0544e643a585eb93b055dd6e7749296", "event": "START", "sources": {"S5/JOINT05.md": ["a421d9f5e", "1fba20deeb24bb930d52b9c1f019095bbb34a4579050cdcf0bfc0b4158909009"], "TRIPLE03_AUDIT.md": ["1a6d78e69", "86d2fe4b6f8f697d915dbc4de36592e7f3e3fdf10546717676278534281e77aa"]}}
+{"calls": 0, "event": "PASS", "lines": {"S5/JOINT05.md": 113, "TRIPLE03_AUDIT.md": 57}}
