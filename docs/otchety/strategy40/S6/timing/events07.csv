@@ -60,3 +60,7 @@ msk,category,action,id,detail
 2026-12-20T16:22:38+0300,docs,start,S607_load,prepare physical synthetic trial; waiting for budget and window
 2026-12-20T16:25:55+0300,independent,elapsed,S607_load_gate,0.37
 2026-12-20T16:25:55+0300,docs,end,S607_load,budget 623df9487 and 154 tests before one synthetic storage challenge
+2026-12-20T16:28:30+0300,wait,end,S607_wait_load,S5 finished and confirmed free window
+2026-12-20T16:28:30+0300,calc,start,S607_load01,one synthetic storage trial after act 623df9487
+2026-12-20T16:32:07+0300,calc,end,S607_load01,PASS 1096 SHA and two interrupted workers
+2026-12-20T16:32:07+0300,calc,elapsed,S607_load01,207.88
