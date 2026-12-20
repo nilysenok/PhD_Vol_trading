@@ -13,7 +13,7 @@ from .universe import BOOKS,DAY,JOINT,MAIN,PART,arrange
 FIELDS = ('n','allowed','selected','filled','wait_n','wait','paid_wait_n','paid_wait',
           'gap','exit_gap','late','same_open','changed','zero_v','unclosed')
 DISTINCT=('dates','symbols','fill_dates','fill_names')
-LOGS=('gap','exit_gap')
+LOGS=('wait','paid_wait','gap','exit_gap')
 STEPS={'A':('accepted','fell','inside'),'B':('touch','high','close','final','first'),
        'C':('gap','touched','covered','above','back','again','finish')}
 AXES=('n','dates','papers')

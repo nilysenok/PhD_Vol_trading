@@ -77,3 +77,25 @@ def test_funnel_tamper(bad):
         data[key][bad]=1
     with pytest.raises(ValueError):
         widths(data,Compare())
+
+
+@pytest.mark.parametrize('name',['wait','paid_wait','gap','exit_gap'])
+def test_signed_sum(name):
+    data=sample()
+    k=('E_C','NIGHT','R2')
+    data['execution'][(*k,'idle','d1','same')][name]='-0.125'
+    data['execution'][(*k,'idle','d2','same')][name]='0.0625'
+    data['state'][(*k,'idle')][name]='-0.0625'
+    data['time'][(*k,'same')][name]='-0.0625'
+    session_check(data,Compare())
+    data['time'][(*k,'same')][name]='0.0625'
+    with pytest.raises(ValueError):
+        session_check(data,Compare())
+
+
+@pytest.mark.parametrize('name',['wait_n','paid_wait_n'])
+def test_wait_count(name):
+    data=sample()
+    data['time']['E_C','NIGHT','R2','same'][name]='-0.0625'
+    with pytest.raises(ValueError):
+        session_check(data,Compare())
