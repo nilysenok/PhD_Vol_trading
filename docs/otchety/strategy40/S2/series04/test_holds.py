@@ -150,3 +150,12 @@ def test_intraday_decision_observes_no_opening_bar():
     p.present[120,0,3]=False
     p.low[120,0,3]=np.nan
     assert not any(v[120,0] for v in morning(p))
+
+
+def test_sensitivity_frozen_before_loss():
+    from .rules186 import slope
+    y=np.exp(np.sin(np.arange(110)[:,None])*.01)
+    x=y**2
+    x[-5:]*=.6
+    assert np.isclose(slope(x,y)[-1,0],2)
+    assert np.isnan(slope(x,np.ones_like(y))[-1,0])
