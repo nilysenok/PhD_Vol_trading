@@ -121,6 +121,8 @@ def tables(t):
     out.update(actions(t,show,scaled,divided,render))
     from report_exposure import evidence
     out.update(evidence(t,show,scaled,divided,render))
+    from report_spread import spread
+    out.update(spread(t,show,scaled,divided,render))
     return out
 
 

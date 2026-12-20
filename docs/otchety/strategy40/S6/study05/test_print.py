@@ -59,3 +59,23 @@ def test_empty():
     t["state"]=[]
     signal,n,groups=input_counts(t,"A","R1",2)
     assert n==0 and groups==["0/0/0","0/0/0"]
+
+
+def test_periods():
+    from report_spread import ranges
+    z=[dict(field="t",key=str(j),xs=value) for j,value in enumerate(("0.1","0","0.1","-1.10"))]
+    assert ranges(z,"t")==("3",D("-1.1"),"0",D("0.1"),2,1)
+    with pytest.raises(ValueError):
+        ranges([], "t")
+    with pytest.raises(ValueError):
+        ranges([*z,z[0]],"t")
+
+
+def test_savings():
+    from report_spread import relative
+    r=[dict(i="0",period="R",gross="2",fee="1",net="1",rf="0.5",xs="0.5"),
+       dict(i="1",period="R",gross="3",fee="4",net="-1",rf="1",xs="-2")]
+    assert relative(dict(C=r),"REF","ALL")==(-1,3,2,D("0.5"),D("2.5"))
+    r[1]["fee"]="3"
+    with pytest.raises(ValueError):
+        relative(dict(C=r),"REF","ALL")
