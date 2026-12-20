@@ -50,27 +50,51 @@ def trace(row, journal):
     return pair['summary.json']
 
 
-def rollup(book, calendar):
+def ledger(book, size):
+    """Split settled trades over marked dates, including zero-return active days."""
     day, stock = book['day'].astype(int), book['j'].astype(int)
     key = day*17 + stock
-    require(len(np.unique(key)) == len(book) and (day >= 0).all() and (day < len(calendar)).all()
+    require(len(np.unique(key)) == len(book) and (day >= 0).all() and (day < size).all()
             and (stock >= 0).all() and (stock < 17).all(), 'duplicate or invalid execution')
     require(book['net'].dtype.kind == 'i' and (book['q'] >= 0).all(), 'cents')
-    net = np.zeros((len(calendar),17), np.int64)
+    require((book['net'][book['q']==0]==0).all(), 'inactive balance')
+    net = np.zeros((size,17), np.int64)
+    active = np.zeros_like(net, dtype=bool)
     net[day,stock] = book['net']
+    active[day,stock] = book['q'] > 0
+    if 'sell' in book.dtype.names:
+        held = book['sell'] >= 54
+        if 'next_net' not in book.dtype.names:
+            require(not held.any(), 'missing overnight leg')
+        else:
+            delta = book['next_net']
+            require(delta.dtype.kind == 'i' and (delta[~held]==0).all(), 'unmatched overnight leg')
+            d, j = day[held], stock[held]
+            require((d+1 < size).all() and active[d,j].all() and not active[d+1,j].any(),
+                    'invalid overnight interval')
+            net[d,j] -= delta[held]
+            net[d+1,j] += delta[held]
+            active[d+1,j] = True
+    require(net.sum() == book['net'].sum(), 'settlement')
+    return net, active
+
+
+def rollup(book, calendar):
+    net, active = ledger(book,len(calendar))
     daily = net.sum(axis=1)
     first = calendar < np.datetime64('2019-01-01')
     yr = calendar.astype('datetime64[Y]').astype(int)+1970
-    count = np.bincount(stock[book['q']>0],minlength=17)
-    require((book['net'][book['q']==0]==0).all(), 'inactive balance')
+    count = active.sum(axis=0)
     cumulative = net.cumsum(axis=0)
     dd = (np.maximum.accumulate(cumulative,axis=0)-cumulative).max(axis=0)
     from_zero = np.maximum(dd, -cumulative.min(axis=0))
     scale = 10_000_000
     years = int((calendar[-1]-calendar[0])/np.timedelta64(1,'D')+1)/365.25
-    return dict(cents=int(daily.sum()), first=int(daily[first].sum()), second=int(daily[~first].sum()),
+    return dict(cents=int(daily.sum()), carry=int(active.sum()-(book['q']>0).sum()),
+                first=int(daily[first].sum()), second=int(daily[~first].sum()),
                 no2020=int(daily[yr!=2020].sum()), no_top3=int(np.sort(daily)[:-3].sum()),
                 positive_pct=float(np.mean((net>0).sum(axis=0)/np.maximum(1,count))*100),
+                portfolio_dd_pct=float((np.maximum.accumulate(daily.cumsum())-daily.cumsum()).max()/scale),
                 annual_pct=float(daily.sum()/years/scale), drawdown_pct=float(dd.sum()/scale),
                 dd_start_pct=float(from_zero.sum()/scale))
 
@@ -112,7 +136,7 @@ def audit(stop, emit):
                     calc = rollup(data[tag],days)
                     stats = scenarios[scenario]['arms'][tag]
                     require(round(stats['net']*100)==calc['cents'], (n,scenario,tag,'net'))
-                    for field in ('positive_pct','annual_pct','drawdown_pct'):
+                    for field in ('positive_pct','annual_pct','drawdown_pct','portfolio_dd_pct'):
                         require(abs(stats[field]-calc[field])<1e-10, (n,scenario,tag,field))
                     result[tag][scenario] = calc
         for tag,item in result.items():
