@@ -63,3 +63,18 @@ def test_full_term_comparison_uses_saved_order_amounts(monkeypatch):
     monkeypatch.setattr(verify_late,'bind',bind)
     term_setup(p,x,{},None)
     p.prove_pairs(b,v,cfg)
+
+
+def test_calendar_decision_ignores_future_rates_and_unannounced_closures():
+    from .rules325 import decisions
+    import pandas as pd
+    days=pd.bdate_range('2020-01-02','2020-03-10')
+    d=days.get_loc('2020-02-28')
+    rf=np.full(len(days),.06/365)
+    rf[d-5:d]*=2
+    a,b,c=decisions(days,rf)
+    assert a[d] and not b[d] and c[d] and not b[d-3] and b[d-4]
+    rf[d:]=0.
+    short=days.delete(d+1)
+    assert all(np.array_equal(before[:d+1],after[:d+1]) for before,after in
+               zip((a,b,c),decisions(short,rf[:-1])))

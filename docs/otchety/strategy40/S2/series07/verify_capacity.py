@@ -155,3 +155,53 @@ def verify324(p,sig):
                 compare(p,b[k],b['A'],v[k]['extension'])
     p.prove_pairs=prove
     return entry
+
+
+def verify325(p,sig):
+    raw=pressure(p,49,51)
+    allow=np.zeros_like(raw)
+    early={}
+    prior={w:[] for w in range(7)}
+    funding=[]
+    for d,day in enumerate(p.days):
+        if d>=2:
+            before,last=p.days[d-2:d]
+            elapsed=(last-before).days
+            prior[before.weekday()].append(elapsed)
+            funding.append(round(float(p.rf[d-1])*36500/elapsed,8))
+        recent=prior[day.weekday()][-5:]
+        early['A',d]=len(recent)==5 and median(recent)>=3
+        early['C',d]=len(funding)>=25 and median(funding[-5:])>median(funding[-25:-5])
+        allow[p.first+d]=day.day+4<day.days_in_month
+    def expected(k,i,j,o,q,money,cfg,limit):
+        return 62 if early.get((k,i-p.first),False) else limit
+    entry=term_setup(p,raw,sig,expected,dict(B=allow))
+    prior_proof=p.prove_pairs
+    def prove(b,v,cfg):
+        prior_proof(b,v,cfg)
+        for k in 'ABCU':
+            calendar=0
+            net=np.zeros(2)
+            cost=np.zeros(2)
+            for x in b[k]:
+                if x['q']:
+                    d=int(x['day'])
+                    t=int(d>=p.split)
+                    for n in range(d+1,d+1+int(x['sell'])//54):
+                        calendar+=(p.days[n]-p.days[n-1]).days
+                        cost[t]+=p.rf[n]*x['debit']/100
+                    net[t]+=x['net']/100
+            assert v[k]['calendar']==calendar
+            assert np.allclose(v[k]['rate'],cost,atol=1.e-6,rtol=0)
+            assert np.allclose(v[k]['adjusted'],net-cost,atol=1.e-6,rtol=0)
+        t=np.zeros((2,4),np.int64)
+        for x,u in zip(b['B'],b['U']):
+            if x['q']:
+                assert x==u
+            elif u['q']:
+                y=int(u['net'])
+                t[int(u['day']>=p.split)]+=[1,max(0,y),max(0,-y),0 if u['over_in'] or u['over_out'] else y]
+        for name,val,denom in zip(('skip','lost','spared','gone'),t.T,(1,100,100,100)):
+            assert np.array_equal(v['B'][name],val/denom)
+    p.prove_pairs=prove
+    return entry
