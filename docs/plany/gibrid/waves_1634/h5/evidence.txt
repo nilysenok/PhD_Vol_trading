@@ -1,0 +1,56 @@
+donors=1 fixed=4 free=4
+donors=2 fixed=7 free=8
+donors=3 fixed=9 free=10
+884-1633 common=4 both=5 early=2 late=1 either=9 fixed=11
+2016 max=6 pass=0 free=16 ninth=0.003332858 free9=-0.005526116
+2018 max=10 pass=3 free=15 ninth=-0.001259464 free9=-0.008817061
+1434-1458 common=3 both=1 early=6 late=5 either=1 fixed=7
+2016 max=4 pass=0 free=8 ninth=0.006251155 free9=0.000097380
+2018 max=6 pass=0 free=7 ninth=0.004006576 free9=0.000812717
+1459-1483 common=3 both=1 early=4 late=6 either=1 fixed=6
+2016 max=4 pass=0 free=6 ninth=0.006162853 free9=0.003561673
+2018 max=6 pass=0 free=8 ninth=0.003745288 free9=0.000044128
+1534-1583 common=3 both=2 early=6 late=4 either=2 fixed=8
+2016 max=6 pass=0 free=10 ninth=0.003332858 free9=-0.001358377
+2018 max=6 pass=0 free=8 ninth=0.003039727 free9=0.000190923
+1584-1633 common=3 both=3 early=6 late=4 either=1 fixed=8
+2016 max=6 pass=0 free=10 ninth=0.003370762 free9=-0.001327478
+2018 max=6 pass=0 free=8 ninth=0.003039259 free9=0.000194269
+1434-1483 common=3 both=1 early=5 late=5 either=2 fixed=7
+2016 max=4 pass=0 free=8 ninth=0.006162853 free9=0.000097380
+2018 max=6 pass=0 free=8 ninth=0.003745288 free9=0.000044128
+1534-1633 common=3 both=3 early=6 late=4 either=1 fixed=8
+2016 max=6 pass=0 free=10 ninth=0.003332858 free9=-0.001358377
+2018 max=6 pass=0 free=8 ninth=0.003039259 free9=0.000190923
+1434-1633 common=3 both=3 early=6 late=3 either=3 fixed=9
+2016 max=6 pass=0 free=12 ninth=0.003332858 free9=-0.001358377
+2018 max=6 pass=0 free=9 ninth=0.003039259 free9=-0.000593803
+884-1133 common=3 both=1 early=2 late=8 either=5 fixed=8
+2016 max=3 pass=0 free=8 ninth=0.005761868 free9=0.000958240
+2018 max=6 pass=0 free=14 ninth=0.005182523 free9=-0.003762551
+1134-1633 common=4 both=4 early=5 late=1 either=7 fixed=10
+2016 max=6 pass=0 free=16 ninth=0.003332858 free9=-0.003790291
+2018 max=10 pass=3 free=12 ninth=-0.001259464 free9=-0.006490543
+ticker   wins16 wins18 same_id    min16     min18   LJ_gap16 LJ_gap18
+AFLT         1      0       0 -0.000108  0.016034  0.027209  0.060727
+ALRS         7    288       0 -0.004024 -0.021846  0.019765  0.012178
+HYDR        21    212       3 -0.010799 -0.028019  0.016963  0.001914
+IRAO         1    197       0 -0.000003 -0.012025  0.031179  0.009858
+LKOH         9     31       0 -0.003535 -0.005742  0.032056  0.007675
+LSRG        37     61       1 -0.009573 -0.014366  0.006425  0.024422
+MGNT         1      3       0 -0.001459 -0.002431  0.036041  0.004727
+MOEX        75     38       6 -0.005526 -0.003714  0.005642  0.003908
+MTLR       189      0       0 -0.034438  0.017241  0.009492  0.115980
+MTSS       134    221      62 -0.007531 -0.013033  0.007387  0.004795
+NVTK         6     14       0 -0.006494 -0.009410  0.027103  0.015000
+OGKB         0    279       0  0.000537 -0.025394  0.015093  0.013905
+PHOR         9     16       0 -0.004426 -0.004419  0.019951  0.006865
+RTKM       235     13      12 -0.016464 -0.014774  0.010011  0.021925
+SBER       212     21       0 -0.007449 -0.008817  0.012844  0.022147
+TATN         3    246       0 -0.006377 -0.006491  0.029879  0.005878
+VTBR        16     31       0 -0.001354 -0.008296  0.016673  0.022388
+PASS 25500 DEV cells, 1500 decisions
+1 donors, common set 4/4, separate 6/10
+2 donors, common set 7/8, separate 10/13
+3 donors, common set 9/10, separate 13/14
+PASS donor bounds
