@@ -62,3 +62,21 @@ def test_ceiling_uses_only_preceding_dates_and_slots_known_before_the_first_orde
     p.med={}
     p.volume[80:102,0,46]=np.nan
     assert np.isnan(ceiling(p,'C',120,0,cfg,5e6))
+
+
+def test_partial_drop_is_decided_before_seeing_its_evening():
+    from .rules300 import decide
+    p,x=example()
+    p.close[:120,:,45]=100+np.sin(np.arange(120)[:,None])
+    h=np.full(x.shape,43)
+    p.close[120,0,42]=80
+    p.close[120,1,42]=105
+    for cp,late in [(102,103),(84,82),(np.nan,90),(102,np.nan)]:
+        p.close[120,:,45]=cp
+        p.close[120,:,50]=late
+        t,a,deep=decide(p,h)
+        assert [int(t[k][120,0]) for k in 'ABC']==[46,43,51]
+        assert [int(t[k][120,1]) for k in 'ABC']==[43,46,43]
+        assert deep[120,0] and not deep[120,1] and a['C'][120,1]
+        assert a['C'][120,0]==(late>=cp)
+        assert a['B'][120,0] and a['A'][120,1]

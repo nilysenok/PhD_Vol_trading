@@ -133,3 +133,38 @@ def verify299(p,sig):
             assert v[k]['loss']==(sum(b[r]['net'])-sum(b[k]['net']))/100
     p.prove_pairs=prove
     return entry
+
+
+def verify300(p,sig):
+    from check_signals import robust
+    from series02.verify import old_median
+    c=p.close[:,:,45]
+    y=np.full(c.shape,np.nan)
+    y[1:]=np.log(c[1:]/c[:-1])
+    s,m=robust(y),old_median(y)
+    src=base(p)
+    deep=np.zeros_like(src[0])
+    def when(key,i,j,h):
+        if key in 'DT':
+            return h,True
+        if key=='U':
+            return 46,True
+        x=np.log(p.close[i,j,h-1]/c[i-1,j])
+        good=np.isfinite(x+s[i,j]+m[i,j])
+        low=deep[i,j]=s[i,j]>0 and x<min(0,m[i,j]-2*s[i,j])
+        if key=='A':
+            return (46 if low else h),good
+        if key=='B':
+            return (h if low else 46),good
+        return (51 if low else h),good and (not low or p.close[i,j,50]>=c[i,j])
+    entry=protect(p,sig,src,'ABCDTU',when,dict(A='T',B='T',C='T',T='D'))
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k,r in b.items():
+            mask=deep[p.first+r['day'],r['j']]
+            assert sum(r['net'][mask])/100==v[k]['deep_net']
+            if k in 'ABC':
+                confirm(p,r,b['U'],v[k]['evening'],cfg)
+    p.prove_pairs=prove
+    return entry
