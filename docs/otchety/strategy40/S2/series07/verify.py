@@ -47,6 +47,9 @@ def audit(p,name,n,output,folder):
     if n>=323:
         from . import verify_capacity
         methods=vars(verify_capacity)
+    if n>=326:
+        from . import verify_retry
+        methods=vars(verify_retry)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
@@ -71,7 +74,10 @@ def audit(p,name,n,output,folder):
             group,=[g for g in result['groups'] if k in g]
             funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
             restore=split_replay if isinstance(entry[k],np.ndarray) else replay
-            net,exp,active,r,cost,claims=restore(p,sig,b,k,cfg,entry[k],funds)
+            current,slots=sig,entry[k]
+            if hasattr(p,'reschedule'):
+                current,slots=p.reschedule(k,b,cfg,funds,sig)
+            net,exp,active,r,cost,claims=restore(p,current,b,k,cfg,slots,funds)
             errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
             v=report['extra'][k]
             if hasattr(p,'proof'):

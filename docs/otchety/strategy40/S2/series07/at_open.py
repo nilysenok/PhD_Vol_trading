@@ -27,7 +27,7 @@ def calculate(p,module,output,n):
     np.savez_compressed(output/'signals.npz',days=p.days.values,rf=p.rf,**fields)
     scenarios={}
     for name,cfg in SCENARIOS.items():
-        b=mixed(p,rules,cfg,module.GROUPS)
+        b=getattr(module,'trade',mixed)(p,rules,cfg,module.GROUPS)
         np.savez_compressed(output/(name+'.npz'),**b)
         a,m={},{}
         for k,row in b.items():

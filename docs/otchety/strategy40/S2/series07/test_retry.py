@@ -1,0 +1,78 @@
+
+
+"""Only synthetic sessions, including late decisions and expired orders."""
+import pytest
+import numpy as np
+from series04.test_holds import Scenario,example
+from .rules326 import trade,assign,GROUPS
+
+
+def trial(p,m,cfg):
+    return {k:x[0] for k,x in trade(p,assign(p,m),cfg,GROUPS).items()}
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_first_price_expiry_and_zero_size(delay):
+    p,m=example()
+    k=46+delay
+    p.open[120,0,k]=100.5
+    p.close[121,0,0]=101.
+    cfg=Scenario(delay=delay)
+    b=trial(p,m,cfg)
+    assert all(b[h]['q'] and b[h]==b['U'] for h in 'ABC')
+    assert all(b[h]['reason']=='skipped' and b[h]['q'] for h in 'TVW')
+    p.open[120,0,k]=101.
+    y=trial(p,m,cfg)
+    for h,t in zip('ABC','TVW'):
+        x=y[h]
+        assert x['reason']=='guard' and x['first_posted']==b[h]['q']
+        assert x['expired']==k+1 and x['retry']>=x['expired'] and x['q']==y[t]['q']>0
+        assert int(x['day'])*54+int(x['sell'])==224
+    assert y['A']['buy']==k+1+delay and y['B']['buy']==k+2+delay
+    assert y['C']['day']==1 and y['C']['buy']==2+delay
+    p.lot[120,0]=1000000
+    z=trial(p,m,cfg)
+    assert all(z[h]['status']=='sub_lot' and not z[h]['retry'] for h in 'ABC')
+    p.lot[120,0]=0
+    z=trial(p,m,cfg)
+    assert all(z[h]['status']=='no_budget' and not z[h]['retry'] for h in 'ABC')
+
+
+def test_missing_first_intervening_closes_and_delayed_boundary():
+    p,m=example()
+    cfg=Scenario(delay=1)
+    p.open[120,0,47]=np.nan
+    p.present[120,0,47:49]=False
+    p.close[120,0,47:49]=np.nan
+    p.close[120,0,49]=100.5
+    p.close[120,0,50]=100.499
+    y=trial(p,m,cfg)
+    assert y['A']['status']=='no_open' and y['T']['status']=='filter'
+    assert y['B']['reason']=='no_open' and y['B']['buy']==52 and y['B']['q']
+    assert y['C']['status']=='no_open' and not y['C']['retry']
+    p.open[120,0,52]=110.
+    z=trial(p,m,cfg)
+    assert z['B']['status']=='guard' and z['B']['posted']==y['B']['posted'] and not z['B']['q']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_first_cash_cannot_increase_after_expiry(delay):
+    p,m=example()
+    cfg=Scenario(delay=delay)
+    p.volume[:120,0,46+delay]=10000.
+    p.open[120,0,46+delay]=101.
+    p.close[121,0,0]=101.
+    b=trial(p,m,cfg)
+    for k in 'ABCTVW':
+        assert b[k]['frozen']==b[k]['limit']==10000000
+    p.volume[120:,0,:]=2000000.
+    p.close[120,0,46:]=99.
+    p.open[120,0,48:]=101.
+    p.open[121,0,2:4]=np.nan
+    p.present[121,0,2:4]=False
+    c=trial(p,m,cfg)
+    for k in 'ABCU':
+        for name in ('frozen','primary','first_guard','first_posted','expired','reason'):
+            assert b[k][name]==c[k][name]
+        assert c[k]['limit']<=c[k]['frozen']
+    assert c['C']['status']=='no_open' and c['C']['retry']==56+delay
