@@ -311,3 +311,20 @@ def test_first_observed_gap_can_trigger_on_final_morning():
     assert deadline(p,e)[120,0]==272
     p.open[121,0,1]=92.
     assert deadline(p,e)[120,0]==56
+
+
+def test_missing_evening_has_observable_due_and_continues_next_day():
+    from .rules200 import decisions
+    p,e=example()
+    p.present[121,0,45:]=False
+    p.close[121,0,45:]=p.open[121,0,45:]=np.nan
+    p.nbars=p.present.sum(2)
+    p.search_forward=p.allow_next=True
+    due=decisions(p,e)[2]
+    u=order(p,p.close[:,:,45],p.high[:,:,45],e,due)
+    cfg=Scenario(delay=1)
+    b=trade(p,dict(C=u),cfg,[('C',)])['C']
+    assert b['due'][0]==101 and b['sell'][0]==109
+    sig=dict(Csignal=e[120:],Caccept=e[120:],Cweight=np.ones_like(e[120:],float),Canchor=due[120:])
+    n,x,l,*_=replay(p,sig,b,'C',cfg,46,np.full((19,17),cfg.reserve))
+    assert n.sum()==b['net'].sum() and l.sum()==3

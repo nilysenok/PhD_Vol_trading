@@ -84,9 +84,12 @@ def exact(row,funds,p,cfg,sig,key,k):
     assert row['status']==('carry' if h else 'recover')
     assert h or k<request<=52
     due=request%54+cfg.delay*int(request%54 in {1,2,46})
-    t=next(t for t in range(due,53) if np.isfinite(p.open[i+h,j,t]))
+    planned=54*h+due
+    stop=max(5,h) if getattr(p,'allow_next',False) else h
+    h,t=next((r,t) for r in range(h,stop+1) for t in range(due if r==h else 1,53)
+             if np.isfinite(p.open[i+r,j,t]))
     close=p.open[i+h,j,t]
-    assert (row['due'],row['sell'],row['x'])==(54*h+due,54*h+t,close)
+    assert (row['due'],row['sell'],row['x'])==(planned,54*h+t,close)
     a=amount(opening,q,cfg.bp)
     b=amount(close,q,-cfg.bp)
     pay,bill=integer(a)+integer(a/2000),integer(b)-integer(b/2000)

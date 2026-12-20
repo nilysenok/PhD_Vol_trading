@@ -28,3 +28,22 @@ def verify199(p,sig):
     assert np.all(sig['Canchor']==224)
     assert all(np.all(sig[k+'weight']==1) for k in 'ABCD')
     return {k:46 for k in 'ABCD'}
+
+
+def verify200(p,sig):
+    z,s,u=next(weekly(p))
+    e=reserve(p,u,5)
+    a,b=e.copy(),e.copy()
+    for i,j in zip(*np.where(e)):
+        obs=np.isfinite(p.close[i-5:i,j,1:53])
+        a[i,j]=np.isfinite(p.close[i-5:i+1,j,45]).all()
+        b[i,j]=obs.all() or (obs[-1].all() and np.isfinite(p.close[i,j,1:46]).all())
+        h=next((t for t in range(1,5) if not np.isfinite(p.close[i+t,j,45])),5)
+        assert sig['Canchor'][i-p.first,j]==54*h+(8 if h==5 else 46)
+    for k,m in zip('ABCD',(a,b,e,e)):
+        check(p,sig,k,z,s,e,m)
+        assert np.all(sig[k+'weight']==1)
+        if k!='C':
+            assert np.all(sig[k+'anchor']==278)
+    p.allow_next=True
+    return {k:46 for k in 'ABCD'}

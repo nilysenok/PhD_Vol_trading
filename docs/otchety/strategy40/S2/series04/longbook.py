@@ -64,6 +64,10 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         due=t+cfg.delay if t in (1,2,46) else t
     row['due']=54*h+due
     available=np.flatnonzero(p.present[i+h,j,due:53])
+    while not len(available) and h<5 and getattr(p,'search_forward',False):
+        h+=1
+        due=1
+        available=np.flatnonzero(p.present[i+h,j,due:53])
     if len(available)==0:
         raise ValueError(('missing sale',d,j,h,due))
     sale=due+int(available[0])
