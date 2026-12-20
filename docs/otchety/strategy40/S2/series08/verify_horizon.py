@@ -168,3 +168,48 @@ def verify342(p,sig):
             return 440 if night>1 and day<1 else 224
         return 440 if gaps[1]<gaps[2]<gaps[3] else 224
     return verify(p,sig,decision,True)
+
+
+def verify343(p,sig):
+    import pandas as pd
+    from series07.verify_final import protected_fill,flow_check
+    from series05.verify_loss import previous
+    fast=previous(p)
+    evening=p.close[:,:,45]
+    valid=pd.DataFrame(evening).shift().rolling(50).std().values>0
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if k=='W':
+            return 440
+        if lag is not None or not valid[i+4,j]:
+            return 224
+        if k=='A':
+            return 440 if fast[i+4,j] else 224
+        if fast[i+4,j]:
+            return 224
+        if k=='C':
+            returns=[b/a-1 for x,(a,b) in enumerate(zip(evening[i],evening[i+3]))
+                     if x!=j and np.isfinite(a+b)]
+            return 440 if len(returns)>=12 and np.median(returns)>0 else 224
+        h=5
+        while h<8 and not fast[i+h,j]:
+            h+=1
+        return h*54+8
+    entry=verify(p,sig,decision)
+    mask=np.zeros_like(fast[p.first:])
+    for d in range(len(mask)-8):
+        for j in np.flatnonzero(fast[d+p.first]):
+            mask[d,j]=(d+7*j)%12==0
+    entry['W']=np.where(mask,25,2)
+    assert np.array_equal(mask,sig['Wsignal']) and np.array_equal(sig['Wentry'],entry['W'])
+    assert np.array_equal(mask&np.isfinite(p.close[p.first:,:,24]),sig['Waccept'])
+    assert all(np.isnan(sig['W'+name]).all() for name in ('reference','scale','shock'))
+    assert np.isposinf(sig['Wtarget']).all() and (sig['Wweight']==1).all() and (sig['Wanchor']==440).all()
+    prior=p.submitted
+    p.submitted=lambda row,k,*args:protected_fill(row,k,*args,p) if k=='W' else prior(row,k,*args)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            flow_check(p,b[k],b['W'],v[k]['ordinary'],cfg)
+    p.prove_pairs=prove
+    return entry

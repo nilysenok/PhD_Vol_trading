@@ -129,3 +129,26 @@ def test_first_four_gaps_are_frozen_by_sale_time(delay):
     p.present[124,0,1]=False
     d=run()
     assert all(d[k][0]['sell']==224 for k in 'ABC')
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_regular_leader_is_known_before_session_and_before_later_change_of_rank(delay):
+    from .rules343 import add,choose,GROUPS
+    p,m=example()
+    y=p.close[:,:,45]
+    p.close[119,0,45]=110.
+    r=order(p,y,y,m,224)
+    def run():
+        rules=setup(p,r,np.full(m.shape,43),np.zeros_like(m),choose)
+        return trade(p,add(p,rules),Scenario(delay=delay),GROUPS)
+    b=run()
+    assert b['W'][0]['buy']==25+delay and b['W'][0]['sell']==440
+    assert b['A'][0]['sell']==224 and b['B'][0]['sell']==440
+    p.close[124,0,45]=120.
+    a=run()
+    assert a['B'][0]['sell']==278 and a['A'][0]['sell']==224
+    p.close[123,0,45]=115.
+    c=run()
+    assert c['A'][0]['sell']==440 and c['B'][0]['sell']==224
+    p.close[120,0,45]=130.
+    assert run()['W'][0]['q']==b['W'][0]['q']
