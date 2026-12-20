@@ -1,0 +1,104 @@
+"""Reconstruct every assigned hour and fixed amount. Compare the trades using rationals."""
+from fractions import Fraction
+import numpy as np
+from series06.verify_day import clock_rows
+from series04.verify import reserve
+from audit import integer,amount
+
+
+def base(p):
+    shape=p.close.shape[:2]
+    assigned=np.zeros(shape,int)
+    values=[np.full(shape,np.nan) for _ in range(3)]
+    for slot,y,s,masks in clock_rows(p):
+        hit=(assigned==0)&masks[0]
+        assigned[hit]=slot+3
+        for array,target in zip(values,[p.open[:,:,slot],y,s['A']]):
+            array[hit]=target[hit]
+    active=reserve(p,assigned>0,4)
+    return active,assigned,values
+
+
+def protect(p,sig,src,keys,selection,refs):
+    active,h,values=src
+    entry={}
+    for key in keys:
+        choices=np.full(h.shape,2)
+        accepted=np.zeros(h.shape,bool)
+        for i,j in zip(*np.where(active)):
+            target,allow=selection(key,i,j,h[i,j])
+            assert h[i,j]<=target<=51
+            choices[i,j]=target
+            accepted[i,j]=allow and (key=='D' or np.isfinite(p.close[i,j,target-1]))
+        start=p.first
+        entry[key]=choices[start:]
+        assert np.array_equal(active[start:],sig[key+'signal'])
+        assert np.array_equal(accepted[start:],sig[key+'accept'])
+        for name,val in zip(('reference','shock','scale'),values):
+            assert np.allclose(np.where(active,val,np.nan)[start:],sig[key+name],atol=1.e-12,rtol=0,equal_nan=True)
+        assert np.isposinf(sig[key+'target']).all()
+        assert (sig[key+'weight']==1).all() and (sig[key+'anchor']==224).all()
+    def submitted(row,key,i,j,k,money,lot,cfg):
+        e=entry[key][i-p.first,j]
+        assert e+cfg.delay==k
+        cap=Fraction(str(p.close[i,j,e-1]))*201/200
+        q=lot*(money//(cap*lot*Fraction(10000+cfg.bp,10000)))
+        assert float(cap)==row['guard'] and q==row['posted']
+        o=p.open[i,j,k]
+        reason=('sub_lot' if not q else 'no_open' if not np.isfinite(o)
+                else 'guard' if Fraction(str(o))>cap else '')
+        if reason:
+            assert row['status']==reason
+            return None
+        assert row['route']=='market'
+        return o,q
+    p.submitted=submitted
+    def proof(key,book,r):
+        a=book if key=='D' else book[np.isin(book['status'],['filter','no_budget'])]
+        assert not a['posted'].any() and not a['guard'].any()
+        assert r['refused']==sum(book['status']=='guard') and r['no_open']==sum(book['status']=='no_open')
+        assert r['unposted']==sum(book['status']=='filter') and r['debit']==sum(book['debit'])/100
+    p.proof=proof
+    def matches(books,rep,cfg):
+        for k,r in refs.items():
+            confirm(p,books[k],books[r],rep[k],cfg)
+    p.prove_pairs=matches
+    return entry
+
+
+def confirm(p,x,y,r,cfg):
+    grouped={z:[0,0] for z in ('quote','size','plus','minus','clean','extra_left',
+                                'extra_right','clean_pairs','paired_raw','shifted')}
+    assert len(x)==len(y)
+    for a,b in zip(x,y):
+        assert (a['day'],a['j'])==(b['day'],b['j'])
+        m=int(a['day']>=p.split)
+        if a['q'] and b['q']:
+            assert a['x']==b['x'] and a['sell']==b['sell']
+            grouped['paired_raw'][m]+=1
+            grouped['shifted'][m]+=int(a['buy']!=b['buy'])
+            def cost(row):
+                val=amount(row['o'],int(min(a['q'],b['q'])),cfg.bp)
+                return integer(val)+integer(val/2000)
+            quote=cost(b)-cost(a)
+            grouped['quote'][m]+=quote
+            net=int(a['net']-b['net'])
+            grouped['size'][m]+=net-quote
+            if not (a['over_in'] or b['over_in'] or a['over_out'] or b['over_out']):
+                grouped['clean'][m]+=net
+                grouped['clean_pairs'][m]+=1
+        elif a['q']:
+            grouped['plus'][m]+=int(a['net'])
+            grouped['extra_left'][m]+=1
+        elif b['q']:
+            grouped['minus'][m]+=int(b['net'])
+            grouped['extra_right'][m]+=1
+    for name,v in grouped.items():
+        factor=100 if name in ('quote','size','plus','minus','clean') else 1
+        assert [x/factor for x in v]==r[name]
+
+
+def verify298(p,sig):
+    def when(key,i,j,h):
+        return dict(A=h+6,B=46,C=51,D=h,T=h)[key],True
+    return protect(p,sig,base(p),'ABCDT',when,dict(A='T',B='T',C='T',T='D'))
