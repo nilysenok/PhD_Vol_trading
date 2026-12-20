@@ -125,7 +125,9 @@ def execute(p, rule, cfg, ceiling=None):
     slot = buy = rule.entry + cfg.delay
     assert 2 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
-    if rule.budget == 'groups':
+    if rule.budget == 'pool':
+        med=np.broadcast_to(np.min(np.where(rule.signal,med,np.inf),axis=1,keepdims=True),med.shape)
+    elif rule.budget == 'groups':
         from rules69 import IDS
         med = np.broadcast_to(np.min(med[:,IDS],axis=1,keepdims=True),med.shape)
     elif rule.budget == 'unlimited':

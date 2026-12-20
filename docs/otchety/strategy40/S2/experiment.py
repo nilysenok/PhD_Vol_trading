@@ -18,6 +18,9 @@ def paired(p, rules, groups, cfg):
             for key in group:
                 prior = matrices(p, books[key], cfg)['net'].cumsum(0)[:-1]
                 bound[1:] = np.minimum(bound[1:], cfg.reserve + prior)
+            if rules[group[0]].budget=='pool':
+                mask=rules[group[0]].signal[p.first:]
+                bound[:]=np.where(mask,bound,cfg.reserve).min(axis=1,keepdims=True)
             if rules[group[0]].budget == 'groups':
                 from rules69 import IDS
                 bound[:,IDS]=bound[:,IDS].min(1,keepdims=True)

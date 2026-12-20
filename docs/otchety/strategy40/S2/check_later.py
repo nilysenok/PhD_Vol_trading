@@ -215,3 +215,36 @@ def verify79(p,sig):
             assert np.array_equal(mask,sig[k+field])
         assert np.allclose(sig[k+'anchor'],c[p.first:],equal_nan=True)
     assert np.allclose(sig['Atarget'][mask],(base*market[:,None])[p.first:][mask])
+
+
+def verify80(p,sig):
+    from check_signals import robust
+    idx=np.log(p.market[:,3,3]/p.market[:,1,0])
+    x=np.log(p.close[:,:,3]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1:4]).all(2)]=np.nan
+    x[~np.isfinite(p.market[:,1:4]).all((1,2))]=np.nan
+    y=x-idx[:,None]
+    u,v=robust(x),robust(y)
+    for d in range(len(p.days)):
+        i=p.first+d
+        votes={}
+        for j in range(len(NAMES)):
+            if not (u[i,j]>0 and v[i,j]>0):
+                continue
+            a,b=-x[i,j]/u[i,j],-y[i,j]/v[i,j]
+            if not (a>2 or b>2):
+                continue
+            hist=[p.volume[t,j,4]*p.low[t,j,4] for t in range(i-40,i)
+                  if np.isfinite(p.close[t,j,4]+p.close[t,j,53])]
+            if len(hist)>=20:
+                votes[j]=(int(a>2)+int(b>2),max(a,b),median(hist[-20:]))
+        for k in 'ABCDE':
+            assert list(np.flatnonzero(sig[k+'signal'][d]))==list(votes)
+            assert np.array_equal(sig[k+'accept'][d],sig[k+'weight'][d]>0)
+        if votes:
+            top=max(votes,key=lambda j:(int(votes[j][1]),votes[j][2]))
+            lead=max(votes,key=lambda j:votes[j][1])
+            for j in range(len(NAMES)):
+                w=votes.get(j,(0,))[0]/sum(it[0] for it in votes.values())
+                weights=(j==top,int(j in votes)/len(votes),j==lead if idx[i]<0 else w,w,j in votes)
+                assert all(sig[k+'weight'][d,j]==a for k,a in zip('ABCDE',weights))

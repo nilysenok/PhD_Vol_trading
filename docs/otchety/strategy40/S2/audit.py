@@ -82,6 +82,9 @@ def verify_signals_58(p, signals):
 def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
     k = b['buy'] if isinstance(b,np.void) else b
     v = p.high if cfg.upper else p.low
+    if budget=='pool':
+        return min(recalc_limit(p,i,m,b,cfg,fund,'past',weight)
+                   for m in np.flatnonzero(p.pool[i-p.first]))
     if budget == 'groups':
         values = [recalc_limit(p,i,NAMES.index(key),b,cfg,fund,'past',weight)
                   for key in 'MOEX SBER VTBR NVTK LKOH TATN'.split()]
@@ -262,6 +265,9 @@ def audit(name, output):
             group = next((g for g in groups if key in g), [key])
             ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
             spec = result['spec'][key]
+            if spec[3]=='pool':
+                p.pool=sig[key+'signal']
+                ceiling[:]=np.where(p.pool,ceiling,cfg.reserve).min(axis=1,keepdims=True)
             if spec[3]=='groups':
                 js=[NAMES.index(k) for k in 'MOEX SBER VTBR NVTK LKOH TATN'.split()]
                 minimum=np.min(ceiling[:,js],axis=1)

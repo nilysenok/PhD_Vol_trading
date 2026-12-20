@@ -120,8 +120,13 @@ def contrast(p, a, b, cfg, shift, full):
     changed |= both & ((a['opening'] != b['opening']) | (a['debit'] != b['debit']))
     if 'split' in a:
         changed |= a['split']
+    amounts=[item['debit'].sum(1) for item in (a,b)]
+    common_cash=np.minimum(*amounts)
+    normalized=[item['net'].sum(1)* (common_cash/value.clip(min=1))
+                for item,value in zip((a,b),amounts)]
     feature = daily + shift
-    stats = dict(bp_day=daily.mean(), halves=halves(daily, p.split),
+    stats = dict(equal=halves((normalized[0]-normalized[1])*100/cfg.capital,p.split),
+                 bp_day=daily.mean(), halves=halves(daily, p.split),
                  shifted=halves(feature, p.split), common=coverage(both, p.split),
                  different=[changed[:p.split].sum(), changed[p.split:].sum()],
                  common_bp_day=gap[both].sum() * 100 / cfg.capital / len(daily),
@@ -170,6 +175,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number == 80:
+            t['checks']['equal']=min(t['equal'])>0
         if number in (73,79):
             t['checks']['tail'] = m['worst'][0][1] > main['arms']['D']['worst'][0][1]
         if number == 60:

@@ -16,3 +16,12 @@ def test_separate_exit_times():
     assert [slot(k) for k in 'ABCD']==[9,7,8,19]
     p.market[120,5,3]=np.nan
     assert slot('B')==slot('C')==19
+
+
+def test_one_budget_and_duplicate_alarms():
+    import rules80
+    n=np.array([[2,1,1],[0,0,0]])
+    r=rules80.allocate(n,np.array([[3.9,3.2,2.1]]*2),np.array([[2,3,20]]*2),np.array([True,False]))
+    assert all(r[k].sum()==1 for k in 'ABCD')
+    assert [r[k][0,0] for k in 'ABCDE']==[0,1/3,1,.5,1]
+    assert r['A'][0,1]==1
