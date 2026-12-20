@@ -20,3 +20,6 @@ msk,category,action,id,detail
 2026-12-20T15:53:24+0300,independent,elapsed,S607_unit_02,15.53
 2026-12-20T15:53:24+0300,docs,end,S607_synthetic,1082a8964 synthetic protocol for three pairs prepared
 2026-12-20T15:53:24+0300,wait,start,S607_wait_s5,S5 first and distinct GO required
+2026-12-20T15:53:49+0300,docs,start,S607_recheck,design second audit of synthetic publications
+2026-12-20T15:57:46+0300,independent,elapsed,S607_recheck_unit,0.28
+2026-12-20T15:57:46+0300,docs,end,S607_recheck,12 checks on invented records without books
