@@ -99,3 +99,19 @@ def test_sampling():
         r = bootstrap(x, 71, k)
         assert np.allclose([r['lb'],r['p']], sampling(x,71,k))
     assert np.allclose(holm([.09, .01, .05]), [.1,.03,.1])
+
+
+def test_auction_mask():
+    import rules59
+    p = fixture()
+    p.close[:120, :, 2] += np.where(np.arange(120)[:, None] % 2, .2, -.2)
+    p.close[:120, :, 52] = p.close[:120, :, 2]
+    p.close[119, 0, 52] = 96
+    p.close[120, 0, 0] = 97
+    p.close[120, 1, 0] = np.nan
+    test = rules59.rules(p)
+    assert test['C'].signal[120, 0] and test['C'].accept[120, 0]
+    assert not test['B'].signal[120, 0] and test['D'].signal[120, 0]
+    assert all(not arm.signal[120, 1] for arm in test.values())
+    p.close[120, 0, 52] = 200
+    assert rules59.rules(p)['C'].anchor[120, 0] == 96

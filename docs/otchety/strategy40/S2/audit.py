@@ -178,6 +178,9 @@ def audit(name, output):
     assert np.array_equal(sig['days'], p.days.values)
     if result['number'] == 58:
         verify_signals_58(p, sig)
+    else:
+        import check_signals
+        getattr(check_signals, 'verify'+str(result['number']))(p, sig)
     groups = result['groups']
     errors, tested, totals = [], {}, {}
     for scenario,cfg in SCENARIOS.items():
@@ -217,5 +220,5 @@ def audit(name, output):
 
 
 if __name__ == '__main__':
-    with attempt(sys.argv[2], ['audit.py', 'book.py']) as dest:
+    with attempt(sys.argv[2], ['audit.py', 'book.py', 'check_signals.py']) as dest:
         audit(sys.argv[1], dest)

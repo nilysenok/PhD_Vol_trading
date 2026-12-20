@@ -138,7 +138,7 @@ def judge(out, pairs, number):
             'interval': t['blocks']['21']['lb'] > 0, 'holm': adjusted < .05,
             **{s: min(out[s]['tests'][left]['shifted']) > 0 for s in ('base', 'b7', 'late')}
         }
-        if shift:
+        if shift or number == 59:
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
