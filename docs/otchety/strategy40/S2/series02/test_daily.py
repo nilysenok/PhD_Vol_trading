@@ -372,3 +372,12 @@ def test_split_carry_sale():
     assert v['C'][1]['sell'][0]==64
     for k in b:
         assert b[k]['next_net'][0]==sum(t['next_net'][0] for t in v[k])
+
+
+def test_held_group():
+    from series02.rules131 import groups
+    from k12dev import NAMES
+    y=np.zeros((2,17),bool)
+    y[0,NAMES.index('SBER')]=1
+    assert groups(y)[0,NAMES.index('VTBR')]
+    assert groups(y).sum()==2

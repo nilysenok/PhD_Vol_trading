@@ -231,6 +231,11 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==131:
+            d=main['arms']['D']
+            t['checks']['risk']=all(m[key]<d[key] for key in ('drawdown_pct','portfolio_dd_pct'))
+            t['checks']['preserve']=d['net']<=0 or m['net']>=.8*d['net']
+            t['checks']['equal']=min(t['equal'])>0
         if number==130:
             t['checks']['pressure']=m['over_sell']<main['arms']['D']['over_sell']
             if left=='A':
@@ -305,7 +310,7 @@ def judge(out, pairs, number):
                                            and ar[left]['drawdown_pct']<ar[right]['drawdown_pct'])
         if number == 80:
             t['checks']['equal']=min(t['equal'])>0
-        if number in (73,79,119):
+        if number in (73,79,119,131):
             t['checks']['tail'] = m['worst'][0][1] > main['arms']['D']['worst'][0][1]
         if number==116:
             t['checks']['fill']=m['fill_requested']>=.5

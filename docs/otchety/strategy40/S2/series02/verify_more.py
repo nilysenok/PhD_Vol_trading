@@ -302,3 +302,35 @@ def legs130(p,sig,key,b,cfg,funds,legs,oracle):
         x=amount(row['o'],int(row['q']),cfg.bp)
         assert 2*(integer(x)+integer(x/2000))<=funds[row['day'],row['j']]
     return audit_sum(p,b,cfg,legs,verified)
+
+
+def verify131(p,sig):
+    y,z=flags(p)
+    p.ya,p.za=y,z
+    g=np.log(p.close[p.first:,:,0]/p.close[p.first-1:-1,:,51])
+    wide=np.array([len(row)>=11 and np.mean(row<0)>=2/3 for row in
+                   [v[np.isfinite(v)] for v in g]])
+    p.wa=np.tile(wide[:,None],(1,17))
+    for k in 'ABCD':
+        assert np.array_equal(y|z,sig[k+'signal'])
+
+
+def legs131(p,sig,key,b,cfg,funds,legs,oracle):
+    from .legs import audit_sum
+    groups=[g.split() for g in ['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']]
+    h=dict(sig)
+    h[key+'accept']=p.ya
+    a=oracle(p,h,key,legs[0],cfg,funds//2,(1,25,'target','past'))
+    z=p.za.copy()
+    if key=='A':
+        for d,j in zip(*np.nonzero(z)):
+            group=next((x for x in groups if NAMES[j] in x),[NAMES[j]])
+            if any(a[2][d,NAMES.index(t)] for t in group):
+                z[d,j]=False
+    if key=='C':
+        z[p.wa&a[2]]=False
+    if key=='B':
+        h[key+'weight']=np.where(p.wa,.5,1.)
+    h[key+'accept']=z
+    v=oracle(p,h,key,legs[1],cfg,funds//2,(2,10,'target','past'))
+    return audit_sum(p,b,cfg,legs,[a,v])
