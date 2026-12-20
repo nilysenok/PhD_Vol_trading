@@ -43,3 +43,19 @@ def test_auction_cutoff_shifted_order_and_delayed_sale():
             assert m['active'].sum()==4
             extra=detail(p,b,{},cfg)
             assert extra['C']['years']==extra['C']['halves_crossed']==[1,1,1]
+
+
+def test_pair_counts_and_buy_slots_are_compared_on_the_original_session():
+    from .verify_across import align,confirm,relative
+    from .across import compare
+    p,x=example()
+    p.split=1
+    src=order(p,np.zeros_like(x,float),np.ones_like(x,float),x,224)
+    orders=move(p,src,dict(A=8,U=8),dict(A=1))
+    b=mixed(p,orders,Scenario(),[('A','U')])
+    a,u=b['A'],b['U']
+    v=compare(p,a,u,Scenario())
+    assert v['shifted']==[1,0] and v['shared']==[1,0] and 'paired_raw' not in v
+    assert a['buy']==u['buy'] and align(p,a)['buy']==align(p,u)['buy']+54
+    confirm(p,align(p,a),align(p,u),v,Scenario())
+    relative(p,a,u,v)

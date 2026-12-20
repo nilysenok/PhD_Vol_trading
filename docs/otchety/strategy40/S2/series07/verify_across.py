@@ -1,13 +1,18 @@
 """Independent original-day matching, final sales and all quantity decisions."""
 from fractions import Fraction
 import numpy as np
-from .verify_wait import base,confirm
+from .verify_wait import base,confirm as same_date
+
+
+def confirm(p,x,y,v,cfg):
+    same_date(p,x,y,dict(v,paired_raw=v["shared"]),cfg)
 
 
 def align(p,rows):
     data=rows[np.argsort(17*rows['trigger_day']+rows['j'],kind='stable')].copy()
     for r in data:
         if r['q']:
+            r['buy']+=54*(int(r['day'])-int(r['trigger_day']))
             r['sell']+=54*(int(r['day'])-int(r['trigger_day']))
             assert 224<=r['sell']<=268
         r['day']=r['trigger_day']
