@@ -221,6 +221,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==121:
+            t['checks']['without_best']=main['extra'][left]['without']>0
         if number==120 and left=='C':
             t['checks']['balanced']=min(main['extra']['balanced'])>0
         if number==118 and left=='C':
@@ -236,7 +238,7 @@ def judge(out, pairs, number):
             t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
-        if number in (98,99,100,101,105,106,109,112,113,115,116,119) or (number==110 and left=='A'):
+        if number in (98,99,100,101,105,106,109,112,113,115,116,119,121) or (number==110 and left=='A'):
             t['checks']['equal']=min(t['equal'])>0
         if number==96:
             t['checks']['capacity']=all(min(out[v]['tests'][left]['halves']+

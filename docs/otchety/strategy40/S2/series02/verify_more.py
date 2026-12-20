@@ -45,3 +45,17 @@ def verify120(p,sig):
     for k,v in zip('ABCD',tests):
         for attr in ('signal','accept'):
             assert np.array_equal(v[p.first:],sig[k+attr])
+
+
+def verify121(p,sig):
+    raw=history(p)
+    x=np.log(p.close[1:,:,51]/p.close[:-1,:,51])
+    d=raw['A'][p.first-1:-1]
+    g=raw['D'][p.first-1:-1]&gaps(p)
+    days=pd.Series(p.calendar).diff().dt.days.to_numpy()[p.first:,None]
+    calm=(abs(x)<=robust(x))[p.first-2:-1]
+    incomplete=~np.isfinite(p.close[p.first:,:,0]).all(1,keepdims=True)
+    for k,mask,yes in [('A',d,days>=3),('B',g,(days>=3)&calm),('C',g,(days>=3)&incomplete),
+                       ('D',d,d),('T',g,g)]:
+        assert np.array_equal(mask,sig[k+'signal'])
+        assert np.array_equal(mask&yes,sig[k+'accept'])

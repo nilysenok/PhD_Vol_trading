@@ -256,3 +256,9 @@ def test_morning_before_late():
     p.close[120,0,36]=55
     r=rules(p)
     assert r['D'].signal[120,0] and not r['C'].signal[120,0]
+
+
+def test_calendar_distance():
+    import pandas as pd
+    from series02.rules121 import distance
+    assert list(distance(pd.to_datetime(['2019-01-11','2019-01-14','2019-01-15'])))==[0,3,1]
