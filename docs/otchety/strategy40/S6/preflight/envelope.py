@@ -19,10 +19,13 @@ WEEK = int(np.busday_count('2014-01-01', '2021-12-31'))
 D = DAYS * len(SYMBOLS)
 W = WEEK * len(SYMBOLS)
 RAW, STD = D * 144, W * 54
-# The rectangular envelopes include warmup even for financial tables.
-ANALYSIS = dict(amount=189, cell=630, daily=7*D, delta=18, flow=12*W,
-                gate=87, hours=3084, joint=4*DAYS, loss=120, match=6*W,
-                member=5*W, night=5*W, pair=4*W, risk=119, trade=7*W)
+RW = int(np.busday_count('2015-01-01','2021-12-31'))*17
+RD = (date(2021,12,31)-date(2015,1,1)).days*17
+E_ALL = 22*W
+E_CUT = min(E_ALL,22*RW+2*17)
+ANALYSIS = dict(amount=189, cell=630, daily=7*RD, delta=18, flow=12*RW,
+                gate=87, hours=3084, joint=4*DAYS, loss=120, match=6*RW,
+                member=5*RW, night=5*RW, pair=4*RW, risk=119, trade=7*RW)
 ROLES = ('author', 'independent')
 ORDER = 'CTRL REF118 BASE LEFT RIGHT OLD DAY T'.split()
 VIEWS = ('original_unmasked_standard', 'original_cut_standard',
@@ -45,15 +48,16 @@ def limit(policy, view, table):
     require(policy in ORDER and view in (VIEWS[:-1] if ctrl else VIEWS[-1:]), 'policy/view')
     night, day = int(policy != 'DAY'), int(policy != 'REF118')
     positions = STD if view in VIEWS[:3] else RAW
-    # E publishes the aggregate binary series. Cover two child lists too.
-    trades = (STD if view == VIEWS[0] else STD//2) if ctrl else W
+    # E publishes the aggregate binary series. See LIMITS2.md for both signal windows.
+    trades = (E_ALL if view==VIEWS[0] else E_CUT) if ctrl else RW
+    ranked = E_CUT if ctrl else trades
     events = 0 if ctrl else W*(day+night)
     if table.startswith('c105_rate_'):
         return DAYS
     return dict(positions=positions, dni=D, best5_reduced_days=D, rate=DAYS, source_calendar=DAYS,
-                trades=trades, best5_ranking=trades, best5_selected=(trades+19)//20,
-                ledger=STD if ctrl else 2*W, events=events, decisions=events, flags=events,
-                orders=W, edges=W, crossings=night*W*36*2, evening=night*W, day_hours=day*W*6,
+                trades=trades, best5_ranking=ranked, best5_selected=(ranked+19)//20,
+                ledger=2*trades, events=events, decisions=events, flags=events,
+                orders=RW, edges=RW, crossings=night*W*36*2, evening=night*W, day_hours=day*W*6,
                 source_native=STD, source_common=D)[table]
 
 
@@ -121,7 +125,14 @@ def column(col, kind, n, seed, table):
     if kind=='string':
         if col in ('ticker','i'):
             return np.asarray(SYMBOLS,object)[np.arange(n)*17//n]
-        if col in ('source','source_id','stats'):
+        if col=='stats':
+            def stats():
+                return json.dumps(dict(bars=rng.integers(0,RAW//17,72).tolist(),
+                    z=[float(z).hex() for z in rng.uniform(10,1000,72)],
+                    **{k:str(int(rng.integers(-10**9,10**9))) for k in 'ABF'}),
+                    sort_keys=True,separators=(',',':'))
+            return np.array([stats() for i in range(n)],object)
+        if col in ('source','source_id'):
             return np.array([f'C131|S6|{i%17:04d}|{i:08d}|{seed:08x}|{i*104729:013d}' for i in range(n)],object)
         return rng.choice(np.array('filled div pending selected expired cap'.split(),object),n)
     if kind=='timestamp[ns]':

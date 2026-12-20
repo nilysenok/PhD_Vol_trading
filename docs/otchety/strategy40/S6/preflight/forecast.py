@@ -53,10 +53,13 @@ def plan(role, entries):
 
 
 def signature():
-    paths = [HERE/name for name in ('forecast.py','envelope.py','LIMITS.md',
+    paths = [HERE/name for name in ('forecast.py','envelope.py','LIMITS.md','LIMITS2.md',
                                     'wave-schemas.json','wave-positive-02.jsonl')]
     paths += [KRUGI/name for name in ('c131_budget.py','c131_storage.py','c131_api.md',
                                       'c131_analysis_api.md','revision_time_storage.md')]
+    paths += [KRUGI/'c131_generated_descriptors.json']
+    paths += [KRUGI.parents[3]/'scripts/diap'/name for name in
+              ('c_posle.py','c_dvizhok.py','c_signaly.py','c_ispolnenie.py')]
     return {p.name:sha(p.read_bytes()) for p in paths}
 
 
