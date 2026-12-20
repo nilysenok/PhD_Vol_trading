@@ -1,0 +1,34 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from audit_trend import deflate, portfolio, similarity
+
+
+def test_carry_and_excess():
+    dates = pd.to_datetime(['2021-12-24','2021-12-27','2021-12-28'])
+    sr, ex = portfolio(np.array([.01, .02, -.04]), np.array([.5, 1., 0.]),
+                       dates, pd.Series(.0365, index=dates))
+    np.testing.assert_allclose(ex, [.00995,.0197,-.04])
+    assert sr == pytest.approx(ex.mean()*np.sqrt(252)/np.std([.01005,.02,-.0399],ddof=1))
+    with pytest.raises(ValueError):
+        portfolio(ex, np.array([1.,1.1,0.]), dates, pd.Series(.01,index=dates))
+
+
+def test_similarity_missing_dates():
+    mask = np.array([True,False,True,True])
+    one = np.ones(4, bool)
+    base = dict(a=(one, one, np.array([.3,1e4,.2,.1])),
+                b=(mask, one[mask], np.array([3,2,1])),
+                c=(one, ~one, np.zeros(4)))
+    ab, ac = similarity('a', base)
+    assert ab[0] == 'b' and ab[1:] == pytest.approx((1.,1.))
+    assert ac == ('c',0.,-1.)
+
+
+def test_trials_change_benchmark():
+    series = np.array([.1,-.1,-.1,.1])
+    first, last = (deflate(.5,series,[.1,.2,.3],n) for n in (3,300))
+    assert first['var'] == pytest.approx(.01)
+    assert first['skew'] == 0. and last['kurt'] == 1.
+    assert first['sr0'] < last['sr0'] and first['dsr'] > last['dsr']

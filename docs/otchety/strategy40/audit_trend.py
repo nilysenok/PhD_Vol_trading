@@ -1,0 +1,214 @@
+"""Saved development books only. Recompute the portfolio Sharpe, U6 and DSR diagnostics."""
+import csv
+from datetime import datetime, timezone
+from hashlib import sha256
+from io import BytesIO, StringIO
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+
+import numpy as np
+import pandas as pd
+from scipy.special import ndtr, ndtri
+
+HERE = Path(__file__).resolve().parent
+S3 = HERE / 'S3'
+RUN = HERE.parents[2] / 'data/run/strategy40'
+OLD = HERE.parents[3] / 'PhD_Vol_trading_gl3v_trend/docs/plany/trend'
+FIRST = '2e1d1607b6246969f2dac333eaac32a6837b0c9da854a187b16cdf1ae702e5ad'
+
+
+def need(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def signed(path, pin):
+    need(path.resolve(strict=True) == path and path.is_file(), path)
+    raw = path.read_bytes()
+    need(sha256(raw).hexdigest() == pin, path)
+    return raw
+
+
+def past(pins):
+    paths = [OLD/'analiz/inputs/registry.csv'] + [
+        OLD/('t011' if i < 60 else 't012')/f'R{i}/result.json' for i in range(51, 70)]
+    need(len(pins) == len(paths), 'old pins')
+    records = csv.DictReader(StringIO(signed(paths[0], pins[0]).decode('utf-8-sig')))
+    values = [float(r['sharpe']) for r in records if r['strat'] == 'S3' and
+              r['sharpe'].strip().lower() not in ('', 'nan')]
+    for file, pin in zip(paths[1:], pins[1:]):
+        old = json.loads(signed(file, pin))
+        need(len(old) == 3, file)
+        values.extend(r['metrics']['full']['sharpe'] for r in old.values())
+    need(len(values) == 900 and np.isfinite(values).all(), 'trial panel')
+    return values
+
+
+def inputs():
+    source = json.loads(signed(S3/'INPUT70.json', FIRST))
+    need(source['last'] == '2021-12-30', 'boundary')
+    def panel(key):
+        buf = signed(RUN/'s3-70'/(key+'.parquet'), source['local'][key])
+        return pd.read_parquet(BytesIO(buf))
+
+    cache = panel('u6')
+    index = cache.index
+    need(index.is_monotonic_increasing and index.is_unique and cache.shape == (1765, 310)
+         and index[0] == pd.Timestamp('2015-01-05') and index[-1] == pd.Timestamp('2021-12-30'), 'dates')
+    rate = panel('rate').value
+    need(rate.index.max() <= index[-1] and rate.index.is_unique, 'rate')
+    universe = {}
+    for key in cache.columns.levels[0]:
+        valid = cache[key][['pos','net']].notna().all(axis=1).to_numpy()
+        part = cache[key].iloc[valid]
+        universe[key] = (valid, part.pos.to_numpy(bool), part.net.to_numpy(float))
+    need(len(universe) == 155, 'U6 dimensions')
+    return index, rate, universe
+
+
+def portfolio(net, exposure, dates, rate):
+    interest = rate.reindex(dates).ffill().bfill().to_numpy(float)
+    days = np.r_[1, np.diff(dates.to_numpy(dtype='datetime64[D]')).astype(int)]
+    need(np.isfinite(interest).all() and (days >= 1).all(), 'rate or calendar')
+    need(min(exposure) >= 0 and max(exposure) <= 1+1e-12, 'gross exposure')
+    accrual = days * interest / 365
+    excess = net - exposure * accrual
+    total = excess + accrual
+    mu = math.fsum(excess) / len(net)
+    center = math.fsum(total) / len(net)
+    vol = math.sqrt(math.fsum((total-center)**2) / (len(net)-1))
+    return (mu*math.sqrt(252)/vol if vol > 1e-12 else 0.), excess
+
+
+def deflate(sr, excess, trials, count):
+    mean = math.fsum(trials)/len(trials)
+    var = math.fsum((x-mean)**2 for x in trials)/(len(trials)-1)
+    centered = excess - math.fsum(excess)/len(excess)
+    standardized = centered / math.sqrt(math.fsum(centered**2)/len(excess))
+    skew = math.fsum(standardized**3)/len(excess)
+    kurt = math.fsum(standardized**4)/len(excess)
+    q = -ndtri(1/count)
+    correction = -ndtri(1/(math.e*count))
+    benchmark = math.sqrt(var)*(q+np.euler_gamma*(correction-q))
+    denom = 252 - skew*sr*math.sqrt(252) + (kurt-1)*sr**2/4
+    dsr = ndtr((sr-benchmark)*math.sqrt((len(excess)-1)/denom))
+    return dict(sharpe=sr, T=len(excess), skew=skew, kurt=kurt, N=count, var=var, sr0=benchmark, dsr=dsr)
+
+
+def similarity(key, universe):
+    _, pos, net = universe[key]
+    scores = []
+    for label, (valid, held, pnl) in universe.items():
+        if label == key:
+            continue
+        x = pos[valid]
+        union = np.count_nonzero(x | held)
+        overlap = np.count_nonzero(x & held)/max(1, union)
+        left = net[valid]-net[valid].mean()
+        right = pnl-pnl.mean()
+        scale = np.sqrt((left**2).sum()*(right**2).sum())
+        correlation = float((left*right).sum()/scale) if scale else -1.
+        scores.append((label, overlap, correlation))
+    return scores
+
+
+def saved(n):
+    base = RUN/'evidence70' if n == 70 else RUN/'S3'/str(n)
+    attempts, repeats = [], 0
+    for folder in sorted(base.iterdir()):
+        if not folder.is_dir():
+            continue
+        rows = (folder/'journal.jsonl').read_bytes()
+        log = list(map(json.loads, rows.splitlines()))
+        need(log[0]['event'] == 'START' and log[0]['files']['INPUT70.json'] == FIRST, 'START')
+        stage = log[-1]['event']
+        need(stage in ('STOP','COMPLETE'), 'unfinished attempt')
+        name = f'attempt{folder.name}' if n == 70 else ('log' if stage == 'COMPLETE' else 'stop')+str(n)
+        need((S3/(name+'.jsonl')).read_bytes() == rows, name)
+        if stage == 'STOP':
+            repeats += sum(r.get('name') in ('A','B','C') for r in log if r['event']=='PAIR_AGREES')
+        else:
+            attempts.append((folder, log))
+    (folder, log), = attempts
+    pin = log[-1]['result']
+    raw = signed(folder/'result.json', pin)
+    need(raw == signed(S3/f'out{n}.json', pin), n)
+    files = {r['name']: r['output'] for r in log if r['event']=='PAIR_AGREES'}
+    return folder, json.loads(raw)['candidates'], files, repeats, log[1]
+
+
+def audit(stop, emit):
+    dates, rate, universe = inputs()
+    windows = {'full': np.ones(len(dates), bool), 'h1': dates.year<2019, 'h2': dates.year>=2019}
+    trials, repeats = [], 0
+    for n in range(70, stop+1):
+        folder, records, hashes, extra, panel = saved(n)
+        if n == 70:
+            trials = past(panel['past'])
+        repeats += extra
+        scores = {}
+        for tag in 'ABC':
+            r = records[tag]
+            trials.append(r['metrics']['close']['full']['sharpe'])
+            key = str(n)+tag
+            buf = signed(folder/(tag+'.npz'), hashes[tag])
+            with np.load(BytesIO(buf), allow_pickle=False) as data:
+                for s in ('main', 'entry', 'exit', 'both'):
+                    matrices = [data[s+'_'+k][-len(dates):] for k in ('P', 'G', 'C')]
+                    need(all(a.shape == (len(dates),17) and np.isfinite(a).all() for a in matrices), key)
+                    p, g, c = matrices
+                    net = (g-c).sum(axis=1)/17
+                    expo = np.abs(p).sum(axis=1)/17
+                    for part, mask in windows.items():
+                        sr, ex = portfolio(net[mask], expo[mask], dates[mask], rate)
+                        need(round(sr,3) == r['metrics'][s][part]['sharpe'], (key,s,part,sr))
+                        if s == 'main' and part == 'full':
+                            scores[key] = sr, ex
+                            universe[key] = mask, expo>0, net
+        for key, (sr, ex) in scores.items():
+            r = records[key[-1]]
+            need(len(trials) == r['n_sharpes'], 'history size')
+            count = 2964+3*(n-69)
+            err = 0.
+            for field, t in [('dsr', count), ('repeated_dsr', count+repeats)]:
+                if n == 70 and field == 'repeated_dsr':
+                    continue
+                expected = deflate(sr,ex,trials,t)
+                need(set(expected) == set(r[field]), field)
+                err = max(err, max(abs(value-r[field][k]) for k,value in expected.items()))
+            pairs = similarity(key, universe)
+            near = max(pairs, key=lambda a:a[2])
+            blocked = [a for a in pairs if min(a[1:])>=.99]
+            ref = r['u6']
+            need(len(pairs) == ref['count'] and len(blocked) == len(ref['blocked']), key)
+            for x,y in zip([near]+blocked,[ref['near']]+ref['blocked']):
+                need(x[0] == y[0], key)
+                err = max(err, abs(x[1]-y[1]), abs(x[2]-y[2]))
+            need(err <= 2e-12, (key, err))
+            emit('VERIFIED', key=key, comparisons=len(pairs), sharpe_checks=12, error=err,
+                 duplicates=len(blocked), trial_values=len(trials), count=count, repeats=repeats,
+                 dsr=r['dsr']['dsr'], correlation=near[2])
+
+
+def run(stop, name):
+    need(70 <= stop <= 109 and re.fullmatch('trend[0-9]{2,3}_[0-9]{2}.jsonl', name), 'scope')
+    with (HERE/name).open('x') as out:
+        def emit(event, **details):
+            row = dict(event=event, utc=datetime.now(timezone.utc).isoformat(), **details)
+            print(json.dumps(row, allow_nan=False, sort_keys=True), file=out, flush=True)
+            os.fsync(out.fileno())
+        emit('START', last=stop, calls=0, code=sha256(Path(__file__).read_bytes()).hexdigest())
+        try:
+            audit(stop, emit)
+        except BaseException as error:
+            emit('ERROR', error=str(error)[:250])
+            raise
+        emit('PASS', calls=0)
+
+
+if __name__ == '__main__':
+    run(int(sys.argv[1]), sys.argv[2])
