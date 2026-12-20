@@ -315,3 +315,30 @@ def verify228(p,sig):
             for j in selected[:(len(names)+2)//3]:
                 out[i,j]=scores[j][-1]>1
     return prior_signals(p,sig,output)
+
+
+def verify229(p,sig):
+    a,b,c,d=[np.zeros_like(p.close[:,:,45],bool) for _ in range(4)]
+    for i in range(p.first,len(d)):
+        w=p.close[i-61:i,:,45]
+        d[i]=np.isfinite(w.sum(0))&(w[-1]>w[0])
+        for j in np.flatnonzero(d[i]):
+            v=w[::5,j]
+            highs=np.maximum.accumulate(v)
+            c[i,j]=np.count_nonzero((v[:-1]<highs[:-1])&(v[1:]==highs[1:]))>=2
+            minimum=[]
+            falls=[]
+            peak=None
+            for t in range(1,12):
+                if v[t]>max(v[t-1],v[t+1]):
+                    a[i,j]=len(minimum)>1 and minimum[-1]>minimum[-2]
+                    peak=v[t]
+                elif v[t]<min(v[t-1],v[t+1]):
+                    minimum.append(v[t])
+                    if peak is not None:
+                        falls.append((peak,v[t]/peak))
+                        peak=None
+            if len(falls)>=2:
+                (h1,r1),(h2,r2)=falls[-2:]
+                b[i,j]=h1<v[-1] and h2<v[-1] and r1<r2
+    return prior_signals(p,sig,(a,b,c,d))

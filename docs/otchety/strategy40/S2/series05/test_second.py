@@ -137,3 +137,10 @@ def test_equal_peak_resets_the_underwater_duration():
     gain[0,-1]=2
     selected=rank(np.zeros_like(gain),gain,valid)
     assert np.flatnonzero(selected[0]).tolist()==[0,1,2,3,4,16]
+
+
+def test_two_completed_cycles_and_unfinished_fall():
+    from .rules229 import sequence
+    assert sequence([9.,12.,8.,13.,11.,14.,13.,15.])==(True,True,True)
+    assert sequence([10.,14.,7.,14.,13.,9.])==(False,False,False)
+    assert sequence([10.,9.,10.,10.,9.,10.])==(False,False,True)
