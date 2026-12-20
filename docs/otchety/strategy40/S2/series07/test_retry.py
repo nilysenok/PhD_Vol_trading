@@ -122,3 +122,32 @@ def test_no_future_history_means_no_two_slot_budget():
     b=mixed(p,assign(p,m),Scenario(),GROUPS)
     assert b['A'][0]['q']>0
     assert all(b[k][0]['status']=='no_budget' for k in 'BCVW')
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_preceding_evening_high_and_past_refusals_do_not_see_changes(delay):
+    from .rules328 import assign,GROUPS
+    from .at_open import mixed
+    p,m=example()
+    h=46+delay
+    p.open[60:62,0,h]=[100.5,100.51]
+    p.high[120,0,43]=101.
+    p.volume[:120,0,8]=10000.
+    def run():
+        p.med={}
+        return {k:x[0] for k,x in mixed(p,assign(p,m),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['B']['warnings']==1 and b['B']['effective']==1
+    assert b['C']['limit']==10000000 and b['A']['guard']==101.
+    p.open[119,0,h]=np.nan
+    p.present[119,0,h]=False
+    c=run()
+    assert c['B']['warnings']==2 and c['B']['effective']==.5
+    p.volume[120:,0,:]=300
+    p.open[120:,0,h]=101.
+    p.high[120,0,46:]=120.
+    a=run()
+    assert a['A']['q'] and a['U']['status']=='guard'
+    for k in 'ABCU':
+        for name in ('warnings','guard','posted','effective','limit'):
+            assert a[k][name]==c[k][name]

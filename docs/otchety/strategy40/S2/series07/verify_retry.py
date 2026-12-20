@@ -231,3 +231,71 @@ def verify327(p,sig):
     p.submitted=submitted
     p.prove_pairs=prove
     return entries
+
+
+def verify328(p,sig):
+    from .verify_wait import confirm
+    entries=validate(p,sig,dict.fromkeys('ABCU',pressure(p,43,46)))
+    standard=p.submitted
+    visits={}
+    def ceiling(k,i,j,cfg,v):
+        if k=='C':
+            return min(v,historical(p,i,j,8,cfg))
+        return v
+    def weight(k,d,j,prior):
+        hits=0
+        i=p.first+d
+        if k=='B' and i>=60:
+            for a in range(1,61):
+                c=p.close[i-a,j,45]
+                o=p.open[i-a,j,46+p.scenario.delay]
+                if not np.isfinite(c):
+                    continue
+                if not np.isfinite(o) or Fraction(str(o))*200>Fraction(str(c))*201:
+                    hits+=1
+        visits[k,d,j]=hits
+        return .5 if hits>1 else 1.
+    def submitted(x,key,i,j,k,money,lot,cfg):
+        if key!='A':
+            return standard(x,key,i,j,k,money,lot,cfg)
+        level=max(Fraction(str(p.high[i,j,h])) for h in (43,44,45))
+        q=lot*(money//(level*lot*Fraction(10000+cfg.bp,10000)))
+        assert (x['posted'],x['guard'])==(q,float(level))
+        o=p.open[i,j,k]
+        why=('sub_lot' if not q else 'no_open' if not np.isfinite(o) else
+             'guard' if Fraction(str(o))>level else '')
+        if why:
+            assert x['status']==why
+            return None
+        assert x['route']=='market'
+        return o,q
+    def prove(b,v,cfg):
+        for key,x in b.items():
+            for r in x:
+                assert visits[key,r['day'],r['j']]==r['warnings']
+                if r['status']=='no_budget':
+                    assert r['posted']==r['guard']==0
+            if key=='U':
+                continue
+            t=v[key]
+            confirm(p,x,b['U'],t,cfg)
+            assert t['warnings']==sum(x['warnings']>=2)
+            changes=[0,0]
+            vals=np.zeros((2,2,2))
+            for a,u in zip(x,b['U']):
+                m=int(a['day']>=p.split)
+                changes[m]+=int(a['q']!=u['q'])
+                for n,y in enumerate((a,u)):
+                    if y['q']:
+                        i=p.first+y['day']
+                        left=p.market[i,y['buy'],0]
+                        right=p.market[i+4,y['sell']%54,0]
+                        if np.isfinite(left+right):
+                            vals[m,n]+=[y['net']-y['debit']*(right-left)/left,y['debit']]
+            scaled=[(r/max(1,t)-s/max(1,u))*min(t,u)/100 for (r,t),(s,u) in vals]
+            assert t['changes']==changes and np.allclose(t['scaled'],scaled,atol=1.e-6,rtol=0)
+    p.submitted=submitted
+    p.check_weight=weight
+    p.verify_ceiling=ceiling
+    p.prove_pairs=prove
+    return entries
