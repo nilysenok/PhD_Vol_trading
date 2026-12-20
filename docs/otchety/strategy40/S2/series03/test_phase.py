@@ -246,3 +246,20 @@ def test_last_weekday_and_weekend():
     assert a.ravel().tolist()==[False,False,True,True]
     assert w.ravel().tolist()==[1/3,1.,1.,1.]
     assert c.ravel().tolist()==[False,True,True,False]
+
+
+def test_evening_limit_and_market_rescue():
+    from series03.rules159 import rules
+    from dataclasses import replace
+    p=example()
+    p.close[119,0,45]=115.
+    p.close[120,0,45]=90.
+    p.market[120,46,3]=99.
+    r=rules(p)
+    p.low[120,0,46]=r['A'].anchor[120,0]
+    p.low[120,0,47]=85
+    for k,status in zip('ABC',['carry','cancel','carry']):
+        assert execute(p,r[k],Scenario())[0]['status']==status
+    p.low[120,0,47]=99
+    h=execute(p,r['C'],Scenario())[0]
+    assert h['route']=='rescue' and h['buy']==48 and h['sell']==55

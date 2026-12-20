@@ -191,7 +191,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         passive = False
         opening = p.open[i, j, buy]
         path = 'market' if np.isfinite(opening) else 'no_open'
-        if rule.exit in ('kept','refill','once','rest','retry','withdraw','null_retry','phase','depleted','follows'):
+        if rule.exit in ('night_limit','night_cancel','night_buy','kept','refill','once','rest','retry','withdraw','null_retry','phase','depleted','follows'):
             from limit_order import route
             buy,opening,passive,path = route(p,i,j,slot,rule,med[i,j])
         r['route'] = path
@@ -215,10 +215,12 @@ def execute(p, rule, cfg, ceiling=None, external=False):
             overnight=wanted==0
         if rule.exit=='hybrid':
             overnight=p.hold[i,j]
-        if rule.exit in ('earlier','liquid','morning'):
+        if rule.exit in ('earlier','liquid','morning','night_limit','night_cancel','night_buy'):
             overnight=True
         if overnight:
             due=6 if rule.exit=='earlier' else 8
+            if rule.exit.startswith('night_'):
+                due=1
             if rule.exit=='morning':
                 request=int(rule.anchor[i,j])
                 due=1 if request==0 else request+cfg.delay if request<8 else 8

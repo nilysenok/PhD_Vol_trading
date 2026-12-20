@@ -18,6 +18,8 @@ def route(p,i,j,k,rule,forecast,passive=True):
         (mode=='depleted' and p.close[i,j,k]*1.0022>=np.sqrt(p.open[i,j,1]*p.close[i,j,2])) or
         (mode=='follows' and not p.market[i,k,3]>=p.market[i,2,3])):
         return k,np.nan,False,mode
+    if mode=='night_cancel' and not p.market[i,k,3]>=p.market[i,45,3]:
+        return k,np.nan,False,'cancel'
     if mode=='kept' and p.close[i,j,k]>=np.sqrt(limit*p.close[i-2,j,51]):
         return k,np.nan,False,'recovered'
     if mode=='refill':
@@ -35,6 +37,6 @@ def route(p,i,j,k,rule,forecast,passive=True):
         limit=.999*p.close[i,j,k]
     if passive and p.low[i,j,k+1]<limit:
         return k+1,limit,True,'limit2'
-    if mode=='retry':
+    if mode in ('retry','night_buy'):
         return k+2,p.open[i,j,k+2],False,'rescue' if p.present[i,j,k+2] else 'no_open'
     return k+1,np.nan,False,'expired'

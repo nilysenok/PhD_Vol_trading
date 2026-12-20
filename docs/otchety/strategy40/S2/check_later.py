@@ -153,6 +153,17 @@ def verify77(p,sig):
 
 
 def route(p,i,j,mode,limit,k,cfg):
+    if mode in ('night_limit','night_cancel','night_buy'):
+        for t in (k,k+1):
+            if not np.isfinite(p.open[i,j,t]):
+                return t,np.nan,False,'no_open'
+            if limit>p.low[i,j,t]:
+                return t,limit,True,'limit'+str(1+t-k)
+            if t==k and mode=='night_cancel' and not p.market[i,t,3]>=p.market[i,45,3]:
+                return t,np.nan,False,'cancel'
+        if mode=='night_buy':
+            return k+2,p.open[i,j,k+2],False,'no_open'
+        return k+1,np.nan,False,'expired'
     if mode in ('kept','refill'):
         if not np.isfinite(p.open[i,j,k]):
             return k,np.nan,False,'no_open'

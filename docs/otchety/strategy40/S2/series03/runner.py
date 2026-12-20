@@ -17,7 +17,7 @@ SHARED=['book.py','experiment.py','performance.py','audit.py','check_signals.py'
 
 def sources(n):
     return [f'CARD{n}.md','ANALYSIS.md','runner.py','night.py','verify.py','test_phase.py',
-            f'rules{n}.py','../series02/reference.py','../series02/verify.py','../series02/daily.py',
+            f'rules{n}.py',*(['verify_orders.py'] if n>=159 else []),'../series02/reference.py','../series02/verify.py','../series02/daily.py',
             '../rules65.py','../rules76.py','../series02/PROTOCOL.md',*['../'+x for x in SHARED]]
 
 
@@ -92,7 +92,10 @@ def main(action,n,name,other=None):
                 print(k,t['different'],[a for a,v in t['checks'].items() if not v])
         else:
             from audit import audit
-            from series03 import verify
+            if n>=159:
+                from series03 import verify_orders as verify
+            else:
+                from series03 import verify
             verify.validate(name,n)
             audit(name,output,FOLDER,verify)
             check_extra(output,n)
