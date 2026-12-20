@@ -47,7 +47,10 @@ def verify_intersection(p,rows,ref,v,cfg):
             left.append(i)
             right.append(j)
     assert len(left)==v['common']['X']
-    confirm(p,rows[left],ref[right],v['price'],cfg)
+    if 'price' in v:
+        confirm(p,rows[left],ref[right],v['price'],cfg)
+    else:
+        p.term_check(rows[left],ref[right],v['matched'],cfg)
     assert (n,earn/100)==(v['shared'],v['attained'])
     for name,y in zip(('other','rest','losses'),(other[:,0],other[:,1]/100,other[:,2])):
         assert np.array_equal(v[name],y)

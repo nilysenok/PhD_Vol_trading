@@ -17,12 +17,13 @@ def validate(p,sig,masks,slot=46,short=''):
     for k,r in masks.items():
         a=reserve(p,r,1 if k in short else 4)
         accepted=a if k=='D' else a&np.isfinite(y)
+        accepted=accepted&getattr(p,'permitted',{}).get(k,True)
         for label,x in (('signal',a),('accept',accepted),('entry',np.where(a,slot,2))):
             assert np.array_equal(sig[k+label],x[p.first:])
         for label,x in (('reference',y),('scale',s),('shock',z)):
             assert np.allclose(sig[k+label],x[p.first:],rtol=0,atol=1.e-12,equal_nan=True)
         assert np.isposinf(sig[k+'target']).all()
-        assert (sig[k+'weight']==1).all() and (sig[k+'anchor']==(62 if k in short else 224)).all()
+        assert (sig[k+'weight']==1).all() and (sig[k+'anchor']==(62 if k in short or k in getattr(p,'overnight','') else 224)).all()
         entry[k]=sig[k+'entry']
     def submitted(row,key,i,j,k,money,lot,cfg):
         assert k==slot+cfg.delay
