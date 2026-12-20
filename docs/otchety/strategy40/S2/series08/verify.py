@@ -42,6 +42,9 @@ def audit(p,name,n,output,folder):
     if n>=354:
         from . import verify_extend
         methods=vars(verify_extend)
+    if n>=358:
+        from . import verify_dynamic
+        methods=vars(verify_dynamic)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
@@ -55,6 +58,9 @@ def audit(p,name,n,output,folder):
         report=result['scenarios'][sc]
         with np.load(loc/(sc+'.npz')) as file:
             books=dict(file)
+        if hasattr(p,'calendar_proof'):
+            with np.load(loc/('calendar_'+sc+'.npz')) as file:
+                p.calendar_proof(books,cfg,dict(file))
         if hasattr(p,'snapshot'):
             p.snapshot(books,cfg)
         if getattr(p,'training',False):
