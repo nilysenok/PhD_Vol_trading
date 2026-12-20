@@ -55,7 +55,7 @@ def overlap(p,x,h):
     for i in np.flatnonzero(x['q']):
         a=x[i]
         t=int(a['day'])*54
-        hit[i]=np.any((y['j']==a['j'])&(low<t+a['sell'])&(high>t+a['buy']))
+        hit[i]=np.any((y['j']==a['j'])&(low<t+int(a['sell']))&(high>t+int(a['buy'])))
     free=[(x['q']>0)&~hit&m for m in (x['day']<p.split,x['day']>=p.split)]
     return dict(shared=hit.sum(),attained=x['net'][hit].sum()/100,other=[m.sum() for m in free],
                 rest=[x['net'][m].sum()/100 for m in free],losses=[(x['net'][m]<0).sum() for m in free])

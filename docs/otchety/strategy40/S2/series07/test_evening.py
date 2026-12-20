@@ -51,3 +51,10 @@ def test_laggard_ranking_prior_closes_and_disjoint_intraday_cash():
     assert overlap(p,a,y)['shared']==0
     y['buy']=7
     assert overlap(p,a,y)['shared']==1
+    for first in (604,608,1500):
+        a['day']=first
+        y['day']=first+4
+        y['buy']=7
+        assert overlap(p,a,y)['shared']==1
+        y['buy']=8
+        assert overlap(p,a,y)['shared']==0

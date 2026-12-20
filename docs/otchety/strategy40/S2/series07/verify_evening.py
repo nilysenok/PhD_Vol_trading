@@ -172,7 +172,7 @@ def verify315(p,sig):
         for a in b['H']:
             if a['q']:
                 d=int(a['day'])*54
-                busy.update((a['j'],t) for t in range(d+a['buy'],d+a['sell']))
+                busy.update((a['j'],t) for t in range(d+int(a['buy']),d+int(a['sell'])))
         def totals(k):
             result=np.zeros((2,2))
             for a in b[k]:
@@ -189,7 +189,7 @@ def verify315(p,sig):
             for x in b[k]:
                 if x['q']:
                     d=int(x['day'])*54
-                    if any((x['j'],t) in busy for t in range(d+x['buy'],d+x['sell'])):
+                    if any((x['j'],t) in busy for t in range(d+int(x['buy']),d+int(x['sell']))):
                         n+=1
                         earned+=x['net']
                     else:
