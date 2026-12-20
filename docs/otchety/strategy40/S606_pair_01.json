@@ -1,0 +1,20 @@
+{
+  "attempt": "01",
+  "before": {
+    "N": 21030,
+    "S5": 9743,
+    "S6": 11287
+  },
+  "calls": 0,
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "out": "docs/otchety/strategy40/S6/morning/pair_s606_01.jsonl",
+  "proof_sha256": "e2b006e1918fd59b7849fc0f0d2ac3721a8de209b8e3edb17265a7ae664c2421",
+  "release_sha256": "f836417de456639733d58f54d45a310c836ce33ff59af3b2150cd528f1ee922d",
+  "role": "pair",
+  "round": "S6-06:v1",
+  "runs": {
+    "author": "e810ffb4f7bcad3a7a01ceb984658b034d522cf3974ce6233f7868773d330c1e",
+    "independent": "c33dfd07beb27ac0f259d4cfd09de3754757a4ca63e3e3edfd5f271b57c15475"
+  }
+}
