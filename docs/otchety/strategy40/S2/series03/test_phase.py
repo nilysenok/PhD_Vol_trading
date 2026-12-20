@@ -208,3 +208,13 @@ def test_night_sequence_after_missing_bar():
     ok=np.ones_like(x)
     ok[4]=False
     assert not times(x,ok)[3].any()
+
+
+def test_one_sector_tie():
+    from k12dev import NAMES
+    from series03.rules155 import one
+    z=np.zeros((1,17))
+    i,j=sorted(map(NAMES.index,['SBER','VTBR']))
+    z[0,[i,j]]=-2
+    winner=one(z<0,z)
+    assert winner[0,i] and not winner[0,j] and winner.sum()==1

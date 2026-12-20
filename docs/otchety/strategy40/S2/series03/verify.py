@@ -352,3 +352,21 @@ def verify154(p,sig):
     for k,f in zip('ABCD',masks):
         check(p,sig,k,z.values,dev.values,block(p,(low&ok&f).values))
         assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def verify155(p,sig):
+    from k12dev import NAMES
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    v=base.copy()
+    for name in ['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']:
+        ids=sorted(NAMES.index(g) for g in name.split())
+        for i in np.flatnonzero(base[:,ids].sum(1)>1):
+            order=sorted((z[i,j]/s[i,j],j) for j in ids if base[i,j])
+            for _,j in order[1:]:
+                v[i,j]=False
+    n=base.sum(axis=1,keepdims=True)
+    for k,w in zip('ABCD',[base&(n<3),base,v,base]):
+        check(p,sig,k,z,s,base,w)
+        assert not sig[k+'anchor'].any()
+        assert np.all(sig[k+'weight']==(1/np.maximum(n[p.first:],1) if k=='B' else 1))
