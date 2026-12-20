@@ -1,0 +1,3 @@
+{"calls": 0, "code": {"WEEKLY_METHOD.md": "7c5db32a77f7e35c712d2f60e614053e547393f16d38e703a7df819fb54dbdf8", "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7", "weekly_oil.py": "f372afb2fb73c5f6afbc88111c33db7c9fcca4c04b92e0e3252a16190c60065c"}, "event": "START", "trial": "01", "utc": "2026-12-20T12:55:14.477247+00:00", "weeks": 365}
+{"anchor": "2015-01-07", "event": "REQUEST", "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2015/2015_01_07/pdf/highlights.pdf", "utc": "2026-12-20T12:55:14.837723+00:00"}
+{"calls": 0, "event": "STOP", "reason": "HTTP Error 403: Forbidden", "utc": "2026-12-20T12:55:15.123993+00:00"}
