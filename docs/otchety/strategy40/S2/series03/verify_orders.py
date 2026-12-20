@@ -156,3 +156,40 @@ def verify165(p,sig):
         price=p.close[i-1,j,45]
         for k,r in zip('ABCD',[1 if auction<last else 8,8 if first<auction else 2,1 if auction>=price else 8,8]):
             assert sig[k+'anchor'][i-p.first,j]==r
+
+
+def verify166(p,sig):
+    from series02.verify import gaps
+    x,s,n=up(p)
+    g=np.zeros_like(n)
+    g[p.first:]=gaps(p)&(p.close[p.first:,:,1]<p.close[p.first:,:,0])
+    for k,test in zip('ABCD',[n,n&~g,n&~g,g]):
+        check(p,sig,k,x,s,n|g,test)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def legs166(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    answers=[]
+    if key!='D':
+        answers.append(oracle(p,sig,key,legs[0],cfg,funds,(46,49,'morning','past')))
+    if key!='A':
+        available=funds.copy()
+        h=dict(sig)
+        use=sig['Daccept'].copy()
+        if key!='D':
+            for t in legs[0]:
+                i,j=t['day']+1,t['j']
+                if not sig[key+'accept'][i-1,j]:
+                    continue
+                if key=='C' and t['q'] and t['sell']==55:
+                    available[i,j]=min(funds[i,j],funds[i,j]+t['next_net'])
+                else:
+                    use[i,j]=False
+        h[key+'accept']=use
+        answers.append(oracle(p,h,key,legs[-1],cfg,available,(2,10,'target','past')))
+    for row in legs:
+        m=row['q']>0
+        for f in ('buy','sell','o','x','q'):
+            assert np.array_equal(b[f][m],row[f][m])
+    return audit_sum(p,b,cfg,legs,answers)

@@ -338,3 +338,21 @@ def test_opening_news_changes_only_sale():
     assert [t[k].anchor[120,0] for k in 'ABC']==[8,2,1]
     assert np.array_equal(t['C'].signal,r['C'].signal)
     assert execute(p,t['B'],Scenario(delay=1))[0]['sell']==57
+
+
+def test_reuse_strictly_after_sale():
+    from series03.rules166 import rules,trade
+    p=example()
+    p.close[119,0,45]=115.
+    p.close[:120,:,0]=p.close[:120,:,1]
+    p.close[121,0,:2]=[90.,88.]
+    p.open[121,0,1]=90.
+    r=rules(p)
+    b,_=trade(p,r,Scenario())
+    assert b['B']['q'][1]==0 and b['C']['q'][1]>0
+    assert b['C']['sell'][0]==55 and b['C']['buy'][1]==2
+    m=matrices(p,b['C'],Scenario())
+    assert m['net'][1,0]==b['C']['next_net'][0]+b['C']['net'][1]
+    assert b['C']['debit'][1]<b['D']['debit'][1]
+    p.present[121,0,1]=False
+    assert trade(p,r,Scenario())[0]['C']['q'][1]==0

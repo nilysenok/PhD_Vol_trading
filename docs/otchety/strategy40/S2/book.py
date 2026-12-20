@@ -332,9 +332,12 @@ def matrices(p, book, cfg):
     arrays['active']=arrays['q']>0
     if len(carry):
         d,j=carry['day'],carry['j']
-        assert not arrays['active'][d+1,j].any()
+        again=arrays['active'][d+1,j]
+        if again.any():
+            assert getattr(p,'reuse',False)
+            assert np.all(arrays['buy'][d+1,j][again]>carry['sell'][again]-54)
         arrays['net'][d,j]-=carry['next_net']
         arrays['net'][d+1,j]+=carry['next_net']
         arrays['active'][d+1,j]=True
-        arrays['exp'][d+1,j]=carry['debit']/cfg.reserve*carry['next_bars']/p.nbars[d+p.first+1,j]
+        arrays['exp'][d+1,j]+=carry['debit']/cfg.reserve*carry['next_bars']/p.nbars[d+p.first+1,j]
     return arrays
