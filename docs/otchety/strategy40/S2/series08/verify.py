@@ -69,6 +69,9 @@ def audit(p,name,n,output,folder):
     if n>=372:
         from . import verify_hours
         methods=vars(verify_hours)
+    if n>=375:
+        from . import verify_merge
+        methods=vars(verify_merge)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
