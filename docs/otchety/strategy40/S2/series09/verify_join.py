@@ -112,3 +112,54 @@ def verify413(p,sig):
             assert v[k]['simultaneous']==[joint[0],joint[1]/100]
     p.prove_pairs=prove
     return with_timing(p,slot,'A','B')
+
+
+def streams(p):
+    from series05.verify_loss import previous
+    from series07.verify_late import pressure
+    from .verify_prices import usual,basis
+    h=clocks(p)['T']
+    t=assignment(p,standard)
+    def at(grid):
+        values=[np.full(t.shape,np.nan) for _ in range(3)]
+        for hour in range(10,44,3):
+            use=grid==hour
+            low,mid,high,_,last=basis(p,hour)
+            for x,v in zip(values,(mid,last-mid,high-low)):
+                x[use]=v[use]
+        return values
+    w=usual(p)
+    e=p.open[:,:,49]
+    y=p.close[:,:,50]-e
+    src={2:(h,old_hour(p,h)),5:(t,at(t)),6:(51,(e,y,abs(y))),7:(w,at(w))}
+    return src,pressure(p,49,51)&previous(p)
+
+
+def verify415(p,sig):
+    src,late=streams(p)
+    flags={n:reserve(p,src[n][0]>0,4) for n in (2,5,7)}
+    flags[6]=reserve(p,late,4)
+    indices={k:n*flags[n] for k,n in zip('ABCTUVW',[2,5,6,2,5,6,7])}
+    due={k:np.where(v==6,224,62) for k,v in indices.items()}
+    entry=audit_entries(p,sig,src,indices,due)
+    def snapshot(b,cfg):
+        index={k:{(int(a['day']),a['j']):a for a in r} for k,r in b.items()}
+        def weight(k,d,j,prior):
+            if k=='A':
+                return int(not any((d-h,j) in index['V'] and index['V'][d-h,j]['q']>0 for h in range(1,5)))
+            if k=='B':
+                a=index['T'].get((d-1,j))
+                return int(a is not None and a['posted']>0 and not a['q'] and a['status'] in ['no_open','guard'])
+            if k=='C':
+                for h in range(5):
+                    a=index['U'].get((d-h,j))
+                    if a is not None and (h or a['q']):
+                        return 0
+                t=src[5][0][p.first+d,j]
+                y=p.close[p.first+d,j]
+                return int(t>0 and y[50]<min(y[t-9:t-3]))
+            return 1
+        p.check_weight=weight
+    p.snapshot=snapshot
+    p.prove_pairs=lambda b,v,cfg:compare(p,b,v,cfg,sig,dict(A='TWV',B='UWT',C='VWU'))
+    return entry

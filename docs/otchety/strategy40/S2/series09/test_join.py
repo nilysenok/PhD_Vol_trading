@@ -25,3 +25,16 @@ def test413_morning(delay):
     assert run()['A'][0]['status']=='guard'
     p.close[120,1,4]=np.nan
     assert run()['B'][1]['status']=='filter'
+
+
+def test415_rejection():
+    from .rules415 import available
+    history=dict(failed={(3,0)},held={(5,0)},day={(6,0)})
+    assert available('B',4,0,history,False)
+    assert not available('B',3,0,history,True)
+    assert not available('B',5,0,history,False)
+    assert not available('A',5,0,history,True)
+    assert available('A',6,0,history,False)
+    assert available('C',5,0,history,True)
+    assert not available('C',5,0,history,False)
+    assert not available('C',6,0,history,True)
