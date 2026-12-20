@@ -1,0 +1,32 @@
+{
+  "before": 280901,
+  "code": {
+    "../series_844_883/score.py": "384662bee90c90638192153f9c85c3cf3d05567b3842db884fdc2ed00f5c2aef",
+    "../series_844_883/verify.py": "f3ff2bac01f09b2f34816c364cbedc7d76ac2b087bf293f4e5328a16d01c9f3c",
+    "../waves_1134/runner.py": "17ef93d1637c52879fd4cc1f8f453ca3684259f6007e5b0c286741d50c0897eb",
+    "../waves_884/experiment.py": "dba949658f8ad3b0433a2c05354ef27da83dea3fb65401250f11aea89432ace9",
+    "../waves_884/stress.py": "dc536cf3155be187036a00e22e218a720f853a15018a15cf41db597165c7cac2",
+    "BOUND5.md": "d1ba9d3823b09399cafc2db4e6363937b7fdfd919c7be460b4329ec28a472baa",
+    "CARDS4.md": "c3feface34b363bdec7408dd526983262f2bf05c738e10ac93c9ae6c21b484fc",
+    "GATES.md": "4e25bd3752ff5cd402d34397a305ff4875cb72fb64dc92d30f640f447401449e",
+    "METHOD.md": "676199856ba79b0bf903b555a6d24ddfd2fd570284b96e526727af271a3e1cb3",
+    "REVIEW3.md": "4b858a54bb0afd44b5cab1815899b038dc4349c844b4eb4fd2f76ae738f4775a",
+    "SEAL.json": "50a3ed66fa6ae18b121ad84c5baa7cd428556f07b842a976a6af9273e51cf64e",
+    "bank.py": "f57977403aaa88fb2953815ab74e79b66b9f22126e8005e1ddffe6c5423703a7",
+    "bounds5.csv": "9b73571fc1a7af65eeffc036a1ed5c422e7bcb69549925fee1d948c2de7e3650",
+    "card.py": "2e67e91ef7cc4bffa965aa6f64f7bd296cd61370c9fb1c374186aa35ef983bfd",
+    "cards4.csv": "b90c0057277b3698ca5d1ac38c2111d5b37fc4145a3ce90c0c4234eb61eaf582",
+    "ceiling5.csv": "050a57e09750e25fb9528ac265fe28fc49429022fb83df54efb0fb7c3bdcd5c6",
+    "first.py": "2141c4d5fb8a8f01a578026a5d34547b43a03197582b1951a7d18ca3c1c9bf22",
+    "independent.py": "ebb6145de06db9acf10052befe9a02aba608d0593d223c3dc9e538c348334941",
+    "issue.py": "d4c344ecdcba8a1e4b280ab8ec67ef899abbde6c5299056ac580add6974e082e",
+    "mathq.py": "992a2c0192dcdd7b9213a4641b1f9a02a2b5ccf9da7a7f38bf44ca33ce8f764d",
+    "run.py": "9fa13008a681c7cf5ec18813a67c0d49d9238f2cce6fd0634910b79d755e250e",
+    "screen.py": "4fff81c618bb3dea7d25d05937b5239b983dee84cbf320de9d77ce66f90a58ed",
+    "second.py": "f682a694f33d9515f13b66ae752882578cc78e1e66f079f4dc8b610b235b6de5",
+    "verify5.py": "47851edb9ade51ce2486001c5f39d61698175ccde35e60e4623d565f73971aae",
+    "wave5.py": "f313b63c9831b145fc36a71f5a7ebfa5ba6e1f0943d6be2c1819499269e0049c"
+  },
+  "prior": "f9de418e799255c28c39680753ae961d7c29790534a11dcde433c40e8bc1fa7f",
+  "wave": 4
+}
