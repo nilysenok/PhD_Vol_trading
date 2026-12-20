@@ -63,3 +63,11 @@ def test_run_expiry():
     assert np.flatnonzero(masks['A']).tolist()==[7,11]
     assert np.flatnonzero(masks['B']).tolist()==[11]
     assert np.flatnonzero(masks['C']).tolist()==[8,12]
+
+
+def test_mark_after_gap():
+    from series02.rules103 import band
+    x=np.arange(102.)[:,None]
+    x[50]=np.nan
+    t,s=band(x)
+    assert s[50]>0 and s[101]>0 and np.isnan(s[51:101]).all()

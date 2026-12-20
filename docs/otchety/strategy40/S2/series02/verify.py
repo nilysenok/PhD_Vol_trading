@@ -85,3 +85,23 @@ def verify102(p,sig):
     for k,v in masks.items():
         assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
         assert np.array_equal(v[p.first-1:-1],sig[k+'accept'])
+
+
+def verify103(p,sig):
+    anchors=dict(A=p.close[:,:,51],B=np.sort(p.close[:,:,46:52],axis=2)[:,:,2:4].mean(2),
+                 D=p.close[:,:,53])
+    anchors['B'][~np.isfinite(p.close[:,:,46:52]).all(2)]=np.nan
+    low={}
+    val={}
+    ok=np.ones_like(anchors['A'],bool)
+    for k,v in anchors.items():
+        f=np.log(pd.DataFrame(v).div(p.market[:,51,3],axis=0))
+        w=f.shift().rolling(50)
+        ok&=(w.std().to_numpy()>0)&np.isfinite(v)&np.isfinite(f.to_numpy())
+        low[k]=(w.mean()-w.std()*2.5).to_numpy()
+        val[k]=f.to_numpy()
+    masks={k:ok&(v<low[k]) for k,v in val.items()}
+    masks['C']=masks['D']&(low['D']<=val['A'])
+    for k,w in masks.items():
+        for attr in ('signal','accept'):
+            assert np.array_equal(w[p.first-1:-1],sig[k+attr])
