@@ -82,3 +82,148 @@ def verify332(p,sig):
         assert z['retained_delta']==(sum(b['T']['net'])-sum(b['X']['net'])+round(100*z['omitted']))/100
     p.prove_pairs=prove
     return entries
+
+
+def protected_fill(row,key,i,j,k,money,lot,cfg,p):
+    from fractions import Fraction
+    guard=Fraction(str(p.close[i,j,k-cfg.delay-1]))*201/200
+    qty=lot*(money//(guard*lot*Fraction(10000+cfg.bp,10000)))
+    assert (row['posted'],row['guard'])==(qty,float(guard))
+    o=p.open[i,j,k]
+    issue=('sub_lot' if qty==0 else 'no_open' if not np.isfinite(o)
+           else 'guard' if Fraction(str(o))>guard else '')
+    if issue:
+        assert row['status']==issue
+        return None
+    assert row['route']=='market'
+    return o,qty
+
+
+def flow_check(p,x,y,t):
+    def group(z):
+        return {(r['day'],r['j'],r['buy']):r for r in z if r['q']}
+    left,right=group(x),group(y)
+    flow=np.zeros((2,3),np.int64)
+    value=flow.copy()
+    for pos in left.keys()|right.keys():
+        a,b=left.get(pos),right.get(pos)
+        idx=int(pos[0]>=p.split)
+        h=0 if b is None else 2 if a is None else 1
+        flow[idx,h]+=1
+        if h==1:
+            assert (a['sell'],a['x'],a['o'])==(b['sell'],b['x'],b['o'])
+        value[idx,h]+=a['net'] if h==0 else b['net'] if h==2 else a['net']-b['net']
+    assert np.array_equal(flow,t['flow']) and np.array_equal(value/100,t['amount'])
+    def amounts(rows):
+        totals=np.zeros((2,2))
+        for r in rows.values():
+            i=p.first+r['day']
+            a=p.market[i,r['buy'],0]
+            b=p.market[i+r['sell']//54,r['sell']%54,0]
+            if np.isfinite(a+b):
+                totals[int(r['day']>=p.split)]+=[r['net']-r['debit']*(b-a)/a,r['debit']]
+        return totals
+    scaled=[(a/max(1,u)-b/max(1,w))*min(u,w)/100 for (a,u),(b,w) in zip(amounts(left),amounts(right))]
+    assert np.allclose(t['scaled'],scaled,atol=1.e-6,rtol=0)
+
+
+def verify333(p,sig):
+    from series05.verify_loss import hits
+    from series06.verify_pause import original_group
+    from series06.verify_mix import merged
+    from .verify_late import pressure
+    from .verify_retry import historical
+    from check_signals import robust
+    z,s,m=hits(p)
+    strong=original_group(p,m)
+    evening=pressure(p,49,51)
+    code=dict(A=merged(p,strong,evening),B=m.astype(int),C=m.astype(int),T=m.astype(int),
+              U=2*reserve(p,evening,4))
+    for i,j in zip(*np.where(m&~strong)):
+        if evening[i+2,j]:
+            assert not code['C'][i+2,j]
+            code['C'][i+2,j]=3
+    y=p.close[:,:,50]
+    r=np.log(y/np.roll(y,1,axis=0))
+    r[0]=np.nan
+    w=robust(r)
+    slots={}
+    for k,index in code.items():
+        yes=index>0
+        for label,a in [('origin',index),('signal',yes),('accept',yes),('entry',np.where(index>=2,51,2))]:
+            assert np.array_equal(sig[k+label],a[p.first:])
+        slots[k]=sig[k+'entry']
+        for field,a,b in zip(('reference','shock','scale'),(p.close[:,:,45],z,s),(y,r,w)):
+            val=np.where(yes,np.where(index==1,np.roll(a,1,axis=0),b),np.nan)
+            assert np.allclose(sig[k+field],val[p.first:],atol=1.e-12,rtol=0,equal_nan=True)
+        assert np.isposinf(sig[k+'target']).all() and (sig[k+'weight']==1).all()
+        due=np.where((index==1)&~strong,62,np.where(index==3,116,224))
+        assert np.array_equal(sig[k+'anchor'],due[p.first:])
+        last=np.where(yes,np.arange(len(index))[:,None]-p.first+4-2*(index==3),-1)
+        assert np.array_equal(sig[k+'release'],last[p.first:])
+    enabled={}
+    def snapshot(b,cfg):
+        p.primary={(x['day'],x['j']):x for x in b['T']}
+    p.snapshot=snapshot
+    def reassign(k,b,cfg,funds,sig):
+        entry=slots[k].copy()
+        anchor=sig[k+'anchor'].copy()
+        reduced=set()
+        actual={}
+        end={}
+        for x in b:
+            d,j=int(x['day']),x['j']
+            i=p.first+d
+            origin=code[k][i,j]
+            episode=d-2 if origin==3 else d
+            assert (x['origin'],x['episode'],x['release'])==(origin,episode,episode+4)
+            assert x['sell']<0 or d+int(x['sell'])//54<=x['release']
+            ok=True
+            if origin==3:
+                initial=actual[episode,j]
+                assert end[j]==episode+4 and initial['origin']==1
+                ok=initial['q']>0 and episode+int(initial['sell'])//54<d
+            else:
+                assert d>end.get(j,-1)
+                end[j]=d+4
+            enabled[k,d,j]=int(ok)
+            actual[d,j]=x
+            fields=('primary','frozen','first_posted','first_guard','expired','reason','retry')
+            if k=='B':
+                a=p.primary[d,j]
+                again=a['status']=='guard' and a['posted']>0 and evening[i,j]
+                target=(2+cfg.delay,a['limit'],a['posted'],a['guard'],3+cfg.delay if a['posted'] else 0,
+                        a['status'],51+cfg.delay if again else 0)
+                assert tuple(x[f] for f in fields)==target and x['limit']<=x['frozen']
+                if again:
+                    assert not a['q'] and x['retry']>x['expired']>0
+                    entry[d,j],anchor[d,j]=51,224
+                    reduced.add((i,j))
+                else:
+                    for field in ('q','buy','sell','net','status','guard','posted','debit'):
+                        assert x[field]==a[field]
+            else:
+                assert not any(x[f] for f in fields)
+            if x['status'] in ('filter','no_budget'):
+                assert not x['posted'] and not x['guard']
+        p.verify_ceiling=lambda k,i,j,cfg,v:min(v,historical(p,i,j,2+cfg.delay,cfg)) if (i,j) in reduced else v
+        update=dict(sig)
+        update[k+'entry'],update[k+'anchor']=entry,anchor
+        return update,entry
+    p.reschedule=reassign
+    p.check_weight=lambda k,d,j,prior:enabled[k,d,j]
+    p.submitted=lambda *args:protected_fill(*args,p)
+    def prove(b,v,cfg):
+        for k in 'ABC':
+            x=b[k]
+            t=v[k]
+            dates=np.zeros((2,2),np.int64)
+            for a in x:
+                if a['q'] and a['buy']>=51:
+                    dates[int(a['day']>=p.split)]+=[1,a['net']]
+            assert np.array_equal(dates[:,0],t['late_count']) and np.array_equal(dates[:,1]/100,t['late_net'])
+            assert (t['again'],t['first_guard'])==((x['retry']>0).sum(),(x['reason']=='guard').sum())
+            flow_check(p,x,b['T'],t['morning'])
+            flow_check(p,x,b['U'],t['evening'])
+    p.prove_pairs=prove
+    return slots

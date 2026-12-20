@@ -43,3 +43,41 @@ def test_shock_at_last_evening_cannot_extend_reserve_or_change_first_quantity(de
     assert run()['C'][0]['sell']==224
     with pytest.raises(AssertionError):
         run(46)
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_evening_only_after_expired_guard_or_realized_morning_sale(delay):
+    from .rules333 import setup,GROUPS
+    from .at_open import mixed
+    p,m=example()
+    y=p.close[:,:,45]
+    r=order(p,y,y,m,224,2)
+    s=np.zeros_like(m)
+    e=m.copy()
+    e[122,0]=True
+    def run():
+        p.med={}
+        return mixed(p,setup(p,r,s,e),Scenario(delay=delay),GROUPS)
+    b=run()
+    assert b['B'][0]['q'] and not b['B'][0]['retry']
+    assert b['C'][0]['sell']==62 and b['C'][1]['sell']==116 and b['C'][1]['episode']==0
+    assert b['C'][1]['release']==4 and b['C'][1]['buy']==51+delay
+    p.open[120,0,2+delay]=101.
+    c=run()
+    assert c['B'][0]['reason']=='guard' and c['B'][0]['buy']==51+delay and c['B'][0]['q']
+    assert c['B'][0]['expired']==3+delay and c['B'][0]['sell']==224
+    assert not c['C'][1]['q'] and not c['C'][1]['effective']
+    p.volume[120,0,51+delay]=2.
+    p.open[120,0,51+delay]=102.
+    d=run()
+    assert d['B'][0]['status']=='guard'
+    for field in ('primary','frozen','first_posted','first_guard','posted','limit'):
+        assert d['B'][0][field]==c['B'][0][field]
+    p.open[120,0,2+delay]=np.nan
+    p.present[120,0,2+delay]=False
+    a=run()
+    assert not a['B'][0]['retry'] and a['B'][0]['status']=='no_open'
+    assert a['A'][0]['buy']==51+delay
+    s[120,0]=True
+    f=run()
+    assert f['A'][0]['buy']==2+delay and len(f['C'])==1

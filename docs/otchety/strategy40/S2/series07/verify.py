@@ -76,6 +76,8 @@ def audit(p,name,n,output,folder):
         report=result['scenarios'][sc]
         with np.load(loc/(sc+'.npz')) as file:
             books=dict(file)
+        if hasattr(p,'snapshot'):
+            p.snapshot(books,cfg)
         if getattr(p,'training',False):
             p.history=books['D']
         wallets={k:settled(b,cfg,len(p.days)) for k,b in books.items()}

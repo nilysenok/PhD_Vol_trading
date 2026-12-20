@@ -105,6 +105,8 @@ def mixed(p,rules,cfg,groups):
                     past=books[k][books[k]['day']<d]
                 p.prepare(p,k,row,cfg,past)
             fill(p,row,rule,cfg,money,turn,weights,k)
+            if hasattr(p,'secondary'):
+                slot=p.secondary(p,k,row,rule,cfg,money,weights)
             if hasattr(p,'carry_order') and p.carry_order(k,row):
                 assert row['q']==0 and row['sell']==-1 and row['posted']>0
                 slot+=1
