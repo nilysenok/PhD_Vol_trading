@@ -177,3 +177,13 @@ def test_peers_exclusion():
     x[0,j]=100
     a,b=peers(x)
     assert a[0,j]==b[0,j]==0 and b[0,NAMES.index('VTBR')]==100
+
+
+def test_gap_prior_state():
+    from series02.rules114 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(114).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    r=rules(p)
+    assert r['A'].accept[120,0] and not r['B'].accept[120,0]
+    assert not r['C'].accept[120,0]

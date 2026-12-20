@@ -331,3 +331,24 @@ def verify113(p,sig):
     for k,v in zip('ABCD',vals):
         for attr in ('signal','accept'):
             assert np.array_equal((ok&(v < -2*robust(v)))[p.first:],sig[k+attr])
+
+
+def gaps(p):
+    g=np.log(p.close[1:,:,0]/p.close[:-1,:,51])
+    s=robust(g)
+    return ((s>0)&(g < -2*s))[p.first-1:]
+
+
+def verify114(p,sig):
+    raw=history(p)['D']
+    g=raw[p.first-1:-1]&gaps(p)
+    i=pd.Series(p.market[:,51,3])
+    x=pd.DataFrame(p.close[:,:,51])
+    l=np.log(x.div(i,axis=0))
+    h=l.shift().rolling(50)
+    r=np.log(x/x.shift()).to_numpy()
+    a=r-np.log(i/i.shift()).to_numpy()[:,None]
+    for k,t in zip('ABCD',[(l<h.mean()-h.std()).to_numpy(),(l>h.mean()+h.std()).to_numpy(),
+                           (abs(r)<=robust(r))&(abs(a)<=robust(a)),raw]):
+        assert np.array_equal(g,sig[k+'signal'])
+        assert np.array_equal(g&t[p.first-1:-1],sig[k+'accept'])

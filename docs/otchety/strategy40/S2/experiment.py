@@ -89,7 +89,7 @@ def calculate(p, module, dest, number):
             summary[scenario]['risk']=module.risk(p,books)
         if number==86:
             summary[scenario]['calendar']=module.calendar(p,arrays)
-        if number in (84,85):
+        if number in (84,85,114):
             summary[scenario]['matched']=module.matched(p,rules['D'],books)
         if number==83:
             summary[scenario]['shared']=module.shared(p,arrays,cfg)
