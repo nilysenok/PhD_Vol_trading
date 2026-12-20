@@ -140,7 +140,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
     for row in b:
         d, j = int(row['day']), int(row['j'])
         i, k = d+p.first, entry+cfg.delay
-        if mode=='scatter':
+        if mode in ('scatter','hybrid'):
             k+=int(sig[key+'anchor'][d,j])
         from check_later import route
         if not sig[key+'accept'][d, j]:
@@ -174,6 +174,8 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
         if stop:
             requested=getattr(p,mode)[i,j]
             carry=not requested
+        if mode=='hybrid':
+            carry=p.hold[i,j]
         if mode in ('earlier','liquid'):
             carry=True
         if carry:
@@ -322,6 +324,8 @@ def audit(name, output, folder=HERE, extra=None):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
+        if result['number']==137:
+            extra.compare137(p,books)
         if result['number']==130:
             for k in 'BC':
                 for field in ('day','j','q','debit','buy','o'):

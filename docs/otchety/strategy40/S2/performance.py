@@ -192,6 +192,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(main['extra'][left]['count'])>=10
         if number==125 and left in 'BC':
             t['powered'] &= min(main['extra'][left]['count'])>=10
+        if number==137 and left=='C':
+            t['powered'] &= min(main['extra']['C_A']['different'])>=10
         if number==117:
             t['powered'] &= min(main['extra'][left])>=10
         if number==115 and left=='C':
@@ -334,6 +336,11 @@ def judge(out, pairs, number):
             t['checks']['fill'] = m['fill_requested'] >= .5
         t['goals'] = [m['sharpe'] >= 1.98, m['annual_pct'] >= 4.4,
                       m['drawdown_pct'] <= 4.8, m['positive_pct'] >= 58.8]
+        if number==137:
+            t['checks']['goals']=all(t['goals'])
+            t['checks']['joint']=out['joint']['arms'][left]['net']>0
+            if left=='C':
+                t['checks']['single']=min(main['extra']['C_A']['halves'])>0
         if number==97:
             t['checks']['goals']=all(t['goals'])
             if left=='C':

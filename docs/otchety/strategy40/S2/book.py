@@ -147,7 +147,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
     slot = buy = rule.entry + cfg.delay
     assert 1 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
-    if rule.exit=='scatter':
+    if rule.exit in ('scatter','hybrid'):
         med=np.where(rule.anchor==1,cap(p,buy+1,cfg.upper),med)
     if rule.budget=='fixed':
         med=np.minimum(med,10000000/cfg.participation)
@@ -173,7 +173,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
     ledger['sell'] = -1
     for r, day, j in zip(ledger, days, js):
         i = day + p.first
-        buy = slot+int(rule.exit=='scatter' and rule.anchor[i,j]==1)
+        buy = slot+int(rule.exit in ('scatter','hybrid') and rule.anchor[i,j]==1)
         r['buy']=buy
         if not rule.accept[i, j]:
             r['status'] = 'filter'
@@ -213,6 +213,8 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         if stop:
             wanted=getattr(p,rule.exit)[i,j]
             overnight=wanted==0
+        if rule.exit=='hybrid':
+            overnight=p.hold[i,j]
         if rule.exit in ('earlier','liquid'):
             overnight=True
         if overnight:

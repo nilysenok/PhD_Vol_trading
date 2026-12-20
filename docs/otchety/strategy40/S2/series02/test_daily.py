@@ -432,3 +432,15 @@ def test_capacity_split():
     b,v=trade(p,rules(p),Scenario())
     assert b['A']['q'][0]==0 and b['D']['q'][0]>0
     assert v['C'][1]['buy'][0]==2 and v['C'][2]['buy'][0]==3
+
+
+def test_two_clock_lock():
+    from series02.rules137 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(137).uniform(99,101,(122,17))
+    p.close[120:,0,0]=50
+    p.close[120:,0,1]=45
+    r=rules(p)
+    assert r['A'].signal[120,0] and r['B'].signal[121,0]
+    assert r['C'].signal[120,0] and not r['C'].signal[121,0]
+    assert not r['C'].anchor[120,0]
