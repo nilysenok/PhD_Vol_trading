@@ -96,3 +96,8 @@ def verify375(p,sig):
                 assert [first/100,(sum(r['net'])-sum(b[key]['net'])-first)/100]==t['money']
     p.prove_pairs=prove
     return slots
+
+
+def verify376(p,sig):
+    from .verify_join import verify376
+    return verify376(p,sig)
