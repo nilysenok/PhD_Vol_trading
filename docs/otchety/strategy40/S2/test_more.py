@@ -145,4 +145,8 @@ def test_partial_and_net():
     r=rules(p)
     rows=[execute(p,r[k],Scenario())[0] for k in 'ABC']
     assert rows[1]['partial']==rows[1]['q']//20*10>0
+    p.volume[120,0,7]=10
+    p.volume[120,0,19]=1e8
+    assert execute(p,r['B'],Scenario())[0]['over_out']
+    assert not execute(p,r['C'],Scenario())[0]['over_out']
     assert rows[2]['saved']>0 and rows[2]['partial']==0 and rows[2]['net']==rows[0]['net']

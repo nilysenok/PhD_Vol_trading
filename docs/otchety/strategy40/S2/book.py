@@ -223,14 +223,14 @@ def execute(p, rule, cfg, ceiling=None):
         r['status'], r['sell'], r['q'], r['o'], r['x'] = why, sell, q, opening, closing
         r['net'], r['fee'], r['debit'], r['credit'] = net, fee1 + fee2, debit, credit
         r['gross'] = side*cents(D(q) * (D(str(closing)) - D(str(opening))))
-        if split:
-            r['over_out'] |= split*100 > p.volume[i,j,early]*cfg.participation
         r['bars'] = p.present[i, j, buy:sell].sum()
         if split:
             r['gross']=cents(D(split)*(D(str(middle))-D(str(opening)))+
                              D(q-split)*(D(str(closing))-D(str(opening))))
         r['over_in'] = q * 100 > p.volume[i, j, buy] * cfg.participation
         r['over_out'] = (q-split) * 100 > p.volume[i+int(overnight), j, sell] * cfg.participation
+        if split:
+            r['over_out'] |= split*100 > p.volume[i,j,early]*cfg.participation
         if overnight:
             r['sell']=54+sell
             r['mark']=p.close[i,j,p.present[i,j]][-1]
