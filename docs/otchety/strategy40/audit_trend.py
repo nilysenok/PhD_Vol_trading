@@ -141,6 +141,31 @@ def similarity(key, universe):
     return scores
 
 
+def nearest(key,universe,pairs,reference,emit):
+    """Keep the original order at a machine-precision tie, checking both calculations."""
+    near = max(pairs,key=lambda a:a[2])
+    if near[0]==reference[0]:
+        return near
+    valid,_,net = universe[key]
+    need(valid.all(),'partial candidate')
+    matches = []
+    for label,overlap,rho in pairs:
+        subset,_,other = universe[label]
+        x,y = pd.Series(net[subset]),pd.Series(other)
+        reported = float(x.corr(y)) if x.std() and y.std() else -1.
+        need(abs(reported-rho)<=2e-12,(key,label,'independent correlation'))
+        matches.append((label,overlap,reported))
+    restored = max(matches,key=lambda a:a[2])
+    chosen, = [v for v in pairs if v[0]==reference[0]]
+    emit('NEAREST',key=key,independent=near,original=reference,reconstructed=restored,
+         gap=near[2]-chosen[2],compared=len(matches))
+    need(list(restored)==list(reference) and near[2]-chosen[2]<=2e-15,
+         (key,near,restored,reference))
+    need([v[0] for v in matches if min(v[1:])>=.99]==
+         [v[0] for v in pairs if min(v[1:])>=.99],'different U6 decisions')
+    return chosen
+
+
 def source_folder(n):
     need(n>=70, 'round before the new S3 plans')
     number = 1+(n-70)//40
@@ -176,6 +201,73 @@ def saved(n):
     return folder, json.loads(raw)['candidates'], files, repeats, log[1]
 
 
+def matrices_for(data,scenario,length):
+    matrices = [data[scenario+'_'+k][-length:] for k in ('P','G','C')]
+    need(all(a.shape==(length,17) and np.isfinite(a).all() for a in matrices),'matrix')
+    return matrices
+
+
+def relative(candidate,control,dates,values):
+    """Rebuild control differences, including zero-return months and changed exposure."""
+    scenarios = ('main','entry','exit','both')
+    errors = []
+    def equal(x,y):
+        error = abs(float(x)-y)
+        need(math.isfinite(error) and error<=1e-10,(x,y))
+        errors.append(error)
+    year = dates.year.to_numpy()
+    months = (year-2015)*12+dates.month.to_numpy()-1
+    windows = dict(full=np.ones(len(dates),bool),h1=year<2019,h2=year>=2019)
+    contrasts = {}
+    for s in scenarios:
+        p,g,c = candidate[s]
+        rp,rg,rc = control[s]
+        for fees in ((1,2) if s in ('main','both') else (1,)):
+            name = s if fees==1 else s+'_double_fee'
+            delta = ((g-fees*c)-(rg-fees*rc)).sum(axis=1)
+            contrasts[name] = {}
+            for h,mask in windows.items():
+                effect = math.fsum(delta[mask])*100/17
+                equal(effect,values['trading_delta_pp'][name][h])
+                contrasts[name][h] = effect
+    p,g,c = candidate['main']
+    rp,rg,rc = control['main']
+    net,ref = g-c,rg-rc
+    diff = net-ref
+    changed = np.maximum.reduce([abs(p-rp),abs(diff),abs(c-rc)])>1e-12
+    equal(changed.sum(),values['changed_cells'])
+    result = {}
+    for h,begin,end in [('h1',0,48),('h2',48,84)]:
+        selection = windows[h]
+        overlap = values['coverage'][h]
+        affected = set(months[selection & changed.any(axis=1)])
+        equal(len(affected),overlap['months'])
+        equal(changed[selection].any(axis=0).sum(),overlap['stocks'])
+        need(len(overlap['series'])==end-begin and
+             overlap['affected']==[i in affected for i in range(begin,end)],'calendar coverage')
+        for i,amount in enumerate(overlap['series'],begin):
+            equal(diff[months==i].sum()*100/17,amount)
+        exposure = values['equal_exposure'][h]
+        a,b = (x[selection].sum()/17 for x in (p,rp))
+        equal(a,exposure['candidate'])
+        equal(b,exposure['control'])
+        adjusted = None
+        if min(a,b)>0:
+            adjusted = float((net[selection].sum()/a-ref[selection].sum()/b)*min(a,b)*100/17)
+            equal(adjusted,exposure['delta_pp'])
+        else:
+            need(exposure['delta_pp'] is None,'empty control')
+        result[h] = dict(months=len(affected),stocks=overlap['stocks'],adjusted=adjusted,
+                         **{s:parts[h] for s,parts in contrasts.items()})
+    for y in range(2015,2022):
+        equal(diff[year!=y].sum()*100/17,values['omit_year_pp'][str(y)])
+    names = 'AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR'.split()
+    need(set(names)==set(values['omit_ticker_pp']),'ticker list')
+    for i,k in enumerate(names):
+        equal((diff.sum()-diff[:,i].sum())*100/17,values['omit_ticker_pp'][k])
+    return dict(result,checks=len(errors),error=max(errors))
+
+
 def audit(stop, emit):
     dates, rate, universe = inputs()
     windows = {'full': np.ones(len(dates), bool), 'h1': dates.year<2019, 'h2': dates.year>=2019}
@@ -186,15 +278,19 @@ def audit(stop, emit):
             trials = past(panel['past'])
         repeats += extra
         scores = {}
+        controls = {}
+        for name in ('K0','K1'):
+            with np.load(BytesIO(signed(folder/(name+'.npz'),hashes[name])), allow_pickle=False) as data:
+                controls[name] = {s:matrices_for(data,s,len(dates)) for s in ('main','entry','exit','both')}
         for tag in 'ABC':
             r = records[tag]
             trials.append(r['metrics']['close']['full']['sharpe'])
             key = str(n)+tag
             buf = signed(folder/(tag+'.npz'), hashes[tag])
             with np.load(BytesIO(buf), allow_pickle=False) as data:
+                scenarios = {}
                 for s in ('main', 'entry', 'exit', 'both'):
-                    matrices = [data[s+'_'+k][-len(dates):] for k in ('P', 'G', 'C')]
-                    need(all(a.shape == (len(dates),17) and np.isfinite(a).all() for a in matrices), key)
+                    matrices = scenarios[s] = matrices_for(data,s,len(dates))
                     p, g, c = matrices
                     observed = data[s+'_M'][-len(dates):]
                     net = (g-c).sum(axis=1)/17
@@ -210,6 +306,9 @@ def audit(stop, emit):
                         if s == 'main' and part == 'full':
                             scores[key] = sr, ex
                             universe[key] = mask, expo>0, net
+                for name,control in controls.items():
+                    summary = relative(scenarios,control,dates,r['controls'][name])
+                    emit('CONTROL',key=key,control=name,**summary)
         for key, (sr, ex) in scores.items():
             r = records[key[-1]]
             need(len(trials) == r['n_sharpes'], 'history size')
@@ -222,9 +321,9 @@ def audit(stop, emit):
                 need(set(expected) == set(r[field]), field)
                 err = max(err, max(abs(value-r[field][k]) for k,value in expected.items()))
             pairs = similarity(key, universe)
-            near = max(pairs, key=lambda a:a[2])
             blocked = [a for a in pairs if min(a[1:])>=.99]
             ref = r['u6']
+            near = nearest(key,universe,pairs,ref['near'],emit)
             need(len(pairs) == ref['count'] and len(blocked) == len(ref['blocked']), key)
             for x,y in zip([near]+blocked,[ref['near']]+ref['blocked']):
                 need(x[0] == y[0], key)

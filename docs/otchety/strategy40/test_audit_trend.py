@@ -37,6 +37,25 @@ def test_carry_and_excess():
         portfolio(ex, np.array([1.,1.1,0.]), dates, pd.Series(.01,index=dates))
 
 
+def test_nearest_tie_is_checked_against_the_stored_arithmetic():
+    from audit_trend import nearest
+    valid = np.ones(4,bool)
+    series = np.array([-.07,.03,.01,.02])
+    universe = {k:(valid,valid,series.copy()) for k in ('A','B','C')}
+    rho = pd.Series(series).corr(pd.Series(series))
+    pairs = [('B',1.,rho),('C',1.,np.nextafter(rho,2.))]
+    events = []
+    def emit(event,**fields):
+        events.append((event,fields))
+    assert nearest('A',universe,pairs,list(pairs[0]),emit)==pairs[0]
+    assert events[0][0]=='NEAREST' and events[0][1]['compared']==2
+    for bad in ([('B',1.,rho-1e-13),pairs[1]],[('B',1.,.98),pairs[1]]):
+        with pytest.raises(ValueError):
+            nearest('A',universe,bad,list(pairs[0]),emit)
+    with pytest.raises(ValueError):
+        nearest('A',universe,pairs,['B',1.,rho-1e-15],emit)
+
+
 def test_similarity_missing_dates():
     mask = np.array([True,False,True,True])
     one = np.ones(4, bool)
