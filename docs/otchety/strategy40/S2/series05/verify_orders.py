@@ -243,3 +243,9 @@ def verify248(p,sig):
         return k=='A' and end<min(o,earlier) or k=='B' and earlier>o and p.market[i,44,3]>p.market[i,50,3]
     p.attempted=attempted
     return plain(p,sig)
+
+
+def verify249(p,sig):
+    from .verify_trim249 import replay
+    p.special_replay=replay
+    return plain(p,sig)
