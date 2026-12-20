@@ -37,3 +37,12 @@ def test_first_assigned_slot_survives_absence_refusal_and_later_candidate():
     r.signal[124,0]=r.accept[124,0]=True
     with __import__('pytest').raises(AssertionError):
         mixed(p,{'D':r},Scenario(delay=1),[('D',)])
+
+
+def test_pooled_half_hours_exclude_all_prices_from_the_decision_day():
+    from .rules268 import pooled
+    z=np.arange(13*12,dtype=float).reshape(13,1,12)
+    m,s=pooled(z)
+    assert np.isnan(s[4,0,0]) and m[5,0,0]==29.5 and m[10,0,0]==89.5
+    z[10]=0
+    assert pooled(z)[0][10,0,0]==m[10,0,0] and pooled(z)[0][11,0,0]!=m[11,0,0]

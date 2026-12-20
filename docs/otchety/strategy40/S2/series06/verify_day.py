@@ -28,7 +28,7 @@ def ordinary(p,sig,generate,horizon=4):
             assigned[hit]=slot+3
             o[hit]=p.open[:,:,slot][hit]
             r[hit]=y[hit]
-            z[hit]=s[hit]
+            z[hit]=(s[key] if isinstance(s,dict) else s)[hit]
     for k,(assigned,o,r,z) in selected.items():
         active=reserve(p,assigned>0,horizon)
         for label in ('signal','accept'):
@@ -93,4 +93,26 @@ def verify267(p,sig):
                 high=p.high[i-1,j,1:53]
                 c[i,j]=np.isfinite(high).all() and any(path[1:start]>high.max())
             yield start,y,scale,(a,b,c,hit)
+    return ordinary(p,sig,rows())
+
+
+def verify268(p,sig):
+    from series05.verify_loss import previous
+    fast=previous(p)
+    clocks={}
+    for t in range(1,41,3):
+        price=p.close[:,:,t:t+3]
+        clocks[t]=np.where(np.isfinite(price).all(2),np.log(price[:,:,2]/p.open[:,:,t]),np.nan)
+    pooled=np.stack([clocks[t] for t in range(7,41,3)],1).reshape(-1,fast.shape[1])
+    m=old_median(pooled)[::12]
+    s=robust(pooled)[::12]
+    def rows():
+        for t in range(7,41,3):
+            y=clocks[t]
+            sigma=robust(y)
+            other=clocks[t-6]+clocks[t-3]
+            all_ok=fast&(sigma>0)&(s>0)&np.isfinite(other)&(y<0)
+            a=all_ok&(y<old_median(y)-3*sigma)
+            b=all_ok&(2*y<other-6*s)
+            yield t,y,dict(A=sigma,B=s,C=sigma,D=s),(a,b,a&b,all_ok&(y<m-3*s))
     return ordinary(p,sig,rows())
