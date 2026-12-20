@@ -1,4 +1,4 @@
-"""Check S6-01 and S6-02 bookkeeping without decoding any financial tables."""
+"""Check S6-01 through S6-03 bookkeeping without decoding any financial tables."""
 import csv
 import json
 from pathlib import Path
@@ -11,11 +11,14 @@ from audit_s601 import ARMS, digest
 ROLES = ('author','independent')
 ORDER = ['S6-01:'+k for k in ARMS]
 SECOND = ['S6-02:'+k for k in 'CTRL REF ALL N MA A TT BT TZ BZ RC C'.split()]
+THIRD = ['S6-03:'+k for k in 'CTRL REF ALL IN BOUNCE EARLY A UPPER B BASE EQ C'.split()]
+WAVES = {'S601':('S6-01:v2',ORDER,275), 'S602':('S6-02:v1',SECOND,307),
+         'S603':('S6-03:v1',THIRD,307)}
 
 
 def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
-    demand(wave in ('S601','S602'),'unknown wave')
-    version,order,files = ('S6-01:v2',ORDER,275) if wave=='S601' else ('S6-02:v1',SECOND,307)
+    demand(wave in WAVES,'unknown wave')
+    version,order,files = WAVES[wave]
     count = len(order)
     demand(folder.parent==BASE and role in ROLES and grant['role']==role,'location')
     demand(kind in ('cash','positive','R') and grant['synthetic'] is (kind!='R'),'domain')
@@ -35,7 +38,7 @@ def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
     demand(0<p['charged']<=(2**31 if kind=='R' else 2**28),'charge')
     demand(len(inv)==files and not any(x.is_symlink() for x in paths)
            and set(inv)=={x.relative_to(root).as_posix() for x in paths if x.is_file()},'inventory')
-    if wave=='S602':
+    if wave in ('S602','S603'):
         demand(sum(k.endswith('.parquet') for k in inv)==270,'Parquet count')
     for key,h in inv.items():
         demand(re.fullmatch('[a-f0-9]{64}',h),'file hash')
