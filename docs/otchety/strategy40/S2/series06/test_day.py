@@ -83,3 +83,13 @@ def test_afternoon_queue_requires_completed_strict_loss_before_entry():
     assert queue(v,31)==34
     v[45]=1.
     assert queue(v,40)==0
+
+
+def test_activity_distinguishes_spike_tie_and_missing_reference():
+    from .rules272 import activity
+    v=np.array([[[[1.,2.,3.],[2.,2.,1.],[4.,4.,5.]]]])
+    m=np.full((1,1,3),7.)
+    assert [a.item() for a in activity(v,m)]==[False,True,True]
+    v[0,0,2]=[6.,6.,6.]
+    m[0,0,1]=np.nan
+    assert [a.item() for a in activity(v,m)]==[True,False,False]

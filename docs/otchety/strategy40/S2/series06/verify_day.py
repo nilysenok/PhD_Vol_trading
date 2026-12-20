@@ -219,3 +219,56 @@ def verify271(p,sig):
         entries[k]=(later if k=='C' else slot)[p.first:]
     install_proof(p)
     return entries
+
+
+def filtered(p,sig,generate):
+    data=dict(sig)
+    keep={k:np.zeros(p.close.shape[:2],bool) for k in 'ABC'}
+    def rows():
+        chosen=np.zeros_like(keep['A'])
+        for t,y,scale,masks in generate:
+            d=masks[-1]
+            for k,filter_ in zip('ABC',masks):
+                keep[k]|=filter_&d&~chosen
+            chosen|=d
+            yield t,y,scale,[d]*4
+    for k in keep:
+        data[k+'accept']=sig[k+'signal']
+    result=ordinary(p,data,rows())
+    for k,b in keep.items():
+        assert np.array_equal(b[p.first:]&sig[k+'signal'],sig[k+'accept'])
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        a,b=[0,0],[0,0]
+        n=0
+        for r in book[book['q']>0]:
+            d,j=int(r['day']),int(r['j'])
+            h,t=divmod(int(r['sell']),54)
+            f=d+p.first
+            if int(r['q'])*100<=p.scenario.participation*p.volume[f,j,int(r['buy'])]:
+                a[int(d>=p.split)]+=int(r['net'])
+                if int(r['q'])*100<=p.scenario.participation*p.volume[f+h,j,t]:
+                    b[int(d>=p.split)]+=int(r['net'])
+                    n+=1
+        assert report['clear']==[v/100 for v in a]
+        assert report['both_clear']==[v/100 for v in b] and n==report['unloaded']
+    p.proof=proof
+    return result
+
+
+def verify272(p,sig):
+    def generate():
+        w={}
+        m={}
+        for h in range(1,41,3):
+            w[h]=(p.low[:,:,h:h+3]*p.volume[:,:,h:h+3]).sum(2)
+            m[h]=old_median(w[h])
+        for h,y,s,cases in clock_rows(p):
+            d=cases[0]
+            a=w[h]>m[h]*2
+            b=np.logical_and.reduce([(w[t]<m[t])&(w[h]>2*w[t]) for t in (h-6,h-3)])
+            v=p.low[:,:,h:h+3]*p.volume[:,:,h:h+3]
+            c=(v[:,:,2]>v[:,:,1])&(v[:,:,2]>v[:,:,0])
+            yield h,y,s['A'],(a,b,c,d)
+    return filtered(p,sig,generate())
