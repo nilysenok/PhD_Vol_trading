@@ -16,7 +16,8 @@ def certify(r,w,z,u):
     def objective(x):
         d=log-x[0]*z-2*x[1]*u
         val=np.expm1(d)
-        return w@(val-d),np.array([-(w*val)@z,-2*(w*val)@u])
+        require(np.isfinite(val).all() and np.isfinite(d).all(),'FINITE')
+        return np.sum(w*(val-d)),np.array([-np.sum(w*val*z),-2*np.sum(w*val*u)])
     result=minimize(objective,[.5,.5],method='L-BFGS-B',jac=True,bounds=[(0.,1.)]*2,
                     options=dict(ftol=1e-15,gtol=1e-13,maxiter=180))
     x=np.clip(result.x,0,1)
