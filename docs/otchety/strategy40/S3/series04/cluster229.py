@@ -23,6 +23,11 @@ def stats():
             shared.append(name)
     print('H net equal months',np.cumprod(active,axis=1).sum(0),*shared)
     group=np.stack(vectors)
+    signs = [group[:,m&(time!=np.datetime64(month))].sum((1,2))>0
+             for m,month in zip(halves,['2016-10','2021-09'])]
+    labels = picks.index[signs[0]&signs[1]]
+    assert set(labels)=={'197A','197C','226A'}
+    print('both positive without common months',*labels)
     for m in halves:
         months = np.unique(time[m])
         month=np.stack([group[:,time==t].sum((1,2)) for t in months],axis=1)
