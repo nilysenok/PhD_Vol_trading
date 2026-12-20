@@ -1,0 +1,44 @@
+import numpy as np
+import pytest
+from series07.at_open import mixed
+from book import matrices
+from .test_prices import shock,Scenario
+from .rules408 import rules,GROUPS
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test408_sale(delay):
+    p=shock()
+    cfg=Scenario(delay=delay)
+    k=10+delay
+    f=51+delay
+    p.volume[100:120,0,k+3]=1.e9
+    p.present[100,0,f]=False
+    p.open[100,0,f]=np.nan
+    p.close[120,0,49]=100.
+    p.lot[120,0]=100
+    def run():
+        p.nbars=p.present.sum(2)
+        return mixed(p,rules(p),cfg,GROUPS)
+    b=run()
+    a=b['C'][0]
+    assert b['A'][0]['sell']==k+3 and b['B'][0]['sell']==f-1
+    assert a['trim_sell']==f-1 and a['trim_q']==a['q']//200*100>0
+    assert a['trim_bars']==f-1-k and a['bars']==f-k
+    assert not a['future_net'].any() and a['fee']==a['fee_buy']+a['trim_fee']+a['fee_final']
+    p.present[120,0,f:53]=False
+    p.open[120,0,f:53]=p.close[120,0,f:53]=np.nan
+    c=run()['C']
+    a=c[0]
+    assert a['early_miss'] and a['trim_q'] and a['sell']==62
+    m=matrices(p,c,cfg)
+    ratio=a['trim_q']/a['q']
+    assert np.isclose(m['exp'][0,0],(a['bars']-ratio*(a['bars']-a['trim_bars']))*
+                      a['debit']/cfg.reserve/p.nbars[120,0])
+    assert np.isclose(m['exp'][1,0],8*(1-ratio)*a['debit']/cfg.reserve/54)
+    p.present[120,0,f-1]=False
+    p.open[120,0,f-1]=p.close[120,0,f-1]=np.nan
+    a=run()['C'][0]
+    assert a['trim_miss'] and not a['trim_q'] and not a['trim_credit']
+    p.close[120,0,49]=98.
+    assert not run()['C'][0]['trim_due']

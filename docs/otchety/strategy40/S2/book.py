@@ -351,6 +351,9 @@ def matrices(p, book, cfg):
                 t=i+row['trim_sell']//54
                 ratio=row['trim_q']/row['q']
                 bars=p.nbars[t+p.first,j]
+                if 'trim_open_day' in book.dtype.names and row['trim_open_day']:
+                    assert t==i and 0<row['trim_bars']<=row['bars']
+                    bars=row['bars']
                 arrays['exp'][t,j]*=1-ratio*(1-row['trim_bars']/bars)
                 arrays['exp'][t+1:i+1+row['sell']//54,j]*=1-ratio
         assert arrays['net'].sum()==book['net'].sum()
