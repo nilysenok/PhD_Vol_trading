@@ -447,3 +447,8 @@ def verify405(p,sig):
 def verify406(p,sig):
     from .verify_bid import verify406
     return verify406(p,sig)
+
+
+def verify407(p,sig):
+    from .verify_bid import verify407
+    return verify407(p,sig)

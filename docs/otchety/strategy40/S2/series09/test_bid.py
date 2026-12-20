@@ -37,3 +37,28 @@ def test406_retry(delay):
     p.present[120,0,k]=False
     d=run()
     assert d['C']['reason']=='no_open' and not d['C']['retry']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test407_cap(delay):
+    from .rules407 import rules,GROUPS
+    p=shock()
+    k=10+delay
+    p.volume[120,0,1:7]=2000.
+    p.volume[100:120,0,k+3]=1000.
+    p.volume[100:120,0,k+6]=3000.
+    def run():
+        p.med={}
+        return {key:v[0] for key,v in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items() if key!='W'}
+    a=run()
+    assert 0<a['A']['q']<a['B']['q']<a['C']['q']<a['T']['q']
+    p.volume[120,0,10:]=1.
+    p.open[120,0,k+6]=np.nan
+    p.present[120,0,k+6]=False
+    p.low[120,0,10:]=80.
+    b=run()
+    assert all(v['posted']==a[key]['posted'] and v['sell']==k+7 for key,v in b.items())
+    p.present[80:100,0,53]=False
+    assert run()['A']['q']==a['A']['q']
+    p.present[100,0,53]=False
+    assert run()['A']['status']=='no_budget'

@@ -119,3 +119,40 @@ def verify406(p,sig):
         assert not b['A']['q'][~m].any()
     p.verify_ceiling,p.retry_slots,p.submitted,p.prove_pairs=ceiling,times,send,prove
     return entry
+
+
+def verify407(p,sig):
+    from .verify_prices import usual
+    from series07.verify_final import flow_check
+    from statistics import median
+    h=assignment(p,standard)
+    entry=prepare(p,sig,dict(dict.fromkeys('ABCT',h),W=usual(p)),lambda p,k,i,j,b,t,cfg:b+6)
+    old=p.prove_pairs
+    def ceiling(k,i,j,cfg,normal):
+        if k in 'TW':
+            return normal
+        t=int(h[i,j])
+        if k=='B':
+            x=p.high if cfg.upper else p.low
+            limit=Fraction(str(median([x[i,j,a]*p.volume[i,j,a] for a in range(t-9,t-3)])))
+        else:
+            limit=turnover(p,i,j,t+cfg.delay+dict(A=3,C=6)[k],cfg)
+        return min(normal,limit)
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['T']
+        for k in 'ABC':
+            x=b[k]
+            assert np.array_equal(x['day'],y['day']) and np.array_equal(x['j'],y['j'])
+            assert np.all(x['q']<=y['q'])
+            diff=np.zeros(2,int)
+            for a,r in zip(x,y):
+                if a['q']!=r['q']:
+                    diff[int(a['day']>=p.split)]+=1
+                if a['q']:
+                    assert all(a[t]==r[t] for t in ('buy','sell','o','x'))
+            assert np.array_equal(v[k]['changes'],diff) and v[k]['saved']==(y['debit'].sum()-x['debit'].sum())/100
+            for key in 'TW':
+                flow_check(p,x,b[key],v[k][key],cfg)
+    p.verify_ceiling,p.prove_pairs=ceiling,prove
+    return entry
