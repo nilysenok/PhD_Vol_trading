@@ -121,3 +121,14 @@ def test_time_and_volume_centres():
     assert a[120,0]<b[120,0]<d[120,0]<c[120,0]==100.
     p.volume[119,0,25]=np.nan
     assert np.isnan(levels(p)[1][120,0])
+
+
+def test_six_ranges_and_missing_history():
+    from series03.rules147 import crossing
+    l=np.array([9,9,10,9,9,8,7],float)[:,None]
+    h=np.array([10,11,11,11,11,10,7.5])[:,None]
+    ok,(a,b,c)=crossing(l,h,h)
+    assert np.flatnonzero(ok).tolist()==[5,6]
+    assert a[5] and b[5] and c[5] and not a[6] and not c[6]
+    l[0]=np.nan
+    assert np.flatnonzero(crossing(l,h,h)[0]).tolist()==[6]

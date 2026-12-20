@@ -220,3 +220,19 @@ def verify146(p,sig):
         e=block(p,ok&(z<0)&(z<old_median(z)-2*s))
         check(p,sig,k,z,s,e)
         assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def verify147(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        lo=p.low[i-5:i+1,j,1:46].min(axis=1)
+        hi=p.high[i-5:i+1,j,1:46].max(axis=1)
+        if not np.isfinite(lo+hi).all():
+            base[i,j]=False
+            continue
+        tests[0][i,j]=lo[4]<=hi[5]
+        tests[1][i,j]=lo[5]<lo[4]<=p.close[i,j,45]<=hi[4]
+        tests[2][i,j]=max(lo)<=min(hi)
+    subset(p,sig,z,s,base,tests)
