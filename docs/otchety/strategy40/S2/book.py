@@ -61,7 +61,8 @@ def exit_slot(p, i, j, rule, buy, cfg):
     when, reason = rule.end, 'time'
     if rule.exit=='two_terms' and not rule.anchor[i,j]:
         when=9
-    for k in range(buy + 1, rule.end - cfg.delay - 1):
+    watch=rule.exit in ('wave','cross','stale','pressure','moving','reprice') or np.isfinite(goal)
+    for k in range(buy + 1, rule.end - cfg.delay - 1 if watch else 0):
         close = p.close[i, j, k]
         target = goal
         if rule.exit in ('moving','reprice'):
@@ -129,7 +130,7 @@ FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 
 def execute(p, rule, cfg, ceiling=None):
     assert rule.side in (-1,0,1)
     slot = buy = rule.entry + cfg.delay
-    assert 2 <= buy < rule.end <= 52
+    assert 1 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
     if rule.budget == 'pool':
         med=np.broadcast_to(np.min(np.where(rule.signal,med,np.inf),axis=1,keepdims=True),med.shape)

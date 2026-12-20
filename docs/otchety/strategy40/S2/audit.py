@@ -234,9 +234,9 @@ def sampling(x, split, block=21):
     return np.partition(np.min(means, axis=0), 999)[999], max(pvals)
 
 
-def audit(name, output):
+def audit(name, output, folder=HERE, extra=None):
     loc = TEMP / name
-    journal = [json.loads(x) for x in (HERE/'journal.jsonl').read_text().splitlines()]
+    journal = [json.loads(x) for x in (folder/'journal.jsonl').read_text().splitlines()]
     records = [r for r in journal if r['id'] == name]
     assert [r['state'] for r in records] == ['START', 'COMPLETE']
     for path, digest in records[-1]['output'].items():
@@ -249,7 +249,9 @@ def audit(name, output):
     with np.load(loc/'signals.npz') as data:
         sig = dict(data)
     assert np.array_equal(sig['days'], p.days.values)
-    if result['number'] == 58:
+    if extra is not None:
+        getattr(extra,'verify'+str(result['number']))(p,sig)
+    elif result['number'] == 58:
         verify_signals_58(p, sig)
     else:
         import check_signals

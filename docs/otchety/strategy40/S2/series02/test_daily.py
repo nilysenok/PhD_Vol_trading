@@ -1,0 +1,27 @@
+"""No look-ahead on a synthetic market panel."""
+import numpy as np
+from test_book import fixture
+from series02 import rules98,verify
+
+
+def daily_fixture():
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.close[:,:,51]=np.random.default_rng(98).uniform(99,101,(122,17))
+    p.close[119,0,51]=70
+    return p
+
+
+def test_observation_day_and_open():
+    p=daily_fixture()
+    r=rules98.rules(p)
+    assert all(a.signal[120,0] for a in r.values())
+    p.close[120,0,51]=150
+    p.open[120,0,1]=200
+    after=rules98.rules(p)
+    h=verify.history(p)
+    for k in r:
+        assert np.array_equal(r[k].signal[120],after[k].signal[120])
+        assert np.array_equal(h[k][119:-1],after[k].signal[120:])
+    p.market[118,51,3]=np.nan
+    assert not rules98.rules(p)['D'].signal[120].any()

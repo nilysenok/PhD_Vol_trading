@@ -1,0 +1,38 @@
+"""Independent daily histories via indexed rolling windows."""
+import numpy as np
+import pandas as pd
+from check_signals import robust
+
+
+def old_median(x):
+    out=np.full_like(x,np.nan)
+    for j in range(x.shape[1]):
+        values=pd.Series(x[:,j]).dropna()
+        median=values.rolling(60).median()
+        age=pd.Series(values.index,index=values.index).shift(59)
+        at=median.reindex(range(len(x))).ffill().shift()
+        stamp=age.reindex(range(len(x))).ffill().shift()
+        out[:,j]=at.where(stamp>=np.arange(len(x))-120)
+    return out
+
+
+def history(p,k=51):
+    stock=pd.DataFrame(p.close[:,:,k])
+    market=pd.Series(p.market[:,k,3])
+    x=np.log(stock/stock.shift()).to_numpy()
+    r=x-np.log(market/market.shift()).to_numpy()[:,None]
+    l=np.log(stock.div(market,axis=0))
+    h=l.shift().rolling(50)
+    dev=h.std().to_numpy()
+    dist=(l-h.mean()).to_numpy()
+    a,b=robust(x),robust(r)
+    ok=(a>0)&(b>0)&(dev>0)&np.isfinite(x+r+dist)
+    return dict(A=ok&(x<0)&(x<old_median(x)-2*a),B=ok&(r<0)&(r<old_median(r)-2*b),
+                C=ok&(dist < -2.5*dev),D=ok)
+
+
+def verify98(p,sig):
+    for k,v in history(p).items():
+        for attr in ('signal','accept'):
+            assert np.array_equal(v[p.first-1:-1],sig[k+attr])
+        assert np.allclose(p.close[p.first-1:-1,:,51],sig[k+'reference'],equal_nan=True)

@@ -76,6 +76,15 @@ def reporting(d, note):
             table(['Условия',*a,'ΔA','ΔB','ΔC'],
                   [[LABELS[s],*(f"{v['arms'][k]['bp_day']:+.4f}" for k in a),
                     *(pair(v['tests'][k]['halves']) for k in 'ABC')] for s in LABELS for v in (scenarios[s],)])]
+    if number>=98:
+        text.extend(['### Даты активности исторического контроля С2',
+          'Доход со ставкой дан в процентах за год. Денежные вклады относятся только к торговле на 10 млн ₽. '
+          'Контроль BI03 восстановлен отдельно. Даты его активности не участвуют в приказах.',
+          table(['Книга','Со ставкой, %','Вместе, дат','Свои ₽','BI03 ₽','Отдельно, дат','Свои отдельно ₽',
+                 'Только BI03 ₽','Обе пусты'],
+                [[k,f"{arms[k]['annual_pct']+arms[k]['free_annual_pct']:.4f}",v['dates'],
+                  f"{v['net']:.2f}",f"{v['bi']:.2f}",v['additional'],f"{v['outside']:.2f}",
+                  f"{v['bi_only']:.2f}",v['empty']] for k,v in sorted(d['attribution'].items())])])
     if number == 58:
         text.append('Вторичный контраст B−A по половинам ' + pair(scenarios['base']['B_A']['halves']) + '.')
     for section, label, keys in [('years','Год',arms['A']['years']), ('stocks','Бумага',NAMES)]:
@@ -85,22 +94,22 @@ def reporting(d, note):
     return '\n\n'.join(text)+'\n'
 
 
-def publish(name, audit, note):
+def publish(name, audit, note, folder=HERE, first=58):
     s, v = TEMP/name/'summary.json', TEMP/audit/'audit.json'
     d, verify = json.loads(s.read_text()), json.loads(v.read_text())
     assert verify['summary'] == sha(s) and verify['source'] == name
-    journal = [json.loads(x) for x in (HERE/'journal.jsonl').read_text().splitlines()]
+    journal = [json.loads(x) for x in (folder/'journal.jsonl').read_text().splitlines()]
     for key, file in [(name,s),(audit,v)]:
         start, end = [r for r in journal if r['id']==key]
         assert start['state']=='START' and end['state']=='COMPLETE'
         assert end['output'][file.name]==sha(file)
-        assert start['code']['PLAN.csv']==sha(HERE/'PLAN.csv')
+        assert start['code']['PLAN.csv']==sha(folder/'PLAN.csv')
     n = d['number']
-    report = HERE / f'REPORT{n}.md'
-    proof = HERE / f'VERIFY{n}.md'
-    index = HERE/'RESULTS.csv'
+    report = folder / f'REPORT{n}.md'
+    proof = folder / f'VERIFY{n}.md'
+    index = folder/'RESULTS.csv'
     rows = list(csv.DictReader(index.open())) if index.exists() else []
-    assert n == len(rows)+58 and note.strip() and not report.exists() and not proof.exists()
+    assert n == len(rows)+first and note.strip() and not report.exists() and not proof.exists()
     evidence = [f'# С2 · Проверка {n}',
                 f"В [журнале](journal.jsonl) расчёт {name} и проверка {audit} завершены. "
                 f"Сверено {verify['comparisons']} показателей, наибольшая абсолютная ошибка "
@@ -119,12 +128,20 @@ def publish(name, audit, note):
                 f"Воспроизведение из S2 на версии кода из журнала с новыми именами каталогов "
                 f"`python3 -B experiment.py {n} rerun{n}`, затем `python3 -B audit.py rerun{n} check{n}`. "
                 "Перед новым просмотром требуется действующий допуск только к разработке."]
+    if first==98:
+        evidence[2]=evidence[2].replace('](audit.py)','](../audit.py)')
+        evidence[-1]=(f"Из каталога S2 на версии кода из журнала с новыми именами каталогов "
+                      f"`python3 -B -m series02.runner run {n} repeat{n}`, "
+                      f"затем `python3 -B -m series02.runner audit {n} repeat{n} verify{n}`. "
+                      f"Отдельная сверка событий в [verify.py](verify.py). "
+                      f"Календарь BI03 calendar02a SHA-256 `{d['reference_sha']}`. "
+                      "Допуск только к разработке.")
     report.write_text(reporting(d,note))
     proof.write_text('\n\n'.join(evidence)+'\n')
     with index.open('a') as f:
         if not rows:
             print(HEADER,file=f)
-        print(n-57, sha(HERE/'PLAN.csv'),d['decision'],report.name,sha(report),proof.name,sha(proof),
+        print(n-first+1, sha(folder/'PLAN.csv'),d['decision'],report.name,sha(report),proof.name,sha(proof),
               file=f,sep=',')
 
 

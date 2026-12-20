@@ -68,6 +68,8 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number>=98 and hasattr(module,'detail2'):
+            summary[scenario]['extra']=module.detail2(p,books,arrays,cfg)
         if number==97:
             for k in 'AB':
                 summary[scenario]['C_'+k]=contrast(p,arrays['C'],arrays[k],cfg,0,False)
