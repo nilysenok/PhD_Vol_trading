@@ -1,7 +1,16 @@
 from fractions import Fraction
 from itertools import product
 import pytest
-from audit_masks506 import distribution, recount
+from audit_masks506 import distribution, recount, HERE, COUNT, read, unique, json
+
+
+def test_multiline_counter():
+    raw=read(HERE/'S506_COUNT_01.json',COUNT)
+    assert len(raw.splitlines())>1
+    data=json.loads(raw,object_pairs_hook=unique)
+    assert data['N']==sum(data['current'].values())==20978
+    with pytest.raises(ValueError,match='duplicate'):
+        json.loads('{"N": 2, "N": 3}',object_pairs_hook=unique)
 
 
 @pytest.mark.parametrize('size',[16,128])

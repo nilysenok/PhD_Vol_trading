@@ -11,6 +11,7 @@ import sys
 
 from audit_opening506 import RECEIPT, COUNT, HOME, HERE, demand, lines, read, table
 from audit_s504_release import adjustment
+from audit_c131 import unique
 
 NARRATIVE='ffef847c01e782ff73a8bd474734d7e8b8b043a5553d3b20f46fe8e2118a5d88'
 CONTROLS={'A':'TA','B':'BY','C':'TC'}
@@ -57,7 +58,7 @@ def recount(years,dates,size):
 
 def audit(log):
     log('INPUT',release=RECEIPT,narrative=NARRATIVE,counter=COUNT)
-    state,=lines(read(HERE/'S506_COUNT_01.json',COUNT))
+    state=json.loads(read(HERE/'S506_COUNT_01.json',COUNT),object_pairs_hook=unique)
     n=state['N']
     demand(state['current']==dict(S5=9743,S6=11235) and sum(state['current'].values())==n==20978,'N')
     proof=lines(read(HERE/'S5/audit06/narrative_R_01.jsonl',NARRATIVE))
