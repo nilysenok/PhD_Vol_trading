@@ -25,7 +25,7 @@ def pins():
 
 
 def sample():
-    with (HERE/"borders_samples01.jsonl").open("xb") as stream:
+    with (HERE/"borders_samples02.jsonl").open("xb") as stream:
         emit=journal(stream)
         before=pins()
         emit("START",code=before,calls=0,limit=LIMIT)
@@ -41,7 +41,9 @@ def sample():
                 require(sha(raw)==WAVES[label],"fixture")
                 inputs=list(map(parse_entry,raw.splitlines()))
                 outputs=[]
-                for frames,role in zip(artificial(label),ROLES,strict=True):
+                cases=artificial(label)
+                require(len(cases)==len(ROLES)==2,"role count")
+                for frames,role in zip(cases,ROLES):
                     entry,=[e for e in inputs if e["event"]=="PUBLISHED" and e["role"]==role]
                     data=signed(root/role,select(entry["inventory"]),frames["D"])
                     outputs.append(data)

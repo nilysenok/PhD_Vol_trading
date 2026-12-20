@@ -95,7 +95,8 @@ def concentration(daily):
 def agree(left,right):
     x,y=left["days"],right["days"]
     require(left["paths"]==right["paths"] and set(x)==set(y) and len(x)==126,"structure")
-    worst=max(abs(u-v) for k in x for u,v in zip(x[k],y[k],strict=True))
+    require(all(len(x[k])==len(y[k])==5 for k in x),"amount length")
+    worst=max(abs(u-v) for k in x for u,v in zip(x[k],y[k]))
     require(worst<=2.e-10,"date extrema")
     return worst
 

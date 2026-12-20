@@ -1,0 +1,4 @@
+{"calls":0,"code":{"baseline":"312b02cdb9759325c2ff9f540a9715ec8c9d53952a8a833144ddda40e552d37b","files":{"borders_s603.py":"faf82296de26aa9a021eeaec67d4b400b8a2d69558adde85f19d4d9de035b309","borders_samples.py":"6919636e73069b59db8eccb1a7d0a0138af65b96532b543090f2b52182601ec5","synthetic01.jsonl":"de3015b84b5e1768c813249eca42fa9dfc6582a5bce23807696e5880aa1c482a"}},"event":"START","limit":1048576}
+{"event":"EXAMPLES","negative":5}
+{"event":"FIXTURE","label":"cash_02"}
+{"calls":0,"error":"TypeError('zip() takes no keyword arguments')","event":"ERROR"}
