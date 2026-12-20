@@ -55,3 +55,38 @@ def test_repeat_needs_previous_sale_and_c_does_not_move_to_later_day():
     earlier['sell']=62
     prepare(p,'A',row,Scenario(),earlier)
     assert row['effective']==1 and row['episode']==0
+
+
+def test_replay_needs_completed_sales_from_other_entry_slots():
+    import pytest
+    from series05.verify import split_replay
+    from .at_open import mixed
+    from .rules292 import build
+    from .rules294 import prepare
+    from series04.longbook import order
+    p,a=example()
+    y=np.zeros_like(a)
+    y[122,0]=True
+    r=order(p,np.zeros_like(a,float),np.ones_like(a,float),a,224)
+    parent=np.full(a.shape,-1)
+    parent[a|y]=0
+    p.episode={'D':parent}
+    due=np.full(a.shape,224)
+    due[a]=62
+    due[y]=116
+    orders=build(p,{1:(r,2),3:(r,10)},dict(D=a+3*y),dict(D=due))
+    p.extra_fields.extend([('episode','i4'),('effective','i1')])
+    p.adjust,p.prepare=True,prepare
+    cfg=Scenario()
+    b=mixed(p,orders,cfg,[('D',)])['D']
+    assert list(b['buy'])==[2,10] and b['effective'].all()
+    active=(a|y)[p.first:]
+    sig=dict(Dsignal=active,Daccept=active,Dentry=p.entries['D'][p.first:],
+             Dweight=np.ones_like(active,float),Danchor=due[p.first:])
+    from series04.verify import settled
+    args=(p,sig,b,'D',cfg,sig['Dentry'],np.minimum(cfg.reserve,settled(b,cfg,len(active))))
+    p.check_weight=lambda k,d,j,prior:int(d==0 or len(prior)==1)
+    with pytest.raises(AssertionError):
+        split_replay(*args)
+    p.history=b
+    assert split_replay(*args)[0].sum()==b['net'].sum()
