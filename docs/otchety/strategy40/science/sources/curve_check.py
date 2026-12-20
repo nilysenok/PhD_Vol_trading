@@ -76,16 +76,29 @@ def gate_files():
     return [(d,v[0],v[4],v[8]) for d,v in sorted(full.items())]
 
 
+STOP='231876bb23aebe82e47f31f687d063467917fba7ce758a0d5910d882dba12266'
+
+
+def unchanged(code):
+    return all(c.digest(c.HERE/k)[1]==v for k,v in code.items())
+
+
 def run():
-    code={n:c.digest(c.HERE/n)[1] for n in ('CURVE_CHECK.md','curve_check.py','test_curve_check.py')}
+    code={n:c.digest(c.HERE/n)[1] for n in ('CURVE_CHECK.md','curve_check.py','test_curve_check.py',
+                                            'CURVE_RETRY.md','test_curve_retry.py')}
     inputs=c.spec()
-    with (c.HERE/'curve_check_01.jsonl').open('x') as out:
-        write(out,'START',code=code,inputs=inputs)
+    with (c.HERE/'curve_check_02.jsonl').open('x') as out:
+        write(out,'START',code=code,inputs=inputs,prior=STOP)
         live=[]
         def gate(s):
             live.append(s)
             return s==inputs and not out.closed and len(live)<=2
         try:
+            path=c.HERE/'curve_check_01.jsonl'
+            raw,prior=c.digest(path)
+            c.need(prior==STOP,'prior stop')
+            old=[json.loads(line) for line in raw.splitlines()]
+            c.need(old[0]['inputs']==inputs and old[-1]['event']=='STOP','previous inputs')
             rows=gate_files()
             view=c.load(gate)
             c.need(len(live)==2,'access')
@@ -105,7 +118,11 @@ def run():
                 write(out,'CLOCK',days=i+1,lag=n,records=cursor)
             for a,b in PARTS:
                 write(out,'RANK',first=a,last=b,**evidence([x for x in rows if a<=x[0].year<=b]))
-            c.need(inputs==c.spec() and all(c.digest(c.HERE[k])[1]==v for k,v in code.items()),'drift')
+            c.need(inputs==c.spec() and unchanged(code) and c.digest(path)[1]==prior,'drift')
+            def body(records):
+                return [{k:v for k,v in r.items() if k!='utc'} for r in records]
+            new=[json.loads(line) for line in (c.HERE/'curve_check_02.jsonl').read_bytes().splitlines()]
+            c.need(body(new[1:])==body(old[1:-1]),'different statistics')
             write(out,'PASS',dates=len(rows),cells=len(rows)*12)
         except BaseException as e:
             write(out,'STOP',reason=repr(e)[:160])
