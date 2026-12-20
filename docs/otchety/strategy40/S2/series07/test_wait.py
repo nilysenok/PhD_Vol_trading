@@ -80,3 +80,23 @@ def test_partial_drop_is_decided_before_seeing_its_evening():
         assert deep[120,0] and not deep[120,1] and a['C'][120,1]
         assert a['C'][120,0]==(late>=cp)
         assert a['B'][120,0] and a['A'][120,1]
+
+
+def test_first_recovery_fixes_slot_and_a_rejection_cannot_trigger_a_second_order():
+    from .rules301 import choices,GROUPS
+    p,x=example()
+    src=order(p,np.zeros_like(x,float),np.ones_like(x,float),x,224)
+    h=np.full(x.shape,43)
+    p.close[120,0,43]=101
+    p.open[120,0,44]=105
+    p.low[120,0,41:44]=[97,98,99]
+    p.market[120,43,3]=99
+    for late in (101.,105.,np.nan):
+        p.close[120,0,45:49]=late
+        times,m=choices(p,h)
+        assert all(m[k][120,0] and times[k][120,0]==44 for k in 'ABC')
+        assert all(not m[k][120,1] and times[k][120,1]==49 for k in 'ABC')
+        b=mixed(p,install(p,src,times,m),Scenario(),GROUPS)
+        for key in 'ABC':
+            r,=b[key]
+            assert r['buy']==44 and not r['q'] and r['status']=='guard'

@@ -168,3 +168,39 @@ def verify300(p,sig):
                 confirm(p,r,b['U'],v[k]['evening'],cfg)
     p.prove_pairs=prove
     return entry
+
+
+def against_hour(p,sig,src,when):
+    entry=protect(p,sig,src,'ABCDTU',when,dict(A='U',B='U',C='U',T='D'))
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            confirm(p,b[k],b['T'],v[k]['original'],cfg)
+            hours=[0]*6
+            for r,t in zip(b[k],b['T']):
+                if r['status']!='filter':
+                    hours[int(r['buy']-t['buy'])-1]+=1
+            assert v[k]['hours']==hours
+    p.prove_pairs=prove
+    return entry
+
+
+def verify301(p,sig):
+    def when(key,i,j,h):
+        if key in 'DT':
+            return h,True
+        if key=='U':
+            return h+6,True
+        for t in range(h,h+6):
+            if key=='A':
+                yes=p.close[i,j,t]>p.high[i,j,t-1]
+            elif key=='B':
+                yes=p.close[i,j,t]>p.open[i,j,t] and p.market[i,t,0]>p.market[i,t,3]
+            else:
+                x,y,z=p.low[i,j,t-2:t+1]
+                yes=x<y<z
+            if yes:
+                return t+1,True
+        return h+6,False
+    return against_hour(p,sig,base(p),when)
