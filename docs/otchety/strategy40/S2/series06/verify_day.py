@@ -15,14 +15,14 @@ def observations(p):
         yield start,y,scale,severe
 
 
-def ordinary(p,sig,generate,horizon=4):
+def ordinary(p,sig,generate,horizon=4,keys='ABCD'):
     results={}
     shape=p.close.shape[:2]
     selected={}
-    for k in 'ABCD':
+    for k in keys:
         selected[k]=[np.zeros(shape,int),*[np.full(shape,np.nan) for _ in range(3)]]
     for slot,y,s,masks in generate:
-        for key,mask in zip('ABCD',masks):
+        for key,mask in zip(keys,masks):
             assigned,o,r,z=selected[key]
             hit=(assigned==0)&mask
             assigned[hit]=slot+3
@@ -138,3 +138,44 @@ def verify269(p,sig):
                 c[i,j]=u<v<h and h>q
             yield t,y,scale['A'],(a,b,c,d)
     return ordinary(p,sig,rows())
+
+
+def verify270(p,sig):
+    def generate():
+        for start,y,scale,masks in clock_rows(p):
+            d=masks[0]
+            empty=np.zeros_like(d)
+            a=d&(p.close[:,:,12]<p.close[:,:,0]) if start==10 else empty
+            b=d if start>25 else empty
+            c=d&(p.close[:,:,42]<p.open[:,:,37]) if start==40 else empty
+            regular=[np.zeros_like(d) for _ in range(3)]
+            for j in range(d.shape[1]):
+                for i in range(p.first+(-3*j)%42,len(d),42):
+                    m=(i-p.first+3*j)//42
+                    for k,t in enumerate([10,28+3*(m%5),40]):
+                        regular[k][i,j]=t==start
+            yield start,y,scale['A'],(a,b,c,d,*regular)
+    entries=ordinary(p,sig,generate(),keys='ABCDTUV')
+    first_night(p)
+    return entries
+
+
+def first_night(p):
+    primary=p.proof
+    def proof(key,book,report):
+        primary(key,book,report)
+        a=[0,0]
+        b=[0,0]
+        for r in book:
+            if not r['q']:
+                continue
+            d,j=int(r['day']),int(r['j'])
+            day=p.open[p.first+d+1,j]
+            v=day[np.isfinite(day)][0]
+            z=amount(v,int(r['q']),0)-amount(r['mark'],int(r['q']),0)
+            move=integer(z) if z>=0 else -integer(-z)
+            i=int(d>=p.split)
+            a[i]+=move
+            b[i]+=int(r['net'])-move
+        assert [x/100 for x in a]==report['first_gap'] and [x/100 for x in b]==report['no_first']
+    p.proof=proof

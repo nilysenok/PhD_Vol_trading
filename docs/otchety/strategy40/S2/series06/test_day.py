@@ -61,3 +61,13 @@ def test_recurring_uses_prior_hour_and_no_later_volume():
     p.close[123,0,10:16]=99.
     a,b,c=recurring(p,y)
     assert not a[124,0,0] and c[124,0,0]
+
+
+def test_fixed_calendar_has_no_price_dependence_and_rotates_hours():
+    from .rules270 import calendar
+    p,_=example()
+    data=np.zeros((340,17,12),bool)
+    t,u,v=calendar(p,data)
+    assert np.where(u[120:,0])[1].tolist()==[7,8,9,10,11,7]
+    assert np.where(t[120:,0])[0].tolist()==list(range(0,220,42))
+    assert np.array_equal(v,calendar(p,~data)[2]) and v[159,1,11]
