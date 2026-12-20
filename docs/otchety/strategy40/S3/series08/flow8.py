@@ -18,6 +18,18 @@ sys.path.insert(0,str(HERE))
 import admit8
 
 
+def archived(pins,temporary):
+    import retry327
+    demand(Path(retry327.__file__)==SEVEN/'retry327.py' and
+           digest(SEVEN/'retry327.py')==pins['retry327.py'],'327 verifier')
+    paths={temporary/name:h for name,h in retry327.PREFIX.items()}
+    demand(len(paths)==3 and set(temporary.iterdir())==set(paths),'327 fixed prefix')
+    for path,value in paths.items():
+        demand(path.resolve(strict=True)==path and path.is_file() and
+               pins[os.path.relpath(path,SEVEN)]==value==digest(path),'327 STOP hash')
+    return set(paths)
+
+
 def freeze(n):
     demand(350<=n<=389 and pin8.check()==n-350,'chronology')
     demand(flow7.pin7.check()==40 and flow6.pin6.check()==40 and flow6.flow5.pin5.check()==40 and
@@ -46,8 +58,11 @@ def freeze(n):
     files.update(admit8.SOURCE/(key+'.py') for key in admit8.PINS)
     for folder in (HERE.parent,flow3.S2,flow6.flow5.flow4.THIRD,flow6.flow5.FOURTH,flow6.FIFTH,flow7.SIXTH,SEVEN):
         demand(digest(folder/'RESULTS.csv') in (folder/'REVIEW.md').read_text(),'prior review')
+    files.add(HERE/'PREFLIGHT350.md')
+    archive=archived(last['files'],s.ROOT/'327'/'01')
+    demand(archive<=files,'327 signed paths')
     for args in (['ls-files','--error-unmatch','--'],['diff','--exit-code','HEAD','--']):
-        subprocess.run(['git',*args,*map(str,sorted(files))],cwd=HERE,check=True,stdout=subprocess.DEVNULL)
+        subprocess.run(['git',*args,*map(str,sorted(files-archive))],cwd=HERE,check=True,stdout=subprocess.DEVNULL)
     return {os.path.relpath(f,HERE):digest(f) for f in sorted(files)}
 
 
