@@ -34,6 +34,9 @@ def audit(p,name,n,output,folder):
         sig=dict(data)
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     methods=globals()
+    if n>=230:
+        from . import verify_loss
+        methods=vars(verify_loss)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}

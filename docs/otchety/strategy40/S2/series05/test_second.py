@@ -144,3 +144,13 @@ def test_two_completed_cycles_and_unfinished_fall():
     assert sequence([9.,12.,8.,13.,11.,14.,13.,15.])==(True,True,True)
     assert sequence([10.,14.,7.,14.,13.,9.])==(False,False,False)
     assert sequence([10.,9.,10.,10.,9.,10.])==(False,False,True)
+
+
+def test_full_retracement_after_three_advances():
+    from .rules230 import loss
+    y=np.array([[4.,7.,6.,7.,8.,9.,6.],[6.,5.,8.,9.,10.,11.,7.],
+                [4.,7.,6.,7.,8.,9.,5.],[4.,np.nan,6.,7.,8.,9.,5.]]).T
+    a,b,c,d=loss(y,np.ones_like(y,bool))
+    assert a[-1].tolist()==[False,True,True,False]
+    assert b[-1].tolist()==[False,False,True,False] and np.array_equal(c,b|a)
+    assert d.sum()==3
