@@ -53,6 +53,10 @@ def audit(p,name,n,output,folder):
         methods=vars(verify_split)
     if n==364:
         methods=vars(verify_horizon)
+    if n>=365:
+        from . import verify_priority
+        p.archive=loc
+        methods=vars(verify_priority)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
