@@ -448,3 +448,10 @@ def test_limit_touch_is_not_a_fill_and_open_is_not_seen_before_posting():
     assert call('U')[0]==100. and row['posted']==10
     p.open[120,0,46]=101.
     assert call('A') is None and row['status']=='guard' and row['posted']==9
+
+
+def test_dates_removed_use_cash_date():
+    from .rules209 import late
+    import pandas as pd
+    p=SimpleNamespace(days=pd.to_datetime(['2018-03-20','2020-03-19','2020-03-23','2020-03-24']))
+    assert late(p,np.array([1,1,5,1]))==.05

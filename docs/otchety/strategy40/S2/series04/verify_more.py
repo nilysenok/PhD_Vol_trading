@@ -299,3 +299,15 @@ def verify208(p,sig):
         return (e if lim else o),q
     p.submitted=submitted
     return dict(entry,U=46)
+
+
+def verify209(p,sig):
+    from .verify import source184
+    z,s,e,_=source184(p)
+    for k in 'AD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
+    from .verify_path import check_delay
+    for k in 'BCU':
+        check_delay(p,sig,k,z,s,e)
+    return dict(A=47,B=1,C=2,D=46,U=8)
