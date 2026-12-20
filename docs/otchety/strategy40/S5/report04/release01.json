@@ -1,0 +1,11 @@
+{
+  "N": 20796,
+  "audit": "dd9c0d237b7bdec94c166061116370359c5a38dbfbaa8c5086b60a8fa1607b6c",
+  "calls": 0,
+  "count": "47f50990fd16c26dc6316a0f3dd4d3126274e4d9d2b18f95e2f930972dfbaa7e",
+  "decision": "GO",
+  "grant": "d97947772a17ed90f969780de267b6f2787fb5b357e0adcb51d22933569018f4",
+  "mode": "R",
+  "round": "S504",
+  "trial": "01"
+}
