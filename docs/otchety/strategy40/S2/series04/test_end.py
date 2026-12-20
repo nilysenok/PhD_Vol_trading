@@ -99,3 +99,15 @@ def test_joint_priority_does_not_anticipate_tomorrows_shock():
     assert a[:,0].sum()==7 and list(a[[2,8,14,16],0])==[1,1,3,2]
     n[15,0]=False
     assert np.array_equal(assign(n,w,h),a)
+
+
+def test_common_lot_respects_split_fee_and_passive_entry():
+    from .economics import payment
+    from .trim import FIELDS
+    from book import FIELDS as STANDARD
+    x=np.zeros(1,dtype=STANDARD+FIELDS)[0]
+    x['side'],x['o'],x['x'],x['route']=1,100.,120.,'limit'
+    x['q'],x['trim_q'],x['trim_price']=100,50,110.
+    assert payment(x,100,True)==1000500
+    assert payment(x,100,False)==1149195
+    assert payment(x,50,False)==(274945-137)+(299940-150)
