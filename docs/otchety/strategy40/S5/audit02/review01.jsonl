@@ -1,0 +1,2 @@
+{"calls": 0, "code": {"aggregate.py": "5a46db03aa7505ba89a551fdc719977c46e59b14a49ce2967a38c46952c4a167", "public.py": "824ec50507542134516b24639c5c7232a1468d0378bb3011b5146b9d7db84f79"}, "count": "0a5982aada72482d7b3756f9463c37a569ce55ee015c076cf03711bc6c5f8d0d", "event": "START", "release": "16c4bd495ee60bdad225aeb48fd7147ef61b893b27334ff88b26f69aa17c281a", "sha": "eedf5cc33bf02463af9e0a56c72748c7c202bbc274fd46013f92440ac8b51f33"}
+{"absent": 132, "calls": 0, "checks": 3593, "event": "SUCCESS", "max_diff": "3.6E-13", "rows": 13965, "tables": 31, "zero": 0}
