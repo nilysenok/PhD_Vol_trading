@@ -68,6 +68,8 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==89:
+            summary[scenario]['balance']=module.balance(p,arrays)
         if number==88:
             summary[scenario]['risk']=module.risk(p,books)
         if number==86:

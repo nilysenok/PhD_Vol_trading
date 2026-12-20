@@ -100,3 +100,10 @@ def test_beta_vs_cash():
     beta[0,0]=3
     w=allocations(z,z,beta)
     assert w['A'][0,0]==1 and w['B'][0,0]==.25 and w['C'][0,0]==.5
+
+
+def test_matched_tie_and_veto():
+    from rules89 import choose
+    z=np.array([[-3,-1,-1,-.1]]*2)
+    a,b,d=choose(z,np.array([[1,1,1,-1]]*2),np.array([[1,2,2,1],[1,3,3,1]]),1)
+    assert a.sum()==b.sum()==1 and b[0,1] and d[0]==-1

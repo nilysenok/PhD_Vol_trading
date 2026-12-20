@@ -176,3 +176,31 @@ def verify88(p,sig):
             assert np.array_equal(v>0,sig[k+'accept'][d])
             assert np.allclose(v,sig[k+'weight'][d])
             assert np.array_equal(r[i,v>0]>0,sig[k+'shock'][d,v>0]>0)
+
+
+def verify89(p,sig):
+    x=np.log(p.close[:,:,3]/p.close[:,:,1])
+    x[~np.isfinite(p.close[:,:,2])]=np.nan
+    x[~np.isfinite(p.market[:,1:4]).all((1,2))]=np.nan
+    s=robust(x)
+    u=np.log(p.close[:,:,1]/p.open[:,:,1])
+    m=np.log(p.market[:,1,3]/p.market[:,1,0])
+    phase=np.log(p.close[:,:,3]/p.close[:,:,2])
+    amount=p.low[:,:,3]*p.volume[:,:,3]
+    for d in range(len(p.days)):
+        i=d+p.first
+        z={j:x[i,j]/s[i,j] for j in range(len(NAMES)) if s[i,j]>0 and np.isfinite(x[i,j])}
+        for a,b in zip('ABC','XYZ'):
+            l,r=[],[]
+            if z and min(z.values()) < -2:
+                j=min(z,key=z.get)
+                f,v,lim={'A':(u[i],np.log(s[i]),np.log(1.5)),
+                         'B':(phase[i],np.log(amount[i]),np.log(2)),
+                         'C':(u[i]-m[i],u[i],.003)}[a]
+                possible=[t for t in z if -2<=z[t]<0 and np.sign(f[t])==np.sign(f[j])
+                          and abs(v[t]-v[j])<=lim]
+                if possible:
+                    l,r=[j],[min(possible,key=lambda h:abs(v[h]-v[j]))]
+            for k,ids in ((a,l),(b,r)):
+                assert list(np.flatnonzero(sig[k+'signal'][d]))==sorted(l+r)
+                assert list(np.flatnonzero(sig[k+'accept'][d]))==ids
