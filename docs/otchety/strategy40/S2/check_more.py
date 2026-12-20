@@ -317,3 +317,47 @@ def verify94(p,sig):
                 rank=sum(z>a[col] for z in vals)+.5*(1+vals.count(a[col]))
                 assert sig[k+'weight'][d,j]==rank/(len(data)+1)
             assert np.isclose(sig[k+'weight'][d].sum(),len(data)/2)
+
+
+def verify95(p,sig):
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    m=np.log(p.market[:,2,3]/p.market[:,1,0])[:,None]
+    s,t=robust(x),robust(x-m)
+    q=(s>0)&(t>0)
+    for k,mask in zip('ABCXYZ',[(x-m < -2*t),(x < -2*s)&(x-m < -2*t),(x < -2*s)&(m>0)]*2):
+        for field in ('signal','accept'):
+            assert np.array_equal((q&mask)[p.first:],sig[k+field])
+    rng=np.random.Generator(np.random.PCG64(9501))
+    p.directions=[]
+    shapes=(p.split,len(p.days)-p.split)
+    for _ in range(20000):
+        draw=[]
+        for count in shapes:
+            h=(count+20)//21
+            z=[1]*((h+1)//2)+[-1]*(h//2)
+            draw.extend(rng.permutation(z))
+        p.directions.append(draw)
+    p.directions=np.array(p.directions)
+    p.blocks=np.r_[np.arange(p.split)//21,(p.split+20)//21+np.arange(shapes[1])//21]
+
+
+def check95(p,key,books,reconciled,report):
+    origin='ABC'['XYZ'.index(key)]
+    a,b=books[origin],books[key]
+    for field in a.dtype.names:
+        if field not in ('gross','net'):
+            assert np.array_equal(a[field],b[field])
+    draws=p.directions[:,p.blocks[a['day']]]
+    assert np.array_equal(b['gross'],a['gross']*draws[0])
+    net,exp,mask=reconciled[origin]
+    out=net.copy()
+    out[b['day'],b['j']]+=b['gross']-a['gross']
+    assert np.array_equal(out[b['day'],b['j']],b['net'])
+    if 'orientation' in report:
+        for i,k in enumerate([a['day']<p.split,a['day']>=p.split]):
+            gross=a['gross'][k]
+            pv=(1+np.count_nonzero(draws[:,k]@gross>=gross.sum()))/20001
+            assert pv==report['orientation'][origin]['p'][i]
+    return out,exp,mask

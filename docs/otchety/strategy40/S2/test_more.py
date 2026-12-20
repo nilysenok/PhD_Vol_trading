@@ -158,3 +158,9 @@ def test_shared_risk_ties():
     w=weights(x,x<4)
     assert w.tolist()==[[.625,.625,.25,0]]
     assert prior(np.ones((123,1)))[-1,0]==120
+
+
+def test_block_balance():
+    from rules95 import draws
+    a,b=draws(65,23)
+    assert (a.sum(1)==0).all() and (b.sum(1)==0).all()

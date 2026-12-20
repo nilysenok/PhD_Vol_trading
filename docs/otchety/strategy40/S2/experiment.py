@@ -50,7 +50,7 @@ def calculate(p, module, dest, number):
         snapshots['expected'] = p.forecast[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
-        if number in (62,75):
+        if number in (62,75,95):
             books, changed = module.trade(p, rules, cfg)
         elif number == 60:
             books, parts = module.trade(p, rules, cfg)
@@ -62,12 +62,14 @@ def calculate(p, module, dest, number):
         for key, b in books.items():
             arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
                                               parts if number == 60 and key == 'C' else None)
-        if number in (62,75):
+        if number in (62,75,95):
             for k, mask in changed.items():
                 arrays[k]['split'] = mask & (arrays[k]['q'] > 0)
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==95 and scenario=='base':
+            summary[scenario]['orientation']=module.distribution(p,books)
         if number==93:
             summary[scenario]['partial']=module.detail(p,books)
             for k,v in [('B','A'),('C','B')]:
@@ -137,7 +139,7 @@ if __name__ == '__main__':
         sources.extend(['limit_order.py'])
     if n == 76:
         sources.extend(['rules65.py'])
-    if n == 75:
+    if n in (75,95):
         sources.extend(['rules62.py'])
     if n == 72:
         sources.extend(['CARD72v2.md'])

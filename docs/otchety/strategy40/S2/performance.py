@@ -195,6 +195,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==95:
+            t['checks']['random']=main['orientation'][left]['adjusted']<.05
         if number==94:
             t['checks']['equal']=min(t['equal'])>0
             t['checks']['drawdowns']=all(m[key]<main['arms'][right][key]

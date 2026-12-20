@@ -310,7 +310,9 @@ def audit(name, output):
                 minimum=np.min(ceiling[:,js],axis=1)
                 for j in js:
                     ceiling[:,j]=minimum
-            if result['number'] in (62,75) and key in 'XYZ':
+            if result['number']==95 and key in 'XYZ':
+                net,exp,active=check_more.check95(p,key,books,reconciled,report)
+            elif result['number'] in (62,75) and key in 'XYZ':
                 net,exp,active = check_signals.verify_random(p,key,b,books,reconciled)
             elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
