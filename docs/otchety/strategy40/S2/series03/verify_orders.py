@@ -45,3 +45,27 @@ def legs160(p,sig,key,b,cfg,funds,legs,oracle):
         h[key+'accept']=yes
         result.append(oracle(p,h,key,legs[1],cfg,funds//2,(47,49,'morning','past')))
     return audit_sum(p,b,cfg,legs,result)
+
+
+def recovery(p):
+    v=np.log(pd.DataFrame(p.close[:,:,45]).div(p.market[:,45,3],axis=0))
+    h=v.shift().rolling(50)
+    dev=h.std()
+    z=v-h.mean()
+    low=(z<-2.5*dev)&(dev>0)
+    e=low&low.shift(fill_value=False)&(v.diff()>0)&(v.diff().shift()<=0)
+    return z.values,dev.values,block(p,e.values),np.exp(h.mean().values)*p.market[:,45,3,None]
+
+
+def verify161(p,sig):
+    z,s,e,original=recovery(p)
+    p.hold=e
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(e)):
+        price=original[i,j]
+        g=p.close[i+1,j,0]
+        levels=[price,np.sqrt(price*p.close[i,j,45]),np.sqrt(price*g) if price>g else np.inf]
+        for k,r in zip('ABC',levels):
+            assert np.isclose(sig[k+'anchor'][i-p.first,j],r,rtol=1.e-12)

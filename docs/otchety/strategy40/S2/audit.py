@@ -176,7 +176,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             carry=not requested
         if mode=='hybrid':
             carry=p.hold[i,j]
-        if mode in ('earlier','liquid','morning','night_limit','night_cancel','night_buy'):
+        if mode in ('earlier','liquid','morning','offer_am','night_limit','night_cancel','night_buy'):
             carry=True
         if carry:
             due=6 if mode=='earlier' else 10 if mode=='liquid' and not p.liquid[i+1,j] else 8
@@ -186,7 +186,14 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
                 stamp=sig[key+'anchor'][d,j]
                 due={0:1,1:1+cfg.delay,2:2+cfg.delay,8:8}[stamp]
             sell=next(t for t in range(due,53) if np.isfinite(p.open[i+1,j,t]))
-            assert row['sell']==54+sell and row['x']==p.open[i+1,j,sell]
+            value=p.open[i+1,j,sell]
+            if mode=='offer_am':
+                limit=sig[key+'anchor'][d,j]
+                hits=[t for t in range(1+cfg.delay,8) if p.high[i+1,j,t]>limit]
+                if hits:
+                    sell,value=hits[0],limit
+                assert row['status']==('offer' if hits else 'carry')
+            assert row['sell']==54+sell and row['x']==value
         elif stop:
             t=next(t for t in range(requested+cfg.delay,53) if np.isfinite(p.open[i,j,t]))
             assert (row['sell'],row['x'],row['status'])==(t,p.open[i,j,t],'recover')

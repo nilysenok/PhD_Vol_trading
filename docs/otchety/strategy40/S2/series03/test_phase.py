@@ -276,3 +276,17 @@ def test_halves_have_independent_commissions_and_one_exit():
         assert parts[k][1][0]['q']>0
         assert np.array_equal(b['A'][0],b[k][0])
         assert b['A'][0]['fee']==sum(v[0]['fee'] for v in parts['A'])
+
+
+def test_morning_limit_needs_strict_cross():
+    from dataclasses import replace
+    p=example()
+    r=rules138.rules(p)['A']
+    a=replace(r,exit='offer_am',anchor=np.full_like(r.anchor,102.))
+    p.high[121,0,1]=102.
+    x=execute(p,a,Scenario())
+    assert x[0]['sell']==62
+    p.high[121,0,1]=103.
+    x=execute(p,a,Scenario())
+    assert x[0]['sell']==55 and x[0]['x']==102 and x[0]['status']=='offer'
+    assert execute(p,a,Scenario(delay=1))[0]['sell']==62

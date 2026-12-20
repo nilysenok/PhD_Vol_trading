@@ -215,7 +215,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
             overnight=wanted==0
         if rule.exit=='hybrid':
             overnight=p.hold[i,j]
-        if rule.exit in ('earlier','liquid','morning','night_limit','night_cancel','night_buy'):
+        if rule.exit in ('earlier','liquid','morning','offer_am','night_limit','night_cancel','night_buy'):
             overnight=True
         if overnight:
             due=6 if rule.exit=='earlier' else 8
@@ -229,6 +229,11 @@ def execute(p, rule, cfg, ceiling=None, external=False):
             sell=due+np.flatnonzero(p.present[i+1,j,due:53])[0]
             closing=p.open[i+1,j,sell]
             why='carry'
+            if rule.exit=='offer_am':
+                limit_px=rule.anchor[i,j]
+                eligible=p.high[i+1,j,1+cfg.delay:8]>limit_px
+                if eligible.any():
+                    sell,closing,why=1+cfg.delay+eligible.argmax(),limit_px,'offer'
         elif stop:
             after=wanted+cfg.delay
             sell=after+np.flatnonzero(p.present[i,j,after:53])[0]
