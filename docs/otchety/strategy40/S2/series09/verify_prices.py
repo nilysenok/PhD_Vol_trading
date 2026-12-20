@@ -157,3 +157,8 @@ def verify378(p,sig):
 def verify379(p,sig):
     from .verify_select import verify379
     return verify379(p,sig)
+
+
+def verify380(p,sig):
+    from .verify_select import verify380
+    return verify380(p,sig)

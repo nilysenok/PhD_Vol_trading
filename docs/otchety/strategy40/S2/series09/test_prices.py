@@ -88,3 +88,26 @@ def test379_first_ineligible_and_future_order(delay):
     assert b['T'][0]['net']==new['T'][0]['net']
     p.close[120,0,9]=99.
     assert not eligibility(p,10,'T')[120,0]
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test380_midpoint_and_future_clock(delay):
+    from .rules380 import rules,clocks,GROUPS
+    from .verify_select import references
+    p=shock()
+    p.close[120,0,1:7]=[100.,102.,100.,102.,100.,102.]
+    p.volume[120,0,1:7]=[3,3,2,2,1,1]
+    ref=references(p,10)
+    times,y=clocks(p)
+    for k in 'ABCT':
+        assert np.isclose(y[k][120,0],ref[k][120,0])
+    assert y['A'][120,0]==y['C'][120,0]==100.
+    p.volume[120,0,1:7]=[2,10,1,1,1,1]
+    p.close[120,0,9]=99.99
+    p.open[120,0,10:12]=100.
+    b=mixed(p,rules(p),Scenario(delay=delay),GROUPS)
+    assert b['A'][0]['initial']==0 and b['A'][0]['basis']==102.
+    assert b['A'][0]['buy']==10+delay
+    p.volume[120,0,3]=0.
+    assert not references(p,10)['A'][120,0]>0
+    assert clocks(p)[0]['A'][120,0]!=10
