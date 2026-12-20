@@ -72,6 +72,8 @@ def calculate(p, module, dest, number):
                 summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
         if number == 73:
             summary[scenario]['C_A']=contrast(p,arrays['C'],arrays['A'],cfg,0,False)
+        if number == 76:
+            summary[scenario]['night'] = module.detail(p,books)
         if number == 72:
             summary[scenario]['paired'] = module.pairs(p,books)
         if number == 71 and scenario == 'base':
@@ -100,6 +102,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n == 76:
+        sources.extend(['rules65.py'])
     if n == 75:
         sources.extend(['rules62.py'])
     if n == 72:

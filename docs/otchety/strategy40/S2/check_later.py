@@ -107,3 +107,30 @@ def verify75(p,sig):
         for k in keys:
             assert np.array_equal(sig[k+'signal'],events[p.first:])
             assert np.array_equal(sig[k+'accept'],(events&mask)[p.first:])
+
+
+def verify76(p,sig):
+    from check_signals import robust
+    from pandas import Series
+    ref=p.open[:,:,1]
+    c=p.close[:,:,42]
+    usable=np.isfinite(p.close[:,:,1:43]).sum(2)>=38
+    x=np.where(usable,np.log(c/ref),np.nan)
+    s=robust(x)
+    e=(s>0)&(x < -2*s)
+    e[p.first+1::2]=False
+    e[-1]=False
+    for k in 'ABD':
+        assert np.array_equal(e[p.first:],sig[k+'signal'])
+        assert np.array_equal(e[p.first:],sig[k+'accept'])
+    delayed=e[:-1] & (p.close[:-1,:,53]<np.sqrt(c*ref)[:-1])
+    assert np.array_equal(sig['Caccept'][1:],delayed[p.first:])
+    assert not sig['Csignal'][0].any()
+    assert np.array_equal(sig['Csignal'][1:],e[p.first:-1])
+    m=abs(np.log(p.market[:,49,3]/p.market[:,1,0]))
+    p.hold=e & (p.close[:,:,49]<np.sqrt(ref*c))
+    p.calm=np.zeros_like(e)
+    for i in range(p.first,len(c)):
+        hist=Series(m[i-40:i]).dropna().tail(20)
+        if len(hist)==20 and m[i]<hist.median():
+            p.calm[i]=p.hold[i]

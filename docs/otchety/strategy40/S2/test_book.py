@@ -353,3 +353,22 @@ def test_exact_equalities():
         r=money_bootstrap(v,0.,70,k,10000000)
         lb,p=sampling(v,70,k)
         assert r['p']==p and r['lb']==lb/100000
+
+
+def test_marked_night():
+    import rules76
+    from book import matrices
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.close[:120,:,42]=p.close[:120,:,1]
+    p.close[120,0,42]=96
+    p.close[120,0,49]=97
+    p.close[120,0,53]=95
+    p.open[121,0,8]=102
+    r=rules76.rules(p)
+    assert r['C'].accept[121,0] and not r['C'].signal[120,0]
+    b=execute(p,r['A'],Scenario())
+    assert b['sell'][0]==62 and b['mark'][0]==95
+    m=matrices(p,b,Scenario())
+    assert m['net'][0,0]<0 and m['net'][1,0]>0
+    assert m['net'].sum()==b['net'].sum() and m['active'].sum()==2

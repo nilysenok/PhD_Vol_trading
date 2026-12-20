@@ -27,6 +27,10 @@ def read_checked(row, journal):
             net=np.zeros(len(dates),dtype=np.int64)
             np.add.at(net,b['day'],b['net'])
             a=s['base']['arms'][k]
+            if run.startswith('r76'):
+                carry=b[b['sell']>=54]
+                np.add.at(net,carry['day'],-carry['next_net'])
+                np.add.at(net,carry['day']+1,carry['next_net'])
             assert net.sum()==round(a['net']*100)
             no3=net.sum()-np.sort(net)[-3:].sum()
             assert abs(no3/100000/(len(dates)-3)-a['without_top3'])<1e-10

@@ -106,7 +106,8 @@ def allowance(reserve, turn, cfg, weight):
 FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 'U12'),
           ('limit', 'i8'), ('lot', 'i8'), ('q', 'i8'), ('o', 'f8'), ('x', 'f8'),
           ('debit', 'i8'), ('credit', 'i8'), ('fee', 'i8'), ('gross', 'i8'),
-          ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2'), ('side', 'i2')]
+          ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2'), ('side', 'i2'),
+          ('mark','f8'),('next_net','i8'),('next_bars','i2')]
 
 
 def execute(p, rule, cfg, ceiling=None):
@@ -158,7 +159,13 @@ def execute(p, rule, cfg, ceiling=None):
         if not q:
             r['status'] = 'sub_lot'
             continue
-        sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
+        overnight = rule.exit in ('hold','calm') and getattr(p,rule.exit)[i,j]
+        if overnight:
+            sell=8+np.flatnonzero(p.present[i+1,j,8:53])[0]
+            closing=p.open[i+1,j,sell]
+            why='carry'
+        else:
+            sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
         side = -1 if short else 1
         r['side'] = side
         debit, fee1 = charge(q, price(opening, side*cfg.bp))
@@ -173,7 +180,13 @@ def execute(p, rule, cfg, ceiling=None):
         r['gross'] = side*cents(D(q) * (D(str(closing)) - D(str(opening))))
         r['bars'] = p.present[i, j, buy:sell].sum()
         r['over_in'] = q * 100 > p.volume[i, j, buy] * cfg.participation
-        r['over_out'] = q * 100 > p.volume[i, j, sell] * cfg.participation
+        r['over_out'] = q * 100 > p.volume[i+int(overnight), j, sell] * cfg.participation
+        if overnight:
+            r['sell']=54+sell
+            r['mark']=p.close[i,j,p.present[i,j]][-1]
+            r['next_net']=credit-fee2-cents(D(str(r['mark']))*q)
+            r['bars']=p.present[i,j,buy:].sum()
+            r['next_bars']=p.present[i+1,j,:sell].sum()
     return ledger
 
 
@@ -188,4 +201,13 @@ def matrices(p, book, cfg):
     arrays['exp'] = np.zeros(shape)
     arrays['exp'][d, j] = (book['debit'] / cfg.reserve * book['bars']
                            / p.nbars[d + p.first, j])
+    carry=book[book['sell']>=54]
+    arrays['active']=arrays['q']>0
+    if len(carry):
+        d,j=carry['day'],carry['j']
+        assert not arrays['active'][d+1,j].any()
+        arrays['net'][d,j]-=carry['next_net']
+        arrays['net'][d+1,j]+=carry['next_net']
+        arrays['active'][d+1,j]=True
+        arrays['exp'][d+1,j]=carry['debit']/cfg.reserve*carry['next_bars']/p.nbars[d+p.first+1,j]
     return arrays

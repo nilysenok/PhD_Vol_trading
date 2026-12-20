@@ -130,7 +130,12 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             assert row['status'] == status and row['q'] == row['net'] == row['fee'] == 0
             continue
         assert row['o'] == p.open[i, j, k]
-        audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
+        carry=mode in ('hold','calm') and getattr(p,mode)[i,j]
+        if carry:
+            sell=next(t for t in range(8,53) if np.isfinite(p.open[i+1,j,t]))
+            assert row['sell']==54+sell and row['x']==p.open[i+1,j,sell]
+        else:
+            audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
         sign = int(row['side']) if 'side' in row.dtype.names else 1
         assert sign in (-1,1)
         a, z = amount(row['o'],q,sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
@@ -144,6 +149,16 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
         weight = filled[k:row['sell']].sum() / filled.sum()
         exp[d, j] = gross * weight / cfg.reserve
         used[d, j] = True
+        if carry:
+            last=p.close[i,j,np.where(filled)[0][-1]]
+            assert row['mark']==last
+            value=integer(amount(last,q,0))
+            net[d,j]=value-gross-integer(a/2000)
+            net[d+1,j]=integer(z)-integer(z/2000)-value
+            assert row['next_net']==net[d+1,j]
+            used[d+1,j]=True
+            avail=np.isfinite(p.open[i+1,j])
+            exp[d+1,j]=gross/cfg.reserve*avail[:sell].sum()/avail.sum()
     return net, exp, used
 
 
@@ -207,6 +222,10 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==76:
+            for k in 'AB':
+                for field in ('day','j','q','debit','buy'):
+                    assert np.array_equal(books[k][field],books['D'][field])
         if result['number']==73:
             for k in 'ABC':
                 for field in ('day','j','q','debit','buy'):

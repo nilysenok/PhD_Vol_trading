@@ -65,7 +65,7 @@ def metrics(p, rule, b, cfg, parts=None):
         a['exp'] = child[0]['exp'] + child[1]['exp']
         a['split'] = child[1]['q'] > 0
     filled = a['q'] > 0
-    count = filled.sum(0)
+    count = a['active'].sum(0)
     days = p.days
     years = ((days[-1] - days[0]).days + 1) / 365.25
     scale = np.sqrt(len(days) / years)
@@ -78,7 +78,7 @@ def metrics(p, rule, b, cfg, parts=None):
     sd = total.std(ddof=1)
     sharpe = extra.mean() * scale / sd if sd else 0
     positive = ((net > 0).sum(0) / count.clip(min=1)).mean()
-    active = filled.sum(1)
+    active = a['active'].sum(1)
     worst = np.argsort(trade)[:3]
     best = np.argsort(trade)[-3:]
     cents = cfg.capital * 100
@@ -98,7 +98,7 @@ def metrics(p, rule, b, cfg, parts=None):
         lot_conflict=(b['q'][hit] % p.daily[i, j] != 0).sum(),
         fill_requested=b['debit'].sum() / max(1, int(booked.sum()) * cfg.reserve),
         fill_limit=b['debit'].sum() / max(1, b['limit'].sum()),
-        status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > rule.end).sum(),
+        status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > np.where(b['sell']>=54,62,rule.end)).sum(),
         crossed=(b['o'][hit] >= rule.target[i, j]).sum(),
         gross=b['gross'].sum()/100, fee=b['fee'].sum()/100, net=b['net'].sum()/100,
         impact=(b['gross'] - b['net'] - b['fee']).sum()/100,
@@ -146,6 +146,8 @@ def judge(out, pairs, number):
         t = tests[left]
         t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number == 76 and left in 'AB':
+            t['powered'] &= bool(min(main['night'][left]['halves'])>=20)
         if number == 73 and left=='C':
             t['powered'] &= bool(min(main['C_A']['different'])>=10)
         if number == 72:

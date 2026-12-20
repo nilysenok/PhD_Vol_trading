@@ -25,6 +25,10 @@ for row in csv.DictReader((HERE/'RESULTS.csv').open()):
             for name,sign in ((a,1),(b,-1)):
                 rows=data[name]
                 np.add.at(x,rows['day'],rows['net']*sign)
+                if run.startswith('r76'):
+                    carry=rows[rows['sell']>=54]
+                    np.add.at(x,carry['day'],-sign*carry['next_net'])
+                    np.add.at(x,carry['day']+1,sign*carry['next_net'])
             for k in (21,10,42):
                 checks+=1
                 lb,pv=sampling(x+round(offset*100000),952,k)
