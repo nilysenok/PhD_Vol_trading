@@ -27,3 +27,23 @@ def test394_common_order_before_price(delay):
     assert x['N'][0]['status']=='guard'
     assert x['A'][0]['trigger']==a['trigger'] and x['A'][0]['sell']==a['sell']
     assert x['C'][0]['sell']==62 and x['C'][0]['morning']==-1
+
+
+def test395_prior_peers():
+    from .rules395 import rules
+    p=shock()
+    def choices():
+        rules(p)
+        return ''.join(k for k in 'ABCT' if p.entries[k][120,0]==10)
+    p.close[120,1:9,9]=101.
+    p.close[120,9:,9]=99.
+    assert choices()=='AT'
+    p.close[120,9,9]=100.
+    p.market[120,9,3]=101.
+    assert choices()=='BCT'
+    p.market[120,10:,3]=75.
+    assert choices()=='BCT'
+    p.market[120,6,3]=np.nan
+    assert choices()=='CT'
+    p.close[120,16,2]=np.nan
+    assert choices()=='T'

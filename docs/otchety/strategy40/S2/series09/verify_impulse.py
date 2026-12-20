@@ -97,3 +97,23 @@ def verify394(p,sig):
             assert [early/100,late/100]==v[k]['n_cash']
     p.prove_pairs=prove
     return entry
+
+
+def verify395(p,sig):
+    from .verify_prices import standard
+    from .verify_select import validate,with_timing
+    clocks={k:np.zeros(p.present.shape[:2],int) for k in 'ABCT'}
+    for t in range(10,44,3):
+        for i,j in zip(*np.where(standard(p,t))):
+            ix=p.market[i,t-9:t-3,3]
+            final=p.market[i,t-1,3]
+            other=np.arange(17)!=j
+            history=p.close[i,other,t-9:t-3]
+            ratio=p.close[i,other,t-1]/history.min(1)
+            flags=dict(T=True,A=np.isfinite(ix).all() and min(ix)<=final<=max(ix),
+                       B=np.isfinite(ix).all() and max(ix)<final,
+                       C=np.isfinite(ratio).all() and sum(sorted(ratio)[7:9])>2)
+            for k,ok in flags.items():
+                if ok and not clocks[k][i,j]:
+                    clocks[k][i,j]=t
+    return with_timing(p,validate(p,sig,clocks),'T','ABC')
