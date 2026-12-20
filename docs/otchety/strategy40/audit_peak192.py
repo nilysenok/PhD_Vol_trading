@@ -13,7 +13,7 @@ from audit_trend import HERE, need, saved, sequence, signed, source_folder
 TREND='ddcac0dd30c35a35299ceac9270c78d6634f923ef784a051f1f022fb794b08b9'
 CAP='e834e579033fe69750b967e7476023bf8fe41061ae041b6ef5bd64fac204244c'
 AXIS='0688677e56ac9d6ce58ddccc0fe3def3a15c4d4d74103fa73f9e50252df296cb'
-MAIN=('main','entry','exit','both')
+MAIN=('main','entry','exit','both','main_double_fee','both_double_fee')
 DIAGNOSTIC=('close','next')
 
 
