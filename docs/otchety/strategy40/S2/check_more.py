@@ -230,3 +230,15 @@ def verify90(p,sig):
                 ok=val<0 and b>0 and v>0 and t>0
                 tests=(val<m0-2*b,val<m0-2*v,val<m-2*t and gap<3,val<m-2*t)
                 assert all(sig[k+'signal'][i-p.first,j]==(ok and z) for k,z in zip('ABCD',tests))
+
+
+def verify91(p,sig):
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    s=robust(x)
+    e=((s>0)&(x < -2*s))[p.first:]
+    for k in 'ABCD':
+        for name in ('signal','accept'):
+            assert np.array_equal(e,sig[k+name])
+        assert np.allclose(p.close[p.first:,:,2][e]*.999,sig[k+'anchor'][e])

@@ -153,8 +153,10 @@ def verify77(p,sig):
 
 
 def route(p,i,j,mode,limit,k,cfg):
-    if mode not in ('once','retry','withdraw','rest','null_retry'):
+    if mode not in ('once','retry','withdraw','rest','null_retry','phase','depleted','follows'):
         return k,p.open[i,j,k],False,'no_open'
+    if mode=='phase' and cfg.delay:
+        return k,np.nan,False,'phase'
     periods=1 if mode=='once' else 2
     for ix in range(periods):
         t=k+ix
@@ -163,6 +165,12 @@ def route(p,i,j,mode,limit,k,cfg):
         value=p.close[i,j,k]*.999 if ix and mode=='retry' else limit
         if mode!='null_retry' and value>p.low[i,j,t]:
             return t,value,True,'limit'+str(ix+1)
+        if ix==0:
+            lost=(p.close[i,j,k]*1.0022)**2>=p.open[i,j,1]*p.close[i,j,2]
+            m=p.market[i,k,3]
+            if mode=='phase' or (mode=='depleted' and lost) or (
+                    mode=='follows' and (not np.isfinite(m) or m<p.market[i,2,3])):
+                return k,np.nan,False,mode
         if ix==0 and mode=='withdraw':
             px=p.high if cfg.upper else p.low
             past=[px[d,j,k]*p.volume[d,j,k] for d in range(i-40,i)

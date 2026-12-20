@@ -7,11 +7,17 @@ def route(p,i,j,k,rule,forecast,passive=True):
     if mode.startswith('null_'):
         mode=mode[5:]
         passive=False
+    if mode=='phase' and k>=4:
+        return k,np.nan,False,'phase'
     limit=rule.anchor[i,j]
     if not p.present[i,j,k]:
         return k,np.nan,False,'no_open'
     if passive and p.low[i,j,k]<limit:
         return k,limit,True,'limit1'
+    if (mode=='phase' or
+        (mode=='depleted' and p.close[i,j,k]*1.0022>=np.sqrt(p.open[i,j,1]*p.close[i,j,2])) or
+        (mode=='follows' and not p.market[i,k,3]>=p.market[i,2,3])):
+        return k,np.nan,False,mode
     if mode=='once':
         return k,np.nan,False,'expired'
     if mode=='withdraw' and p.low[i,j,k]*p.volume[i,j,k]<forecast/2:

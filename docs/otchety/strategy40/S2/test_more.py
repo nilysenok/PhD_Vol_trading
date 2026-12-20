@@ -114,3 +114,16 @@ def test_training_minimum():
     x=np.array([[1,np.nan],[0,2],[2,1]])
     m,s=estimate(x,3)
     assert m[0]==1 and s[0]==1.4826 and np.isnan(s[1])
+
+
+def test_expiry_before_retouch():
+    import rules91
+    from limit_order import route
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.low[120,0,3:5]=[97,96]
+    p.close[120,0,3]=99
+    p.market[120,3,3]=99
+    r=rules91.rules(p)
+    assert [route(p,120,0,3,r[k],1)[3] for k in 'ABCD']==['phase','depleted','follows','limit2']
+    assert route(p,120,0,4,r['A'],1)[3]=='phase'
