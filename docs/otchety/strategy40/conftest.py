@@ -6,9 +6,10 @@ import sys
 import pytest
 
 HERE = Path(__file__).resolve().parent
-# S5 also has nested suites importing the sibling 'conditional' package.
-if str(HERE/'S5') not in sys.path:
-    sys.path.append(str(HERE/'S5'))
+# Nested suites use their own strategy's fixtures and local packages.
+for tree in ('S2','S5'):
+    if str(HERE/tree) not in sys.path:
+        sys.path.append(str(HERE/tree))
 
 # This frozen CLI writes a numbered evidence file. test_market_fixtures.py calls its
 # two checks directly, with ephemeral storage and no change to the numbered proof.
@@ -24,6 +25,12 @@ def fixture_reader(reader, panel):
                 raise AssertionError('S3 synthetic test attempted to read the development panel')
         return reader(source,*args,**kwargs)
     return load
+
+
+@pytest.fixture
+def guarded_reader_factory():
+    """Expose the exact guard to its test without importing a conftest by name."""
+    return fixture_reader
 
 
 @pytest.fixture(autouse=True)

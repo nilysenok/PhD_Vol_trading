@@ -134,5 +134,79 @@ def audit():
     demand(len(ids)==54,'identity coverage')
 
 
+def storage():
+    pin = '22fbd1145229387bb5c8f624c1333c20928750bdac13068c14f73fbc258a201a'
+    events = lines(read(HERE/'S6/crash02.jsonl',pin))
+    demand([v['event'] for v in events]==['START','FIT','ROOT']+
+           ['LOAD_START','CRASH','RECOVERED']*2+['PASS'],'crash test')
+    start = events[0]
+    demand(start['limit']==start['reserve']==2**31 and start['calls']==0,'scope')
+    read(HERE/'S6_BUDGET01.md',start['decision'])
+    read(HERE/'S6/quota_s6.py',start['runner'])
+    forecast = lines(read(HERE/'S6/forecast01.jsonl',start['forecast']))
+    demand(forecast[-1]['event']=='OVER_LIMIT' and forecast[0]['edge']==PINS['edge_01'][0],'forecast')
+    base = Path(events[2]['path'])
+    demand(base.parent==BASE and re.fullmatch('s601-load02-[a-zA-Z0-9_-]+',base.name)
+           and events[-1]['retained']==str(base),'test path')
+    for i,role in enumerate(('author','independent')):
+        folder = base/role
+        begin,crash,after = events[3+i*3:6+i*3]
+        plan = forecast[i+1]
+        demand(plan['role']==begin['role']==crash['role']==after['role']==role,'role')
+        demand(crash['code']==73 and after['duplicate_rejected'] is True,'interruption')
+        demand(after['charged']+after['remaining']==2**31 and after['remaining']>0,'cost')
+        demand(begin['free']>(3-i)*2**31 and plan['reserved']==events[1]['charges'][i],'reserve')
+        items = plan['entries']
+        demand(len(items)==244 and len(list((folder/'selected').glob('*.parquet')))==244,'files')
+        total = 0
+        for j,item in enumerate(items):
+            buf = read(folder/'selected'/f'{j:03}.parquet',item['sha'])
+            count = pq.read_metadata(BytesIO(buf)).num_rows
+            demand(count==item['rows'] and len(buf)==item['logical'],'size')
+            if item['clone'] is not None:
+                src = item['clone']
+                demand(0<=src<j,'clone order')
+                if item['key'].endswith('/positions'):
+                    # These files share a prefix and copy only modified blocks.
+                    old = read(folder/'selected'/f'{src:03}.parquet',items[src]['sha'])
+                    width = 65536
+                    demand(old[:width]==buf[:width],'first block')
+                    blocks = sum(old[k:k+width]!=buf[k:k+width] for k in range(0,len(buf),width))
+                    if len(buf)<len(old) and len(buf)%width==0:
+                        blocks += 1
+                    demand(item['charge']==min(item['full'],blocks*width+16384),'modified blocks')
+                else:
+                    demand(items[src]['sha']==item['sha'] and item['charge']==16384,'shared bytes')
+            total += count
+        demand(total==plan['rows']==137524235,'actual row count')
+        raw = read(folder/'emergency.bin',after['proof'])
+        end = 8+int.from_bytes(raw[:8],'big')
+        slot = json.loads(raw[8:end],object_pairs_hook=unique)
+        demand(len(raw)==262144 and raw[-64:]==digest(raw[:-64]).encode() and not any(raw[end:-64])
+               and slot==dict(event=after['terminal'],tree=after['prefix']),'emergency')
+        tree = []
+        for path in folder.rglob('*'):
+            demand(not path.is_symlink(),'linked payload')
+            key = path.relative_to(folder).as_posix()
+            if key=='emergency.bin':
+                continue
+            if path.is_dir():
+                tree.append((key,None,None))
+            else:
+                body = read(path)
+                tree.append((key,len(body),digest(body)))
+        demand(digest(json.dumps(sorted(tree),separators=(',',':')).encode())==slot['tree'],'tree prefix')
+        lifecycle = read(folder/'selected/lifecycle.jsonl',after['terminal']['prefix_sha256'])
+        demand(lifecycle==read(folder/'selected/START.json') and
+               lines(lifecycle)==[crash['seal']['start']],'entry')
+        initial = crash['seal']['start']
+        demand(initial['status']=='START' and initial['provenance_sha256']==start['forecast']
+               and after['terminal']['status']=='INTERRUPTED' and all(
+                   after['terminal'][k]==initial[k] for k in ('attempt_id','role','run_id','provenance_sha256')
+               ),'recovered identity')
+        print('PASS',role,total,after['charged'],after['terminal']['status'])
+
+
 if __name__=='__main__':
     audit()
+    storage()

@@ -1,16 +1,15 @@
 """The S3 guard is exercised with empty temp directories, never the real feed."""
-from conftest import fixture_reader
 import pytest
 
 
-def test_reject_panel_before_pandas(tmp_path):
+def test_reject_panel_before_pandas(tmp_path, guarded_reader_factory):
     panel = tmp_path.resolve()/'s3-70'
     panel.mkdir()
     denied = panel/'h1.parquet'
     link = tmp_path/'alias'
     link.symlink_to(panel,target_is_directory=True)
     called = []
-    guarded = fixture_reader(called.append,panel)
+    guarded = guarded_reader_factory(called.append,panel)
     for path in [denied,str(denied),link/'h1.parquet',panel, panel/'a/../h1.parquet']:
         with pytest.raises(AssertionError, match='development panel'):
             guarded(path)
