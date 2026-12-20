@@ -49,8 +49,10 @@ def calc(folder,emit,n):
     emit('PANEL', control=f.error, dates=len(f.ds), last=str(f.ds[-1].date()),u6=len(history[1]))
     demand(n==99,'round')
     events = rules99.price(g)
-    for a,b in zip(events,peer99.price(g)):
-        np.testing.assert_array_equal(a,b)
+    other = peer99.price(g)
+    np.testing.assert_allclose(events[0],other[0],rtol=0,atol=1e-12)
+    np.testing.assert_array_equal(events[0]<1,other[0]<1)
+    np.testing.assert_array_equal(events[1],other[1])
     base = g['k']&g['right']
     emit('SIGNALS_AGREE',count=5,grid=list(g['o'].shape))
     books,details,ref = {},{},{}

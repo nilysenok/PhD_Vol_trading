@@ -7,7 +7,8 @@ from test_95 import sample
 def compare(g,d=(1,1)):
     s,h = rules99.price(g)
     v,p = peer99.price(g)
-    np.testing.assert_allclose(s,v,atol=1e-10,rtol=0)
+    np.testing.assert_allclose(s,v,atol=1e-12,rtol=0)
+    np.testing.assert_array_equal(s<1,v<1)
     np.testing.assert_array_equal(h,p)
     x,m = rules99.limit(g,h,d)
     y,n = peer99.limit(g,p,d)
