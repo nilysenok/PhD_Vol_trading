@@ -230,3 +230,13 @@ def test_strict_positive_range_inclusive_quarter():
     from .rules238 import bottom
     y=np.array([[.15,.151,.1,.13]])
     assert bottom(y,np.array([[.3,.3,.1,.3]]),np.full_like(y,.10)).tolist()==[[True,False,False,True]]
+
+
+def test_second_bar_containment_and_turnover():
+    from .rules239 import masks
+    def pairs(v):
+        return np.array([v],float)
+    a,b,c=masks(pairs([[11,10],[11,10],[11,11]]),pairs([[9,9],[9,8],[9,10]]),
+                pairs([[12,11],[12,11],[12,11]]),pairs([[2,1],[2,1],[2,2]]),np.array([[2,3]]))
+    assert a.tolist()==[[True,False,False]] and b.tolist()==[[False,False,True]]
+    assert np.array_equal(a,c)

@@ -219,3 +219,25 @@ def verify238(p,sig):
     for k,z in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,x,s,e,z)
     return dict.fromkeys('ABCD',2)
+
+
+def hits(p):
+    from .verify import morning
+    x,s,e=morning(p)
+    return x,s,e&(p.close[:,:,1]<p.close[:,:,0])
+
+
+def verify239(p,sig):
+    x,s,e=hits(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    for i,j in zip(*np.where(e)):
+        f,z=p.close[i,j,1:3]
+        l,r=p.low[i,j,1:3]
+        h,k=p.high[i,j,1:3]
+        v,u=p.volume[i,j,1:3]
+        a[i,j]=z<f and r*u<l*v and k/r<h/l
+        b[i,j]=l<=r and r*u>l*v
+        c[i,j]=z<f and l<=r and h>=k and p.market[i,2,3]>p.market[i,1,3]
+    for k,z in zip('ABCDU',(a,b,c,e,e)):
+        confirm(p,sig,k,x,s,e,z)
+    return dict(A=3,B=3,C=3,D=3,U=2)
