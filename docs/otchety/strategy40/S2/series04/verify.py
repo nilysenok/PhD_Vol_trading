@@ -204,3 +204,21 @@ def audit(p,name,n,output,folder):
                 bootstrap=checks,comparisons=len(errors)*4)
     write(output/'audit.json',record)
     print(name,record['comparisons'],max(errors),totals['base'])
+
+
+def verify179(p,sig):
+    from series03.verify_orders import up
+    x,s,n=up(p)
+    e=reserve(p,n,5)
+    for k in 'ABCD':
+        check(p,sig,k,x,s,e)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(e)):
+        series=p.close[i-1:i+5,j,45]
+        a=[54*t+46 for t in range(1,5) if series[t+1]>=series[0]]
+        c=[54*t+46 for t in range(1,5) if series[t+1]<np.nanmin(series[1:t+1])]
+        repeat=p.close[i+1,j,0]>p.close[i+1,j,1]
+        dates=[min(a+[278]),278 if repeat else 56,min(c+[278]),62 if repeat else 56]
+        for k,r in zip('ABCD',dates):
+            assert sig[k+'anchor'][i-p.first,j]==r
+    return {k:46 for k in 'ABCD'}

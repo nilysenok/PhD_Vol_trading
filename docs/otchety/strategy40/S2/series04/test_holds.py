@@ -70,3 +70,12 @@ def test_reentry_block_and_cash_after_realized_loss():
     p.open[123,0,8]=85.
     b=trade(p,dict(A=u),Scenario(),[('A',)])['A']
     assert b['q'][0]>b['q'][1]>0 and b['net'][0]<0
+
+
+def test_new_low_after_a_missing_close():
+    from .rules179 import deadlines
+    p,e=example()
+    p.close[119:125,0,45]=[104,95,np.nan,94,104,89]
+    p.close[121,0,1]=90
+    r=deadlines(p,e)
+    assert [r[k][120,0] for k in 'ABCD']==[208,278,154,62]
