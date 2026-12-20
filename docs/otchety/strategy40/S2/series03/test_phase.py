@@ -424,3 +424,15 @@ def test_weekend_uses_live_rate_only():
     from series03.rules174 import calendar
     g,r=calendar(pd.to_datetime(['2018-01-05','2018-01-08','2018-01-09']),np.array([.01,.06,.02]))
     assert g.tolist()==[3,1,1] and np.allclose(r,[.03,.02,.02])
+
+
+def test_pressure_requires_both_past_sides():
+    from series03.rules175 import constrained
+    a=np.full((22,1),1.e7)
+    b=a.copy()
+    a[:5]=1
+    b[1:5]=1
+    b[21]=1
+    assert constrained(a,b)[21,0]==1
+    b[5]=np.nan
+    assert constrained(a,b)[21,0]==.5
