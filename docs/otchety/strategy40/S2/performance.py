@@ -149,7 +149,7 @@ def judge(out, pairs, number):
                         and min(t['different']) >= 10)
         if number == 76 and left in 'AB':
             t['powered'] &= bool(min(main['night'][left]['halves'])>=20)
-        if number == 73 and left=='C':
+        if number in (73,78) and left=='C':
             t['powered'] &= bool(min(main['C_A']['different'])>=10)
         if number == 72:
             t['powered'] &= bool(min(main['paired'][left]['halves'])>=20)

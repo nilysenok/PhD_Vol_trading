@@ -70,7 +70,7 @@ def calculate(p, module, dest, number):
         if number == 67:
             for a,b in [('A','C'),('S','B')]:
                 summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
-        if number == 73:
+        if number in (73,78):
             summary[scenario]['C_A']=contrast(p,arrays['C'],arrays['A'],cfg,0,False)
         if number == 77:
             from collections import Counter

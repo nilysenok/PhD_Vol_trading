@@ -172,3 +172,29 @@ def route(p,i,j,mode,limit,k,cfg):
     if mode.endswith('retry'):
         return k+2,p.open[i,j,k+2],False,'no_open'
     return k+periods-1,np.nan,False,'expired'
+
+
+def verify78(p,sig):
+    from check_signals import robust
+    base=p.open[:,:,1]
+    c,z=p.close[:,:,2],p.close[:,:,3]
+    x=np.log(c/base)
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    s=robust(x)
+    mask=(s>0)&(x < -2*s)&(z<np.sqrt(base*c))
+    for k in 'ABCDT':
+        assert np.array_equal(mask[p.first:],sig[k+'signal'])
+    for d,j in zip(*np.nonzero(mask[p.first:])):
+        i=d+p.first
+        hist=[p.volume[t,j,4]*p.low[t,j,4] for t in range(i-40,i)
+              if np.isfinite(p.close[t,j,4]+p.close[t,j,53])]
+        cash=min(10000000/17,median(hist[-20:])/10) if len(hist)>=20 else 0
+        ratio=np.sqrt(base[i,j]*c[i,j])/z[i,j] * 9988/10000 * 1999/2001
+        for k,r in zip('ABCDT',(ratio>1.0012,ratio>1,(ratio/1.0012-1)*cash>2000,True,True)):
+            assert sig[k+'accept'][d,j]==r
+
+
+def same(books,pairs):
+    for k,v in pairs:
+        mask=books[k]['q']>0
+        assert np.array_equal(books[k][mask],books[v][mask])

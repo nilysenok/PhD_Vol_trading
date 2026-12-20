@@ -402,3 +402,11 @@ def test_price_change_same_lot():
     b['o']+=.01
     y=matrices(p,b,cfg)
     assert contrast(p,x,y,cfg,0,False)['different']==[2,2]
+
+
+def test_cash_gate():
+    from rules78 import surplus
+    a,b,c=surplus(101,100,np.array([10000.,10000000.]))
+    assert a and b and not c[0] and c[1]
+    a,b,c=surplus(100.26,100,10000000.)
+    assert not a and b and not c
