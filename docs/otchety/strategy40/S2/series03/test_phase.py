@@ -417,3 +417,10 @@ def test_sector_tie_is_resolved_on_panel_order():
 def test_isolated_signal_does_not_clear_mass_risk():
     from series03.rules173 import cooldown
     assert cooldown([2,1,3,2,0,3]).tolist()==[True,True,False,False,True,True]
+
+
+def test_weekend_uses_live_rate_only():
+    import pandas as pd
+    from series03.rules174 import calendar
+    g,r=calendar(pd.to_datetime(['2018-01-05','2018-01-08','2018-01-09']),np.array([.01,.06,.02]))
+    assert g.tolist()==[3,1,1] and np.allclose(r,[.03,.02,.02])

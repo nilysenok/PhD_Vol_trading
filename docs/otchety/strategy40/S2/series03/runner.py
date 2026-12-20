@@ -77,7 +77,7 @@ def main(action,n,name,other=None):
         publish(name,other,sys.stdin.read(),FOLDER,138)
         return
     assert 138<=n<=177 and action in ('run','audit')
-    files=sources(n)
+    files=sources(n)+(['verify_last.py'] if n>=174 else [])
     module=import_module(f'series03.rules{n}')
     files+=list(getattr(module,'FILES',()))
     with attempt(other if action=='audit' else name,files,FOLDER) as output:
@@ -96,7 +96,9 @@ def main(action,n,name,other=None):
                 print(k,t['different'],[a for a,v in t['checks'].items() if not v])
         else:
             from audit import audit
-            if n>=159:
+            if n>=174:
+                from series03 import verify_last as verify
+            elif n>=159:
                 from series03 import verify_orders as verify
             else:
                 from series03 import verify
