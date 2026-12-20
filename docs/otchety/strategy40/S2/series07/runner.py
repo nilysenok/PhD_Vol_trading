@@ -10,7 +10,7 @@ FOLDER=HERE/'series07'
 
 
 def sources(n,module):
-    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_wait.py','test_across.py','test_capacity.py','test_retry.py','test_prior.py','verify_prior.py','verify_retry.py','verify_capacity.py','test_filters.py','verify_filters.py','filters.py','test_late.py','verify_late.py','late.py','test_evening.py','verify_evening.py','evening.py','test_sales.py','verify_sales.py','at_open.py','across.py','verify_across.py','verify_wait.py','verify_dusk.py','orders.py',
+    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_wait.py','test_across.py','test_capacity.py','test_retry.py','test_prior.py','test_final.py','verify_final.py','verify_prior.py','verify_retry.py','verify_capacity.py','test_filters.py','verify_filters.py','filters.py','test_late.py','verify_late.py','late.py','test_evening.py','verify_evening.py','evening.py','test_sales.py','verify_sales.py','at_open.py','across.py','verify_across.py','verify_wait.py','verify_dusk.py','orders.py',
             '../series06/publish.py','../series06/at_open.py','../series06/verify_day.py',
             '../series06/PROTOCOL.md','../series06/rules267.py','../series06/rules268.py',
             '../series03/rules153.py','../series04/rules180.py',
