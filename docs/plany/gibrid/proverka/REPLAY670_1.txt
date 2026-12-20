@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/replay670.py", line 76, in <module>
-    if __name__=='__main__':freeze()
-  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/replay670.py", line 49, in freeze
-    assert set(np.unique(t))<={0,1}
-AssertionError

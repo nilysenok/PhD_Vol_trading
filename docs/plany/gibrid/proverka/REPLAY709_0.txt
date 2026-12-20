@@ -1,2 +1,0 @@
-PASS /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka 54 270 276
-PASS /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid 54 270 276

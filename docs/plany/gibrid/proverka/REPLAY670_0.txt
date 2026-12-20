@@ -1,9 +1,0 @@
-fatal: path 'docs/plany/gibrid/kartochki/K673_krug670.md' exists on disk, but not in '9a5d61558'
-Traceback (most recent call last):
-  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/replay670.py", line 7, in <module>
-    assert (repo/card).read_bytes()==subprocess.check_output(['git','show','9a5d61558:'+card],cwd=D)
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['git', 'show', '9a5d61558:docs/plany/gibrid/kartochki/K673_krug670.md']' returned non-zero exit status 128.
