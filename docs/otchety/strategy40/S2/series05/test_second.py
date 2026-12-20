@@ -1,0 +1,31 @@
+"""Small panels only, no historical prices."""
+import numpy as np
+from series04.test_holds import example,Scenario,trade
+
+
+def test_two_losses_are_required_and_delay_matches():
+    from . import rules218
+    p,e=example()
+    p.close[121,0,:2]=[100.,99.]
+    from unittest.mock import patch
+    with patch.object(rules218,'signal',return_value=(e.astype(float),e.astype(float),e)):
+        u=rules218.rules(p)
+        assert np.flatnonzero(u['A'].signal[:,0]).tolist()==[121]
+        x=trade(p,u,Scenario(delay=1),rules218.GROUPS)
+        assert [x[k]['buy'][0] for k in 'ABCD']==[3,9,47,3]
+        assert x['D']['sell'][0]==47 and not x['D']['future_net'].any()
+        assert x['C']['sell'][0]==224
+        p.present[121,0,47:53]=False
+        f=trade(p,u,Scenario(delay=1),rules218.GROUPS)
+        assert f['D']['early_miss'][0] and f['D']['sell'][0]==224 and f['C']['q'][0]==0
+        p.close[121,0,1]=100.
+        assert not rules218.rules(p)['A'].signal.any()
+
+
+def test_exclude_dates_first_with_stable_ties():
+    from .runner import tails
+    from .verify import stress
+    a=np.zeros((10,17),int)
+    a[[0,2,4,8],0]=300
+    a[[1,7],1]=220
+    assert tails(a,5)==stress(a,5)==[0.,3.]

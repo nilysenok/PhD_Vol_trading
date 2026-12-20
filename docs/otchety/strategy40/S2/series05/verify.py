@@ -1,0 +1,118 @@
+"""Independent schedule, cash and exclusions, using the archived fractional ledger."""
+import json
+from fractions import Fraction
+import numpy as np
+from k12dev import TEMP,sha,write,NAMES
+from book import SCENARIOS
+from audit import check_metrics,sampling
+from rules65 import read as payouts
+from series02.reference import read
+from series04.verify import replay,settled,reserve
+
+
+def stress(a,split):
+    result=a.copy()
+    sums=list(map(int,a.sum(1)))
+    for _ in range(3):
+        i=sums.index(max(sums))
+        result[i]=0
+        sums[i]=-10**25
+    t=list(map(int,result.sum(0)))
+    result[:,t.index(max(t))]=0
+    return [int(z.sum())/100 for z in (result[:split],result[split:])]
+
+
+def audit(p,name,n,output,folder):
+    records=[x for x in map(json.loads,(folder/'journal.jsonl').read_text().splitlines()) if x['id']==name]
+    assert [x['state'] for x in records]==['START','COMPLETE']
+    loc=TEMP/name
+    for k,v in records[1]['output'].items():
+        assert sha(loc/k)==v
+    result=json.loads((loc/'summary.json').read_text())
+    assert result['number']==n and result['reference_sha']==sha(TEMP/'calendar02a'/'reference.npz')
+    with np.load(loc/'signals.npz') as data:
+        sig=dict(data)
+    assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
+    methods=globals()
+    entry=methods['verify'+str(n)](p,sig)
+    active_ref,ref=read(p.days)
+    p.payouts={}
+    for v in payouts().itertuples():
+        d=(p.calendar<=v.last_cum_date).sum()-p.first
+        key=d,NAMES.index(v.ticker)
+        p.payouts[key]=p.payouts.get(key,Fraction(0))+Fraction(str(v.dps_rub))
+    totals,errors,checks={},[],{}
+    for sc,cfg in SCENARIOS.items():
+        p.scenario=cfg
+        report=result['scenarios'][sc]
+        with np.load(loc/(sc+'.npz')) as file:
+            books=dict(file)
+        if getattr(p,'training',False):
+            p.history=books['D']
+        wallets={k:settled(b,cfg,len(p.days)) for k,b in books.items()}
+        totals[sc]={}
+        money={}
+        indexed={}
+        for k,b in books.items():
+            group,=[g for g in result['groups'] if k in g]
+            funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
+            net,exp,active,r,cost,claims=replay(p,sig,b,k,cfg,entry[k],funds)
+            errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
+            v=report['extra'][k]
+            assert abs(cost-v['interest'])<1.e-6 and claims==round(100*v['claims'])
+            assert np.allclose(v['market'],[np.nansum(x)/100 for x in np.split(r,[p.split])],atol=1.e-6,rtol=0)
+            totals[sc][k]=[len(b),active.sum(),net.sum()]
+            money[k]=net
+            indexed[k]=r
+            if sc=='base':
+                a=result['attribution'][k]
+                same=active.any(1)&active_ref
+                own=active.any(1)&~active_ref
+                assert (a['dates'],a['additional'])==(same.sum(),own.sum())
+                assert net[same].sum()==round(100*a['net']) and net[own].sum()==round(100*a['outside'])
+                assert abs(ref[same].sum()-a['bi'])<1.e-6
+                assert abs(ref[~active.any(1)].sum()-a['bi_only'])<1.e-6
+        for k,d,shift in result['pairs']:
+            for label,table in [('cut',money[k]),('delta_cut',money[k]-money[d])]:
+                assert stress(table,p.split)==report['extra'][k][label]
+            daily=(money[k]-money[d]).sum(axis=1)
+            t=report['tests'][k]
+            unit=cfg.capital//100
+            assert np.allclose([a.mean()/unit for a in np.split(daily,[p.split])],t['halves'])
+            if sc=='base':
+                checks[k]={}
+                for size in (10,21,42):
+                    lb,pv=sampling(daily+round(shift*unit),p.split,size)
+                    checks[k][size]=(lb/unit,pv)
+                    other=t['blocks'][str(size)]
+                    assert abs(lb/unit-other['lb'])<1.e-10 and pv==other['p']
+    record=dict(source=name,summary=sha(loc/'summary.json'),max_error=max(errors),totals=totals,
+                bootstrap=checks,comparisons=len(errors)*4)
+    write(output/'audit.json',record)
+    print(name,record['comparisons'],max(errors),totals['base'])
+
+
+def morning(p):
+    from series03.verify_orders import up
+    x,s,e=up(p)
+    return x,s,np.roll(reserve(p,e,5),1,0)
+
+
+def confirm(p,sig,k,x,s,e,allow=None,deadline=224):
+    for name,val in [('reference',p.close[:,:,45]),('scale',s),('shock',x)]:
+        assert np.allclose(sig[k+name],val[p.first-1:-1],atol=1.e-12,rtol=0,equal_nan=True)
+    assert np.array_equal(sig[k+'signal'],e[p.first:])
+    assert np.array_equal(sig[k+'accept'],(e if allow is None else allow)[p.first:])
+    assert np.isposinf(sig[k+'target']).all()
+    assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==deadline)
+
+
+def verify218(p,sig):
+    x,s,e=morning(p)
+    for i,j in zip(*np.where(e)):
+        e[i,j]=p.close[i,j,0]>p.close[i,j,1]
+    for k in 'ABCD':
+        confirm(p,sig,k,x,s,e)
+    p.quick=46
+    p.attempted=lambda k,i,j,o,q,cfg:k=='D'
+    return dict(A=2,B=8,C=46,D=2)
