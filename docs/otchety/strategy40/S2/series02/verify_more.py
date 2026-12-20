@@ -82,3 +82,37 @@ def verify122(p,sig):
     for k,e in zip('ABCD',[d&a,b[p.first:],c[p.first:],d]):
         assert np.array_equal(e,sig[k+'accept'])
         assert np.array_equal(d if k=='A' else e,sig[k+'signal'])
+
+
+def verify123(p,sig):
+    groups=['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']
+    def change(a):
+        return np.log(a/a.shift(3)).where(a.rolling(4).count()==4)
+    x=change(pd.DataFrame(p.close[:,:,51],columns=NAMES))
+    index=change(pd.Series(p.market[:,51,3]))
+    v=pd.DataFrame(p.low[:,:,1]*p.volume[:,:,1],columns=NAMES)
+    v=v.where(np.isfinite(p.close[:,:,53]))
+    turn=v*0.
+    for key in NAMES:
+        t=v[key].dropna()
+        recent=pd.Series(t.index,index=t.index).shift(19)
+        age=recent.reindex(v.index).ffill().shift(4)
+        z=t.rolling(20).median().reindex(v.index).ffill().shift(4)
+        turn[key]=z.where(age>=v.index-43)
+    a,b,c=[x*np.nan for _ in range(3)]
+    for g in groups:
+        members=g.split()
+        others=x.drop(columns=members)
+        for key in members:
+            a[key]=x[members].drop(columns=key).mean(axis=1,skipna=False)
+            b[key]=others.mean(axis=1).where(others.count(axis=1)>=10)
+            weights=turn.drop(columns=key)
+            use=weights.notna().any(axis=1)
+            names=weights.loc[use].idxmax(axis=1)
+            c.loc[use,key]=[x.at[t,j] for t,j in names.items()]
+    h=[v.to_numpy() for v in (x-a,x-b,x-c,x.sub(index,axis=0))]
+    s=list(map(robust,h))
+    ok=(x.to_numpy()<0)&np.logical_and.reduce([np.isfinite(t)&(z>0) for t,z in zip(h,s)])
+    for k,t,z in zip('ABCD',h,s):
+        for attr in ('signal','accept'):
+            assert np.array_equal((ok&(t < -2*z))[p.first-1:-1],sig[k+attr])

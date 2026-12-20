@@ -276,7 +276,7 @@ def judge(out, pairs, number):
         if number==87:
             vals=list(t['years'].values())
             t['checks']['years']=sum(vals)>max(vals)
-        if number == 82:
+        if number in (82,123):
             t['checks']['omit']=min(t['omit_one'].values())>0
         if number == 81:
             for scen in ('base','late'):

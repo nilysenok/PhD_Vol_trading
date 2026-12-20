@@ -273,3 +273,15 @@ def test_no_cross_gap():
     p.close[119,0,51]=np.nan
     r=rules(p)
     assert not r['D'].signal[120,0] and p.counts['missing']==1
+
+
+def test_three_sessions():
+    from series02.rules123 import change,refer
+    from k12dev import NAMES
+    y=np.full((5,17),1.)
+    y[1,0]=np.nan
+    assert np.isnan(change(y)[4,0])
+    x=change(np.ones_like(y))
+    j=NAMES.index('SBER')
+    y[:,j]=100
+    assert (refer(x,y)[3][:,j]!=j).all()
