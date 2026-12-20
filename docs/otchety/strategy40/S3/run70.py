@@ -76,7 +76,7 @@ def book(f, g, signal, name, delays):
 def overlap(f, books):
     ix = f.row
     u = pd.read_parquet(DEST / 'u6.parquet')
-    demand(len(u.columns.levels[0]) == 155 and u.index.equals(f.ds[ix]), 'U6 dates')
+    demand(len(u.columns.levels[0]) == 155 and u.index.as_unit('ns').equals(f.ds[ix].as_unit('ns')), 'U6 dates')
     universe = {k:u[k].dropna() for k in u.columns.levels[0]}
     for k in 'ABC':
         w = books[k]['main']
