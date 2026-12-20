@@ -195,6 +195,10 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==94:
+            t['checks']['equal']=min(t['equal'])>0
+            t['checks']['drawdowns']=all(m[key]<main['arms'][right][key]
+                                       for key in ('drawdown_pct','portfolio_dd_pct'))
         if number==93 and left in 'BC':
             t['checks']['increment']=min(main['B_A' if left=='B' else 'C_B']['halves'])>0
         if number==92:

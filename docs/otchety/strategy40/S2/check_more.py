@@ -293,3 +293,27 @@ def verify93(p,sig):
     for k in 'ABCD':
         for f in ('signal','accept'):
             assert np.array_equal(event[p.first:],sig[k+f])
+
+
+def verify94(p,sig):
+    x,_,e=own(p,1,2)
+    spread=np.log(p.high[:,:,9]/p.low[:,:,9])
+    simultaneous=e.sum(1)>=4
+    for d in range(len(p.days)):
+        i=d+p.first
+        data={}
+        for j in np.flatnonzero(e[i]):
+            h=x[i-120:i,j]
+            v=spread[i-40:i,j]
+            t=e[i-120:i,j]
+            if np.isfinite(v).sum()>=20:
+                data[j]=(median(abs(h[np.isfinite(h)][-60:])),median(v[np.isfinite(v)][-20:]),
+                         (1+simultaneous[i-120:i][t].sum())/(2+t.sum()),1)
+        for col,k in enumerate('ABCD'):
+            assert list(np.flatnonzero(sig[k+'signal'][d]))==list(data)
+            assert np.array_equal(sig[k+'signal'][d],sig[k+'accept'][d])
+            vals=[v[col] for v in data.values()]
+            for j,a in data.items():
+                rank=sum(z>a[col] for z in vals)+.5*(1+vals.count(a[col]))
+                assert sig[k+'weight'][d,j]==rank/(len(data)+1)
+            assert np.isclose(sig[k+'weight'][d].sum(),len(data)/2)

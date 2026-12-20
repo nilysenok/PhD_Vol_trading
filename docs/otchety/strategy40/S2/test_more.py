@@ -150,3 +150,11 @@ def test_partial_and_net():
     assert execute(p,r['B'],Scenario())[0]['over_out']
     assert not execute(p,r['C'],Scenario())[0]['over_out']
     assert rows[2]['saved']>0 and rows[2]['partial']==0 and rows[2]['net']==rows[0]['net']
+
+
+def test_shared_risk_ties():
+    from rules94 import weights,prior
+    x=np.array([[1,1,2,4]])
+    w=weights(x,x<4)
+    assert w.tolist()==[[.625,.625,.25,0]]
+    assert prior(np.ones((123,1)))[-1,0]==120
