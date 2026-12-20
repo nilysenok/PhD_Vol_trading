@@ -214,3 +214,33 @@ def verify192(p,sig):
         b[i,j]=regular<gap
         c[i,j]=min(gap,regular)<0<max(gap,regular)
     return filtered(p,sig,z,s,e,(a,b,c))
+
+
+def extended(p,sig):
+    from series03.verify_orders import up
+    from series03.verify import check
+    z,s,u=up(p)
+    e=reserve(p,u,5)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+    return e
+
+
+def verify193(p,sig):
+    e=extended(p,sig)
+    y=p.close[:,:,45]
+    v=np.log(y/p.market[:,45,3,None])
+    m=pd.DataFrame(v).shift().rolling(20).mean().values
+    for t,j in zip(*np.where(e)):
+        due=dict.fromkeys('ABCD',56)
+        if p.close[t+1,j,1]<p.close[t+1,j,0]:
+            dates=range(t+1,t+5)
+            under=v[t,j]<m[t,j]
+            hits=[[i for i in dates if under and v[i,j]>=m[t,j]],
+                  [i for i in dates if under and v[i,j]>=m[i,j]],
+                  [i for i in dates if y[i,j]>=y[t-1,j]],[]]
+            due={k:(54*(min(q)-t)+46 if q else 278) for k,q in zip('ABCD',hits)}
+        for k,r in due.items():
+            assert sig[k+'anchor'][t-p.first,j]==r
+    return {k:46 for k in 'ABCD'}

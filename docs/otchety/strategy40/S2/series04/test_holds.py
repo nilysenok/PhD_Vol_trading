@@ -221,3 +221,14 @@ def test_gap_and_regular_move_cover_five_sessions():
     assert g[-1]<0<h[-1] and np.isclose(g[-1]+h[-1],np.log(.95))
     o[1]=np.nan
     assert np.isnan(split(y,o)[0][-1,0])
+
+
+def test_fixed_and_rolling_anchors_only_after_extended_morning():
+    from .rules193 import deadlines
+    p,e=example()
+    y=p.close[:,:,45]
+    y[120:123,0]=[90.,99.8,100.]
+    d=order(p,y,y,e,278)
+    r=deadlines(p,d)
+    assert [r[k][120,0] for k in 'ABC']==[154,100,154]
+    assert all(v[120,0]==56 for v in deadlines(p,order(p,y,y,e,56)).values())
