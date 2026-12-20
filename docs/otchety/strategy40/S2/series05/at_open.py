@@ -37,6 +37,8 @@ def trade(p,rules,cfg,groups):
                 turn=cap(p,entry+cfg.delay,cfg.upper)
                 rule=replace(rules[k],entry=entry)
                 fill(p,row,rule,cfg,money,turn,weights,k)
+                if row['q'] and hasattr(p,'order_type'):
+                    row['route']=p.order_type(k,row)
                 assert row['buy']==entry+cfg.delay
                 assert not row['q'] or row['sell']//54==4
                 pending[k][j]=int(row['net'])

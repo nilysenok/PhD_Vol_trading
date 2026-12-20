@@ -262,3 +262,20 @@ def test_stop_after_first_recovery_or_missing_observation():
     assert decide(q,9.,np.full(8,10.),10.,11.)==(0,3,0)
     q[3]=10.
     assert decide(q,8.,np.full(8,10.),10.,10.)==(0,0,5)
+
+
+def test_fixed_quantity_at_guard_and_no_repricing():
+    from types import SimpleNamespace
+    from decimal import Decimal
+    from book import SCENARIOS
+    from .rules241 import submit
+    x=np.array([[[100.,100.,100.5]]])
+    p=SimpleNamespace(close=x.copy(),open=x,present=np.isfinite(x),volume=x,shares={2:np.array([[40.]])})
+    r={}
+    for px in (100.5,90.,101.):
+        x[0,0,2]=px
+        result=submit(p,'A',0,0,2,Decimal(1000),1,SCENARIOS['base'],r)
+        assert r['posted']==9 and (result is None)==(px>100.5)
+    assert r['status']=='guard'
+    x[0,0,2]=99.
+    assert submit(p,'B',0,0,2,Decimal(1000),1,SCENARIOS['base'],r)[2]==4

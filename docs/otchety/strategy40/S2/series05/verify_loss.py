@@ -261,3 +261,40 @@ def verify240(p,sig):
     for k,m in orders.items():
         confirm(p,sig,k,x,s,e,e if k=='D' else m>2)
     return {k:m[p.first:] for k,m in orders.items()}
+
+
+def verify241(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    from audit import amount
+    def past(i,j,k,value):
+        v=[value[t,j,k] for t in range(i-40,i) if np.isfinite(value[t,j,k]+p.close[t,j,-1])]
+        return median(v[-20:]) if len(v)>=20 else np.nan
+    x,s,e=hits(p)
+    accepted=np.zeros_like(e)
+    cash=p.low*p.volume
+    for i,j in zip(*np.where(e)):
+        accepted[i,j]=past(i,j,8,cash)>past(i,j,2,cash)
+    for k in 'ABCD':
+        confirm(p,sig,k,x,s,e,accepted if k=='C' else e)
+    def submitted(row,key,i,j,k,money,lot,cfg):
+        guard=Fraction(str(p.close[i,j,1]))*201/200
+        q=money//(guard*lot*(10000+cfg.bp)/10000)*lot
+        if key=='B':
+            volume=past(i,j,k,p.volume)
+            if np.isnan(volume):
+                assert row['status']=='no_budget' and not row['posted']
+                return None
+            shares=Fraction(str(min(p.volume[i,j,1],volume)))*cfg.participation*cfg.fraction/10000
+            q=min(q,shares//lot*lot)
+        assert q==row['posted']
+        o=p.open[i,j,k]
+        why=('sub_lot' if not q else 'no_open' if not np.isfinite(o)
+             else 'guard' if Fraction(str(o))>guard else None)
+        if why:
+            assert row['status']==why
+            return None
+        assert row['route']=='market'
+        return o,q
+    p.submitted=submitted
+    return {k:np.full(e[p.first:].shape,8 if k=='C' else 2) for k in 'ABCD'}
