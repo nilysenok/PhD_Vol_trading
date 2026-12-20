@@ -99,3 +99,29 @@ def test_status_adapter_recovers_counts_and_cents_with_missing_status():
     a['status']['guard']=2
     with pytest.raises(AssertionError):
         p.proof('A',b,order_totals({},a,cfg))
+
+
+def test_only_past_sales_with_a_stable_tie_break_and_expired_orders():
+    from .rules331 import history
+    from book import Scenario
+    x=np.zeros(8,dtype=FIELDS)
+    x['day']=[0,5,10,15,20,20,20,25]
+    x['j']=[0,0,0,0,0,1,2,0]
+    x['buy'],x['sell'],x['q']=11,224,1
+    x['status'][:2]='guard'
+    x['q'][:2]=0
+    x['debit']=[0,0,1,2,3,4,5,6]
+    x['over_out'][4:7]=True
+    x['sell'][4]=225
+    choose=history(x,Scenario(delay=1))
+    assert choose('A',24,0,16)==(2,3)
+    assert choose('B',24,0,10)==(4,2)
+    assert choose('C',24,0,10)==(2,0)
+    assert choose('A',25,0,16)==(5,15)
+    assert choose('B',25,0,10)==(5,2)
+    assert choose('C',25,0,10)==(3,3)
+    assert choose('C',25,0,16)==(0,0)
+    x['debit'][7]=5000
+    assert history(x,Scenario(delay=1))('A',29,0,10)==(5,15)
+    x['over_out'][5]=False
+    assert history(x,Scenario(delay=1))('C',30,0,10)==(3,2)

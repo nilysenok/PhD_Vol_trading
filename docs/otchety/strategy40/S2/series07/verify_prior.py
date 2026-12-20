@@ -237,3 +237,82 @@ def verify330(p,sig):
                     assert np.array_equal(w,[diff[x['day']<p.split].sum()/100,diff[x['day']>=p.split].sum()/100])
     p.prove_pairs=prove
     return entries
+
+
+def verify331(p,sig):
+    from .verify_wait import base,protect,confirm
+    from .verify_sales import compare
+    src=base(p)
+    entries=protect(p,sig,src,'ABCT',lambda k,i,j,h:(h,True),{})
+    cached={}
+    enabled={}
+    def reassign(k,b,cfg,funds,sig):
+        if cfg not in cached:
+            cached.clear()
+            name,=[h for h,z in SCENARIOS.items() if z==cfg]
+            path=TEMP/'r298a'/(name+'.npz')
+            record,=[r for r in map(json.loads,(HERE/'series07'/'journal.jsonl').read_text().splitlines())
+                     if r['state']=='COMPLETE' and r['id']=='r298a']
+            assert sha(path)==record['output'][path.name]
+            with np.load(path) as data:
+                history=data['T']
+            past={}
+            for r in history:
+                day=int(r['day'])
+                past.setdefault(('B',r['j']),[]).append((day+4,0,r['j'],int(r['status']=='guard')))
+                if r['q']:
+                    end=day+int(r['sell'])//54,int(r['sell'])%54,int(r['j'])
+                    hour=(int(r['buy'])-cfg.delay-10)//6
+                    for a in range(hour-1,hour+2):
+                        past.setdefault(('A',a),[]).append((*end,int(r['debit'])))
+                    past.setdefault(('C',hour),[]).append((*end,int(r['over_out'])))
+            cached[cfg]={key:sorted(value) for key,value in past.items()}
+        slots=sig[k+'entry'].copy()
+        assert np.array_equal(slots,np.where(sig[k+'signal'],src[1][p.first:],2))
+        accepted=sig[k+'accept'].copy()
+        anchors=sig[k+'anchor'].copy()
+        from bisect import bisect_left
+        for r in b:
+            d,j=r['day'],r['j']
+            h=int(slots[d,j])
+            prior=cached[cfg].get((k,j if k=='B' else (h-10)//6),[])
+            stop=bisect_left(prior,(d,))
+            vals=[m[-1] for m in prior[max(0,stop-(3 if k=='C' else 5)):stop]]
+            n,v=len(vals),sum(vals)
+            short=k=='C' and n==3 and all(vals)
+            active=not(k=='A' and n==5 and 40*v<cfg.reserve*cfg.fraction)
+            slot=h+3 if k=='B' and n==5 and v>=2 else h
+            assert (r['training'],r['result'],r['effective'],r['slot'],r['short'])==(n,v,active,slot,short)
+            enabled[k,d,j]=int(active)
+            slots[d,j]=slot
+            accepted[d,j]=np.isfinite(p.close[p.first+d,j,slot-1])
+            anchors[d,j]=62 if short else 224
+        entries[k]=slots
+        update=dict(sig)
+        update[k+'entry'],update[k+'accept'],update[k+'anchor']=slots,accepted,anchors
+        return update,slots
+    p.reschedule=reassign
+    p.check_weight=lambda k,d,j,prior:enabled[k,d,j]
+    def prove(b,v,cfg):
+        for k in 'ABC':
+            t,x,y=v[k],b[k],b['T']
+            cash330(p,x,y,t)
+            if k=='C':
+                compare(p,x,y,t)
+            else:
+                confirm(p,x,y,t,cfg)
+            monthly=[0]*84
+            change=[0,0]
+            for a,r in zip(x,y):
+                day=p.days[r['day']]
+                monthly[(day.year-2015)*12+day.month-1]+=int(a['net']-r['net'])
+                if a['q']!=r['q'] or (r['q'] and (a['buy']!=r['buy'] or a['sell']!=r['sell'])):
+                    change[int(day.year>=2019)]+=1
+            assert t['changes']==change
+            assert t['annual']==[sum(monthly[i:i+12])/100 for i in range(0,84,12)]
+            for side,(a,z) in enumerate(((0,48),(48,84))):
+                best=max(monthly[a:z])
+                assert t['peak_month'][side]==monthly.index(best,a,z)
+                assert t['peak_net'][side]==best/100 and t['without'][side]==(sum(monthly[a:z])-best)/100
+    p.prove_pairs=prove
+    return entries
