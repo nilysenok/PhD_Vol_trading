@@ -406,3 +406,9 @@ def test_typical_delay_uses_only_previous_events():
     e[[0,2,4,8,14,24,32],0]=True
     assert schedule(e,False)==[(24,0,27),(32,0,37)]
     assert len(schedule(e,True))==7
+
+
+def test_sector_tie_is_resolved_on_panel_order():
+    from series03.rules172 import rank
+    h=rank(np.array([-3,-2,-2]),np.array([3,1,2]),np.array([1,2,3]))
+    assert [a.tolist() for a in h]==[[0,1],[1,2],[1,2]]

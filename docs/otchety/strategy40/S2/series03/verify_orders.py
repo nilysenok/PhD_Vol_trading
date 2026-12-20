@@ -358,3 +358,33 @@ def verify171(p,sig):
     for k,a in orders.items():
         check(p,sig,k,z,s,a,a&e if k=='C' else a)
         assert np.all(sig[k+'weight']==1)
+
+
+def verify172(p,sig):
+    from k12dev import NAMES
+    x,s,e=next(impulses(p))
+    p.hold=np.ones_like(e)
+    masks={k:np.zeros_like(e) for k in 'ABCDTU'}
+    for sector in ('SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM'):
+        js=sorted(NAMES.index(h) for h in sector.split())
+        free=p.first
+        for t in np.flatnonzero(e[:-1,js].any(1)):
+            if t<free:
+                continue
+            early={j:np.log(p.close[t,j,39]/p.close[t-1,j,45]) for j in js}
+            cash={}
+            for j in js:
+                xs=[p.low[d,j,46]*p.volume[d,j,46] for d in range(t-40,t)
+                    if p.present[d,j,53] and p.present[d,j,46]]
+                cash[j]=np.median(xs[-20:]) if len(xs)>=20 else np.nan
+            if not all(np.isfinite(early[j]+x[t,j]+cash[j]) and cash[j]>0 for j in js):
+                continue
+            free=t+2
+            top=sorted(js,key=lambda j:-cash[j])[:2]
+            xs=sorted(js,key=lambda j:x[t,j])
+            for keys,ids in zip(['AD','BT','CU'],[xs,[j for j in xs if j in top],sorted(js,key=early.get)]):
+                for k,j in zip(keys,ids):
+                    masks[k][t,j]=True
+    for k,a in masks.items():
+        check(p,sig,k,x,s,a)
+        assert np.all(sig[k+'weight']==1)
