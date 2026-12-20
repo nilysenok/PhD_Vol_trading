@@ -70,3 +70,11 @@ def test_exact_mean_equality_is_not_a_second_loss():
     from .rules222 import below
     assert not below(.3,[.1,.2,.3,.3,.4,.5])
     assert below(.29999999,[.1,.2,.3,.3,.4,.5])
+
+
+def test_gap_split_equality_and_remainder():
+    from .rules223 import masks
+    a,b,c=masks(np.array([102,102,100,99,99]),np.array([101,100,98,98,97]),100,98)
+    assert a.tolist()==[True,False,False,False,False]
+    assert b.tolist()==[False,True,False,False,False]
+    assert c.tolist()==[False,False,False,False,True]

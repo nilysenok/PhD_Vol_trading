@@ -182,3 +182,22 @@ def verify222(p,sig):
     for k,a in accept.items():
         confirm(p,sig,k,z,s,e,a)
     return dict.fromkeys('ABCD',2)
+
+
+def verify223(p,sig):
+    z,s,u=morning(p)
+    a,b,c,e=[np.zeros_like(u) for _ in range(4)]
+    for i,j in zip(*np.where(u)):
+        g,f=p.close[i,j,:2]
+        low=p.low[i-1,j,-6:]
+        m=p.close[i-1,j,-1]
+        if f<g and np.isfinite(sum(low)+m):
+            e[i,j]=True
+            if g>m:
+                a[i,j]=f>m
+                b[i,j]=not a[i,j]
+            elif g<m:
+                c[i,j]=all(v>f for v in low)
+    for k,w in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,z,s,e,w)
+    return dict.fromkeys('ABCD',2)
