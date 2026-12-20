@@ -39,7 +39,7 @@ def close_hit(p,i,j,h,mid):
     return next((t for t in range(h,51) if p.close[i,j,t]>=mid),-1)
 
 
-def prepare(p,sig,calendar,exit_order,reference=None):
+def prepare(p,sig,calendar,exit_order,reference=None,approved=None):
     entries={}
     bounds={}
     for k,times in calendar.items():
@@ -60,7 +60,10 @@ def prepare(p,sig,calendar,exit_order,reference=None):
                 low[d,j],mid[d,j],high[d,j]=v[0],(v[2]+v[3])/2,v[5]
             end[d,j]=p.close[i,j,t-1]
         bounds[k]=(low,mid,high)
-        assert np.array_equal(sig[k+'accept'],mask&np.isfinite(end))
+        eligible=mask&np.isfinite(end)
+        if approved:
+            eligible=approved(k,eligible,low,mid,end)
+        assert np.array_equal(sig[k+'accept'],eligible)
         for field,v in [('reference',mid),('shock',end-mid),('scale',high-low)]:
             assert np.allclose(v,sig[k+field],equal_nan=True,rtol=0,atol=1.e-12)
         assert (sig[k+'weight']==1).all() and (sig[k+'anchor']==62).all()
@@ -278,3 +281,49 @@ def verify385(p,sig):
                 if today[i+1,j]:
                     clocks['B'][i+1,j]=t
     return validate(p,sig,clocks)
+
+
+def verify386(p,sig):
+    from fractions import Fraction as F
+    from .verify_select import validate
+    def allowed(k,active,low,mid,end):
+        result=active.copy()
+        if k in 'AC':
+            for i,j in zip(*np.where(active)):
+                c=F(str(end[i,j]))*201/200
+                level=F(str((low if k=='A' else mid)[i,j]))
+                s,n=(2,1) if k=='A' else (12,2)
+                result[i,j]=c*((10000+s)*2001)**n<level*((10000-s)*1999)**n
+        return result
+    h=assignment(p,standard)
+    entry=validate(p,sig,dict.fromkeys('ABCT',h),approved=allowed)
+    def submitted(a,key,i,j,t,cash,lot,cfg):
+        if key!='B':
+            return protected_fill(a,key,i,j,t,cash,lot,cfg,p)
+        b=t-cfg.delay
+        initial=F(str(p.close[i,j,b-1]))*201/200
+        price=min(p.close[i,j,b-9:b-3])
+        limit=min(initial,F(str(price))*9998*1999/(10002*2001))
+        q=lot*(cash//(initial*lot*F(10000+cfg.bp,10000)))
+        assert a['guard']==float(limit) and a['posted']==q
+        x=p.open[i,j,t]
+        if q and np.isfinite(x) and F(str(x))<=limit:
+            assert a['route']=='market'
+            return x,q
+        assert a['status']==('sub_lot' if not q else 'no_open' if not np.isfinite(x) else 'guard')
+        return None
+    p.submitted=submitted
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            lost={}
+            for a,x in zip(b[k],b['T']):
+                assert (a['day'],a['j'],a['buy'])==(x['day'],x['j'],x['buy'])
+                if x['q'] and not a['q']:
+                    t=lost.setdefault(a['status'],[0,0])
+                    t[0]+=1
+                    t[1]+=x['net']
+            assert {h:[n,m/100] for h,(n,m) in lost.items()}==v[k]['lost']
+    p.prove_pairs=prove
+    return entry

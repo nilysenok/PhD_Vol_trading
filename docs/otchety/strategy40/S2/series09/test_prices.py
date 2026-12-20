@@ -249,3 +249,25 @@ def test385_missing_before_sorting():
     p.close[119,0,1]=np.nan
     assert np.isfinite(basis(p,10)[1][119,0])
     assert not complete_prior(p,10)[119,0]
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test386_guard_preserves_size(delay):
+    from .rules386 import rules,GROUPS,conditions
+    p=shock()
+    p.close[120,0,9]=98.95
+    p.close[120,0,1]=99.1
+    assert conditions(99.1,100.,98.95)==(False,False)
+    cfg=Scenario(delay=delay)
+    def run(x):
+        p.open[120,0,10+delay]=x
+        return mixed(p,rules(p),cfg,GROUPS)
+    b=run(99.)
+    assert b['A'][0]['status']==b['C'][0]['status']=='filter'
+    assert b['B'][0]['status']=='guard' and b['T'][0]['q']==b['B'][0]['posted']
+    p.close[120,0,1]=100.
+    g=98.95*1.005
+    b=run(round(g,5))
+    assert b['B'][0]['q']==b['T'][0]['q']>0
+    p.present[120,0,10+delay]=False
+    assert run(np.nan)['B'][0]['status']=='no_open'
