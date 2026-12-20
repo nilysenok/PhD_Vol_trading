@@ -130,3 +130,40 @@ def test_multiday_bad_cash_or_interval(bad):
         rows['buy'][0] = 54
     with pytest.raises(ValueError,match='holding'):
         ledger(rows,12)
+
+
+def same_day_record():
+    extra=[(k,'i8') for k in ('due','side','debit','credit','fee','next_bars')]
+    extra+=[(k,'f8') for k in ('mark','o','x')]
+    extra+=[('marks','f8',(10,)),('future_bars','i2',(10,))]
+    r=np.zeros(1,dtype=multiday().dtype.descr+extra)
+    r['q']=100
+    r['side']=1
+    r['buy'],r['due'],r['sell']=46,51,52
+    r['o'],r['x']=100.,101.
+    r['debit'],r['credit'],r['fee']=1000000,1010000,1005
+    r['net']=8995
+    return r
+
+
+def test_same_day_marks():
+    from audit_marks179 import reconstruct
+    net,active,buys=reconstruct(same_day_record(),0,np.arange(2))
+    assert net.sum(axis=1).tolist()==[8995,0]
+    assert active.sum(axis=1).tolist()==[1,0] and len(buys)==1
+
+
+@pytest.mark.parametrize('bad',['mark','marks','next_net','future_net','next_bars','future_bars'])
+def test_same_day_with_carried_data(bad):
+    row=same_day_record()
+    row[bad]=1
+    with pytest.raises(ValueError,match='same-day fields'):
+        ledger(row,2)
+
+
+@pytest.mark.parametrize('due,sale',[(46,50),(51,50),(51,53)])
+def test_same_day_deadline(due,sale):
+    row=same_day_record()
+    row['due'],row['sell']=due,sale
+    with pytest.raises(ValueError,match='deadline'):
+        ledger(row,2)

@@ -61,6 +61,16 @@ def long_holds(book,day,stock,net,active):
              & (book['sell'][filled]>book['buy'][filled])).all(),'holding slots')
     lengths = np.where(filled,book['sell'].astype(np.int64)//54,0)
     require(((0<=lengths)&(lengths<=10)&(day+lengths<len(net))).all(),'holding horizon')
+    if 'due' in book.dtype.names:
+        require(book['due'].dtype.kind=='i' and
+                ((book['buy'][filled]<book['due'][filled]) &
+                 (book['due'][filled]<=book['sell'][filled]) &
+                 (book['sell'][filled]%54<=52)).all(),'holding deadline')
+        same=filled & (lengths==0)
+        if same.any():
+            fields=('mark','marks','next_net','future_net','next_bars','future_bars')
+            require(set(fields)<=set(book.dtype.names) and
+                    all((book[k][same]==0).all() for k in fields),'holding same-day fields')
     future = np.arange(10)<lengths[:,None]
     require((marks[~future]==0).all() and np.array_equal(marks.sum(axis=1),book['next_net']),
             'holding cash')
@@ -233,6 +243,9 @@ def audit(stop, emit):
                     if 178<=n<=217:
                         require('future_net' in data[tag].dtype.names and calc['reopened']==0,
                                 (n,tag,'missing multiday evidence'))
+                        require('due' in data[tag].dtype.names and
+                                (n>=197 or calc['carry']==np.count_nonzero(data[tag]['q']>0)),
+                                (n,tag,'unexpected same-day fill or missing deadline'))
                     if n<166 or (n==166 and tag!='C'):
                         require(not calc['reopened'],(n,tag,'unexpected reentry'))
                     if n>=98 and scenario=='base':

@@ -32,7 +32,7 @@ def reconstruct(book,bp,days):
     for r in book[book['q']>0]:
         day,j,q = (int(r[k]) for k in ('day','j','q'))
         h,bar = divmod(int(r['sell']),54)
-        require(1<=h<=10 and r['due']<=r['sell'] and r['side']==1 and bar<=52,'interval')
+        require(0<=h<=10 and r['buy']<r['due']<=r['sell'] and r['side']==1 and bar<=52,'interval')
         cost,buy = payment(r['o'],q,bp)
         proceeds,sell = payment(r['x'],q,-bp)
         require((cost,proceeds,buy+sell)==(r['debit'],r['credit'],r['fee']),'charges')
