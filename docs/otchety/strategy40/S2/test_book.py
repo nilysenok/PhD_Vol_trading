@@ -319,3 +319,12 @@ def test_moving_reference():
     assert times()==[7,5,6,9]
     p.market[120,4,3]=np.nan
     assert times()==[7,6,6,9]
+
+
+def test_path_forms():
+    import rules74
+    p=fixture()
+    p.close[:120,:,5]=p.close[:120,:,1]
+    p.close[120,:3,1:6]=[[94,95,96,96,97],[99,98,97,96,96.1],[96,97,96.5,95,94]]
+    r=rules74.rules(p)
+    assert np.array_equal(np.stack([r[k].accept[120,:3] for k in 'ABC']),np.eye(3))

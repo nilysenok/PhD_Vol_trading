@@ -65,3 +65,24 @@ def verify73(p,sig):
             assert np.array_equal(sig[key+attr],event[p.first:])
         if key!='D':
             assert np.allclose(sig[key+'target'],goal[p.first:],equal_nan=True)
+
+
+def verify74(p,sig):
+    from check_signals import robust
+    ref=p.open[:,:,1]
+    x=np.log(p.close[:,:,5]/ref)
+    x[~np.isfinite(p.close[:,:,1:6]).all(2)]=np.nan
+    s=robust(x)
+    e=(s>0)&(x < -2*s)
+    for k in 'ABCD':
+        assert np.array_equal(e[p.first:],sig[k+'signal'])
+    for d,j in zip(*np.nonzero(e[p.first:])):
+        i=d+p.first
+        r=ref[i,j]
+        a,b,c,z,t=p.close[i,j,1:6]
+        steps=[a/r,b/a,c/b,z/c]
+        first=a<t<r and a<z<r and steps[0]<=min(steps[1:]+[t/z])
+        stairs=r>a>b>c>z and t>z and min(steps)>np.sqrt(z/r)
+        repeated=a<r and (b>a or c>a) and z<a and t<=z
+        for key,ok in zip('ABCD',(first,stairs,repeated,True)):
+            assert sig[key+'accept'][d,j]==ok
