@@ -22,9 +22,10 @@ def delayed(p,sig,k,z,base):
     check_delay(p,sig,k,z,s,a)
 
 
-def check_delay(p,sig,k,z,s,a):
+def check_delay(p,sig,k,z,s,a,allow=None):
     e=np.roll(reserve(p,a,5),1,0)
-    for field,v in [('signal',e),('accept',e)]:
+    accept=e if allow is None else e&np.roll(allow,1,0)
+    for field,v in [('signal',e),('accept',accept)]:
         assert np.array_equal(sig[k+field],v[p.first:])
     for name,v in [('shock',z),('scale',s),('reference',p.close[:,:,45])]:
         assert np.allclose(sig[k+name],v[p.first-1:-1],equal_nan=True,rtol=0,atol=1.e-12)
@@ -141,3 +142,35 @@ def verify189(p,sig):
     for k,m in masks.items():
         check_delay(p,sig,k,z,s,m)
     return {k:8 for k in masks}
+
+
+def loss_set(p):
+    from .verify import weekly
+    z,s,e=next(weekly(p))
+    for i,j in zip(*np.where(e)):
+        e[i,j]=np.isfinite(p.close[i-5:i+1,j,45]).all()
+    return z,s,e
+
+
+def filtered(p,sig,z,s,u,masks):
+    e=reserve(p,u,5)
+    for k,m in zip('ABCD',(*masks,u)):
+        check_delay(p,sig,k,z,s,e,m)
+    return {k:8 for k in 'ABCD'}
+
+
+def verify190(p,sig):
+    z,s,e=loss_set(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    y=p.close[:,:,45]
+    index=p.market[:,45,3]
+    for i,j in zip(*np.where(e)):
+        v=y[i-24:i-4,j]
+        w=index[i-24:i-4]
+        if i<24 or not np.isfinite(v+w).all() or not np.isfinite(index[i]):
+            e[i,j]=False
+            continue
+        a[i,j]=v[-1]/w[-1]>=max(v/w)
+        b[i,j]=np.log(v[-1]/v[-6])> -z[i,j]
+        c[i,j]=index[i]>w[-1] and abs(np.log(v[-1]/v[0]))<=.5*np.ptp(np.log(v))
+    return filtered(p,sig,z,s,e,(a,b,c))

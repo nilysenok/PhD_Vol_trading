@@ -188,3 +188,15 @@ def test_rank_recovers_from_known_index_minimum():
     assert rank(y,i,o)==(0,[1,1,0])
     i[-1]=89
     assert rank(y,i,o) is None
+
+
+def test_former_trend_is_frozen_before_loss():
+    from .rules190 import before
+    y=np.ones((25,1))*100
+    i=y.copy()
+    y[19]=125
+    y[-1]=110
+    a,b,c,ok=before(y,i)
+    assert a[-1,0] and b[-1,0] and not c[-1,0] and ok[-1,0]
+    y[-1]=95
+    assert not before(y,i)[1][-1,0]
