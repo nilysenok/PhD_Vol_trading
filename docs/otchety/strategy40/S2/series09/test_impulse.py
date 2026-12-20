@@ -110,3 +110,23 @@ def test398_observed_shares():
     assert arms()=='ATU'
     p.volume[120,0,6]=0.
     assert arms()==''
+
+
+def test399_predicates():
+    from .rules399 import rules
+    p=shock()
+    def arms():
+        rules(p)
+        return ''.join(k for k in 'ABCT' if p.entries[k][120,0]==10)
+    p.close[120,0,1:7]=[100.,101.,100.,101.,100.,101.]
+    assert arms()=='T'
+    p.close[120,0,1:7]=[100.,101.,100.,102.,100.,102.]
+    p.close[120,0,9]=97.
+    p.low[120,0,9]=96.
+    assert arms()=='AT'
+    p.high[120,0,9]=99.
+    p.close[120,0,9]=97.1
+    assert arms()=='BT'
+    p.close[120,0,1:7]=[100.,100.1,100.3,100.4,100.6,100.7]
+    p.close[120,0,10:]=50.
+    assert arms()=='ABCT'

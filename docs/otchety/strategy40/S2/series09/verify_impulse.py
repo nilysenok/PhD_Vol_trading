@@ -243,3 +243,21 @@ def verify398(p,sig):
             if reg[i,j]==h and any(flags):
                 clocks['U'][i,j]=h
     return with_timing(p,validate(p,sig,clocks),'T','ABC')
+
+
+def verify399(p,sig):
+    from .verify_prices import standard
+    from .verify_select import validate,with_timing
+    clocks={k:np.zeros(p.present.shape[:2],int) for k in 'ABCT'}
+    for t in range(43,9,-3):
+        for i,j in zip(*np.where(standard(p,t))):
+            from fractions import Fraction
+            x=[Fraction(str(y)) for y in p.close[i,j,t-9:t-3]]
+            r=set(abs(x[u]-x[u-1]) for u in range(1,6))-{0}
+            flags=[len(r)>1 and min(x)-Fraction(str(p.close[i,j,t-1]))>=min(r)+min(r-{min(r)}),
+                   all(q[i,j,t-2]>q[i,j,t-1] for q in (p.low,p.high,p.close)),len(set(x))==6]
+            clocks['T'][i,j]=t
+            for k,ok in zip('ABC',flags):
+                if ok:
+                    clocks[k][i,j]=t
+    return with_timing(p,validate(p,sig,clocks),'T','ABC')

@@ -407,3 +407,8 @@ def verify397(p,sig):
 def verify398(p,sig):
     from .verify_impulse import verify398
     return verify398(p,sig)
+
+
+def verify399(p,sig):
+    from .verify_impulse import verify399
+    return verify399(p,sig)
