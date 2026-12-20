@@ -45,3 +45,15 @@ def test_universe():
     assert w['A'].sum()==1.5 and w['B'].sum()==1
     assert w['C'][0,0]==.75 and w['C'][0,-1]==.375
     assert w['D'][0,0]<.5
+
+
+def test_overlap_and_maturity():
+    import rules83
+    a=rules83.allocations(np.array([1,1,0],bool),np.array([1,0,1],bool),True)
+    assert a['C'].tolist()==[0,1,1] and a['A'].tolist()==[1,.5,.5]
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    r=rules83.rules(p)['A']
+    for state,slot in ((1,19),(0,9)):
+        r.anchor[120,0]=state
+        assert exit_slot(p,120,0,r,3,Scenario(delay=1))[0]==slot

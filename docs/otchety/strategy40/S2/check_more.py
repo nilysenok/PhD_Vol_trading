@@ -36,3 +36,25 @@ def verify82(p,sig):
             weights=(.5,.5*complete,min(1,len(js)/(2*cnt)),min(1,len(js)*l[j]**.5/(2*pool)))
             for k,w in zip('ABCD',weights):
                 assert abs(sig[k+'weight'][d,j]-w)<1e-12
+
+
+def verify83(p,sig):
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    m=np.log(p.market[:,2,3]/p.market[:,1,0])
+    y=x-m[:,None]
+    s,t=robust(x),robust(y)
+    ok=(s>0)&(t>0)
+    f=ok&(x < -2*s)
+    r=ok&(y < -2*t)
+    both=f&r
+    for k in 'ABCDTU':
+        assert np.array_equal((r|f)[p.first:],sig[k+'signal'])
+        assert np.array_equal(r[p.first:],sig[k+'anchor'])
+        if k in 'AD':
+            w=np.where(both,1,np.where(r|f,.5,0))
+        else:
+            w=dict(B=((m<0)[:,None]&r)|((m>=0)[:,None]&f),C=(f|r)&~both,T=f,U=r)[k]
+        assert np.array_equal(w[p.first:],sig[k+'weight'])
+        assert np.array_equal(w[p.first:]>0,sig[k+'accept'])

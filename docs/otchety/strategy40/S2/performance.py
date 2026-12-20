@@ -98,7 +98,9 @@ def metrics(p, rule, b, cfg, parts=None):
         lot_conflict=(b['q'][hit] % p.daily[i, j] != 0).sum(),
         fill_requested=b['debit'].sum() / max(1, int(booked.sum()) * cfg.reserve),
         fill_limit=b['debit'].sum() / max(1, b['limit'].sum()),
-        status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > np.where(b['sell']>=54,62,rule.end)).sum(),
+        status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > np.where(b['sell']>=54,62,
+                    np.where(rule.anchor[b['day']+p.first,b['j']]>0,19,9)
+                    if rule.exit=='two_terms' else rule.end)).sum(),
         crossed=(b['o'][hit] >= rule.target[i, j]).sum(),
         gross=b['gross'].sum()/100, fee=b['fee'].sum()/100, net=b['net'].sum()/100,
         impact=(b['gross'] - b['net'] - b['fee']).sum()/100,
@@ -152,6 +154,8 @@ def judge(out, pairs, number):
         t = tests[left]
         t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number==83:
+            t['powered'] &= min(main['shared']['dates'])>=20
         if number == 82:
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
         if number == 76 and left in 'AB':
@@ -177,6 +181,11 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==83:
+            t['checks']['shared']=min(main['shared']['gap'][left])>0
+            t['checks']['equal']=min(t['equal'])>0
+            t['checks']['single']=all(min(np.subtract(m['halves'],main['arms'][k]['halves']))>0
+                                      for k in 'TU')
         if number == 82:
             t['checks']['omit']=min(t['omit_one'].values())>0
         if number == 81:

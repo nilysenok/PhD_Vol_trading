@@ -68,6 +68,8 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==83:
+            summary[scenario]['shared']=module.shared(p,arrays,cfg)
         if number == 60:
             summary[scenario]['C_A'] = contrast(p, arrays['C'], arrays['A'], cfg, 0, False)
         if number == 67:

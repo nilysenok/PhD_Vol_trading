@@ -59,6 +59,8 @@ def exit_slot(p, i, j, rule, buy, cfg):
         return buy, 'touch', goal
     pressure = 0
     when, reason = rule.end, 'time'
+    if rule.exit=='two_terms' and not rule.anchor[i,j]:
+        when=9
     for k in range(buy + 1, rule.end - cfg.delay - 1):
         close = p.close[i, j, k]
         target = goal

@@ -27,6 +27,8 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         return
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
+    if mode=='two_terms' and anchor==0:
+        events.append((9,'time'))
     if mode == 'moving':
         goal = p.market[i,first+1:end,3]/p.market[i,3 if end==19 else 2,3]*goal
     for m in np.flatnonzero(v >= goal):
