@@ -137,3 +137,70 @@ def verify365(p,sig):
         assert v['C']['prevented']==lost(p,p.masks['C_reason'],b['T'])
     p.prove_pairs=prove
     return entries
+
+
+def combined(p,sig,keys,pairs,policy,second):
+    entries=verify(p,sig,keys,pairs,policy)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        days=np.zeros_like(p.present[p.first:],int)
+        dates=days.transpose(1,0,2).copy().reshape(17,-1)
+        for a in b['X'][b['X']['q']>0]:
+            start=int(a['day'])*54
+            dates[a['j'],start+int(a['buy']):start+int(a['sell'])]=start+int(a['buy'])+1
+        for k,r in b.items():
+            amounts=np.zeros((2,3,3),np.int64)
+            for x in r[(r['q']>0)&(r['origin']==2)]:
+                d,j=int(x['day']),x['j']
+                t=d*54+int(x['buy'])
+                z=d*54+int(x['sell'])
+                common=dates[j,t:z]
+                labels=common[common>0]
+                status=0 if not labels.size else 1 if labels.min()<=t else 2
+                present=p.present[p.first+d:p.first+z//54+1,j].ravel()[int(x['buy']):int(x['sell'])]
+                amounts[int(d>=p.split),status]+=[1,x['net'],np.sum((common>0)&present)]
+            assert np.array_equal(v[k]['overlap'],amounts/[1,100,1])
+            if k in 'ABC':
+                flow_check(p,r,b[second],v[k]['other'],cfg)
+                early=earliest_net(r,p.split)-earliest_net(b[second],p.split)
+                assert [early/100,(sum(r['net'])-sum(b[second]['net'])-early)/100]==v[k]['alternative']
+    p.prove_pairs=prove
+    return entries
+
+
+def verify366(p,sig):
+    class Response:
+        @staticmethod
+        def edge(k):
+            return 4+4*int(k=='T')
+
+        @staticmethod
+        def select(p,k,d,j,a,x,h,late,morning):
+            if k=='T' and d>=len(late)-8:
+                return 0,2*int(x),-1
+            if k=='R':
+                return 2*int(late[d,j]),6*int(x),-1
+            if x:
+                return 1,1,-1
+            if k=='X' or not late[d,j]:
+                return 0,0,-1
+            if k!='B':
+                return 2,0,-1
+            if a is not None and a['sold_at']>=0 and a['buy']<45:
+                return 2,0,int(a['day'])
+            return 0,0,-1
+
+        @staticmethod
+        def stop(k,d,j,flag,n,paid):
+            if k=='C' and flag==2:
+                return 62,d+1,-1
+            return 224,d+Response.edge(k),-1
+    entries=combined(p,sig,'ABCTXR',[(k,'X',0.) for k in 'ABC'],Response,'T')
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        x,y=(b[k][b[k]['buy']>=51] for k in 'CA')
+        flow_check(p,x,y,v['C']['evening'],cfg)
+    p.prove_pairs=prove
+    return entries

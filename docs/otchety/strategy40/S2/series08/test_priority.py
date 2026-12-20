@@ -47,3 +47,29 @@ def test365_no_advance_or_reuse(delay):
     p.lot[120,0]=0
     a,z=sim('A')
     assert a[0]['release']==8 and a[1]['day']==10
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test366_previous_day_required_and_late_does_not_use_next_day(delay):
+    from . import rules366 as m
+    p,r=synth(m.Policy,m.KEYS)
+    p.late[124:127,0]=True
+    p.late[131,0]=True
+    def sim(key):
+        return run(p,key,r[key],Scenario(delay=delay))
+    a,z=sim('A')
+    assert a[1]['day']==5 and a[1]['origin']==1
+    p.open[125,0,10+delay]=103.
+    x,z=sim('B')
+    assert x[1]['status']=='guard' and len(x)==3
+    r['A'].signal[125,0]=False
+    a,z=sim('B')
+    assert a[1]['source_day']==0 and a[1]['buy']==51+delay
+    assert a[2]['day']==10 and a[2]['origin']==1
+    r['A'].signal[130,0]=False
+    b,z=sim('B')
+    assert len(b)==2 and b[1]==a[1]
+    c,z=sim('C')
+    assert c[1]['sell']==62 and c[1]['release']==6
+    r['A'].signal[120,0]=False
+    assert not len(sim('B')[0]) and sim('A')[0][0]['origin']==2
