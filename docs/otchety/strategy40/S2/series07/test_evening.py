@@ -26,3 +26,28 @@ def test_peer_is_reserved_even_when_the_other_name_is_not_filled():
         p.open[120,0,46]=99.
         filled=mixed(p,orders,Scenario(),[('C','U')])['C'][0]
         assert filled['q']==a['posted'] and filled['guard']==a['guard']
+
+
+def test_laggard_ranking_prior_closes_and_disjoint_intraday_cash():
+    from .rules315 import groups,overlap
+    from .evening import create
+    p,x=example()
+    p.split=1
+    assert np.flatnonzero(groups(p)[0][0][120]).tolist()==list(range(8))
+    p.close[120,0,45]=200.
+    assert groups(p)[0][0][120,0]
+    p.close[120,0,45]=100.
+    x[121,0]=True
+    h=x.copy()
+    h[120,0]=False
+    h[122,0]=True
+    rows=create(p,dict(A=x,H=h),short='H')
+    b=mixed(p,rows,Scenario(),[('A',),('H',)])
+    a,y=b['A'],b['H']
+    assert len(a)==len(y)==1 and y[0]['sell']==62 and a[0]['sell']==224
+    assert overlap(p,a,y)['shared']==1
+    y['day']=4
+    y['buy']=8
+    assert overlap(p,a,y)['shared']==0
+    y['buy']=7
+    assert overlap(p,a,y)['shared']==1

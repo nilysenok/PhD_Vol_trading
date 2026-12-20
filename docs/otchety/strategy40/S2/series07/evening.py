@@ -10,7 +10,7 @@ from .orders import submit,FILES,VARIABLE,coverage
 MATCH=False
 
 
-def create(p,masks,slot=46):
+def create(p,masks,slot=46,short=''):
     p.extra_fields=[('posted','i8'),('guard','f8')]
     p.market_only=True
     p.submit=submit
@@ -20,9 +20,9 @@ def create(p,masks,slot=46):
     s=past(z,60,120,True)
     result={}
     for k,m in masks.items():
-        a=block(p,m,4)
+        a=block(p,m,1 if k in short else 4)
         p.entries[k]=np.where(a,slot,2)
-        rule=order(p,z,s,a,224,slot)
+        rule=order(p,z,s,a,62 if k in short else 224,slot)
         result[k]=replace(rule,reference=y,accept=a if k=='D' else a&np.isfinite(y))
     return result
 
