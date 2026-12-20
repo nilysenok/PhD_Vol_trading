@@ -15,6 +15,24 @@ def test_clock_corrections_do_not_renumber_rounds():
             run(stop,'unused',batches)
 
 
+def test_payout_batches_preserve_clock_history_and_two_member_final_batch():
+    from audit_trend import sequence, PAYOUT, saved
+    seq=list(sequence(173,3,4))
+    assert seq[:-5]==list(sequence(172,3))
+    assert seq[-5:]==[(1,'Y'),(2,'Y'),(3,'Y'),(4,'Y'),(173,False)]
+    assert PAYOUT[4]==('138A','139A')
+    assert sum(len(PAYOUT[n]) if kind=='Y' else 3 for n,kind in seq)==332
+    with pytest.raises(ValueError,match='unknown payout correction'):
+        saved(0,'Y')
+
+
+@pytest.mark.parametrize('stop, count',[(171,1),(172,-1),(172,5),(173,0),(173,3)])
+def test_invalid_payout_scope_stops_before_audit(stop,count):
+    from audit_trend import run
+    with pytest.raises(ValueError,match='payout scope'):
+        run(stop,'unused',3,count)
+
+
 def test_exclude_pairs_at_unchanged_weight():
     from audit_pairs148 import pairs
     # Total 8. Any one removal passes, exactly one pair fails.

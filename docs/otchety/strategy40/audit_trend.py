@@ -19,6 +19,8 @@ S3 = HERE / 'S3'
 RUN = HERE.parents[2] / 'data/run/strategy40'
 OLD = HERE.parents[3] / 'PhD_Vol_trading_gl3v_trend/docs/plany/trend'
 FIRST = '2e1d1607b6246969f2dac333eaac32a6837b0c9da854a187b16cdf1ae702e5ad'
+PAYOUT = {1:('108A','108B','108C'), 2:('134A','134B','134C'),
+          3:('135A','136C','147C'), 4:('138A','139A')}
 
 
 def need(condition, label):
@@ -175,7 +177,13 @@ def source_folder(n):
 
 
 def saved(n, correction=False):
-    if correction:
+    if correction=='Y':
+        from audit_paycheck173 import LOG
+        need(n in PAYOUT,'unknown payout correction')
+        evidence = source_folder(172)/'payments'
+        original = '../../INPUT70.json'
+        base = RUN/'S3/payments'/str(n)
+    elif correction:
         need(n in (1,2,3),'unknown clock correction')
         evidence = source_folder(149)/'corrections'
         original = '../../INPUT70.json'
@@ -193,6 +201,8 @@ def saved(n, correction=False):
         need(log[0]['event'] == 'START' and log[0]['files'][original] == FIRST, 'START')
         if correction:
             need(log[0]['number']==n and log[0]['attempt']==folder.name,'correction attempt')
+        if correction=='Y':
+            need(log[0]['files']['../logPAY173.jsonl']==LOG,'payout evidence')
         stage = log[-1]['event']
         need(stage in ('STOP','COMPLETE'), 'unfinished attempt')
         name = f'attempt{folder.name}' if n == 70 else ('log' if stage == 'COMPLETE' else 'stop')+str(n)
@@ -276,14 +286,20 @@ def relative(candidate,control,dates,values):
     return dict(result,checks=len(errors),error=max(errors))
 
 
-def correction_delta(batch,tag,book,summary,dates,emit):
+def correction_delta(batch,tag,book,summary,dates,emit,kind='X'):
     """Keep the original in the search family, compare each changed leg independently."""
     from check import TARGETS
-    names={1:('137B','142B','142C'),2:('144A','144B','144C'),3:('145B','146C','149B')}
+    names=PAYOUT if kind=='Y' else {
+        1:('137B','142B','142C'),2:('144A','144B','144C'),3:('145B','146C','149B')}
     original=names[batch]['ABC'.index(tag)]
     source,previous,pins,_,_=saved(int(original[:-1]))
     old=original[-1]
-    key='X'+str(batch)+tag
+    key=kind+str(batch)+tag
+    if kind=='Y':
+        from audit_paycheck173 import BASE, LOG
+        rows=map(json.loads,signed(BASE/'logPAY173.jsonl',LOG).splitlines())
+        predicted={r['scenario']:r['changes'] for r in rows if r.get('rule')==original}
+        need(set(predicted)=={'main','entry','exit','both'},'missing payout scenario')
     def indicators(row):
         x=row['metrics']['main']['full']
         numbers=[x[name] for name in ('sharpe','ret','dd','wr')]
@@ -303,27 +319,46 @@ def correction_delta(batch,tag,book,summary,dates,emit):
             def relative_sum(row):
                 return row['controls']['K0']['trading_delta_pp'][scenario]['full']
             need(abs(actual-(relative_sum(summary)-relative_sum(previous[old])))<1e-10,'delta identity')
-            cases[scenario]=dict(orders=differences('orders'),fills=differences('fills'),
-                                 weights=differences('weight'),net=actual,absolute=math.fsum(abs(delta).flat))
-    emit('CLOCK',key=key,original=original,prior=indicators(previous[old]),current=indicators(summary),
+            changes=dict(orders=differences('orders'),fills=differences('fills'))
+            if kind=='Y':
+                changes['held']=differences('held')
+                if batch in (2,3):
+                    changes['weight']=differences('weight')
+                need(changes==predicted[scenario],(key,scenario,changes,predicted[scenario]))
+            else:
+                changes['weights']=differences('weight')
+            cases[scenario]=dict(changes,net=actual,absolute=math.fsum(abs(delta).flat))
+    emit('PAYOUT' if kind=='Y' else 'CLOCK',key=key,original=original,
+         prior=indicators(previous[old]),current=indicators(summary),
          passed=summary['passes_numeric'],coverage=not summary['insufficient'],results=cases)
 
 
-def sequence(stop, corrections):
+def sequence(stop, corrections, payouts=0):
     for n in range(70,stop+1):
         yield n, False
         if n==149:
             for batch in range(1,corrections+1):
                 yield batch, True
+        if n==172:
+            for batch in range(1,payouts+1):
+                yield batch, 'Y'
 
 
-def audit(stop, emit, corrections=0):
+def audit(stop, emit, corrections=0, payouts=0):
     dates, rate, universe = inputs()
     windows = {'full': np.ones(len(dates), bool), 'h1': dates.year<2019, 'h2': dates.year>=2019}
-    trials, repeats = [], 0
-    for index,(n,fix) in enumerate(sequence(stop,corrections),1):
+    trials, repeats, added = [], 0, 0
+    for n,fix in sequence(stop,corrections,payouts):
         folder, records, hashes, extra, panel = saved(n,fix)
-        prefix = ('X' if fix else '')+str(n)
+        kind = 'Y' if fix=='Y' else 'X' if fix else ''
+        prefix = kind+str(n)
+        tags = 'ABC'[:len(PAYOUT[n])] if fix=='Y' else 'ABC'
+        if fix=='Y':
+            need(panel['event']=='PANEL' and panel['control']==0 and panel['last']=='2021-12-30'
+                 and (panel['paid'],panel['known'],panel['u6'])==(171,145,len(universe)),
+                 'payout panel')
+            need(set(records)==set(tags),'payout candidates')
+        added += len(tags)
         if fix:
             emit('CORRECTION',batch=prefix,books=hashes,calls=0)
         if n == 70:
@@ -334,7 +369,7 @@ def audit(stop, emit, corrections=0):
         for name in ('K0','K1'):
             with np.load(BytesIO(signed(folder/(name+'.npz'),hashes[name])), allow_pickle=False) as data:
                 controls[name] = {s:matrices_for(data,s,len(dates)) for s in ('main','entry','exit','both')}
-        for tag in 'ABC':
+        for tag in tags:
             r = records[tag]
             trials.append(r['metrics']['close']['full']['sharpe'])
             key = prefix+tag
@@ -342,7 +377,7 @@ def audit(stop, emit, corrections=0):
             buf = signed(folder/(tag+'.npz'), hashes[tag])
             with np.load(BytesIO(buf), allow_pickle=False) as data:
                 if fix:
-                    correction_delta(n,tag,data,r,dates,emit)
+                    correction_delta(n,tag,data,r,dates,emit,kind)
                 scenarios = {}
                 for s in ('main', 'entry', 'exit', 'both'):
                     matrices = scenarios[s] = matrices_for(data,s,len(dates))
@@ -367,8 +402,8 @@ def audit(stop, emit, corrections=0):
         for key, (sr, ex) in scores.items():
             r = records[key[-1]]
             need(len(trials) == r['n_sharpes'], 'history size')
-            count = 2964+3*index
-            need(len(trials)==900+3*index and len(universe)==155+3*index,'trial history')
+            count = 2964+added
+            need(len(trials)==900+added and len(universe)==155+added,'trial history')
             err = 0.
             for field, t in [('dsr', count), ('repeated_dsr', count+repeats)]:
                 if n == 70 and field == 'repeated_dsr':
@@ -390,11 +425,15 @@ def audit(stop, emit, corrections=0):
                  dsr=r['dsr']['dsr'], correlation=near[2])
 
 
-def run(stop, name, corrections=None):
+def run(stop, name, corrections=None, payouts=None):
     if corrections is None:
         corrections=3 if stop>=150 else 0
     need((stop==149 and 0<=corrections<=3) or
          (stop<149 and corrections==0) or (stop>=150 and corrections==3),'correction scope')
+    if payouts is None:
+        payouts=4 if stop>=173 else 0
+    need((stop==172 and 0<=payouts<=4) or (stop<172 and payouts==0)
+         or (stop>=173 and payouts==4),'payout scope')
     source_folder(stop)
     need(re.fullmatch(rf'trend{stop}_[0-9]{{2}}\.jsonl', name), 'scope')
     if stop>=110:
@@ -408,10 +447,10 @@ def run(stop, name, corrections=None):
             row = dict(event=event, utc=datetime.now(timezone.utc).isoformat(), **details)
             print(json.dumps(row, allow_nan=False, sort_keys=True), file=out, flush=True)
             os.fsync(out.fileno())
-        emit('START',last=stop,corrections=corrections,calls=0,
+        emit('START',last=stop,corrections=corrections,payouts=payouts,calls=0,
              code=sha256(Path(__file__).read_bytes()).hexdigest())
         try:
-            audit(stop, emit, corrections)
+            audit(stop, emit, corrections, payouts)
         except BaseException as error:
             emit('ERROR', error=str(error)[:250])
             raise
@@ -419,5 +458,5 @@ def run(stop, name, corrections=None):
 
 
 if __name__ == '__main__':
-    need(len(sys.argv) in (3,4),'last_round filename [clock_corrections]')
-    run(int(sys.argv[1]),sys.argv[2],int(sys.argv[3]) if len(sys.argv)==4 else None)
+    need(3<=len(sys.argv)<=5,'last_round filename [clock_corrections [payout_corrections]]')
+    run(int(sys.argv[1]),sys.argv[2],*map(int,sys.argv[3:]))

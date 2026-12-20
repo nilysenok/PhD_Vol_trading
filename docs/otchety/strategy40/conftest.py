@@ -30,6 +30,9 @@ def pytest_make_collect_report(collector):
     # S2 series03 and S3 both import rules76, with different meanings.
     with pytest.MonkeyPatch.context() as patch:
         if isinstance(collector,pytest.Module):
+            # Y2–Y4 reuse the synthetic tapes of rounds 116 and 126 at import time.
+            if HERE/'S3'/'series03'/'payments' in collector.path.parents:
+                patch.syspath_prepend(str(HERE/'S3'/'series02'))
             for name in ('S2','S3'):
                 if HERE/name in collector.path.parents:
                     isolate_rules(HERE/name,patch)
