@@ -121,3 +121,20 @@ def test_yearly_transfer_uses_other_panel_and_only_previous_year():
     h['x']=[100.,101.,99.,98.,97.,100.,102.]
     assert choose(p,'B',10,0,h)==1. and choose(p,'B',10,2,h)==0.
     assert choose(p,'B',10,1,h)==1. and choose(p,'A',10,1,h)==0.
+
+
+def test_historical_limit_expires_after_three_fills():
+    from book import FIELDS
+    from .rules255 import choose
+    p,_=example()
+    p.scenario=Scenario(capital=100_000_000)
+    p.bound={}
+    h=np.zeros(4,dtype=FIELDS)
+    h['buy']=2
+    h['over_in'][0]=True
+    choose(p,'A',10,0,h[:3])
+    assert np.isclose(p.bound[10,0],1.e8/17)
+    choose(p,'A',10,0,h)
+    assert np.isinf(p.bound[10,0])
+    h['over_out'][-1]=True
+    assert choose(p,'B',10,0,h)==.5 and choose(p,'B',10,0,h[:-1])==1.

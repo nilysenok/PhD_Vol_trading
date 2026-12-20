@@ -100,3 +100,40 @@ def verify254(p,sig):
     p.training=True
     p.check_weight=check
     return plain(p,sig)
+
+
+def verify255(p,sig):
+    from fractions import Fraction
+    from .verify_orders import plain,turnover
+    limits={}
+    def check(k,d,j,rows):
+        count=0
+        limits[k,d,j]=None
+        for r in reversed(rows):
+            if r['j']!=j:
+                continue
+            if k=='B':
+                return .5 if r['over_out'] else 1.
+            if k!='A':
+                break
+            if r['over_out'] or r['over_in']:
+                cfg=p.scenario
+                t=turnover(p,r['day']+p.first,j,r['buy'],cfg)
+                limits[k,d,j]=min(t,Fraction(10**9,17*cfg.participation))
+                break
+            count+=1
+            if count==3:
+                break
+        return 1.
+    def ceiling(k,i,j,cfg,normal):
+        if k=='C':
+            prices=p.high if cfg.upper else p.low
+            a=[prices[v,j,8]*p.volume[v,j,8] for v in range(i-1,i-41,-1)
+               if np.isfinite(prices[v,j,8]+p.close[v,j,53])]
+            return min(normal,Fraction(str(min(a[:20])))) if len(a)>=20 else 0
+        limit=limits[k,i-p.first,j]
+        return min(normal,limit) if limit is not None else normal
+    p.training=True
+    p.check_weight=check
+    p.verify_ceiling=ceiling
+    return plain(p,sig)
