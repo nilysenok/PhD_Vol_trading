@@ -64,3 +64,9 @@ def test_hour_trough_strictness_and_small_range():
                  [100.,100.,100.,100.,101.,99.,99.]]])
     a,b,c=masks(q)
     assert a.all() and b.tolist()==[[True,False]] and c.all()
+
+
+def test_exact_mean_equality_is_not_a_second_loss():
+    from .rules222 import below
+    assert not below(.3,[.1,.2,.3,.3,.4,.5])
+    assert below(.29999999,[.1,.2,.3,.3,.4,.5])

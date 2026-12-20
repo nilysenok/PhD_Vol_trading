@@ -164,3 +164,21 @@ def verify221(p,sig):
     for k,w in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,x,s,e,w)
     return dict.fromkeys('ABCD',7)
+
+
+def verify222(p,sig):
+    z,s,e=morning(p)
+    accept={k:np.zeros_like(e) for k in 'ABCD'}
+    for i,j in zip(*np.where(e)):
+        prices=list(p.close[i-1,j,-6:])
+        g,f=p.close[i,j,:2]
+        o=p.open[i,j,1]
+        if not np.isfinite(sum(prices)+f+o+g):
+            e[i,j]=False
+            continue
+        mid=sum(Fraction(str(v)) for v in prices)/6
+        for k,r in zip('ABCD',(prices[-1],o,mid,g)):
+            accept[k][i,j]=Fraction(str(f))<(r if k=='C' else Fraction(str(r)))
+    for k,a in accept.items():
+        confirm(p,sig,k,z,s,e,a)
+    return dict.fromkeys('ABCD',2)
