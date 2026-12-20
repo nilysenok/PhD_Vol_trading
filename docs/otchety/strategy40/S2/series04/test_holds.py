@@ -410,3 +410,14 @@ def test_state_changes_only_after_completed_mark_or_empty_date():
     a['future_net'][0,:5]=[0,120,0,0,-20]
     assert not last_positive(a,2) and not last_positive(a,3)
     assert last_positive(a,4) and not last_positive(a,7) and last_positive(a,8)
+
+
+def test_two_session_breadth_needs_the_same_names():
+    from .rules206 import breadth
+    y=np.ones((3,13))*100
+    y[1,1:]=98
+    y[2,0]=95
+    a,b,c=breadth(y)
+    assert a[-1,0] and not b[-1,0] and c[-1,0]
+    y[0,2]=np.nan
+    assert not any(m[-1,0] for m in breadth(y))

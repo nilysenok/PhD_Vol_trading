@@ -199,3 +199,23 @@ def verify205(p,sig):
         return .5 if gain<0 else 1.
     p.check_weight=weight
     return {k:46 for k in 'ABCD'}
+
+
+def verify206(p,sig):
+    z,s,u=next(weekly(p))
+    e=reserve(p,u,5)
+    masks=[np.zeros_like(e) for _ in range(3)]
+    y=p.close[:,:,45]
+    for i,j in zip(*np.where(e)):
+        w=y[i-2:i+1]
+        valid=np.isfinite(w).all(0)
+        if not valid[j] or valid.sum()<13:
+            continue
+        a,b=np.log(w[1:]/w[:-1])
+        half=valid.sum()/2
+        broad=(a[valid]<0).sum()>half
+        masks[0][i,j]=b[j]<0 and (b[valid]<0).sum()<half and (b[valid]>0).sum()>(a[valid]>0).sum()
+        masks[1][i,j]=broad and (b[valid]<0).sum()>half and np.ptp(b[valid])<np.ptp(a[valid])
+        masks[2][i,j]=broad and a[j]>=0 and b[j]<0
+    from .verify import fixed_filters
+    return fixed_filters(p,sig,z,s,e,masks)
