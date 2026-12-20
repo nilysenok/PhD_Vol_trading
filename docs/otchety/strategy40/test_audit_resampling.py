@@ -19,6 +19,13 @@ def test_s3_both_bootstrap_outcomes_and_independent_failures(value,empty,other):
                   bootstrap=bootstrap,passes_numeric=not failures)
     result = inspect(record,draws())
     assert result['passed']==passed and result['numeric']==(passed and not other)
+    with pytest.raises(ValueError,match='missing first statistic'):
+        inspect(record,draws(),minimum=True)
+    bootstrap['q1']=None if empty else value
+    assert inspect(record,draws(),minimum=True)==result
+    bootstrap['q1']=value+2
+    with pytest.raises(ValueError,match='quantile|empty sample'):
+        inspect(record,draws(),minimum=True)
     record['passes_numeric'] = not record['passes_numeric']
     with pytest.raises(ValueError,match='numeric'):
         inspect(record,draws())

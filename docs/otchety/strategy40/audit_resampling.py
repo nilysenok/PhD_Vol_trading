@@ -32,7 +32,7 @@ def resample(values,affected,starts):
     return np.divide(sums,counts,out=np.full(len(sums),-np.inf),where=counts>0)
 
 
-def inspect(record,starts):
+def inspect(record,starts,minimum=False):
     parts = record['controls']['K0']['coverage']
     limits = []
     for label,draw in zip(('h1','h2'),starts):
@@ -44,7 +44,10 @@ def inspect(record,starts):
     zeros = int((worst<=0).sum())
     need(report['empty']==np.isneginf(worst).sum() and zeros==report['nonpositive'],'counts')
     deviations = []
-    for n in (2,3,5,167):
+    indices = (1,2,3,5,167) if minimum else (2,3,5,167)
+    if minimum:
+        need('q1' in report,'missing first statistic')
+    for n in indices:
         value = float(np.partition(worst,n-1)[n-1])
         stated = report['q'+str(n)]
         if value==-np.inf:
@@ -60,7 +63,7 @@ def inspect(record,starts):
 
 
 def run(last,target):
-    need(150<=last<=189 and re.fullmatch('resample'+str(last)+'_[0-9]{2}[.]jsonl',target),'scope')
+    need(150<=last<=229 and re.fullmatch('resample'+str(last)+'_[0-9]{2}[.]jsonl',target),'scope')
     with (HERE/target).open('x') as out:
         def emit(event,**fields):
             item = dict(event=event,calls=0,utc=datetime.now(timezone.utc).isoformat(),**fields)
@@ -75,7 +78,8 @@ def run(last,target):
                 pin = sha256((folder/'result.json').read_bytes()).hexdigest()
                 record = json.loads(signed(source_folder(n)/f'out{n}.json',pin))
                 need(candidates==record['candidates'],'source drift')
-                emit('VERIFIED',number=n,pin=pin,values={k:inspect(candidates[k],starts) for k in 'ABC'})
+                emit('VERIFIED',number=n,pin=pin,
+                     values={k:inspect(candidates[k],starts,minimum=n>=190) for k in 'ABC'})
             emit('PASS')
         except BaseException as e:
             emit('ERROR',description=str(e)[:160])
