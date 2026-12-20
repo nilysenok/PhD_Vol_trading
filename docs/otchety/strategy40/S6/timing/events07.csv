@@ -52,3 +52,7 @@ msk,category,action,id,detail
 2026-12-20T16:18:36+0300,independent,elapsed,S607_load_tests,0.27
 2026-12-20T16:18:36+0300,docs,end,S607_forecast_method,55 test cases and signature bound before run
 2026-12-20T16:18:36+0300,wait,start,S607_wait_forecast,await separate decision on in-memory serialization
+2026-12-20T16:19:18+0300,wait,end,S607_wait_forecast,GO and free window S5
+2026-12-20T16:19:18+0300,calc,start,S607_forecast01,only in-memory 548 per role after GO
+2026-12-20T16:21:50+0300,calc,end,S607_forecast01,FIT 1691774976 and 1786847232 estimated bytes with cloning
+2026-12-20T16:21:50+0300,calc,elapsed,S607_forecast01,141.59
