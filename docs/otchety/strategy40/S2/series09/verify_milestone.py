@@ -154,3 +154,39 @@ def verify390(p,sig):
             return b+6
         return (51 if t<0 else t+1)+cfg.delay
     return benefits(p,verify(p,sig,event,fallback=due))
+
+
+def verify391(p,sig):
+    def event(p,k,i,j,b,o,q,cfg,band):
+        if k=='F':
+            return -1
+        h=b-cfg.delay
+        lo,mid,_=band
+        if k=='B':
+            ready=[(l,min(a)) for l,a in enumerate(p.close[i,:,h-9:h-3])
+                   if j!=l and np.isfinite(a).all()]
+        if k in 'AC':
+            prices=p.market[i,h-9:h-3,3]
+            if not np.isfinite(prices).all():
+                return -1
+            floor,_,a,r,_,_=sorted(prices)
+        for t in range(b,51):
+            close=p.close[i,j,t]
+            if k=='T' and close>=mid:
+                return t
+            if k=='B' and close<lo:
+                group=[p.close[i,l,t]<value for l,value in ready if np.isfinite(p.close[i,l,t])]
+                if len(group)>=12 and sum(group)>len(group)//2:
+                    return t
+            if k in 'AC':
+                last=p.market[i,t,3]
+                if not last<floor:
+                    continue
+                if k=='A' and close<lo:
+                    return t
+                if k=='C' and close<mid and mid*last<=close*((a+r)/2):
+                    return t
+        return -1
+    def due(p,k,i,j,b,t,cfg):
+        return (51 if t<0 else t+1)+cfg.delay
+    return benefits(p,verify(p,sig,event,fallback=due))

@@ -84,3 +84,25 @@ def test390_consecutive(delay):
     x=run()
     assert x['A']['sell']==b['A']['sell'] and x['B']['sell']==b['B']['sell']
     assert x['C']['trigger']==21 and x['C']['sell']==22+delay
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test391_majority_and_index(delay):
+    from .rules391 import rules,GROUPS
+    p=shock()
+    p.market[120,10:51,3]=99.
+    p.market[120,50,3]=98.
+    p.close[120,13:,10:51]=np.nan
+    p.close[120,1:7,10:51]=98.
+    p.close[120,7,30]=98.
+    p.close[120,12,30]=np.nan
+    p.close[120,7,31]=98.
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['trigger']==10+delay and b['C']['trigger']==50
+    assert b['C']['sell']==51+delay and b['B']['trigger']==31
+    p.market[120,3,3]=np.nan
+    b=run()
+    assert b['A']['trigger']==b['C']['trigger']==-1
+    assert b['B']['trigger']==31
