@@ -1,0 +1,20 @@
+name,failed_years,primary,goals,failed_coverage,positive,stage
+REF,,measure w5,year days,,,CONTROL
+Q,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+LO,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+HA,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+HI,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+ZB,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+HB,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+BOX,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+HC,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+A,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,0,33,REJECT
+B,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,0,27,REJECT
+C,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,0,34,REJECT
+E_Q,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+E_HA,2017 2019 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+E_HB,2018,sh years measure dd w5,sh year dd days,,,CONTROL
+E_HC,2018 2019 2020,sh years measure dd w5,sh year dd days,,,CONTROL
+E_A,2017 2019 2021,sh years measure dd w5,sh year dd days,0,33,REJECT
+E_B,,sh measure dd w5,sh year dd days,0,27,REJECT
+E_C,2017 2019 2020 2021,sh years measure dd w5,sh year dd days,0,34,REJECT
