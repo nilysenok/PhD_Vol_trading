@@ -155,3 +155,15 @@ def test_full_candle_under_band():
     assert r['D'].signal[120,0] and r['A'].signal[120,0] and not r['C'].signal[120,0]
     p.high[120,0,45]=72
     assert rules(p)['C'].signal[120,0]
+
+
+def test_peers_exclude_own_return():
+    from k12dev import NAMES
+    from series03.rules150 import background
+    x=np.ones((1,17))
+    i,j=map(NAMES.index,['SBER','VTBR'])
+    x[0,i]=-5
+    ok,t=background(x,np.zeros((1,1)))
+    assert t[2][0,i] and not t[2][0,j]
+    x[0,j]=np.nan
+    assert not background(x,np.zeros((1,1)))[0][0,i]

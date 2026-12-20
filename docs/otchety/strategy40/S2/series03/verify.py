@@ -261,3 +261,25 @@ def verify149(p,sig):
         e=block(p,(x<0)&(x<edge)&(s>0))
         check(p,sig,k,x,s,e)
         assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def verify150(p,sig):
+    from k12dev import NAMES
+    names=['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']
+    sectors=[set(map(NAMES.index,a.split())) for a in names]
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        r=p.close[i,:,45]/p.close[i,:,39]
+        group=next((v-{j} for v in sectors if j in v),None)
+        r[j]=np.nan
+        m=p.market[i,45,3]/p.market[i,39,3]
+        n=np.isfinite(r).sum()
+        if not group or n<12 or not np.isfinite(m+sum(r[h] for h in group)):
+            base[i,j]=False
+        else:
+            tests[0][i,j]=m>1
+            tests[1][i,j]=(r>1).sum()>n/2
+            tests[2][i,j]=sum(np.log(r[h]) for h in group)>0 and m<=1
+    subset(p,sig,z,s,base,tests)
