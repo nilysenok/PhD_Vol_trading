@@ -1,0 +1,42 @@
+import numpy as np
+import pytest
+from series04.test_holds import Scenario,example
+from series04.longbook import order
+from .panel_exit import build,run
+from .rules369 import GROUPS81,decision,prepare
+
+
+def market():
+    p,m=example()
+    a,b=sorted(GROUPS81[0])
+    m[:]=False
+    m[120,a]=m[121,b]=m[125,a]=True
+    y=p.close[:,:,45]
+    r=order(p,y,y,m,224)
+    p.close[121:124,:,-1]=np.array([100.,98.,96.])[:,None]
+    p.close[123,a,-1]=92.
+    prepare(p)
+    return p,build(p,r,np.full(m.shape,10),np.zeros_like(m),decision),a,b
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test369_losses_and_older_owners(delay):
+    p,r,a,b=market()
+    def sim(key):
+        return run(p,key,r[key],Scenario(delay=delay))
+    for k in 'ABC':
+        x,z=sim(k)
+        assert x[0]['due']==224 and z['accepted'][5,a]
+        assert x[0]['owners']==2**a+2**b
+    x,z=sim('T')
+    assert x[0]['due']==440 and z['reason'][5,a]==3
+    p.open[121,b,10+delay]=102.
+    x,z=sim('A')
+    assert x[0]['due']==440 and x[0]['owners']==2**a
+    p.last[123,a]=150.
+    assert sim('B')[0][0]['due']==224 and sim('C')[0][0]['due']==440
+    p.last[123,0]=np.nan
+    assert sim('B')[0][0]['due']==440
+    p.last[124:]=5.
+    p.open[128,a,8]=50.
+    assert sim('A')[0][0]['posted']==x[0]['posted']
