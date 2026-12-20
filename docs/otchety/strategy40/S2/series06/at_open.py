@@ -17,6 +17,8 @@ def calculate(p,module,output,n):
         if hasattr(p,'origin'):
             fields[k+'origin']=p.origin[k][p.first:]
             fields[k+'release']=p.release[k][p.first:]
+        if hasattr(p,'episode'):
+            fields[k+'episode']=p.episode[k][p.first:]
         fields[k+"entry"]=p.entries[k][p.first:]
         for f in ('reference','scale','shock','signal','accept','weight','anchor','target'):
             fields[k+f]=np.broadcast_to(getattr(r,f),r.signal.shape)[p.first:]

@@ -120,3 +120,58 @@ def verify293(p,sig):
         return 56 if k=='U' and not t[i+1,j] else limit
     p.expected=expected
     return check(p,sig,src,choices,due)
+
+
+def verify294(p,sig):
+    from .verify_day import observations
+    src=sources(p)
+    g=p.close[:,:,0]
+    f=p.close[:,:,1]
+    u=f<g
+    at=np.zeros_like(f,int)
+    vals=[np.full_like(f,np.nan) for _ in range(3)]
+    for h,z,sc,valid in observations(p):
+        new=(at==0)&valid
+        at[new]=h+3
+        for target,y in zip(vals,[p.open[:,:,h],z,sc]):
+            target[new]=y[new]
+    src[3]=(at>0,at,vals)
+    src[4]=(u,np.full_like(at,2),[g,np.log(f/g),np.ones_like(g)])
+    code,due,parent={},{},{}
+    for k in 'ABCDTUVW':
+        m=2 if k in ('B','T','W') else 1
+        e=src[m][0]
+        code[k]=e*m
+        due[k]=np.where(e&(k not in 'VW'),62,224)
+        parent[k]=np.full_like(at,-1)
+        for i,j in zip(*np.where(e)):
+            parent[k][i,j]=i-p.first
+            if k not in 'ABCU':
+                continue
+            trigger=at if k=='A' else u
+            times=np.flatnonzero(trigger[i+2:i+4,j])
+            if not len(times):
+                continue
+            when=i+2+times[0]
+            if k=='C' and not at[when,j]:
+                continue
+            code[k][when,j]=4 if k in 'BU' else 3
+            due[k][when,j]=116 if times[0]==0 else 62
+            parent[k][when,j]=i-p.first
+        assert np.array_equal(parent[k][p.first:],sig[k+'episode'])
+    entry=check(p,sig,src,code,due)
+    def weight(k,d,j,prior):
+        target=parent[k][d+p.first,j]
+        if target==d:
+            return 1
+        assert d-target in (2,3)
+        return int(any(r['j']==j and r['day']==target and r['q']>0 and
+                       r['sell']>=54 and r['sell']//54+target<d for r in prior))
+    p.check_weight=weight
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        assert np.array_equal(book['episode'],parent[key][book['day']+p.first,book['j']])
+        assert (book['day']+book['sell']//54<=book['episode']+4).all()
+    p.proof=proof
+    return entry
