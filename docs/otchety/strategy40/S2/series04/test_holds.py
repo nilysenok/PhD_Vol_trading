@@ -360,3 +360,16 @@ def test_trim_mark_remaining_and_release_on_sale_only(lots,delay,missing):
         b['trim_credit'][0]+=1
         with pytest.raises(AssertionError):
             run()
+
+
+def test_release_only_after_completed_date_and_condition():
+    from .rules202 import select
+    p,e=example()
+    e[122:133:2,0]=True
+    p.close[119,0,45]=110
+    p.close[124,0,45]=111
+    due=np.full(e.shape,56)
+    d=select(p,e,due)
+    assert d['B'][122,0] and not d['D'][122,0]
+    assert not d['A'][124,0] and d['A'][126,0]
+    assert not d['C'][122,0] and d['C'][124,0]

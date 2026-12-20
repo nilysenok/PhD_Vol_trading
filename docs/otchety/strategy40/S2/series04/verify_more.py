@@ -57,3 +57,38 @@ def verify201(p,sig):
         assert np.all(sig[k+'anchor']==278)
     p.special_replay=replay
     return {k:46 for k in 'ABCD'}
+
+
+def verify202(p,sig):
+    import pandas as pd
+    from series03.verify_orders import up
+    z,s,e=up(p)
+    y=p.close[:,:,45]
+    mean=pd.DataFrame(y).shift().rolling(50).mean().values
+    v=np.log(pd.DataFrame(y).div(p.market[:,45,3],axis=0))
+    mid=v.shift().rolling(20).mean().values
+    v=v.values
+    for k in 'ABCD':
+        u=np.zeros_like(e)
+        free=np.ones(e.shape[1],bool)
+        end=np.full(e.shape[1],-1)
+        old=np.full(e.shape[1],np.nan)
+        for t in range(p.first,len(y)-5):
+            if k=='A':
+                free|=(t-1>=end)&(y[t-1]>=old)
+            if k=='C':
+                free|=(t-1>end)&(y[t-2]<=mean[t-1])
+            for j in np.flatnonzero(e[t]&free&(end<t)):
+                u[t,j]=True
+                deadline=56
+                if p.close[t+1,j,1]<p.close[t+1,j,0]:
+                    level=mid[t,j]
+                    hit=[a for a in range(1,5) if v[t,j]<level<=v[t+a,j]]
+                    deadline=min(hit)*54+46 if hit else 278
+                assert sig[k+'anchor'][t-p.first,j]==deadline
+                end[j]=t+(5 if k=='D' else deadline//54)
+                old[j]=y[t-1,j]
+                free[j]=k in 'BD'
+        check(p,sig,k,z,s,u)
+        assert np.all(sig[k+'weight']==1)
+    return {k:46 for k in 'ABCD'}
