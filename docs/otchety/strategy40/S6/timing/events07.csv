@@ -235,3 +235,18 @@ msk,category,action,id,detail
 2026-12-20T18:42:21+0300,independent,start,S607_104,two signed acts
 2026-12-20T18:42:27+0300,independent,end,S607_104,104 of 104 unique
 2026-12-20T18:42:27+0300,independent,elapsed,S607_104,0.048
+2026-12-20T18:42:39+0300,wait,start,S607_release,await separate decision for R
+2026-12-20T18:47:06+0300,wait,end,S607_release,confirmed
+2026-12-20T18:47:06+0300,calc,start,S607_R_author,26 calls before 21082
+2026-12-20T18:47:17+0300,docs,start,S607_S5_static,review keys from pinned sources
+2026-12-20T18:47:48+0300,docs,end,S607_S5_static,confirmed missing stable and dimensions
+2026-12-20T18:49:48+0300,calc,end,S607_R_author,terminal success 18:49:43 MSK
+2026-12-20T18:49:48+0300,calc,elapsed,S607_R_author,156.90
+2026-12-20T18:49:48+0300,independent,start,S607_run_author,SHA and START service
+2026-12-20T18:49:54+0300,independent,end,S607_run_author,26 of 26 distinct 613 files 548 Parquet
+2026-12-20T18:49:54+0300,wait,start,S607_limit_author_go,external verification
+2026-12-20T18:50:56+0300,wait,end,S607_limit_author_go,external PASS
+2026-12-20T18:50:56+0300,independent,start,S607_limit_author,44091fd35
+2026-12-20T18:51:05+0300,independent,end,S607_limit_author,PASS
+2026-12-20T18:51:05+0300,independent,elapsed,S607_limit_author,0.898
+2026-12-20T18:51:05+0300,wait,start,S607_independent_go,S5 peer and independent GO
