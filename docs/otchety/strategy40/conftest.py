@@ -24,12 +24,22 @@ def isolate_rules(folder, patch):
             patch.delitem(sys.modules,path.stem)
 
 
+def s3_paths(module, patch):
+    """Keep the CLI's imports available to later tests without leaking them to S2."""
+    project = HERE / 'S3'
+    if project / 'series07' in module.parents:
+        for n in range(2, 8):
+            patch.syspath_prepend(str(project / f'series{n:02}'))
+        patch.syspath_prepend(str(HERE / 'science' / 'sources'))
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_make_collect_report(collector):
     # Top-level imports in a test bind their module before any fixture runs.
     # S2 series03 and S3 both import rules76, with different meanings.
     with pytest.MonkeyPatch.context() as patch:
         if isinstance(collector,pytest.Module):
+            s3_paths(collector.path,patch)
             # Y2–Y4 reuse the synthetic tapes of rounds 116 and 126 at import time.
             if HERE/'S3'/'series03'/'payments' in collector.path.parents:
                 patch.syspath_prepend(str(HERE/'S3'/'series02'))
@@ -69,6 +79,7 @@ def local_rules(request, monkeypatch):
     # Resolve the original strategy even for tests nested under seriesNN.
     folder = HERE / request.path.relative_to(HERE).parts[0]
     if folder == HERE/'S3':
+        s3_paths(request.path,monkeypatch)
         import pandas as pd
         panel = HERE.parents[2]/'data/run/strategy40/s3-70'
         monkeypatch.setattr(pd,'read_parquet',fixture_reader(pd.read_parquet,panel))
