@@ -35,3 +35,8 @@ msk,category,action,id,detail
 2026-12-20T16:08:23+0300,calc,start,S607_matrix_01,synthetic pair only
 2026-12-20T16:10:05+0300,calc,end,S607_matrix_01,exit 0
 2026-12-20T16:10:05+0300,calc,elapsed,S607_matrix_01,101.9799
+2026-12-20T16:10:20+0300,wait,start,S607_wait_audit,after 3 synthetic pairs before separate audit
+2026-12-20T16:12:20+0300,wait,end,S607_wait_audit,GO for 3 signed pairs and service fields
+2026-12-20T16:12:21+0300,independent,start,S607_pair_audit01,verify 3666 files and all saved orders without new books
+2026-12-20T16:12:53+0300,independent,end,S607_pair_audit01,PASS 3666 SHA 156 ID all charges and motions
+2026-12-20T16:12:53+0300,independent,elapsed,S607_pair_audit01,25.787
