@@ -45,7 +45,7 @@ def opportunity(p,r,x,z):
     micro=timedelta(microseconds=1)
     if r['q']:
         t,k=divmod(int(r['sell']),54)
-        fill=opening
+        fill=opening+2*micro
         sale=midnight(t)+timedelta(minutes=int(GRID[k]))
         gross=10000.*int(r['gross'])/int(r['debit'])
         fee=10000.*int(r['gross']-r['net'])/int(r['debit'])
@@ -53,8 +53,8 @@ def opportunity(p,r,x,z):
         fill=sale=None
         gross=fee=0.
     settled=(sale or opening)+timedelta(minutes=10)
-    return Opportunity(NAMES[j],x,z,opening-2*micro,date,opening-2*micro,
-                       opening-micro,fill,sale,settled,gross,14.,fee)
+    return Opportunity(NAMES[j],x,z,opening,date,opening,
+                       opening+micro,fill,sale,settled,gross,14.,fee)
 
 
 def metrics(group):
@@ -76,11 +76,13 @@ def metrics(group):
     return result
 
 
-def describe(rows):
+def describe(rows,available=None):
     report=evaluate(rows,penalty=.1,quadratic=True)
     scored=report['scored']
     groups=defaultdict(list)
     for r,a in scored:
+        if available is not None and (r.day,r.symbol) in available:
+            groups['common_pre' if r.day.year<2019 else 'common_post'].append((r,a))
         for label in ('pre' if r.day.year<2019 else 'post',r.symbol,str(r.day.year)):
             groups[label].append((r,a))
     assert all(max(f['train_days'],default=None) is None or max(f['train_days'])<f['day']
@@ -109,9 +111,10 @@ def run(p,out):
     np.savez_compressed(out/'opportunities.npz',T=book,
                         x=np.array([r.x for r in panels[0]]),
                         z=np.array([r.z for r in panels[0]]),late=np.array([r.z for r in panels[1]]))
+    available={(a.day,a.symbol) for a,b in zip(panels[0],panels[1]) if a.z[0] and b.z[0]}
     results={}
     for lag,name in enumerate(('t','late')):
-        stats,forecasts=describe(panels[lag])
+        stats,forecasts=describe(panels[lag],available)
         results[name]=stats
         write(out/(name+'.json'),forecasts)
     for group,left in results['t'].items():

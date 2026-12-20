@@ -34,7 +34,7 @@ def test_declared_families_and_primary_keys():
         if n==418:
             assert list(p)==['usd']
     r=list(rows(418).values())
-    assert len(r)==555 and sum(x[0]=='screen' for x in r)==38
+    assert len(r)==626 and sum(x[0]=='screen' for x in r)==76
     assert [x[2] for x in r if x[-1]=='primary']==['AT','BT','CT']
     assert sheet(418)==(FOLDER/'VIEWS418.csv').read_text()
 

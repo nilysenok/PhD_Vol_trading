@@ -59,6 +59,7 @@ def audit(p,name,n,output,folder,subset=None):
         wallets={k:settled(b,cfg,len(p.days)) for k,b in books.items()}
         totals[sc]={}
         money={}
+        time={}
         indexed={}
         debit={}
         for k,b in books.items():
@@ -80,6 +81,7 @@ def audit(p,name,n,output,folder,subset=None):
             totals[sc][k]=[len(b),active.sum(),net.sum()]
             assert v['daily']==[r.sum()/100 for r in np.split(net,[p.split])]
             money[k]=net
+            time[k]=exp
             indexed[k]=r
             debit[k]=np.zeros_like(net)
             debit[k][b['day'],b['j']]=b['debit']
@@ -115,6 +117,14 @@ def audit(p,name,n,output,folder,subset=None):
                                    zip(np.split(indexed[l],[p.split]),np.split(paid,[p.split]))])
                 comp=[min(x,y)*(v/max(1,x)-w/max(1,y))/100 for (v,x),(w,y) in zip(*excess)]
                 assert np.allclose(comp,report['extra'][k]['comparison'],atol=1.e-6,rtol=0)
+            for part,ids in enumerate((slice(None,p.split),slice(p.split,None))):
+                x,y=[time[key][ids].sum(axis=1).sum() for key in (k,d)]
+                actual=report['extra'][k]['exposure'][part]
+                if min(x,y)<=0:
+                    assert actual is None
+                else:
+                    gap=money[k][ids].sum()*min(1,y/x)-money[d][ids].sum()*min(1,x/y)
+                    assert abs(gap/100-actual)<1e-6
             daily=(money[k]-money[d]).sum(axis=1)
             t=report['tests'][k]
             unit=cfg.capital//100

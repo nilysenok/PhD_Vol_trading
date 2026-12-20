@@ -58,7 +58,7 @@ def signatures(files):
 def sources(n):
     # Include every imported S2 code dependency, including transitive older modules.
     files=set(PINS)|{'PROTOCOL.md','ANALYSIS.md','EXTERNAL.md','PLAN.md','VIEWS.md',
-        'DESIGN.md','BEFORE.md','BEFORE.json',f'CARD{n}.md',f'VIEWS{n}.csv',f'ACCESS{n}.md',
+        '../series06/publish.py','../publish_s2.py','DESIGN.md','BEFORE.md','BEFORE.json',f'CARD{n}.md',f'VIEWS{n}.csv',f'ACCESS{n}.md',
         '../../science/sources/conditional.py','../../science/sources/CLOCK.md',
         '../../science/sources/SCREEN.md','../../science/sources/CONDITIONAL.md'}
     for module in list(sys.modules.values()):

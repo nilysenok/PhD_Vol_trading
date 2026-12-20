@@ -91,6 +91,8 @@ def analyze(p,folder):
     assert np.array_equal(expected,np.column_stack([book['day'],book['j']]))
     assert len(book)==len(x)==len(z[0])==len(z[1])
     report=json.loads((folder/'screen.json').read_text())
+    available={(p.days[int(r['day'])].date(),NAMES[int(r['j'])]) for r,a,b in zip(book,*z)
+               if a[0]==1 and b[0]==1}
     for lag,timing in enumerate(('t','late')):
         rows=[]
         for r,v,u in zip(book,x,z[lag]):
@@ -100,7 +102,7 @@ def analyze(p,folder):
             assert np.allclose(old_x(p,i,j,hour),v,rtol=1e-10,atol=1e-11)
             assert np.allclose(p.answers[i,j,lag][-1],u,rtol=1e-10,atol=1e-11)
             rows.append(opportunity(p,r,tuple(v),tuple(u)))
-        summary,predictions=describe(rows)
+        summary,predictions=describe(rows,available)
         forecasts=json.loads((folder/(timing+'.json')).read_text())
         assert [list(row) for row in predictions]==forecasts
         assert report['comparisons'][timing]==summary
@@ -180,3 +182,36 @@ def compare_bands(p,key,x,y,t):
             factor=100 if f in ('net','term','size','extra','missed') else 1
             assert np.array_equal([v/factor for v in pair],t['bands'][label][f])
     assert list(map(len,dates))==t['updates'] and list(map(len,changed))==t['switches']
+
+
+def delay_proof(folder):
+    from audit import amount,integer
+    def debit(row,q):
+        paid=amount(row['o'],q,2)
+        return integer(paid)+integer(paid/2000)
+    lag=json.loads((folder/'comparison.json').read_text())['lag']
+    with np.load(folder/'base.npz') as first,np.load(folder/'late.npz') as later:
+        for k,r in lag.items():
+            n={key:0 for key in r}
+            for a,b in zip(first[k],later[k]):
+                assert (a['day'],a['j'],a['buy']+1)==(b['day'],b['j'],b['buy'])
+                n['base_guard']+=int(a['status']=='guard')
+                n['late_guard']+=int(b['status']=='guard')
+                delta=int(b['net'])-int(a['net'])
+                n['delta']+=delta
+                q=min(int(a['q']),int(b['q']))
+                if q:
+                    assert (a['sell'],a['x'])==(b['sell'],b['x'])
+                    n['both']+=1
+                    n['changed']+=int(a['o']!=b['o'])
+                    change=debit(a,q)-debit(b,q)
+                    n['price']+=change
+                    n['size']+=delta-change
+                elif a['q']:
+                    n['lost']+=1
+                    n['missed']-=delta
+                elif b['q']:
+                    n['new']+=1
+                    n['added']+=delta
+            for key,v in n.items():
+                assert v/(100 if key in ('price','size','added','missed','delta') else 1)==r[key]

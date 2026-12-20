@@ -171,7 +171,16 @@ def test_full_book_and_rational_replay(monkeypatch):
         decide(result,module)
         write(root/'summary.json',result)
         gross_check(root,loc)
-        import json
+        verify418.delay_proof(root)
+        import json,csv
+        from series10.outcomes import outcomes,appendix
+        pre=json.loads((loc/'screen.json').read_text())
+        data=json.loads((root/'summary.json').read_text())
+        delta=json.loads((root/'comparison.json').read_text())
+        dist=outcomes(418,pre,data,dict(screen='predictions',run='fake'))
+        regs=list(csv.DictReader(dist.splitlines()))
+        assert len(regs)==626 and sum(r['family']=='primary' for r in regs)==3
+        assert 'OUTCOMES418.csv' in appendix(418,pre,data,'predictions',delta,dist)
         records=[dict(id='fake',state='START'),
                  dict(id='fake',state='COMPLETE',output={f.name:sha(f) for f in root.iterdir()})]
         (loc/'journal.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records))
@@ -180,3 +189,29 @@ def test_full_book_and_rational_replay(monkeypatch):
         verify418.analyze(check,loc)
         result=verify.audit(check,'fake',418,root,loc,tuple(sc))
         assert result['comparisons']==396 and len(result['totals'])==11
+
+
+def test_boundary_order_and_exchange_lag_are_distinct():
+    from datetime import datetime,time
+    from k12dev import GRID
+    from series10 import screen,rules418
+    from series10.runner import delay_change
+    p,view=sample()
+    rules418.obtain(p,view)
+    book,panels=screen.prepare(p)
+    for lag in (0,1):
+        for r,v in zip(book,panels[lag]):
+            clock=datetime.combine(v.day,time.min,tzinfo=screen.CLOCK)+timedelta(minutes=int(GRID[r['buy']]))
+            assert v.x_at==clock==v.quote_at and v.order==clock+timedelta(microseconds=1)
+            if r['q']:
+                assert v.fill==clock+timedelta(microseconds=2)
+    a=book.copy()
+    b=a.copy()
+    b['buy']+=1
+    assert delay_change(a,b)['delta']==0
+    b[0]['o']*=1.001
+    v=delay_change(a,b)
+    assert v['changed']==1 and v['price']<0 and v['size']==-v['price']
+    b[1]['buy']-=1
+    with pytest.raises(AssertionError):
+        delay_change(a,b)

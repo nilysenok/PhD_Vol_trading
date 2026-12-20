@@ -78,6 +78,11 @@ def detail(p,b,arr,cfg):
         assert not np.any((x['q']>0)&(y['q']==0))
         v=extra[k]=dict(daily=sums(arr[k]['net'],p.split))
         if k in 'ABC':
+            v['exposure']=[]
+            for section in (slice(None,p.split),slice(p.split,None)):
+                left,right=[arr[key]['exp'][section].sum() for key in (k,'T')]
+                nx,ny=[arr[key]['net'][section].sum()/100 for key in (k,'T')]
+                v['exposure'].append(min(left,right)*(nx/left-ny/right) if min(left,right)>0 else None)
             v.update(minus3=removed(arr[k]['net'],p.split),
                      minus3delta=removed(arr[k]['net']-arr['T']['net'],p.split))
         if k not in 'ABCLMN':

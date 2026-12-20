@@ -24,7 +24,9 @@ def screen_slots(lags):
 
 def requests(n):
     assert n==418
-    yield from screen_slots(('t','late'))
+    for role,lag,key,metric in screen_slots(('t','late')):
+        yield role,lag,key,metric
+        yield role,lag+'_common',key,metric
     for env in SCENARIOS:
         for key in BOOKS:
             yield 'run',env,key,'net'
@@ -34,6 +36,7 @@ def requests(n):
         for key in 'ABC':
             pair=key+'T'
             yield 'run',env,pair,'debit'
+            yield 'run',env,pair,'exposure'
             if key=='C':
                 yield 'run',env,pair,'term'
             if env=='base':
