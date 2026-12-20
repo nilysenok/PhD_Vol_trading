@@ -1,0 +1,25 @@
+{
+  "before": 235001,
+  "code": {
+    "../series_844_883/run.py": "495dabfa69474068be9be0f44940c07856524c1bde509cb262e978bf3677083f",
+    "../series_844_883/score.py": "384662bee90c90638192153f9c85c3cf3d05567b3842db884fdc2ed00f5c2aef",
+    "../series_844_883/verify.py": "f3ff2bac01f09b2f34816c364cbedc7d76ac2b087bf293f4e5328a16d01c9f3c",
+    "ANALYSIS1.md": "d0ad8a7b555fef974d00551ad55326e5d0bc5e4f5977e336944b0e2928c1af00",
+    "CARDS2.md": "c0d2a30b2f41fa0f394a76e725a95f2f35e30c8201eef12e669322f903a3c6b3",
+    "PANEL.md": "31fd99c6f993ea7eb3ef15a8f5bd184a4d9a79132a8d28910e1cfd7867e68c59",
+    "PLAN.md": "8a7b98da92d7251ffbcca70703135e1b74e60477fdef385cbfdec1585377151c",
+    "SPEC2.md": "a5d83bfcf8a641165958136bc90dbe5a189812c10ee794df38c388b005f38d27",
+    "TIME.md": "a58db801f7aee0508489fcc49337a5f6a444b28ca096b011d50fc812358ccbf7",
+    "audit.py": "32b48173b1379de289ea093a78ee8ec194817b125e24be16285efd6ff53ca328",
+    "bars.py": "389f40625fe5b86b42fc784112eafaca09d2674da787360da4f65f745e6f5107",
+    "experiment.py": "dba949658f8ad3b0433a2c05354ef27da83dea3fb65401250f11aea89432ace9",
+    "model2.py": "a64db3774c41648ab0d68c0232ae22ad068cbcaebc636c7f50c55d74081c5085",
+    "rawcheck.py": "1299878a5949298ba95c3d68a9a77e0cf638c2e7efbc8e085a6841e73178b3fe",
+    "test.py": "a28b4bff056caf5d51dd96cacd58ca1efb6d628e903bb54ec0e0245c7cf59a02",
+    "verify2.py": "f92979f66e89c02d6f4542c010371e10cdbb0ca41599de4419143ea394a849f1"
+  },
+  "paired": 0,
+  "planned": 2700,
+  "prior": "559c06fcf66187042a0358cb0ac28bc3240b02d5d7b73e8fafac3616d5750357",
+  "scope": "DEV54"
+}

@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "counter_after": 237701,
+  "counter_before": 235001,
+  "diagnostic": 0,
+  "distinct54": 50,
+  "eligible": [],
+  "evaluated": 2700,
+  "final_admission": false,
+  "max_metric": 3.030524192923223e-15,
+  "max_pred": 6.683542608243442e-14,
+  "outputs": {
+    "EXPOSURE.jsonl": "327258767d29c537165a992637697a8b2beca6fe80e4ecf65fb9230ca2500f4b",
+    "INTENT.json": "da2873c747711946c5c6f82aa49ba8543a0719ca481400c8f9a0f8fc08a538db",
+    "LOCK.json": "14d4031277f566aefe91779833105132acc1530a9941038ac4e8362b4798dfb6",
+    "SUPPORT.json": "dcf33df7ad5a5d6db9ed39b16e0d5e8d33aa61511c157e724e203f31770822d5",
+    "decision.csv": "5e15369a37cc33edcc02a3a8325dfe265b3cf2771812997bcbfab4f1dabd1759",
+    "diagnostics.csv": "370247025cfc26d292df4bea31e2fef66cc4b7fd5fc64341c0b520df6b9f4fc5",
+    "ledger.csv": "4ebd0f4212f7c721957ead74c22577927700762ce27b49182a82ff0e78efe716",
+    "tasks.csv": "75da8845587f463baa178376a0fc32caabbe11baa4e62c4d59c9532fc3e93640"
+  },
+  "panels": 0,
+  "passed": 0
+}

@@ -1,0 +1,160 @@
+{
+  "coverage": {
+    "T2019": {
+      "peak": 7.216449660063518e-16,
+      "years": {
+        "2015": {
+          "available": 4198,
+          "names": {
+            "AFLT": 250,
+            "ALRS": 250,
+            "HYDR": 250,
+            "IRAO": 226,
+            "LKOH": 250,
+            "LSRG": 228,
+            "MGNT": 250,
+            "MOEX": 250,
+            "MTLR": 250,
+            "MTSS": 250,
+            "NVTK": 250,
+            "OGKB": 250,
+            "PHOR": 244,
+            "RTKM": 250,
+            "SBER": 250,
+            "TATN": 250,
+            "VTBR": 250
+          },
+          "rank": 5,
+          "requests": 4250
+        },
+        "2016": {
+          "available": 4278,
+          "names": {
+            "AFLT": 252,
+            "ALRS": 252,
+            "HYDR": 252,
+            "IRAO": 252,
+            "LKOH": 252,
+            "LSRG": 246,
+            "MGNT": 252,
+            "MOEX": 252,
+            "MTLR": 252,
+            "MTSS": 252,
+            "NVTK": 252,
+            "OGKB": 252,
+            "PHOR": 252,
+            "RTKM": 252,
+            "SBER": 252,
+            "TATN": 252,
+            "VTBR": 252
+          },
+          "rank": 5,
+          "requests": 4284
+        },
+        "2017": {
+          "available": 4279,
+          "names": {
+            "AFLT": 252,
+            "ALRS": 252,
+            "HYDR": 252,
+            "IRAO": 252,
+            "LKOH": 252,
+            "LSRG": 247,
+            "MGNT": 252,
+            "MOEX": 252,
+            "MTLR": 252,
+            "MTSS": 252,
+            "NVTK": 252,
+            "OGKB": 252,
+            "PHOR": 252,
+            "RTKM": 252,
+            "SBER": 252,
+            "TATN": 252,
+            "VTBR": 252
+          },
+          "rank": 5,
+          "requests": 4284
+        },
+        "2018": {
+          "available": 4318,
+          "names": {
+            "AFLT": 254,
+            "ALRS": 254,
+            "HYDR": 254,
+            "IRAO": 254,
+            "LKOH": 254,
+            "LSRG": 254,
+            "MGNT": 254,
+            "MOEX": 254,
+            "MTLR": 254,
+            "MTSS": 254,
+            "NVTK": 254,
+            "OGKB": 254,
+            "PHOR": 254,
+            "RTKM": 254,
+            "SBER": 254,
+            "TATN": 254,
+            "VTBR": 254
+          },
+          "rank": 5,
+          "requests": 4318
+        }
+      }
+    },
+    "full": {
+      "peak": 7.216449660063518e-16,
+      "years": {
+        "2015": {
+          "available": 4198,
+          "names": {
+            "AFLT": 250,
+            "ALRS": 250,
+            "HYDR": 250,
+            "IRAO": 226,
+            "LKOH": 250,
+            "LSRG": 228,
+            "MGNT": 250,
+            "MOEX": 250,
+            "MTLR": 250,
+            "MTSS": 250,
+            "NVTK": 250,
+            "OGKB": 250,
+            "PHOR": 244,
+            "RTKM": 250,
+            "SBER": 250,
+            "TATN": 250,
+            "VTBR": 250
+          },
+          "rank": 5,
+          "requests": 4250
+        },
+        "2016": {
+          "available": 4278,
+          "names": {
+            "AFLT": 252,
+            "ALRS": 252,
+            "HYDR": 252,
+            "IRAO": 252,
+            "LKOH": 252,
+            "LSRG": 246,
+            "MGNT": 252,
+            "MOEX": 252,
+            "MTLR": 252,
+            "MTSS": 252,
+            "NVTK": 252,
+            "OGKB": 252,
+            "PHOR": 252,
+            "RTKM": 252,
+            "SBER": 252,
+            "TATN": 252,
+            "VTBR": 252
+          },
+          "rank": 5,
+          "requests": 4284
+        }
+      }
+    }
+  },
+  "manifest": "6413a36fab4804a84d7942876aa4e6991e92032528cc5a9fd4825a7a7c7e6eee",
+  "quality": 0
+}
