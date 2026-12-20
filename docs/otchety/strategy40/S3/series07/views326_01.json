@@ -1,0 +1,47 @@
+{
+  "number": 326,
+  "attempt": "01",
+  "family": "index",
+  "role": "S3_development",
+  "clock": "3ab2f7e6ac301d909494f0ec41ad780e89a18b2558d79fd4522c6944247ea148",
+  "spec": {
+    "index_notice.csv": "b940fecefbe36f313c07f39845f41983422d549edc32340e734419791bda13d9"
+  },
+  "previews": [
+    "A_close",
+    "A_next",
+    "A_entry",
+    "A_exit",
+    "A_both",
+    "A_main_double_fee",
+    "A_both_double_fee",
+    "B_close",
+    "B_next",
+    "B_entry",
+    "B_exit",
+    "B_both",
+    "B_main_double_fee",
+    "B_both_double_fee",
+    "C_close",
+    "C_next",
+    "C_entry",
+    "C_exit",
+    "C_both",
+    "C_main_double_fee",
+    "C_both_double_fee",
+    "D",
+    "E",
+    "F",
+    "G",
+    "I",
+    "J"
+  ],
+  "ordinary": [
+    "A",
+    "B",
+    "C"
+  ],
+  "observed": "6016743ca7bfbe21991d4160e1b95f526a8a4ca2210abe4ed341bf82d87faf14",
+  "stable": "c1f6942d38d45acaa68800c1ad642f0d38cb3bc0ce89d60e8fe60c066478af07",
+  "conditional": "0d751590643d1b97f22770bf02316d86bf82769aa96d9ed454add54badc88700"
+}
