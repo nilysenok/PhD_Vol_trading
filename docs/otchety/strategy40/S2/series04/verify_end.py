@@ -187,3 +187,40 @@ def verify215(p,sig):
     p.check_weight=weight
     p.verify_ceiling=ceiling
     return r
+
+
+def verify216(p,sig):
+    from .verify_path import sectors
+    from series03.verify_orders import recovery
+    from series03.verify import check
+    z,s,w,_=source184(p)
+    x,y,h,_=recovery(p)
+    for k in 'ABCDT':
+        until=np.full(w.shape[1],-1)
+        wend=until.copy()
+        due=np.zeros_like(z)
+        a,c=z.copy(),s.copy()
+        for i in np.flatnonzero((w|h).any(1)):
+            def take_short(j):
+                due[i,j]=62
+                a[i,j],c[i,j]=x[i,j],y[i,j]
+                until[j]=i+1
+            if k in 'AT':
+                for j in np.flatnonzero(h[i]&(until<i)):
+                    take_short(j)
+            if k!='T':
+                for j in np.flatnonzero(w[i]):
+                    if wend[j]>=i or (until[j]>=i and k!='A'):
+                        continue
+                    d=max(i,until[j]+1)
+                    due[d,j]=54*(i+5-d)+8
+                    a[d,j],c[d,j]=z[i,j],s[i,j]
+                    wend[j]=until[j]=i+5
+            if k in 'BC':
+                for j in np.flatnonzero(h[i]&(until<i)):
+                    if k=='C' and any(j in g and any(wend[v]>=i for v in g) for g in sectors()):
+                        continue
+                    take_short(j)
+        check(p,sig,k,a,c,due>0)
+        assert np.array_equal(sig[k+'anchor'],due[p.first:]) and (sig[k+'weight']==1).all()
+    return {k:46 for k in 'ABCDT'}

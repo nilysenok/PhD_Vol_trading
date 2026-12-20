@@ -71,3 +71,17 @@ def test_twenty_sessions_and_switch():
     h['over_in']=[True,False]
     h['over_out']=[False,True]
     assert choose(p,'B',10,0,h)==.5 and choose(p,'B',10,0,h[:1])==1.
+
+
+def test_collision_defers_long_order_but_not_deadline():
+    from .rules216 import assign,SETS
+    w=np.zeros((20,17),bool)
+    h=w.copy()
+    j,v=SETS[0]
+    w[4,j]=w[12,j]=True
+    h[4,j]=h[11,j]=h[13,v]=True
+    a,b=assign(w,h,'A')
+    assert a[6,j]==170 and a[13,j]==224 and b.sum()==3
+    assert assign(w,h,'B')[0][4,j]==278
+    h[11,j]=False
+    assert not assign(w,h,'C')[1][13,v]
