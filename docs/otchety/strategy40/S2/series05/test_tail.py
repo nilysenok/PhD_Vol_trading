@@ -168,3 +168,12 @@ def test_combined_chronological_acceptance_never_blocks_an_earlier_source():
     assert np.flatnonzero(a).tolist()==[4,10]
     assert np.flatnonzero(b).tolist()==[2,10]
     assert np.flatnonzero(c).tolist()==[1,8]
+
+
+def test_ties_remove_earlier_dates_before_strongest_remaining_stock():
+    from .economics import tails
+    net=np.array([[300,100],[300,100],[400,0],[100,300],[100,200],[100,300]])
+    row={}
+    tails(net,'base',row,4)
+    assert row['base_cut_early']==1 and row['base_cut_late']==2
+    assert row['base_no3_worst']==3
