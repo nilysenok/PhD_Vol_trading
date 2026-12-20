@@ -91,3 +91,22 @@ def test397_order():
     assert selected()['C']==[3] and selected()['B']==[4]
     p.close[120,5,9]=98.
     assert selected()==dict(A=[],B=[3,4],C=[],T=[0,3,4,5])
+
+
+def test398_observed_shares():
+    from .rules398 import calendar
+    p=shock()
+    def arms():
+        return ''.join(k for k,a in calendar(p).items() if a[120,0]==10)
+    p.volume[120,0,1:7]=10.
+    p.volume[120,0,7:10]=[15.,10.,5.]
+    assert arms()=='T'
+    p.close[120,0,7:9]=[99.,98.25]
+    assert arms()=='BTU'
+    p.volume[120,0,7:10]=[2.,3.,4.]
+    assert arms()=='ACTU'
+    p.close[120,0,8]=98.5
+    p.volume[120,0,10:]=1.
+    assert arms()=='ATU'
+    p.volume[120,0,6]=0.
+    assert arms()==''

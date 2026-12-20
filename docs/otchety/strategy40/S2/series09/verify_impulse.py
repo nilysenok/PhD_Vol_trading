@@ -217,3 +217,29 @@ def verify397(p,sig):
             assert np.array_equal(v[k]['wave'],z/[1,1,100])
     p.prove_pairs=prove
     return entry
+
+
+def verify398(p,sig):
+    from .verify_prices import standard,usual
+    from .verify_select import validate,with_timing
+    reg=usual(p)
+    clocks={k:np.zeros_like(reg) for k in 'ABCTU'}
+    for h in range(43,9,-3):
+        fired=standard(p,h)
+        for i,j in zip(*np.where((reg==h)|fired)):
+            q=p.volume[i,j,h-9:h].tolist()
+            if not all(v>0 for v in q) or not np.isfinite(p.close[i,j,h-9:h]).all():
+                continue
+            o=p.open[i,j,h-3]
+            x,y,z=p.close[i,j,h-3:h]
+            flags=[sum(q[6:])<min(sum(q[:3]),sum(q[3:6])),
+                   x<o and max(q[:6])<q[6]>q[7]>q[8],
+                   q[6]<q[7]<q[8] and abs(z-y)<min(abs(y-x),abs(x-o))]
+            if fired[i,j]:
+                clocks['T'][i,j]=h
+                for k,ok in zip('ABC',flags):
+                    if ok:
+                        clocks[k][i,j]=h
+            if reg[i,j]==h and any(flags):
+                clocks['U'][i,j]=h
+    return with_timing(p,validate(p,sig,clocks),'T','ABC')
