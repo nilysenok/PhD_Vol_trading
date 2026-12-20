@@ -1,0 +1,26 @@
+{
+  "approval": "GO",
+  "attempt": "01",
+  "audit": "01",
+  "calls": 0,
+  "count": "1b42f6564a7a8316050a18a98907908273b0ab74ba6748f362ee79fdb2472316",
+  "grants": {
+    "author": "06e6446edfa3edba186a924f12d2b7573f8df941cbf200123184c0a922f0b79c",
+    "independent": "5aa49c2b70e45ed989206b92973862b742134bae671175d20a7cf2ce75528448"
+  },
+  "mode": "R",
+  "pair": "a95ade9df85c3e2142cd01ae4e823f9fadcb2e3f96a969f2c7e56c7d76fd304a",
+  "pair_grant": "8d3606a985df8347f14026d6dc65d614eaa4cf49d9f9561e90a08f31744e19b7",
+  "proof": "79859d7c97ae568584e37acd9ee5b70e10c6eb58af19beb0c2b3998417743516",
+  "round": "S505",
+  "runs": {
+    "author": "8ba1f4f90aa24b324417c4c89cfce46cc337ce5fc4a304939b62a13a31b5417d",
+    "independent": "bba8b9b7484203a5236b4266adc2c380f36f085dacd9e629e76c04ad9e070fe3"
+  },
+  "witness": {
+    "cash": "260607d262f6a623bb603d8a25c8e3420de143aaccf1c5fc13d4dfb2e92462c8",
+    "matrix": "60f1ea73bbe6fcc485b0b151f23521f9326476e7984a37d37781ca3441af6666",
+    "num": "01",
+    "positive": "07cd9e28cc6de314eef393711a963703ff6d57326acb2467334565e590e867e3"
+  }
+}
