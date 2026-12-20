@@ -155,3 +155,6 @@ msk,category,action,id,detail
 2026-12-20T17:50:58+0300,independent,elapsed,S507_peer_fake03,2.740
 2026-12-20T17:53:33+0300,independent,end,S607_totals01,17:53:26 PASS 3x51 released one matrix
 2026-12-20T17:53:33+0300,independent,elapsed,S607_totals01,205.77
+2026-12-20T17:54:22+0300,docs,start,S607_verify_names,entry procedure and toy signature records
+2026-12-20T17:54:44+0300,docs,end,S607_verify_names,entry with SHA and metadata only
+2026-12-20T17:54:44+0300,independent,elapsed,S607_header_tests,1.112
