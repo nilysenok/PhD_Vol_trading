@@ -98,3 +98,39 @@ msk,category,action,id,detail
 2026-12-20T14:39:48+0300,wait,end,S606_author_external,PASS
 2026-12-20T14:39:48+0300,calc,start,S606_analysis_independent,38f052b06
 2026-12-20T14:41:54+0300,docs,end,S6_scope,29b0fcd5f with peer LABELS ee692de98
+2026-12-20T14:42:37+0300,docs,start,S606_report_checks,aggregate reviewer and guards
+2026-12-20T14:42:43+0300,docs,end,S606_report_checks,98 tests without real inputs
+2026-12-20T14:42:43+0300,docs,start,S6_prior_source_audit,six permitted SHA
+2026-12-20T14:45:06+0300,docs,end,S6_prior_source_audit,166dd4122 confirmed 5 lines 129 numbers
+2026-12-20T14:45:25+0300,docs,start,S6_display_checks,check end-to-end no source
+2026-12-20T14:46:26+0300,docs,end,S6_display_checks,142f1d428 99 tests
+2026-12-20T14:46:26+0300,wait,start,S6_independent_analytic,process 90059
+2026-12-20T14:49:22+0300,wait,end,S6_independent_analytic,terminal
+2026-12-20T14:49:22+0300,calc,end,S606_analysis_independent,exit 0
+2026-12-20T14:49:22+0300,calc,elapsed,S606_analysis_independent,569.38
+2026-12-20T14:49:22+0300,wait,start,S6_ind_external,283 SHA
+2026-12-20T14:49:58+0300,wait,end,S6_ind_external,PASS
+2026-12-20T14:49:58+0300,independent,start,S6_study06_pair,16 tables each
+2026-12-20T14:50:13+0300,independent,end,S6_study06_pair,PASS
+2026-12-20T14:50:13+0300,independent,elapsed,S6_study06_pair,1.60
+2026-12-20T14:50:13+0300,wait,start,S606_act_check,before summary
+2026-12-20T14:50:25+0300,docs,start,S6_B_concentration,cells years signs
+2026-12-20T14:51:02+0300,wait,end,S606_act_check,PASS
+2026-12-20T14:51:02+0300,calc,start,S6_summary_01,39 CSV
+2026-12-20T14:51:36+0300,docs,end,S6_B_concentration,101 tests
+2026-12-20T14:52:00+0300,calc,end,S6_summary_01,SUCCESS 0 CALL
+2026-12-20T14:52:00+0300,calc,elapsed,S6_summary_01,49.92
+2026-12-20T14:52:00+0300,wait,start,S6_summary_external,39 CSV
+2026-12-20T14:55:10+0300,wait,end,S6_summary_external,PASS
+2026-12-20T14:55:11+0300,docs,start,S6_release,39 files
+2026-12-20T14:55:21+0300,docs,end,S6_release,Git PASS
+2026-12-20T14:55:21+0300,wait,start,S6_release_external,Git
+2026-12-20T14:56:30+0300,wait,end,S6_release_external,Git PASS
+2026-12-20T14:56:30+0300,docs,start,S6_checks,score headers fixed before START
+2026-12-20T14:56:51+0300,docs,end,S6_checks,102 tests 35 tables
+2026-12-20T14:56:51+0300,independent,start,S6_review_01,39 tables
+2026-12-20T14:56:57+0300,independent,end,S6_review_01,21441 checks PASS
+2026-12-20T14:56:57+0300,docs,start,S6_report,39 published only
+2026-12-20T15:06:12+0300,docs,end,S6_report,2f59fc3c5 checked 6 of 40
+2026-12-20T15:06:12+0300,docs,start,S6_prep_joint,scope and timing
+2026-12-20T15:07:22+0300,docs,end,S6_prep_joint,time intervals through registration
