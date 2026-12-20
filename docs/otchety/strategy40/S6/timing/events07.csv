@@ -224,3 +224,14 @@ msk,category,action,id,detail
 2026-12-20T18:35:55+0300,docs,start,S607_limit,external six weekday gate
 2026-12-20T18:41:19+0300,independent,elapsed,S607_limit_mocks,1.544
 2026-12-20T18:41:19+0300,docs,end,S607_limit,157 passed on fabricated bars and metadata
+2026-12-20T18:41:49+0300,wait,start,S607_limit_slot,await lead after S5 confirmation
+2026-12-20T18:41:55+0300,wait,end,S607_limit_slot,confirmed
+2026-12-20T18:41:55+0300,independent,start,S607_limit_positive,both artificial holds
+2026-12-20T18:42:04+0300,independent,end,S607_limit_positive,CONTROL_OK
+2026-12-20T18:42:04+0300,independent,elapsed,S607_limit_positive,0.769
+2026-12-20T18:42:04+0300,independent,start,S607_repeat_verify,CHECK01 only
+2026-12-20T18:42:21+0300,independent,end,S607_repeat_verify,PASS ff2cb9e9
+2026-12-20T18:42:21+0300,independent,elapsed,S607_repeat_verify,3.434
+2026-12-20T18:42:21+0300,independent,start,S607_104,two signed acts
+2026-12-20T18:42:27+0300,independent,end,S607_104,104 of 104 unique
+2026-12-20T18:42:27+0300,independent,elapsed,S607_104,0.048
