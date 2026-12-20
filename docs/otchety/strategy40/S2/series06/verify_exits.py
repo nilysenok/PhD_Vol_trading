@@ -1,0 +1,65 @@
+"""Reconstruct the scheduled time before reading the price at that time."""
+import numpy as np
+from .verify_day import clock_rows,ordinary
+
+
+def same(p,sig):
+    def rows():
+        for h,z,sc,masks in clock_rows(p):
+            yield h,z,sc['A'],[masks[0]]*4
+    entry=ordinary(p,sig,rows())
+    prior=p.proof
+    recovered={}
+    def proof(key,book,report):
+        prior(key,book,report)
+        used=book[book['q']>0]
+        short=used[used['sell']<54]
+        for label in ('mark','marks','next_net','future_net','next_bars','future_bars'):
+            assert not short[label].any()
+        assert np.all(short['early_due']>short['buy']) and np.all(short['early_due']<=short['sell'])
+        assert not book['early_due'][book['q']==0].any()
+        assert report['issued']==sum(book['early_due']!=0) and report['fail']==sum(book['early_miss'])
+        assert report['later']==sum(used['due']<used['sell'])
+        sums=[0]*5
+        for r in used:
+            n=int(r['sell'])//54
+            sums[0]+=int(r['net'])-sum(r['future_net'][:n])
+            for i in range(n):
+                sums[i+1]+=int(r['future_net'][i])
+        assert report['flows']==[x/100 for x in sums]
+        recovered[key]=used,report
+        if len(recovered)==4:
+            ref=recovered['D'][0]
+            for data,out in recovered.values():
+                count=[0,0]
+                net=[0,0]
+                assert len(data)==len(ref)
+                for x,y in zip(data,ref):
+                    assert all(x[h]==y[h] for h in ('day','j','buy','q','debit','o'))
+                    ix=int(x['day']>=p.split)
+                    count[ix]+=int(x['sell']!=y['sell'])
+                    if not (x['over_in'] or y['over_in'] or x['over_out'] or y['over_out']):
+                        net[ix]+=int(x['net']-y['net'])
+                assert count==out['changes'] and out['no_pressure']==[v/100 for v in net]
+            recovered.clear()
+    p.proof=proof
+    return entry
+
+
+def verify282(p,sig):
+    entry=same(p,sig)
+    def attempted(k,i,j,o,q,cfg):
+        if k not in ('A','B'):
+            return False
+        planned=int(entry[k][i-p.first,j])
+        buy=planned+cfg.delay
+        due=buy+6 if k=='A' else 51+cfg.delay
+        assert buy<due<=52
+        p.quick=due-cfg.delay
+        return True
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        if k=='C' and p.present[i+1,j,1]:
+            return 54+2
+        return 224
+    p.attempted,p.expected=attempted,expected
+    return entry
