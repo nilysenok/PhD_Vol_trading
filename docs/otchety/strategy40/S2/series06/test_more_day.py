@@ -25,3 +25,16 @@ def test_middle_and_peak_use_first_reached_close_even_without_next_prices():
     assert trigger(o,y,l,v)==(4,0,0)
     y[3]=7.5
     assert trigger(o,y,l,v)==(0,0,0)
+
+
+def test_side_changes_ignore_nights_but_keep_ties_and_missing_days():
+    from .rules275 import infrequent
+    y=np.ones((5,1,54))
+    y[1]=0.5
+    y[2,0,2]=0.5
+    e=np.ones((5,1))
+    assert infrequent(y,e)[3]
+    y[2,0,4]=0.5
+    assert not infrequent(y,e)[3]
+    y[2,0,4]=np.nan
+    assert not infrequent(y,e)[3]

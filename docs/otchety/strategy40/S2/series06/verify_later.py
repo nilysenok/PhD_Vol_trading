@@ -84,3 +84,25 @@ def verify274(p,sig):
         assert [x/100 for x in sums]==report['deferred'] and counts==report['prior_price']
     p.proof=proof
     return entry
+
+
+def verify275(p,sig):
+    from .verify_day import observations
+    def rows():
+        for h,z,s,u in observations(p):
+            a,b,c,d=[np.zeros_like(u) for _ in range(4)]
+            for i,j in zip(*np.where(u)):
+                if i<3:
+                    continue
+                y=p.close[i,j]
+                e=p.close[i-1,j,45]
+                if not y[h-1]>=e>y[h+2]:
+                    continue
+                d[i,j]=True
+                lines=p.close[i-3:i,j,1:46]
+                a[i,j]=min(np.nan_to_num(y[:h]))>=e and all(lines[-1,39:]>=lines[-2,-1])
+                b[i,j]=np.isfinite(y[h-6:h]).all() and any(y[h-6:h]<e)
+                changes=sum(int((x<e)!=(w<e)) for path in lines for x,w in zip(path,path[1:]))
+                c[i,j]=np.isfinite(lines).all() and changes<=2
+            yield h,z,s,(a,b,c,d)
+    return filtered(p,sig,rows())
