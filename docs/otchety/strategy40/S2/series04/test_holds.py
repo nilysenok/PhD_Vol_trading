@@ -373,3 +373,15 @@ def test_release_only_after_completed_date_and_condition():
     assert d['B'][122,0] and not d['D'][122,0]
     assert not d['A'][124,0] and d['A'][126,0]
     assert not d['C'][122,0] and d['C'][124,0]
+
+
+def test_priority_after_common_block():
+    from .rules203 import schedules
+    p,h=example()
+    w=np.zeros_like(h)
+    r=w.copy()
+    w[120:123,:2]=True
+    r[120,0]=True
+    e,_,_,a,b,c=schedules(p,h,w,r)
+    assert e.sum()==2 and a.sum()==1 and b.sum()==2 and c.sum()==1
+    assert a[120,0] and b[120,1] and c[120,0]

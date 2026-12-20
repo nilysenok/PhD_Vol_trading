@@ -92,3 +92,26 @@ def verify202(p,sig):
         check(p,sig,k,z,s,u)
         assert np.all(sig[k+'weight']==1)
     return {k:46 for k in 'ABCD'}
+
+
+def verify203(p,sig):
+    from series03.verify_orders import recovery
+    z,s,h,_=recovery(p)
+    w,r=[a[2] for a in list(weekly(p))[:2]]
+    e=reserve(p,h|w|r,5)
+    masks={k:np.zeros_like(e) for k in 'ABCD'}
+    for t in range(p.first,len(e)):
+        a=np.flatnonzero(e[t]&h[t])
+        b=np.flatnonzero(e[t]&(w[t]|r[t]))
+        for j in np.flatnonzero(e[t]):
+            masks['A'][t,j]=len(a)==0 or j in a
+            masks['B'][t,j]=len(b)==0 or j in b
+            masks['C'][t,j]=w[t,j] and r[t,j]
+            masks['D'][t,j]=True
+            for k in masks:
+                short=(k in 'AD' and j in a) or (k=='B' and j not in b)
+                assert sig[k+'anchor'][t-p.first,j]==(62 if short else 278)
+    for k,m in masks.items():
+        check(p,sig,k,z,s,e,m)
+        assert np.all(sig[k+'weight']==1)
+    return {k:46 for k in 'ABCD'}
