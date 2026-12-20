@@ -142,8 +142,11 @@ def similarity(key, universe):
 
 
 def source_folder(n):
-    need(70 <= n <= 149, 'round outside first two S3 plans')
-    return S3 if n<=109 else S3/'series02'
+    need(n>=70, 'round before the new S3 plans')
+    number = 1+(n-70)//40
+    folder = S3 if number==1 else S3/f'series{number:02d}'
+    need(folder.resolve()==folder and (folder/'PLAN.csv').is_file(),'unregistered S3 plan')
+    return folder
 
 
 def saved(n):
@@ -237,7 +240,9 @@ def run(stop, name):
     need(re.fullmatch(rf'trend{stop}_[0-9]{{2}}\.jsonl', name), 'scope')
     if stop>=110:
         from check import review, plan
-        review(S3)
+        seen = set()
+        for first in range(70,stop-39,40):
+            review(source_folder(first),seen)
         plan(source_folder(stop))
     with (HERE/name).open('x') as out:
         def emit(event, **details):

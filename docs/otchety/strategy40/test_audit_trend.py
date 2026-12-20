@@ -10,12 +10,21 @@ def test_series_boundary():
     from audit_development import run
     assert source_folder(70)==source_folder(109)==S3
     assert source_folder(110)==source_folder(149)==S3/'series02'
-    for outside in (69,150):
+    for outside in (69,70+40*(len(list(S3.glob('series[0-9]*/PLAN.csv')))+1)):
         with pytest.raises(ValueError):
             source_folder(outside)
     for s2,s3 in [(39,40),(40,39)]:
         with pytest.raises(ValueError,match='scope'):
             run(s2,s3,'development_99.jsonl',1,1)
+
+
+def test_independent_series_counts():
+    from audit_development import schedule
+    assert schedule([40,40,40,13,40,0,1])[-2:]==[('S2',40,3),('S2',1,4)]
+    assert schedule([40,40,40,40,40,1,2])[-2:]==[('S3',1,3),('S2',2,4)]
+    for args in ([40,40,39,40,1],[40,40,40,40,0,4,1],[40,40,41],[40,40,40,40,40,1,3,1]):
+        with pytest.raises(ValueError):
+            schedule(args)
 
 
 def test_carry_and_excess():

@@ -13,7 +13,7 @@ import sys
 
 import numpy as np
 
-from audit_reversal import HERE, S2, ledger, require, signed, trace, registry
+from audit_reversal import HERE, S2, ledger, require, signed, trace, registry, registered
 
 
 def digest(path):
@@ -166,7 +166,7 @@ def audit(emit, stop=97):
 
 def run(target,stop=97):
     stem = 'overlap' if stop==97 else 'overlap'+str(stop)
-    require(97<=stop<=177 and re.fullmatch(stem+r'_[0-9]{2}\.jsonl',target),'path')
+    require(97<=stop and tuple(registered(stop)) and re.fullmatch(stem+r'_[0-9]{2}\.jsonl',target),'path')
     with (HERE/target).open('x') as out:
         def emit(event,**fields):
             t = datetime.now(timezone.utc).isoformat()

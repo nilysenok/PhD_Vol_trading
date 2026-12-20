@@ -30,7 +30,7 @@ def series(folder, count, seen):
 
 def observations(name,count,number=1,seen=None):
     base_dir = ROOT/name
-    require(name in ('S2','S3') and 1<=number<=(3 if name=='S2' else 2),'unknown series')
+    require(name in ('S2','S3') and number>=1,'unknown series')
     for i in range(2,number+1):
         history = (base_dir/'REVIEW.md').read_text()
         require(sha(base_dir/'RESULTS.csv') in history and 'ANALYSIS.md' in history
@@ -86,11 +86,22 @@ def summary(rows):
                 advance_rounds=len({r['id'][:-1] for r in rows if r['status']=='ADVANCE'}))
 
 
-def run(s2,s3,target,next_s2=0,next_s3=0,third_s2=0):
+def schedule(counts):
+    require(len(counts)>=2,'two strategies required')
+    stages = []
+    for index,count in enumerate(counts):
+        name = ('S2','S3')[index%2]
+        number = 1+index//2
+        require(0<=count<=40 and (number>1 or count>0),name+' scope')
+        if count:
+            require(number==1 or counts[index-2]==40,name+' prior scope')
+            stages.append((name,count,number))
+    return stages
+
+
+def run(s2,s3,target,next_s2=0,next_s3=0,third_s2=0,*later):
     require(re.fullmatch(r'development_[0-9]{2}\.jsonl',target),'new log needed')
-    require(0<=next_s2<=40 and (not next_s2 or s2==40),'prior S2 scope')
-    require(0<=next_s3<=40 and (not next_s3 or s3==40),'prior S3 scope')
-    require(0<=third_s2<=40 and (not third_s2 or next_s2==40),'S2 second series incomplete')
+    stages = schedule([s2,s3,next_s2,next_s3,third_s2,*later])
     with (ROOT/target).open('x') as out:
         def log(event,**data):
             when = datetime.now(timezone.utc).isoformat()
@@ -99,13 +110,10 @@ def run(s2,s3,target,next_s2=0,next_s3=0,third_s2=0):
             os.fsync(out.fileno())
         pins = {k:sha(ROOT/k) for k in ('audit_development.py','audit_reversal.py','audit_trend.py','check.py')}
         log('START',code=pins,rounds=[s2,s3],next_s2=next_s2,next_s3=next_s3,third_s2=third_s2,
-            cutoff='2021-12-30')
+            stages=stages,cutoff='2021-12-30')
         try:
             seen = set()
-            stages=[('S2',s2,1),('S3',s3,1),('S2',next_s2,2),('S3',next_s3,2),('S2',third_s2,3)]
             for name,count,number in stages:
-                if number>1 and not count:
-                    continue
                 rows = list(observations(name,count,number,seen))
                 result = summary(rows)
                 log('VERIFIED',strategy=name,series=number,thresholds=TARGETS[name],rows=rows,summary=result)
@@ -118,5 +126,5 @@ def run(s2,s3,target,next_s2=0,next_s3=0,third_s2=0):
 
 
 if __name__=='__main__':
-    require(len(sys.argv) in (4,5,6,7),'S2 S3 development_NN.jsonl [S2_series02 [S3_series02 [S2_series03]]]')
+    require(len(sys.argv)>=4,'S2 S3 development_NN.jsonl [S2_series02 S3_series02 S2_series03 ...]')
     run(int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],*map(int,sys.argv[4:]))

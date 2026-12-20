@@ -129,12 +129,20 @@ def calendar_breakdown(book, ref, exposure):
                 empty=int((~control&~own).sum()))
 
 
+def registered(stop):
+    require(stop>=58,'S2 round before the new plans')
+    for index,first in enumerate(range(58,stop+1,40),1):
+        folder = S2 if index==1 else S2/f'series{index:02d}'
+        require(folder.resolve()==folder and (folder/'PLAN.csv').is_file(),
+                'S2 round outside the registered plans')
+        yield folder,first
+
+
 def registry(stop):
-    require(58<=stop<=177,'S2 round outside the registered plans')
     previous = None
-    for folder, first in [(S2,58),(S2/'series02',98),(S2/'series03',138)]:
-        if first>stop:
-            break
+    for folder, first in registered(stop):
+        with (folder/'PLAN.csv').open() as f:
+            require([r['round'] for r in csv.DictReader(f)]==list(map(str,range(1,41))),'40-round plan')
         if previous is not None:
             review=(previous/'REVIEW.md').read_text()
             link='../REVIEW.md' if previous==S2 else '../'+previous.name+'/REVIEW.md'
@@ -219,7 +227,7 @@ def audit(stop, emit):
 
 if __name__ == '__main__':
     end, target = int(sys.argv[1]), sys.argv[2]
-    require(58<=end<=177 and re.fullmatch(r'reversal'+str(end)+r'_[0-9]{2}\.jsonl', target), 'scope')
+    require(tuple(registered(end)) and re.fullmatch(r'reversal'+str(end)+r'_[0-9]{2}\.jsonl', target), 'scope')
     with (HERE/target).open('x') as out:
         def record(event,**items):
             print(json.dumps(dict(event=event,utc=datetime.now(timezone.utc).isoformat(),**items),
