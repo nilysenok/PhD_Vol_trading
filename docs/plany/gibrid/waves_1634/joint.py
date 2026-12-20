@@ -99,7 +99,7 @@ def run(write):
                 pred=b*np.exp(z*np.asarray(train[key][str(n)]['coef'])[4+17*s+np.arange(17)])
                 assert io.values_hash(pred)==locks[key]['forecasts'][str(n)]
                 Z.append(np.log(pred/a))
-        rows.append(certify(np.stack(Z),y/a,17*w,17*lim,bench,key))
+        rows.append(certify(np.stack(Z),np.where(valid,y,0.)/a,17*w,17*lim,bench,key))
     screen.save(HERE/'joint.csv',pd.DataFrame(rows),write)
 
 
