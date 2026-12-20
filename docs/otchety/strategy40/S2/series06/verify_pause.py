@@ -267,3 +267,45 @@ def verify265(p,sig):
     p.proof,p.submitted=prove,pay
     verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],lambda *args:True)
     return dict.fromkeys('ABCDT',np.full(e[p.first:].shape,2))
+
+
+def verify266(p,sig):
+    x,s,e=hits(p)
+    due=e.astype(int)*224
+    for i,j in zip(*np.where(e)):
+        if p.close[i,j,45]>=p.close[i,j,0]:
+            due[i,j]=62
+            for t in (i+2,i+3):
+                if p.close[t,j,0]>p.close[t,j,1]:
+                    due[t,j]=116 if t-i==2 else 62
+                    break
+    entries={}
+    for k in 'ABCDTU':
+        z=due if k!='T' else 224*e
+        accept=z>0
+        slots=np.full(e.shape,2)
+        for i,j in zip(*np.where(accept&~e)):
+            y=p.close[i,j]
+            ok=None
+            if k=='A':
+                if y[0]>y[3]:
+                    ok=4
+            elif k=='B':
+                for a in range(2,8):
+                    if np.isfinite(y[1:a+1]).all() and y[a]>y[a-1] and not any(y[1:a]<y[a-1]):
+                        ok=a+1
+                        break
+            elif k=='C':
+                for a in range(2,8):
+                    if y[a]*p.market[i,1,0]>=y[0]*p.market[i,a,3]:
+                        ok=a+1
+                        break
+            else:
+                ok=8 if k=='U' else 2
+            if ok is None:
+                accept[i,j]=False
+            else:
+                slots[i,j]=ok
+        entries[k]=slots[p.first:]
+        confirm(p,sig,k,x,s,z>0,accept,np.where(z[p.first:]>0,z[p.first:],224))
+    return entries

@@ -119,3 +119,14 @@ def test_quantity_and_payment_bounds_are_set_before_the_second_open():
         prepare(p,k,check,cfg,history)
         assert r==check
         p.open[3,0,2]=10.
+
+
+def test_intrahour_confirmation_is_not_filled_at_the_observed_close():
+    from .rules266 import confirm
+    y=np.array([[[100.,97.,96.,95.,96.,100.,104.,102.]]])
+    p=SimpleNamespace(close=y,market=np.full((1,8,4),100.))
+    assert [confirm(p,k,0,0) for k in 'ABC']==[4,5,6]
+    y[0,0,2]=np.nan
+    assert confirm(p,'B',0,0)==0
+    p.market[0,1,0]=np.nan
+    assert confirm(p,'C',0,0)==0
