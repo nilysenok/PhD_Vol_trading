@@ -177,3 +177,13 @@ def test_ties_remove_earlier_dates_before_strongest_remaining_stock():
     tails(net,'base',row,4)
     assert row['base_cut_early']==1 and row['base_cut_late']==2
     assert row['base_no3_worst']==3
+
+
+def test_repeated_symbol_must_keep_unique_dates_and_signed_cash():
+    from .attribution import filled,keyed,part
+    b=np.array([(5,1,7,1111),(6,1,1,-1012),(7,1,0,0)],
+               dtype=[(k,'i8') for k in ['day','j','q','net']])
+    assert set(keyed(filled(b)))=={(5,1),(6,1)} and part(filled(b))==[2,.99]
+    b['day'][1]=5
+    with pytest.raises(AssertionError):
+        keyed(filled(b))
