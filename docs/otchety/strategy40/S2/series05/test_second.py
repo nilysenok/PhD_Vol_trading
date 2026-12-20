@@ -126,3 +126,14 @@ def test_market_down_permits_relative_laggard_and_one_sector_choice():
     w[0,v,-1]=.96
     a,b,c,d=prior(w,i)
     assert a[0,j] and b[0,j] and not a[0,v] and c[0,v] and d[0,j]
+
+
+def test_equal_peak_resets_the_underwater_duration():
+    from .rules228 import longest,rank
+    w=np.array([[[3.,2.,3.,1.,1.,2.,3.],[3.,5.,4.,5.,6.,4.,6.]]])
+    assert longest(w).tolist()==[[3,1]]
+    valid=np.ones((1,17),bool)
+    gain=np.full((1,17),1.2)
+    gain[0,-1]=2
+    selected=rank(np.zeros_like(gain),gain,valid)
+    assert np.flatnonzero(selected[0]).tolist()==[0,1,2,3,4,16]

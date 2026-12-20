@@ -284,3 +284,34 @@ def verify227(p,sig):
                 j=max(sorted(group),key=lambda j:r[i,j])
                 b[i,j]=r[i,j]>1 and r[i,j]>min(r[i,group])
     return prior_signals(p,sig,(a,b,c,d))
+
+
+def verify228(p,sig):
+    import pandas as pd
+    from fractions import Fraction
+    y=p.close[:,:,45]
+    m=p.market[:,45,3]
+    mean=pd.DataFrame(y).shift().rolling(20).mean().values
+    good=y>mean
+    for t,j in zip(*np.where(abs(y-mean)<1.e-10*y)):
+        good[t,j]=Fraction(str(y[t,j]))>sum(Fraction(str(a)) for a in y[t-20:t,j])/20
+    output=[np.zeros_like(y,bool) for _ in range(4)]
+    for i in range(p.first,len(y)):
+        names=np.flatnonzero(np.isfinite(y[i-80:i]).all(0))
+        if len(names)<13 or not np.isfinite(m[i-61:i]).all():
+            continue
+        scores={}
+        for j in names:
+            price=y[i-61:i,j]
+            high=low=span=0
+            for value in price:
+                high=max(high,value)
+                low=low+1 if value<high else 0
+                span=max(span,low)
+            week=sum(y[t,j]/y[t-5,j]>m[t]/m[t-5] for t in range(i-1,i-61,-5))
+            scores[j]=week,good[i-60:i,j].sum(),-span,price[-1]/price[0]
+        for a,out in enumerate(output):
+            selected=sorted(names,key=lambda j:(-scores[j][a],-scores[j][-1],j))
+            for j in selected[:(len(names)+2)//3]:
+                out[i,j]=scores[j][-1]>1
+    return prior_signals(p,sig,output)
