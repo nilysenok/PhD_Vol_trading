@@ -228,3 +228,18 @@ def verify247(p,sig):
         if not names or not v[j]>=sum(v[names])/len(names):
             due['C'][i,j]=54*h+2
     return scheduled(p,sig,due)
+
+
+def verify248(p,sig):
+    def attempted(k,i,j,o,q,cfg):
+        end=p.close[i,j,50]
+        if np.isnan(end):
+            return False
+        if k=='C':
+            return not p.low[i,j,1]<=end<=p.high[i,j,1]
+        earlier=p.close[i,j,44]
+        if np.isnan(earlier):
+            return False
+        return k=='A' and end<min(o,earlier) or k=='B' and earlier>o and p.market[i,44,3]>p.market[i,50,3]
+    p.attempted=attempted
+    return plain(p,sig)

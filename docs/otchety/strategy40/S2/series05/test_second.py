@@ -391,3 +391,16 @@ def test_auction_rebound_vs_previous_sector_level():
     y[3,j,1]=1.01
     assert recovery(p,2,j,1,1.02)==(False,True)
     assert recovery(p,2,np.flatnonzero(SECTOR<0)[0],1,1.)==(True,False)
+
+
+def test_occupy_until_fourth_morning_on_missing_close():
+    from types import SimpleNamespace
+    from .rules248 import decision
+    y=np.ones((1,1,54))
+    p=SimpleNamespace(close=y,low=y*.9,high=y*1.1,market=np.ones((1,54,4)))
+    p.market[0,44,3]=2.
+    y[0,0,50]=np.nan
+    assert not any(decision(p,k,0,0,.8,1,None) for k in 'ABC')
+    y[0,0,50]=.9
+    assert decision(p,'A',0,0,.91,1,None) and not decision(p,'A',0,0,.89,1,None)
+    assert decision(p,'B',0,0,.8,1,None) and not decision(p,'C',0,0,.9,1,None)
