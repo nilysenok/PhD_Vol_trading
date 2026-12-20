@@ -333,3 +333,18 @@ def test_sell_before_replace():
     assert v['C'][1]['sell'][0]==10 and v['C'][2]['buy'][0]==12
     assert v['B'][2]['debit'][0]<v['B'][1]['credit'][0]
     assert b['B']['net'][0]==sum(t['net'][0] for t in v['B'])
+
+
+def test_summed_buy_and_weight():
+    from series02.rules128 import rules,trade
+    from book import Scenario
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(128).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    r=rules(p)
+    for v in r.values():
+        assert v.weight[120,0]+v.anchor[120,0]==1
+    b,v=trade(p,r,Scenario())
+    assert b['A']['sell'][0]==25 and b['B']['sell'][0]==10
+    assert v['C'][1]['q'][0]<v['D'][1]['q'][0]

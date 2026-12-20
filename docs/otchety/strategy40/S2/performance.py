@@ -67,6 +67,7 @@ def metrics(p, rule, b, cfg, parts=None):
             a['split'] = child[1]['q'] > 0
         else:
             assert (a['exp']<=1.00001).all()
+            a['early_qty']=sum(v['q']*(v['sell']==10) for v in child)
     filled = a['q'] > 0
     count = a['active'].sum(0)
     days = p.days
@@ -127,6 +128,8 @@ def contrast(p, a, b, cfg, shift, full):
     changed = ((a['q'] > 0) != (b['q'] > 0)) | (both & (
         (a['buy'] != b['buy']) | (a['sell'] != b['sell']) | (a['q'] != b['q'])))
     changed |= both & ((a['opening'] != b['opening']) | (a['debit'] != b['debit']))
+    if 'early_qty' in a:
+        changed |= a['early_qty']!=b['early_qty']
     if 'partial' in a:
         changed |= a['partial']!=b['partial']
     if 'split' in a:
@@ -251,7 +254,7 @@ def judge(out, pairs, number):
             t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
-        if number in (98,99,100,101,105,106,109,112,113,115,116,119,121) or (number in (110,122) and left=='A'):
+        if number in (98,99,100,101,105,106,109,112,113,115,116,119,121,128) or (number in (110,122) and left=='A'):
             t['checks']['equal']=min(t['equal'])>0
         if number==96:
             t['checks']['capacity']=all(min(out[v]['tests'][left]['halves']+

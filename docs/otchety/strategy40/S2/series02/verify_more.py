@@ -208,3 +208,34 @@ def legs127(p,sig,key,b,cfg,funds,legs,oracle):
         h[key+'accept']=allowed
         initial.append(oracle(p,h,key,legs[2],cfg,cash,(start,19,'target','past')))
     return audit_sum(p,b,cfg,legs,initial)
+
+
+def verify128(p,sig):
+    y,g=flags(p)
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(y|g,sig[k+attr])
+        target=dict(A=1.,B=0.,C=.75,D=.5)[k]
+        assert np.array_equal(np.where(y&g,target,.5*y),sig[k+'weight'])
+        assert np.array_equal(np.where(y&g,1-target,.5*g),sig[k+'anchor'])
+
+
+def legs128(p,sig,key,b,cfg,funds,legs,oracle):
+    from audit import amount,integer
+    from .legs import audit_sum
+    verified=[]
+    for i,attr in enumerate(['weight','anchor']):
+        h=dict(sig)
+        w=h[key+attr]
+        h[key+'weight']=w
+        h[key+'accept']=sig[key+'signal']&(w>0)
+        verified.append(oracle(p,h,key,legs[i],cfg,funds-4,(2,25 if i==0 else 10,'target','past')))
+    for x,y in zip(*legs):
+        total=0
+        if x['q'] and y['q']:
+            assert x['o']==y['o'] and x['buy']==y['buy']
+        for leg in (x,y):
+            a=amount(leg['o'],int(leg['q']),cfg.bp)
+            total+=integer(a)+integer(a/2000)
+        assert total<=funds[x['day'],x['j']]
+    return audit_sum(p,b,cfg,legs,verified)
