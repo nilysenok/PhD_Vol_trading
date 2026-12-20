@@ -59,3 +59,26 @@ def verify121(p,sig):
                        ('D',d,d),('T',g,g)]:
         assert np.array_equal(mask,sig[k+'signal'])
         assert np.array_equal(mask&yes,sig[k+'accept'])
+
+
+def verify122(p,sig):
+    ref=pd.DataFrame(p.close[:,:,51]).shift()
+    g=p.close[:,:,0]
+    x=pd.DataFrame(np.log(g/ref.to_numpy()))
+    f=p.close[:,:,1]
+    d=gaps(p)&(f<g)[p.first:]
+    a=np.isfinite(p.close[p.first-1:-1,:,1:52]).all(2)&np.isfinite(p.close[p.first:,:,1:4]).all(2)
+    r=np.log(p.close[:,:,3]/p.open[:,:,1])
+    r[~np.isfinite(p.close[:,:,1:4]).all(2)]=np.nan
+    s=robust(r)
+    b=x.isna().to_numpy()&(s>0)&(r < -2*s)
+    h=np.full_like(r,np.nan)
+    for j in range(17):
+        v=x.drop(columns=j)
+        h[:,j]=x[j]-v.median(axis=1).where(v.count(axis=1)>=10)
+    m=pd.Series(p.market[:,51,3]).shift().isna()|pd.Series(p.market[:,1,3]).isna()
+    t=robust(h)
+    c=m.to_numpy()[:,None]&(h < -2*t)&(t>0)&(x.to_numpy()<0)&(f<g)
+    for k,e in zip('ABCD',[d&a,b[p.first:],c[p.first:],d]):
+        assert np.array_equal(e,sig[k+'accept'])
+        assert np.array_equal(d if k=='A' else e,sig[k+'signal'])

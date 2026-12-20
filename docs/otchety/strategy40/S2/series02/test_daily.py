@@ -262,3 +262,14 @@ def test_calendar_distance():
     import pandas as pd
     from series02.rules121 import distance
     assert list(distance(pd.to_datetime(['2019-01-11','2019-01-14','2019-01-15'])))==[0,3,1]
+
+
+def test_no_cross_gap():
+    from series02.rules122 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(122).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    p.close[119,0,51]=np.nan
+    r=rules(p)
+    assert not r['D'].signal[120,0] and p.counts['missing']==1
