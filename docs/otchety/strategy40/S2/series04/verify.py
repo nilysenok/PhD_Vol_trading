@@ -314,3 +314,40 @@ def verify183(p,sig):
         check(p,sig,k,z,s,reserve(p,w,5))
         assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
     return {k:46 for k in 'ABCD'}
+
+
+def source184(p):
+    from series02.verify import old_median
+    z,s,u=next(weekly(p))
+    y=p.close[:,:,45]
+    m=old_median(z)
+    b=np.zeros_like(u)
+    for i,j in zip(*np.where(u)):
+        v=y[i-5:i+1,j]
+        u[i,j]=np.isfinite(v).all()
+        b[i,j]=(np.diff(v)<0).sum()>=4
+    return z,s,reserve(p,u,5)&b,m
+
+
+def verify184(p,sig):
+    z,s,e,m=source184(p)
+    y=p.close[:,:,45]
+    v=np.log(y/p.market[:,45,3,None])
+    check(p,sig,'D',z,s,e)
+    assert (sig['Danchor']==278).all() and (sig['Dweight']==1).all()
+    for k in 'ABC':
+        f,a=np.zeros_like(e),np.zeros_like(e)
+        due=np.full(e.shape,278)
+        for i,j in zip(*np.where(e)):
+            target=y[i-5,j]*np.exp(m[i,j]-2*s[i,j])
+            for t in range(i+1,i+4):
+                ok=dict(A=y[t,j]>y[t-1,j],B=y[t,j]>=target,
+                        C=y[t,j]<target and v[t,j]>=v[t-1,j])[k]
+                if ok:
+                    break
+            f[t,j]=True
+            a[t,j]=ok
+            due[t,j]=54*(i+5-t)+8
+        check(p,sig,k,z,s,f,a)
+        assert np.array_equal(due[p.first:],sig[k+'anchor']) and (sig[k+'weight']==1).all()
+    return {k:46 for k in 'ABCD'}

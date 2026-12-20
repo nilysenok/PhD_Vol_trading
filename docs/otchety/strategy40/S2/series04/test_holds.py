@@ -129,3 +129,11 @@ def test_weekly_levels_shift_and_repeat():
     assert not c[-1,0] and not a[-1,2]
     y[60,0]=np.nan
     assert not phases(y)[2][-1][-1,0]
+
+
+def test_wait_keeps_original_deadline():
+    from .rules184 import choose
+    y=np.array([80,79,80,89])[:,None]
+    v=np.array([0,1,1,1])[:,None]
+    assert list(choose(y,v,0,0,85))==[(2,True),(3,True),(1,True)]
+    assert list(choose(y,v,0,0,90))[1]==(3,False)
