@@ -26,7 +26,7 @@ def partition(p,x,y):
     return z/[1,100]
 
 
-def validate(p,sig,events,limited=False,reference=None,approved=None):
+def validate(p,sig,events,limited=False,reference=None,approved=None,initial=None):
     clocks={k:fn if isinstance(fn,np.ndarray) else assignment(p,fn) for k,fn in events.items()}
     clocks['W']=usual(p)
     entries=prepare(p,sig,clocks,lambda p,k,i,j,b,t,cfg:b+6,reference,approved)
@@ -34,10 +34,10 @@ def validate(p,sig,events,limited=False,reference=None,approved=None):
     def prove(b,v,cfg):
         old(b,v,cfg)
         for k,r in b.items():
-            first=clocks['T'][p.first+r['day'],r['j']]
+            first=(clocks['T'] if initial is None else initial)[p.first+r['day'],r['j']]
             if limited:
                 first=np.where(first<=r['buy']-cfg.delay,first,0)
-            assert np.array_equal(r['initial'],np.zeros(len(r)) if k in 'WU' else first)
+            assert np.array_equal(r['initial'],np.zeros(len(r)) if k=='W' or (k=='U' and initial is None) else first)
             if k in 'WU':
                 continue
             assert np.array_equal(partition(p,r,b['T']),v[k]['composition'])
@@ -134,11 +134,18 @@ def verify384(p,sig):
             if t>=16:
                 refs['B'][m]=t
     entries=validate(p,sig,refs,True)
+    return with_timing(p,entries,'T','ABC')
+
+
+def with_timing(p,entries,ref,keys):
+    from audit import amount,integer
     prior=p.prove_pairs
     def prove(b,v,cfg):
         prior(b,v,cfg)
-        baseline={(a['day'],a['j']):a for a in b['T'] if a['q']}
-        for k in 'ABC':
+        baseline={(a['day'],a['j']):a for a in b[ref] if a['q']}
+        for k in keys:
+            if ref=='U':
+                assert np.array_equal(partition(p,b[k],b[ref]),v[k]['instant'])
             sums=np.zeros((2,3),np.int64)
             for x in b[k]:
                 y=baseline.get((x['day'],x['j']))

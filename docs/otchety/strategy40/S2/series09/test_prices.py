@@ -271,3 +271,33 @@ def test386_guard_preserves_size(delay):
     assert b['B'][0]['q']==b['T'][0]['q']>0
     p.present[120,0,10+delay]=False
     assert run(np.nan)['B'][0]['status']=='no_open'
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test387_fixed_response(delay):
+    from .rules387 import rules,GROUPS
+    p=shock()
+    p.low[120,0,9:11]=[98.,97.]
+    p.high[120,0,10]=99.
+    def run():
+        return mixed(p,rules(p),Scenario(delay=delay),GROUPS)
+    b=run()
+    assert b['A'][0]['status']=='filter' and b['B'][0]['q'] and b['C'][0]['q']
+    p.high[120,0,10]=100.
+    p.low[120,0,10]=98.
+    p.close[120,0,10]=99.
+    a=run()
+    assert a['C'][0]['status']==a['B'][0]['status']=='filter'
+    assert a['A'][0]['buy']==11+delay and a['U'][0]['buy']==10+delay
+    assert a['U'][0]['net']==b['U'][0]['net']
+    p.open[120,0,11+delay]=100.
+    assert run()['A'][0]['status']=='guard'
+    p.present[120,0,10]=False
+    p.close[120,0,10]=p.open[120,0,10]=np.nan
+    assert run()['T'][0]['status']=='filter'
+    p,_=example()
+    p.split=10
+    p.close[120,0,42:44]=[98.,99.]
+    p.open[120,0,43:47]=98.
+    r=run()['A'][0]
+    assert r['known_at']==44 and r['sell']==50+delay

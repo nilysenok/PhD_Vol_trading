@@ -327,3 +327,28 @@ def verify386(p,sig):
             assert {h:[n,m/100] for h,(n,m) in lost.items()}==v[k]['lost']
     p.prove_pairs=prove
     return entry
+
+
+def verify387(p,sig):
+    from .verify_select import validate,with_timing
+    f=assignment(p,standard)
+    def accept(k,mask,low,mid,end):
+        if k not in 'ABC':
+            return mask
+        response=mask.copy()
+        for d,j in zip(*np.where(mask)):
+            i=p.first+d
+            h=f[i,j]
+            last=p.close[i,j,h]
+            before=p.close[i,j,h-1]
+            if k=='A':
+                yes=before<last<mid[d,j]
+            elif k=='B':
+                yes=before<=last and min(p.low[i,j,h-3:h])>p.low[i,j,h]
+            else:
+                yes=low[d,j]>p.high[i,j,h]
+            response[d,j]=yes
+        return response
+    clocks=dict(dict.fromkeys('ABCT',np.where(f>0,f+1,0)),U=f)
+    t=validate(p,sig,clocks,reference=dict.fromkeys('ABCT',f),approved=accept,initial=f)
+    return with_timing(p,t,'U','ABCT')
