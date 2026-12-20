@@ -26,6 +26,9 @@ def audit(p,name,n,output,folder):
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     from . import verify_wait
     methods=vars(verify_wait)
+    if n>=304:
+        from . import verify_dusk
+        methods=vars(verify_dusk)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}

@@ -135,3 +135,20 @@ def test_exact_equal_price_ratio_never_vetoes_trade_on_larger_volume():
     assert accept(p,120,0,43)[0]==(True,True,True)
     p.volume[120,0,40]=0
     assert accept(p,120,0,43)[1]==(False,False,False)
+
+
+def test_closes_at_the_reference_remain_in_the_volume_denominator():
+    from .rules304 import conditions
+    p,x=example()
+    y=p.close[120,0]
+    v=p.volume[120,0]
+    y[43:46]=[100,101,99]
+    v[45]=2*v[43]
+    assert conditions(p,120,0,43)==(False,False,True)
+    y[44]=100
+    v[45]+=1
+    assert conditions(p,120,0,43)==(True,True,True)
+    y[43]=99
+    assert not conditions(p,120,0,43)[2]
+    v[44]=np.nan
+    assert conditions(p,120,0,43) is None
