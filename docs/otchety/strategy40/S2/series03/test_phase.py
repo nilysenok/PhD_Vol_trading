@@ -300,3 +300,14 @@ def test_scheduled_late_leg_waits_for_1130():
     assert execute(p,h,Scenario())[0]['sell']==64
     p.present[121,0,10]=False
     assert execute(p,h,Scenario())[0]['sell']==65
+
+
+def test_joint_turnover_uses_complete_prior_nights():
+    from series03.rules163 import weights
+    p=example()
+    p.volume[120,:,8]=1
+    assert weights(p,46)['B'][120,0]==1
+    p.volume[80:120,:,8]=50000
+    assert weights(p,46)['B'][120,0]==.5
+    p.present[118:120,0,8]=False
+    assert weights(p,46)['C'][120,0]==.5

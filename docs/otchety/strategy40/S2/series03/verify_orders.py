@@ -98,3 +98,39 @@ def legs162(p,sig,key,b,cfg,funds,legs,oracle):
         paid=amount(row['o'],row['q'],cfg.bp)
         assert 2*(integer(paid)+integer(paid/2000))<=funds[row['day'],row['j']]
     return audit_sum(p,b,cfg,legs,answers)
+
+
+def verify163(p,sig):
+    z,s,e,_=recovery(p)
+    p.hold=e
+    p.sizing={}
+    for delay in (0,1):
+        frac={k:np.ones_like(sig[k+'weight']) for k in 'ABCD'}
+        for i,j in zip(*np.where(e)):
+            def value(t,b):
+                return p.low[t,j,b]*p.volume[t,j,b] if p.present[t,j,53] else np.nan
+            def history(v):
+                q=[a for a in v if np.isfinite(a)]
+                return np.median(q[-20:]) if len(q)>=20 else np.nan
+            slots=range(i-40,i)
+            k=46+delay
+            med=history(value(t,k) for t in slots)
+            first=history(value(t,8) for t in slots)
+            joint=history(np.minimum(value(t-1,k),value(t,8)) for t in slots)
+            for key,volume in zip('AB',[first,joint]):
+                frac[key][i-p.first,j]=min(1,volume/med) if np.isfinite(volume+med) else 0
+            if np.isnan(p.open[i-20:i,j,8]).sum()>=2:
+                frac['C'][i-p.first,j]=.5
+        p.sizing[delay]=frac
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        live=e[p.first:]
+        assert np.allclose(sig[k+'weight'][live],p.sizing[0][k][live])
+
+
+def legs163(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    h=dict(sig)
+    h[key+'weight']=p.sizing[cfg.delay][key]
+    records=oracle(p,h,key,legs[0],cfg,funds,(46,49,'hold','past'))
+    return audit_sum(p,b,cfg,legs,[records])
