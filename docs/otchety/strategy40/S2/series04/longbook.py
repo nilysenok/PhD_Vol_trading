@@ -114,6 +114,7 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
 
 
 def trade(p,rules,cfg,groups):
+    p.scenario=cfg
     books={}
     weights={}
     turns={}

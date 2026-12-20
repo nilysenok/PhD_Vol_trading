@@ -148,3 +148,54 @@ def verify204(p,sig):
         return float(all(e[p.first+r['day']].sum()<3 for r in old))
     p.check_weight=weight
     return {k:46 for k in 'ABCD'}
+
+
+def verify205(p,sig):
+    from audit import amount,integer
+    fixed_week(p,sig)
+    def weight(k,d,j,rows):
+        if k=='D':
+            return 1.
+        cfg=p.scenario
+        rows=rows[rows['q']>0]
+        if k=='C':
+            for t in range(d-1,-1,-1):
+                old=rows[(rows['day']<=t)&(rows['day']+5>=t)]
+                if not len(old):
+                    return 1.
+                v=0
+                for r in old:
+                    a=t-int(r['day'])
+                    if a==0:
+                        day=int(r['day'])+p.first
+                        last=p.close[day,r['j']]
+                        close=last[np.isfinite(last)][-1]
+                        cost=amount(r['o'],int(r['q']),cfg.bp)
+                        v+=integer(amount(close,int(r['q']),0))-integer(cost)-integer(cost/2000)
+                    else:
+                        v+=r['future_net'][a-1]
+                if v:
+                    return float(v>0)
+            return 1.
+        a=rows['day']+5<d
+        current=rows[~a]
+        if k=='B':
+            balance=17*cfg.reserve+rows['net'][a].sum()
+            for r in current:
+                v=amount(r['o'],int(r['q']),cfg.bp)
+                balance-=integer(v)+integer(v/2000)
+            return float(balance>=cfg.reserve)
+        gain=0
+        for r in current:
+            if r['day']+5==d and r['sell']%54<46:
+                continue
+            t=p.first+d
+            h=r['j']
+            latest=p.close[t,h,:46]
+            if not np.isfinite(latest).any():
+                latest=p.close[:t,h].ravel()
+            v=amount(r['o'],int(r['q']),cfg.bp)
+            gain+=integer(amount(latest[np.isfinite(latest)][-1],int(r['q']),0))-integer(v)-integer(v/2000)
+        return .5 if gain<0 else 1.
+    p.check_weight=weight
+    return {k:46 for k in 'ABCD'}

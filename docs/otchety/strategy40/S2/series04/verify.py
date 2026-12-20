@@ -188,6 +188,7 @@ def audit(p,name,n,output,folder):
         p.payouts[key]=p.payouts.get(key,Fraction(0))+Fraction(str(v.dps_rub))
     totals,errors,checks={},[],{}
     for sc,cfg in SCENARIOS.items():
+        p.scenario=cfg
         report=result['scenarios'][sc]
         with np.load(loc/(sc+'.npz')) as file:
             books=dict(file)

@@ -396,3 +396,17 @@ def test_history_includes_only_older_positions_still_open_at_decision():
     a['sell']=[54*5+45,54*4+46,54*5+8,54*5+8]
     a['j']=range(4)
     assert active(a,6)['j'].tolist()==[1,2]
+
+
+def test_state_changes_only_after_completed_mark_or_empty_date():
+    from .rules205 import last_positive
+    from book import FIELDS
+    from .longbook import EXTRA
+    a=np.zeros(1,dtype=FIELDS+EXTRA)
+    a['day']=1
+    a['sell']=278
+    a['net']=90
+    a['next_net']=100
+    a['future_net'][0,:5]=[0,120,0,0,-20]
+    assert not last_positive(a,2) and not last_positive(a,3)
+    assert last_positive(a,4) and not last_positive(a,7) and last_positive(a,8)
