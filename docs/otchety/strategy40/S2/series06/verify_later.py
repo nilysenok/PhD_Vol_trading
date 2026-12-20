@@ -106,3 +106,67 @@ def verify275(p,sig):
                 c[i,j]=np.isfinite(lines).all() and changes<=2
             yield h,z,s,(a,b,c,d)
     return filtered(p,sig,rows())
+
+
+def neighbors():
+    from series04.verify_path import sectors
+    return {j:sorted(set(g)-{j}) for g in sectors() for j in g}
+
+
+def sector_proof(p,sig,rows):
+    groups=neighbors()
+    entry=filtered(p,sig,rows)
+    prior=p.proof
+    recovered={}
+    def proof(key,book,report):
+        prior(key,book,report)
+        n=np.zeros(2,int)
+        cost=np.zeros(2)
+        gain=np.zeros(2)
+        for r in book[book['q']>0]:
+            start=r['day']+p.first
+            h,u=divmod(r['sell'],54)
+            prices=p.open
+            group=groups[r['j']]
+            assert r['j'] not in group
+            move=sum(prices[start+h,j,u]/prices[start,j,r['buy']]-1 for j in group)/len(group)
+            if np.isfinite(move):
+                t=int(r['day']>=p.split)
+                n[t]+=1
+                cost[t]+=r['debit']
+                gain[t]+=int(r['net'])-move*r['debit']
+        assert list(n)==report['tracked'] and list(cost/100)==report['peer_debit']
+        assert np.allclose(gain/100,report['peers'],rtol=0,atol=1.e-6)
+        recovered[key]=gain,cost,report
+        if len(recovered)==4:
+            g,c,_=recovered['D']
+            for a,b,v in recovered.values():
+                delta=(a/b.clip(min=1)-g/c.clip(min=1))*np.minimum(c,b)
+                assert np.allclose(delta/100,v['sector'],rtol=0,atol=1.e-6)
+            recovered.clear()
+    p.proof=proof
+    return entry
+
+
+def verify276(p,sig):
+    from check_signals import robust
+    from series02.verify import old_median
+    groups=neighbors()
+    def rows():
+        for h,z,sc,masks in clock_rows(p):
+            x=np.log(p.market[:,h+2,3:4]/p.market[:,h,0:1])
+            r=z-x
+            sd=robust(x)
+            v=robust(r)
+            valid=masks[0]&(sd>0)&(abs(x-old_median(x))<=3*sd)&(v>0)&np.isfinite(z.sum(1,keepdims=True))
+            d=np.zeros_like(valid)
+            a=(r<0)&(r<old_median(r)-3*v)
+            b,c=d.copy(),d.copy()
+            for i,j in zip(*np.where(valid)):
+                if j in groups:
+                    d[i,j]=True
+                    sector=np.mean(z[i,groups[j]])
+                    b[i,j]=z[i,j]<np.median(np.delete(z[i],j))
+                    c[i,j]=z[i,j]<sector and np.sign(sector)==np.sign(x[i,0])!=0
+            yield h,z,sc['A'],(a,b,c,d)
+    return sector_proof(p,sig,rows())

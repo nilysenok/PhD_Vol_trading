@@ -38,3 +38,19 @@ def test_side_changes_ignore_nights_but_keep_ties_and_missing_days():
     assert not infrequent(y,e)[3]
     y[2,0,4]=np.nan
     assert not infrequent(y,e)[3]
+
+
+def test_self_excluded_with_equal_middles_and_no_industry():
+    from .rules276 import middle,peers,OTHERS
+    z=np.arange(34,dtype=float).reshape(2,17,1)
+    z[1,6:11]=25.
+    result=middle(z)
+    for j in range(17):
+        assert np.array_equal(result[:,j],np.median(np.delete(z,j,axis=1),axis=1))
+        if j in OTHERS:
+            other=z.copy()
+            other[:,j]+=77
+            assert np.array_equal(peers(z)[:,j],peers(other)[:,j])
+        else:
+            assert np.isnan(peers(z)[:,j]).all()
+    assert len(OTHERS)==10
