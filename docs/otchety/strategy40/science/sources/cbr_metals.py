@@ -80,13 +80,16 @@ def decode(raw, a, b):
     xml = parse(raw)
     need(xml.tag == 'Metall', 'metal root')
     for key, d in [('FromDate', a), ('ToDate', b)]:
-        need(xml.get(key) == d.strftime('%d.%m.%Y'), 'requested period')
+        need(xml.get(key) == d.strftime('%Y%m%d'), 'requested period')
     values = {}
     last = {}
     for rec in xml:
         code = rec.get('Code')
         need(rec.tag == 'Record' and code in ('1','2','3','4'), 'identity')
-        day = datetime.strptime(rec.attrib['Date'], '%d.%m.%Y').date()
+        date_text = rec.attrib['Date']
+        fmt = '%Y%m%d' if re.fullmatch(r'\d{8}', date_text) else '%d.%m.%Y'
+        day = datetime.strptime(date_text, fmt).date()
+        need(day.strftime(fmt) == date_text, 'noncanonical date')
         need(a <= day <= b and (code not in last or day > last[code]), 'metal date')
         last[code] = day
         need([x.tag for x in rec] == ['Buy', 'Sell'], 'metal fields')
@@ -137,7 +140,9 @@ def run(attempt):
             log('VERIFIED', name=name)
 
         pins = {p.name:sha(p.read_bytes()) for p in (Path(__file__), HERE/'METALS_METHOD.md', Path(fx.__file__))}
-        log('START', code=pins, currency=FX, source_checks=2, return_tests=0)
+        log('START', code=pins, currency=FX, source_checks=2, return_tests=0,
+            previous='ccad21afc08bc3f7b8ac5c0f8691bddd1ed76daf216612591ce4c61990526daa',
+            header='e910ea67988a33ea8743fa000b9cb29ce616f4bb165e8465982b5e835e69f4b8')
         try:
             values = read_fx()
             checks = [min(d for d in values if d.year == y and d.month == 7) for y in range(2015, 2022)]
@@ -153,6 +158,8 @@ def run(attempt):
             yearly = {}
             for name,a,b in parts():
                 raw = fetch(name, metal_url(a,b))
+                if name == 'all':
+                    need(sha(raw) == '19f8bf8104e9cf2dc7a73127efef6fc32857f00ba63264b22a691b9ecfc15451', 'changed full source')
                 data = decode(raw,a,b)
                 store(name,raw)
                 if name == 'all':

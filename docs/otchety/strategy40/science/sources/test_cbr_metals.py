@@ -9,11 +9,14 @@ from cbr_metals import FIRST, LAST
 def metal(d):
     rows = ''.join(f'<Record Date="{d:%d.%m.%Y}" Code="{c}"><Buy>4,12</Buy><Sell>4,12</Sell></Record>'
                    for c in range(1,5))
-    return f'<Metall FromDate="01.01.2015" ToDate="30.12.2021">{rows}</Metall>'.encode()
+    return f'<Metall FromDate="20150101" ToDate="20211230">{rows}</Metall>'.encode()
 
 
 def test_metals():
     assert len(mod.decode(metal(FIRST),FIRST,LAST)) == 4
+    assert mod.decode(metal(FIRST).replace(b'01.01.2015', b'20150101'), FIRST, LAST) == mod.decode(metal(FIRST),FIRST,LAST)
+    with pytest.raises(ValueError):
+        mod.decode(metal(FIRST).replace(b'20150101',b'01.01.2015'),FIRST,LAST)
 
 
 @pytest.mark.parametrize('bad',[metal(LAST+timedelta(days=1)), metal(FIRST).replace(b'Code="4"',b'Code="2"'),
