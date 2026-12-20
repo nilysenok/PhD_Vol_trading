@@ -39,7 +39,9 @@ def calculate(p, module, dest, number):
             snapshots[key + field] = getattr(rule, field)[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
-        if number == 60:
+        if number == 62:
+            books, changed = module.trade(p, rules, cfg)
+        elif number == 60:
             books, parts = module.trade(p, rules, cfg)
             np.savez_compressed(dest / (scenario + '_parts.npz'), first=parts[0], second=parts[1])
         else:
@@ -49,6 +51,9 @@ def calculate(p, module, dest, number):
         for key, b in books.items():
             arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
                                               parts if number == 60 and key == 'C' else None)
+        if number == 62:
+            for k, mask in changed.items():
+                arrays[k]['split'] = mask & (arrays[k]['q'] > 0)
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)

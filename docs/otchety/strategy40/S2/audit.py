@@ -195,12 +195,15 @@ def audit(name, output):
             prior[b['day'], b['j']] = b['net']
             history[key] = np.vstack([np.zeros((1, M), dtype=int), prior.cumsum(axis=0)[:-1]])
         money = {}
+        reconciled = {}
         totals[scenario] = {}
         for key,b in books.items():
             group = next((g for g in groups if key in g), [key])
             ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
             spec = result['spec'][key]
-            if spec[3] == 'split':
+            if result['number'] == 62 and key in 'XYZ':
+                net,exp,active = check_signals.verify_random(p,key,b,books,reconciled)
+            elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']
                 net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book)
@@ -208,6 +211,7 @@ def audit(name, output):
                 net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, spec)
             errors.append(check_metrics(p, cfg, net, exp, active, report['arms'][key]))
             totals[scenario][key] = [len(b), active.sum(), net.sum()]
+            reconciled[key] = net,exp,active
             money[key] = net
         for left,right,shift in result['pairs']:
             x = (money[left] - money[right]).sum(axis=1) * 100/cfg.capital

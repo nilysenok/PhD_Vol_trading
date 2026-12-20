@@ -155,3 +155,15 @@ def test_path_and_basket():
     assert rr['C'].accept[120,0] and rr['C'].accept[120,1]
     p.close[120,2:,6] = 97
     assert not rules(p)['C'].accept[120,0]
+
+
+def test_phase_randomization():
+    import rules62
+    p=fixture()
+    rr=rules62.rules(p)
+    assert [(rr[k].entry,rr[k].end) for k in 'ABC'] == [(20,26),(3,9),(44,50)]
+    a=execute(p,rules58.rules(p)['A'],Scenario())
+    b=rules62.placebo(a,np.array([-1,1]))
+    assert (b['q']==a['q']).all() and (b['fee']==a['fee']).all()
+    assert (b['net'][:2]==a['net'][:2]-2*a['gross'][:2]).all()
+    assert np.array_equal(a[2:],b[2:])

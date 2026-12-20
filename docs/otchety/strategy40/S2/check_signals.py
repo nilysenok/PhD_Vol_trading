@@ -112,3 +112,38 @@ def subset(books):
         b = books[key]
         active = b['q'] > 0
         assert np.array_equal(b[active], books['D'][active])
+
+
+def verify62(p, sig):
+    from statistics import median
+    for name,ctrl,start,end in [('A','X',780,790), ('B','Y',600,620), ('C','Z',1020,1030)]:
+        k,t = (start-590)//10, (end-590)//10
+        x = np.log(p.close[:,:,t-1]/p.open[:,:,k])
+        for j in range(x.shape[1]):
+            for d in range(len(p.days)):
+                i=d+p.first
+                v=x[i-120:i,j]
+                y=v[np.isfinite(v)][-60:].tolist()
+                event=False
+                if len(y)==60 and np.isfinite(p.close[i,j,k:t]).all():
+                    m=median(y)
+                    dev=median([abs(z-m) for z in y])
+                    event=dev > 0 and x[i,j] < -2*1.4826*dev
+                for a in (name,ctrl):
+                    assert sig[a+'signal'][d,j]==sig[a+'accept'][d,j]==event
+
+
+def verify_random(p, key, b, all_books, base):
+    origin = dict(zip('XYZ','ABC'))[key]
+    actual = all_books[origin]
+    draws = np.random.Generator(np.random.PCG64(6201)).choice([-1,1],size=len(p.days))
+    for f in b.dtype.names:
+        if f not in ('gross','net'):
+            assert np.array_equal(b[f],actual[f])
+    gross = actual['gross']*draws[b['day']]
+    assert np.array_equal(gross,b['gross'])
+    net,exp,mask=base[origin]
+    money=net.copy()
+    money[b['day'],b['j']] += gross - actual['gross']
+    assert np.array_equal(money[b['day'],b['j']],b['net'])
+    return money,exp,mask
