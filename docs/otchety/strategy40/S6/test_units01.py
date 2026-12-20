@@ -89,7 +89,8 @@ def test_exact_rounding_and_yield(price):
         u.check_payouts(cash,cash)
     sources = dict(original_raw=bars.assign(ticker="IRAO"), normalized_raw=changed.assign(ticker="IRAO"),
                    original_dividends=cash, normalized_dividends=rates, unit_actions=load_actions())
-    assert u.verify_selected(sources)["yields"] == 2
+    with pytest.raises(ValueError,match="ticker identity"):
+        u.verify_selected(sources)
 
 
 @pytest.mark.parametrize("field",["price_divisor","volume_multiplier","old_shares_per_new_share",
@@ -210,3 +211,60 @@ def test_only_change_in_units_can_alter_vote():
     assert a["events"].empty and len(a["crossings"]) == 1
     assert a["crossings"].level.iat[0] == 110. and a["crossings"].weight.iat[0] == 3.
     assert not a["crossings"].volume_ok.iat[0]
+
+
+def panel():
+    _,one = generated()
+    original = pd.concat([one.assign(ticker=t) for t in sorted(u.UNIVERSE)],ignore_index=True)
+    fixed = pd.concat([adjust_bars(part,t) for t,part in original.groupby("ticker")],ignore_index=True)
+    cash = pd.DataFrame(dict(ticker=["AFLT","IRAO","IRAO","IRAO","OTHER","SBER"],
+        last_cum=pd.to_datetime(["2014-12-18","2014-01-01","2014-12-31","2015-01-20","2015-01-20","2015-01-23"]),
+        dps=[1.,.125,.25,.375,.5,.75]))
+    return dict(original_raw=original,normalized_raw=fixed,original_dividends=cash,
+                normalized_dividends=adjust_dividends(cash),unit_actions=load_actions())
+
+
+def test_complete_panel_and_misses():
+    result = u.verify_selected(panel())
+    assert result["payouts"] == 6 and result["yields"] == 2 and result["missing_prices"] == 4
+    assert len(result["symbols"]) == 17
+    assert result["missing_indices"] == {
+        "outside_universe":[4],"after_last":[5],"before_first":[1],"missing_own_day":[2]}
+    assert set(result["reason_counts"].values()) == {1}
+
+
+@pytest.mark.parametrize("kind",["empty_name","null","extra","misaligned","repeat","payout_repeat",
+                                  "payout_shift","payout_missing","duplicate_keys","bad_dps"])
+def test_keys(kind):
+    data = panel()
+    a,b = data["original_raw"],data["normalized_raw"]
+    x,y = data["original_dividends"],data["normalized_dividends"]
+    if kind in {"empty_name","null","extra"}:
+        a.loc[0,"ticker"] = b.loc[0,"ticker"] = {"empty_name":"","null":None,"extra":"MORE"}[kind]
+    if kind == "misaligned":
+        a.index = a.index+1
+    if kind == "repeat":
+        a.index = b.index = [0]*len(a)
+    if kind == "duplicate_keys":
+        a.at[1,"vremya"] = b.at[1,"vremya"] = a.at[0,"vremya"]
+    if kind == "payout_repeat":
+        x.index = y.index = [1]*len(x)
+    if kind == "payout_shift":
+        y.index = y.index+1
+    if kind == "payout_missing":
+        x.at[2,"last_cum"] = pd.NaT
+    if kind == "bad_dps":
+        y.at[3,"dps"] = np.nan
+    with pytest.raises(ValueError):
+        u.verify_selected(data)
+
+
+def test_numeric_weights_preserve_fractional_part():
+    _,raw = generated()
+    raw["volume"] = raw.volume.astype(float) + .0625
+    corrected = adjust_bars(raw,"IRAO")
+    assert corrected.volume.iat[-1] == 106.25
+    assert u.check_bars("IRAO",raw,corrected)["adjusted"] == 36
+    corrected.loc[300:,"volume"] = np.floor(corrected.volume.loc[300:])
+    with pytest.raises(ValueError):
+        u.check_bars("IRAO",raw,corrected)

@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+UNIVERSE = frozenset("AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR".split())
 AT = pd.Timestamp("2015-01-20")
 PRICE = ["open", "high", "low", "close"]
 EPS = np.finfo(float).eps
@@ -46,7 +47,7 @@ def scale(ticker, stamps):
 
 
 def check_bars(ticker, source, normalized):
-    require(source.index.equals(normalized.index) and source.dtypes.equals(normalized.dtypes)
+    require(source.index.identical(normalized.index) and source.index.is_unique and source.dtypes.equals(normalized.dtypes)
             and source.columns.is_unique and len(source) > 0, "bar schema")
     require(source.vremya.equals(normalized.vremya) and source.vremya.is_unique
             and source.vremya.min() >= pd.Timestamp("2014-01-01"), "time identity")
@@ -55,16 +56,18 @@ def check_bars(ticker, source, normalized):
     v = source.volume.to_numpy()
     require(v.dtype.kind in "iuf" and np.isfinite(v).all() and (v >= 0).all(), "volume domain")
     changed = v[~old]
-    # Require exact input and output integer representations for shares.
+    actual_v = normalized.volume.to_numpy()
     if v.dtype.kind in "iu":
         require((changed <= np.iinfo(v.dtype).max // 100).all(), "volume overflow")
-    require((v <= 2**53).all() and (v == np.floor(v)).all(), "volume integer precision")
-    for x in np.unique(changed):
-        require(int(float(int(x) * 100)) == int(x) * 100, "volume representation")
-    actual_v = normalized.volume.to_numpy()
-    require(np.array_equal(v.astype(float) * factors, actual_v.astype(float)), "volume multiplier")
-    if v.dtype.kind in "iu":
+        if (v > 2**53).any():
+            require(all(int(float(x)) == int(x) for x in np.unique(v[v>2**53])), "input precision")
+        for x in np.unique(changed):
+            require(int(float(int(x) * 100)) == int(x) * 100, "volume representation")
         require(np.array_equal(actual_v[~old], changed * 100), "exact new shares")
+    else:
+        require(v.dtype == np.dtype(float), "volume precision")
+    with np.errstate(over="raise", invalid="raise", under="raise"):
+        require(np.array_equal(v.astype(float)*factors, actual_v.astype(float)), "volume multiplier")
     for key in PRICE + ["volume"]:
         raw = source[key].to_numpy()
         obs = normalized[key].to_numpy()
@@ -81,7 +84,8 @@ def check_bars(ticker, source, normalized):
 
 
 def check_payouts(source, normalized):
-    require(source.dtypes.equals(normalized.dtypes) and source.columns.is_unique
+    require(source.index.identical(normalized.index) and source.index.is_unique
+            and source.dtypes.equals(normalized.dtypes) and source.columns.is_unique
             and source[["ticker","last_cum"]].equals(normalized[["ticker","last_cum"]]), "DPS keys")
     for name, group in source.groupby("ticker"):
         factors = scale(name, group.last_cum)
@@ -113,20 +117,39 @@ def verify_selected(sources):
     verify_action(sources["unit_actions"])
     raw = sources["original_raw"]
     norm = sources["normalized_raw"]
-    require(raw.ticker.equals(norm.ticker) and raw.index.is_unique, "ticker identity")
+    require(raw.index.identical(norm.index) and raw.index.is_unique and not raw.index.hasnans
+            and raw.columns.is_unique and raw.dtypes.equals(norm.dtypes)
+            and not raw.ticker.isna().any() and set(raw.ticker) == UNIVERSE
+            and raw.ticker.equals(norm.ticker), "ticker identity")
     summary = {}
-    for symbol, group in raw.groupby("ticker", sort=True):
+    for symbol, group in raw.groupby("ticker", sort=True, observed=True):
         summary[symbol] = check_bars(symbol, group, norm.loc[group.index])
-    check_payouts(sources["original_dividends"], sources["normalized_dividends"])
-    # DPS is per last-cum unit. Test against the close in that same unit, not an ex-date quote.
     data = sources["original_dividends"]
     fixed = sources["normalized_dividends"]
-    indices = raw.groupby([raw.ticker,raw.vremya.dt.normalize()]).tail(1)
+    require(data.columns.tolist() == ["ticker", "last_cum", "dps"] and not data.isna().any().any()
+            and not data.index.hasnans and all(type(t) is str and t for t in data.ticker)
+            and data.last_cum.dt.normalize().equals(data.last_cum), "DPS projection")
+    check_payouts(data,fixed)
+    # Match the exact last-cum date. Never substitute another instrument or forward-fill.
+    indices = raw.groupby([raw.ticker,raw.vremya.dt.normalize()],observed=True).tail(1)
     lookup = {(row.ticker, row.vremya.normalize()):idx for idx,row in indices.iterrows()}
+    limits = raw.groupby("ticker",observed=True).vremya.agg(["min","max"])
+    missed = dict(outside_universe=[],before_first=[],after_last=[],missing_own_day=[])
     checked = 0
     for idx, row in data.iterrows():
         spot = lookup.get((row.ticker, row.last_cum))
         if spot is not None:
             check_yield(raw.at[spot,"close"], norm.at[spot,"close"], row.dps, fixed.at[idx,"dps"])
             checked += 1
-    return dict(symbols=summary, yields=checked, missing_prices=len(data)-checked)
+        elif row.ticker not in UNIVERSE:
+            missed["outside_universe"].append(int(idx))
+        elif row.last_cum < limits.at[row.ticker,"min"].normalize():
+            missed["before_first"].append(int(idx))
+        elif row.last_cum > limits.at[row.ticker,"max"].normalize():
+            missed["after_last"].append(int(idx))
+        else:
+            missed["missing_own_day"].append(int(idx))
+    counts = {name:len(keys) for name,keys in missed.items()}
+    require(sum(counts.values()) + checked == len(data), "payout reconciliation")
+    return dict(symbols=summary, payouts=len(data), yields=checked, missing_prices=len(data)-checked,
+                reason_counts=counts, missing_indices=missed)
