@@ -249,14 +249,12 @@ def audit(name, output, folder=HERE, extra=None):
     with np.load(loc/'signals.npz') as data:
         sig = dict(data)
     assert np.array_equal(sig['days'], p.days.values)
-    import check_signals
+    import check_signals, check_later, check_more
     if extra is not None:
         getattr(extra,'verify'+str(result['number']))(p,sig)
     elif result['number'] == 58:
         verify_signals_58(p, sig)
     else:
-        import check_later
-        import check_more
         program=check_more if result['number']>=82 else check_later if result['number']>=72 else check_signals
         getattr(program,'verify'+str(result['number']))(p,sig)
     groups = result['groups']
