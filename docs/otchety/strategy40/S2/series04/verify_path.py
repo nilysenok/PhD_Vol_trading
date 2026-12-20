@@ -58,14 +58,15 @@ def verify187(p,sig):
     for g in sectors():
         for j in g:
             use[j]=True
-            other=x.drop(columns=j)
-            a[j]=other.mean(axis=1).where(other.count(1)>=12)
             b[j]=x[[h for h in g if h!=j]].mean(axis=1,skipna=False)
-            loss=(d.sub(d[j],axis=0)**2).rolling(60).sum().shift(5)
-            loss[j]=np.nan
-            w=loss.fillna(np.inf)
-            cols=w.idxmin(1).values
-            c[j]=np.where(np.isfinite(w.min(1)),x.values[np.arange(len(y)),cols],np.nan)
+    for j in x.columns:
+        other=x.drop(columns=j)
+        a[j]=other.mean(axis=1).where(other.count(1)>=12)
+        loss=(d.sub(d[j],axis=0)**2).rolling(60).sum().shift(5)
+        loss[j]=np.nan
+        w=loss.fillna(np.inf)
+        cols=w.idxmin(1).values
+        c[j]=np.where(np.isfinite(w.min(1)),x.values[np.arange(len(y)),cols],np.nan)
     for k,r in zip('ABCD',(x-a,x-b,x-c,x.sub(u,axis=0))):
         delayed(p,sig,k,r.values,base.values&use)
     return {k:8 for k in 'ABCD'}
