@@ -73,3 +73,42 @@ def verify_split(p, sig, b, cfg, ceiling, spec, parts, oracle):
     raw = p.volume[b['day'][hit]+p.first, b['j'][hit], b['sell'][hit]]
     assert np.array_equal(b['over_out'][hit],b['q'][hit]*100 > raw*cfg.participation)
     return cash, exp, mask
+
+
+def verify61(p, sig):
+    from statistics import median
+    open4, close4, close5, close6 = p.open[:,:,4], p.close[:,:,4], p.close[:,:,5], p.close[:,:,6]
+    raw = np.log(close4 / open4)
+    for j in range(raw.shape[1]):
+        for i in range(p.first, len(raw)):
+            d = i - p.first
+            prior = raw[i-120:i,j]
+            last60 = prior[np.isfinite(prior)][-60:].tolist()
+            passed = [False]*4
+            if len(last60) == 60 and np.isfinite(p.close[i,j,1:7]).all():
+                center = median(last60)
+                scale = 1.4826 * median([abs(y-center) for y in last60])
+                x = raw[i,j]
+                assert np.isclose(sig['Dscale'][d,j],scale)
+                end = close6[i,j]
+                if scale > 0 and x < -2*scale and end < np.sqrt(close4[i,j]*open4[i,j]):
+                    pool = [k for k in range(raw.shape[1]) if k != j
+                            and np.isfinite(p.close[i,k,4:7]).all()]
+                    if len(pool) >= 12:
+                        m = median([raw[i,k] for k in pool])
+                        n = median([np.log(close6[i,k]/close4[i,k]) for k in pool])
+                        lo = min(p.low[i,j,1:4])
+                        mid = close5[i,j]
+                        passed = [mid/close4[i,j] < end/mid <= 1,
+                                  close4[i,j] < lo <= end <= max(p.high[i,j,1:4]),
+                                  x-m < -2*scale and abs(n) <= scale/4 and
+                                  np.log(end/open4[i,j])-m-n < (x-m)/2, True]
+            for k, test in zip('ABCD',passed):
+                assert sig[k+'signal'][d,j] == passed[3] and sig[k+'accept'][d,j] == test
+
+
+def subset(books):
+    for key in 'ABC':
+        b = books[key]
+        active = b['q'] > 0
+        assert np.array_equal(b[active], books['D'][active])

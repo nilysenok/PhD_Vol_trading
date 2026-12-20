@@ -134,3 +134,24 @@ def test_split():
     sig['Cweight'] = np.ones((2,17))
     check_signals.verify_split(p,sig,b,cfg,np.full((2,17), cfg.reserve),
                                (3,28,'target','split'),legs,verify_book)
+
+
+def test_path_and_basket():
+    from rules61 import rules, outside
+    p = fixture()
+    x = np.arange(17,dtype=float)[None,:]
+    present = np.ones_like(x, dtype=bool)
+    assert outside(x,present)[0,0] == 8.5
+    present[0,12:] = False
+    assert np.isnan(outside(x,present)[0,0])
+    p.close[:120,:,4] = p.close[:120,:,1]
+    p.open[120,:2,4] = 100
+    p.close[120,0,4:7] = [95,94,93.9]
+    p.low[120,1,1:4] = 96
+    p.close[120,1,4:7] = [95,95.5,96]
+    rr = rules(p)
+    assert rr['A'].accept[120,0] and not rr['B'].accept[120,0]
+    assert rr['B'].accept[120,1] and not rr['A'].accept[120,1]
+    assert rr['C'].accept[120,0] and rr['C'].accept[120,1]
+    p.close[120,2:,6] = 97
+    assert not rules(p)['C'].accept[120,0]
