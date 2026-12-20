@@ -174,3 +174,25 @@ def verify190(p,sig):
         b[i,j]=np.log(v[-1]/v[-6])> -z[i,j]
         c[i,j]=index[i]>w[-1] and abs(np.log(v[-1]/v[0]))<=.5*np.ptp(np.log(v))
     return filtered(p,sig,z,s,e,(a,b,c))
+
+
+def verify191(p,sig):
+    z,s,e=loss_set(p)
+    v=pd.DataFrame(np.nansum(p.low[:,:,1:46]*p.volume[:,:,1:46],axis=-1))
+    v=v.where(np.isfinite(p.close[:,:,1:46]).sum(2)>=40)
+    w=v.rolling(5).sum()
+    q=abs(z)/w.where(w>0)
+    ref=v.shift(2).rolling(3).mean()
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    for i,j in zip(*np.where(e)):
+        if i<124 or not np.isfinite(q.iat[i,j]):
+            e[i,j]=False
+            continue
+        x,y=[r.iloc[i-124:i-4,j].dropna().to_numpy()[-60:] for r in (w,q)]
+        if min(len(x),len(y))<60:
+            e[i,j]=False
+            continue
+        a[i,j]=w.iat[i,j]>np.median(x)
+        b[i,j]=q.iat[i,j]<np.median(y)
+        c[i,j]=v.iat[i-1,j]<ref.iat[i,j]<v.iat[i,j]
+    return filtered(p,sig,z,s,e,(a,b,c))

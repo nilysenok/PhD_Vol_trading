@@ -200,3 +200,13 @@ def test_former_trend_is_frozen_before_loss():
     assert a[-1,0] and b[-1,0] and not c[-1,0] and ok[-1,0]
     y[-1]=95
     assert not before(y,i)[1][-1,0]
+
+
+def test_liquidity_uses_previous_complete_windows():
+    from .rules191 import masks
+    v=np.full((150,1),10.)
+    v[-2:,0]=[5.,30.]
+    x=np.full_like(v,-.1)
+    assert all(w[-1].all() for w in masks(v,x))
+    v[-4,0]=np.nan
+    assert not masks(v,x)[-1][-1,0]
