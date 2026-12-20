@@ -8,7 +8,7 @@ import sys
 import time
 
 HERE=Path(__file__).resolve().parent
-TEMP=HERE.parents[3]/"data/run/strategy40/S6"
+TEMP=HERE.parents[4]/"data/run/strategy40/S6"
 PLAN="d3d41a47ad54517e0f5be0f3a4fea373fb5ab67397b83651a75404fb688faa5b"
 ROLES=("author","independent")
 NAME="review/family.json"
@@ -125,6 +125,7 @@ def run():
 
 
 def sample():
+    require(TEMP==Path.cwd()/"data/run/strategy40/S6")
     obj={"rows":{k:{"Y":{"changes":[min(ACTIVE[part])]},"P":{"changes":[16,0]},"ignore":[{}]}
                  for k,part in ROWS.items()},"unused":'quote "nested", [nested]'}
     def read_trial():
