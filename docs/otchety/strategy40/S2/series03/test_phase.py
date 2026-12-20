@@ -144,3 +144,14 @@ def test_recovery_before_repeated_drop():
     p.close[120,0,45]=110
     h=rules(p)
     assert h['A'].signal[120,0] and not h['B'].accept[120,0]
+
+
+def test_full_candle_under_band():
+    from series03.rules149 import rules
+    p=example()
+    p.low[120,0,45]=69
+    p.high[120,0,45]=110
+    r=rules(p)
+    assert r['D'].signal[120,0] and r['A'].signal[120,0] and not r['C'].signal[120,0]
+    p.high[120,0,45]=72
+    assert rules(p)['C'].signal[120,0]

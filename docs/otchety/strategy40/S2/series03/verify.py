@@ -249,3 +249,15 @@ def verify148(p,sig):
     for k,w in zip('ABCD',[e,final,final&(mid<0)&(mid<edge),e]):
         check(p,sig,k,x,s,e,w,39)
         assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def verify149(p,sig):
+    z,s,_=next(impulses(p))
+    prev=pd.DataFrame(p.close[:,:,45]).shift().values
+    edge=old_median(z)-2*s
+    hi,lo,c=p.high[:,:,45],p.low[:,:,45],p.close[:,:,45]
+    for k,v in zip('ABCD',[(hi+lo+c)/3,(hi+lo)/2,hi,c]):
+        x=np.log(v/prev)
+        e=block(p,(x<0)&(x<edge)&(s>0))
+        check(p,sig,k,x,s,e)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
