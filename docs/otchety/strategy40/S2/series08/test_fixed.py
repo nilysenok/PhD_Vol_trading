@@ -50,3 +50,68 @@ def test_window_release_guard_and_regular_calendar():
     p.close[121:]=94
     new=fixed.rules(p)
     assert np.array_equal(new['A'].signal[120],r['A'].signal[120])
+
+
+def delayed_case(p,n,slots=None):
+    from series04.longbook import order
+    from .rules348 import setup
+    m=np.zeros_like(n)
+    m[[120,125,130],:8]=True
+    src=order(p,np.where(m,-.1,np.nan),np.where(m,.01,np.nan),m,224)
+    src.reference=np.where(m,100.,np.nan)
+    return setup(p,src,np.full_like(m,10,int),n,slots or dict.fromkeys('ABCW',8),slots is None)
+
+
+def test_late_purchase_retains_block_and_prior_reason():
+    p,n=example()
+    n[:]=False
+    n[123,0]=True
+    n[124,1]=True
+    p.close[124,2,7]=np.nan
+    p.close[124,3,1]=np.nan
+    p.close[124,4,1]=99.
+    p.open[124,4,8]=101.
+    p.present[124,5,8]=False
+    p.present[128,6,8]=False
+    p.present[124,7,9]=False
+    from .rules348 import GROUPS
+    rules=delayed_case(p,n)
+    for delay in (0,1):
+        b=mixed(p,rules,Scenario(delay=delay),GROUPS)
+        x=b['A']
+        assert (x['trigger_day'][:8]==0).all() and (x['day'][:8]==4).all()
+        assert x[0]['reason']=='N' and x[0]['nday']==3 and x[0]['release']==8
+        assert x[1]['q'] and x[1]['nday']==-1 and x[1]['buy']==8+delay
+        assert x[2]['reason']=='no_guard'
+        assert b['B'][1]['reason']=='no_confirm' and b['C'][3]['reason']=='no_price'
+        assert x[4]['status']==('guard' if delay==0 else 'carry')
+        assert x[5 if not delay else 7]['status']=='no_open'
+        assert x[6]['sell']==225 and x[8]['trigger_day']==10
+    posted=x[1]['posted']
+    p.volume[124,1,8:]=0
+    p.open[124,1,8:]=150
+    p.present[124,1,8:]=False
+    import pytest
+    with pytest.raises(ValueError,match='missing sale'):
+        mixed(p,delayed_case(p,n),Scenario(delay=1),GROUPS)
+    p.present[124,1,52]=True
+    r=delayed_case(p,n)
+    b=mixed(p,r,Scenario(delay=1),GROUPS)
+    assert b['A'][1]['posted']==posted and b['A'][1]['status']=='no_open'
+    assert b['A'][1]['guard']==100.5
+
+
+def test_reconcile_period_boundary():
+    import pandas as pd
+    from .rules348 import bridge,GROUPS
+    from .verify_fixed import check_bridge
+    p,n=example()
+    p.days=pd.date_range('2018-12-29',periods=19)
+    p.split=3
+    n[:]=False
+    cfg=Scenario()
+    b=mixed(p,delayed_case(p,n),cfg,GROUPS)
+    args=(p,b['A'],b['U'],b['T'],cfg)
+    v=bridge(*args)
+    assert v['year']==v['half'] and v['year'][0]==8
+    check_bridge(*args,v)
