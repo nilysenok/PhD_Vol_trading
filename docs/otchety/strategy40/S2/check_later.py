@@ -198,3 +198,20 @@ def same(books,pairs):
     for k,v in pairs:
         mask=books[k]['q']>0
         assert np.array_equal(books[k][mask],books[v][mask])
+
+
+def verify79(p,sig):
+    from check_signals import robust
+    base=p.open[:,:,1]
+    c=p.close[:,:,3]
+    market=p.market[:,3,3]/p.market[:,1,0]
+    x=np.log(c/base)-np.log(market[:,None])
+    x[~np.isfinite(p.close[:,:,1:4]).all(2)]=np.nan
+    x[~np.isfinite(p.market[:,1:4]).all((1,2))]=np.nan
+    s=robust(x)
+    mask=((s>0)&(x < -2*s))[p.first:]
+    for k in 'ABCD':
+        for field in ('signal','accept'):
+            assert np.array_equal(mask,sig[k+field])
+        assert np.allclose(sig[k+'anchor'],c[p.first:],equal_nan=True)
+    assert np.allclose(sig['Atarget'][mask],(base*market[:,None])[p.first:][mask])

@@ -69,6 +69,16 @@ def exit_slot(p, i, j, rule, buy, cfg):
             elif np.isfinite(close) and close < goal and move <= np.exp(rule.shock[i,j]):
                 when,reason = k+1+cfg.delay,'reprice'
                 break
+        if rule.exit=='wave' and k>=buy+2:
+            if p.market[i,k,3]<p.market[i,k-1,3]<p.market[i,3,3]:
+                when,reason=k+1+cfg.delay,'wave'
+                break
+        if rule.exit=='stale' and k==buy+3:
+            path=p.close[i,j,buy+1:k+1]*p.market[i,3,3]
+            limit=p.market[i,buy+1:k+1,3]*rule.anchor[i,j]
+            if (path<=limit).all():
+                when,reason=k+1+cfg.delay,'stale'
+                break
         if close >= target:
             when, reason = k + 1 + cfg.delay, 'target'
             break

@@ -28,13 +28,20 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
     if mode == 'moving':
-        goal = p.market[i,first+1:end,3]/p.market[i,2,3]*goal
+        goal = p.market[i,first+1:end,3]/p.market[i,3 if end==19 else 2,3]*goal
     for m in np.flatnonzero(v >= goal):
         events.append((first + m + 2 + cfg.delay, 'target'))
     if mode == 'reprice':
         index = p.market[i,first+1:end,3]
         for m in np.flatnonzero(np.isfinite(v)&(index<=p.market[i,2,3]*math.exp(shock))):
             events.append((first+m+2+cfg.delay,'reprice'))
+    if mode=='wave':
+        path=p.market[i,first+1:end,3]
+        for m in np.flatnonzero((path[:-1]<p.market[i,3,3])&(np.diff(path)<0)):
+            events.append((first+m+3+cfg.delay,'wave'))
+    if mode=='stale':
+        if all(v[m]*p.market[i,3,3]<=anchor*p.market[i,first+1+m,3] for m in range(3)):
+            events.append((first+4+cfg.delay,'stale'))
     if mode == 'pressure':
         weak = v <= anchor
         for m in np.flatnonzero(weak[1:] & weak[:-1]):
@@ -229,7 +236,7 @@ def audit(name, output):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
-        if result['number']==73:
+        if result['number'] in (73,79):
             for k in 'ABC':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])

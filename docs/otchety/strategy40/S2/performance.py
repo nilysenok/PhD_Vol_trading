@@ -170,7 +170,7 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
-        if number == 73:
+        if number in (73,79):
             t['checks']['tail'] = m['worst'][0][1] > main['arms']['D']['worst'][0][1]
         if number == 60:
             t['checks']['fill'] = m['fill_requested'] >= .5
