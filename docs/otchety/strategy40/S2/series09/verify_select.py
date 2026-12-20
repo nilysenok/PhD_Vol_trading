@@ -37,13 +37,13 @@ def validate(p,sig,events,limited=False,reference=None):
             first=clocks['T'][p.first+r['day'],r['j']]
             if limited:
                 first=np.where(first<=r['buy']-cfg.delay,first,0)
-            assert np.array_equal(r['initial'],np.zeros(len(r)) if k=='W' else first)
-            if k=='W':
+            assert np.array_equal(r['initial'],np.zeros(len(r)) if k in 'WU' else first)
+            if k in 'WU':
                 continue
             assert np.array_equal(partition(p,r,b['T']),v[k]['composition'])
             if k=='T':
                 continue
-            for key in 'TW':
+            for key in ('TWU' if 'U' in b else 'TW'):
                 t=v[k][key]
                 flow_check(p,r,b[key],t,cfg)
                 pre=earliest_net(r,p.split)-earliest_net(b[key],p.split)

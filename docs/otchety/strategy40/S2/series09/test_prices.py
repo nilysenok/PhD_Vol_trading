@@ -217,3 +217,27 @@ def test384_last_slot_delay():
     assert run()['initial']==0 and run()['buy']==16
     p.close[120,0,15]=100.
     assert run()['initial']==0 and run()['buy']==16
+
+
+def test385_same_previous_day():
+    from .rules385 import rules
+    p=shock()
+    def choose_today():
+        rules(p)
+        return ''.join(k for k in 'ABCTU' if p.entries[k][120,0]==10)
+    p.close[119,0,9:53]=98.
+    assert choose_today()=='ACT'
+    p.close[119,0,52]=100.
+    assert choose_today()=='ABCTU'
+    p.close[120,0,10:]=50.
+    assert choose_today()=='ABCTU'
+    p.close[119,0,3]=np.nan
+    p.present[119,0,3]=False
+    assert choose_today()=='CT'
+    p.close[119,0,53]=np.nan
+    assert choose_today()=='T'
+    p.close[119,0,53]=200.
+    p.close[120,0,1:7]=205.
+    p.open[120,0,7]=205.
+    p.close[120,0,9]=198.
+    assert choose_today()=='T'

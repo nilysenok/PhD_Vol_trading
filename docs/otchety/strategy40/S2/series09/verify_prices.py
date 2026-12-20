@@ -253,3 +253,24 @@ def verify383(p,sig):
 def verify384(p,sig):
     from .verify_select import verify384
     return verify384(p,sig)
+
+
+def verify385(p,sig):
+    from .verify_select import validate
+    clocks={k:np.zeros(p.close.shape[:2],int) for k in 'ABCTU'}
+    for t in range(43,9,-3):
+        today=standard(p,t)
+        clocks['T'][today]=t
+        lo,m,hi,_,c=basis(p,t)
+        a=(lo[1:]<=m[:-1])&(m[:-1]<=hi[1:])
+        clocks['A'][1:][today[1:]&a]=t
+        yesterday=p.close[:-1,:,53]
+        clocks['C'][1:][today[1:]&(99*yesterday>100*c[1:])]=t
+        for i,j in zip(*np.where(today[:-1])):
+            if not np.isfinite(p.close[i+1,j,t-9:t]).all():
+                continue
+            if any(z>=m[i,j] for z in p.close[i,j,t:53]):
+                clocks['U'][i+1,j]=t
+                if today[i+1,j]:
+                    clocks['B'][i+1,j]=t
+    return validate(p,sig,clocks)
