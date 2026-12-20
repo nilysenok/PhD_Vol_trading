@@ -189,3 +189,19 @@ def test_two_regular_sessions_and_one_gap():
     h,g,x=split(np.array([[100.],[81.],[88.]]),np.array([[100.],[90.],[81.]]))
     assert np.allclose(h[1:]+g[1:],x[1:]) and np.isnan(x[0,0])
     assert np.isclose(h[1,0],g[1,0]) and g[2,0]==0
+
+
+def test_peak_reclaim_and_second_shock_resets_lookback():
+    from .rules235 import recovery
+    y=np.full((15,3),10.)
+    y[10]=6.
+    y[11]=[10.,8.,7.]
+    y[12]=[9.,8.,7.]
+    y[13]=5.
+    m=np.full(15,10.)
+    m[12]=8.
+    f=np.zeros_like(y,bool)
+    f[[10,13,14]]=True
+    a,b,c,d=recovery(y,m,f)
+    assert a[13].tolist()==[True,False,False] and b[13].tolist()==[False,True,False]
+    assert c[13].tolist()==[True,True,False] and d.sum()==3

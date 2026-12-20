@@ -116,3 +116,34 @@ def verify234(p,sig):
     raw=np.isfinite(v)&extreme(x)
     c=((o>=y.shift())&(y<y.shift())).values
     return subset(p,sig,raw,(2*path.values<x,extreme(v),c),np.roll(previous(p),1,0))
+
+
+def verify235(p,sig):
+    from series02.verify import old_median
+    x,s,_=next(impulses(p))
+    f=(x<0)&(s>0)&(x<old_median(x)-1.5*s)
+    y=p.close[:,:,45]
+    r=y/p.market[:,45,3,None]
+    out=[np.zeros_like(f) for _ in range(4)]
+    for t,j in zip(*np.where(f)):
+        earlier=np.flatnonzero(f[:t,j])
+        if not len(earlier):
+            continue
+        h=earlier[-1]
+        if h<10 or h<t-60 or not np.isfinite(r[h-10:t+1,j]).all():
+            continue
+        peak=y[h-10:h,j].max()
+        old=r[h-10:h,j].max()
+        if y[t,j]>=peak:
+            continue
+        last=y[t-1,j]
+        floor=y[h:t,j].min()
+        out[3][t,j]=True
+        out[0][t,j]=np.any(y[h:t,j]>=peak)
+        out[1][t,j]=np.all(y[h:t,j]<peak) and last>floor and last>=(peak+floor)/2
+        out[2][t,j]=last<peak and r[t-1,j]>=old
+    taken=block(p,out[3])
+    for k,m in zip('ABCD',out):
+        orders=np.roll(reserve(p,taken&m,5),1,0)&(p.close[:,:,0]>p.close[:,:,1])
+        confirm(p,sig,k,x,s,orders)
+    return dict.fromkeys('ABCD',2)
