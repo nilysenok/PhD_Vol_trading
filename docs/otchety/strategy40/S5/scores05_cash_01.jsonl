@@ -1,0 +1,2 @@
+{"calls": 0, "code": "5c190319ff8b0d2db4b075f942015c7da624033fa915deb7ca19d0e8537c4955", "event": "START", "mode": "cash", "pins": "de52ce5ca66c8716a689e1345b743d182959a2796653c99ce78c5ebd398d18ef", "utc": "2026-12-20T02:28:11.480165+00:00"}
+{"calls": 0, "event": "ERROR", "reason": "ValueError('score mismatch')", "utc": "2026-12-20T02:28:11.481317+00:00"}
