@@ -57,3 +57,9 @@ def test_overlap_and_maturity():
     for state,slot in ((1,19),(0,9)):
         r.anchor[120,0]=state
         assert exit_slot(p,120,0,r,3,Scenario(delay=1))[0]==slot
+
+
+def test_boundary_liquidity():
+    from rules84 import filters
+    a=filters(np.array([2/3,1/3,.5]),np.array([.5,2,.5]),np.array([.5,.9,1.]))
+    assert np.array_equal(np.stack([a[k] for k in 'ABC']),np.eye(3,dtype=bool))

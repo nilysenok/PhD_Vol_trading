@@ -58,3 +58,27 @@ def verify83(p,sig):
             w=dict(B=((m<0)[:,None]&r)|((m>=0)[:,None]&f),C=(f|r)&~both,T=f,U=r)[k]
         assert np.array_equal(w[p.first:],sig[k+'weight'])
         assert np.array_equal(w[p.first:]>0,sig[k+'accept'])
+
+
+def verify84(p,sig):
+    x,_,e=own(p,1,2)
+    for k in 'ABCDN':
+        assert np.array_equal(sig[k+'signal'],sig['Daccept'])
+        assert not (sig[k+'accept']&~e[p.first:]).any()
+    for d,j in zip(*np.nonzero(e[p.first:])):
+        i=d+p.first
+        rest=np.delete(x[i],j)
+        m=np.isfinite(rest).sum()
+        uv=[]
+        for t in (1,2):
+            h=p.low[i-40:i,j,t]*p.volume[i-40:i,j,t]
+            h=h[np.isfinite(h)]
+            if len(h)>=20:
+                uv.append(p.volume[i,j,t]*p.low[i,j,t]/median(h[-20:]))
+        ok=m>=12 and len(uv)==2
+        assert sig['Daccept'][d,j]==ok
+        if ok:
+            a,b=uv
+            falling=(rest<0).sum()
+            tests=(3*falling>=2*m and a+b<2,3*falling<=m and b<1,a<1<=b,min(a,b)>=1)
+            assert all(sig[k+'accept'][d,j]==t for k,t in zip('ABCN',tests))
