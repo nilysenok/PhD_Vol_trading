@@ -102,3 +102,42 @@ def verify188(p,sig):
     for k,m in masks.items():
         check_delay(p,sig,k,z,s,m)
     return {k:8 for k in masks}
+
+
+def verify189(p,sig):
+    from .verify import weekly
+    z,s,_=next(weekly(p))
+    y=p.close[:,:,45]
+    i=p.market[:,45,3]
+    x=np.log(pd.Series(i)/pd.Series(i).shift()).values[:,None]
+    r=robust(x)
+    down=((x<0)&(r>0)&(x<old_median(x)-r))[:,0]
+    masks={k:np.zeros_like(z,bool) for k in 'ABCDTU'}
+    last={k:-10 for k in 'ABC'}
+    for t in range(p.first,len(i)-5):
+        if not any(down[t-4:t]) or not np.isfinite(i[t-5:t+1]).all():
+            continue
+        h=t-5+np.argmin(i[t-5:t])
+        if i[h]>=min(i[t-5],i[t]):
+            continue
+        names=[j for j in range(len(y[t])) if z[t,j]<0 and np.isfinite(y[t-5:t+1,j]).all()]
+        if len(names)<3:
+            continue
+        ref=sorted(names,key=lambda j:z[t,j])[(len(names)-1)//2]
+        scores={k:[] for k in 'ABC'}
+        for j in names:
+            if sum(y[q,j]/y[q-1,j]<i[q]/i[q-1] for q in range(h+1,t+1))>=2:
+                scores['A'].append((z[t,j],j))
+            growth=y[t,j]/y[h,j]
+            if growth<i[t]/i[h]:
+                scores['B'].append((growth,j))
+            if all(abs(np.log(p.open[q,j,1]/y[q-1,j]))<=.01 for q in range(t-4,t+1)):
+                scores['C'].append((z[t,j],j))
+        for k,d in zip('ABC','DTU'):
+            if t-last[k]>5 and scores[k]:
+                j=min(scores[k])[1]
+                masks[k][t,j]=masks[d][t,ref]=True
+                last[k]=t
+    for k,m in masks.items():
+        check_delay(p,sig,k,z,s,m)
+    return {k:8 for k in masks}

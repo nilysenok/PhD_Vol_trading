@@ -177,3 +177,14 @@ def test_sector_order_distinguishes_renewed_decline():
     assert tuple(stages(w))==(True,True,True)
     w[0,1]=-1
     assert not stages(w)[0]
+
+
+def test_rank_recovers_from_known_index_minimum():
+    from .rules189 import rank
+    y=np.array([[100,100,100],[91,89,85],[92,89,85],[93,89,90],[94,89,96],[95,89,99]],float)
+    i=np.array([100,90,92,94,96,98])
+    o=y[:-1].copy()
+    o[2,1]=95.
+    assert rank(y,i,o)==(0,[1,1,0])
+    i[-1]=89
+    assert rank(y,i,o) is None
