@@ -90,3 +90,14 @@ def test_replay_needs_completed_sales_from_other_entry_slots():
         split_replay(*args)
     p.history=b
     assert split_replay(*args)[0].sum()==b['net'].sum()
+
+
+def test_late_signal_never_blocks_an_earlier_order_or_reuses_sale_cash():
+    from .rules295 import combine
+    p,d=example()
+    t=d.copy()
+    d[125,0]=True
+    t[[124,126,127],0]=True
+    c=combine(p,d,t)
+    assert np.flatnonzero(c[:,0]).tolist()==[120,125,127]
+    assert list(c[[120,125,127],0])==[2,3,2]

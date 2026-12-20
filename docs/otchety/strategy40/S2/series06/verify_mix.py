@@ -175,3 +175,26 @@ def verify294(p,sig):
         assert (book['day']+book['sell']//54<=book['episode']+4).all()
     p.proof=proof
     return entry
+
+
+def verify295(p,sig):
+    from series03.verify_orders import recovery
+    from .verify_day import observations
+    src=sources(p)
+    z,s,u,_=recovery(p)
+    d=reserve(p,u,1)
+    src[3]=d,np.full(d.shape,46),(p.close[:,:,45],z,s)
+    t=src[2][0]
+    a=d&np.logical_or.reduce([h[3] for h in observations(p)])
+    b=t.copy()
+    b[1:]=t[1:]&~d[:-1]
+    c=np.zeros_like(d,int)
+    for j in range(17):
+        resume=p.first
+        for i in np.flatnonzero(d[:,j]|t[:,j]):
+            if i>=resume:
+                c[i,j]=2 if t[i,j] else 3
+                resume=i+(5 if t[i,j] else 2)
+    codes=dict(A=3*a,B=2*b,C=c,D=3*d,T=2*t)
+    due={k:224-162*(x==3) for k,x in codes.items()}
+    return check(p,sig,src,codes,due)
