@@ -159,11 +159,33 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
         gross = integer(a)
         fee = integer(a / 2000) + integer(z / 2000) + (integer(a*20/36500) if sign < 0 else 0)
         assert gross + integer(a/2000) <= ceiling[d, j]
-        assert (gross, integer(z), fee) == (row['debit'], row['credit'], row['fee'])
-        net[d, j] = sign*(integer(z) - gross) - fee
+        credit=integer(z)
+        qty=0
+        if mode in ('scale_out','offset'):
+            t=next((ix for ix in range(7+cfg.delay,19) if p.present[i,j,ix]),19)
+            close=p.close[i,j,6]
+            if t<19 and close**2>=p.open[i,j,1]*p.close[i,j,2]:
+                qty=(q//lot//2)*lot
+                if mode=='offset' and close<p.open[i,j,1] and close>p.close[i,j,5]:
+                    assert row['saved']==2*integer(amount(p.open[i,j,t],qty,0)/2000)
+                    qty=0
+            assert row['partial']==qty
+            if qty:
+                part=amount(p.open[i,j,t],qty,-cfg.bp)
+                last=amount(row['x'],q-qty,-cfg.bp)
+                assert (row['early'],row['pcash'],row['pfee'])==(t,integer(part),integer(part/2000))
+                fee=integer(a/2000)+integer(part/2000)+integer(last/2000)
+                credit=integer(part)+integer(last)
+                bad=qty*100>p.volume[i,j,t]*cfg.participation
+                assert row['over_out']==(bad or (q-qty)*100>p.volume[i,j,row['sell']]*cfg.participation)
+        assert (gross, credit, fee) == (row['debit'], row['credit'], row['fee'])
+        net[d, j] = sign*(credit - gross) - fee
         assert net[d, j] == row['net']
         filled = np.isfinite(p.open[i, j])
         weight = filled[k:row['sell']].sum() / filled.sum()
+        if qty:
+            held=np.arange(k,row['sell'])
+            weight=((1-(held>=t)*qty/q)*filled[held]).sum()/filled.sum()
         exp[d, j] = gross * weight / cfg.reserve
         used[d, j] = True
         if carry:
@@ -254,7 +276,7 @@ def audit(name, output):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
-        if result['number'] in (73,79):
+        if result['number'] in (73,79,93):
             for k in 'ABC':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])

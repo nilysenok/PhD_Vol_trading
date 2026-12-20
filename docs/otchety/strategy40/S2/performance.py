@@ -120,6 +120,8 @@ def contrast(p, a, b, cfg, shift, full):
     changed = ((a['q'] > 0) != (b['q'] > 0)) | (both & (
         (a['buy'] != b['buy']) | (a['sell'] != b['sell']) | (a['q'] != b['q'])))
     changed |= both & ((a['opening'] != b['opening']) | (a['debit'] != b['debit']))
+    if 'partial' in a:
+        changed |= a['partial']!=b['partial']
     if 'split' in a:
         changed |= a['split']
     amounts=[item['debit'].sum(1) for item in (a,b)]
@@ -154,6 +156,10 @@ def judge(out, pairs, number):
         t = tests[left]
         t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number==93 and left in 'BC':
+            t['powered'] &= min(main['partial'][left]['halves'])>=10
+            if left=='C':
+                t['powered'] &= min(main['C_B']['different'])>=10
         if number==92:
             t['powered'] &= min(main['transfer'][left]['dates'])>=20
         if number==89:
@@ -189,6 +195,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==93 and left in 'BC':
+            t['checks']['increment']=min(main['B_A' if left=='B' else 'C_B']['halves'])>0
         if number==92:
             t['checks']['group']=main['transfer'][left]['minimum']>0
             t['checks']['equal']=min(t['equal'])>0

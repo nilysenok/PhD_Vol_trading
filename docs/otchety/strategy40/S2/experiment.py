@@ -68,6 +68,10 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==93:
+            summary[scenario]['partial']=module.detail(p,books)
+            for k,v in [('B','A'),('C','B')]:
+                summary[scenario][k+'_'+v]=contrast(p,arrays[k],arrays[v],cfg,0,False)
         if number==92:
             summary[scenario]['transfer']=module.detail(p,arrays)
         if number==89:

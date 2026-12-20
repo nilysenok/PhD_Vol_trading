@@ -286,3 +286,10 @@ def verify92(p,sig):
                 for k,selected in ((a,dst),(b,src)):
                     assert list(np.flatnonzero(sig[k+'accept'][i-p.first]))==([selected[k]] if k in selected else [])
                     assert set(np.flatnonzero(sig[k+'signal'][i-p.first]))==({src.get(b),dst.get(a)}-{None})
+
+
+def verify93(p,sig):
+    _,_,event=own(p,1,2)
+    for k in 'ABCD':
+        for f in ('signal','accept'):
+            assert np.array_equal(event[p.first:],sig[k+f])

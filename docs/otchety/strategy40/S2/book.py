@@ -122,7 +122,8 @@ FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 
           ('limit', 'i8'), ('lot', 'i8'), ('q', 'i8'), ('o', 'f8'), ('x', 'f8'),
           ('debit', 'i8'), ('credit', 'i8'), ('fee', 'i8'), ('gross', 'i8'),
           ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2'), ('side', 'i2'),
-          ('mark','f8'),('next_net','i8'),('next_bars','i2'),('route','U10')]
+          ('mark','f8'),('next_net','i8'),('next_bars','i2'),('route','U10'),
+          ('partial','i8'),('pcash','i8'),('pfee','i8'),('saved','i8'),('early','i2')]
 
 
 def execute(p, rule, cfg, ceiling=None):
@@ -195,6 +196,25 @@ def execute(p, rule, cfg, ceiling=None):
         r['side'] = side
         debit, fee1 = charge(q, price(opening, 0 if passive else side*cfg.bp))
         credit, fee2 = charge(q, price(closing, -side*cfg.bp))
+        split=0
+        middle=closing
+        early=sell
+        if rule.exit in ('scale_out','offset'):
+            v=p.close[i,j,6]
+            slots=np.flatnonzero(p.present[i,j,7+cfg.delay:19])
+            if v>=np.sqrt(p.open[i,j,1]*p.close[i,j,2]) and len(slots) and q>=2*lot:
+                early=7+cfg.delay+slots[0]
+                middle=o_mid=p.open[i,j,early]
+                qty=q//(2*lot)*lot
+                if rule.exit=='offset' and p.close[i,j,5]<v<p.open[i,j,1]:
+                    r['saved']=2*charge(qty,price(o_mid,0))[1]
+                else:
+                    split=qty
+                    r['partial'],r['early']=qty,early
+                    r['pcash'],r['pfee']=charge(qty,price(middle,-cfg.bp))
+                    credit,fee2=charge(q-qty,price(closing,-cfg.bp))
+                    credit+=int(r['pcash'])
+                    fee2+=int(r['pfee'])
         if short:
             fee1 += cents(price(opening, -cfg.bp)*q/1825)
         assert debit + fee1 <= min(wallet[j], cfg.reserve)
@@ -203,9 +223,14 @@ def execute(p, rule, cfg, ceiling=None):
         r['status'], r['sell'], r['q'], r['o'], r['x'] = why, sell, q, opening, closing
         r['net'], r['fee'], r['debit'], r['credit'] = net, fee1 + fee2, debit, credit
         r['gross'] = side*cents(D(q) * (D(str(closing)) - D(str(opening))))
+        if split:
+            r['over_out'] |= split*100 > p.volume[i,j,early]*cfg.participation
         r['bars'] = p.present[i, j, buy:sell].sum()
+        if split:
+            r['gross']=cents(D(split)*(D(str(middle))-D(str(opening)))+
+                             D(q-split)*(D(str(closing))-D(str(opening))))
         r['over_in'] = q * 100 > p.volume[i, j, buy] * cfg.participation
-        r['over_out'] = q * 100 > p.volume[i+int(overnight), j, sell] * cfg.participation
+        r['over_out'] = (q-split) * 100 > p.volume[i+int(overnight), j, sell] * cfg.participation
         if overnight:
             r['sell']=54+sell
             r['mark']=p.close[i,j,p.present[i,j]][-1]
@@ -228,6 +253,13 @@ def matrices(p, book, cfg):
     arrays['exp'] = np.zeros(shape)
     arrays['exp'][d, j] = (book['debit'] / cfg.reserve * book['bars']
                            / p.nbars[d + p.first, j])
+    if 'partial' in book.dtype.names:
+        arrays['partial']=np.zeros(shape,dtype=np.int64)
+        arrays['partial'][d,j]=book['partial']
+        for row in book[book['partial']>0]:
+            i,h=row['day'],row['j']
+            n=p.present[i+p.first,h,row['early']:row['sell']].sum()
+            arrays['exp'][i,h]*=1-(row['partial']/row['q'])*n/row['bars']
     carry=book[book['sell']>=54]
     arrays['active']=arrays['q']>0
     if len(carry):

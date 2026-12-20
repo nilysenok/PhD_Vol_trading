@@ -134,3 +134,15 @@ def test_group_transfer():
     z=np.array([-3,-2,-1,-1.7])
     assert select(z,z<0,lambda j:z>=-2)==(0,1)
     assert select(z,z<0,lambda j:z>-1.7)==(0,None)
+
+
+def test_partial_and_net():
+    from book import execute
+    from rules93 import rules
+    p=fixture()
+    p.close[:120,:,2]=p.close[:120,:,1]
+    p.close[120,0,6]=99
+    r=rules(p)
+    rows=[execute(p,r[k],Scenario())[0] for k in 'ABC']
+    assert rows[1]['partial']==rows[1]['q']//20*10>0
+    assert rows[2]['saved']>0 and rows[2]['partial']==0 and rows[2]['net']==rows[0]['net']
