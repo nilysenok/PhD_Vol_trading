@@ -1,0 +1,52 @@
+"""Missing sales, current decision time, and allocation of a cross-boundary return."""
+import numpy as np
+import pytest
+from series04.test_holds import Scenario,example
+from series04.longbook import order
+from .horizon import setup,trade,GROUPS
+from .verify_horizon import earliest_net
+
+
+def synthetic(choose,delay):
+    p,m=example()
+    y=p.close[:,:,45]
+    n=np.zeros_like(m)
+    m[125,0]=m[130,0]=True
+    r=order(p,y,y,m,224)
+    def run():
+        rules=setup(p,r,np.full(m.shape,43),n,choose)
+        return trade(p,rules,Scenario(delay=delay),GROUPS)
+    return p,n,run
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_known_n_and_absence_through_third_evening_only(delay):
+    from .rules338 import choose
+    p,n,run=synthetic(choose,delay)
+    b=run()
+    assert len(b['X'])==3 and len(b['A'])==2
+    assert b['X'][0]['release']==4 and b['A'][0]['release']==8
+    assert b['A'][0]['sell']==440
+    n[124,0]=True
+    assert run()['A'][0]['nday']==-1
+    n[124,0]=False
+    n[123,0]=True
+    p.close[124,0,1]=99.
+    p.present[124,0,8]=False
+    a=run()
+    assert a['A'][0]['sell']==225 and a['B'][0]['sell']==440 and a['C'][0]['sell']==225
+    n[123,0]=False
+    n[120,0]=True
+    p.close[121,0,1]=np.nan
+    p.present[121,0,1]=False
+    c=run()
+    assert c['B'][0]['sell']==225 and c['C'][0]['sell']==62
+    for k in 'ABCTU':
+        for field in ('q','guard','limit','debit','posted','buy','release'):
+            assert a[k][0][field]==b[k][0][field]==c[k][0][field]
+    assert not c['C'][0]['future_net'][1:].any()
+    row=b['A'][0]
+    assert earliest_net(b['A'],4)==row['net']-sum(row['future_net'][3:])
+    p.open[120,0,43+delay]=105.
+    a=run()['A'][0]
+    assert a['status']=='guard' and a['nday']==-1 and a['release']==8 and not a['future_net'].any()
