@@ -140,3 +140,45 @@ def verify359(p,sig):
             flow_check(p,b[k],b['U'],v[k]['fixed'],cfg)
     p.prove_pairs=verify
     return entries
+
+
+def verify371(p,sig):
+    def end(k,d,a):
+        if not a['effective']:
+            return d
+        if k=='U' or not a['q'] and k!='X':
+            return d+8
+        return d+(4 if k=='X' else int(a['sell'])//54)
+    entries=reconstruct(p,sig,lambda k,i,j,t,r:224 if t>=0 or k=='X' else 440,
+                        end,[(k,'T',0.) for k in 'ABC'],'ABCTUX')
+    def snap(b,cfg):
+        p.weights={}
+        for k,r in b.items():
+            state={}
+            for a in r:
+                d,j=int(a['day']),int(a['j'])
+                prev,streak,just=state.get(j,(-1,0,False))
+                assert (a['last_buy'],a['streak'])==(prev,streak)
+                deeper=prev<0 or sig[k+'shock'][d,j]<sig[k+'shock'][prev,j]
+                reject=k=='A' and just or k=='B' and just and streak==2 or k=='C' and not deeper
+                p.weights[k,d,j]=int(not reject)
+                if reject:
+                    assert a['status']=='filter' and a['release']==d and a['posted']==0
+                state[j]=(d,0 if a['due']==224 else min(2,streak+1),True) if a['q'] else (prev,streak,False)
+    p.snapshot=snap
+    p.check_weight=lambda k,d,j,prior:p.weights[k,d,j]
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            flow_check(p,b[k],b['U'],v[k]['fixed'],cfg)
+            x=b[k]
+            m=x['effective']==0
+            counted=[]
+            for early in (True,False):
+                keys={(a['j'],a['day']) for a in x[m] if bool(a['day']<p.split)==early}
+                totals=[a['net'] for a in b['T'] if a['q'] and (a['j'],a['day']) in keys]
+                counted.append([len(keys),len(totals),sum(totals)/100])
+            assert v[k]['declined']==counted
+    p.prove_pairs=prove
+    return entries

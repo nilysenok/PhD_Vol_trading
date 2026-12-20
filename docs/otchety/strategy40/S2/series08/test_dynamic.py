@@ -76,3 +76,26 @@ def test359_why_cancelled():
     p,r=queue(m.execute,m.release,m.KEYS)
     b,z=dynamic.run(p,'B',r['B'],Scenario(delay=1))
     assert b[2]['q'] and b[2]['buy']==11 and b[2]['release']==4
+
+
+def test371_decline_once_even_after_two_extensions():
+    from . import rules371 as m
+    p,r=queue(m.execute,m.release,m.KEYS)
+    m.install(p,r['X'])
+    x,z=dynamic.run(p,'A',r['A'],Scenario())
+    assert z['accepted'][5,0] and z['accepted'][10,0]
+    assert x[(x['day']==5)&(x['j']==0)][0]['effective']==0
+    assert x[(x['day']==10)&(x['j']==0)][0]['q']
+    c,z=dynamic.run(p,'C',r['C'],Scenario())
+    assert not c[(c['day']==5)&(c['j']==0)][0]['q']
+    p.shock[130,0]=-.11
+    c,z=dynamic.run(p,'C',r['C'],Scenario())
+    assert c[(c['day']==10)&(c['j']==0)][0]['q']
+    v=np.zeros(4,dtype=x.dtype)
+    v['day']=[0,9,18,27]
+    v['q'][:2]=400
+    v['sold_at'][:2]=[440,926]
+    v['sell'][:2]=440
+    m.prepare(p,'B',v[2],Scenario(),v[:2])
+    m.prepare(p,'B',v[3],Scenario(),v[:3])
+    assert not v[2]['effective'] and v[3]['effective'] and v[3]['streak']==2

@@ -63,6 +63,9 @@ def audit(p,name,n,output,folder):
     if n>=369:
         from . import verify_panel
         methods=vars(verify_panel)
+    if n==371:
+        from . import verify_dynamic
+        methods=vars(verify_dynamic)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
