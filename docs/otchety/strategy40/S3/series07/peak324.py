@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
-BASE=HERE.parents[3]/'data/run/strategy40/S3/324/02'
+BASE=HERE.parents[4]/'data/run/strategy40/S3/324/02'
 NAMES=('X','RAW','RES','Q','QRES','QRES-Q')
 
 
