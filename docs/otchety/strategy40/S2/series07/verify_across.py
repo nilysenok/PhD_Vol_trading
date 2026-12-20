@@ -117,3 +117,52 @@ def verify307(p,sig):
     def when(k,i,j,h):
         return int(k in 'ABC'),dict(A=1,B=2,C=8,D=h,T=h,U=46)[k],True
     return verify(p,sig,'ABCDTU',when,dict.fromkeys('ABC','U'))
+
+
+def against_morning(p,sig,when,keys='ABCDTUV'):
+    entry=verify(p,sig,keys,when,dict.fromkeys('ABC','V'))
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        y=b['V'][np.argsort(b['V']['trigger_day']*17+b['V']['j'])]
+        u=b['U'][np.argsort(b['U']['trigger_day']*17+b['U']['j'])]
+        for k in 'ABCV':
+            x=b[k][np.argsort(b[k]['trigger_day']*17+b[k]['j'])]
+            confirm(p,align(p,x),align(p,u),v[k]['evening'],cfg)
+            relative(p,x,u,v[k]['evening'])
+            counts=[0,0,0]
+            dates=[0,0,0]
+            for a,r in zip(x,y):
+                assert a['trigger_day']==r['trigger_day'] and a['j']==r['j']
+                i,z=a['day'],a['trigger_day']
+                for l,t in enumerate((True,a['q'],a['q'] and r['q'])):
+                    if t:
+                        counts[l]+=int(p.days[i].year!=p.days[z].year)
+                        dates[l]+=int((i<p.split)!=(z<p.split))
+            assert v[k]['to_morning']==dict(years=counts,halves_crossed=dates)
+    p.prove_pairs=prove
+    return entry
+
+
+def verify308(p,sig):
+    from series03.verify_orders import up
+    n=up(p)[2]
+    def when(k,i,j,h):
+        if k in 'DT':
+            return 0,h,True
+        if k=='U':
+            return 0,46,True
+        if k=='V':
+            return 1,2,True
+        if k=='C':
+            return 1,2,p.close[i+1,j,1]<p.close[i+1,j,0]
+        prev,now=p.close[i-1:i+1,j,45]
+        ok=np.isfinite(prev+now)
+        if k=='A':
+            return (0,46,ok) if n[i,j] else (1,2,ok)
+        a,b=p.market[i-1:i+1,45,3]
+        if not (ok and np.isfinite(a+b)):
+            return 0,46,False
+        value=Fraction(str(now))/Fraction(str(prev))
+        return (1,2,True) if value<min(1,Fraction(str(b))/Fraction(str(a))) else (0,46,True)
+    return against_morning(p,sig,when)

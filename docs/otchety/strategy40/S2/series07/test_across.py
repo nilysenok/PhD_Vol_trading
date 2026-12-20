@@ -59,3 +59,21 @@ def test_pair_counts_and_buy_slots_are_compared_on_the_original_session():
     assert a['buy']==u['buy'] and align(p,a)['buy']==align(p,u)['buy']+54
     confirm(p,align(p,a),align(p,u),v,Scenario())
     relative(p,a,u,v)
+
+
+def test_night_decision_never_uses_the_future_auction_or_the_next_bar():
+    from .rules308 import decision
+    p,x=example()
+    y=p.close[120,0]
+    y[45]=95.
+    h=np.full(x.shape,37)
+    for z in [99.,110.,np.nan]:
+        p.close[121,0,1]=z
+        t,d,a=decision(p,x,h,x)
+        assert not d['A'][120,0] and t['A'][120,0]==46 and a['A'][120,0]
+        assert d['B'][120,0] and t['B'][120,0]==2 and a['B'][120,0]
+        assert a['C'][120,0]==(z<100.)
+    p.market[120,45,3]=95.
+    assert not decision(p,x,h,x)[1]['B'][120,0]
+    p.market[120,45,3]=np.nan
+    assert not decision(p,x,h,x)[2]['B'][120,0]
