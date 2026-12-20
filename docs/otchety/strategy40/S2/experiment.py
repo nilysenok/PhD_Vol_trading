@@ -37,6 +37,8 @@ def calculate(p, module, dest, number):
         snapshots[key+'weight'] = np.broadcast_to(rule.weight, rule.signal.shape)[p.first:]
         for field in ('reference', 'shock', 'scale', 'signal', 'accept', 'target', 'anchor'):
             snapshots[key + field] = getattr(rule, field)[p.first:]
+    if number == 65:
+        snapshots['expected'] = p.forecast[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
         if number == 62:
@@ -59,6 +61,9 @@ def calculate(p, module, dest, number):
         summary[scenario] = dict(arms=arms, tests=tests)
         if number == 60:
             summary[scenario]['C_A'] = contrast(p, arrays['C'], arrays['A'], cfg, 0, False)
+        if number == 65 and scenario == 'base':
+            summary[scenario]['calendar'] = module.attribution(p,books)
+            summary[scenario]['C_B'] = contrast(p,arrays['C'],arrays['B'],cfg,0,False)
         if number == 58:
             summary[scenario]['B_A'] = contrast(p, arrays['B'], arrays['A'], cfg, 0, False)
             assert all(tests[a]['nominal_diff'] == 0 for a in 'ABC')

@@ -219,3 +219,30 @@ def verify64(p,sig):
                               (z1>z2)&(z2>z3)&(c1>c2)&(c2>c3),d)):
         assert np.array_equal(d[start:],sig[k+'signal'])
         assert np.array_equal((d&cond)[start:],sig[k+'accept'])
+
+
+def verify65(p,sig):
+    from rules65 import read
+    from k12dev import NAMES
+    info=read()
+    forecast=np.zeros_like(p.open[:,:,1])
+    for j,key in enumerate(NAMES):
+        r=info[info.ticker==key].sort_values('record_date')
+        days=r.record_date.to_numpy().astype('datetime64[D]').astype(int)
+        sums=np.r_[0,r.dps_rub.cumsum().to_numpy()]
+        now=p.calendar.values.astype('datetime64[D]').astype(int)
+        forecast[:,j]=sums[np.searchsorted(days,now-343)]-sums[np.searchsorted(days,now-386)]
+    assert np.allclose(forecast[p.first:],sig['expected'],atol=1.e-10)
+    g=p.close[:-1,:,53]
+    c,z=p.close[1:,:,1],p.close[1:,:,2]
+    x=np.log(c/g)
+    s=robust(x)
+    f=forecast[1:]
+    event=(s>0)&(x < -2*s)&np.isfinite(z)&(g>f)
+    d=event & (z*z<g*c)
+    a=d & (f==0)
+    b=d & (c < (g-f)*np.exp(-2*s)) & (z*z < (g-f)*c)
+    confirm=b&((f==0)|(z>c))
+    for k,mask in zip('ABCD',(a,b,confirm,d)):
+        assert np.array_equal(event[p.first-1:],sig[k+'signal'])
+        assert np.array_equal(mask[p.first-1:],sig[k+'accept'])

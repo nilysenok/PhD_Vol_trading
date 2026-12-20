@@ -133,7 +133,7 @@ def panel():
         a = np.full((len(calendar), M, len(GRID)), np.nan)
         a[i, j, k] = x
         arrays[c] = a
-    p = SimpleNamespace(days=days, first=start, split=int((days.year < 2019).sum()),
+    p = SimpleNamespace(calendar=calendar, days=days, first=start, split=int((days.year < 2019).sum()),
                         extra=extra, rf=rf_calendar(days), **arrays)
     for v in (p.open, p.close):
         assert not ((v < p.low) | (v > p.high)).any()

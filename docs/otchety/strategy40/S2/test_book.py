@@ -196,3 +196,12 @@ def test_relative_turnover():
     assert r['B'].accept[120,1] and not r['C'].accept[120,1]
     p.volume[120,0,4:]=1
     assert rules(p)['A'].accept[120,0]
+
+
+def test_season_cutoff():
+    import pandas as pd
+    from rules65 import estimate
+    days = pd.date_range('2016-01-01', periods=400)
+    records = pd.DataFrame(dict(record_date=days[[0,390]], ticker=['AFLT','AFLT'], dps_rub=[2.,99.]))
+    y=estimate(days,records)
+    assert np.all(y[344:387,0]==2) and y.sum()==86

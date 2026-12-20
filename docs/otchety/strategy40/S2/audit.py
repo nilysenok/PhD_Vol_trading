@@ -187,7 +187,7 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
-        if result["number"] in (61,64):
+        if result["number"] in (61,64,65):
             check_signals.subset(books)
         history = {}
         for key,b in books.items():
