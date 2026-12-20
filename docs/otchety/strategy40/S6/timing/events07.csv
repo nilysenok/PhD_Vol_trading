@@ -45,3 +45,6 @@ msk,category,action,id,detail
 2026-12-20T16:13:56+0300,docs,start,S607_headers,schema verification for artificial matrix only
 2026-12-20T16:15:11+0300,independent,elapsed,S607_headers_tests,0.08
 2026-12-20T16:15:11+0300,docs,end,S607_headers,57 invented positive and negative schema tests
+2026-12-20T16:15:17+0300,independent,start,S607_headers01,1096 Parquet metadata and sealed controls with C118 declarations
+2026-12-20T16:15:29+0300,independent,end,S607_headers01,1096 PASS and 490 REF crossings per role in metadata no type edits to crossings
+2026-12-20T16:15:29+0300,independent,elapsed,S607_headers01,0.295
