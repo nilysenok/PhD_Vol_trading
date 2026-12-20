@@ -99,3 +99,20 @@ def verify233(p,sig):
         b[i,j]=max(hourly)<0
         c[i,j]=min(hourly[:2])>0
     return subset(p,sig,raw,(a,b,c))
+
+
+def verify234(p,sig):
+    from check_signals import robust
+    from series02.verify import old_median
+    def extreme(x):
+        s=robust(x)
+        return (s>0)&(x<0)&(x<old_median(x)-1.5*s)
+    y=pd.DataFrame(p.close[:,:,45])
+    o=pd.DataFrame(p.open[:,:,1])
+    path=np.log(y/o).rolling(2).sum()
+    m=np.log(pd.Series(p.market[:,45,3]/p.market[:,1,0])).rolling(2).sum()
+    v=path.sub(m,axis=0).values
+    x=np.log(y/o.shift()).values
+    raw=np.isfinite(v)&extreme(x)
+    c=((o>=y.shift())&(y<y.shift())).values
+    return subset(p,sig,raw,(2*path.values<x,extreme(v),c),np.roll(previous(p),1,0))

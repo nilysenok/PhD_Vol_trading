@@ -182,3 +182,10 @@ def test_first_midday_low_and_initial_gain():
     a,b,c=paths(x)
     assert a.tolist()==[[False,True,False]] and b.tolist()==[[True,False,False]]
     assert c.tolist()==[[False,True,True]]
+
+
+def test_two_regular_sessions_and_one_gap():
+    from .rules234 import split
+    h,g,x=split(np.array([[100.],[81.],[88.]]),np.array([[100.],[90.],[81.]]))
+    assert np.allclose(h[1:]+g[1:],x[1:]) and np.isnan(x[0,0])
+    assert np.isclose(h[1,0],g[1,0]) and g[2,0]==0
