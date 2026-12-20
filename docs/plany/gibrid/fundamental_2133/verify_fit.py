@@ -26,6 +26,10 @@ def weights(y, dates, arm):
 def _penalty(p, arm):
     ridge = np.ones(p)
     ridge[11:45] = 2.
+    if p >= 115:
+        ridge[47:115] = 2.
+    if p >= 166:
+        ridge[115:166] = 2.
     gamma = 0. if arm == 0 else 484.
     rho = np.ones((21, p))
     h = np.arange(1., 22.)
@@ -33,6 +37,8 @@ def _penalty(p, arm):
         rho[:, 7:10] = 1 - 1 / (h[:, None] + np.arange(4., 7.))
     if arm >= 3:
         rho[:, 10] = (1 + 1 / (h + 1)) * np.exp(-.2)
+        if p >= 166:
+            rho[:, 115:166] = rho[:, 10:11]
 
     def apply(beta):
         result = beta * ridge
@@ -56,8 +62,8 @@ def _penalty(p, arm):
 def fit(X, R, W, arm):
     """Minimize the penalized QLIKE criterion and return a 22 by p matrix."""
     X, R, W = (np.asarray(a, dtype=float) for a in (X, R, W))
-    if arm not in range(5) or X.ndim != 2 or X.shape[1] not in (45, 47):
-        raise ValueError("expected arm 0..4 and 45 or 47 regressors")
+    if arm not in range(5) or X.ndim != 2 or X.shape[1] not in (45, 47, 49, 115, 117, 166, 168):
+        raise ValueError("invalid arm or unsupported design width")
     if R.shape != (len(X), 22) or W.shape != R.shape:
         raise ValueError("expected 22 columns of ratios and weights")
     if (W < 0).any() or ((W > 0) & (R <= 0)).any():
@@ -130,10 +136,12 @@ def _known_minimum(p, arm, rng):
             if arm >= 2 and 7 <= j <= 9:
                 a = j - 6
                 ratio_h = (a+h+2) / (a+h+3)
-            if arm >= 3 and j == 10:
+            if arm >= 3 and (j == 10 or (p in (166, 168) and j in range(115, 166))):
                 ratio_h = (h+2) / (h+1) * np.exp(-1/5)
             diff[h-1, h-1:h+1] = [-ratio_h, 1.]
-        matrix = np.diag(observed + (2 if 11 <= j <= 44 else 1))
+        end = {45: 47, 47: 47, 49: 47, 115: 115, 117: 115, 166: 166, 168: 166}[p]
+        personal = (11 <= j <= 44) or (47 <= j < end)
+        matrix = np.diag(observed + (2 if personal else 1))
         if arm:
             matrix += 484 * np.dot(diff.T, diff)
         desired = rng.uniform(-.3, .3, 22)
@@ -167,7 +175,7 @@ def _check():
     _check_weights()
     rng = np.random.default_rng(2133)
     max_coef = max_prediction = 0.
-    for p in (45, 47):
+    for p in (45, 47, 49, 115, 117, 166, 168):
         probes = rng.standard_normal((83, p))
         for arm in range(5):
             r, w, truth = _known_minimum(p, arm, rng)
@@ -177,7 +185,7 @@ def _check():
             max_prediction = max(max_prediction, np.max(np.abs(relative)))
             assert np.all(fit(np.eye(p), 0*r, 0*w, arm) == 0)
     assert max(max_coef, max_prediction) < 1e-10
-    print(f"PASS weights, 10 known optima, 10 empty fits, "
+    print(f"PASS weights, 35 known optima, 35 empty fits, "
           f"max coefficient error {max_coef:.3g}, max relative forecast error {max_prediction:.3g}")
 
 

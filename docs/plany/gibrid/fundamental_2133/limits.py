@@ -53,7 +53,15 @@ def radius(pack):
     return float(np.ceil(np.sqrt(2*max(costs)))+1)
 
 
-def run(write):
+def run(write,stage=0):
+    from . import extend,verify_extend
+    suffix=str(stage) if stage else ""
+    if stage:
+        for name in ("EXTENSION.md","extend.py","verify_extend.py"):
+            bank.ref.frozen(HERE/name)
+        prev=HERE/("capacity"+(str(stage-1) if stage>1 else "")+".csv")
+        bank.ref.frozen(prev)
+        assert pd.read_csv(prev).can.min()==0
     for p in ('DESIGN.md','BOUNDS.md','limits.py','inputs.py','verify_path.py','joint.py',
               'verify_features.py','verify_fit.py','../waves_1634/SEAL.json','../waves_1634/DUE.json'):
         bank.ref.frozen((HERE/p).resolve())
@@ -76,6 +84,10 @@ def run(write):
         rmse,mae=np.minimum(prices[key]['XP'],prices[key]['L_J'])[1:]
         for info in (0,1):
             t=X[:,:,:45+2*info]
+            if stage:
+                t=extend.extend(B,X,stage,info)
+                c,z,_,_=data[k][1]
+                np.testing.assert_allclose(t,verify_extend.extend(c,z,stage,info),rtol=1e-10,atol=1e-12)
             lo,hi=tangent(t[valid],r,w[valid],cap,bench)
             # Clip log interval to observed log r before exp to avoid overflow.
             size=cap*np.linalg.norm(t[valid],axis=1)
@@ -101,10 +113,10 @@ def run(write):
     tab=df[~q].set_index(cols).join(qt.rename('quarters')).reset_index()
     tab['can']=((tab.possible==1)&(tab.width>=9)&(tab.quarters>=np.where(tab.branch=='full',3,9))).astype(int)
     print(tab[cols+['lower','upper','width','quarters','can']].to_string(index=False))
-    screen.save(HERE/'limits.csv',df,write)
-    screen.save(HERE/'capacity.csv',tab,write)
+    screen.save(HERE/f'limits{suffix}.csv',df,write)
+    screen.save(HERE/f'capacity{suffix}.csv',tab,write)
 
 
 if __name__=='__main__':
-    assert __debug__ and sys.argv[1:] in ([],['--write'])
-    run(bool(sys.argv[1:]))
+    assert __debug__ and sys.argv[1] in ('0','1','2','3') and sys.argv[2:] in ([],['--write'])
+    run(bool(sys.argv[2:]),int(sys.argv[1]))

@@ -16,9 +16,11 @@ def weights(y,dates,arm):
 
 def operator(p,arm):
     # Return the diagonal and off-diagonal entries by column of X.
-    assert arm in range(5) and p in (45,47)
+    assert arm in range(5) and p in (45,47,49,115,117,166,168)
     diag=np.ones((22,p))
     diag[:,11:45]=2
+    if p>=115:
+        diag[:,47:(166 if p>=166 else 115)]=2
     gamma=484. if arm else 0.
     gain=np.ones((21,p))
     for h in range(1,22):
@@ -27,6 +29,8 @@ def operator(p,arm):
                 gain[h-1,6+age]=(age+h+2)/(age+h+3)
         if arm>=3:
             gain[h-1,10]=(h+2)/(h+1)*np.exp(-.2)
+    if p>=166:
+        gain[:,115:166]=gain[:,10:11]
     diag[:-1]+=gamma*gain*gain
     diag[1:]+=gamma
     return diag,-gamma*gain
