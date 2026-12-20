@@ -28,3 +28,29 @@ def verify258(p,sig):
                     due[i+3,j]=62
         check(p,sig,k,x,s,due)
     return dict.fromkeys('ABCDT',2)
+
+
+def verify259(p,sig):
+    x,s,e=hits(p)
+    entries={}
+    for k in 'ABCDT':
+        due=np.zeros_like(e,int)
+        slot=np.full_like(due,2)
+        for i,j in zip(*np.where(e)):
+            g=p.close[i,j,0]
+            cut=p.close[i,j,7 if k=='C' else 45]
+            if k=='D' or (k=='C' and cut<g):
+                due[i,j]=224
+                if k=='C':
+                    slot[i,j]=8
+            elif k=='T' or (k=='B' and cut>=g):
+                due[i+2,j]=116
+            elif k in 'AC' and cut>=g:
+                f=p.close[i+2:i+4,j,:2]
+                if f[0,0]>f[0,1]:
+                    due[i+2,j]=116
+                elif f[1,0]>f[1,1]:
+                    due[i+3,j]=62
+        check(p,sig,k,x,s,due)
+        entries[k]=slot[p.first:]
+    return entries

@@ -15,3 +15,18 @@ def test_retry_keeps_end_and_avoids_sale_date(day,expected):
     b[3:5]=True
     assert schedule(a,a,b)[:,0].tolist()==[0,62,0,116,0,0,0,0,0,0]
     assert schedule(a,~a,b)[1,0]==224
+
+
+def test_hour_orders_are_independent_of_future_evening_quotes():
+    from .rules259 import planned
+    first=np.zeros((12,2),bool)
+    first[4]=True
+    later=np.zeros_like(first)
+    later[7]=True
+    hour=first.copy()
+    hour[4,0]=False
+    one=planned(first,first,hour,~hour,later)
+    two=planned(first,~first,hour,~hour,later)
+    assert np.array_equal(one['C'],two['C']) and one['C'][4,0]==224 and one['C'][7,1]==62
+    assert one['A'][7].sum()==124 and not two['A'].any()
+    assert one['B'][6].sum()==232 and two['T'][6].sum()==232
