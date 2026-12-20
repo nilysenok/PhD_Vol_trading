@@ -29,10 +29,10 @@ def signed(path, pin):
     return raw
 
 
-def trace(row, journal):
-    evidence = signed(S2/row['verification'], row['verification_sha256']).decode()
-    signed(S2/row['report'], row['report_sha256'])
-    signed(S2/'PLAN.csv', row['plan_sha256'])
+def trace(row, journal, source_dir=S2):
+    evidence = signed(source_dir/row['verification'], row['verification_sha256']).decode()
+    signed(source_dir/row['report'], row['report_sha256'])
+    signed(source_dir/'PLAN.csv', row['plan_sha256'])
     pair = {}
     for name in ('summary.json','audit.json'):
         end, = [j for j in journal if j['state']=='COMPLETE' and name in j['output']
@@ -99,16 +99,39 @@ def rollup(book, calendar):
                 dd_start_pct=float(from_zero.sum()/scale))
 
 
+def calendar_breakdown(book, ref, exposure):
+    require(len(ref)==len(exposure) and np.isfinite(ref).all() and np.isfinite(exposure).all(),
+            'reference values')
+    net, active = ledger(book,len(ref))
+    own = active.any(axis=1)
+    control = (ref!=0)|(exposure>0)
+    both = control & own
+    return dict(dates=int(both.sum()),net=int(net[both].sum())/100,
+                bi=float(ref[both].sum()),additional=int((own&~control).sum()),
+                outside=int(net[own&~control].sum())/100,bi_only=float(ref[control&~own].sum()),
+                empty=int((~control&~own).sum()))
+
+
+def registry(stop):
+    for folder, first in [(S2,58),(S2/'series02',98)]:
+        if first>stop:
+            break
+        count = min(stop-first+1,40)
+        with (folder/'RESULTS.csv').open() as f:
+            rows = list(csv.DictReader(f))[:count]
+        require(len(rows)==count,'incomplete round')
+        journal = list(map(json.loads, (folder/'journal.jsonl').read_text().splitlines()))
+        for n,row in enumerate(rows,first):
+            require(int(row['round'])==n-first+1 and row['report']==f'REPORT{n}.md'
+                    and row['verification']==f'VERIFY{n}.md', 'plan order')
+            yield n,row,journal,folder
+
+
 def audit(stop, emit):
-    with (S2/'RESULTS.csv').open() as f:
-        rows = list(csv.DictReader(f))[:stop-57]
-    require(len(rows) == stop-57, 'incomplete round')
-    journal = list(map(json.loads, (S2/'journal.jsonl').read_text().splitlines()))
     previous = None
     tests = []
-    for n, row in enumerate(rows,58):
-        require(int(row['round'])==n-57, 'plan order')
-        folder, pins = trace(row,journal)
+    for n, row,journal,source_dir in registry(stop):
+        folder, pins = trace(row,journal,source_dir)
         def read(name):
             return signed(folder/name, pins[name])
         report = json.loads(read('summary.json'))
@@ -127,6 +150,16 @@ def audit(stop, emit):
                 and str(days[-1])=='2021-12-30' and (previous is None or np.array_equal(days,previous)),
                 'shared calendar')
         previous = days
+        if n==98:
+            start,end = [j for j in journal if j['id']=='calendar02a']
+            pin = end['output']['reference.npz']
+            require(start['state']=='START' and end['state']=='COMPLETE' and start['utc']<=end['utc']
+                    and start['code']['PLAN.csv']==row['plan_sha256'],'reference')
+            src = signed(DATA/'calendar02a'/'reference.npz',pin)
+            with np.load(BytesIO(src),allow_pickle=False) as data:
+                require(np.array_equal(days,data['days']),'BI03 calendar')
+                ref, exposure = data['net'],data['exp']
+            emit('REFERENCE',sha256=pin,days=len(days))
         scenarios = report['scenarios']
         base = scenarios['base']
         result = {tag:{} for tag in 'ABC'}
@@ -134,6 +167,13 @@ def audit(stop, emit):
             with np.load(BytesIO(read(scenario+'.npz')), allow_pickle=False) as data:
                 for tag in result:
                     calc = rollup(data[tag],days)
+                    if n>=98 and scenario=='base':
+                        split = calendar_breakdown(data[tag],ref,exposure)
+                        baseline = report['attribution'][tag]
+                        require(report['reference_sha']==pin and set(split)==set(baseline) and
+                                all(abs(value-baseline[k])<1e-6 for k,value in split.items()),
+                                (n,tag,'attribution'))
+                        emit('CALENDAR',key=str(n)+tag,**split)
                     stats = scenarios[scenario]['arms'][tag]
                     require(round(stats['net']*100)==calc['cents'], (n,scenario,tag,'net'))
                     for field in ('positive_pct','annual_pct','drawdown_pct','portfolio_dd_pct'):
@@ -152,7 +192,7 @@ def audit(stop, emit):
 
 if __name__ == '__main__':
     end, target = int(sys.argv[1]), sys.argv[2]
-    require(58<=end<=97 and re.fullmatch('reversal[0-9]{2}_[0-9]{2}.jsonl', target), 'scope')
+    require(58<=end<=137 and re.fullmatch(r'reversal'+str(end)+r'_[0-9]{2}\.jsonl', target), 'scope')
     with (HERE/target).open('x') as out:
         def record(event,**items):
             print(json.dumps(dict(event=event,utc=datetime.now(timezone.utc).isoformat(),**items),

@@ -1,7 +1,17 @@
 import numpy as np
 import pytest
 
-from audit_reversal import rollup
+from audit_reversal import rollup, calendar_breakdown
+
+
+def test_current_and_carried_intersections_count_zero_cash_days():
+    rows = np.array([(1,2,1,100,54,30),(3,3,1,0,1,0)],
+                    dtype=[('day','i4'),('j','i4'),('q','i4'),('net','i8'),
+                           ('sell','i2'),('next_net','i8')])
+    ref = np.array([3.,0.,0.,-5.,0.])
+    use = np.array([0.,0.,.1,.3,0.])
+    assert calendar_breakdown(rows,ref,use)==dict(
+        dates=2,net=.30,bi=-5.,additional=1,outside=.70,bi_only=3.,empty=1)
 
 
 def test_reversal_rollup():
