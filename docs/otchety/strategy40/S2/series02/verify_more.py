@@ -1,0 +1,32 @@
+"""Independent decision reconstruction for the later second series."""
+import numpy as np
+import pandas as pd
+from k12dev import NAMES
+from .verify import gaps,history
+from check_signals import robust
+
+
+def verify119(p,sig):
+    raw=gaps(p)&(p.close[p.first:,:,1]<p.close[p.first:,:,0])
+    x=np.log(p.close[p.first:,:,0]/p.close[p.first-1:-1,:,51])
+    raw&=(np.isfinite(x).sum(1)>=11)[:,None]
+    groups=['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']
+    b=np.zeros_like(raw)
+    t=np.zeros_like(raw)
+    w=np.ones_like(x)
+    for d in np.flatnonzero(raw.any(1)):
+        z=pd.Series(x[d]).dropna()
+        wide=(z<0).mean()>=2/3
+        ids=sorted(np.flatnonzero(raw[d]),key=lambda j:x[d,j])
+        for j in ids:
+            b[d,j]=z[j]<z.drop(j).quantile(.25)
+            if wide:
+                t[d,j]=bool(ids.index(j)%2)
+                for group in groups:
+                    if NAMES[j] in group.split():
+                        w[d,j]=1/sum(NAMES[i] in group.split() for i in ids)
+    for k in 'ABCD':
+        assert np.array_equal(sig[k+'signal'],raw)
+        assert np.array_equal(sig[k+'accept'],b if k=='B' else raw)
+    assert np.array_equal(sig['Aanchor'],t)
+    assert np.array_equal(sig['Cweight'][raw],w[raw])

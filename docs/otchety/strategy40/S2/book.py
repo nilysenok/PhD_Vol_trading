@@ -143,6 +143,8 @@ def execute(p, rule, cfg, ceiling=None):
     slot = buy = rule.entry + cfg.delay
     assert 1 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
+    if rule.exit=='scatter':
+        med=np.where(rule.anchor==1,cap(p,buy+1,cfg.upper),med)
     if rule.budget == 'pool':
         med=np.broadcast_to(np.min(np.where(rule.signal,med,np.inf),axis=1,keepdims=True),med.shape)
     elif rule.budget == 'groups':
@@ -165,7 +167,8 @@ def execute(p, rule, cfg, ceiling=None):
     ledger['sell'] = -1
     for r, day, j in zip(ledger, days, js):
         i = day + p.first
-        buy = slot
+        buy = slot+int(rule.exit=='scatter' and rule.anchor[i,j]==1)
+        r['buy']=buy
         if not rule.accept[i, j]:
             r['status'] = 'filter'
             continue

@@ -236,3 +236,9 @@ def test_deep_extension():
     r=rules(p)
     assert r['C'].signal[120,0]
     assert np.isinf(r['C'].target[120,0]) and np.isfinite(r['T'].target[120,0])
+
+
+def test_gap_priority_ties():
+    from series02.rules119 import schedule
+    g=np.array([[-1,-1,-5,-9,-1.]])
+    assert schedule(g,g!=-9).tolist()==[[True,False,False,False,True]]

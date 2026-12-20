@@ -234,7 +234,7 @@ def judge(out, pairs, number):
             t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
-        if number in (98,99,100,101,105,106,109,112,113,115,116) or (number==110 and left=='A'):
+        if number in (98,99,100,101,105,106,109,112,113,115,116,119) or (number==110 and left=='A'):
             t['checks']['equal']=min(t['equal'])>0
         if number==96:
             t['checks']['capacity']=all(min(out[v]['tests'][left]['halves']+
@@ -281,7 +281,7 @@ def judge(out, pairs, number):
                                            and ar[left]['drawdown_pct']<ar[right]['drawdown_pct'])
         if number == 80:
             t['checks']['equal']=min(t['equal'])>0
-        if number in (73,79):
+        if number in (73,79,119):
             t['checks']['tail'] = m['worst'][0][1] > main['arms']['D']['worst'][0][1]
         if number==116:
             t['checks']['fill']=m['fill_requested']>=.5

@@ -14,7 +14,7 @@ SHARED=['book.py','experiment.py','performance.py','audit.py','check_signals.py'
 
 def sources(n):
     return [f'CARD{n}.md','ANALYSIS.md','runner.py','reference.py','daily.py','verify.py',
-            f'rules{n}.py','test_daily.py',*['../'+x for x in SHARED]]
+            f'rules{n}.py','test_daily.py',*(['verify_more.py'] if n>=119 else []),*['../'+x for x in SHARED]]
 
 
 def breakdown(output,data,p):
@@ -87,7 +87,10 @@ def main(action,n,name,other=None):
                 print(k,t['different'],[a for a,v in t['checks'].items() if not v])
         else:
             from audit import audit
-            from series02 import verify
+            if n>=119:
+                from series02 import verify_more as verify
+            else:
+                from series02 import verify
             audit(name,output,FOLDER,verify)
             check_extra(output,n)
 

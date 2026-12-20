@@ -136,6 +136,8 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
     for row in b:
         d, j = int(row['day']), int(row['j'])
         i, k = d+p.first, entry+cfg.delay
+        if mode=='scatter':
+            k+=int(sig[key+'anchor'][d,j])
         from check_later import route
         if not sig[key+'accept'][d, j]:
             status = 'filter'
@@ -313,6 +315,8 @@ def audit(name, output, folder=HERE, extra=None):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
+        if result['number']==119:
+            check_later.same(books,[('B','D')])
         if result['number']==118:
             for k in 'ABCT':
                 for field in ('day','j','q','debit','buy','o'):
