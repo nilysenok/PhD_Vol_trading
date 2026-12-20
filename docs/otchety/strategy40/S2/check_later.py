@@ -1,0 +1,51 @@
+"""Control calculations for S2, from round 72."""
+from statistics import median
+import numpy as np
+from k12dev import NAMES
+
+
+def verify72(p,sig):
+    names=['LKOH','NVTK','TATN','SBER','VTBR','MOEX']
+    members=[NAMES.index(key) for key in names]
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    market=np.log(p.market[:,2,3]/p.market[:,1,0])
+    rows=[]
+    for i in range(len(x)):
+        selected={'A':[],'B':[],'C':[],'D':[]}
+        if np.isfinite(p.close[i,members,1:3]).all() and np.isfinite(p.market[i,1:3]).all():
+            h=rows[-60:]
+            rows.append(i)
+            if len(h)==60 and h[0]>=i-120 and (market[h]**2).sum()>0:
+                def mad(j):
+                    v=x[h,j]
+                    return median(abs(v-median(v)))*1.4826
+                scales={j:mad(j) for j in members[:3]}
+                if min(scales.values())>0:
+                    j=min(scales,key=lambda k:x[i,k]/scales[k])
+                    if x[i,j]<-2*scales[j]:
+                        selected['D']=[j]
+                        diff=lambda k: np.linalg.norm(x[h,k]-x[h,j])
+                        beta=lambda k: abs(np.dot(x[h,k]-x[h,j],market[h]))
+                        a=min([k for k in members[:3] if k!=j],key=diff)
+                        b=min(members[3:],key=beta)
+                        for key,ids in zip('ABC',([a],[b],members[3:])):
+                            if x[i,j]<np.mean(x[i,ids]):
+                                selected[key]=[j]+ids
+        if i>=p.first:
+            day=i-p.first
+            for key,ids in selected.items():
+                assert set(np.flatnonzero(sig[key+'accept'][day]))==set(ids)
+                assert set(np.flatnonzero(sig[key+'signal'][day]))==set(ids or selected['D'])
+                for n,j in enumerate(ids):
+                    assert (sig[key+'shock'][day,j]<0)==(n==0)
+                    assert sig[key+'weight'][day,j]==(1/3 if n and key=='C' else 1.)
+
+
+def fill72(books,sig):
+    for k in 'ABC':
+        b=books[k]
+        b=b[b['q']>0]
+        assert np.array_equal(b['side'],-np.sign(sig[k+'shock'][b['day'],b['j']]))
+        for r in b[b['side']==1]:
+            match=books['D'][books['D']['day']==r['day']]
+            assert len(match)==1 and r==match[0]

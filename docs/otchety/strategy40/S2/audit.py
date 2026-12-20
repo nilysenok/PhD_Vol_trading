@@ -193,13 +193,16 @@ def audit(name, output):
         verify_signals_58(p, sig)
     else:
         import check_signals
-        getattr(check_signals, 'verify'+str(result['number']))(p, sig)
+        import check_later
+        getattr(check_later if result['number']>=72 else check_signals, 'verify'+str(result['number']))(p, sig)
     groups = result['groups']
     errors, tested, totals = [], {}, {}
     for scenario,cfg in SCENARIOS.items():
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==72:
+            check_later.fill72(books,sig)
         if result['number']==69:
             check_signals.match69(books,sig)
         if result['number'] in (67,68,70):
@@ -256,5 +259,5 @@ def audit(name, output):
 
 
 if __name__ == '__main__':
-    with attempt(sys.argv[2], ['audit.py', 'book.py', 'check_signals.py', 'market.py']) as dest:
+    with attempt(sys.argv[2], ['audit.py', 'book.py', 'check_signals.py', 'market.py', 'check_later.py']) as dest:
         audit(sys.argv[1], dest)

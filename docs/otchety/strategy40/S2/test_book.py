@@ -287,3 +287,17 @@ def test_market_path():
     assert not rules71.rules(p)['B'].accept[120,0]
     p.market[120,3,3]=98
     assert not rules71.rules(p)['A'].accept[120,0]
+
+
+def test_pair_legs():
+    from rules72 import IDS,rules
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.market[:,2,3]=101
+    for j in IDS:
+        p.close[:120,j,2]=p.close[:120,0,1]
+    p.close[120,IDS[0],2]=95
+    r=rules(p)
+    assert r['D'].accept[120,IDS[0]]
+    assert list(np.flatnonzero(r['A'].accept[120]))==sorted(IDS[:2])
+    assert np.isclose(r['C'].weight[120,IDS[3:]].sum(),1)
