@@ -35,3 +35,13 @@ def test_group_and_cross():
     assert exit_slot(p,120,0,rules(p)['A'],4,Scenario())[0]==6
     w=divide(np.ones((1,17),bool))
     assert w[0,0]==1 and w[0,-1]==.5 and w[0,2]==1/3
+
+
+def test_universe():
+    from rules82 import weights
+    l=np.arange(1.,18.)[None,:]
+    e=np.isin(l,[1,15,17])
+    w=weights(e,l,l>1)
+    assert w['A'].sum()==1.5 and w['B'].sum()==1
+    assert w['C'][0,0]==.75 and w['C'][0,-1]==.375
+    assert w['D'][0,0]<.5
