@@ -352,3 +352,12 @@ def verify114(p,sig):
                            (abs(r)<=robust(r))&(abs(a)<=robust(a)),raw]):
         assert np.array_equal(g,sig[k+'signal'])
         assert np.array_equal(g&t[p.first-1:-1],sig[k+'accept'])
+
+
+def verify115(p,sig):
+    raw=gaps(p)
+    g,f=p.close[p.first:,:,0],p.close[p.first:,:,1]
+    ratio=p.close[p.first-1:-1,:,51]/g
+    for k,test in zip('ABCDT',[ratio>((10012*10005)/(9988*9995))**2,(f/g)**2<ratio,f<g,raw,raw]):
+        assert np.array_equal(raw,sig[k+'signal'])
+        assert np.array_equal(raw&test,sig[k+'accept'])

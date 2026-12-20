@@ -187,3 +187,15 @@ def test_gap_prior_state():
     r=rules(p)
     assert r['A'].accept[120,0] and not r['B'].accept[120,0]
     assert not r['C'].accept[120,0]
+
+
+def test_gap_reserve_after_close():
+    from series02.rules115 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(115).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=55
+    r=rules(p)
+    assert r['A'].accept[120,0] and r['B'].accept[120,0] and not r['C'].accept[120,0]
+    p.open[120,0,2]=75
+    assert rules(p)['B'].accept[120,0]

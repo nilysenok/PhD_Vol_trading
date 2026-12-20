@@ -180,6 +180,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(main['shared']['dates'])>=20
         if number in (82,87):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
+        if number==115 and left=='C':
+            t['powered'] &= min(main['extra']['C_B']['different'])>=10
         if number==111 and left=='C':
             t['powered'] &= min(main['extra']['extra']['different'])>=10
         if number==110 and left in 'BC':
@@ -215,6 +217,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==115 and left=='C':
+            t['checks']['initial']=min(main['extra']['C_B']['halves'])>0
         if number==111 and left=='C':
             t['checks']['initial']=min(main['extra']['extra']['halves'])>0
         if number==109 and left in 'BC':
@@ -224,7 +228,7 @@ def judge(out, pairs, number):
             t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
-        if number in (98,99,100,101,105,106,109,112,113) or (number==110 and left=='A'):
+        if number in (98,99,100,101,105,106,109,112,113,115) or (number==110 and left=='A'):
             t['checks']['equal']=min(t['equal'])>0
         if number==96:
             t['checks']['capacity']=all(min(out[v]['tests'][left]['halves']+
