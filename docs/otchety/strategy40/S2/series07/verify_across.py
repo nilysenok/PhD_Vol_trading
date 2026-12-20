@@ -166,3 +166,38 @@ def verify308(p,sig):
         value=Fraction(str(now))/Fraction(str(prev))
         return (1,2,True) if value<min(1,Fraction(str(b))/Fraction(str(a))) else (0,46,True)
     return against_morning(p,sig,when)
+
+
+def verify309(p,sig):
+    def when(k,i,j,h):
+        if k not in 'ABC':
+            return int(k in 'VW'),dict(D=h,T=h,U=46,V=2,W=8)[k],True
+        prev=p.close[i,j,45]
+        morning=i+1
+        g=p.close[morning,j,0]
+        for e in range(2,9):
+            c=p.close[morning,j,e-1]
+            if k=='A' and g>prev>c:
+                return 1,e,True
+            if k=='B' and prev>g and c>=g:
+                return 1,e,True
+            if k=='C' and prev>p.open[morning,j,1]:
+                a,b=p.market[i,45,3],p.market[morning,e-1,3]
+                if p.market[morning,1,0]>a and np.isfinite(c+b):
+                    if Fraction(str(c))/Fraction(str(prev))>=Fraction(str(b))/Fraction(str(a)):
+                        return 1,e,True
+        return 1,8,False
+    entry=against_morning(p,sig,when,'ABCDTUVW')
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            confirm(p,align(p,b[k]),align(p,b['W']),v[k]['last'],cfg)
+            relative(p,b[k],b['W'],v[k]['last'])
+            times=[0]*7
+            for r in b[k]:
+                if r['q']:
+                    times[r['buy']-cfg.delay-2]+=1
+            assert times==v[k]['times']
+    p.prove_pairs=prove
+    return entry

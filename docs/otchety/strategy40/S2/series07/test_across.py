@@ -77,3 +77,23 @@ def test_night_decision_never_uses_the_future_auction_or_the_next_bar():
     assert not decision(p,x,h,x)[1]['B'][120,0]
     p.market[120,45,3]=np.nan
     assert not decision(p,x,h,x)[2]['B'][120,0]
+
+
+def test_first_crossing_uses_only_completed_bars_and_no_auction_index():
+    from .rules309 import choices
+    p,x=example()
+    y=p.close[121,0]
+    p.market[121,0]=np.nan
+    y[:4]=[101.,100.,99.,101.]
+    p.open[121,0,1]=99.
+    p.market[121,1,0]=101.
+    p.market[121,1:4,3]=101.
+    assert choices(p,120,0)==(3,0,4)
+    y[0]=99.
+    assert choices(p,120,0)==(0,2,4)
+    y[1:7]=98.
+    y[7]=99.
+    p.market[121,7,3]=98.
+    assert choices(p,120,0)==(0,8,8)
+    p.market[121,1,0]=100.
+    assert choices(p,120,0)==(0,8,0)
