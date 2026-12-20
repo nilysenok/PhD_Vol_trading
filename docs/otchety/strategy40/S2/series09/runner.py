@@ -32,22 +32,32 @@ def main(action,n,name,other=None):
         from series06.publish import publish
         publish(name,other,sys.stdin.read(),FOLDER,378)
         return
-    assert action in ('run','audit')
+    assert action in ('run','audit') or (n==389 and action in ('speed','replay'))
+    parallel=action in ('speed','replay') or n>=390
     module=import_module(f'series09.rules{n}')
-    with attempt(other if action=='audit' else name,sources(n,module),FOLDER) as output:
+    files=sources(n,module)+(['parallel.py','test_parallel.py','REVIEW387-389.md'] if parallel else [])
+    with attempt(other if action in ('audit','replay') else name,files,FOLDER) as output:
         p=panel()
         index(p)
-        if action=='run':
+        if action in ('run','speed'):
             p.output=output
             p.rights=rights(p)
-            if getattr(module,'VARIABLE',False):
+            if parallel:
+                from .parallel import run
+            elif getattr(module,'VARIABLE',False):
                 from series07.at_open import calculate as run
             else:
                 run=calculate
             run(p,enriched(module),output,n)
         else:
-            from .verify import audit
+            if parallel:
+                from .parallel import audit
+            else:
+                from .verify import audit
             audit(p,name,n,output,FOLDER)
+        if action in ('speed','replay'):
+            from .parallel import compare
+            compare(output,FOLDER,'r389a' if action=='speed' else 'v389a')
 
 
 if __name__=='__main__':

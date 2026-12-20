@@ -20,7 +20,7 @@ def order_totals(v,a,cfg):
                 unposted=status.get('filter',0),debit=debit/100)
 
 
-def audit(p,name,n,output,folder):
+def audit(p,name,n,output,folder,subset=None):
     records=[x for x in map(json.loads,(folder/'journal.jsonl').read_text().splitlines()) if x['id']==name]
     assert [x['state'] for x in records]==['START','COMPLETE']
     loc=TEMP/name
@@ -43,6 +43,8 @@ def audit(p,name,n,output,folder):
         p.payouts[key]=p.payouts.get(key,Fraction(0))+Fraction(str(v.dps_rub))
     totals,errors,checks={},[],{}
     for sc,cfg in SCENARIOS.items():
+        if subset is not None and sc not in subset:
+            continue
         p.scenario=cfg
         report=result['scenarios'][sc]
         with np.load(loc/(sc+'.npz')) as file:
@@ -115,6 +117,8 @@ def audit(p,name,n,output,folder):
                     assert abs(lb/unit-other['lb'])<1.e-10 and pv==other['p']
     record=dict(source=name,summary=sha(loc/'summary.json'),max_error=max(errors),totals=totals,
                 bootstrap=checks,comparisons=len(errors)*4)
+    if subset is not None:
+        return record
     write(output/'audit.json',record)
     print(name,record['comparisons'],max(errors),totals['base'])
 
