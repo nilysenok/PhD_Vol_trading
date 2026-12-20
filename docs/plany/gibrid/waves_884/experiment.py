@@ -132,7 +132,7 @@ def issue(wave,folder,domain,model,other,start):
     locks={}
     scenario={}
     for key,m in schedule().items():
-        x,s,y,v=source.read(key,m,*domain)
+        x,s,y,v=source.read(key,m,domain[0][key],*domain[1:])
         task=m['tag'],m['h']
         hist=history[task]
         if hist:

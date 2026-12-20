@@ -26,7 +26,7 @@ def fake(key,m,*args):
 
 def test():
     with TemporaryDirectory() as dev,patch.object(e.source,'read',fake):
-        p,u,locks=e.issue(1,Path(dev),(),model1,verify1,884)
+        p,u,locks=e.issue(1,Path(dev),({k: {} for k in e.schedule()},),model1,verify1,884)
         assert len(p)==54 and len(u)==6
     logs,names,details=[],[],[]
     for key,packet in p.items():
