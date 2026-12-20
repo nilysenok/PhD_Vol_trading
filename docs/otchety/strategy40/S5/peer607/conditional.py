@@ -37,6 +37,9 @@ def components(r):
             else:
                 assert r[k+suffix]==''
         if w:
+            positive=integer(r[k+'_positive_mass'])
+            assert 0<=positive<=w and (val<=0 or positive>0) and (positive<w or val>0)
+            assert numeric(r[k+'_upper'])>=numeric(r[k]) and numeric(r[k+'_upper'])>=0
             signs.append((val>0)-(val<0))
         else:
             assert r[k+'_upper']=='' and integer(r[k+'_positive_mass'])==0

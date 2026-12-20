@@ -11,8 +11,8 @@ def record(axis,key,w):
             r[s+'_'+k]=r['raw_'+s+'_'+k]=str(w)
     for k in c.KINDS:
         r.update({k:'10000' if w else '',k+'_left':str(w),k+'_right':'0',k+'_sign':'1' if w else '',
-                  k+'_m1':'10000' if w else '',k+'_m2':'0' if w else '',k+'_upper':'',
-                  k+'_positive_mass':'0'})
+                  k+'_m1':'10000' if w else '',k+'_m2':'0' if w else '',k+'_upper':'10000' if w else '',
+                  k+'_positive_mass':str(w)})
     return r
 
 
@@ -29,7 +29,7 @@ def test_mixed():
         assert items['A'][1:] == (False,())
 
 
-@pytest.mark.parametrize('key,field,value',[('B','stable','False'),('C','original','9999.9999'),
+@pytest.mark.parametrize('key,field,value',[('B','stable','False'),('C','original_positive_mass','0'),('F','exact_upper','9999'),('C','original','9999.9999'),
                          ('2019','exact_m2','0'),('2020','stable','False'),('D','right_buys','0'),
                          ('E','cells','0'),('A','original_positive_mass','1'),('F','exact_m1','2')])
 def test_counterfeit(key,field,value):
