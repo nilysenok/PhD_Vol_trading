@@ -70,3 +70,11 @@ msk,category,action,id,detail
 2026-12-20T16:42:26+0300,independent,elapsed,S607_gate_mock,0.34
 2026-12-20T16:42:26+0300,docs,end,S607_admission,89 tests on invented rows and 502 collected without trial
 2026-12-20T16:42:26+0300,wait,start,S607_wait_check,separate approval and S5 window before synthetic CHECK only
+2026-12-20T16:43:28+0300,wait,end,S607_wait_check,S5 confirmed and GO for check and verify
+2026-12-20T16:43:28+0300,calc,start,S607_check01,two artificial C131 pairs only
+2026-12-20T16:46:10+0300,calc,end,S607_check01,PASS 502 and two pairs
+2026-12-20T16:46:10+0300,calc,elapsed,S607_check01,154.83
+2026-12-20T16:46:10+0300,independent,start,S607_verify01,frozen proof and comparison of 104 and 156 ID
+2026-12-20T16:46:47+0300,independent,elapsed,S607_verify01,2.446
+2026-12-20T16:46:47+0300,independent,elapsed,S607_check_ids01,0.030
+2026-12-20T16:46:47+0300,independent,end,S607_verify01,PASS 104 and 156 unique; window released to S5
