@@ -1,0 +1,19 @@
+{
+  "auxiliary": 360,
+  "completed": true,
+  "counter_after": 304553,
+  "counter_before": 304193,
+  "final_admission": false,
+  "main": 0,
+  "max_coef": 1.2434497875801753e-14,
+  "max_metric": 2.3289363282283626e-15,
+  "max_pred": 2.2426505097428162e-14,
+  "max_slope": 1.2156942119645464e-14,
+  "outputs": {
+    "EXPOSURE.jsonl": "6ab58750e8870275cde02a7950d9bebad995ce8772d969e27f4ee10b50eba0b2",
+    "INTENT.json": "1e3a85eee0da3f397773bdc5d62f705599e53fc38c8a863cff03b0019e4259b2",
+    "LOCK.json": "0b56a582d0be4e9f1e3550dce2a3d04203d4b0ec9614525d76ca7b9a3244f0f7",
+    "effect.csv": "07780de8287a97148d76ffccd0e9bbce1267ccb5fb212bdc6e72927de09bca1d"
+  },
+  "panels": 0
+}
