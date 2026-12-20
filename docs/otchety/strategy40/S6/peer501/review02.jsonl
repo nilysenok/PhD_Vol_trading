@@ -1,0 +1,2 @@
+{"calls": 0, "code": "04905abd184308beca7fba5a97cf915698f435a3f9cdb729d285893fb153bdcc", "commit": "2d4f77518dffc1ef32b1a328104c0a27deb2fda4", "event": "START", "public": "d90e3e1b40ce9b1d851a8e21cc98a2d9fc4217dec1ece313462981dca6f55248", "tables": ["composition", "funnel", "known_market", "moves", "opportunity", "rights", "support", "ticker_year", "units"]}
+{"calls": 0, "event": "SUCCESS", "parsed": ["composition", "funnel", "known_market", "moves", "opportunity", "rights", "support", "ticker_year", "units"]}

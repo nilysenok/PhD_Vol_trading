@@ -48,9 +48,30 @@ def get():
     return result
 
 
-def summarize(data):
+def frames(data):
+    import pandas as pd
+    result={}
     for k,(h,groups) in data.items():
-        print(k,h,str(groups[0])[:220] if groups else None)
+        rows=[r for group in groups for r in group]
+        require(len(rows)==h["rows"] and all(len(r)==len(h["columns"]) for r in rows),k)
+        result[k]=pd.DataFrame(rows,columns=h["columns"])
+    return result
+
+
+def summarize(data):
+    tables=frames(data)
+    for k,d in tables.items():
+        print(k,d.book.unique() if "book" in d else "-")
+        if k=="funnel":
+            print(d.pivot(index=["part","reason"],columns="book",values="n").to_string())
+        if k=="opportunity":
+            print(d[(d.book.isin(["B","C","BP","CQ","CM"]))].to_string(index=False))
+        if k=="ticker_year":
+            t=d.groupby("book")[["buy","active"]].sum()
+            t["keys"]=d[d.buy>0].groupby("book").size()
+            print(t)
+        if k=="composition":
+            print(d[["book","combined","alone"]].drop_duplicates().to_string(index=False))
     return dict(parsed=sorted(data))
 
 
