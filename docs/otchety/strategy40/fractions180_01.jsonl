@@ -1,0 +1,14 @@
+{"calls": 0, "code": {"audit_fractions180.py": "dfc443788a184efb7d52510a64684f44133507dfcb30d8523853a18a90baac95", "audit_trend.py": "4466cb39100d89525f6a5dd09815fead0d36c303caa015cd75cde31499a25259"}, "event": "START", "utc": "2026-12-20T06:19:02.379749+00:00"}
+{"calls": 0, "event": "SOURCE", "sha": "980b33f10214d4e822c5d4ce08dd55f4f2a01bbb6d27620e9f3815e5549e2dba", "tag": "A", "utc": "2026-12-20T06:19:02.381814+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 0.0, "event": "VERIFIED", "mode": "main", "partial": 26, "partial_sixths": 78, "sixths": 3996, "tag": "A", "utc": "2026-12-20T06:19:02.387106+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 0.0, "event": "VERIFIED", "mode": "entry", "partial": 26, "partial_sixths": 78, "sixths": 3996, "tag": "A", "utc": "2026-12-20T06:19:02.390740+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 0.0, "event": "VERIFIED", "mode": "exit", "partial": 26, "partial_sixths": 78, "sixths": 3996, "tag": "A", "utc": "2026-12-20T06:19:02.394305+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 0.0, "event": "VERIFIED", "mode": "both", "partial": 26, "partial_sixths": 78, "sixths": 3996, "tag": "A", "utc": "2026-12-20T06:19:02.397843+00:00"}
+{"calls": 0, "event": "SOURCE", "sha": "8af49c68ab903f0cf3eef8d8449318db230883ceb299f3ff4ef10d09d722f4e0", "tag": "B", "utc": "2026-12-20T06:19:02.397939+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 2.168404344971009e-19, "event": "VERIFIED", "mode": "main", "partial": 208, "partial_sixths": 416, "sixths": 4088, "tag": "B", "utc": "2026-12-20T06:19:02.401963+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 2.168404344971009e-19, "event": "VERIFIED", "mode": "entry", "partial": 206, "partial_sixths": 412, "sixths": 4080, "tag": "B", "utc": "2026-12-20T06:19:02.405550+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 2.168404344971009e-19, "event": "VERIFIED", "mode": "exit", "partial": 208, "partial_sixths": 416, "sixths": 4088, "tag": "B", "utc": "2026-12-20T06:19:02.409206+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 2.168404344971009e-19, "event": "VERIFIED", "mode": "both", "partial": 206, "partial_sixths": 412, "sixths": 4080, "tag": "B", "utc": "2026-12-20T06:19:02.412879+00:00"}
+{"calls": 0, "event": "SOURCE", "sha": "0b2026bfb35fab62297ff0a7ee25210679f18c5d31e07a61942dbd8f738cfa35", "tag": "E", "utc": "2026-12-20T06:19:02.412978+00:00"}
+{"calls": 0, "closed": 344, "edge": 12, "entries": 346, "error": 2.168404344971009e-19, "event": "VERIFIED", "mode": "main", "partial": 0, "partial_sixths": 0, "sixths": 3256, "tag": "E", "utc": "2026-12-20T06:19:02.416963+00:00"}
+{"calls": 0, "event": "PASS", "utc": "2026-12-20T06:19:02.417048+00:00"}
