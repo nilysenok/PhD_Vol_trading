@@ -102,6 +102,26 @@ def verify(s):
     for w in f.windows:
         require(len(w.cores)==len(w.dates) and all(0<=x<=47 for x in w.cores) and
                 tuple(sorted(set(w.dates)))==w.dates,'window key')
+    require(len(f.previous)==len(f.prior)==len(f.cores)<=2 and len(f.own)<=2
+            and all(len(set(g))==len(g) and tuple(sorted(g,reverse=True))==g
+                    for g in (f.previous,f.own)) and
+            len(f.windows[0].dates)==len(f.windows[2].dates)<=5 and
+            len(f.windows[1].dates)==len(f.windows[3].dates)<=23,'calendar')
+    require(all((w.prices is not None)==(bool(w.dates) and all(w.cores)) for w in f.windows)
+            and tuple(bool(f.prefix&(1<<i)) for i in range(6))==
+                tuple(x is not None for x in f.closes)
+            and bool(f.prefix&1)==(f.opening[1] is not None)
+            and (f.opening[0] is not None)==(0<=f.first_time<=36000000000)
+            and (f.first_time==36000000000)==(bool(f.prefix&1) and not f.pre)
+            and not (f.missing&BAN and not f.prefix&32),'presence')
+    fails=[len(f.previous)<2,
+           not (f.previous and f.own and f.previous[0]==f.own[0]),
+           not (len(f.previous)==len(f.own)==2 and f.previous[1]==f.own[1]),
+           not f.cores or f.cores[0]<47,len(f.cores)<2 or f.cores[1]<47,
+           not f.prior or not f.prior[0] or f.prior[0].high==f.prior[0].low,
+           not f.windows[0].dates,not f.windows[1].dates,
+           any(0 in w.cores for w in f.windows),f.opening[0] is None,f.prefix!=63]
+    require(sum(1<<j for j,v in enumerate(fails) if v)==f.missing&~BAN,'rejection mask')
     if f.missing&~BAN:
         require(not any((s.flags,s.decisions,f.touches,f.levels,f.old)),'unavailable')
         return
@@ -120,6 +140,11 @@ def verify(s):
         above=[k for k,c in enumerate(f.closes,1) if c>x]
         require(t.above==sum(1<<(i-1) for i in above) and t.j==next(iter(above),0) and
                 t.opened==(b>x)-(b<x) and t.native==(a>x)-(a<x),'levels')
+        runs=[r for r in format(t.above,'06b')[::-1].split('0') if r]
+        require(t.earlier==tuple((c>x)-(c<x) for c in f.pre)
+                and t.first_run==(len(runs[0]) if runs else 0)
+                and t.last_run==(len(runs[-1]) if t.above&32 else 0)
+                and t.repeated==max(0,len(runs)-1),'time above')
         require(t.q==(b<=x and bool(above) and above[0]+1 in above and 6 in above),'confirmation')
     u,W,T,M,WR,TR,MR,J,P=f.levels
     j=f.visit('U').j
@@ -137,3 +162,11 @@ def verify(s):
         require(c not in s.flags or r in s.flags,'nesting')
     require(not (q and 'A2' in s.flags) or 'C2' in s.flags,'conditional nesting')
     require(len(f.windows[3].dates)<2 or 'CR' not in s.flags or 'C2' in s.flags,'month')
+    for i,(v,z) in enumerate(f.old):
+        if v is None:
+            require(z is None,'unavailable prior')
+        else:
+            require(type(z) is bool,'prior status')
+            k=next((j for j,a in enumerate(f.closes) if a>v),6)
+            old=(f.opening[1]<=v and k<=4 and f.closes[k+1]>v and end>v,recovered(v),q and end>v)
+            require(old[i]==z,'prior event')
