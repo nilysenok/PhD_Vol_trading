@@ -388,3 +388,32 @@ def verify172(p,sig):
     for k,a in masks.items():
         check(p,sig,k,x,s,a)
         assert np.all(sig[k+'weight']==1)
+
+
+def verify173(p,sig):
+    z,s,e=up(p)
+    masks={k:np.zeros_like(e) for k in 'ABC'}
+    clear=-1
+    busy=-2
+    for i in range(len(e)):
+        js=np.flatnonzero(e[i])
+        if not len(js):
+            clear=i
+            continue
+        masks['C'][i,js]=len(js)==1 or clear>busy
+        if len(js)>1:
+            busy=i
+        else:
+            j=js[0]
+            x=np.delete(z[i-120:i+1],j,axis=1)
+            w=[max(v)-min(v) if len(v)>=12 else np.nan for v in (r[np.isfinite(r)] for r in x)]
+            past=[a for a in w[:-1] if np.isfinite(a)]
+            masks['A'][i,j]=len(past)>=60 and w[-1]<np.median(past[-60:])
+        h=p.market[i,39,3]
+        masks['B'][i,js]=h<p.market[i-1,45,3] and h<p.market[i,45,3]
+        for j in js:
+            for k in 'ABCD':
+                assert sig[k+'anchor'][i-p.first,j]==(8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e,masks.get(k,e))
+        assert np.all(sig[k+'weight']==1)

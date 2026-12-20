@@ -412,3 +412,8 @@ def test_sector_tie_is_resolved_on_panel_order():
     from series03.rules172 import rank
     h=rank(np.array([-3,-2,-2]),np.array([3,1,2]),np.array([1,2,3]))
     assert [a.tolist() for a in h]==[[0,1],[1,2],[1,2]]
+
+
+def test_isolated_signal_does_not_clear_mass_risk():
+    from series03.rules173 import cooldown
+    assert cooldown([2,1,3,2,0,3]).tolist()==[True,True,False,False,True,True]
