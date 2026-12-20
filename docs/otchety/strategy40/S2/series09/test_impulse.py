@@ -47,3 +47,27 @@ def test395_prior_peers():
     assert choices()=='CT'
     p.close[120,16,2]=np.nan
     assert choices()=='T'
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test396_sector(delay):
+    from .rules396 import calendar,rules,GROUPS
+    p=shock()
+    p.close[120,2,9:]=98.
+    p.open[120,2,10:]=98.
+    p.close[120,[3,11],8:10]=99.
+    def arms():
+        return ''.join(k for k,a in calendar(p).items() if a[120,2]==10)
+    assert arms()=='ABCT'
+    p.close[120,3,9]=98.
+    assert arms()=='T'
+    p.close[120,3,9]=99.
+    p.present[120,11,8]=False
+    assert arms()=='AT'
+    cfg=Scenario(delay=delay)
+    a=mixed(p,rules(p),cfg,GROUPS)
+    assert a['A'][0]['peer']==3 and a['U'][0]['peer']==2
+    assert a['U'][0]['status']=='guard'
+    p.open[120,3,10+delay]=99.
+    b=mixed(p,rules(p),cfg,GROUPS)
+    assert b['U'][0]['q'] and b['T'][0]['net']==a['T'][0]['net']

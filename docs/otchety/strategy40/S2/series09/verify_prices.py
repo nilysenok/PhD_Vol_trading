@@ -392,3 +392,8 @@ def verify394(p,sig):
 def verify395(p,sig):
     from .verify_impulse import verify395
     return verify395(p,sig)
+
+
+def verify396(p,sig):
+    from .verify_impulse import verify396
+    return verify396(p,sig)

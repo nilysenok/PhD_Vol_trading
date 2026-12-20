@@ -117,3 +117,63 @@ def verify395(p,sig):
                 if ok and not clocks[k][i,j]:
                     clocks[k][i,j]=t
     return with_timing(p,validate(p,sig,clocks),'T','ABC')
+
+
+def verify396(p,sig):
+    from .verify_prices import standard
+    from .verify_select import validate,with_timing
+    from k12dev import NAMES
+    from rules81 import SECTORS
+    groups=[[NAMES.index(q) for q in x.split()] for x in SECTORS]
+    peer={j:a for g in groups for j,a in zip(g,g[1:]+g[:1])}
+    clocks={k:np.zeros(p.present.shape[:2],int) for k in 'ABCTU'}
+    for h in range(43,9,-3):
+        for i,j in zip(*np.where(standard(p,h))):
+            if j not in peer:
+                continue
+            g,=[g for g in groups if j in g]
+            a=peer[j]
+            clocks['T'][i,j]=clocks['U'][i,a]=h
+            x=p.close[i]
+            o=p.open[i,:,h-3]
+            ratio=x[j,h-9:h-3]/x[a,h-9:h-3]
+            if np.isfinite(x[a,h-9:h]).all() and min(ratio)<=o[j]/o[a]<=max(ratio) and x[j,h-1]/x[a,h-1]<min(ratio):
+                clocks['A'][i,j]=h
+            rest=[l for l in g if l!=j]
+            if not np.isfinite(x[rest,h-3:h]).all():
+                continue
+            r=[x[l,h-1]/o[l] for l in rest]
+            if all(x[j,h-1]/o[j]<v<1 for v in r):
+                clocks['B'][i,j]=h
+            m=p.market[i,h-1,3]/p.market[i,h-3,0]
+            if sum(r)/len(r)<m and all(x[l,h-2]<=x[l,h-1] for l in rest):
+                clocks['C'][i,j]=h
+    entry=with_timing(p,validate(p,sig,clocks),'T','ABC')
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k,r in b.items():
+            n=np.zeros(2,int)
+            result=np.zeros(2)
+            for x in r:
+                j=x['j']
+                if k=='U':
+                    assert peer[x['peer']]==j
+                else:
+                    assert x['peer']==(-1 if k=='W' else peer[j])
+                if not x['q'] or k not in 'ABC':
+                    continue
+                i=p.first+x['day']
+                h,t=divmod(int(x['sell']),54)
+                start=p.open[i,peer[j],x['buy']]
+                end=p.open[i+h,peer[j],t]
+                if not np.isfinite(start+end):
+                    continue
+                z=int(x['day']>=p.split)
+                n[z]+=1
+                result[z]+=x['net']-x['debit']*(end-start)/start
+            if k in 'ABC':
+                assert np.array_equal(n,v[k]['tracked'])
+                assert np.allclose(result/100,v[k]['sector'],atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entry
