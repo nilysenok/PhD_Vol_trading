@@ -59,7 +59,8 @@ def audit(p,name,n,output,folder):
         for k,b in books.items():
             group,=[g for g in result['groups'] if k in g]
             funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
-            net,exp,active,r,cost,claims=replay(p,sig,b,k,cfg,entry[k],funds)
+            restore=split_replay if isinstance(entry[k],np.ndarray) else replay
+            net,exp,active,r,cost,claims=restore(p,sig,b,k,cfg,entry[k],funds)
             errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
             v=report['extra'][k]
             assert abs(cost-v['interest'])<1.e-6 and claims==round(100*v['claims'])
@@ -345,3 +346,28 @@ def verify229(p,sig):
                 (h1,r1),(h2,r2)=falls[-2:]
                 b[i,j]=h1<v[-1] and h2<v[-1] and r1<r2
     return prior_signals(p,sig,(a,b,c,d))
+
+
+def split_replay(p,sig,b,key,cfg,entries,funds):
+    idx=sig[key+'signal']
+    assert np.array_equal(entries,sig[key+'entry'])
+    assert np.array_equal(np.column_stack(np.where(idx)),np.column_stack([b['day'],b['j']]))
+    assert np.array_equal(b['buy'],entries[idx]+cfg.delay)
+    net=np.zeros_like(idx,dtype=np.int64)
+    exposure=np.zeros_like(idx,dtype=float)
+    active=np.zeros_like(idx)
+    residual=np.full(idx.shape,np.nan)
+    interest=claims=0
+    for slot in np.unique(entries[idx]):
+        section=dict(sig)
+        section[key+'signal']=idx&(entries==slot)
+        rows=b[entries[idx]==slot]
+        n,x,a,r,c,h=replay(p,section,rows,key,cfg,int(slot),funds)
+        assert not (active&a).any()
+        active|=a
+        net+=n
+        exposure+=x
+        residual[a]=r[a]
+        interest+=c
+        claims+=h
+    return net,exposure,active,residual,interest,claims

@@ -52,7 +52,11 @@ def main(action,n,name,other=None):
         index(p)
         if action=='run':
             p.rights=rights(p)
-            calculate(p,enriched(module),output,n)
+            if getattr(module,'VARIABLE',False):
+                from .at_open import calculate as run
+            else:
+                run=calculate
+            run(p,enriched(module),output,n)
         else:
             from .verify import audit
             audit(p,name,n,output,FOLDER)

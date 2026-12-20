@@ -241,3 +241,23 @@ def verify239(p,sig):
     for k,z in zip('ABCDU',(a,b,c,e,e)):
         confirm(p,sig,k,x,s,e,z)
     return dict(A=3,B=3,C=3,D=3,U=2)
+
+
+def verify240(p,sig):
+    x,s,e=hits(p)
+    orders={k:np.full(e.shape,2) for k in 'ABCD'}
+    for i,j in zip(*np.where(e)):
+        c=p.close[i,j,:8]
+        idx=p.market[i,:8,3]
+        valid=range(2,next((u for u in range(2,8) if np.isnan(c[u])),8))
+        orders['A'][i,j]=next((u+1 for u in valid if c[0]<=c[u]<p.close[i-1,j,45]),2)
+        r=c/p.open[i,j,1]-idx/p.market[i,1,0]
+        if r[1]<=0:
+            orders['B'][i,j]=next((u+1 for u in valid if r[u]>0 and np.isfinite(r[1:u]).all()),2)
+        for u in valid:
+            if c[u]<=c[1] and c[u-1]>c[u] and (np.diff(c[1:u])>0).any():
+                orders['C'][i,j]=u+1
+                break
+    for k,m in orders.items():
+        confirm(p,sig,k,x,s,e,e if k=='D' else m>2)
+    return {k:m[p.first:] for k,m in orders.items()}

@@ -252,3 +252,13 @@ def test_equal_wallet_comparison_without_holdings():
     inputs={k:{k+'signal':np.zeros((12,17),bool)} for k in books}
     t=compare(p,books,SCENARIOS['base'],inputs)
     assert t['net']==[0,0] and t['cut']==[0,0]
+
+
+def test_stop_after_first_recovery_or_missing_observation():
+    from .rules240 import decide
+    q=np.array([10.,9.,9.5,10.,9.,8.,12.,8.])
+    assert decide(q,9.,np.full(8,10.),10.,11.)==(4,3,5)
+    q[3]=np.nan
+    assert decide(q,9.,np.full(8,10.),10.,11.)==(0,3,0)
+    q[3]=10.
+    assert decide(q,8.,np.full(8,10.),10.,10.)==(0,0,5)
