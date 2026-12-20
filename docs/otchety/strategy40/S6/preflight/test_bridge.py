@@ -116,3 +116,50 @@ def test_real_start_and_stop(cause):
             session.attempt(ALL[0],fail,None)
         with pytest.raises(ValueError):
             saved(root,'author','cash')
+
+
+def test_decision_fields():
+    from admission import decision, request
+    right = request('author','01','a'*64)
+    def read(raw):
+        return decision(raw,'author','01','a'*64)
+    assert read(json.dumps(right))==right
+    for extra in [dict(calls=8.),dict(role='independent'),dict(proof_sha256='0'*64),
+                  dict(out='../tmp'),dict(extra=True),dict(attempt='02'),dict(cutoff='2021-12-31')]:
+        with pytest.raises(ValueError):
+            read(json.dumps(dict(right,**extra)))
+    with pytest.raises(ValueError):
+        read('{"calls":8,'+json.dumps(right)[1:])
+
+
+def test_denied_before_boot(monkeypatch,tmp_path):
+    import admission
+    monkeypatch.setattr(admission,'COORD',tmp_path)
+    monkeypatch.setattr(admission,'history_inputs',lambda r:pytest.fail('early ETL'))
+    monkeypatch.setattr(admission,'Session',lambda *a:pytest.fail('early BOOT'))
+    with pytest.raises(FileNotFoundError):
+        admission.run('author','01',HERE/'check01.jsonl')
+    assert not list(tmp_path.iterdir())
+
+
+def test_signed_aux_and_edge(tmp_path):
+    from fixture import place
+    from r_inputs import read_prices
+    TEMP.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=TEMP) as root:
+        base = Path(root)/'generated'
+        raw,aux = place(base,'cash')
+        paths = [base/'1734'/k for k in ('inputs.json','selected/manifest.json')]
+        pins = [sha(p.read_bytes()) for p in paths]
+        assert selected(base/'1734',pins)['index_days'].equals(aux['index_days'])
+        for p in paths:
+            p.write_bytes(p.read_bytes()+b' ')
+        with pytest.raises(ValueError,match='SHA'):
+            selected(base/'1734',pins)
+        dest = base/'M10/AFLT.parquet'
+        frame = pd.read_parquet(dest)
+        assert read_prices(dest).vremya.min()>=START
+        frame.iloc[-1,0] = STOP-pd.Timedelta(minutes=1)
+        frame.to_parquet(dest,index=False)
+        with pytest.raises(ValueError,match='overlap'):
+            bars_panel(base/'M10')

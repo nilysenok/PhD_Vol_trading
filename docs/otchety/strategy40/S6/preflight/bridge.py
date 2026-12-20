@@ -9,9 +9,7 @@ import tempfile
 import time
 import traceback
 
-import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
 
 from envelope import TEMP, HERE, ROLES, KRUGI, SYMBOLS, require, sha
 from forecast import journal, GIB
@@ -36,8 +34,10 @@ REF_TABLES = 'positions dni trades rate best5_selected best5_ranking best5_reduc
 def context():
     value = versions()
     paths = [HERE/name for name in ('bridge.py','fixture.py','publication.py','r_inputs.py',
-             'envelope.py','forecast.py','rupture.py','LIMITS.md','LIMITS2.md','crash01.jsonl','limit02.jsonl')]
-    paths += [HERE.parents[1]/'R_INPUTS.md']
+             'envelope.py','forecast.py','rupture.py','admission.py','test_bridge.py','test_guards.py','check.py',
+             'acceptance.py','ENTRY.md','LIMITS.md','LIMITS2.md','crash01.jsonl','limit02.jsonl')]
+    paths += [HERE.parents[1]/'R_1734_01.jsonl', HERE.parents[1]/'R_INPUTS.md',HERE.parents[1]/'S5/s6_load_audit.py',
+              HERE.parents[1]/'S5/S6_LOAD.md']
     paths += [KRUGI/(m+'.py') for m in ['c118_pipeline','c118_independent_pipeline','c118_store',
               'c124_reference','s5_1734_r_independent_inputs','c105_savedrates','c105_inputs','c110_stage']]
     paths += list(contracts())
@@ -130,7 +130,8 @@ def complete(budget,kind,role,emit):
 
 
 def compare_pair(root,kind,refs,pins,descriptors,emit):
-    books = [saved(root/r,r,kind) for r in ROLES]
+    roots = root if isinstance(root,dict) else {r:root/r for r in ROLES}
+    books = [saved(roots[r],r,kind) for r in ROLES]
     for role,book in zip(ROLES,books):
         for views in book.values():
             for view in views.values():
@@ -140,7 +141,7 @@ def compare_pair(root,kind,refs,pins,descriptors,emit):
         result = reference_check(book,refs[role],role,pins[role],descriptors)
         emit('REFERENCE',role=role,**result)
     report = compare_views(*books)
-    analyses = [read_analysis(root/r,kind,r) for r in ROLES]
+    analyses = [read_analysis(roots[r],kind,r) for r in ROLES]
     metrics = compare_analysis(*analyses)
     require(report['tables']==217 and metrics['tables']==15 and metrics['gates']==87,'comparison total')
     emit('MATCH',books=report,analysis=metrics)
@@ -161,6 +162,7 @@ def run(kind,dest):
             emit('FIXTURES',root=str(root))
             base = root/'generated'
             panel,aux = place(base,kind)
+            aux_pins = [sha(checked_bytes(base/'1734'/k)) for k in ('inputs.json','selected/manifest.json')]
             pins,refs = {},{}
             for role in ROLES:
                 emit('SETUP_START',role=role,name=REF)
@@ -173,12 +175,12 @@ def run(kind,dest):
                 target.mkdir()
                 directory_sync(root)
                 b = WaveBudget(target,role,PIN)
-                meta = dict(role=role,kind=kind,synthetic=True,source_pins=pins[role],
+                meta = dict(role=role,kind=kind,synthetic=True,source_pins=pins[role],aux_pins=aux_pins,
                             context_sha=sha(packed(before)),descriptors=_descriptors())
                 sess = Session(b,meta)
                 try:
                     emit('BOOT',role=role,run=sess.uid,boot=sha(checked_bytes(sess.boot)))
-                    views,fx,seal = recover_inputs(base,role,pins[role])
+                    views,fx,seal = recover_inputs(base,role,pins[role],aux_pins)
                     dispatch(sess,views,_descriptors(),seal,dict(inputs=fx),emit)
                 except BaseException as e:
                     sess.aborted(e)

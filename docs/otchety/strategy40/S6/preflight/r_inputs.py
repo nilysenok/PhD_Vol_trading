@@ -128,9 +128,9 @@ def nominal(path, role, pins):
     return steps,prov,seal
 
 
-def selected(root):
-    doc = parse_entry(checked_bytes(root/'inputs.json'))
-    require(doc==parse_entry(checked_bytes(root/'selected/manifest.json')),'1734 manifest')
+def selected(root,pins):
+    doc = parse_entry(signed(root/'inputs.json',pins[0]))
+    require(doc==parse_entry(signed(root/'selected/manifest.json',pins[1])),'1734 manifest')
     refs, proof = doc['selected_refs'],doc['input_proof']
     require(set(doc)=={'selected_refs','input_proof'} and set(refs)==ALL_KEYS and
             set(proof)=={'selected_sha256','market_sha256','inputs'} and
@@ -176,6 +176,7 @@ def bars_panel(folder):
         ts = pd.DatetimeIndex(frame.vremya)
         validate_clock(ts,ticker,lower=START)
         require((np.diff(ts.as_unit('ns').asi8)>=600_000_000_000).all()
+                and ts[-1]+pd.Timedelta(minutes=10)<=STOP
                 and set(ts.year)==set(range(2014,2022)),'M10 overlap or missing year '+ticker)
         require(np.isfinite(frame.iloc[:,1:].to_numpy(float)).all() and (frame.volume>=0).all()
                 and (frame.low>0).all() and (frame.low<=frame[['open','close']].min(axis=1)).all()
@@ -250,12 +251,14 @@ def fingerprints(views):
                    zip(('full_market','standard_market','original_standard_market'),views[:3])})
 
 
-def recover_inputs(base, role, fixture_pins=None):
+def recover_inputs(base, role, fixture_pins=None, aux_pins=None):
     """The public boundary accepts *only* generated trees with explicit generated pins."""
     require(base.resolve(strict=True)==base and TEMP in base.parents and base.name=='generated'
             and fixture_pins is not None and tuple(fixture_pins) not in PINS.values(),'generated only')
     steps, proof, seal = nominal(base/role,role,fixture_pins)
-    views = assemble(bars_panel(base/'M10'),selected(base/'1734'),steps)
+    from c131_generated import _descriptors
+    require(proof['control_descriptors']==_descriptors(),'generated control identity')
+    views = assemble(bars_panel(base/'M10'),selected(base/'1734',aux_pins),steps)
     fx = fingerprints(views)
     require(all(proof[k]==v for k,v in fx.items()),'C118 selected sources mismatch')
     return views, fx, seal
