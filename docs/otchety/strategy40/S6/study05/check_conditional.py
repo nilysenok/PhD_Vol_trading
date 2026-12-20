@@ -1,5 +1,6 @@
 """Audit support, D exposure, exact signs, omissions and multiplicity from issued aggregates."""
 from collections import defaultdict
+from matched_keys import keys
 from decimal import Decimal as D
 from fractions import Fraction as Q
 from aggregate_s605 import PAIRS,BOTH,MATCH,require,one
@@ -7,8 +8,8 @@ from aggregate_s605 import PAIRS,BOTH,MATCH,require,one
 
 def orientation(data,same):
     require(len(data["orientation"])==448 and len(data["matched"])==14,"strata")
-    for item in data["matched"]:
-        key={k:item[k] for k in ("a","b","part")}
+    for item in keys(data):
+        key=dict(a=item["a"],b=item["control"],part=item["part"])
         m=int(item["weight"])
         rows=[r for r in data["orientation"] if all(r[k]==v for k,v in key.items())]
         for j,side in enumerate(("left","right"),1):
@@ -52,6 +53,7 @@ def precision(data):
         n,d,s=(int(r[k]) for k in ("keys","dates","tickers"))
         require(n>=max(d,s) and 0<=s<=17 and d>=0 and ((s*d==0)==(n==0)) and
                 r["status"]==("PASS" if d>=20 and s>=5 else "INSUFFICIENT"),"support")
+    matched=keys(data)
     seen=set()
     for r in items:
         key={k:r[k] for k in ("a","b","part")}
@@ -80,7 +82,7 @@ def precision(data):
             require(r["stable"]==str(len(set(signs))==1) and r["prefix"]==str(signs[0]!=signs[1]) and
                     r["within"]==str(signs[1]!=signs[2]),"sensitivity")
         if r["skip"]=="all":
-            orig=one(data["matched"],**key)
+            orig=one(matched,a=r["a"],control=r["b"],part=r["part"])
             require(r["weight"]==orig["weight"] and (float(r["original"])==float(orig["D"]) if m else orig["D"]==""),"original D")
     years=range(2015,2022)
     tickers={x["t"] for x in data["ticker_year"]}
