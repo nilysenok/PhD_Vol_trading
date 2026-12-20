@@ -60,3 +60,29 @@ def test_price_touch_precludes_the_whole_day_discount(monkeypatch):
     assert selected()=='ACU'
     p.present[120,0,3]=False
     assert selected()=='U'
+
+
+def test_last_completed_recovery_and_future_position(monkeypatch):
+    from . import rules318
+    from .verify_late import check_origins
+    p,x=example()
+    p.split=1
+    prior=np.zeros_like(x)
+    prior[120,0]=True
+    hits={49:x}
+    monkeypatch.setattr(rules318,'fall',lambda p,t,z:hits.get(t,np.zeros_like(x)))
+    p.close[120,0,50]=99.
+    p.close[119,0,50]=99.
+    assert rules318.masks(p)['A'][120,0] and rules318.masks(p)['C'][120,0]
+    hits[43]=prior
+    assert rules318.masks(p)['B'][120,0]
+    hits[46]=prior
+    assert not rules318.masks(p)['B'][120,0]
+    p.open[120,0,51]=99.
+    rows=create(p,dict(A=x,X=x),51)
+    b=mixed(p,rows,Scenario(),[('A','X')])
+    for d,kind in ((0,1),(1,2),(4,0)):
+        b['X']['day']=d
+        z=rules318.origin(p,b['A'],b['X'])
+        assert z['groups'][kind]==[1,0]
+        check_origins(p,b['A'],b['X'],z)

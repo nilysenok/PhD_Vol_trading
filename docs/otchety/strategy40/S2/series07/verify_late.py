@@ -98,3 +98,46 @@ def verify317(p,sig):
         b[i,j]=any(t<yesterday for t in close[:-1]) and p.close[i,j,45]<yesterday<=close[-1]
         c[i,j]=all(z<yesterday for z in p.high[i,j,1:43])
     return bind(p,sig,{46:dict(A=a,B=b,C=c,U=u)})
+
+
+def check_origins(p,x,y,v):
+    live=set()
+    for r in y:
+        if r['q']:
+            t=int(r['day'])*54
+            live.update((r['j'],z) for z in range(t+int(r['buy']),t+int(r['sell'])))
+    groups=np.zeros((3,2),np.int64)
+    money=groups.copy()
+    for r in x:
+        if not r['q']:
+            continue
+        t=int(r['day'])*54
+        a,b=t+int(r['buy']),t+int(r['sell'])
+        first=next((z for z in range(a,b) if (r['j'],z) in live),None)
+        pos=(0 if first is None else 1 if first==a else 2,int(r['day']>=p.split))
+        groups[pos]+=1
+        money[pos]+=r['net']
+    assert np.array_equal(groups,v['groups']) and np.array_equal(money/100,v['amounts'])
+
+
+def verify318(p,sig):
+    early={i:pressure(p,i,i+3) for i in range(7,47,3)}
+    u=pressure(p,49,51)
+    a,b,c=[np.zeros_like(u) for _ in range(3)]
+    for i,j in zip(*np.where(u)):
+        events=[t for t,m in early.items() if m[i,j]]
+        a[i,j]=not events and np.isfinite(p.close[i,j,7:49]).all()
+        if events:
+            t=max(events)
+            level=p.open[i,j,t]
+            if p.close[i,j,50]<level:
+                b[i,j]=any(p.close[i,j,h]>=level for h in range(t+3,49))
+        c[i,j]=i>0 and np.isfinite(p.close[i-1,j,49:51]).all() and p.open[i-1,j,49]>p.close[i-1,j,50]
+    entry=bind(p,sig,{51:dict(A=a,B=b,C=c,U=u)})
+    first=p.prove_pairs
+    def prove(b,v,cfg):
+        first(b,v,cfg)
+        for k in 'ABC':
+            check_origins(p,b[k],b['X'],v[k])
+    p.prove_pairs=prove
+    return entry
