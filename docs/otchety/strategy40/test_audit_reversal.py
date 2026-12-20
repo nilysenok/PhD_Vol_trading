@@ -83,3 +83,50 @@ def test_reentry_must_follow_prior_fill_and_precede_own_exit(buy,sell):
     rows[1]['buy'],rows[1]['sell'] = buy,sell
     with pytest.raises(ValueError,match='overlapping'):
         ledger(rows,3)
+
+
+def multiday():
+    rows = np.zeros(3,dtype=[(k,'i8') for k in 'day j q buy sell net next_net'.split()]
+                    +[('future_net','i8',(10,))])
+    rows['day'] = [0,2,11]
+    rows['j'] = 1
+    rows['q'] = [1,0,1]
+    rows['buy'] = 2
+    rows['sell'] = [540,-1,3]
+    rows['net'] = [12,0,-2]
+    rows['next_net'][0] = 7
+    rows['future_net'][0,[0,2,9]] = [20,-15,2]
+    return rows
+
+
+def test_ten_sessions_and_inactive_rows():
+    days = np.arange('2018-12-29','2019-01-10',dtype='datetime64[D]')
+    for rows in (multiday(),multiday()[::-1]):
+        net,active = ledger(rows,12)
+        assert net[:,1].tolist()==[5,20,0,-15,0,0,0,0,0,0,2,-2]
+        assert active[:,1].all() and active.sum()==12
+        result = rollup(rows,days)
+        assert (result['first'],result['second'],result['cents'])==(25,-15,10)
+        assert (result['carry'],result['nights'],result['reopened'])==(1,10,0)
+        assert result['positive_pct']==pytest.approx(25/17)
+
+
+@pytest.mark.parametrize('bad', ['tail','total','overlap','sale','horizon','missing','idle','slot'])
+def test_multiday_bad_cash_or_interval(bad):
+    rows = multiday()
+    if bad=='tail':
+        rows['sell'][0] = 539
+    elif bad=='total':
+        rows['next_net'][0] -= 1
+    elif bad in ('overlap','sale'):
+        rows['day'][2] = 7 if bad=='overlap' else 10
+    elif bad=='horizon':
+        rows['sell'][0] = 594
+    elif bad=='missing':
+        rows = rows[[s for s in rows.dtype.names if s!='next_net']]
+    elif bad=='idle':
+        rows['future_net'][1,0] = rows['next_net'][1] = 2
+    else:
+        rows['buy'][0] = 54
+    with pytest.raises(ValueError,match='holding'):
+        ledger(rows,12)

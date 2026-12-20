@@ -50,6 +50,33 @@ def trace(row, journal, source_dir=S2):
     return pair['summary.json']
 
 
+def long_holds(book,day,stock,net,active):
+    """Rebuild the settlement calendar from up to ten future marks per entry."""
+    require({'sell','buy','next_net'}<=set(book.dtype.names),'holding schema')
+    marks = book['future_net']
+    require(marks.shape==(len(book),10) and marks.dtype.kind=='i' and marks.dtype.itemsize==8
+            and all(book[k].dtype.kind=='i' for k in ('next_net','buy','sell')),'holding types')
+    filled = book['q']>0
+    require(((0<=book['buy'][filled]) & (book['buy'][filled]<54)
+             & (book['sell'][filled]>book['buy'][filled])).all(),'holding slots')
+    lengths = np.where(filled,book['sell'].astype(np.int64)//54,0)
+    require(((0<=lengths)&(lengths<=10)&(day+lengths<len(net))).all(),'holding horizon')
+    future = np.arange(10)<lengths[:,None]
+    require((marks[~future]==0).all() and np.array_equal(marks.sum(axis=1),book['next_net']),
+            'holding cash')
+    # Count every intervening session, including flat days and the sale date.
+    # A new position in this schema must start strictly after that date.
+    net[day,stock] -= book['next_net']
+    for offset in range(1,11):
+        used = lengths>=offset
+        d,j = day[used]+offset,stock[used]
+        require(not active[d,j].any(),'holding overlap')
+        active[d,j] = True
+        net[d,j] = marks[used,offset-1]
+    require(active.sum()==filled.sum()+lengths.sum() and net.sum()==book['net'].sum(),
+            'holding reconciliation')
+
+
 def ledger(book, size):
     """Split settled trades over marked dates, including zero-return active days."""
     day, stock = book['day'].astype(int), book['j'].astype(int)
@@ -62,7 +89,9 @@ def ledger(book, size):
     active = np.zeros_like(net, dtype=bool)
     net[day,stock] = book['net']
     active[day,stock] = book['q'] > 0
-    if 'sell' in book.dtype.names:
+    if 'future_net' in book.dtype.names:
+        long_holds(book,day,stock,net,active)
+    elif 'sell' in book.dtype.names:
         held = book['sell'] >= 54
         if 'next_net' not in book.dtype.names:
             require(not held.any(), 'missing overnight leg')
@@ -104,10 +133,11 @@ def rollup(book, calendar):
     from_zero = np.maximum(dd, -cumulative.min(axis=0))
     scale = 10_000_000
     years = int((calendar[-1]-calendar[0])/np.timedelta64(1,'D')+1)/365.25
-    carry = int((book['sell']>=54).sum()) if 'sell' in book.dtype.names else 0
-    reopened = carry+int((book['q']>0).sum())-int(active.sum())
+    carry = int(((book['sell']>=54)&(book['q']>0)).sum()) if 'sell' in book.dtype.names else 0
+    nights = int((book['sell'][book['q']>0]//54).sum()) if 'future_net' in book.dtype.names else carry
+    reopened = nights+int((book['q']>0).sum())-int(active.sum())
     require(0<=reopened<=carry,'activity count')
-    return dict(cents=int(daily.sum()), carry=carry, reopened=reopened,
+    return dict(cents=int(daily.sum()), carry=carry, nights=nights, reopened=reopened,
                 first=int(daily[first].sum()), second=int(daily[~first].sum()),
                 no2020=int(daily[yr!=2020].sum()), no_top3=int(np.sort(daily)[:-3].sum()),
                 positive_pct=float(np.mean((net>0).sum(axis=0)/np.maximum(1,count))*100),
@@ -200,6 +230,9 @@ def audit(stop, emit):
             with np.load(BytesIO(read(scenario+'.npz')), allow_pickle=False) as data:
                 for tag in result:
                     calc = rollup(data[tag],days)
+                    if 178<=n<=217:
+                        require('future_net' in data[tag].dtype.names and calc['reopened']==0,
+                                (n,tag,'missing multiday evidence'))
                     if n<166 or (n==166 and tag!='C'):
                         require(not calc['reopened'],(n,tag,'unexpected reentry'))
                     if n>=98 and scenario=='base':

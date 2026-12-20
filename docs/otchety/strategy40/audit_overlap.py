@@ -54,6 +54,7 @@ def fills(book, parts, days):
     occupied = np.zeros_like(active)
     orders = Counter()
     for leg in parts:
+        require(('future_net' in leg.dtype.names)==('future_net' in book.dtype.names),'leg schema')
         for field in ('day','j'):
             require(np.array_equal(leg[field],book[field]),'misaligned legs')
         cash,mask = ledger(leg,days)
@@ -69,6 +70,8 @@ def fills(book, parts, days):
     require(np.array_equal(total,expected) and np.array_equal(occupied,active),'settlement by leg')
     for field in ('q','debit','credit','gross','fee','net','next_net'):
         require(np.array_equal(sum(v[field] for v in parts),book[field]),field)
+    if 'future_net' in book.dtype.names:
+        require(np.array_equal(sum(v['future_net'] for v in parts),book['future_net']),'future_net')
     return orders
 
 
