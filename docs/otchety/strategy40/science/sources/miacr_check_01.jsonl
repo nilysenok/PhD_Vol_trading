@@ -1,0 +1,10 @@
+{"calls": 0, "code": {"MIACR_CHECK.md": "cdec7be8b28240d8feb2a65575d92ef0dbd5a3f56f27c0dab84362684c4ab922", "bank_shape.py": "506dc5cded7fa3c33ef6ecb5c98d6b90229f3204ade2664ce77eb7bacb80ab2b", "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7", "deposit_check.py": "d29844891001dfd8411e4a23e4484d5df17611f976902c7fe1c4690101941fd5", "miacr_check.py": "780c96e39e9e185d6c59e50e7f167b43e1745b3bc2fe1bfa68437b9a8273e97d", "ruonia_check.py": "de46132aef3c665a6024db2fdc3f9f842c4c594d03a42c29c7e95468a4b8d788", "test_miacr_check.py": "d1b418b3d81a703abf343d80cca0c2574cbf34efb28e84469e241037ec361f57"}, "data": "195453c24f91b868334a79b68afe9c8e89b4682f487ba3181ff875980633864d", "event": "START", "receipt": "c3cf5e924c73d02900d33fec34d086fac4c26f16c5409862a35f2dd7722875d0", "return_tests": 0, "ruonia": "665f6f0bfd7ec1c10b5b1b58ec7702667f1058c6b537c5fcece8b6a3ba0451e2", "utc": "2026-12-20T15:17:52.622483+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 16716, "part": "all", "return_tests": 0, "utc": "2026-12-20T15:17:53.025010+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 3952, "part": "2015", "return_tests": 0, "utc": "2026-12-20T15:17:53.126843+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 2964, "part": "2016", "return_tests": 0, "utc": "2026-12-20T15:17:53.214992+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 1976, "part": "2017", "return_tests": 0, "utc": "2026-12-20T15:17:53.255882+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 1976, "part": "2018", "return_tests": 0, "utc": "2026-12-20T15:17:53.295675+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 1976, "part": "2019", "return_tests": 0, "utc": "2026-12-20T15:17:53.339672+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 1928, "part": "2020", "return_tests": 0, "utc": "2026-12-20T15:17:53.377856+00:00"}
+{"calls": 0, "event": "MATCH", "keys": 1944, "part": "2021", "return_tests": 0, "utc": "2026-12-20T15:17:53.416081+00:00"}
+{"calls": 0, "event": "STOP", "kind": "ValueError", "reason": "printed 2018-12-29", "return_tests": 0, "utc": "2026-12-20T15:17:53.462690+00:00"}
