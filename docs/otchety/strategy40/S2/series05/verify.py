@@ -148,3 +148,19 @@ def verify220(p,sig):
         for k,r in zip('BCD',(278 if a else 56,278,62 if a else 56)):
             assert sig[k+'anchor'][i-p.first,j]==r
     return dict(A=2,B=46,C=46,D=46)
+
+
+def verify221(p,sig):
+    x,s,e=morning(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    for i,j in zip(*np.where(e)):
+        g,*v=p.close[i,j,:7]
+        if not np.isfinite(g+sum(v)):
+            e[i,j]=False
+            continue
+        a[i,j]=v[-1]<g
+        b[i,j]=min([g]+v[:-1])>v[-1] and any(t>g for t in v[:-1])
+        c[i,j]=all(abs(t-g)<=g*.0025 for t in v[:3]) and v[-1]<g*.9975
+    for k,w in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,x,s,e,w)
+    return dict.fromkeys('ABCD',7)

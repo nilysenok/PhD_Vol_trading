@@ -56,3 +56,11 @@ def test_evening_choice_cannot_use_tomorrow_f():
             assert b['D']['sell'][0]==(62 if signal else 56)
             assert b['C']['sell'][0]==278
             rules220.payment(b['A'],b['B'],Scenario())
+
+
+def test_hour_trough_strictness_and_small_range():
+    from .rules221 import masks
+    q=np.array([[[100.,100.,100.25,99.75,101.,100.,99.],
+                 [100.,100.,100.,100.,101.,99.,99.]]])
+    a,b,c=masks(q)
+    assert a.all() and b.tolist()==[[True,False]] and c.all()
