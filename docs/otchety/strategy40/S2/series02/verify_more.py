@@ -167,3 +167,44 @@ def verify126(p,sig):
     for k,test in zip('ABCD',[y&(count==1),g&(count==1),count==2,count>0]):
         assert np.array_equal(count>0,sig[k+'signal'])
         assert np.array_equal(test,sig[k+'accept'])
+
+
+def verify127(p,sig):
+    y,g=flags(p)
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(y,sig[k+attr])
+        assert np.array_equal(g,sig[k+'anchor'])
+
+
+def legs127(p,sig,key,b,cfg,funds,legs,oracle):
+    from audit import amount,integer
+    from .legs import audit_sum
+    assert len(legs)==(3 if key in 'BC' else 2)
+    initial=[]
+    for i,leg in enumerate(legs[:2]):
+        mode='rotate' if key=='D' or (key=='B' and i==1) else 'target'
+        h=dict(sig)
+        h[key+'weight']=np.full(funds.shape,.5)
+        initial.append(oracle(p,h,key,leg,cfg,funds-2,(1,10,mode,'past')))
+    for name in ('day','j','buy','q','debit'):
+        assert np.array_equal(legs[0][name],legs[1][name])
+    allowed=np.zeros_like(funds,bool)
+    cash=np.zeros_like(funds)
+    start=5 if key=='B' else 12
+    for v in legs[1]:
+        d,j,n=int(v['day']),int(v['j']),int(v['q'])
+        if n==0:
+            continue
+        a=amount(v['o'],n,cfg.bp)
+        assert 2*(integer(a)+integer(a/2000))<=funds[d,j]
+        if sig[key+'anchor'][d,j] and v['sell']+1<start+cfg.delay:
+            allowed[d,j]=True
+            z=amount(v['x'],n,-cfg.bp)
+            sold=integer(z)-integer(z/2000)
+            cash[d,j]=min(int(funds[d,j])//2,sold) if key=='B' else min(int(funds[d,j]),2*sold)
+    if key in 'BC':
+        h=dict(sig)
+        h[key+'accept']=allowed
+        initial.append(oracle(p,h,key,legs[2],cfg,cash,(start,19,'target','past')))
+    return audit_sum(p,b,cfg,legs,initial)

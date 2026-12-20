@@ -50,7 +50,11 @@ def calculate(p, module, dest, number):
         snapshots['expected'] = p.forecast[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
-        if number in (62,75,95):
+        if hasattr(module,'trade') and any(v.budget=='legs' for v in rules.values()):
+            books,parts=module.trade(p,rules,cfg)
+            np.savez_compressed(dest/(scenario+'_parts.npz'),
+                                **{k+str(i):u for k,row in parts.items() for i,u in enumerate(row)})
+        elif number in (62,75,95):
             books, changed = module.trade(p, rules, cfg)
         elif number in (60,96,99,109,116):
             books, parts = module.trade(p, rules, cfg)
@@ -61,6 +65,7 @@ def calculate(p, module, dest, number):
         arms, arrays = {}, {}
         for key, b in books.items():
             arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
+                                              parts[key] if rules[key].budget=='legs' else
                                               parts if rules[key].budget=='split' else None)
         if number in (62,75,95):
             for k, mask in changed.items():

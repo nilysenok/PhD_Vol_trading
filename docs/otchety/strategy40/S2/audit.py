@@ -34,6 +34,8 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         return
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
+    if mode=='rotate' and anchor:
+        events.append((3,'time'))
     if mode=='defer' and anchor==0:
         events.append((25,'time'))
     if mode=='reopen' and anchor==0:
@@ -370,6 +372,11 @@ def audit(name, output, folder=HERE, extra=None):
                 net,exp,active=check_more.check95(p,key,books,reconciled,report)
             elif result['number'] in (62,75) and key in 'XYZ':
                 net,exp,active = check_signals.verify_random(p,key,b,books,reconciled)
+            elif spec[3]=='legs':
+                with np.load(loc/(scenario+'_parts.npz')) as legs:
+                    parts=[legs[f] for f in sorted(legs) if f.startswith(key)]
+                verify=getattr(extra,'legs'+str(result['number']))
+                net,exp,active=verify(p,sig,key,b,cfg,ceiling,parts,verify_book)
             elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']

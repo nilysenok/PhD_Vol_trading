@@ -64,6 +64,8 @@ def exit_slot(p, i, j, rule, buy, cfg):
         return buy, 'touch', goal
     pressure = 0
     when, reason = rule.end, 'time'
+    if rule.exit=='rotate' and rule.anchor[i,j]:
+        when=3
     if rule.exit=='defer' and not rule.anchor[i,j]:
         when=25
     if rule.exit=='reopen' and not rule.anchor[i,j]:
@@ -138,7 +140,9 @@ FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 
           ('partial','i8'),('pcash','i8'),('pfee','i8'),('saved','i8'),('early','i2')]
 
 
-def execute(p, rule, cfg, ceiling=None):
+def execute(p, rule, cfg, ceiling=None, external=False):
+    if external:
+        assert ceiling is not None and (ceiling<=cfg.reserve).all()
     assert rule.side in (-1,0,1)
     slot = buy = rule.entry + cfg.delay
     assert 1 <= buy < rule.end <= 52
@@ -245,7 +249,8 @@ def execute(p, rule, cfg, ceiling=None):
             fee1 += cents(price(opening, -cfg.bp)*q/1825)
         assert debit + fee1 <= min(wallet[j], cfg.reserve)
         net = side*(credit - debit) - fee1 - fee2
-        wallet[j] += net
+        if not external:
+            wallet[j] += net
         r['status'], r['sell'], r['q'], r['o'], r['x'] = why, sell, q, opening, closing
         r['net'], r['fee'], r['debit'], r['credit'] = net, fee1 + fee2, debit, credit
         r['gross'] = side*cents(D(q) * (D(str(closing)) - D(str(opening))))

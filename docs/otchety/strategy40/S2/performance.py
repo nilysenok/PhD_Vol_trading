@@ -62,8 +62,11 @@ def metrics(p, rule, b, cfg, parts=None):
     a = matrices(p, b, cfg)
     if parts is not None:
         child = [matrices(p, part, cfg) for part in parts]
-        a['exp'] = child[0]['exp'] + child[1]['exp']
-        a['split'] = child[1]['q'] > 0
+        a['exp'] = sum(v['exp'] for v in child)
+        if rule.budget!='legs':
+            a['split'] = child[1]['q'] > 0
+        else:
+            assert (a['exp']<=1.00001).all()
     filled = a['q'] > 0
     count = a['active'].sum(0)
     days = p.days
@@ -182,6 +185,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
         if number==118 and left=='C':
             t['powered'] &= min(main['extra']['different'])>=10
+        if number==127 and left in 'BC':
+            t['powered'] &= min(main['extra'][left]['count'])>=10
         if number==125 and left in 'BC':
             t['powered'] &= min(main['extra'][left]['count'])>=10
         if number==117:
@@ -223,6 +228,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==127 and left in 'BC':
+            t['checks']['added']=min(main['extra'][left]['increment'])>0
         if number==125 and left in 'BC':
             t['checks']['added']=min(main['extra'][left]['repeat'])>0
         if number==126:

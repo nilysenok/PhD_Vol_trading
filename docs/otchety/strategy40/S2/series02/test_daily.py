@@ -319,3 +319,17 @@ def test_unique_union():
     r=rules(p)
     assert r['C'].accept[120,0]
     assert np.array_equal(sum(r[k].accept.astype(int) for k in 'ABC'),r['D'].accept)
+
+
+def test_sell_before_replace():
+    from series02.rules127 import rules,trade
+    from book import Scenario
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(127).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    b,v=trade(p,rules(p),Scenario())
+    assert v['B'][1]['sell'][0]==3 and v['B'][2]['buy'][0]==5
+    assert v['C'][1]['sell'][0]==10 and v['C'][2]['buy'][0]==12
+    assert v['B'][2]['debit'][0]<v['B'][1]['credit'][0]
+    assert b['B']['net'][0]==sum(t['net'][0] for t in v['B'])
