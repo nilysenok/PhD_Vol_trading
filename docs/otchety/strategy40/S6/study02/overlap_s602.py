@@ -1,0 +1,120 @@
+"""Fifty-five pairs of saved S6-02 policies, including common dates and real risk overlap."""
+from itertools import combinations
+from math import fsum
+import numpy as np
+import pandas as pd
+from envelope import require
+from screen_s602 import PAIRS,EXTRA
+from source_s602 import NAMES
+
+FIELDS = 'gn gi b dv fee net xs'.split()
+KEYS = dict(D='i t d',H='i t d h',R='t d',J='i t',T='i t entry',U='i t entry',S='i p',
+            C='i period',L='i j d',P='i j part field',V='a b p kind')
+
+
+def pair_table(role,D,T):
+    if role=='author':
+        from revision_market_author import merge_intervals,overlap,pair_stat
+        by,active,held = {},{},{}
+        for i,book in D.groupby('i'):
+            days = book.sort_values(['d','t']).groupby('d')
+            by[i] = days[FIELDS].agg(fsum)/17.
+            active[i] = days.exp.max().to_numpy()>0
+            held[i] = merge_intervals(T[T.i==i])
+        dates = by[0].index
+        period = dict(R=dates>='',R1=dates<'2019',R2=dates>='2019')
+        L,P = [],[]
+        for i,j in combinations(range(11),2):
+            risk = overlap(held[i],held[j]).intersection(dates)
+            L.extend((i,j,d,1) for d in sorted(risk))
+            extra = dict(common=active[i]&active[j],overlap=dates.isin(risk))
+            for part,mask in period.items():
+                for field in FIELDS+list(extra):
+                    key = field if field in FIELDS else 'net'
+                    selected = mask if field in FIELDS else mask&extra[field]
+                    args = [by[k][key].to_numpy()[selected] for k in (i,j)]
+                    P.append((i,j,part,field,*pair_stat(*args)))
+    else:
+        from revision_market_check_pairs import overlaps,stats
+        dates = sorted(D.d.unique())
+        # The input has eleven policies. The generic overlap emits only pairs with real intervals.
+        occupied = overlaps(T,pd.to_datetime(dates))
+        L = list(occupied.itertuples(index=False,name=None))
+        portfolios = {}
+        for (i,d),f in D.groupby(['i','d']):
+            portfolios[i,d] = {k:fsum(f[k])/17 for k in FIELDS}
+            portfolios[i,d]['active'] = any(f.exp>0)
+        P = []
+        for i,j in combinations(range(11),2):
+            joint = {d for a,b,d,_ in L if a==i and b==j}
+            for part in ('R','R1','R2'):
+                for field in FIELDS+['common','overlap']:
+                    x,y = [],[]
+                    for d in dates:
+                        if part!='R' and (part=='R1')!=(int(d[:4])<=2018):
+                            continue
+                        l,r = portfolios[i,d],portfolios[j,d]
+                        if field=='common' and not (l['active'] and r['active']):
+                            continue
+                        if field=='overlap' and d not in joint:
+                            continue
+                        key = field if field in FIELDS else 'net'
+                        x.append(l[key])
+                        y.append(r[key])
+                    P.append((i,j,part,field,*stats(x,y)))
+    require(len(P)==55*3*9,'pair coverage')
+    return pd.DataFrame(L,columns='i j d overlap'.split()),pd.DataFrame(P,columns='i j part field n cov corr loss'.split())
+
+
+def contrast(role,T,U):
+    kinds = ['same','exit','entry','only_a','only_b']
+    data = T.merge(U,on=['i','t','entry'],validate='one_to_one')
+    data['day'] = data.entry.str[:10] if len(data) else ''
+    require(len(data)==len(T) and not data.duplicated(['i','t','day']).any(),'purchase IDs')
+    totals = []
+    for l_name,r_name in PAIRS+EXTRA:
+        a,b=NAMES.index(l_name),NAMES.index(r_name)
+        if role=='author':
+            sides = [{(r.t,r.day):r for r in data.loc[data.i==k].itertuples()} for k in (a,b)]
+            cells = {key:[] for key in kinds}
+            for key in sorted(set(sides[0])|set(sides[1])):
+                l,r = (v.get(key) for v in sides)
+                label = 'only_b' if l is None else 'only_a' if r is None else 'entry' if l.entry!=r.entry else (
+                    'same' if l.exit==r.exit or pd.isna(l.exit) and pd.isna(r.exit) else 'exit')
+                if label=='same':
+                    require(abs(l.net-r.net)<=2.e-12,'common trades')
+                cells[label].append((l,r))
+            for p in (1,5,10):
+                for label,group in cells.items():
+                    flags = [(bool(x and getattr(x,'top'+str(p))),bool(y and getattr(y,'top'+str(p))))
+                             for x,y in group]
+                    raw = [fsum(v[s].net for v in group if v[s]) for s in range(2)]
+                    net = [fsum(v[s].net for v,f in zip(group,flags) if v[s] and not f[s]) for s in range(2)]
+                    totals.append([a,b,p,label,len(group),*raw,*net,flags.count((True,False)),
+                                   flags.count((False,True)),flags.count((True,True))])
+        else:
+            f = data[data.i==a].merge(data[data.i==b],on=['t','day'],how='outer',suffixes=['_a','_b'])
+            same = (f.exit_a==f.exit_b)|(f.exit_a.isna()&f.exit_b.isna())
+            f['kind'] = np.select([f.i_a.isna(),f.i_b.isna(),f.entry_a!=f.entry_b,~same],
+                                   ['only_b','only_a','entry','exit'],default='same')
+            require((abs(f.loc[f.kind=='same','net_a']-f.loc[f.kind=='same','net_b'])<=2e-12).all(),
+                    'matched amount')
+            for label in kinds:
+                z = f[f.kind==label]
+                for p in (1,5,10):
+                    left,right = [z['top'+str(p)+'_'+s].eq(1) for s in 'ab']
+                    totals.append([a,b,p,label,len(z),fsum(z.net_a.dropna()),fsum(z.net_b.dropna()),
+                                   fsum(z.net_a[~left].dropna()),fsum(z.net_b[~right].dropna()),
+                                   int((left&~right).sum()),int((right&~left).sum()),int((left&right).sum())])
+    return pd.DataFrame(totals,columns='a b p kind n net_a net_b k_a k_b out_a out_b both'.split())
+
+
+def attach(role,values):
+    values['L'],values['P'] = pair_table(role,values['D'],values['T'])
+    values['V'] = contrast(role,values['T'],values['U'])
+    for (a,b,p),f in values['V'].groupby(['a','b','p']):
+        for k,r in zip((a,b),'ab'):
+            s = values['S'].loc[(values['S'].i==k)&(values['S'].p==p)].iloc[0]
+            require(abs(fsum(f['net_'+r])-s.top-s.k)<=2e-12 and abs(fsum(f['k_'+r])-s.k)<=2e-12
+                    and f['out_'+r].sum()+f.both.sum()==s.removed,'concentration identity')
+    return values
