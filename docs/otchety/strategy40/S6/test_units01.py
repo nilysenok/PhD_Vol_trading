@@ -151,3 +151,62 @@ def test_rule_point_and_before_are_directional():
     u.check_payouts(cash,expected)
     assert expected.dps.iat[0] == cash.dps.iat[0]
     assert expected.dps.iat[1] == float(Fraction(.28)/100)
+
+
+@pytest.mark.parametrize("factor",[1,2,8,64,3,7,10,100])
+def test_one_constant_for_full_history(factor):
+    import json
+    from author01 import Bar, filters
+    import peer01
+    _,raw = generated()
+    raw["volume"] *= factor
+    adjusted = adjust_bars(raw,"IRAO")
+    u.check_bars("IRAO",raw,adjusted)
+    one = c110_source.prepare(adjusted,"IRAO")
+    two = c110_independent_source.prepare(adjusted,"IRAO")
+    for data in one,two:
+        assert data["standard"].Vbar20.iat[-1] == 100*factor
+        assert data["days"].Q0.iat[-1] == 1200*factor
+    key = "C118:S6-1"
+    a = c118_sides.evaluate({"IRAO":one},key,0,None)
+    b = c118_independent_source.evening({"IRAO":two},
+        c118_independent_source.crossings({"IRAO":two},"S6",0),key,0)
+    for k in ("crossings","evening","events"):
+        pd.testing.assert_frame_equal(a[k],b[k],check_exact=True)
+    assert a["events"].signal_time.tolist() == [pd.Timestamp("2015-01-22 17:50")]
+    assert a["events"].L_star.tolist() == [110.]
+    assert int(json.loads(a["evening"].stats.iat[-1])["A"]) == 300*factor
+    day = peer01.DAY
+    signal = peer01.Signal(peer01.stamp(day,1070),Fraction(300*factor),110.,110.,112.,10.)
+    for weights,prices,yes in [((1,1,4),(109.,109.,112.),{"B"}),
+                               ((9,1,1),(109.,112.,112.),{"UB"}),
+                               ((1,1,1),(109.,109.,112.),set())]:
+        inputs = list(zip((1070,1080,1090),prices,weights))
+        bars = [Bar(m,p,p,p,p,w*factor) for m,p,w in inputs]
+        check = [peer01.Bar(peer01.stamp(day,m),p,p,p,w*factor) for m,p,w in inputs]
+        a_filters = filters(bars,110.,10.,112.)
+        state, accepted = peer01.filters(signal,check,day)
+        assert a_filters.state == state == "READY"
+        assert a_filters.permits == accepted == yes|{"N"}
+
+
+def test_only_change_in_units_can_alter_vote():
+    _,raw = generated()
+    # With all prices corrected, omit ONLY the post-event volume factor.
+    bars = adjust_bars(raw,"IRAO")
+    bars["volume"] = raw.volume
+    ctx = c110_source.prepare(bars,"IRAO")
+    peer = c110_independent_source.prepare(bars,"IRAO")
+    for data in ctx,peer:
+        assert data["standard"].Vbar20.iat[-1] == 90.1
+        assert data["days"].Q0.iat[-1] == 1200
+        assert data["standard"].A14.iat[-1] == 10
+    key = "C118:S6-1"
+    a = c118_sides.evaluate({"IRAO":ctx},key,0,None)
+    b = c118_independent_source.evening({"IRAO":peer},
+        c118_independent_source.crossings({"IRAO":peer},"S6",0),key,0)
+    for k in ("crossings","evening","events"):
+        pd.testing.assert_frame_equal(a[k],b[k],check_exact=True)
+    assert a["events"].empty and len(a["crossings"]) == 1
+    assert a["crossings"].level.iat[0] == 110. and a["crossings"].weight.iat[0] == 3.
+    assert not a["crossings"].volume_ok.iat[0]
