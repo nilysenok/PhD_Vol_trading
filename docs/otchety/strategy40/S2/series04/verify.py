@@ -40,11 +40,11 @@ def verify178(p,sig):
     return {k:46 for k in 'ABCD'}
 
 
-def exact(row,funds,p,cfg,sig,key,k):
+def exact(row,funds,p,cfg,sig,key,k,size=None):
     d,j=int(row['day']),int(row['j'])
     i=d+p.first
     assert row['buy']==k
-    if not sig[key+'accept'][d,j]:
+    if not sig[key+'accept'][d,j] or size==0:
         assert row['status']=='filter'
         return None
     lot=int(np.gcd.reduce(p.daily[i-20:i,j]))*cfg.multiple
@@ -56,7 +56,8 @@ def exact(row,funds,p,cfg,sig,key,k):
           if np.isfinite(x[t,j,k]) and np.isfinite(p.close[t,j,-1])]
     cap=Fraction(str(median(prev[-20:]))) if len(prev)>=20 else 0
     money=min(Fraction(max(0,funds-2)*20,2001),cap*cfg.participation/100 if cap else 0)
-    money=money*Fraction(str(sig[key+'weight'][d,j]))*cfg.fraction/100
+    weight=sig[key+'weight'][d,j] if size is None else size
+    money=money*Fraction(str(weight))*cfg.fraction/100
     assert row['limit']==integer(money)
     if not lot or not money:
         assert row['status']=='no_budget'
@@ -133,7 +134,11 @@ def replay(p,sig,b,key,cfg,entry,funds):
     interest=claims=0
     for row in b:
         d,j=int(row['day']),int(row['j'])
-        ans=exact(row,int(funds[d,j]),p,cfg,sig,key,entry+cfg.delay)
+        size=None
+        if hasattr(p,'check_weight'):
+            size=p.check_weight(key,d,j,b[b['day']<d])
+            assert row['effective']==size
+        ans=exact(row,int(funds[d,j]),p,cfg,sig,key,entry+cfg.delay,size)
         if ans is None:
             assert all(row[k]==0 for k in ('q','debit','credit','net','next_net','fee'))
             assert not row['future_net'].any() and row['sell']==-1

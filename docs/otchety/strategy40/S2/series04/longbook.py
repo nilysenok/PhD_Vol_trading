@@ -33,7 +33,13 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         return
     lot=int(p.lot[i,j])*cfg.multiple
     row['lot']=lot
-    budget=allowance(wallet,turn[i,j],cfg,weight[i,j])
+    size=weight[i,j]
+    if hasattr(p,'adjust'):
+        size=float(row['effective'])
+        if not size:
+            row['status']='filter'
+            return
+    budget=allowance(wallet,turn[i,j],cfg,size)
     row['limit']=cents(budget)
     if not lot or not budget:
         row['status']='no_budget'
@@ -135,6 +141,10 @@ def trade(p,rules,cfg,groups):
                     wallets[k][j]+=pending.pop((k,j))
             money=min(cfg.reserve,*(a[j] for a in wallets.values()))
             for k,row in jobs:
+                if hasattr(p,'adjust'):
+                    prior=books[k][books[k]['day']<d]
+                    row['effective']=p.adjust(p,k,d,j,prior)
+                    assert 0<=row['effective']<=1
                 if rules[k].accept[d+p.first,j]:
                     assert last[k][j]<d
                 fill(p,row,rules[k],cfg,money,turns[k],weights[k],k)

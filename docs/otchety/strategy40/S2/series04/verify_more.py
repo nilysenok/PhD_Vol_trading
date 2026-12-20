@@ -115,3 +115,36 @@ def verify203(p,sig):
         check(p,sig,k,z,s,e,m)
         assert np.all(sig[k+'weight']==1)
     return {k:46 for k in 'ABCD'}
+
+
+def prior_positions(rows,d):
+    return [r for r in rows if r['day']<d and r['q']>0
+            and 54*(d-int(r['day']))+45<int(r['sell'])]
+
+
+def fixed_week(p,sig):
+    z,s,u=next(weekly(p))
+    e=reserve(p,u,5)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
+    return u,e
+
+
+def verify204(p,sig):
+    from .verify_path import sectors
+    u,e=fixed_week(p,sig)
+    def weight(k,d,j,rows):
+        if k=='A':
+            i=d+p.first
+            names=sorted(np.flatnonzero(e[i]),key=lambda h:u[i-120:i,h].sum())
+            return float(j in names[:2])
+        if k=='D':
+            return 1.
+        old=prior_positions(rows,d)
+        if k=='B':
+            g=next((v for v in sectors() if j in v),[])
+            return .5 if any(r['j'] in g for r in old) else 1.
+        return float(all(e[p.first+r['day']].sum()<3 for r in old))
+    p.check_weight=weight
+    return {k:46 for k in 'ABCD'}

@@ -385,3 +385,14 @@ def test_priority_after_common_block():
     e,_,_,a,b,c=schedules(p,h,w,r)
     assert e.sum()==2 and a.sum()==1 and b.sum()==2 and c.sum()==1
     assert a[120,0] and b[120,1] and c[120,0]
+
+
+def test_history_includes_only_older_positions_still_open_at_decision():
+    from .rules204 import active
+    from book import FIELDS
+    a=np.zeros(4,dtype=FIELDS)
+    a['day']=[1,2,2,6]
+    a['q']=[1,1,1,1]
+    a['sell']=[54*5+45,54*4+46,54*5+8,54*5+8]
+    a['j']=range(4)
+    assert active(a,6)['j'].tolist()==[1,2]
