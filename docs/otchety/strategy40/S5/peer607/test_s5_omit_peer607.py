@@ -1,5 +1,5 @@
 import pytest
-from peer607 import conditional as c
+from peer607 import peer607_conditions as c
 
 TICKERS=tuple(chr(65+n) for n in range(17))
 
