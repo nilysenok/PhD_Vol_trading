@@ -156,3 +156,38 @@ def verify245(p,sig):
     p.expected=expected
     p.exit_fallback=True
     return dict.fromkeys('ABCD',2)
+
+
+def verify246(p,sig):
+    x,s,e=hits(p)
+    quick={k:set() for k in 'ABCD'}
+    for k in 'ABC':
+        due=np.full(e.shape,224)
+        for i,j in zip(*np.where(e)):
+            g,f=p.close[i,j,:2]
+            prev=p.close[i-2,j,45]
+            threshold=sum(map(lambda v:Fraction(str(v)),[g,f,prev,-p.close[i-1,j,45]]))/2
+            for stamp in [7,55,99,109,153,163,207]:
+                h,t=divmod(stamp,54)
+                y=p.close[i+h,j,t]
+                if not np.isfinite(y):
+                    continue
+                reached=(y>=g if k=='A' else y/p.market[i+h,t,3]>=prev/p.market[i-2,45,3]
+                         if k=='B' else Fraction(str(y))>=threshold)
+                if reached:
+                    if h:
+                        due[i,j]=stamp+1
+                    else:
+                        quick[k].add((i,j))
+                    break
+        confirm(p,sig,k,x,s,e,deadline=due[p.first:])
+    confirm(p,sig,'D',x,s,e)
+    p.attempted=lambda k,i,j,o,q,cfg:(i,j) in quick[k]
+    p.quick=8
+    def expected(k,i,j,o,q,pay,cfg,limit):
+        h,t=divmod(limit,54)
+        if limit<224 and not np.isfinite(p.open[i+h,j,t+cfg.delay:53]).any():
+            return 224
+        return limit
+    p.expected=expected
+    return dict.fromkeys('ABCD',2)

@@ -361,3 +361,20 @@ def test_sale_on_recovery_not_dependent_on_opening():
     assert due(p,'C',0,0,0,0,0,None,224)==154
     y[0,0,50]=10.
     assert first(p,'C',0,0,0,0,None) and due(p,'C',0,0,0,0,0,None,224)==224
+
+
+def test_price_market_and_two_drops_before_the_first_sale():
+    from types import SimpleNamespace
+    from .rules246 import level,settle
+    from book import SCENARIOS
+    y=np.ones((7,1,54))
+    y[0,0,45],y[1,0,45]=15.,11.
+    y[2,0,:2]=[12.,10.]
+    y[2,0,7]=12.
+    p=SimpleNamespace(close=y,market=np.full((7,54,4),2.),present=np.zeros_like(y,bool))
+    p.market[2,7,3]=1.
+    assert [level(p,k,2,0,0,7) for k in 'ABC']==[True,True,False]
+    y[2,0,7]=13.
+    assert level(p,'C',2,0,0,7)
+    p.present[3,0,46]=True
+    assert settle(p,'A',2,0,0,0,0,SCENARIOS['late'],100)==224
