@@ -48,3 +48,7 @@ msk,category,action,id,detail
 2026-12-20T16:15:17+0300,independent,start,S607_headers01,1096 Parquet metadata and sealed controls with C118 declarations
 2026-12-20T16:15:29+0300,independent,end,S607_headers01,1096 PASS and 490 REF crossings per role in metadata no type edits to crossings
 2026-12-20T16:15:29+0300,independent,elapsed,S607_headers01,0.295
+2026-12-20T16:15:41+0300,docs,start,S607_forecast_method,prepare upper sample builder and tests with no forecast
+2026-12-20T16:18:36+0300,independent,elapsed,S607_load_tests,0.27
+2026-12-20T16:18:36+0300,docs,end,S607_forecast_method,55 test cases and signature bound before run
+2026-12-20T16:18:36+0300,wait,start,S607_wait_forecast,await separate decision on in-memory serialization
