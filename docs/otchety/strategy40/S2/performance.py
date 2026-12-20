@@ -174,7 +174,7 @@ def judge(out, pairs, number):
             t['powered'] &= all(b['n']>=20 for b in main['balance'][left])
         if number==88 and left in 'BC':
             t['powered'] &= min(main['risk'][left]['halves'])>=20
-        if number in (84,85,114):
+        if number in (84,85,114,124):
             t['powered'] &= all(min(row['count'])>=20 for row in main['matched'][left])
         if number==83:
             t['powered'] &= min(main['shared']['dates'])>=20
@@ -261,7 +261,7 @@ def judge(out, pairs, number):
         if number==88:
             info=main['risk'][left]
             t['checks']['excess']=info['missing']==0 and min(info['signed'])>0
-        if number==114:
+        if number in (114,124):
             t['checks']['matched']=all(row['net']>0 for row in main['matched'][left])
         if number in (84,85):
             t['checks']['matched']=all(min(row['net'],row['gross'])>0 for row in main['matched'][left])

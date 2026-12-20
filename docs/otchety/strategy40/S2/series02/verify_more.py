@@ -116,3 +116,32 @@ def verify123(p,sig):
     for k,t,z in zip('ABCD',h,s):
         for attr in ('signal','accept'):
             assert np.array_equal((ok&(t < -2*z))[p.first-1:-1],sig[k+attr])
+
+
+def verify124(p,sig):
+    raw=history(p)['A']
+    h=pd.DataFrame(p.close[:,:,51],columns=NAMES)
+    x=np.log(h/h.shift())
+    groups=[g.split() for g in ['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']]
+    m=x.copy()
+    for key in NAMES:
+        rest=x.drop(columns=key)
+        m[key]=rest.median(axis=1).where(rest.count(axis=1)>=10)
+    s=robust(m.to_numpy())
+    for k in 'ABCD':
+        event=np.zeros_like(raw)
+        for group in groups:
+            others=[g for g in groups if g!=group]
+            opposing=np.logical_and.reduce([x[g].median(axis=1)>0 for g in others])
+            for key in group:
+                j=NAMES.index(key)
+                t=m[key].to_numpy()
+                sec=x[[v for v in group if v!=key]].mean(axis=1).to_numpy()
+                tests=dict(A=abs(t)<=s[:,j]/2,B=(np.roll(t,1)< -np.roll(s[:,j],1))&(sec<0)&(t>np.roll(t,1)),
+                           C=opposing,D=t < -s[:,j]/2)
+                event[:,j]=raw[:,j]&tests[k]
+        event&=x[sum(groups,[])].notna().all(axis=1).to_numpy()[:,None]
+        event&=np.isfinite(m.to_numpy())&(s>0)
+        event[1:]&=np.isfinite(m.to_numpy()[:-1])&(s[:-1]>0)
+        for attr in ('signal','accept'):
+            assert np.array_equal(event[p.first-1:-1],sig[k+attr])

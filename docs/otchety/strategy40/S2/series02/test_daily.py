@@ -285,3 +285,14 @@ def test_three_sessions():
     j=NAMES.index('SBER')
     y[:,j]=100
     assert (refer(x,y)[3][:,j]!=j).all()
+
+
+def test_other_groups():
+    from series02.rules124 import groups
+    from k12dev import NAMES
+    x=np.ones((1,17))
+    x[0,NAMES.index('SBER')]=-2
+    ok,h=groups(x)
+    assert h[0,NAMES.index('VTBR')] and not h[0,NAMES.index('LKOH')]
+    x[0,NAMES.index('SBER')]=np.nan
+    assert not groups(x)[0][0,0]
