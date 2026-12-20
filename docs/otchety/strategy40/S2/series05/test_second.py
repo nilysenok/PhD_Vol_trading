@@ -114,3 +114,15 @@ def test_gain_from_last_week_and_one_jump():
     a,b,c,d=prior(w)
     assert d[0,0] and not a[0,0] and not b[0,0] and not c[0,0]
     assert a[0,1] and b[0,1] and c[0,1]
+
+
+def test_market_down_permits_relative_laggard_and_one_sector_choice():
+    from .rules227 import prior,SETS
+    w=np.ones((1,17,61))
+    i=np.ones((1,1,61))
+    i[0,0,-1]=.9
+    j,v=SETS[0]
+    w[0,j,-1]=1.01
+    w[0,v,-1]=.96
+    a,b,c,d=prior(w,i)
+    assert a[0,j] and b[0,j] and not a[0,v] and c[0,v] and d[0,j]

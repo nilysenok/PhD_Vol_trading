@@ -263,3 +263,24 @@ def verify226(p,sig):
         for j in np.flatnonzero(valid[i]&(u[i]>0)):
             b[i,j]=sum(p.close[t,j,45]>p.close[t-5,j,45] for t in range(i-1,i-61,-5))>=8
     return prior_signals(p,sig,(a,b,d&(peak<u/2),d))
+
+
+def verify227(p,sig):
+    import pandas as pd
+    from series04.verify_path import sectors
+    y=pd.DataFrame(p.close[:,:,45]).shift()
+    market=pd.Series(p.market[:,45,3]).shift()
+    ok=y.rolling(61).count().values==61
+    ok[market.rolling(61).count().values!=61]=False
+    r=(y/y.shift(60)).values
+    q=(market/market.shift(60)).values
+    a,b,c,d=[np.zeros_like(ok) for _ in range(4)]
+    for i in np.flatnonzero(ok.sum(1)>=13):
+        d[i]=rank(r[i],ok[i])&(r[i]>1)
+        a[i]=ok[i]&(r[i]>max(1,q[i]))
+        c[i]=ok[i]&(r[i]>q[i])&(q[i]<1)
+        for group in sectors():
+            if ok[i,group].all():
+                j=max(sorted(group),key=lambda j:r[i,j])
+                b[i,j]=r[i,j]>1 and r[i,j]>min(r[i,group])
+    return prior_signals(p,sig,(a,b,c,d))
