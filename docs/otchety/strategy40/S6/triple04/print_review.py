@@ -230,8 +230,13 @@ def publish(name, template):
 
 
 if __name__=="__main__":
-    tables,eq = summary(read())
-    for name in sys.argv[1:] or tables:
-        require(name in tables,"name")
+    for name in sys.argv[1:] or ("JOINT06","REVISION06"):
+        require(name in ("JOINT06","REVISION06"),"name")
+        if name=="REVISION06":
+            from own import blocks
+            content,eq = blocks()
+        else:
+            tables,eq = summary(read())
+            content = tables[name]
         raw = (HERE.parent/(name+".md")).read_text()
-        print(name,*verify(raw,tables[name]),"checks",eq.n,"max",eq.error)
+        print(name,*verify(raw,content),"checks",eq.n,"max",eq.error)

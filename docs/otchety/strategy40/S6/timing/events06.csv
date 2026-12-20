@@ -134,3 +134,7 @@ msk,category,action,id,detail
 2026-12-20T15:06:12+0300,docs,end,S6_report,2f59fc3c5 checked 6 of 40
 2026-12-20T15:06:12+0300,docs,start,S6_prep_joint,scope and timing
 2026-12-20T15:07:22+0300,docs,end,S6_prep_joint,time intervals through registration
+2026-12-20T15:10:07+0300,docs,start,S6_joint06,boundaries and review 04 to 06
+2026-12-20T15:13:28+0300,independent,start,S6_joint_inputs,review 22 CSV 3 reports frontier
+2026-12-20T15:13:33+0300,independent,end,S6_joint_inputs,PASS 12002 checks
+2026-12-20T15:20:25+0300,docs,end,S6_joint06,JOINT06 REVISION06 verified from single journal
