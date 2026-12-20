@@ -74,6 +74,32 @@ def verify_tree(root, events, scope, role, identities):
     print(scope, role, len(files), 'files, 232 tables, 8 calls, charged', pub['charged'])
 
 
+def verify_originals(root, records, role):
+    base = root/'generated'/role
+    setup, = [e for e in records if e['event'] == 'SETUP_DONE']
+    first, second = setup['pins']
+    provenance = json.loads(read(base/'provenance.json', first))['provenance']
+    demand(provenance['synthetic'] is True and provenance['role'] == role, 'synthetic scope')
+    runs = lines(read(base/'lifecycle.jsonl', second))
+    success, = [e for e in runs if e['name'] == 'C118:S6-1' and e['status'] == 'SUCCESS']
+    folder = 'id_433131383a53362d31_' + success['attempt_id']
+    demand(re.fullmatch('id_433131383a53362d31_[a-f0-9]{32}', folder)
+           and success['manifest'] == folder+'/manifest.json', 'fixture location')
+    manifest = json.loads(read(base/folder/'manifest.json', success['manifest_sha256']))
+    ref = records[-1]
+    demand(ref['synthetic_originals'] is True and ref['manifest'] == success['manifest_sha256'],
+           'reference source')
+    names = ('positions dni trades rate best5_selected best5_ranking best5_reduced_days orders '
+             'ledger decisions events evening crossings c105_rate_base_nominal c105_rate_adjusted_nominal '
+             'c105_rate_base_calendar c105_rate_adjusted_calendar').split()
+    demand(set(ref['witness']) == set(names), '17 witnesses')
+    for key in names:
+        item = manifest['views']['primary']['artifacts'][key]
+        demand(item['path'] == folder+'/primary/'+key+'.parquet' and
+               item['sha256'] == ref['witness'][key], 'synthetic table '+key)
+        read(base/item['path'], item['sha256'])
+
+
 def check_synthetic(proof):
     data = read(proof)
     events = lines(data)
@@ -82,8 +108,10 @@ def check_synthetic(proof):
     demand(events[0]['scope'] == 'generated', 'scope')
     for name, pin in events[0]['context']['extra'].items():
         read(Path(name), pin)
-    for task, count in zip(events[1:3], (388,17)):
-        demand(task['exit'] == 0 and f'{count} passed' in task['log'], 'synthetic tests')
+    restored = proof.name != 'check01.jsonl'
+    for task, count in zip(events[1:3], (388,26 if restored else 17)):
+        found = re.search(r'\b(\d+) passed', task['log'])
+        demand(task['exit'] == 0 and found and int(found[1]) >= count, 'synthetic tests')
     load = lines(events[3]['log'].encode())
     demand(events[3]['exit'] == 0 and [r['role'] for r in load] == ['author', 'independent'] and
            all(r['rows'] == 110292681 and r['files'] == 232 and r['remaining'] > 0 for r in load), 'load')
@@ -102,6 +130,8 @@ def check_synthetic(proof):
             demand(ref['event'] == 'REFERENCE' and ref['tables'] == 13 and ref['max_abs'] == 0 and
                    ref['orders'] == ref['filled'] == (238 if scope == 'positive' else 0), 'reference')
             verify_tree(root/role, records, scope, role, identities)
+            if restored:
+                verify_originals(root, records, role)
         result = pair[-2]
         demand(result['event'] == 'MATCH' and result['books']['position_arrays'] == 187 and
                result['analysis']['gates'] == 87, 'matrix')
