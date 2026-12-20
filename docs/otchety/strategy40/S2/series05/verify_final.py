@@ -28,3 +28,43 @@ def verify252(p,sig):
     for k,m in zip('ABCDTU',(e,e,c,d,t,u)):
         confirm(p,sig,k,x,s,m)
     return dict.fromkeys('ABCDTU',2)
+
+
+def verify253(p,sig):
+    import pandas as pd
+    from series04.verify_path import sectors
+    x,s,e=hits(p)
+    y=pd.DataFrame(p.close[:,:,45]).shift(2)
+    band=y.rolling(50)
+    hot=((y>band.mean()+band.std())&(band.std()>0)).values
+    weak=(y<=band.mean()).values
+    gain=(y/y.shift(20)).values
+    p.peer={}
+    for k,h in zip('ABC','DTU'):
+        left,right=np.zeros_like(e),np.zeros_like(e)
+        taken=set()
+        for i in np.flatnonzero(e.any(1)):
+            u=p.close[i,:,1]/p.close[i,:,0]
+            j=min(np.flatnonzero(e[i]),key=lambda v:u[v])
+            choices={}
+            for v in range(len(u)):
+                if v==j:
+                    continue
+                if k=='A' and any(v in g and j in g for g in sectors()):
+                    if hot[i,v] and u[v]>=1 and np.isfinite(gain[i,v]):
+                        choices[v]=-gain[i,v]
+                if k=='B' and weak[i,v] and u[v]<1:
+                    choices[v]=abs(u[v]-u[j])
+                if k=='C' and hot[i,v] and u[v]>1:
+                    choices[v]=abs(np.log(u[j])+np.log(u[v]))
+            if not choices:
+                continue
+            v=min(choices,key=choices.get)
+            if (i,j) in taken or (i,v) in taken:
+                continue
+            left[i,j]=right[i,v]=True
+            p.peer[k,i,j],p.peer[h,i,v]=v,j
+            taken.update((d,a) for d in range(i,i+5) for a in (v,j))
+        confirm(p,sig,k,x,s,left)
+        confirm(p,sig,h,x,s,right)
+    return dict.fromkeys('ABCDTU',2)

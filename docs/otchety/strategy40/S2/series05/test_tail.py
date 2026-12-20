@@ -91,3 +91,16 @@ def test_calendar_short_week_does_not_reopen_on_sale_day():
     p,e=example()
     e[124,0]=e[125,0]=True
     assert np.flatnonzero(block(p,e,4)[:,0]).tolist()==[120,125]
+
+
+def test_substitute_previous_strength_does_not_count_self():
+    from .rules253 import choose,SETS
+    j,v=SETS[0]
+    r=np.full(17,.99)
+    r[v]=1.01
+    hot=np.ones(17,bool)
+    weak=np.zeros_like(hot)
+    gain=np.ones_like(r)
+    assert choose('A',j,r,hot,weak,gain)==v and choose('C',j,r,hot,weak,gain)==v
+    weak[j]=True
+    assert choose('B',j,r,hot,weak,gain) is None
