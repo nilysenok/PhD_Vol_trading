@@ -153,3 +153,54 @@ def verify362(p,sig):
             return 0,0
         return 224,(q//(lot*2))*lot
     return verify(p,sig,choose,True)
+
+
+def verify363(p,sig):
+    def days(t,j):
+        if not np.isfinite(p.close[t,j,45]):
+            return np.nan
+        x=p.low[t,j,:46]*p.volume[t,j,:46]
+        return x[np.isfinite(x)].sum()
+    def choose(k,i,j,o,q,lot,cfg):
+        part=(q//lot//2)*lot
+        if k=='T':
+            return 224,part
+        for t in range(i+4,i+8):
+            if k=='C':
+                e=p.close[t,j,45]
+                if not (o<e and e>=sig[k+'reference'][i-p.first,j]):
+                    continue
+                prev=[days(v,j) for v in range(t-40,t)]
+                prior=[v for v in prev if np.isfinite(v)][-20:]
+                if len(prior)==20 and days(t,j)>np.median(prior):
+                    return 54*(t-i)+46+cfg.delay,part
+            elif t>i+4:
+                def close(h):
+                    x=p.close[t-1,h]
+                    ok=x[np.isfinite(x)]
+                    return ok[-1] if ok.size else np.nan
+                if k=='A' and close(j)>p.open[t,j,0]:
+                    return 54*(t-i)+2+cfg.delay,part
+                if k=='B' and close(j)>p.close[t,j,0]:
+                    other=[close(h)-p.close[t,h,0] for h in range(17) if h!=j]
+                    if np.isfinite(other).all() and sum(v>0 for v in other)>=9:
+                        return 54*(t-i)+2+cfg.delay,part
+        return 0,0
+    entries=verify(p,sig,choose,False)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            result=np.zeros((2,4),np.int64)
+            for x,t in zip(b[k],b['T']):
+                if not x['trim_q']:
+                    continue
+                d,j=int(x['day']),x['j']
+                i=p.first+d+int(x['trim_sell'])//54
+                quote={'A':p.open[i,j,0],'B':p.close[i,j,0],'C':p.close[i,j,45]}[k]
+                gross=integer(amount(quote,int(x['q']),0))
+                net=gross-int(x['debit'])-int(x['fee_buy'])
+                result[int(d>=p.split)]+=[net,int(x['net'])-net,int(x['net'])-t['net'],t['net']]
+            assert np.array_equal(v[k]['event'],result/100)
+    p.prove_pairs=prove
+    return entries

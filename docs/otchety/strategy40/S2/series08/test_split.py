@@ -45,3 +45,35 @@ def test362_quantity_and_sale_dates(delay):
     assert small['q']==4000 and not small['trim_target']
     n[123,0]=True
     assert run()['A'][0]['sell']==268
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test363_only_after_extension(delay):
+    from .rules363 import choice,prepare
+    p,n,run=sample(Scenario(delay=delay),choice,False)
+    p.open[124:127,0,0]=99.
+    p.close[125,:9,0]=99.
+    p.close[126,:10,0]=99.
+    p.close[124,0,45]=101.
+    p.volume[124,0,45]*=2
+    prepare(p)
+    x=run()
+    assert x['A'][0]['trim_sell']==272+delay and x['B'][0]['trim_sell']==326+delay
+    assert x['C'][0]['trim_sell']==262+delay
+    p.open[125,0,0]=np.nan
+    p.close[126,16,0]=np.nan
+    p.close[124,0,45]=100.
+    prepare(p)
+    b=run()
+    assert b['A'][0]['trim_sell']==326+delay and not b['B'][0]['trim_sell'] and not b['C'][0]['trim_sell']
+    p.open[125,0,0]=98.
+    p.present[125,0,2:53]=False
+    p.open[126:,0,0]=90.
+    p.open[128,0,8]=88.
+    z=run()
+    assert z['A'][0]['trim_miss'] and not z['A'][0]['trim_sell'] and z['A'][0]['sell']==440
+    n[123,0]=True
+    assert run()['A'][0]['sell']==224
+    n[:]=False
+    p.lot[120,0]=4000
+    assert not run()['A'][0]['trim_due']
