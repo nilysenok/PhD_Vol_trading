@@ -97,3 +97,47 @@ def split_missed(p,r,x,slot,horizon,t):
         pair[1]+=int(a['net'])
     for k,pairs in counts.items():
         assert t[k]==[[n,c/100] for n,c in pairs]
+
+
+def verify355(p,sig):
+    from series05.verify_loss import hits
+    from series06.verify_pause import original_group
+    x,s,e=hits(p)
+    prior=original_group(p,e)
+    def lag(z):
+        v=np.roll(z,1,0)
+        v[0]=np.nan
+        return v
+    src=e,lag(p.close[:,:,45]),lag(x),lag(s)
+    entries=extension(p,sig,src,2,4,8,None,'ABCTUVX')
+    old=p.prove_pairs
+    strikes=[pressure(p,h-3,h) for h in range(10,44,3)]
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        assert i>=p.first+1 and entries[k][i-p.first,j]+cfg.delay<7
+        if k=='C':
+            ref=p.close[i-2,j,45]
+            for t in range(i+4,i+8):
+                if ref<=p.close[t,j,45]:
+                    return (t-i)*54+46
+            return 440
+        if k=='B':
+            for t in range(i,i+4):
+                if not np.all(np.isfinite(p.close[t,j,7:43])) or any(v[t,j] for v in strikes):
+                    return 224
+            return 440
+        extend=k=='U' or k=='V' and prior[i,j] or k=='A' and p.close[i+4,j,0]>p.close[i+4,j,1]
+        return 440 if extend else 224
+    p.expected=expected
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['V']
+        original=y['sell']>b['T']['sell']
+        assert np.array_equal(original,prior[p.first+y['day'],y['j']]&(y['q']>0))
+        compare(p,y,b['T'],v['V'])
+        split_missed(p,y,b['X'],2,8,v['V']['omitted_at_order'])
+        for k in 'ABC':
+            compare(p,b[k],y,v[k]['alternative'])
+            for label,m in [('previous',original),('outside',~original)]:
+                compare(p,b[k][m],b['T'][m],v[k][label])
+    p.prove_pairs=prove
+    return entries

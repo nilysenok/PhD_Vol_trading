@@ -40,3 +40,38 @@ def test_recovery_at_morning_and_right_edge():
         v=ext.missed_at_order(p,a,b['X'],46,6)
         split_missed(p,a,b['X'],46,6,v)
         assert v[kind][0][0]
+
+
+def test_morning_guard_and_evening_confirmation():
+    from .rules355 import execute,GROUPS
+    p,e=example()
+    e[:]=False
+    e[[121,127,133],:4]=True
+    zero=np.zeros_like(e,float)
+    src=order(p,zero,zero,e,224,2)
+    p.s_group=e.copy()
+    p.s_group[121,1]=False
+    p.clear=np.ones_like(e)
+    p.clear[124,2]=False
+    p.close[125,0,1]=99.
+    p.close[125,1,1]=np.nan
+    p.close[125,1,45]=np.nan
+    p.close[125:129,2,45]=90.
+    p.close[125,3,45]=105.
+    p.present[125,3,47]=False
+    r=ext.sequence(p,src,2,4,8,None,'ABCTUVX')
+    p.execute=execute
+    def run():
+        return mixed(p,r,Scenario(delay=1),GROUPS)
+    b=run()
+    assert b['X'][0]['nday']==0 and b['X'][0]['release']==5
+    assert b['A'][0]['release']==9 and len(b['X'])==12 and len(b['A'])==4
+    assert b['A'][0]['sell']==440 and b['A'][1]['sell']==224
+    assert b['V'][1]['sell']==224 and b['V'][0]['sell']==440
+    assert b['B'][2]['sell']==224 and b['B'][1]['sell']==440
+    assert b['C']['sell'].tolist()==[263,317,440,264]
+    p.close[125,0,47:]=1.
+    p.close[126:,0,:]=2.
+    p.open[125,0,47]=70.
+    y=run()
+    assert y['C'][0]['sell']==263 and y['C'][0]['posted']==b['C'][0]['posted']
