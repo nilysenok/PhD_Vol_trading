@@ -1,11 +1,16 @@
 """Integrity checks for the evidence index. All cases use temporary inputs."""
 import csv
+import importlib.util
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-import check
 from prepare_refs import export
+
+# S6/preflight has its own check.py, which may already be imported by pytest.
+spec = importlib.util.spec_from_file_location('strategy40_registry', Path(__file__).with_name('check.py'))
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
 
 
 def write(file, header, rows):
