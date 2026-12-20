@@ -239,3 +239,27 @@ def legs128(p,sig,key,b,cfg,funds,legs,oracle):
             total+=integer(a)+integer(a/2000)
         assert total<=funds[x['day'],x['j']]
     return audit_sum(p,b,cfg,legs,verified)
+
+
+def verify129(p,sig):
+    y,g=flags(p)
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(y|g,sig[k+attr])
+        a=np.where(y,1.,0.)
+        b=np.where(g,1.,0.)
+        if k=='A':
+            a/=2
+            b/=2
+        if k=='B':
+            b[y]=0
+        if k in 'CD':
+            a[g]=0
+        if k=='C':
+            a*=8/23
+        assert np.array_equal(a,sig[k+'weight'])
+        assert np.array_equal(b,sig[k+'anchor'])
+        assert (a+b<=1).all()
+
+
+legs129=legs128

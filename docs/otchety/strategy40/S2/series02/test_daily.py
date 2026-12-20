@@ -348,3 +348,15 @@ def test_summed_buy_and_weight():
     b,v=trade(p,r,Scenario())
     assert b['A']['sell'][0]==25 and b['B']['sell'][0]==10
     assert v['C'][1]['q'][0]<v['D'][1]['q'][0]
+
+
+def test_conditional_transfer():
+    from series02.rules129 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(129).uniform(99,101,(122,17))
+    r=rules(p)
+    assert r['C'].weight[120,0]==8/23 and r['D'].weight[120,0]==1
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    r=rules(p)
+    assert r['C'].weight[120,0]==0 and r['B'].weight[120,0]==1
