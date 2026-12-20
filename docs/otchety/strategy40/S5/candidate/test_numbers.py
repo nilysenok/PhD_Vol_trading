@@ -51,3 +51,16 @@ def test_boundary_deduction():
             damage.loc[0,'deduction_day'] = pd.Timestamp('2018-12-28')
             with pytest.raises(ValueError,match='deduction'):
                 ranks(tables)
+
+
+def test_one_complete_trade_still_removed():
+    bind()
+    from c104_book import best5_tables
+    from c107_independent_book import best5_tables as peer
+    when = pd.Timestamp('2016-01-08')
+    trades = pd.DataFrame(dict(ticker=['AFLT'],vhod=[when],vyhod=[when+pd.Timedelta(hours=1)],
+                               rezultat=[-.05],trade_id=[0]))
+    days = pd.DataFrame(dict(den=[when],ticker=['AFLT'],net=[-.05]))
+    for fn in (best5_tables,peer):
+        m = ranks(dict(fn(days,trades),dni=days,trades=trades))
+        assert m['removed']==1 and m['k']==[0.,0.]

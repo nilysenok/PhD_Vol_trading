@@ -27,7 +27,7 @@ def ranks(tables):
     order = sorted(trades.itertuples(),key=lambda z:(-z.rezultat,z.vhod,z.ticker))
     require(len(order)==len(tables['best5_ranking']) and
             len({(t.ticker,t.vhod) for t in order})==len(order),'trade ranks')
-    n = round(.05*len(order))
+    n = min(len(order),max(1,round(.05*len(order))))
     selected = tables['best5_selected']
     require(len(selected)==n,'best count')
     target = defaultdict(list)
