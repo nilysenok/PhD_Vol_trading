@@ -263,3 +263,42 @@ def verify129(p,sig):
 
 
 legs129=legs128
+
+
+def verify130(p,sig):
+    raw=history(p)['A']
+    event=np.zeros_like(raw)
+    for j in range(17):
+        for d in np.flatnonzero(raw[p.first-1:-2,j])+p.first:
+            if not event[d-1,j]:
+                event[d,j]=True
+    p.hold=event
+    def past(t):
+        value=pd.DataFrame(p.low[:,:,t]*p.volume[:,:,t]).where(np.isfinite(p.close[:,:,53]))
+        out=value*np.nan
+        for key in value:
+            z=value[key].dropna()
+            starts=pd.Series(z.index,index=z.index).shift(19).reindex(value.index).ffill().shift()
+            out[key]=z.rolling(20).median().reindex(value.index).ffill().shift().where(starts>=value.index-40)
+        return out.to_numpy()
+    p.liquid=p.low[:,:,6]*p.volume[:,:,6]>=past(6)
+    w=np.nan_to_num(past(8)/past(1)).clip(0,1)/2
+    for k in 'ABCD':
+        assert np.array_equal(event[p.first:],sig[k+'signal'])
+        assert np.array_equal(event[p.first:],sig[k+'accept'])
+        assert np.allclose(sig[k+'weight'],w[p.first:] if k=='A' else .5)
+
+
+def legs130(p,sig,key,b,cfg,funds,legs,oracle):
+    from .legs import audit_sum
+    from audit import amount,integer
+    verified=[]
+    for i,leg in enumerate(legs):
+        mode='earlier' if i==0 and key=='B' else 'liquid' if i==1 and key=='C' else 'hold'
+        verified.append(oracle(p,sig,key,leg,cfg,funds-2,(1,25,mode,'past')))
+    assert np.array_equal(b['next_net'],legs[0]['next_net']+legs[1]['next_net'])
+    assert np.array_equal(legs[0]['q'],legs[1]['q'])
+    for row in legs[0][legs[0]['q']>0]:
+        x=amount(row['o'],int(row['q']),cfg.bp)
+        assert 2*(integer(x)+integer(x/2000))<=funds[row['day'],row['j']]
+    return audit_sum(p,b,cfg,legs,verified)

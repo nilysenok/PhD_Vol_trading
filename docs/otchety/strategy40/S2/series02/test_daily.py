@@ -360,3 +360,15 @@ def test_conditional_transfer():
     p.close[120,0,1]=45
     r=rules(p)
     assert r['C'].weight[120,0]==0 and r['B'].weight[120,0]==1
+
+
+def test_split_carry_sale():
+    from series02.rules130 import rules,trade
+    from book import Scenario
+    p=daily_fixture()
+    p.volume[121,0,6]=1
+    b,v=trade(p,rules(p),Scenario())
+    assert v['B'][0]['sell'][0]==60
+    assert v['C'][1]['sell'][0]==64
+    for k in b:
+        assert b[k]['next_net'][0]==sum(t['next_net'][0] for t in v[k])

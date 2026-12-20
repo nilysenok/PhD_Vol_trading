@@ -67,7 +67,7 @@ def metrics(p, rule, b, cfg, parts=None):
             a['split'] = child[1]['q'] > 0
         else:
             assert (a['exp']<=1.00001).all()
-            a['early_qty']=sum(v['q']*(v['sell']==10) for v in child)
+            a['early_qty']=sum(v['q']*((v['sell']==10)|((v['sell']>=54)&(v['sell']<62))) for v in child)
     filled = a['q'] > 0
     count = a['active'].sum(0)
     days = p.days
@@ -231,6 +231,10 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==130:
+            t['checks']['pressure']=m['over_sell']<main['arms']['D']['over_sell']
+            if left=='A':
+                t['checks']['balanced']=min(main['extra']['balanced'])>0
         if number==127 and left in 'BC':
             t['checks']['added']=min(main['extra'][left]['increment'])>0
         if number==125 and left in 'BC':

@@ -3,7 +3,7 @@ import numpy as np
 from k12dev import M
 from book import matrices
 
-FIELDS=('limit','q','debit','credit','gross','fee','net')
+FIELDS=('limit','q','debit','credit','gross','fee','net','next_net')
 
 
 def combine(p,cfg,legs):
@@ -23,7 +23,7 @@ def combine(p,cfg,legs):
             used=v['q']>0
             d,j,t=v['day'][used],v['j'][used],v[k][used]
             total=sum(x['q'][used]*(x[k][used]==t) for x in legs)
-            bad[used]|=total*100>p.volume[d+p.first,j,t]*cfg.participation
+            bad[used]|=total*100>p.volume[d+p.first+t//54,j,t%54]*cfg.participation
         b[out]=bad
     b['sell']=np.maximum.reduce([v['sell'] for v in legs])
     for v in legs:
@@ -60,7 +60,7 @@ def audit_sum(p,b,cfg,legs,verified):
                 t=leg[k]
                 if t['q']:
                     qty[t[slot]]=qty.get(t[slot],0)+int(t['q'])
-            volume=p.volume[j['day']+p.first,j['j']]
+            volume=p.volume[j['day']+p.first:j['day']+p.first+2,j['j']].ravel()
             assert j[flag]==any(n*100>volume[s]*cfg.participation for s,n in qty.items())
     nets,exp,active=zip(*verified)
     return sum(nets),sum(exp),np.logical_or.reduce(active)

@@ -211,8 +211,13 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         if stop:
             wanted=getattr(p,rule.exit)[i,j]
             overnight=wanted==0
+        if rule.exit in ('earlier','liquid'):
+            overnight=True
         if overnight:
-            sell=8+np.flatnonzero(p.present[i+1,j,8:53])[0]
+            due=6 if rule.exit=='earlier' else 8
+            if rule.exit=='liquid' and not p.liquid[i+1,j]:
+                due=10
+            sell=due+np.flatnonzero(p.present[i+1,j,due:53])[0]
             closing=p.open[i+1,j,sell]
             why='carry'
         elif stop:

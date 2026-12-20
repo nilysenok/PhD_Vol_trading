@@ -172,8 +172,11 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
         if stop:
             requested=getattr(p,mode)[i,j]
             carry=not requested
+        if mode in ('earlier','liquid'):
+            carry=True
         if carry:
-            sell=next(t for t in range(8,53) if np.isfinite(p.open[i+1,j,t]))
+            due=6 if mode=='earlier' else 10 if mode=='liquid' and not p.liquid[i+1,j] else 8
+            sell=next(t for t in range(due,53) if np.isfinite(p.open[i+1,j,t]))
             assert row['sell']==54+sell and row['x']==p.open[i+1,j,sell]
         elif stop:
             t=next(t for t in range(requested+cfg.delay,53) if np.isfinite(p.open[i,j,t]))
@@ -316,6 +319,10 @@ def audit(name, output, folder=HERE, extra=None):
         if result['number'] in (76,107,108):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
+                    assert np.array_equal(books[k][field],books['D'][field])
+        if result['number']==130:
+            for k in 'BC':
+                for field in ('day','j','q','debit','buy','o'):
                     assert np.array_equal(books[k][field],books['D'][field])
         if result['number']==125:
             check_later.same(books,[('A','B'),('A','C')])

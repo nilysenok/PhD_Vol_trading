@@ -77,6 +77,9 @@ def calculate(p, module, dest, number):
             summary[scenario]['B_A']=contrast(p,arrays['B'],arrays['A'],cfg,0,False)
         if number>=98 and hasattr(module,'detail2'):
             summary[scenario]['extra']=module.detail2(p,books,arrays,cfg)
+        if number==130:
+            for k in arms:
+                arms[k]['missed_deadline']=sum(summary[scenario]['extra'][k]['late'])
         if number==97:
             for k in 'AB':
                 summary[scenario]['C_'+k]=contrast(p,arrays['C'],arrays[k],cfg,0,False)
