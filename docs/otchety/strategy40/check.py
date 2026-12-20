@@ -94,6 +94,10 @@ def status(folder):
             seen.add(key)
     require(len(rows) <= 40, 'превышен размер серии')
     print(folder.name, f'{len(rows)}/40 завершённых кругов')
+    if rows:
+        counts = [sum(r['decision'] == k for r in rows) for k in ('REJECT', 'INSUFFICIENT', 'ADVANCE')]
+        print(f"  Отказов {counts[0]}, недостаточно наблюдений {counts[1]}, "
+              f"к следующей проверке {counts[2]}. Последний отчёт {rows[-1]['report']}")
     return len(rows)
 
 
