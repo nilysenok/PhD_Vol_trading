@@ -33,7 +33,7 @@
 | С2 | 258–297 | [Анализ](S2/series06/ANALYSIS.md) · [План](S2/series06/PLAN.csv) | [Решения](S2/series06/RESULTS.csv) | Серия идёт |
 | С3 | 70–109 | [Анализ](S3/ANALYSIS.md) · [План](S3/PLAN.csv) | [Решения](S3/RESULTS.csv) | [1–109](S3/REVIEW.md) |
 | С3 | 110–149 | [Анализ](S3/series02/ANALYSIS.md) · [План](S3/series02/PLAN.csv) | [Решения](S3/series02/RESULTS.csv) | [1–149](S3/series02/REVIEW.md) |
-| С3 | 150–189 | [Анализ](S3/series03/ANALYSIS.md) · [План](S3/series03/PLAN.csv) | [Решения](S3/series03/RESULTS.csv) | Серия идёт |
+| С3 | 150–189 | [Анализ](S3/series03/ANALYSIS.md) · [План](S3/series03/PLAN.csv) | [Решения](S3/series03/RESULTS.csv) | [1–189](S3/series03/REVIEW.md) |
 
 - [С2. Цена ожидания, пропущенные покупки, совпадение 111 продаж и переносы](REVERSAL_AUDIT.md)
 - [С3. Сравнение трёх серий, выплаты, частичные продажи и устойчивость](TREND_AUDIT.md)

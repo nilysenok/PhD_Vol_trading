@@ -1,8 +1,10 @@
 """Descriptive screen on three sealed S3 series, independent of any promotion."""
 from itertools import product
 import json
+from math import fsum
+from statistics import median
 
-from audit_trend import HERE, need, signed
+from audit_trend import HERE, need, signed, source_folder
 
 PINS = {
  'trend189_01':'b4e6402546d345289b94535718bcf979039f52986a85a5beaab1f76169668aab',
@@ -28,6 +30,29 @@ def stages(series,index):
         current = [key for key in current if passes(key)]
         counts.append(len(current))
     return counts,current
+
+
+def months(keys,comparisons):
+    """Keep earlier decisions fixed and subtract one recorded month from each part."""
+    pins = {r['number']:r['pin'] for r in receipts('resample189_01')}
+    kept = []
+    for label,first,n in [('h1',2015,48),('h2',2019,36)]:
+        grid = {}
+        for key in keys:
+            i = int(key[:-1])
+            data = json.loads(signed(source_folder(i)/f'out{i}.json',pins[i]))
+            part = data['candidates'][key[-1]]['controls']['K0']['coverage'][label]
+            row = part['series']
+            need(len(row)==n and abs(fsum(row)-comparisons[key,'K0'][label]['main'])<1e-10,
+                 'month totals')
+            grid[key] = row
+        top = max(range(n),key=lambda j:median(row[j] for row in grid.values()))
+        gains = [row[top] for row in grid.values()]
+        outcomes = [{k for k,row in grid.items() if fsum(row[:j]+row[j+1:])>0} for j in range(n)]
+        print('Month',first+top//12,1+top%12,min(gains),median(gains),max(gains),
+              'positive without',len(outcomes[top]),'worst remaining',min(map(len,outcomes)))
+        kept.append(outcomes[top])
+    return sorted(set.intersection(*kept))
 
 
 def run():
@@ -71,6 +96,7 @@ def run():
         print('Only bootstrap',len(only),'outside screen',sorted(only-set(distinct)))
         print('Minimum',min((v['nonpositive'],k) for k,v in samples.items()),
               'passed',sum(v['passed'] for v in samples.values()))
+        print('Both parts without the respective peak months',months(distinct,comparisons))
     need(observed==set(checks)-set(corrections),'originals must be replaced exactly once')
 
 
