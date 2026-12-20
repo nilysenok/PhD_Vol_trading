@@ -35,7 +35,9 @@ def guarded_reader_factory():
 
 @pytest.fixture(autouse=True)
 def local_rules(request, monkeypatch):
-    folder = request.path.parent
+    # Later series import helpers from the first series by their bare names.
+    # Resolve the original strategy even for tests nested under seriesNN.
+    folder = HERE / request.path.relative_to(HERE).parts[0]
     if folder == HERE/'S3':
         import pandas as pd
         panel = HERE.parents[2]/'data/run/strategy40/s3-70'
