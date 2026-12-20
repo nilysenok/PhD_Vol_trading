@@ -85,3 +85,17 @@ def test_collision_defers_long_order_but_not_deadline():
     assert assign(w,h,'B')[0][4,j]==278
     h[11,j]=False
     assert not assign(w,h,'C')[1][13,v]
+
+
+def test_joint_priority_does_not_anticipate_tomorrows_shock():
+    from .rules217 import assign
+    n=np.zeros((20,2),bool)
+    w=n.copy()
+    h=n.copy()
+    n[[2,8,15],0]=True
+    w[[2,9,16],0]=True
+    h[[2,7,14],0]=True
+    a=assign(n,w,h)
+    assert a[:,0].sum()==7 and list(a[[2,8,14,16],0])==[1,1,3,2]
+    n[15,0]=False
+    assert np.array_equal(assign(n,w,h),a)

@@ -224,3 +224,53 @@ def verify216(p,sig):
         check(p,sig,k,a,c,due>0)
         assert np.array_equal(sig[k+'anchor'],due[p.first:]) and (sig[k+'weight']==1).all()
     return {k:46 for k in 'ABCDT'}
+
+
+def verify217(p,sig):
+    from series03.verify_orders import recovery,up
+    from series03.verify import impulses,check
+    from series02.verify import old_median
+    z,s,u=up(p)
+    n=reserve(p,u,5)
+    y=p.close[:,:,45]
+    v=np.log(y/p.market[:,45,3,None])
+    a=np.full_like(v,278.)
+    d=np.full_like(v,62.)
+    for i,j in zip(*np.where(n)):
+        if not p.close[i+1,j,1]<p.close[i+1,j,0]:
+            a[i,j]=d[i,j]=56
+        else:
+            m=v[i-20:i,j].mean()
+            a[i,j]=next((54*t+46 for t in range(1,5) if v[i,j]<m<=v[i+t,j]),278)
+    check(p,sig,'D',z,s,n)
+    assert np.array_equal(sig['Danchor'],d[p.first:])
+    x,r,h,_=recovery(p)
+    q,b,w,_=source184(p)
+    for k in 'ABC':
+        f=np.zeros_like(n)
+        price,spread,due=z.copy(),s.copy(),a.copy()
+        for j in range(f.shape[1]):
+            start=p.first
+            for i in np.flatnonzero(n[:,j]|w[:,j]|h[:,j]):
+                if i<start:
+                    continue
+                if n[i,j]:
+                    start=i+6
+                elif k!='A' and w[i,j]:
+                    price[i,j],spread[i,j],due[i,j]=q[i,j],b[i,j],278
+                    start=i+6
+                elif k=='C' and h[i,j]:
+                    price[i,j],spread[i,j],due[i,j]=x[i,j],r[i,j],62
+                    start=i+2
+                else:
+                    continue
+                f[i,j]=True
+        check(p,sig,k,price,spread,f)
+        assert np.array_equal(sig[k+'anchor'],due[p.first:])
+    z,s,u=next(impulses(p))
+    t=np.zeros_like(u)
+    for j in range(t.shape[1]):
+        t[p.first+(-j)%6:-5:6,j]=True
+    check(p,sig,'T',z,s,t&np.isfinite(z+old_median(z))&(s>0))
+    assert np.all(sig['Tanchor']==278) and all(np.all(sig[k+'weight']==1) for k in 'ABCDT')
+    return {k:46 for k in 'ABCDT'}
