@@ -301,3 +301,35 @@ def verify169(p,sig):
         assert np.all(sig[k+'weight']==w)
         for i,j in zip(*np.where(e)):
             assert sig[k+'anchor'][i-p.first,j]==(8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2)
+
+
+def verify170(p,sig):
+    from statistics import median
+    z,s,n=up(p)
+    years=p.calendar.year.to_numpy()
+    e=n&(years[:,None]>=2017)
+    valid={k:np.zeros_like(n) for k in 'ABC'}
+    history=[[] for j in range(e.shape[1])]
+    for i,j in zip(*np.where(n)):
+        t=8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2
+        if years[i]>=2017:
+            for k in 'ABCD':
+                assert sig[k+'anchor'][i-p.first,j]==t
+            past=history[j]
+            initial=[r for d,y,r,c in past if y==2016]
+            valid['A'][i,j]=len(initial)>=3 and sum(initial)>.0014*len(initial)
+            valid['C'][i,j]=sum(i-252<=d<i-1 for d,y,r,c in past)>=5
+            costs={}
+            for m,log in enumerate(history):
+                xs=[c for d,y,r,c in log if y==years[i]-1]
+                if len(xs)>=3:
+                    costs[m]=median(xs)
+            valid['B'][i,j]=j in costs and costs[j]<=median(costs.values())
+        if years[i]<2016 or years[i]!=years[i+1]:
+            continue
+        x,y,a,f=p.open[i,j,46],p.open[i+1,j,t],p.close[i,j,45],p.close[i+1,j,t-1]
+        if np.isfinite(x+y+a+f):
+            history[j].append((i,years[i],y/x-1,abs(x/a-1)+abs(y/f-1)+.0014))
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e,valid.get(k,e))
+        assert np.all(sig[k+'weight']==1)

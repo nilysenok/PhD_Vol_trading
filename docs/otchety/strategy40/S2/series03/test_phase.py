@@ -392,3 +392,9 @@ def test_priority_excludes_unavailable_and_breaks_ties():
     e=np.array([[False,True,True],[False,False,False]])
     assert choose(e,0).tolist()==[[False,True,False],[False]*3]
     assert choose(e,np.array([-3,-1,-2]))[0,2]
+
+
+def test_history_needs_both_sessions_before_decision():
+    from series03.rules170 import counts
+    e=np.ones((254,2),bool)
+    assert counts(e)[[0,1,2,-1],0].tolist()==[0,0,1,251]
