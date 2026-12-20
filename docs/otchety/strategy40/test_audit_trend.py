@@ -5,6 +5,34 @@ import pytest
 from audit_trend import deflate, portfolio, similarity
 
 
+def test_clock_corrections_do_not_renumber_rounds():
+    from audit_trend import sequence, run
+    seq=list(sequence(150,3))
+    assert seq[:80]==list(sequence(149,0))
+    assert seq[-5:]==[(149,False),(1,True),(2,True),(3,True),(150,False)]
+    for stop,batches in ((149,-1),(149,4),(148,1),(150,2)):
+        with pytest.raises(ValueError,match='correction scope'):
+            run(stop,'unused',batches)
+
+
+def test_exclude_pairs_at_unchanged_weight():
+    from audit_pairs148 import pairs
+    # Total 8. Any one removal passes, exactly one pair fails.
+    result=pairs(dict(a=6,b=4,c=-1,d=-1))
+    assert result==dict(count=6,nonpositive=1,worst=['a','b'],remaining=-2,single=2,total=8)
+    assert pairs(dict(a=2,b=1,c=0))['nonpositive']==1
+
+
+def test_timing_charge_requires_identical_exit():
+    from audit_wait185 import shared_effect
+    evening=dict(o=110,q=200,sell=278,x=111)
+    morning=dict(o=100,q=100,sell=224,x=111)
+    assert shared_effect(evening,morning,0)==100050
+    for altered in (dict(x=112),dict(sell=225)):
+        with pytest.raises(ValueError,match='different liquidation'):
+            shared_effect(evening,dict(morning,**altered),0)
+
+
 def test_series_boundary():
     from audit_trend import source_folder, S3
     from audit_development import run
