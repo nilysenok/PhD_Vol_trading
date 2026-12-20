@@ -75,6 +75,8 @@ def data(mod,spec):
     for i,(column,dtype,_) in enumerate(fields):
         if column in basis:
             values = basis[column]
+            if column=='minute':
+                values = values.astype(dtype)
         elif column=='stats':
             def stats():
                 return json.dumps(dict(bars=rng.integers(0,RAW//17,82).tolist(),
