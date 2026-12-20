@@ -86,3 +86,14 @@ def test_low_sequence_and_retest():
     v=labels(np.array([90,80,80,90]),np.array([81,81,81,81]),
              np.array([80,80,79,85]),np.array([88,90,93,85]),np.full(4,100.))
     assert np.array_equal(v,np.eye(3,4,dtype=bool))
+
+
+def test_gap_and_diffuse_declines():
+    from series03.rules144 import split
+    o=np.array([[[100.,99.,98.,97.],[80.,80.,80.,80.],[100.,80.,80.,80.]]])
+    c=o.copy()
+    c[0,0]-=1
+    c[0,2,0]=80.
+    masks,initial=split(o,c,np.full((1,3),100.))
+    assert np.array_equal(np.vstack(masks),np.eye(3,dtype=bool))
+    assert initial.tolist()==[[False,True,False]]

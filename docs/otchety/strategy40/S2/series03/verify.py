@@ -161,3 +161,16 @@ def verify143(p,sig):
             retrace=p.close[i,j,39]**2>=seq[:39].min()*p.close[i-1,j,45]
             tests[2 if retrace else 0][i,j]=True
     subset(p,sig,z,s,base,tests)
+
+
+def verify144(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)&p.present[:,:,1:46].all(2)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        seq=np.column_stack([p.open[i,j,1:46],p.close[i,j,1:46]]).ravel()
+        loss=np.maximum(0,-np.diff(np.log(np.r_[p.close[i-1,j,45],seq])))
+        h,jumps=loss[1::2],loss[::2]
+        t=1 if jumps.sum()>=h.sum() else 0 if h.max()<h.sum()/3 else 2
+        tests[t][i,j]=True
+    subset(p,sig,z,s,base,tests)
