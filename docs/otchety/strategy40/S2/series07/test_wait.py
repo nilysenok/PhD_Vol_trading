@@ -152,3 +152,21 @@ def test_closes_at_the_reference_remain_in_the_volume_denominator():
     assert not conditions(p,120,0,43)[2]
     v[44]=np.nan
     assert conditions(p,120,0,43) is None
+
+
+def test_only_other_names_count_and_the_market_must_already_be_visible():
+    from .rules305 import wait,OTHERS
+    p,x=example()
+    j=next(iter(OTHERS))
+    u=OTHERS[j][0]
+    z=np.zeros((*x.shape,12),bool)
+    z[120,j,0]=True
+    p.close[120,j,9]=99
+    assert wait(p,120,j,10,z)==(True,True,False)
+    z[120,u,0]=True
+    p.close[120,u,9]=97
+    assert wait(p,120,j,10,z)==(True,False,True)
+    p.market[120,9,3]=np.nan
+    p.close[120,u,9]=101
+    p.close[120,j,45]=50
+    assert wait(p,120,j,10,z)==(False,False,True)

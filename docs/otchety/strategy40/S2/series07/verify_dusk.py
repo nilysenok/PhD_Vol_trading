@@ -50,3 +50,55 @@ def verify304(p,sig):
             assert n==v[k]['length'] and [x/100 for x in cash]==v[k]['length_net']
     p.prove_pairs=prove
     return entry
+
+
+def verify305(p,sig):
+    from series06.verify_later import neighbors
+    from series06.verify_day import observations
+    peers=neighbors()
+    shocks={h:v for h,y,s,v in observations(p)}
+    def when(k,i,j,h):
+        a=h-3
+        first,last=p.market[i,a,0],p.market[i,h-1,3]
+        if k in 'DT':
+            return h,True
+        if k=='U':
+            return 46,True
+        if k=='A':
+            yes=last>=first
+        if k=='B':
+            yes=False
+            if (j in peers and np.isfinite(first+last)
+                    and all(np.isfinite(p.close[i,l,a:h]).all() for l in peers[j])):
+                ratio=Fraction(1)
+                for l in peers[j]:
+                    ratio*=Fraction(str(p.close[i,l,h-1]))/Fraction(str(p.open[i,l,a]))
+                own=Fraction(str(p.close[i,j,h-1]))/Fraction(str(p.open[i,j,a]))
+                yes=ratio>=1 and own<Fraction(str(last))/Fraction(str(first))
+        if k=='C':
+            yes=any(shocks[a][i,q] for q in range(17) if q!=j)
+        return (46 if yes else h),True
+    entry=protect(p,sig,base(p),'ABCDTU',when,dict(A='T',B='T',C='T',T='D'))
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            confirm(p,b[k],b['U'],v[k]['evening'],cfg)
+        n=0
+        count=[0,0]
+        cash=[0.,0.]
+        for row in b['B']:
+            day,j=row['day'],row['j']
+            if not row['q'] or entry['B'][day,j]!=46:
+                continue
+            n+=1
+            i=p.first+day
+            gain=[p.open[i+4,a,row['sell']%54]/p.open[i,a,row['buy']]-1 for a in peers[j]]
+            if np.isfinite(gain).all():
+                m=int(day>=p.split)
+                count[m]+=1
+                cash[m]+=(row['net']-row['debit']*sum(gain)/len(gain))/100
+        assert n==v['B']['delayed'] and count==v['B']['tracked']
+        assert np.allclose(cash,v['B']['sector'],atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entry
