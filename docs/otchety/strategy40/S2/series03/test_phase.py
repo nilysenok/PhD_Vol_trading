@@ -188,3 +188,12 @@ def test_first_night_and_first_recovery():
     assert a[55,0] and b[56,0] and c[57,0]
     x[54,0]=np.nan
     assert not any(w[55,0] for w in phases(x,x<0)[2])
+
+
+def test_prior_location_unchanged_after_drop():
+    from series03.rules153 import regimes
+    x=np.arange(100,dtype=float)[:,None]
+    x[51:]=0
+    assert regimes(x)[1][0][51,0] and regimes(x)[1][2][52,0]
+    x[51]=np.nan
+    assert regimes(x)[0][51,0] and not regimes(x)[0][52,0]

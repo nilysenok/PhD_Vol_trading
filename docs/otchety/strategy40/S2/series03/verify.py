@@ -328,3 +328,12 @@ def verify152(p,sig):
         assert not sig[d+'signal'][0].any()
         assert np.isposinf(sig[d+'target']).all()
         assert (sig[d+'weight']==1).all() and (sig[a+'weight']==1).all()
+
+
+def verify153(p,sig):
+    z,s,fall=next(impulses(p))
+    x=pd.DataFrame(p.close[:,:,45]).shift()
+    band=x.rolling(50)
+    d=(x-band.mean()).values
+    w=band.std().values
+    subset(p,sig,z,s,block(p,fall)&(w>0),[d>w,abs(d)<=w,d<-w])
