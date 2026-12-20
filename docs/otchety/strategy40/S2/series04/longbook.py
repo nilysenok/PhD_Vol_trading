@@ -4,7 +4,8 @@ import numpy as np
 from k12dev import cap,M
 from book import FIELDS,allowance,price,cents,charge,Rule
 
-EXTRA=[('future_net','i8',(10,)),('future_bars','i2',(10,)),('marks','f8',(10,)),('due','i2')]
+EXTRA=[('future_net','i8',(10,)),('future_bars','i2',(10,)),('marks','f8',(10,)),('due','i2'),
+       ('early_due','i2'),('early_miss','?')]
 GROUPS=[tuple('ABCD')]
 PAIRS=[(k,'D',0.) for k in 'ABC']
 
@@ -48,12 +49,19 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         return
     debit,buy_fee=charge(q,paid)
     assert debit+buy_fee<=wallet
-    limit=int(rule.anchor[i,j])
-    due=p.execute(p,key,i,j,opening,q,debit+buy_fee,cfg,limit) if hasattr(p,'execute') else limit
-    assert due<=limit
-    h,t=divmod(due,54)
-    assert 1<=h<=10
-    due=t+cfg.delay if t in (1,2,46) else t
+    if hasattr(p,'early') and p.early(p,key,i,j,opening,q,cfg):
+        row['early_due']=51+cfg.delay
+        assert k<row['early_due']<=52
+        row['early_miss']=not p.present[i,j,row['early_due']:53].any()
+    if row['early_due'] and not row['early_miss']:
+        h,due=0,int(row['early_due'])
+    else:
+        limit=int(rule.anchor[i,j])
+        due=p.execute(p,key,i,j,opening,q,debit+buy_fee,cfg,limit) if hasattr(p,'execute') else limit
+        assert due<=limit
+        h,t=divmod(due,54)
+        assert 1<=h<=10
+        due=t+cfg.delay if t in (1,2,46) else t
     row['due']=54*h+due
     available=np.flatnonzero(p.present[i+h,j,due:53])
     if len(available)==0:
@@ -68,6 +76,10 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
     row['fee'],row['debit'],row['credit']=buy_fee+sell_fee,debit,credit
     row['over_in']=q*100>p.volume[i,j,k]*cfg.participation
     row['over_out']=q*100>p.volume[i+h,j,sale]*cfg.participation
+    if not h:
+        row['status']='recover'
+        row['bars']=p.present[i,j,k:sale].sum()
+        return
     row['bars']=p.present[i,j,k:].sum()
     prior=None
     for night in range(h):

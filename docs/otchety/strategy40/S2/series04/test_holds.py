@@ -265,3 +265,26 @@ def test_earlier_recovery_for_full_previous_week():
     assert limits(p,120,0)[:2]==[154,100]
     p.close[117,0,45]=np.nan
     assert limits(p,120,0)[1]==278
+
+
+@pytest.mark.parametrize('delay,missing,sale',[(0,(),51),(1,(),52),(0,(51,),52),(1,(52,),278),(0,(51,52),278)])
+def test_same_session_liquidation_or_kept_prior_deadline(delay,missing,sale):
+    from .rules197 import early
+    p,e=example()
+    p.early=early
+    p.attempted=lambda k,i,j,o,q,cfg: True
+    p.close[120,0,50]=98.
+    for slot in missing:
+        p.open[120,0,slot]=p.close[120,0,slot]=np.nan
+        p.present[120,0,slot]=False
+    p.nbars=p.present.sum(2)
+    u=order(p,p.close[:,:,45],p.high[:,:,45],e,278)
+    cfg=Scenario(delay=delay)
+    b=trade(p,dict(B=u),cfg,[('B',)])['B']
+    m=matrices(p,b,cfg)
+    assert b['early_due'][0]==51+delay and b['sell'][0]==sale
+    assert b['early_miss'][0]==(sale==278)
+    assert m['active'].sum()==(6 if sale==278 else 1)
+    sig=dict(Bsignal=e[120:],Baccept=e[120:],Bweight=np.ones_like(e[120:],float),Banchor=u.anchor[120:])
+    n,x,l,*_=replay(p,sig,b,'B',cfg,46,np.full(m['net'].shape,cfg.reserve))
+    assert np.array_equal(m['net'],n) and np.allclose(m['exp'],x) and np.array_equal(m['active'],l)

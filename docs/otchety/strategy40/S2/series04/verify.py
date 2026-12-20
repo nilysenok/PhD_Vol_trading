@@ -69,12 +69,20 @@ def exact(row,funds,p,cfg,sig,key,k):
     if not q:
         assert row['status']=='sub_lot'
         return None
-    assert row['status']=='carry' and row['q']==q and row['o']==opening and row['side']==1
-    request=int(sig[key+'anchor'][d,j])
-    if hasattr(p,'expected'):
+    assert row['q']==q and row['o']==opening and row['side']==1
+    early=0
+    if hasattr(p,'attempted') and p.attempted(key,i,j,opening,q,cfg):
+        early=51+cfg.delay
+    missed=early>0 and not any(np.isfinite(p.open[i,j,early:53]))
+    if 'early_due' in row.dtype.names:
+        assert row['early_due']==early and row['early_miss']==missed
+    request=early if early and not missed else int(sig[key+'anchor'][d,j])
+    if request>=54 and hasattr(p,'expected'):
         paid=amount(opening,q,cfg.bp)
         request=p.expected(key,i,j,opening,q,integer(paid)+integer(paid/2000),cfg,request)
     h=request//54
+    assert row['status']==('carry' if h else 'recover')
+    assert h or k<request<=52
     due=request%54+cfg.delay*int(request%54 in {1,2,46})
     t=next(t for t in range(due,53) if np.isfinite(p.open[i+h,j,t]))
     close=p.open[i+h,j,t]
@@ -91,7 +99,7 @@ def exact(row,funds,p,cfg,sig,key,k):
     assert row['over_out']==(q*100>p.volume[i+h,j,t]*cfg.participation)
     marked=[p.close[l,j,np.flatnonzero(np.isfinite(p.close[l,j]))[-1]] for l in range(i,i+h)]
     assert np.array_equal(row['marks'][:h],marked) and not row['marks'][h:].any()
-    assert row['mark']==marked[0]
+    assert row['mark']==(marked[0] if h else 0)
     net=np.diff([pay]+[integer(amount(m,q,0)) for m in marked]+[bill])
     assert np.array_equal(net[1:],row['future_net'][:h]) and not row['future_net'][h:].any()
     assert row['next_net']==net[1:].sum() and net.sum()==bill-pay
@@ -101,7 +109,7 @@ def exact(row,funds,p,cfg,sig,key,k):
     span[-1,t:]=False
     held=span.sum(axis=1)
     assert held[0]==row['bars'] and np.array_equal(held[1:],row['future_bars'][:h])
-    assert not row['future_bars'][h:].any() and row['next_bars']==held[1]
+    assert not row['future_bars'][h:].any() and row['next_bars']==(held[1] if h else 0)
     exp=held/bars.sum(axis=1)*integer(a)/cfg.reserve
     v=p.market[i,k,0]
     exit_price=p.market[i+h,t,0]

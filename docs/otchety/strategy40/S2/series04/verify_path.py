@@ -328,3 +328,26 @@ def verify196(p,sig):
         for k,r in due.items():
             assert sig[k+'anchor'][t-p.first,j]==r
     return {k:46 for k in 'ABCD'}
+
+
+def verify197(p,sig):
+    e=extended(p,sig)
+    y=p.close[:,:,45]
+    v=np.log(pd.DataFrame(y).div(p.market[:,45,3],axis=0))
+    mid=v.shift().rolling(20).mean()
+    for i,j in zip(*np.where(e)):
+        due=56
+        if p.close[i+1,j,1]<p.close[i+1,j,0]:
+            level=mid.iat[i,j]
+            h=next((h for h in range(1,5) if v.iat[i,j]<level<=v.iat[i+h,j]),None)
+            due=54*h+46 if h else 278
+        for k in 'ABCD':
+            assert sig[k+'anchor'][i-p.first,j]==due
+    def attempted(k,i,j,opening,q,cfg):
+        a=p.close[i,j,50]
+        if not np.isfinite(a):
+            return False
+        return dict(A=a>=y[i-1,j],B=a<=y[i,j],C=2*np.log(a/y[i,j])<= -sig['Cscale'][i-p.first,j],
+                    D=False)[k]
+    p.attempted=attempted
+    return {k:46 for k in 'ABCD'}
