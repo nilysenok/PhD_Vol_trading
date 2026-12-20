@@ -70,3 +70,26 @@ def decision(result,module):
         t['effect']=all(t['checks'].values())
     status='REJECT' if all(t['powered'] for t in tests.values()) else 'INSUFFICIENT'
     result['decision']='ADVANCE' if any(t['effect'] for t in tests.values()) else status
+
+
+def scaled(x,y,split):
+    result=[]
+    for early in [True,False]:
+        a,b=[v[(v['day']<split)==early] for v in (x,y)]
+        sx,sy=[r['debit'].sum() for r in (a,b)]
+        result.append((a['net'].sum()/max(1,sx)-b['net'].sum()/max(1,sy))*min(sx,sy)/100)
+    return result
+
+
+def filtered(p,b,arr,cfg):
+    extra={}
+    for k in 'ABC':
+        rows=b[k]
+        yes=rows['q']>0
+        assert np.array_equal(rows[yes],b['D'][yes])
+        extra[k]=dict(**info(p,rows),equal=scaled(rows,b['D'],p.split))
+    return extra
+
+
+def normal(k,s):
+    return dict(equal=min(s['base']['extra'][k]['equal'])>0)

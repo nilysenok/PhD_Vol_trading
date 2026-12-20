@@ -110,3 +110,21 @@ def verify140(p,sig):
         auction,first=p.close[i+1,j,:2]
         for k,r in zip('ABCD',[0,1 if auction>last else 8,2 if first<auction else 8,8]):
             assert sig[k+'anchor'][i-p.first,j]==r
+
+
+def subset(p,sig,z,s,schedule,masks):
+    for k,test in zip('ABCD',list(masks)+[schedule]):
+        check(p,sig,k,z,s,schedule,schedule&test)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def verify141(p,sig):
+    z,s,neg=next(impulses(p))
+    m=old_median(z)
+    eligible=np.zeros(z.shape,bool)
+    fifth=eligible.copy()
+    for j in range(z.shape[1]):
+        eligible[p.first+(-2*j)%5:-1:5,j]=True
+        fifth[p.first+(-2*j)%25:-1:25,j]=True
+    ok=eligible&np.isfinite(z)&(s>0)
+    subset(p,sig,z,s,ok,(neg,(z>m+2*s)&(z>0),fifth&(z<=m+s)&(z>=m-s)))

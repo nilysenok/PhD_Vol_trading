@@ -59,3 +59,15 @@ def test_scheduled_and_conditional_sales():
     h=rules(p)
     assert h['C'].anchor[120,0]==h['B'].anchor[120,0]==8
     assert np.array_equal(r['A'].signal,h['B'].signal)
+
+
+def test_staggered_evenings():
+    from series03.rules141 import rules
+    from series03.night import scaled
+    p=example()
+    r=rules(p)
+    assert r['A'].accept[120,0] and not r['B'].accept[120,0]
+    assert np.flatnonzero(r['D'].signal[120]).tolist()==[0,5,10,15]
+    assert not r['D'].signal[121].any()
+    x=execute(p,r['A'],Scenario())
+    assert scaled(x,x,1)==[0.,0.]
