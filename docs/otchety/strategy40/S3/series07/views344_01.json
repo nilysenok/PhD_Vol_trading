@@ -1,0 +1,41 @@
+{
+  "number": 344,
+  "attempt": "01",
+  "family": "internal",
+  "role": "S3_development",
+  "spec": {},
+  "previews": [
+    "A_close",
+    "A_next",
+    "A_entry",
+    "A_exit",
+    "A_both",
+    "A_main_double_fee",
+    "A_both_double_fee",
+    "B_close",
+    "B_next",
+    "B_entry",
+    "B_exit",
+    "B_both",
+    "B_main_double_fee",
+    "B_both_double_fee",
+    "C_close",
+    "C_next",
+    "C_entry",
+    "C_exit",
+    "C_both",
+    "C_main_double_fee",
+    "C_both_double_fee",
+    "D",
+    "E",
+    "F",
+    "G",
+    "I",
+    "J"
+  ],
+  "ordinary": [
+    "A",
+    "B",
+    "C"
+  ]
+}
