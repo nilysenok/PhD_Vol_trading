@@ -31,3 +31,15 @@ msk,category,action,id,detail
 2026-12-20T13:46:50+0300,independent,start,S506_peer03,38 signatures
 2026-12-20T13:46:55+0300,independent,end,S506_peer03,STOP fee
 2026-12-20T13:47:01+0300,wait,start,S506_decision04,fees
+2026-12-20T13:47:09+0300,docs,start,S606_launch,quota
+2026-12-20T13:47:32+0300,docs,end,S606_launch,529ecc975
+2026-12-20T13:47:32+0300,calc,start,S606_place,529ecc975
+2026-12-20T13:47:39+0300,docs,start,S506_prepare04,REF118
+2026-12-20T13:48:04+0300,wait,end,S506_decision04,approved
+2026-12-20T13:49:02+0300,docs,end,S506_prepare04,145 tests
+2026-12-20T13:49:02+0300,independent,start,S506_peer04,38 signatures and both fee scales
+2026-12-20T13:49:12+0300,independent,end,S506_peer04,18512 PASS
+2026-12-20T13:49:12+0300,docs,start,S506_review,scientific result
+2026-12-20T13:51:32+0300,calc,end,S606_place,PASS
+2026-12-20T13:51:32+0300,calc,elapsed,S606_place,234.81
+2026-12-20T13:52:31+0300,docs,end,S506_review,5 tables 27 rows
