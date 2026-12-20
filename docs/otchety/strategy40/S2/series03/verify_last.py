@@ -77,3 +77,56 @@ def legs176(p,sig,key,b,cfg,funds,legs,oracle):
         spec=(46+num,49,'hold','common_two' if key=='B' else 'past')
         answers.append(oracle(p,h,key,v,cfg,funds-2 if key=='B' else funds,spec))
     return audit_sum(p,b,cfg,legs,answers)
+
+
+def verify177(p,sig):
+    from .verify import block
+    from .verify_orders import up
+    from series02.verify import gaps
+    x,s,n=up(p)
+    _,_,h,_=recovery(p)
+    a=block(p,n|h)
+    raw=gaps(p)
+    g=np.zeros_like(n)
+    g[p.first:]=raw&(p.close[p.first:,:,1]<p.close[p.first:,:,0])
+    for k,test in zip('ABCDT',[a,a&~g,a&~g,g,n]):
+        check(p,sig,k,x,s,n|h|g,test)
+        assert np.all(sig[k+'weight']==1)
+        if k!='D':
+            for i,j in zip(*np.where(test)):
+                d=i-p.first
+                due=8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2
+                if k!='T' and h[i,j]:
+                    due=8
+                if k=='C' and raw[d+1,j]:
+                    due=1
+                assert sig[k+'anchor'][d,j]==due
+        else:
+            assert not sig[k+'anchor'].any()
+
+
+def legs177(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    answers=[]
+    if key!='D':
+        answers.append(oracle(p,sig,key,legs[0],cfg,funds,(46,49,'morning','past')))
+    if key not in 'AT':
+        available=funds.copy()
+        h=dict(sig)
+        use=sig['Daccept'].copy()
+        if key!='D':
+            for t in legs[0]:
+                i,j=t['day']+1,t['j']
+                if not sig[key+'accept'][i-1,j]:
+                    continue
+                if key=='C' and t['q'] and t['sell']==55+cfg.delay:
+                    available[i,j]=min(funds[i,j],funds[i,j]+t['next_net'])
+                else:
+                    use[i,j]=False
+        h[key+'accept']=use
+        answers.append(oracle(p,h,key,legs[-1],cfg,available,(2,10,'target','past')))
+    for row in legs:
+        m=row['q']>0
+        for f in ('buy','sell','o','x','q'):
+            assert np.array_equal(b[f][m],row[f][m])
+    return audit_sum(p,b,cfg,legs,answers)

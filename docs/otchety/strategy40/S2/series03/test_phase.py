@@ -446,3 +446,19 @@ def test_two_slots_respect_lower_turnover():
     x=execute(p,r,Scenario())
     y=execute(p,replace(r,entry=47),Scenario())
     assert x['limit'][0]==y['limit'][0]==500000
+
+
+def test_auction_impact_precedes_any_reentry():
+    from series03.rules177 import rules,trade
+    p=example()
+    p.close[119,0,45]=115.
+    p.close[:120,:,0]=p.close[:120,:,1]
+    p.close[121,0,:2]=[90.,88.]
+    for delay in (0,1):
+        b,_=trade(p,rules(p),Scenario(delay=delay))
+        assert b['B']['q'][1]==0 and b['C']['q'][1]>0
+        assert b['C']['sell'][0]==55+delay and b['C']['buy'][1]==2+delay
+    p.close[121,0,1]=91.
+    b,_=trade(p,rules(p),Scenario())
+    assert b['C']['sell'][0]==55 and b['C']['q'][0]>0
+    assert b['C']['q'].sum()==b['C']['q'][0]
