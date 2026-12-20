@@ -117,3 +117,21 @@ def test_drop_at_hour_end_and_strict_threshold_are_known_before_last_open():
     assert accept(p,120,0,43)[0]==(True,True,False)
     y[45]=np.nan
     assert accept(p,120,0,43)==((False,True,False),(False,True,False))
+
+
+def test_exact_equal_price_ratio_never_vetoes_trade_on_larger_volume():
+    from .rules303 import accept
+    p,x=example()
+    y=p.close[120,0]
+    y[45]=95.
+    y[48]=85.5
+    p.open[120,0,46]=90.
+    p.volume[120,0,48]*=2
+    assert accept(p,120,0,43)[0]==(False,False,True)
+    y[48]=85.49
+    assert accept(p,120,0,43)[0]==(False,False,False)
+    p.volume[120,0,48]/=4
+    p.volume[120,0,49]=np.nan
+    assert accept(p,120,0,43)[0]==(True,True,True)
+    p.volume[120,0,40]=0
+    assert accept(p,120,0,43)[1]==(False,False,False)

@@ -249,3 +249,36 @@ def verify302(p,sig):
                 return max(changes)>=0
         return None
     return subset(p,sig,decision)
+
+
+def verify303(p,sig):
+    def decision(k,i,j,h):
+        cash=[]
+        for t in range(h-3,h+6,3):
+            total=0
+            for u in range(t,t+3):
+                low,vol=p.low[i,j,u],p.volume[i,j,u]
+                if not (low>0 and vol>0):
+                    return None
+                total+=Fraction(str(low))*Fraction(str(vol))
+            cash.append(total)
+        if k=='A':
+            return cash[2]<cash[1]
+        if k=='B':
+            return cash[2]<cash[0] and p.close[i,j,h+5]<p.close[i,j,h-1]
+        gains=[Fraction(str(p.close[i,j,t+2]))/Fraction(str(p.open[i,j,t])) for t in (h,h+3)]
+        return cash[2]<=cash[1] or gains[1]>=min(1,gains[0])
+    entry=subset(p,sig,decision)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            money,count=[0,0],[0,0]
+            for a,r in zip(b[k],b['U']):
+                if not a['q'] and r['q'] and not (r['over_in'] or r['over_out']):
+                    m=int(r['day']>=p.split)
+                    money[m]-=int(r['net'])
+                    count[m]+=1
+            assert v[k]['absent']==count and v[k]['removed']==[x/100 for x in money]
+    p.prove_pairs=prove
+    return entry
