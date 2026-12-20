@@ -40,8 +40,14 @@ def forecast(role):
 
 class Books(Publication):
     def __init__(self,budget,role,mode,proof):
-        require(role in ROLES and mode in MODES and budget.root.name==role
-                and TEMP in budget.root.parents,'synthetic scope')
+        require(role in ROLES and mode in (*MODES,'R') and budget.root.name==role
+                and TEMP in budget.root.parents,'scope')
+        if mode=='R':
+            require(budget.limit==1024*MIB and budget.reserve>=1024*MIB and
+                    budget.pending==(1024*MIB if role=='author' else 0) and
+                    budget.root.parent.name==proof['grant']['out'].split('/')[-1] and
+                    proof['grant']['decision']=='GO' and proof['grant']['role']==role and
+                    proof['grant']['calls']==18,'established role')
         self.b,self.role,self.mode = budget,role,mode
         self.due = forecast(role)
         self.root = budget.root/'selected'
@@ -50,7 +56,7 @@ class Books(Publication):
         self.registry = self.b.root/'attempts.csv'
         self.uid = uuid.uuid4().hex
         self.meta = dict(role=role,mode=mode,ids=list(PLANNED),round='S5-01',proof=proof,
-                         target_csv=goals(),synthetic=True)
+                         target_csv=goals(),synthetic=mode!='R')
         self.h = digest(canonical(self.meta).encode())
         self.prefix,self.starts,self.results = {},[],{}
         self.pending,self.common,self.bound = None,None,None

@@ -16,7 +16,7 @@ def inspect(root,mode,role,proof,events):
     uid,h,meta = (data[k] for k in ('run_id','provenance_sha256','provenance'))
     require(re.fullmatch('[a-f0-9]{32}',uid) and h==digest(canonical(meta).encode())
             and meta==dict(role=role,mode=mode,ids=list(PLANNED),round='S5-01',proof=proof,
-                           target_csv=goals(),synthetic=True),'proof')
+                           target_csv=goals(),synthetic=mode!='R'),'proof')
     boot = list(map(parse_entry,checked_bytes(root/'boot.jsonl').splitlines()))
     journal = checked_bytes(doc/'lifecycle.jsonl')
     rows = list(map(parse_entry,journal.splitlines()))

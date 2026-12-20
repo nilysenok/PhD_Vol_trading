@@ -33,12 +33,16 @@ BUDGET = 256*MIB
 def freeze():
     src = control()
     paths = [FOLDER/k for k in ('METHOD.md','DIAGNOSTIC.md','PACK.md','PUBLICATION.md',
-                                 'estimate02.jsonl','place01.jsonl','probe01.jsonl')]
+                                 'estimate02.jsonl','place01.jsonl','probe01.jsonl','STAGE.md')]
     paths += [p for p in FOLDER.glob('*.py') if not p.name.startswith('test_')]
     paths += list((HERE/'conditional').glob('*.py'))
     paths += [HERE/k for k in ('capital05_panel.py','capital05_money.py','capital05_audit.py',
                                 'peer05_engine.py','CONDITIONAL01.md','../S5_CONDITIONAL_REVIEW.md',
+                'CARD01.md','DECISION01.md','CAPITAL_PEER.md','CAPITAL_REVIEW.md',
+                'control05_scores.py','scores05_pair_01.jsonl','../S5CTRL_COUNT_01.json',
                                 '../S6/units01.py')]
+    require(sha(HERE/'scores05_pair_01.jsonl')==
+            '4b97d731264bf202d6b794cde4540bcdcd3d8bdba5e2e7a1c957fd9d4bf77d02','control scores')
     return dict(control=src,source={str(p.resolve().relative_to(PROJECT)):sha(p) for p in paths})
 
 
@@ -48,15 +52,17 @@ def bytes_used(path):
 
 def dispatch(session,paths,proof,gate,log):
     price,aux,old = paths
+    gate()
     session.guard()
     require(not session.starts and parse_entry(checked_bytes(session.boot))['status']=='START','boot')
     role = session.role
     spec = proof['pins']
     input_meta,_ = metadata118(old,role,spec['pins118'])
     require(input_meta['control_descriptors']==_descriptors()
-            and input_meta.get('synthetic') is True,'fixture evidence')
+            and (input_meta.get('synthetic') is True)==(session.mode!='R'),'scope evidence')
     history = list(map(parse_entry,pinned(old,'lifecycle.jsonl',spec['pins118'][1]).splitlines()))
     success, = [e for e in history if e['name']==REF and e['status']=='SUCCESS']
+    gate()
     views,fx = restore(price,aux,old,role,**spec)
     gate()
     engine = Engine(views,role)
@@ -100,6 +106,19 @@ def run_role(root,mode,role,source):
         raise
 
 
+def compatible(tables):
+    """Align only empty comparisons in memory, after authenticating the actual dtypes."""
+    result = {}
+    for key,frame in tables.items():
+        result[key] = frame
+        if not len(frame):
+            floats = {'fee','old_x','x','delta_x','rezultat','ves','net','eksp','oborot','komissiya'}
+            stamps = {'vhod','vyhod','timestamp','deduction_day'}
+            result[key] = frame.astype({k:'float64' if k in floats else 'datetime64[ns]'
+                                        for k in set(frame)&(floats|stamps)})
+    return result
+
+
 def review(root,mode,source):
     journal = list(map(parse_entry,checked_bytes(root/'wave.jsonl').splitlines()))
     events = ['SETUP','OPEN','BOOT']+['CALL']*18+['PUBLISHED']
@@ -121,6 +140,10 @@ def review(root,mode,source):
         hashes[role] = reference(base,oracle/'C118',views[BASE],fx,oracle/'writer')
         inputs.append(fx['inputs'])
         readers.append(saved(base,role,views))
+    return reconcile_books(readers,inputs,hashes)
+
+
+def reconcile_books(readers,inputs,hashes):
     refs = [next(g) for g in readers]
     common = parity((*refs[0],inputs[0]),(*refs[1],inputs[1]))
     counts = evening(refs[0][0])
@@ -128,12 +151,12 @@ def review(root,mode,source):
     ceiling = 0.
     summary = {}
     for book in NAMES[1:]:
-        books = [next(g) for g in readers]
+        books = [(compatible(t),v) for t,v in (next(g) for g in readers)]
         same_sign(books[0][1],books[1][1])
         ceiling = max(ceiling,compare_books(*books))
         for (tables,score),(base,_) in zip(books,refs):
             if book=='E_REF':
-                size_only(base,tables)
+                size_only(compatible(base),tables)
             reduced = reconcile(tables)
             require(reduced['removed']==score['removed_best5'],'trim')
         summary[book] = dict(trades=len(books[0][0]['trades']), removed=reduced['removed'])
