@@ -43,3 +43,7 @@ def verify99(p,sig):
     for k in 'ABCD':
         for attr in ('signal','accept'):
             assert np.array_equal(low,sig[k+attr])
+
+
+def verify100(p,sig):
+    verify99(p,sig)

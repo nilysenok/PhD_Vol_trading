@@ -36,3 +36,12 @@ def test_early_split():
     assert (legs[0]['buy']==1).all() and (legs[1]['buy']==2).all()
     assert np.array_equal(legs[0]['q']+legs[1]['q'],b['C']['q'])
     assert (b['D']['buy']==3).all()
+
+
+def test_day_trading_cost():
+    from series02.rules100 import cash
+    from book import Scenario
+    x,y=[dict(o=a,x=b) for a,b in [(100,99),(99,101)]]
+    q=100
+    after=lambda r:cash(q,r,Scenario())[0]
+    assert after(x)+after(y)<after(dict(o=100,x=101))
