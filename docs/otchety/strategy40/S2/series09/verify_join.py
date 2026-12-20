@@ -27,7 +27,7 @@ def audit_entries(p,sig,src,ix,anchors,span=4):
                                trigger_day=np.where(active,d-(idx==1),-1),anchor=anchors[k]).items():
             assert np.array_equal(sig[k+name],value[p.first:]),(k,name)
         for tag,values in zip(('reference','shock','scale'),(ref,shock,scale)):
-            assert np.allclose(sig[k+tag],values[p.first:],equal_nan=True,rtol=0,atol=1.e-12)
+            assert np.allclose(sig[k+tag],values[p.first:],equal_nan=True,rtol=0,atol=1.e-12),(k,tag)
         assert np.isposinf(sig[k+'target']).all() and (sig[k+'weight']==1).all()
         slots[k]=hour[p.first:]
     p.submitted=lambda *args:protected_fill(*args,p)
@@ -123,7 +123,7 @@ def streams(p):
     def at(grid):
         values=[np.full(t.shape,np.nan) for _ in range(3)]
         for hour in range(10,44,3):
-            use=grid==hour
+            use=(grid==hour)&np.isfinite(p.close[:,:,hour-9:hour-3]).all(2)
             low,mid,high,_,last=basis(p,hour)
             for x,v in zip(values,(mid,last-mid,high-low)):
                 x[use]=v[use]

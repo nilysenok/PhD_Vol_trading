@@ -38,3 +38,12 @@ def test415_rejection():
     assert available('C',5,0,history,True)
     assert not available('C',5,0,history,False)
     assert not available('C',6,0,history,True)
+
+
+def test415_missing_history():
+    from .verify_join import streams
+    p,_=example()
+    p.close[120,0,1]=np.nan
+    p.present[120,0,1]=False
+    values=streams(p)[0][7][1]
+    assert all(np.isnan(x[120,0]) for x in values)

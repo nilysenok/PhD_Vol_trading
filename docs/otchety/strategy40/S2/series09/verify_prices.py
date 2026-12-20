@@ -495,4 +495,6 @@ def verify414(p,sig):
     return verify414(p,sig)
 
 
-from .verify_join import verify415
+def verify415(p,sig):
+    from .verify_join import verify415
+    return verify415(p,sig)
