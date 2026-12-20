@@ -9,13 +9,11 @@ import sys
 
 import numpy as np
 
+from audit_cuts217 import stress
 from audit_exits200 import SCENARIOS
 from audit_marks179 import payment, reconstruct
 from audit_reversal import HERE, registry, require, signed, trace
 from audit_waiting298 import halves
-
-
-from audit_cuts217 import stress
 
 
 def identity(a,b,fields,mask=slice(None)):
@@ -24,6 +22,7 @@ def identity(a,b,fields,mask=slice(None)):
 
 
 def old_paths(old,new):
+    require(set(old)==set('TACU') and set(new)==set('TACUB'),'common reservation only')
     first=new['T']
     filled=first['q']>0
     tagged=first['nday']>=0
@@ -119,7 +118,8 @@ def audit(log):
                 count+=1
                 if n==338:
                     pnl[k]=cash
-        result=compare(rows[332],rows[338],bp,days)
+        # X owns a separate four-night reservation calendar. Compare its dated cash only.
+        result=compare(rows[332],{k:v for k,v in rows[338].items() if k!='X'},bp,days)
         comparisons={k:stress(pnl['B']-pnl[k],days) for k in 'TAUX'}
         log('MATCH',mode=mode,versus=comparisons,**result)
     log('PASS',scenarios=len(SCENARIOS),books=count)
