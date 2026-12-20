@@ -137,3 +137,16 @@ def test_wait_keeps_original_deadline():
     v=np.array([0,1,1,1])[:,None]
     assert list(choose(y,v,0,0,85))==[(2,True),(3,True),(1,True)]
     assert list(choose(y,v,0,0,90))[1]==(3,False)
+
+
+def test_intraday_decision_observes_no_opening_bar():
+    from .rules185 import morning
+    p,_=example()
+    p.close[120,1:,7]=103.
+    p.high[:120,:,2]=110.
+    assert all(v[120,0] for v in morning(p))
+    p.high[120,:,8]=500.
+    assert all(v[120,0] for v in morning(p))
+    p.present[120,0,3]=False
+    p.low[120,0,3]=np.nan
+    assert not any(v[120,0] for v in morning(p))

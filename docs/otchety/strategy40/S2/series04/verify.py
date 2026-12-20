@@ -351,3 +351,30 @@ def verify184(p,sig):
         check(p,sig,k,z,s,f,a)
         assert np.array_equal(due[p.first:],sig[k+'anchor']) and (sig[k+'weight']==1).all()
     return {k:46 for k in 'ABCD'}
+
+
+def verify185(p,sig):
+    z,s,u,_=source184(p)
+    e=np.roll(u,1,axis=0)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    y=np.where(p.present[:,:,1:8].sum(2)==7,p.close[:,:,7]-p.open[:,:,1],np.nan)
+    for i,j in zip(*np.where(e)):
+        if not np.isfinite(y[i,j]):
+            continue
+        others=np.delete(y[i],j)
+        m=np.isfinite(others).sum()
+        b[i,j]=y[i,j]<=0 and m>=12 and (others>0).sum()>m/2
+        times=[t for t in range(i-40,i) if np.isfinite(y[t,j])][-20:]
+        if len(times)<20:
+            continue
+        def values(t):
+            lo=p.low[t,j,1:8]
+            return sum(lo*p.volume[t,j,1:8]),(max(p.high[t,j,1:8])-min(lo))/p.open[t,j,1]
+        money,width=zip(*(values(t) for t in times))
+        v,r=values(i)
+        a[i,j]=v>=median(money)
+        c[i,j]=r<median(width)
+    for k,m in zip('ABCD',(a,b,c,e)):
+        check(p,sig,k,np.roll(z,1,0),np.roll(s,1,0),e,m,7)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==224)
+    return {k:8 for k in 'ABCD'}
