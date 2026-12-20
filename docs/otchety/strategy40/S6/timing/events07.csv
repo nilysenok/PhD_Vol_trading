@@ -202,3 +202,8 @@ msk,category,action,id,detail
 2026-12-20T18:21:20+0300,docs,start,S507_R_02_code,exact signed adaptation of three fields
 2026-12-20T18:22:04+0300,independent,elapsed,S507_R_02_mock,2.860
 2026-12-20T18:22:05+0300,docs,end,S507_R_02_code,454 fake passed
+2026-12-20T18:22:39+0300,wait,start,S507_R_02_slot,await S5 after approval
+2026-12-20T18:26:47+0300,wait,end,S507_R_02_slot,S5 free
+2026-12-20T18:26:47+0300,independent,start,S507_R_02,35 pins 44 files
+2026-12-20T18:26:52+0300,independent,end,S507_R_02,STOP layout complete
+2026-12-20T18:26:52+0300,independent,elapsed,S507_R_02,0.280
