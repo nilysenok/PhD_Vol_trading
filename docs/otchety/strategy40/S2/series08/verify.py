@@ -57,6 +57,9 @@ def audit(p,name,n,output,folder):
         from . import verify_priority
         p.archive=loc
         methods=vars(verify_priority)
+    if n==368:
+        from . import verify_crowd
+        methods=vars(verify_crowd)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}

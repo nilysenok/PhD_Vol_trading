@@ -169,3 +169,62 @@ def verify361(p,sig):
                 assert np.allclose(v[k]['pair_'+key.lower()],values,rtol=0,atol=1.e-6)
     p.prove_pairs=prove
     return entries
+
+
+def verify368(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    def past(i,j,h,cfg,count=False):
+        x=p.high if cfg.upper else p.low
+        values=[]
+        for t in range(i-1,i-41,-1):
+            if np.isfinite(p.close[t,j,-1]+p.volume[t,j,h]):
+                values.append(p.volume[t,j,h]*(1 if count else x[t,j,h]))
+                if len(values)==20:
+                    return Fraction(str(median(values)))
+        return 0
+    def choice(p,sig,k,d,pool,active,cfg):
+        if k in 'TX':
+            return set()
+        if k=='B':
+            return {j for j,a in pool.items() if
+                    past(p.first+d+4,j,8,cfg,True)*cfg.participation>=100*int(a['q'])}
+        return set(pool)
+    entries=snapshot(p,sig,choice)
+    snap=p.snapshot
+    def inspect(b,cfg):
+        snap(b,cfg)
+        p.weights={}
+        for k,r in b.items():
+            first=r['day'].astype(np.int64)*54+r['buy']
+            end=r['day'].astype(np.int64)*54+r['sell']
+            for a in r:
+                d,j=int(a['day']),int(a['j'])
+                boundary=d*54+int(entries[k][d,j])
+                active=set(map(int,r['j'][(first<boundary)&(end>=boundary)&(r['q']>0)]))
+                assert a['occupied']==sum(2**j for j in active)
+                assert a['cohort']==np.sum((r['day']==d)&(r['buy']==a['buy']))
+                group=next((set(g.split()) for g in SECTORS if NAMES[j] in g.split()),set())
+                half=k=='C' and any(NAMES[v] in group for v in active)
+                p.weights[k,d,j]=.5 if half else 1.
+    p.snapshot=inspect
+    p.check_weight=lambda k,d,j,prior:p.weights[k,d,j]
+    def ceiling(k,i,j,cfg,v):
+        if k!='A':
+            return v
+        d=i-p.first
+        slot=int(entries[k][d,j])
+        peers=np.flatnonzero(sig['Asignal'][d]&(entries[k][d]==slot))
+        return min(past(i,u,slot+cfg.delay,cfg) for u in peers)
+    p.verify_ceiling=ceiling
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            x=b[k]
+            assert v[k]['amount_changes']==[int(a.sum()) for a in np.split(x['q']!=b['U']['q'],
+                                          [np.searchsorted(x['day'],p.split)])]
+            assert v[k]['simultaneous']==sum(x['cohort']>1)
+            assert v[k]['partial']==sum(x['effective']==.5)
+    p.prove_pairs=prove
+    return entries

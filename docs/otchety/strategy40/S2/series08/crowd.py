@@ -82,6 +82,8 @@ def run(p,k,rule,cfg):
             j=int(a['j'])
             assert j not in owners
             budget=min(wallet[j],cfg.reserve)
+            if hasattr(p,'pre_buy'):
+                p.pre_buy(p,k,a,cfg,owners)
             p.special_fill=purchase
             submit(a,budget)
             del p.special_fill

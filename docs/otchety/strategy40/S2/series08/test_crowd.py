@@ -72,3 +72,36 @@ def test361_pair_ranks_and_unavailable():
     assert not choice(p,'C',124,ready,set(ready),Scenario())
     p.close[124,1:,1]=100.
     assert not choice(p,'A',124,ready,set(ready),Scenario())
+
+
+def test368_observation_and_budget():
+    from . import rules368 as m
+    p,r,a,b,c,d=example360()
+    p.choice=m.choice
+    m.install(p)
+    p.volume[80:120,a,13]=50
+    p.open[120,a,13]=101.
+    p.entries['A'][120,c]=13
+    x=run(p,'A',r['A'],Scenario())
+    assert x[0]['cohort']==2 and x[0]['limit']==x[1]['limit']
+    p.volume[120:,a,13]=180000.
+    p.med={}
+    y=run(p,'A',r['A'],Scenario())
+    assert x[0]['posted']==y[0]['posted']
+    p.vol8[124,c]=1000.
+    z=run(p,'B',r['B'],Scenario())
+    assert z[z['j']==c][0]['sell']==224
+    p.open[120,a,13]=100.
+    q=run(p,'C',r['C'],Scenario())
+    assert q[q['j']==b][0]['effective']==.5
+    old=q[q['j']==a][0].copy()
+    fresh=q[q['j']==b][0].copy()
+    fresh['day']=4
+    old['sell']=4*54+int(p.entries['C'][124,b])
+    m.before(p,'C',fresh,Scenario(delay=1),{a:old})
+    assert fresh['effective']==.5
+    old['sell']-=1
+    m.before(p,'C',fresh,Scenario(delay=1),{a:old})
+    assert fresh['effective']==1.
+    p.vol8[124,c]=1000.
+    assert m.choice(p,'B',124,{c:dict(q=100)},set(),Scenario())=={c}
