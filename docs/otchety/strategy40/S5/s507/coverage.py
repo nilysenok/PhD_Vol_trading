@@ -205,3 +205,63 @@ def check_folds(full,others,part):
         require(tuple(map(sum,zip(*values)))==tuple((len(group)-1)*x for x in totals(full)),
                 'mass and numerators')
         require(all(0<=others[k]['weight']<=full['weight'] for k in group),'support monotonicity')
+
+
+def cell_report(label,rows,aggregate):
+    """Report each real cell only. Sums in slot units, averages and contributions per nominal."""
+    validate(label,rows)
+    tables=defaultdict(lambda:[[],[]])
+    for r in rows:
+        tables[r.cell][r.group].append(r)
+    sizes={h:min(len(g[0]),len(g[1])) for h,g in tables.items()}
+    w=sum(sizes.values())
+    require(w==aggregate['weight'] and len(sizes)==aggregate['cells'] and
+            sum(m>0 for m in sizes.values())==aggregate['common'],'cell inventory')
+    report=[]
+    for i in range(2):
+        audit={k:Q(0) for k in (*FIELDS,'x')}
+        for h,pair in sorted(tables.items()):
+            side=pair[i]
+            if not side:
+                continue
+            n=len(side)
+            mass=sizes[h]
+            payment={k:sum(Q(getattr(q,k)) for q in side) for k in FIELDS}
+            payment['x']=payment['money']-payment['rf']
+            mean={k:a/(n*Q(WEIGHT)) for k,a in payment.items()}
+            value=None
+            if mass:
+                value={k:m*mass/w for k,m in mean.items()}
+                for k,v in value.items():
+                    audit[k]+=v
+            report.append(dict(side=i,cell=h,n=n,opposite=len(pair[1-i]),
+                mass=mass,weight=Q(mass,n),sums=payment,mean=mean,contribution=value))
+        if w:
+            require({k:str(v) for k,v in audit.items()}==
+                    aggregate['groups'][i]['weighted']['levels'],'conditional levels')
+    require(sum(v['n'] for v in report)==len(rows),'unreported observations')
+    return report
+
+
+def decompose(positive,negative):
+    """Exact arithmetic on immutable component sums before the official accumulation.
+    Entries are dictionaries of appointment key -> (gross, fee, allocated usage cost).
+    """
+    shared=positive.keys()&negative.keys()
+    def summary(data,keys):
+        gross,fee,rf=[sum((Q(data[k][i]) for k in keys),Q()) for i in range(3)]
+        return dict(n=len(keys),gross=gross,fee=fee,rf=rf,net=gross-fee,x=gross-fee-rf)
+    def difference(a,b):
+        return {k:a[k]-b[k] for k in a}
+    all_left=summary(positive,positive)
+    all_right=summary(negative,negative)
+    common_left=summary(positive,shared)
+    common_right=summary(negative,shared)
+    added=summary(positive,positive.keys()-shared)
+    lost=summary(negative,negative.keys()-shared)
+    common=difference(common_left,common_right)
+    delta=difference(all_left,all_right)
+    require(all(delta[k]==added[k]-lost[k]+common[k] for k in delta),'exchange identity')
+    return dict(left=all_left,right=all_right,kept_left=common_left,kept_right=common_right,
+                changed=common,added=added,lost=lost,delta=delta,
+                fraction=-delta['fee']/delta['net'] if delta['net'] else None)

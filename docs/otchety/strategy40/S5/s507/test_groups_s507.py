@@ -113,3 +113,31 @@ def test_exclusion_bounds_and_mislabels():
             matched('A_J',bad)
     with pytest.raises(ValueError):
         list(folds(rows,2))
+
+
+def test_cell_totals():
+    from s507.coverage import cell_report
+    rows=[make(0,1,-1),make(1,1,-3),make(2,0,-4),make(3,0,-8,1)]
+    a=matched('A_J',rows)
+    rep=cell_report('A_J',rows,a)
+    assert len(rep)==3 and rep[1]['opposite']==0 and rep[1]['contribution'] is None
+    assert rep[-1]['weight']==Q(1,2) and rep[-1]['mean']==rep[-1]['contribution']
+    a['groups'][1]['weighted']['levels']['x']='0'
+    with pytest.raises(ValueError):
+        cell_report('A_J',rows,a)
+    lonely=rows[:2]
+    single,=cell_report('A_J',lonely,matched('A_J',lonely))
+    assert single['mass']==0 and single['contribution'] is None and single['sums']['money']<0
+
+
+def test_savings_and_modified_common_trades():
+    from s507.coverage import decompose
+    left={'k':(9,10,1),'l':(7,10,0)}
+    right={**left,'m':(6,10,1),'n':(2,10,0)}
+    s=decompose(left,right)
+    assert s['fraction']==Q(5,3) and s['delta']['net']==12
+    assert s['left']['net']==-4 and s['left']['x']==-5 and s['lost']['net']==-12
+    assert decompose(right,right)['fraction'] is None
+    for a,b in [((15,10,0),(30,20,0)),((11,10,0),(16,10,0))]:
+        r=decompose({'same':a},{'same':b,'lost':(7,10,0)})
+        assert r['delta']['net']==-2 and r['lost']['net']==-3 and r['changed']['net']==-5
