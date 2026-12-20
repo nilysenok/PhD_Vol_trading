@@ -106,3 +106,24 @@ def test391_majority_and_index(delay):
     b=run()
     assert b['A']['trigger']==b['C']['trigger']==-1
     assert b['B']['trigger']==31
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test392_evening_signal(delay):
+    from .rules392 import rules,GROUPS
+    from series04.test_holds import example
+    p,_=example()
+    p.split=10
+    p.close[120,0,42:44]=98.
+    p.open[120,0,43:45]=98.
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['buy']==43+delay and b['A']['sell']==44+delay
+    assert b['B']['sell']==45+delay and b['C']['sell']==62 and b['C']['trigger']==50
+    p.close[120,0,44]=np.nan
+    p.close[120,0,50]=98.
+    x=run()
+    assert x['A']['sell']==b['A']['sell']
+    assert x['B']['sell']==x['C']['sell']==51+delay
+    assert x['C']['hit']>=0 and x['C']['trigger']==-1 and not x['C']['future_net'].any()

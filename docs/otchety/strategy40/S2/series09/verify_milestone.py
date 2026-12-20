@@ -190,3 +190,32 @@ def verify391(p,sig):
     def due(p,k,i,j,b,t,cfg):
         return (51 if t<0 else t+1)+cfg.delay
     return benefits(p,verify(p,sig,event,fallback=due))
+
+
+def bridge(p,entries):
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCF':
+            sums=np.zeros((2,4),np.int64)
+            for x,y in zip(b[k],b['T']):
+                assert (x['day'],x['j'],x['q'],x['o'])==(y['day'],y['j'],y['q'],y['o'])
+                change=x['net']-y['net']
+                next_day=sum(x['future_net'])-sum(y['future_net'])
+                sums[int(x['day']>=p.split)]+=[x['sell']!=y['sell'],change-next_day,next_day,x['early_miss']]
+            assert np.array_equal(sums/[1,100,100,1],v[k]['bridge'])
+    p.prove_pairs=prove
+    return entries
+
+
+def verify392(p,sig):
+    def event(p,k,i,j,b,o,q,cfg,bounds):
+        if k not in 'BC':
+            return -1
+        t=44 if k=='B' else 50
+        return t if bounds[int(k=='C')]<=p.close[i,j,t] else -1
+    def deadline(p,k,i,j,b,t,cfg):
+        if t==50 or k=='F':
+            return 0
+        return (44 if k=='A' else t+1 if t>=0 else 51)+cfg.delay
+    return bridge(p,verify(p,sig,event,fallback=deadline))
