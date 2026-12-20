@@ -43,7 +43,7 @@ def info(p,b):
     np.add.at(blocked,c['day'],c['debit']/100)
     v.update(first=(c['net']-c['next_net']).sum()/100,second=c['next_net'].sum()/100,
              after=c['next_net'].sum()/100-v['overnight'],peak=blocked.max(),
-             average=gross/100/len(p.days),interest=blocked[:-1]@p.rf[1:])
+             average=gross/100/len(p.days),interest=np.sum(blocked[:-1]*p.rf[1:]))
     return v
 
 

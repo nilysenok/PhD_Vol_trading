@@ -53,6 +53,8 @@ def validate(name,n):
     dest=TEMP/name
     r=json.loads((dest/'summary.json').read_text())
     assert r['number']==n
+    with np.load(dest/'signals.npz') as data:
+        rates=data['rf']
     for sc,t in r['scenarios'].items():
         with np.load(dest/(sc+'.npz')) as file:
             books=dict(file)
@@ -60,6 +62,8 @@ def validate(name,n):
             v=t['extra'][k]
             rows=books[k]
             overnight=rows[rows['sell']>=54]
+            cost=sum(x['debit']*rates[x['day']+1]/100 for x in overnight)
+            assert abs(cost-v['interest'])<1e-6
             assert len(overnight)==v['count']
             assert round(v['second']*100)==sum(int(x['next_net']) for x in overnight)
             assert round(v['first']*100)==sum(int(x['net']-x['next_net']) for x in overnight)
@@ -68,5 +72,6 @@ def validate(name,n):
         if n==138:
             for a,d in zip('ABC','DTU'):
                 assert r['spec'][a]==[46,49,'hold','past'] and r['spec'][d]==[46,49,'target','past']
-                for x,y in zip(books[a],books[d],strict=True):
+                assert len(books[a])==len(books[d])
+                for x,y in zip(books[a],books[d]):
                     assert all(x[s]==y[s] for s in ('debit','o','q','buy','day','j'))
