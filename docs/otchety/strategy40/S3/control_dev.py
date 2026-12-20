@@ -24,7 +24,10 @@ def tape():
     idx = old.D.read_imoex(mode)
     rates = old.D.read_rate(mode)
     mk = old.D3.build_market3(h, idx, last=old.END, rate=rates)
-    payouts = dv.read_svod(mode)
+    file = Path(__file__).resolve().parents[4] / 'data/run/strategy40/references/s3_events.csv'
+    if hashlib.sha256(file.read_bytes()).hexdigest() != '8b1c05dda855c18bd6f9ab6b8c70511797a1517bf78165e150a0bab2b0afa11d':
+        raise ValueError('development reference fingerprint')
+    payouts = dv.read_svod(mode, file)
     if payouts.record.max() > old.END or h.datetime.max().normalize() > old.END:
         raise ValueError('development cutoff')
     events = dv.events_by_ticker(payouts, mk.cal['D'])

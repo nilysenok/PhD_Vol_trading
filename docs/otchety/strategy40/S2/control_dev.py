@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import sys
-import tempfile
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import date
@@ -23,41 +22,34 @@ from moex_volatility.kontr.pravila import stavka_klyuchevaya as rate
 END = date(2021, 12, 30)
 
 
-def bounded(file, target, keys):
-    with file.open(encoding='utf-8-sig', newline='') as src, target.open(
-        'x', encoding='utf-8', newline=''
-    ) as dst:
-        r = csv.DictReader(src, strict=True)
-        w = csv.DictWriter(dst, fieldnames=r.fieldnames, lineterminator='\n')
-        w.writeheader()
-        for row in r:
-            if all(date.fromisoformat(row[k]) <= END for k in keys):
-                w.writerow(row)
-    return hashlib.sha256(target.read_bytes()).hexdigest()
+REFS = Path(__file__).resolve().parents[4] / 'data/run/strategy40/references'
+EXPECTED = dict(
+    dividends='1863d0e5bc1e81d14966d34eb6c432f8e593dcbf9f140a182e67850d85146b49',
+    rates='b1690811f656ffeac58b17ffc88d3dbad6fd216bb87294ce0e07ae57bfe03487',
+)
 
 
 @contextmanager
 def inputs():
     if not __debug__ or ps.RAZRABOTKA.konec.date() != END or bars.RAZRABOTKA_KONEC.date() != END:
         raise RuntimeError('invalid cutoff or disabled checks')
-    with tempfile.TemporaryDirectory(prefix='s2dev-') as tmp:
-        events, rates = Path(tmp) / 'div.csv', Path(tmp) / 'rates.csv'
-        digests = dict(
-            dividends=bounded(dividendy.CSV, events, ('record_date', 'last_cum_date')),
-            rates=bounded(rate.FAKT, rates, (rate.KOLONKA_DATY,)),
-        )
-        source = krug.istochnik(
-            lambda tf: bars.zagruzit(tf, 'razrabotka'),
-            lambda tf: bars.zagruzit_indeks(tf, 'razrabotka'),
-            sobytiya_tablica=dividendy.zagruzit(ps.RAZRABOTKA.konec, events),
-        )
+    events, rates = REFS / 's2_events.csv', REFS / 's2_rates.csv'
+    digests = dict(dividends=hashlib.sha256(events.read_bytes()).hexdigest(),
+                   rates=hashlib.sha256(rates.read_bytes()).hexdigest())
+    if digests != EXPECTED:
+        raise ValueError('development reference fingerprint')
+    source = krug.istochnik(
+        lambda tf: bars.zagruzit(tf, 'razrabotka'),
+        lambda tf: bars.zagruzit_indeks(tf, 'razrabotka'),
+        sobytiya_tablica=dividendy.zagruzit(ps.RAZRABOTKA.konec, events),
+    )
 
-        def rf(days):
-            if len(days) and days.max().date() > END:
-                raise ValueError('rate cutoff')
-            return rate.stavka(days, rates)
+    def rf(days):
+        if len(days) and days.max().date() > END:
+            raise ValueError('rate cutoff')
+        return rate.stavka(days, rates)
 
-        yield source, rf, digests
+    yield source, rf, digests
 
 
 def s2_only(source, rf, variant):
