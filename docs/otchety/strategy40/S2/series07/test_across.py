@@ -97,3 +97,20 @@ def test_first_crossing_uses_only_completed_bars_and_no_auction_index():
     assert choices(p,120,0)==(0,8,8)
     p.market[121,1,0]=100.
     assert choices(p,120,0)==(0,8,0)
+
+
+def test_gap_recovery_compares_different_slots_in_the_same_morning():
+    from .rules309 import GROUPS,detail
+    p,x=example()
+    p.days=pd.date_range('2018-12-31',periods=19)
+    p.split=1
+    src=order(p,np.zeros_like(x,float),np.ones_like(x,float),x,224)
+    for delay in (0,1):
+        times=dict(A=3,B=2,C=4,D=43,T=43,U=46,V=2,W=8)
+        rows=move(p,src,times,dict.fromkeys('ABCVW',1))
+        cfg=Scenario(delay=delay)
+        b=mixed(p,rows,cfg,GROUPS)
+        c=detail(p,b,{},cfg)['C']
+        assert c['shifted']==c['last']['shifted']==[1,0]
+        assert c['times']==[0,0,1,0,0,0,0]
+        assert c['to_morning']['years']==[1,1,1]

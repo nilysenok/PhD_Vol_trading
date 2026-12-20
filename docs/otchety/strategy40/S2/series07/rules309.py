@@ -2,8 +2,8 @@
 from decimal import Decimal
 import numpy as np
 from .orders import source,coverage
-from .across import move,ordered,compare
-from .rules308 import detail as old,PAIRS,MATCH,VARIABLE,FILES as PRIOR
+from .across import move,ordered,compare,parts,crosses
+from .rules308 import PAIRS,MATCH,VARIABLE,FILES as PRIOR
 
 FILES=(*PRIOR,'rules308.py')
 GROUPS=[tuple('ABCDTUVW')]
@@ -43,7 +43,11 @@ def rules(p):
 
 
 def detail(p,b,arr,cfg):
-    extra=old(p,b,arr,cfg)
+    extra=parts(p,b,arr,cfg,PAIRS)
+    u,v=ordered(b['U']),ordered(b['V'])
+    for k in 'ABCV':
+        x=ordered(b[k])
+        extra[k].update(evening=compare(p,x,u,cfg),to_morning=crosses(p,x,v))
     for k in 'ABC':
         x=ordered(b[k])
         extra[k].update(last=compare(p,x,ordered(b['W']),cfg),
