@@ -45,6 +45,9 @@ def audit(p,name,n,output,folder):
     if n>=358:
         from . import verify_dynamic
         methods=vars(verify_dynamic)
+    if n>=360:
+        from . import verify_crowd
+        methods=vars(verify_crowd)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
