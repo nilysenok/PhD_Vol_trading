@@ -1,0 +1,3173 @@
+{
+ "378A": {
+  "bi": {
+   "common_loss": 122454.7233047631,
+   "count": 42,
+   "opposite": 49,
+   "other": -399319.76111204294,
+   "own": -175812.23,
+   "total_loss": 2154067.2
+  },
+  "previous": {
+   "common_loss": 1014537.96,
+   "count": 301,
+   "opposite": 240,
+   "other": -4742598.74,
+   "own": -1226024.8,
+   "total_loss": 2154067.2
+  },
+  "previous_stock": {
+   "common_loss": 582658.09,
+   "count": 268,
+   "opposite": 103,
+   "other": -2148458.08,
+   "own": -669737.56,
+   "total_loss": 2900357.51
+  }
+ },
+ "378B": {
+  "bi": {
+   "common_loss": 236769.0893774653,
+   "count": 49,
+   "opposite": 60,
+   "other": -372248.75374152214,
+   "own": -509182.92,
+   "total_loss": 7227138.59
+  },
+  "previous": {
+   "common_loss": 2919098.39,
+   "count": 404,
+   "opposite": 255,
+   "other": -6508005.75,
+   "own": -4454884.75,
+   "total_loss": 7227138.59
+  },
+  "previous_stock": {
+   "common_loss": 2166194.77,
+   "count": 565,
+   "opposite": 139,
+   "other": -4364336.42,
+   "own": -2459242.14,
+   "total_loss": 10542181.87
+  }
+ },
+ "378C": {
+  "bi": {
+   "common_loss": 220873.94706072006,
+   "count": 45,
+   "opposite": 56,
+   "other": -367704.7505360648,
+   "own": -431169.89,
+   "total_loss": 6125532.9
+  },
+  "previous": {
+   "common_loss": 2634085.77,
+   "count": 372,
+   "opposite": 242,
+   "other": -6025581.71,
+   "own": -3836444.08,
+   "total_loss": 6125532.9
+  },
+  "previous_stock": {
+   "common_loss": 1909572.96,
+   "count": 496,
+   "opposite": 112,
+   "other": -3901418.03,
+   "own": -2154390.2,
+   "total_loss": 9018550.86
+  }
+ },
+ "379A": {
+  "bi": {
+   "common_loss": 42187.61907013286,
+   "count": 21,
+   "opposite": 33,
+   "other": -222502.92117595562,
+   "own": -69710.15,
+   "total_loss": 968351.12
+  },
+  "previous": {
+   "common_loss": 447545.83,
+   "count": 166,
+   "opposite": 125,
+   "other": -3008675.7,
+   "own": -547826.13,
+   "total_loss": 968351.12
+  },
+  "previous_stock": {
+   "common_loss": 270561.12,
+   "count": 101,
+   "opposite": 42,
+   "other": -934498.23,
+   "own": -296753.32,
+   "total_loss": 1075522.3
+  }
+ },
+ "379B": {
+  "bi": {
+   "common_loss": 35358.31535883112,
+   "count": 17,
+   "opposite": 22,
+   "other": -167721.23207653954,
+   "own": -63903.01,
+   "total_loss": 841230.89
+  },
+  "previous": {
+   "common_loss": 382976.29,
+   "count": 129,
+   "opposite": 98,
+   "other": -2182172.05,
+   "own": -448424.61,
+   "total_loss": 841230.89
+  },
+  "previous_stock": {
+   "common_loss": 197560.67,
+   "count": 84,
+   "opposite": 24,
+   "other": -939312.36,
+   "own": -209017.04,
+   "total_loss": 1126549.96
+  }
+ },
+ "379C": {
+  "bi": {
+   "common_loss": 33954.59908828863,
+   "count": 7,
+   "opposite": 11,
+   "other": -120676.07677632432,
+   "own": -35726.73,
+   "total_loss": 439459.12
+  },
+  "previous": {
+   "common_loss": 164404.2,
+   "count": 52,
+   "opposite": 42,
+   "other": -1236007.59,
+   "own": -216856.08,
+   "total_loss": 439459.12
+  },
+  "previous_stock": {
+   "common_loss": 77411.23,
+   "count": 18,
+   "opposite": 17,
+   "other": -248222.42,
+   "own": -81277.42,
+   "total_loss": 484065.63
+  }
+ },
+ "380A": {
+  "bi": {
+   "common_loss": 149893.27516728445,
+   "count": 45,
+   "opposite": 51,
+   "other": -452500.3310152149,
+   "own": -230415.63,
+   "total_loss": 2400567.13
+  },
+  "previous": {
+   "common_loss": 1088800.05,
+   "count": 311,
+   "opposite": 238,
+   "other": -4763805.04,
+   "own": -1351336.37,
+   "total_loss": 2400567.13
+  },
+  "previous_stock": {
+   "common_loss": 664761.74,
+   "count": 278,
+   "opposite": 111,
+   "other": -2185446.24,
+   "own": -764237.02,
+   "total_loss": 3208289.18
+  }
+ },
+ "380B": {
+  "bi": {
+   "common_loss": 115167.68631848622,
+   "count": 35,
+   "opposite": 44,
+   "other": -344004.95526118396,
+   "own": -158445.65,
+   "total_loss": 1851542.19
+  },
+  "previous": {
+   "common_loss": 876008.86,
+   "count": 255,
+   "opposite": 182,
+   "other": -4080352.93,
+   "own": -1079911.88,
+   "total_loss": 1851542.19
+  },
+  "previous_stock": {
+   "common_loss": 511243.41,
+   "count": 202,
+   "opposite": 74,
+   "other": -1818052.97,
+   "own": -578610.08,
+   "total_loss": 2534018.48
+  }
+ },
+ "380C": {
+  "bi": {
+   "common_loss": 118639.5154336359,
+   "count": 43,
+   "opposite": 48,
+   "other": -377526.9861451352,
+   "own": -235154.62,
+   "total_loss": 2244811.05
+  },
+  "previous": {
+   "common_loss": 1043796.22,
+   "count": 296,
+   "opposite": 227,
+   "other": -4758336.76,
+   "own": -1194791.09,
+   "total_loss": 2244811.05
+  },
+  "previous_stock": {
+   "common_loss": 523074.6,
+   "count": 220,
+   "opposite": 98,
+   "other": -1795417.09,
+   "own": -613092.31,
+   "total_loss": 2803821.38
+  }
+ },
+ "381A": {
+  "bi": {
+   "common_loss": 129362.1733047631,
+   "count": 42,
+   "opposite": 50,
+   "other": -399319.76111204294,
+   "own": -195231.1,
+   "total_loss": 2259184.42
+  },
+  "previous": {
+   "common_loss": 1053050.38,
+   "count": 298,
+   "opposite": 239,
+   "other": -4693271.46,
+   "own": -1293540.03,
+   "total_loss": 2259184.42
+  },
+  "previous_stock": {
+   "common_loss": 613972.91,
+   "count": 267,
+   "opposite": 100,
+   "other": -2147934.48,
+   "own": -706440.16,
+   "total_loss": 3059041.25
+  }
+ },
+ "381B": {
+  "bi": {
+   "common_loss": 125994.7738929984,
+   "count": 42,
+   "opposite": 48,
+   "other": -403279.380046684,
+   "own": -183766.01,
+   "total_loss": 2105192.28
+  },
+  "previous": {
+   "common_loss": 1002437.24,
+   "count": 292,
+   "opposite": 234,
+   "other": -4633216.47,
+   "own": -1212588.76,
+   "total_loss": 2105192.28
+  },
+  "previous_stock": {
+   "common_loss": 574240.33,
+   "count": 254,
+   "opposite": 100,
+   "other": -2043807.9,
+   "own": -667785.95,
+   "total_loss": 2910088.76
+  }
+ },
+ "381C": {
+  "bi": {
+   "common_loss": 2250.806365581582,
+   "count": 6,
+   "opposite": 8,
+   "other": -21865.64322208597,
+   "own": -6202.47,
+   "total_loss": 206531.56
+  },
+  "previous": {
+   "common_loss": 87156.21,
+   "count": 45,
+   "opposite": 34,
+   "other": -826544.01,
+   "own": -104599.9,
+   "total_loss": 206531.56
+  },
+  "previous_stock": {
+   "common_loss": 41692.14,
+   "count": 22,
+   "opposite": 4,
+   "other": -213342.18,
+   "own": -50733.41,
+   "total_loss": 220355.38
+  }
+ },
+ "382A": {
+  "bi": {
+   "common_loss": 6.52,
+   "count": 1,
+   "opposite": 3,
+   "other": -411.7647058823529,
+   "own": -6.52,
+   "total_loss": 81708.19
+  },
+  "previous": {
+   "common_loss": 18767.8,
+   "count": 5,
+   "opposite": 7,
+   "other": -144812.17,
+   "own": -28163.55,
+   "total_loss": 81708.19
+  },
+  "previous_stock": {
+   "common_loss": 1602.92,
+   "count": 2,
+   "opposite": 2,
+   "other": -5838.07,
+   "own": -1602.92,
+   "total_loss": 104238.52
+  }
+ },
+ "382B": {
+  "bi": {
+   "common_loss": 205.09,
+   "count": 1,
+   "opposite": 0,
+   "other": -8048.87735262406,
+   "own": -205.09,
+   "total_loss": 22087.03
+  },
+  "previous": {
+   "common_loss": 1376.92,
+   "count": 3,
+   "opposite": 1,
+   "other": -99694.1,
+   "own": -1376.92,
+   "total_loss": 22087.03
+  },
+  "previous_stock": {
+   "common_loss": 240.27,
+   "count": 2,
+   "opposite": 0,
+   "other": -511.47,
+   "own": -277.36,
+   "total_loss": 26620.47
+  }
+ },
+ "382C": {
+  "bi": {
+   "common_loss": 6.52,
+   "count": 1,
+   "opposite": 3,
+   "other": -411.7647058823529,
+   "own": -6.52,
+   "total_loss": 66234.97
+  },
+  "previous": {
+   "common_loss": 16688.93,
+   "count": 4,
+   "opposite": 7,
+   "other": -102109.25,
+   "own": -26084.68,
+   "total_loss": 66234.97
+  },
+  "previous_stock": {
+   "common_loss": 1602.92,
+   "count": 2,
+   "opposite": 2,
+   "other": -5838.07,
+   "own": -1602.92,
+   "total_loss": 83587.63
+  }
+ },
+ "383A": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 20517.91
+  },
+  "previous": {
+   "common_loss": 655.16,
+   "count": 1,
+   "opposite": 1,
+   "other": -43082.67,
+   "own": -655.16,
+   "total_loss": 20517.91
+  },
+  "previous_stock": {
+   "common_loss": 655.16,
+   "count": 1,
+   "opposite": 0,
+   "other": -1264.0,
+   "own": -655.16,
+   "total_loss": 20517.91
+  }
+ },
+ "383B": {
+  "bi": {
+   "common_loss": 31153.950246603443,
+   "count": 10,
+   "opposite": 13,
+   "other": -101998.1292490684,
+   "own": -45623.46,
+   "total_loss": 378651.35
+  },
+  "previous": {
+   "common_loss": 218546.03,
+   "count": 72,
+   "opposite": 60,
+   "other": -1613056.86,
+   "own": -253579.26,
+   "total_loss": 378651.35
+  },
+  "previous_stock": {
+   "common_loss": 73574.86,
+   "count": 29,
+   "opposite": 13,
+   "other": -300526.35,
+   "own": -88127.09,
+   "total_loss": 427331.97
+  }
+ },
+ "383C": {
+  "bi": {
+   "common_loss": 75298.29889209635,
+   "count": 20,
+   "opposite": 24,
+   "other": -237116.62711893412,
+   "own": -95128.52,
+   "total_loss": 1100256.55
+  },
+  "previous": {
+   "common_loss": 509656.97,
+   "count": 160,
+   "opposite": 116,
+   "other": -3121087.62,
+   "own": -583831.04,
+   "total_loss": 1100256.55
+  },
+  "previous_stock": {
+   "common_loss": 223366.19,
+   "count": 85,
+   "opposite": 42,
+   "other": -724933.31,
+   "own": -246686.44,
+   "total_loss": 1372711.93
+  }
+ },
+ "384A": {
+  "bi": {
+   "common_loss": 86967.42557459146,
+   "count": 31,
+   "opposite": 37,
+   "other": -312737.2879472786,
+   "own": -125404.78,
+   "total_loss": 1631924.4
+  },
+  "previous": {
+   "common_loss": 764287.99,
+   "count": 233,
+   "opposite": 189,
+   "other": -3921406.62,
+   "own": -897178.38,
+   "total_loss": 1631924.4
+  },
+  "previous_stock": {
+   "common_loss": 387422.46,
+   "count": 163,
+   "opposite": 64,
+   "other": -1386067.55,
+   "own": -452029.39,
+   "total_loss": 1916416.87
+  }
+ },
+ "384B": {
+  "bi": {
+   "common_loss": 95396.45265181434,
+   "count": 33,
+   "opposite": 43,
+   "other": -328967.8353461781,
+   "own": -126370.87,
+   "total_loss": 1764820.61
+  },
+  "previous": {
+   "common_loss": 880992.05,
+   "count": 245,
+   "opposite": 187,
+   "other": -3923195.91,
+   "own": -1040523.13,
+   "total_loss": 1764820.61
+  },
+  "previous_stock": {
+   "common_loss": 469821.53,
+   "count": 205,
+   "opposite": 82,
+   "other": -1759040.28,
+   "own": -527012.23,
+   "total_loss": 2399560.21
+  }
+ },
+ "384C": {
+  "bi": {
+   "common_loss": 99330.25633283929,
+   "count": 34,
+   "opposite": 30,
+   "other": -294843.6881601929,
+   "own": -131087.41,
+   "total_loss": 1411939.41
+  },
+  "previous": {
+   "common_loss": 679092.35,
+   "count": 215,
+   "opposite": 136,
+   "other": -3555378.05,
+   "own": -823886.1,
+   "total_loss": 1411939.41
+  },
+  "previous_stock": {
+   "common_loss": 337899.33,
+   "count": 150,
+   "opposite": 54,
+   "other": -1266337.12,
+   "own": -389172.29,
+   "total_loss": 1814637.27
+  }
+ },
+ "385A": {
+  "bi": {
+   "common_loss": 16615.214865634916,
+   "count": 13,
+   "opposite": 16,
+   "other": -74698.2070118686,
+   "own": -25187.3,
+   "total_loss": 488375.32
+  },
+  "previous": {
+   "common_loss": 259255.88,
+   "count": 106,
+   "opposite": 66,
+   "other": -1955369.68,
+   "own": -282500.31,
+   "total_loss": 488375.32
+  },
+  "previous_stock": {
+   "common_loss": 85928.95,
+   "count": 52,
+   "opposite": 16,
+   "other": -305461.21,
+   "own": -104549.37,
+   "total_loss": 530029.95
+  }
+ },
+ "385B": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 2,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 45128.77
+  },
+  "previous": {
+   "common_loss": 4225.63,
+   "count": 5,
+   "opposite": 3,
+   "other": -170236.4,
+   "own": -4225.63,
+   "total_loss": 45128.77
+  },
+  "previous_stock": {
+   "common_loss": 2936.21,
+   "count": 3,
+   "opposite": 0,
+   "other": -22757.0,
+   "own": -2936.21,
+   "total_loss": 60517.24
+  }
+ },
+ "385C": {
+  "bi": {
+   "common_loss": 115847.24726136801,
+   "count": 33,
+   "opposite": 39,
+   "other": -397883.1047040141,
+   "own": -150375.44,
+   "total_loss": 1595946.76
+  },
+  "previous": {
+   "common_loss": 899074.37,
+   "count": 239,
+   "opposite": 146,
+   "other": -3945513.21,
+   "own": -1056026.92,
+   "total_loss": 1595946.76
+  },
+  "previous_stock": {
+   "common_loss": 500271.12,
+   "count": 217,
+   "opposite": 46,
+   "other": -1960732.55,
+   "own": -568720.67,
+   "total_loss": 2139337.03
+  }
+ },
+ "386A": {
+  "bi": {
+   "common_loss": 132854.19859888076,
+   "count": 39,
+   "opposite": 43,
+   "other": -375679.2248976122,
+   "own": -182017.11,
+   "total_loss": 2032924.1
+  },
+  "previous": {
+   "common_loss": 960734.77,
+   "count": 265,
+   "opposite": 209,
+   "other": -4286201.1,
+   "own": -1182407.83,
+   "total_loss": 2032924.1
+  },
+  "previous_stock": {
+   "common_loss": 554470.03,
+   "count": 226,
+   "opposite": 92,
+   "other": -1925119.32,
+   "own": -638318.31,
+   "total_loss": 2702325.31
+  }
+ },
+ "386B": {
+  "bi": {
+   "common_loss": 127535.9633047631,
+   "count": 42,
+   "opposite": 49,
+   "other": -399319.76111204294,
+   "own": -193060.66,
+   "total_loss": 2293545.78
+  },
+  "previous": {
+   "common_loss": 1056212.75,
+   "count": 302,
+   "opposite": 239,
+   "other": -4758385.92,
+   "own": -1292156.53,
+   "total_loss": 2293545.78
+  },
+  "previous_stock": {
+   "common_loss": 612156.92,
+   "count": 267,
+   "opposite": 103,
+   "other": -2147389.66,
+   "own": -705666.59,
+   "total_loss": 3091063.14
+  }
+ },
+ "386C": {
+  "bi": {
+   "common_loss": 96251.14006725661,
+   "count": 29,
+   "opposite": 35,
+   "other": -285671.318492582,
+   "own": -136848.41,
+   "total_loss": 1501524.75
+  },
+  "previous": {
+   "common_loss": 729736.61,
+   "count": 215,
+   "opposite": 150,
+   "other": -3520278.23,
+   "own": -869970.26,
+   "total_loss": 1501524.75
+  },
+  "previous_stock": {
+   "common_loss": 386179.22,
+   "count": 157,
+   "opposite": 60,
+   "other": -1354964.38,
+   "own": -434688.93,
+   "total_loss": 2009710.84
+  }
+ },
+ "387A": {
+  "bi": {
+   "common_loss": 90476.17108910404,
+   "count": 39,
+   "opposite": 56,
+   "other": -376791.808037359,
+   "own": -106179.07,
+   "total_loss": 1674943.49
+  },
+  "previous": {
+   "common_loss": 813717.14,
+   "count": 263,
+   "opposite": 198,
+   "other": -4310304.08,
+   "own": -939844.04,
+   "total_loss": 1674943.49
+  },
+  "previous_stock": {
+   "common_loss": 349958.16,
+   "count": 178,
+   "opposite": 83,
+   "other": -1340720.3,
+   "own": -429034.65,
+   "total_loss": 1931958.8
+  }
+ },
+ "387B": {
+  "bi": {
+   "common_loss": 54399.922296381796,
+   "count": 16,
+   "opposite": 22,
+   "other": -216699.33135809607,
+   "own": -57821.31,
+   "total_loss": 508652.85
+  },
+  "previous": {
+   "common_loss": 246805.19,
+   "count": 113,
+   "opposite": 63,
+   "other": -2059195.42,
+   "own": -279524.47,
+   "total_loss": 508652.85
+  },
+  "previous_stock": {
+   "common_loss": 80768.71,
+   "count": 49,
+   "opposite": 25,
+   "other": -370373.57,
+   "own": -93657.77,
+   "total_loss": 539328.18
+  }
+ },
+ "387C": {
+  "bi": {
+   "common_loss": 132778.0366570076,
+   "count": 40,
+   "opposite": 63,
+   "other": -367465.07072289183,
+   "own": -176972.98,
+   "total_loss": 2343594.5
+  },
+  "previous": {
+   "common_loss": 1063023.03,
+   "count": 322,
+   "opposite": 264,
+   "other": -5037320.89,
+   "own": -1290482.14,
+   "total_loss": 2343594.5
+  },
+  "previous_stock": {
+   "common_loss": 584129.04,
+   "count": 280,
+   "opposite": 108,
+   "other": -2187499.8,
+   "own": -689902.35,
+   "total_loss": 3000477.8
+  }
+ },
+ "388A": {
+  "bi": {
+   "common_loss": 180950.06894729583,
+   "count": 37,
+   "opposite": 50,
+   "other": -328819.06990528246,
+   "own": -342520.39,
+   "total_loss": 5230862.69
+  },
+  "previous": {
+   "common_loss": 2354199.95,
+   "count": 331,
+   "opposite": 229,
+   "other": -5511222.27,
+   "own": -3306554.09,
+   "total_loss": 5230862.69
+  },
+  "previous_stock": {
+   "common_loss": 1718200.84,
+   "count": 426,
+   "opposite": 94,
+   "other": -3494080.79,
+   "own": -1901547.99,
+   "total_loss": 7720523.78
+  }
+ },
+ "388B": {
+  "bi": {
+   "common_loss": 228678.13935824635,
+   "count": 47,
+   "opposite": 60,
+   "other": -379680.4249484174,
+   "own": -476123.4,
+   "total_loss": 6515361.58
+  },
+  "previous": {
+   "common_loss": 2698178.18,
+   "count": 383,
+   "opposite": 246,
+   "other": -6207031.1,
+   "own": -4033647.8,
+   "total_loss": 6515361.58
+  },
+  "previous_stock": {
+   "common_loss": 1998363.75,
+   "count": 525,
+   "opposite": 121,
+   "other": -4065781.36,
+   "own": -2253603.82,
+   "total_loss": 9554772.86
+  }
+ },
+ "388C": {
+  "bi": {
+   "common_loss": 200436.3203783267,
+   "count": 40,
+   "opposite": 47,
+   "other": -328745.3089831259,
+   "own": -381663.01,
+   "total_loss": 5710360.96
+  },
+  "previous": {
+   "common_loss": 2447238.24,
+   "count": 348,
+   "opposite": 230,
+   "other": -5780999.49,
+   "own": -3521882.34,
+   "total_loss": 5710360.96
+  },
+  "previous_stock": {
+   "common_loss": 1838606.56,
+   "count": 465,
+   "opposite": 105,
+   "other": -3742629.59,
+   "own": -2033612.01,
+   "total_loss": 8453818.43
+  }
+ },
+ "389A": {
+  "bi": {
+   "common_loss": 166428.0066669611,
+   "count": 32,
+   "opposite": 44,
+   "other": -310138.74369641306,
+   "own": -317259.53,
+   "total_loss": 4583447.49
+  },
+  "previous": {
+   "common_loss": 2100883.12,
+   "count": 306,
+   "opposite": 206,
+   "other": -5225674.08,
+   "own": -2940325.91,
+   "total_loss": 4583447.49
+  },
+  "previous_stock": {
+   "common_loss": 1539510.77,
+   "count": 357,
+   "opposite": 75,
+   "other": -3114262.51,
+   "own": -1698474.03,
+   "total_loss": 6713763.17
+  }
+ },
+ "389B": {
+  "bi": {
+   "common_loss": 93167.15817399032,
+   "count": 16,
+   "opposite": 28,
+   "other": -149741.74700396086,
+   "own": -174555.1,
+   "total_loss": 2128114.84
+  },
+  "previous": {
+   "common_loss": 1049859.85,
+   "count": 189,
+   "opposite": 127,
+   "other": -3487231.32,
+   "own": -1360064.0,
+   "total_loss": 2128114.84
+  },
+  "previous_stock": {
+   "common_loss": 607965.45,
+   "count": 147,
+   "opposite": 33,
+   "other": -1202747.41,
+   "own": -661186.73,
+   "total_loss": 2770344.58
+  }
+ },
+ "389C": {
+  "bi": {
+   "common_loss": 98548.29686666292,
+   "count": 28,
+   "opposite": 43,
+   "other": -331666.24743847805,
+   "own": -195569.89,
+   "total_loss": 2404894.92
+  },
+  "previous": {
+   "common_loss": 1169593.37,
+   "count": 268,
+   "opposite": 205,
+   "other": -4456881.6,
+   "own": -1488886.94,
+   "total_loss": 2404894.92
+  },
+  "previous_stock": {
+   "common_loss": 708187.2,
+   "count": 264,
+   "opposite": 87,
+   "other": -2083629.0,
+   "own": -767986.58,
+   "total_loss": 3266550.23
+  }
+ },
+ "390A": {
+  "bi": {
+   "common_loss": 145607.93881201115,
+   "count": 46,
+   "opposite": 56,
+   "other": -422808.3848421627,
+   "own": -212128.88,
+   "total_loss": 3273460.02
+  },
+  "previous": {
+   "common_loss": 1572881.74,
+   "count": 356,
+   "opposite": 265,
+   "other": -5750724.38,
+   "own": -1893203.39,
+   "total_loss": 3273460.02
+  },
+  "previous_stock": {
+   "common_loss": 878981.71,
+   "count": 368,
+   "opposite": 107,
+   "other": -2834618.19,
+   "own": -1014925.85,
+   "total_loss": 4345870.37
+  }
+ },
+ "390B": {
+  "bi": {
+   "common_loss": 133339.89023064388,
+   "count": 44,
+   "opposite": 51,
+   "other": -382309.94172558055,
+   "own": -199043.48,
+   "total_loss": 2534767.78
+  },
+  "previous": {
+   "common_loss": 1162363.84,
+   "count": 314,
+   "opposite": 247,
+   "other": -5051889.17,
+   "own": -1401835.9,
+   "total_loss": 2534767.78
+  },
+  "previous_stock": {
+   "common_loss": 643217.57,
+   "count": 287,
+   "opposite": 111,
+   "other": -2269765.98,
+   "own": -735360.52,
+   "total_loss": 3271567.02
+  }
+ },
+ "390C": {
+  "bi": {
+   "common_loss": 150404.25647654847,
+   "count": 34,
+   "opposite": 46,
+   "other": -351955.6064430216,
+   "own": -260014.3,
+   "total_loss": 3680071.71
+  },
+  "previous": {
+   "common_loss": 1724633.48,
+   "count": 288,
+   "opposite": 196,
+   "other": -4900663.52,
+   "own": -2268214.1,
+   "total_loss": 3680071.71
+  },
+  "previous_stock": {
+   "common_loss": 1097980.08,
+   "count": 291,
+   "opposite": 61,
+   "other": -2384566.77,
+   "own": -1278893.28,
+   "total_loss": 4696779.61
+  }
+ },
+ "391A": {
+  "bi": {
+   "common_loss": 83114.44122012559,
+   "count": 47,
+   "opposite": 55,
+   "other": -357022.9519341964,
+   "own": -126576.92,
+   "total_loss": 1852758.42
+  },
+  "previous": {
+   "common_loss": 855077.56,
+   "count": 324,
+   "opposite": 277,
+   "other": -5205910.07,
+   "own": -997913.56,
+   "total_loss": 1852758.42
+  },
+  "previous_stock": {
+   "common_loss": 475097.48,
+   "count": 308,
+   "opposite": 125,
+   "other": -2361829.19,
+   "own": -538515.47,
+   "total_loss": 2304548.22
+  }
+ },
+ "391B": {
+  "bi": {
+   "common_loss": 121484.70633380725,
+   "count": 46,
+   "opposite": 51,
+   "other": -445804.9936334275,
+   "own": -178853.19,
+   "total_loss": 2492492.65
+  },
+  "previous": {
+   "common_loss": 1118717.35,
+   "count": 326,
+   "opposite": 257,
+   "other": -5112970.88,
+   "own": -1339524.66,
+   "total_loss": 2492492.65
+  },
+  "previous_stock": {
+   "common_loss": 675030.05,
+   "count": 321,
+   "opposite": 114,
+   "other": -2443591.36,
+   "own": -761510.13,
+   "total_loss": 3061581.05
+  }
+ },
+ "391C": {
+  "bi": {
+   "common_loss": 173353.6515693627,
+   "count": 40,
+   "opposite": 45,
+   "other": -415864.76386793697,
+   "own": -276114.15,
+   "total_loss": 3507065.3
+  },
+  "previous": {
+   "common_loss": 1576139.21,
+   "count": 292,
+   "opposite": 210,
+   "other": -4772562.23,
+   "own": -2091422.42,
+   "total_loss": 3507065.3
+  },
+  "previous_stock": {
+   "common_loss": 1040172.31,
+   "count": 294,
+   "opposite": 62,
+   "other": -2320900.77,
+   "own": -1219585.19,
+   "total_loss": 4588250.17
+  }
+ },
+ "392A": {
+  "bi": {
+   "common_loss": 161872.793352371,
+   "count": 38,
+   "opposite": 48,
+   "other": -372217.71895667247,
+   "own": -268813.8,
+   "total_loss": 3429580.9
+  },
+  "previous": {
+   "common_loss": 1577965.5,
+   "count": 309,
+   "opposite": 212,
+   "other": -5078835.7,
+   "own": -2059827.49,
+   "total_loss": 3429580.9
+  },
+  "previous_stock": {
+   "common_loss": 991060.11,
+   "count": 306,
+   "opposite": 88,
+   "other": -2430629.03,
+   "own": -1123177.67,
+   "total_loss": 4320762.19
+  }
+ },
+ "392B": {
+  "bi": {
+   "common_loss": 180833.90674912836,
+   "count": 38,
+   "opposite": 46,
+   "other": -389030.46878845396,
+   "own": -285204.46,
+   "total_loss": 3950386.74
+  },
+  "previous": {
+   "common_loss": 1819159.65,
+   "count": 299,
+   "opposite": 200,
+   "other": -4961424.19,
+   "own": -2421719.73,
+   "total_loss": 3950386.74
+  },
+  "previous_stock": {
+   "common_loss": 1153630.75,
+   "count": 315,
+   "opposite": 65,
+   "other": -2524165.06,
+   "own": -1339067.4,
+   "total_loss": 5092246.66
+  }
+ },
+ "392C": {
+  "bi": {
+   "common_loss": 186748.35092825844,
+   "count": 41,
+   "opposite": 52,
+   "other": -412245.0396874696,
+   "own": -309112.93,
+   "total_loss": 4414248.3
+  },
+  "previous": {
+   "common_loss": 2051030.0,
+   "count": 341,
+   "opposite": 228,
+   "other": -5517689.07,
+   "own": -2747390.49,
+   "total_loss": 4414248.3
+  },
+  "previous_stock": {
+   "common_loss": 1297512.97,
+   "count": 356,
+   "opposite": 80,
+   "other": -2820999.49,
+   "own": -1508331.13,
+   "total_loss": 5801349.78
+  }
+ },
+ "393A": {
+  "bi": {
+   "common_loss": 229318.48438952983,
+   "count": 48,
+   "opposite": 63,
+   "other": -407707.72921813116,
+   "own": -409760.79,
+   "total_loss": 6498764.94
+  },
+  "previous": {
+   "common_loss": 2513775.34,
+   "count": 390,
+   "opposite": 253,
+   "other": -6266893.32,
+   "own": -3813616.81,
+   "total_loss": 6498764.94
+  },
+  "previous_stock": {
+   "common_loss": 1749742.78,
+   "count": 511,
+   "opposite": 135,
+   "other": -3977211.31,
+   "own": -1998410.16,
+   "total_loss": 9128923.28
+  }
+ },
+ "393B": {
+  "bi": {
+   "common_loss": 185413.30856191233,
+   "count": 44,
+   "opposite": 53,
+   "other": -405582.3577953039,
+   "own": -308872.16,
+   "total_loss": 4318559.0
+  },
+  "previous": {
+   "common_loss": 2016605.32,
+   "count": 331,
+   "opposite": 224,
+   "other": -5466072.63,
+   "own": -2660403.28,
+   "total_loss": 4318559.0
+  },
+  "previous_stock": {
+   "common_loss": 1235203.52,
+   "count": 345,
+   "opposite": 78,
+   "other": -2721798.98,
+   "own": -1425339.6,
+   "total_loss": 5570082.94
+  }
+ },
+ "393C": {
+  "bi": {
+   "common_loss": 241926.9591613162,
+   "count": 46,
+   "opposite": 59,
+   "other": -372154.0490078613,
+   "own": -439373.36,
+   "total_loss": 6829588.11
+  },
+  "previous": {
+   "common_loss": 2762570.65,
+   "count": 397,
+   "opposite": 229,
+   "other": -6483020.26,
+   "own": -4153938.66,
+   "total_loss": 6829588.11
+  },
+  "previous_stock": {
+   "common_loss": 1987368.27,
+   "count": 529,
+   "opposite": 125,
+   "other": -4199653.02,
+   "own": -2235448.63,
+   "total_loss": 9792438.31
+  }
+ },
+ "394A": {
+  "bi": {
+   "common_loss": 240510.8952104608,
+   "count": 48,
+   "opposite": 60,
+   "other": -407410.23282632837,
+   "own": -516775.18,
+   "total_loss": 7203493.53
+  },
+  "previous": {
+   "common_loss": 2890390.52,
+   "count": 401,
+   "opposite": 260,
+   "other": -6405850.16,
+   "own": -4402550.28,
+   "total_loss": 7203493.53
+  },
+  "previous_stock": {
+   "common_loss": 2057461.41,
+   "count": 544,
+   "opposite": 124,
+   "other": -4294743.55,
+   "own": -2351538.25,
+   "total_loss": 10387142.39
+  }
+ },
+ "394B": {
+  "bi": {
+   "common_loss": 237596.81937746532,
+   "count": 49,
+   "opposite": 59,
+   "other": -372248.75374152214,
+   "own": -500939.13,
+   "total_loss": 7234755.73
+  },
+  "previous": {
+   "common_loss": 2898160.22,
+   "count": 404,
+   "opposite": 255,
+   "other": -6492574.59,
+   "own": -4428110.53,
+   "total_loss": 7234755.73
+  },
+  "previous_stock": {
+   "common_loss": 2132734.38,
+   "count": 556,
+   "opposite": 134,
+   "other": -4315052.61,
+   "own": -2422187.87,
+   "total_loss": 10505311.72
+  }
+ },
+ "394C": {
+  "bi": {
+   "common_loss": 237503.44937746532,
+   "count": 49,
+   "opposite": 59,
+   "other": -372248.75374152214,
+   "own": -514965.36,
+   "total_loss": 7277724.68
+  },
+  "previous": {
+   "common_loss": 2939696.44,
+   "count": 408,
+   "opposite": 254,
+   "other": -6545820.32,
+   "own": -4493163.81,
+   "total_loss": 7277724.68
+  },
+  "previous_stock": {
+   "common_loss": 2189848.64,
+   "count": 569,
+   "opposite": 134,
+   "other": -4390976.92,
+   "own": -2483231.03,
+   "total_loss": 10592573.95
+  }
+ },
+ "395A": {
+  "bi": {
+   "common_loss": 34131.943529411765,
+   "count": 23,
+   "opposite": 26,
+   "other": -256063.03990216277,
+   "own": -46853.51,
+   "total_loss": 757091.95
+  },
+  "previous": {
+   "common_loss": 316041.59,
+   "count": 133,
+   "opposite": 135,
+   "other": -2078733.96,
+   "own": -368758.18,
+   "total_loss": 757091.95
+  },
+  "previous_stock": {
+   "common_loss": 175229.61,
+   "count": 85,
+   "opposite": 25,
+   "other": -648648.2,
+   "own": -200712.82,
+   "total_loss": 896735.26
+  }
+ },
+ "395B": {
+  "bi": {
+   "common_loss": 8423.25379417098,
+   "count": 6,
+   "opposite": 7,
+   "other": -65107.96728991665,
+   "own": -11092.54,
+   "total_loss": 203698.53
+  },
+  "previous": {
+   "common_loss": 81311.61,
+   "count": 38,
+   "opposite": 54,
+   "other": -467518.91,
+   "own": -100120.28,
+   "total_loss": 203698.53
+  },
+  "previous_stock": {
+   "common_loss": 51308.06,
+   "count": 28,
+   "opposite": 7,
+   "other": -188879.97,
+   "own": -64584.87,
+   "total_loss": 210742.47
+  }
+ },
+ "395C": {
+  "bi": {
+   "common_loss": 39727.56882352941,
+   "count": 17,
+   "opposite": 30,
+   "other": -168742.8137144191,
+   "own": -47887.22,
+   "total_loss": 1064653.35
+  },
+  "previous": {
+   "common_loss": 509046.96,
+   "count": 147,
+   "opposite": 131,
+   "other": -2473655.45,
+   "own": -565438.15,
+   "total_loss": 1064653.35
+  },
+  "previous_stock": {
+   "common_loss": 247901.99,
+   "count": 102,
+   "opposite": 36,
+   "other": -934850.54,
+   "own": -286516.61,
+   "total_loss": 1271936.49
+  }
+ },
+ "396A": {
+  "bi": {
+   "common_loss": 45918.90980946668,
+   "count": 22,
+   "opposite": 30,
+   "other": -234120.0711662691,
+   "own": -53219.21,
+   "total_loss": 993066.93
+  },
+  "previous": {
+   "common_loss": 511570.33,
+   "count": 169,
+   "opposite": 124,
+   "other": -2975469.77,
+   "own": -559278.99,
+   "total_loss": 993066.93
+  },
+  "previous_stock": {
+   "common_loss": 209476.26,
+   "count": 110,
+   "opposite": 38,
+   "other": -822450.48,
+   "own": -240896.46,
+   "total_loss": 1247526.28
+  }
+ },
+ "396B": {
+  "bi": {
+   "common_loss": 49310.629527770616,
+   "count": 20,
+   "opposite": 24,
+   "other": -241904.31665315057,
+   "own": -66096.01,
+   "total_loss": 972851.58
+  },
+  "previous": {
+   "common_loss": 500893.63,
+   "count": 162,
+   "opposite": 100,
+   "other": -2996474.13,
+   "own": -552537.02,
+   "total_loss": 972851.58
+  },
+  "previous_stock": {
+   "common_loss": 234023.11,
+   "count": 98,
+   "opposite": 41,
+   "other": -798037.88,
+   "own": -273144.24,
+   "total_loss": 1144838.93
+  }
+ },
+ "396C": {
+  "bi": {
+   "common_loss": 6593.65,
+   "count": 1,
+   "opposite": 4,
+   "other": -20122.138513055874,
+   "own": -6593.65,
+   "total_loss": 184383.01
+  },
+  "previous": {
+   "common_loss": 52913.73,
+   "count": 28,
+   "opposite": 34,
+   "other": -349929.89,
+   "own": -62098.66,
+   "total_loss": 184383.01
+  },
+  "previous_stock": {
+   "common_loss": 38803.7,
+   "count": 16,
+   "opposite": 3,
+   "other": -103672.76,
+   "own": -54226.98,
+   "total_loss": 196481.17
+  }
+ },
+ "397A": {
+  "bi": {
+   "common_loss": 35013.17165474224,
+   "count": 28,
+   "opposite": 38,
+   "other": -237619.31910578956,
+   "own": -46319.46,
+   "total_loss": 963832.12
+  },
+  "previous": {
+   "common_loss": 464992.76,
+   "count": 231,
+   "opposite": 213,
+   "other": -3377627.53,
+   "own": -532084.45,
+   "total_loss": 963832.12
+  },
+  "previous_stock": {
+   "common_loss": 247822.77,
+   "count": 106,
+   "opposite": 43,
+   "other": -825275.29,
+   "own": -312223.28,
+   "total_loss": 963832.12
+  }
+ },
+ "397B": {
+  "bi": {
+   "common_loss": 67895.60097199117,
+   "count": 10,
+   "opposite": 18,
+   "other": -140010.67869197993,
+   "own": -88133.77,
+   "total_loss": 861190.36
+  },
+  "previous": {
+   "common_loss": 391015.24,
+   "count": 95,
+   "opposite": 47,
+   "other": -1890871.38,
+   "own": -472892.08,
+   "total_loss": 861190.36
+  },
+  "previous_stock": {
+   "common_loss": 180392.45,
+   "count": 66,
+   "opposite": 23,
+   "other": -695672.74,
+   "own": -193203.16,
+   "total_loss": 1235194.42
+  }
+ },
+ "397C": {
+  "bi": {
+   "common_loss": 3352.94,
+   "count": 4,
+   "opposite": 3,
+   "other": -27254.62116665912,
+   "own": -3352.94,
+   "total_loss": 57353.82
+  },
+  "previous": {
+   "common_loss": 13599.13,
+   "count": 6,
+   "opposite": 16,
+   "other": -43756.42,
+   "own": -19802.51,
+   "total_loss": 57353.82
+  },
+  "previous_stock": {
+   "common_loss": 6695.77,
+   "count": 6,
+   "opposite": 6,
+   "other": -8825.57,
+   "own": -10453.28,
+   "total_loss": 63525.74
+  }
+ },
+ "398A": {
+  "bi": {
+   "common_loss": 28109.407911818038,
+   "count": 7,
+   "opposite": 20,
+   "other": -84224.58925458018,
+   "own": -46733.23,
+   "total_loss": 326093.17
+  },
+  "previous": {
+   "common_loss": 146660.42,
+   "count": 59,
+   "opposite": 37,
+   "other": -1397772.35,
+   "own": -153582.73,
+   "total_loss": 326093.17
+  },
+  "previous_stock": {
+   "common_loss": 72818.56,
+   "count": 24,
+   "opposite": 9,
+   "other": -216992.95,
+   "own": -88234.84,
+   "total_loss": 366368.29
+  }
+ },
+ "398B": {
+  "bi": {
+   "common_loss": 36600.05411764706,
+   "count": 15,
+   "opposite": 14,
+   "other": -164868.45158127238,
+   "own": -46301.47,
+   "total_loss": 439562.28
+  },
+  "previous": {
+   "common_loss": 227017.35,
+   "count": 76,
+   "opposite": 60,
+   "other": -1863567.67,
+   "own": -245117.03,
+   "total_loss": 439562.28
+  },
+  "previous_stock": {
+   "common_loss": 103076.15,
+   "count": 45,
+   "opposite": 11,
+   "other": -494514.15,
+   "own": -110926.67,
+   "total_loss": 480931.22
+  }
+ },
+ "398C": {
+  "bi": {
+   "common_loss": 6079.3694117647065,
+   "count": 6,
+   "opposite": 10,
+   "other": -55079.266188076,
+   "own": -9427.24,
+   "total_loss": 207127.68
+  },
+  "previous": {
+   "common_loss": 97161.62,
+   "count": 35,
+   "opposite": 20,
+   "other": -1030870.37,
+   "own": -100943.25,
+   "total_loss": 207127.68
+  },
+  "previous_stock": {
+   "common_loss": 39086.32,
+   "count": 14,
+   "opposite": 3,
+   "other": -103584.95,
+   "own": -48360.28,
+   "total_loss": 242421.69
+  }
+ },
+ "399A": {
+  "bi": {
+   "common_loss": 127804.2733047631,
+   "count": 42,
+   "opposite": 50,
+   "other": -399319.76111204294,
+   "own": -176738.85,
+   "total_loss": 2266111.53
+  },
+  "previous": {
+   "common_loss": 1049738.11,
+   "count": 300,
+   "opposite": 238,
+   "other": -4738659.41,
+   "own": -1286666.29,
+   "total_loss": 2266111.53
+  },
+  "previous_stock": {
+   "common_loss": 607346.91,
+   "count": 267,
+   "opposite": 103,
+   "other": -2141945.87,
+   "own": -698922.64,
+   "total_loss": 3062156.37
+  }
+ },
+ "399B": {
+  "bi": {
+   "common_loss": 126040.7264185359,
+   "count": 40,
+   "opposite": 40,
+   "other": -375165.22189428,
+   "own": -184567.93,
+   "total_loss": 1889135.67
+  },
+  "previous": {
+   "common_loss": 856568.16,
+   "count": 244,
+   "opposite": 196,
+   "other": -3987714.01,
+   "own": -1032944.89,
+   "total_loss": 1889135.67
+  },
+  "previous_stock": {
+   "common_loss": 464991.65,
+   "count": 195,
+   "opposite": 72,
+   "other": -1601967.89,
+   "own": -546373.68,
+   "total_loss": 2505251.41
+  }
+ },
+ "399C": {
+  "bi": {
+   "common_loss": 109128.76077771347,
+   "count": 32,
+   "opposite": 42,
+   "other": -345853.3998054817,
+   "own": -167912.97,
+   "total_loss": 1863508.93
+  },
+  "previous": {
+   "common_loss": 864347.43,
+   "count": 250,
+   "opposite": 193,
+   "other": -4236117.79,
+   "own": -1013591.27,
+   "total_loss": 1863508.93
+  },
+  "previous_stock": {
+   "common_loss": 459623.61,
+   "count": 198,
+   "opposite": 89,
+   "other": -1703572.58,
+   "own": -531987.0,
+   "total_loss": 2497244.22
+  }
+ },
+ "400A": {
+  "bi": {
+   "common_loss": 12704.22,
+   "count": 5,
+   "opposite": 14,
+   "other": -46896.48556110938,
+   "own": -12704.22,
+   "total_loss": 378226.31
+  },
+  "previous": {
+   "common_loss": 133602.43,
+   "count": 61,
+   "opposite": 63,
+   "other": -1156692.74,
+   "own": -179923.13,
+   "total_loss": 378226.31
+  },
+  "previous_stock": {
+   "common_loss": 36893.47,
+   "count": 25,
+   "opposite": 17,
+   "other": -78130.95,
+   "own": -46908.81,
+   "total_loss": 439328.74
+  }
+ },
+ "400B": {
+  "bi": {
+   "common_loss": 18466.746465631248,
+   "count": 12,
+   "opposite": 20,
+   "other": -195456.8251810517,
+   "own": -24246.24,
+   "total_loss": 576465.95
+  },
+  "previous": {
+   "common_loss": 282511.33,
+   "count": 106,
+   "opposite": 78,
+   "other": -1964728.71,
+   "own": -322163.24,
+   "total_loss": 576465.95
+  },
+  "previous_stock": {
+   "common_loss": 147999.26,
+   "count": 68,
+   "opposite": 18,
+   "other": -841954.4,
+   "own": -151116.15,
+   "total_loss": 764904.99
+  }
+ },
+ "400C": {
+  "bi": {
+   "common_loss": 3831.889411764706,
+   "count": 6,
+   "opposite": 3,
+   "other": -33822.9022681746,
+   "own": -8015.44,
+   "total_loss": 124750.04
+  },
+  "previous": {
+   "common_loss": 28703.93,
+   "count": 24,
+   "opposite": 21,
+   "other": -505044.12,
+   "own": -53042.53,
+   "total_loss": 124750.04
+  },
+  "previous_stock": {
+   "common_loss": 15120.84,
+   "count": 10,
+   "opposite": 4,
+   "other": -36988.05,
+   "own": -19083.48,
+   "total_loss": 132715.97
+  }
+ },
+ "401A": {
+  "bi": {
+   "common_loss": 28303.019259227684,
+   "count": 20,
+   "opposite": 26,
+   "other": -143244.37156300904,
+   "own": -46375.57,
+   "total_loss": 790763.2
+  },
+  "previous": {
+   "common_loss": 498303.6,
+   "count": 161,
+   "opposite": 110,
+   "other": -3269731.29,
+   "own": -516577.68,
+   "total_loss": 790763.2
+  },
+  "previous_stock": {
+   "common_loss": 518844.21,
+   "count": 211,
+   "opposite": 84,
+   "other": -1619724.18,
+   "own": -604996.2,
+   "total_loss": 969809.3
+  }
+ },
+ "401B": {
+  "bi": {
+   "common_loss": 62631.108345124114,
+   "count": 18,
+   "opposite": 21,
+   "other": -140128.7984850753,
+   "own": -105087.44,
+   "total_loss": 1014794.0
+  },
+  "previous": {
+   "common_loss": 540280.26,
+   "count": 180,
+   "opposite": 114,
+   "other": -2933472.92,
+   "own": -646074.27,
+   "total_loss": 1014794.0
+  },
+  "previous_stock": {
+   "common_loss": 135681.33,
+   "count": 64,
+   "opposite": 19,
+   "other": -620021.49,
+   "own": -149350.04,
+   "total_loss": 1205528.05
+  }
+ },
+ "401C": {
+  "bi": {
+   "common_loss": 76477.3097037064,
+   "count": 14,
+   "opposite": 19,
+   "other": -204152.88775520382,
+   "own": -90012.96,
+   "total_loss": 930827.09
+  },
+  "previous": {
+   "common_loss": 303919.24,
+   "count": 90,
+   "opposite": 87,
+   "other": -1448466.67,
+   "own": -396332.18,
+   "total_loss": 930827.09
+  },
+  "previous_stock": {
+   "common_loss": 9383.38,
+   "count": 3,
+   "opposite": 0,
+   "other": -48413.41,
+   "own": -9383.38,
+   "total_loss": 1126678.79
+  }
+ },
+ "402A": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 2,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 29851.9
+  },
+  "previous": {
+   "common_loss": 5495.04,
+   "count": 2,
+   "opposite": 5,
+   "other": -36859.45,
+   "own": -5495.04,
+   "total_loss": 29851.9
+  },
+  "previous_stock": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 31496.71
+  }
+ },
+ "402B": {
+  "bi": {
+   "common_loss": 581.25,
+   "count": 1,
+   "opposite": 3,
+   "other": -27207.68321927475,
+   "own": -581.25,
+   "total_loss": 142003.6
+  },
+  "previous": {
+   "common_loss": 50400.63,
+   "count": 14,
+   "opposite": 9,
+   "other": -270842.52,
+   "own": -55064.61,
+   "total_loss": 142003.6
+  },
+  "previous_stock": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 142012.31
+  }
+ },
+ "402C": {
+  "bi": {
+   "common_loss": 102112.7265183132,
+   "count": 39,
+   "opposite": 47,
+   "other": -404871.1883742926,
+   "own": -157014.87,
+   "total_loss": 1878508.73
+  },
+  "previous": {
+   "common_loss": 882863.9,
+   "count": 261,
+   "opposite": 204,
+   "other": -4069015.61,
+   "own": -1070831.91,
+   "total_loss": 1878508.73
+  },
+  "previous_stock": {
+   "common_loss": 521824.92,
+   "count": 225,
+   "opposite": 84,
+   "other": -1846945.01,
+   "own": -594516.22,
+   "total_loss": 2465654.58
+  }
+ },
+ "403A": {
+  "bi": {
+   "common_loss": 44201.63362118067,
+   "count": 18,
+   "opposite": 18,
+   "other": -190511.583314762,
+   "own": -72784.82,
+   "total_loss": 961408.36
+  },
+  "previous": {
+   "common_loss": 458436.61,
+   "count": 172,
+   "opposite": 106,
+   "other": -2659257.44,
+   "own": -544912.81,
+   "total_loss": 961408.36
+  },
+  "previous_stock": {
+   "common_loss": 217350.72,
+   "count": 95,
+   "opposite": 18,
+   "other": -638048.57,
+   "own": -239219.96,
+   "total_loss": 1122295.25
+  }
+ },
+ "403B": {
+  "bi": {
+   "common_loss": 57783.818274220226,
+   "count": 24,
+   "opposite": 26,
+   "other": -193002.89855133888,
+   "own": -83013.39,
+   "total_loss": 1636401.55
+  },
+  "previous": {
+   "common_loss": 807234.15,
+   "count": 216,
+   "opposite": 112,
+   "other": -3468775.52,
+   "own": -970551.55,
+   "total_loss": 1636401.55
+  },
+  "previous_stock": {
+   "common_loss": 355679.92,
+   "count": 149,
+   "opposite": 39,
+   "other": -1298218.84,
+   "own": -403905.76,
+   "total_loss": 1980588.86
+  }
+ },
+ "403C": {
+  "bi": {
+   "common_loss": 24900.1420474884,
+   "count": 13,
+   "opposite": 12,
+   "other": -84603.9778377191,
+   "own": -54116.01,
+   "total_loss": 310765.43
+  },
+  "previous": {
+   "common_loss": 161059.96,
+   "count": 65,
+   "opposite": 43,
+   "other": -1143281.26,
+   "own": -182767.25,
+   "total_loss": 310765.43
+  },
+  "previous_stock": {
+   "common_loss": 56468.02,
+   "count": 25,
+   "opposite": 10,
+   "other": -164681.22,
+   "own": -71203.38,
+   "total_loss": 334010.44
+  }
+ },
+ "404A": {
+  "bi": {
+   "common_loss": 95178.1521029012,
+   "count": 44,
+   "opposite": 37,
+   "other": -275907.9138000996,
+   "own": -185023.46,
+   "total_loss": 2673819.99
+  },
+  "previous": {
+   "common_loss": 1227895.78,
+   "count": 301,
+   "opposite": 192,
+   "other": -4382579.86,
+   "own": -1531110.22,
+   "total_loss": 2673819.99
+  },
+  "previous_stock": {
+   "common_loss": 672883.01,
+   "count": 307,
+   "opposite": 77,
+   "other": -2365275.4,
+   "own": -779551.73,
+   "total_loss": 3540597.34
+  }
+ },
+ "404B": {
+  "bi": {
+   "common_loss": 58908.615139816044,
+   "count": 13,
+   "opposite": 6,
+   "other": -119113.84077357955,
+   "own": -99053.79,
+   "total_loss": 672925.0
+  },
+  "previous": {
+   "common_loss": 347726.27,
+   "count": 58,
+   "opposite": 45,
+   "other": -1062837.19,
+   "own": -450803.24,
+   "total_loss": 672925.0
+  },
+  "previous_stock": {
+   "common_loss": 220654.04,
+   "count": 80,
+   "opposite": 17,
+   "other": -723011.87,
+   "own": -246892.39,
+   "total_loss": 1012813.25
+  }
+ },
+ "404C": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 1,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 28044.18
+  },
+  "previous": {
+   "common_loss": 575.14,
+   "count": 1,
+   "opposite": 7,
+   "other": -22416.5,
+   "own": -575.14,
+   "total_loss": 28044.18
+  },
+  "previous_stock": {
+   "common_loss": 6528.48,
+   "count": 4,
+   "opposite": 0,
+   "other": -26484.2,
+   "own": -13757.05,
+   "total_loss": 34073.11
+  }
+ },
+ "405A": {
+  "bi": {
+   "common_loss": 148144.6754598185,
+   "count": 31,
+   "opposite": 40,
+   "other": -343396.41787637514,
+   "own": -244944.48,
+   "total_loss": 2963946.23
+  },
+  "previous": {
+   "common_loss": 1477445.58,
+   "count": 254,
+   "opposite": 168,
+   "other": -4388792.97,
+   "own": -1903178.36,
+   "total_loss": 2963946.23
+  },
+  "previous_stock": {
+   "common_loss": 1034200.87,
+   "count": 261,
+   "opposite": 49,
+   "other": -2158556.07,
+   "own": -1193956.29,
+   "total_loss": 4183556.85
+  }
+ },
+ "405B": {
+  "bi": {
+   "common_loss": 141356.49308502246,
+   "count": 36,
+   "opposite": 46,
+   "other": -376978.3974819954,
+   "own": -232869.71,
+   "total_loss": 3568349.19
+  },
+  "previous": {
+   "common_loss": 1735567.36,
+   "count": 286,
+   "opposite": 187,
+   "other": -4784091.24,
+   "own": -2294732.65,
+   "total_loss": 3568349.19
+  },
+  "previous_stock": {
+   "common_loss": 1137556.74,
+   "count": 305,
+   "opposite": 62,
+   "other": -2481974.99,
+   "own": -1323562.39,
+   "total_loss": 4890414.99
+  }
+ },
+ "405C": {
+  "bi": {
+   "common_loss": 171163.31674912837,
+   "count": 37,
+   "opposite": 49,
+   "other": -398052.934584239,
+   "own": -274849.36,
+   "total_loss": 3866857.46
+  },
+  "previous": {
+   "common_loss": 1829644.27,
+   "count": 301,
+   "opposite": 206,
+   "other": -5032878.35,
+   "own": -2436444.54,
+   "total_loss": 3866857.46
+  },
+  "previous_stock": {
+   "common_loss": 1174095.34,
+   "count": 319,
+   "opposite": 65,
+   "other": -2549607.31,
+   "own": -1363245.11,
+   "total_loss": 5136985.03
+  }
+ },
+ "406A": {
+  "bi": {
+   "common_loss": 119723.80942772288,
+   "count": 42,
+   "opposite": 46,
+   "other": -374117.62595265644,
+   "own": -174115.96,
+   "total_loss": 2055999.76
+  },
+  "previous": {
+   "common_loss": 964278.85,
+   "count": 282,
+   "opposite": 229,
+   "other": -4455368.57,
+   "own": -1159415.68,
+   "total_loss": 2055999.76
+  },
+  "previous_stock": {
+   "common_loss": 538007.81,
+   "count": 242,
+   "opposite": 94,
+   "other": -1953040.43,
+   "own": -613065.63,
+   "total_loss": 2738378.99
+  }
+ },
+ "406B": {
+  "bi": {
+   "common_loss": 80971.26482660361,
+   "count": 28,
+   "opposite": 38,
+   "other": -272725.7997274932,
+   "own": -110385.62,
+   "total_loss": 1367287.01
+  },
+  "previous": {
+   "common_loss": 647413.7,
+   "count": 183,
+   "opposite": 145,
+   "other": -3300474.02,
+   "own": -805343.9,
+   "total_loss": 1367287.01
+  },
+  "previous_stock": {
+   "common_loss": 315086.16,
+   "count": 121,
+   "opposite": 41,
+   "other": -1006489.19,
+   "own": -363231.41,
+   "total_loss": 1550210.67
+  }
+ },
+ "406C": {
+  "bi": {
+   "common_loss": 122879.05472184053,
+   "count": 43,
+   "opposite": 46,
+   "other": -399920.23699714703,
+   "own": -177212.22,
+   "total_loss": 2149430.83
+  },
+  "previous": {
+   "common_loss": 1019481.86,
+   "count": 296,
+   "opposite": 244,
+   "other": -4565090.91,
+   "own": -1219504.4,
+   "total_loss": 2149430.83
+  },
+  "previous_stock": {
+   "common_loss": 576279.93,
+   "count": 264,
+   "opposite": 102,
+   "other": -2068969.45,
+   "own": -652001.3,
+   "total_loss": 2867795.34
+  }
+ },
+ "407A": {
+  "bi": {
+   "common_loss": 123108.09295193407,
+   "count": 42,
+   "opposite": 47,
+   "other": -399319.76111204294,
+   "own": -184837.28,
+   "total_loss": 2204330.16
+  },
+  "previous": {
+   "common_loss": 1028313.18,
+   "count": 300,
+   "opposite": 237,
+   "other": -4672911.59,
+   "own": -1246565.15,
+   "total_loss": 2204330.16
+  },
+  "previous_stock": {
+   "common_loss": 583958.66,
+   "count": 268,
+   "opposite": 103,
+   "other": -2148458.08,
+   "own": -661825.28,
+   "total_loss": 2957169.63
+  }
+ },
+ "407B": {
+  "bi": {
+   "common_loss": 125012.54859888076,
+   "count": 41,
+   "opposite": 48,
+   "other": -378382.3249079603,
+   "own": -189250.51,
+   "total_loss": 2201016.07
+  },
+  "previous": {
+   "common_loss": 1024656.94,
+   "count": 298,
+   "opposite": 239,
+   "other": -4735589.35,
+   "own": -1243451.56,
+   "total_loss": 2201016.07
+  },
+  "previous_stock": {
+   "common_loss": 589741.24,
+   "count": 268,
+   "opposite": 103,
+   "other": -2148458.08,
+   "own": -677698.79,
+   "total_loss": 2953227.96
+  }
+ },
+ "407C": {
+  "bi": {
+   "common_loss": 122856.98546982837,
+   "count": 42,
+   "opposite": 48,
+   "other": -399319.76111204294,
+   "own": -186228.27,
+   "total_loss": 2183536.68
+  },
+  "previous": {
+   "common_loss": 1018673.28,
+   "count": 301,
+   "opposite": 237,
+   "other": -4732765.65,
+   "own": -1235349.35,
+   "total_loss": 2183536.68
+  },
+  "previous_stock": {
+   "common_loss": 585981.77,
+   "count": 268,
+   "opposite": 103,
+   "other": -2148458.08,
+   "own": -666987.66,
+   "total_loss": 2941754.61
+  }
+ },
+ "408A": {
+  "bi": {
+   "common_loss": 170629.4432515065,
+   "count": 38,
+   "opposite": 49,
+   "other": -384082.10913750005,
+   "own": -295030.14,
+   "total_loss": 3941684.39
+  },
+  "previous": {
+   "common_loss": 1802382.99,
+   "count": 307,
+   "opposite": 218,
+   "other": -5108655.47,
+   "own": -2431394.78,
+   "total_loss": 3941684.39
+  },
+  "previous_stock": {
+   "common_loss": 1115300.05,
+   "count": 318,
+   "opposite": 67,
+   "other": -2506088.2,
+   "own": -1297741.93,
+   "total_loss": 5062832.87
+  }
+ },
+ "408B": {
+  "bi": {
+   "common_loss": 176694.77145501075,
+   "count": 38,
+   "opposite": 49,
+   "other": -397363.72113833606,
+   "own": -292866.52,
+   "total_loss": 4194217.5
+  },
+  "previous": {
+   "common_loss": 1916718.27,
+   "count": 309,
+   "opposite": 211,
+   "other": -5115613.42,
+   "own": -2570000.61,
+   "total_loss": 4194217.5
+  },
+  "previous_stock": {
+   "common_loss": 1198051.95,
+   "count": 323,
+   "opposite": 66,
+   "other": -2571746.13,
+   "own": -1393277.85,
+   "total_loss": 5321425.5
+  }
+ },
+ "408C": {
+  "bi": {
+   "common_loss": 172801.7977909048,
+   "count": 39,
+   "opposite": 48,
+   "other": -408601.03936098696,
+   "own": -277571.62,
+   "total_loss": 3964847.35
+  },
+  "previous": {
+   "common_loss": 1843208.83,
+   "count": 298,
+   "opposite": 205,
+   "other": -4957064.83,
+   "own": -2472623.09,
+   "total_loss": 3964847.35
+  },
+  "previous_stock": {
+   "common_loss": 1171321.62,
+   "count": 316,
+   "opposite": 64,
+   "other": -2546982.21,
+   "own": -1365432.67,
+   "total_loss": 5157764.82
+  }
+ },
+ "409A": {
+  "bi": {
+   "common_loss": 120895.20204022269,
+   "count": 41,
+   "opposite": 50,
+   "other": -398907.9964061606,
+   "own": -183898.44,
+   "total_loss": 2160131.56
+  },
+  "previous": {
+   "common_loss": 1029367.27,
+   "count": 302,
+   "opposite": 237,
+   "other": -4740323.45,
+   "own": -1239165.3,
+   "total_loss": 2160131.56
+  },
+  "previous_stock": {
+   "common_loss": 573223.76,
+   "count": 258,
+   "opposite": 96,
+   "other": -2048339.98,
+   "own": -662970.56,
+   "total_loss": 2900229.37
+  }
+ },
+ "409B": {
+  "bi": {
+   "common_loss": 94844.21850487668,
+   "count": 42,
+   "opposite": 51,
+   "other": -399319.76111204294,
+   "own": -124484.9,
+   "total_loss": 1685826.44
+  },
+  "previous": {
+   "common_loss": 817170.03,
+   "count": 301,
+   "opposite": 240,
+   "other": -4698427.47,
+   "own": -944687.08,
+   "total_loss": 1685826.44
+  },
+  "previous_stock": {
+   "common_loss": 455376.92,
+   "count": 268,
+   "opposite": 103,
+   "other": -2148458.08,
+   "own": -528280.12,
+   "total_loss": 2180452.57
+  }
+ },
+ "409C": {
+  "bi": {
+   "common_loss": 124649.3433047631,
+   "count": 42,
+   "opposite": 49,
+   "other": -399319.76111204294,
+   "own": -186202.87,
+   "total_loss": 2237173.16
+  },
+  "previous": {
+   "common_loss": 1041599.32,
+   "count": 305,
+   "opposite": 239,
+   "other": -4797560.59,
+   "own": -1256737.71,
+   "total_loss": 2237173.16
+  },
+  "previous_stock": {
+   "common_loss": 596229.3,
+   "count": 261,
+   "opposite": 102,
+   "other": -2085986.58,
+   "own": -689215.28,
+   "total_loss": 2978296.35
+  }
+ },
+ "410A": {
+  "bi": {
+   "common_loss": 127624.2833047631,
+   "count": 42,
+   "opposite": 49,
+   "other": -399319.76111204294,
+   "own": -192687.7,
+   "total_loss": 2317397.09
+  },
+  "previous": {
+   "common_loss": 1068203.31,
+   "count": 301,
+   "opposite": 240,
+   "other": -4774931.52,
+   "own": -1304875.58,
+   "total_loss": 2317397.09
+  },
+  "previous_stock": {
+   "common_loss": 613106.46,
+   "count": 269,
+   "opposite": 105,
+   "other": -2157844.31,
+   "own": -709412.18,
+   "total_loss": 3126469.37
+  }
+ },
+ "410B": {
+  "bi": {
+   "common_loss": 31537.63803606692,
+   "count": 17,
+   "opposite": 20,
+   "other": -129635.18976135082,
+   "own": -33461.21,
+   "total_loss": 596414.29
+  },
+  "previous": {
+   "common_loss": 323852.22,
+   "count": 118,
+   "opposite": 93,
+   "other": -2321839.33,
+   "own": -356992.74,
+   "total_loss": 596414.29
+  },
+  "previous_stock": {
+   "common_loss": 249748.21,
+   "count": 113,
+   "opposite": 34,
+   "other": -914196.26,
+   "own": -303768.27,
+   "total_loss": 659219.55
+  }
+ },
+ "410C": {
+  "bi": {
+   "common_loss": 127181.92584694803,
+   "count": 47,
+   "opposite": 54,
+   "other": -464194.9879921995,
+   "own": -242653.11,
+   "total_loss": 2642578.94
+  },
+  "previous": {
+   "common_loss": 1214477.2,
+   "count": 317,
+   "opposite": 261,
+   "other": -5048339.44,
+   "own": -1442627.43,
+   "total_loss": 2642578.94
+  },
+  "previous_stock": {
+   "common_loss": 687567.48,
+   "count": 308,
+   "opposite": 113,
+   "other": -2584771.02,
+   "own": -792306.87,
+   "total_loss": 3619529.16
+  }
+ },
+ "411A": {
+  "bi": {
+   "common_loss": 39937.58882352941,
+   "count": 17,
+   "opposite": 17,
+   "other": -146459.19546936895,
+   "own": -49755.14,
+   "total_loss": 711348.99
+  },
+  "previous": {
+   "common_loss": 382039.71,
+   "count": 115,
+   "opposite": 73,
+   "other": -2132421.93,
+   "own": -414110.14,
+   "total_loss": 711348.99
+  },
+  "previous_stock": {
+   "common_loss": 121074.59,
+   "count": 55,
+   "opposite": 18,
+   "other": -487634.31,
+   "own": -134460.56,
+   "total_loss": 808576.96
+  }
+ },
+ "411B": {
+  "bi": {
+   "common_loss": 48231.78986749226,
+   "count": 19,
+   "opposite": 22,
+   "other": -166544.9490107714,
+   "own": -87285.98,
+   "total_loss": 694253.66
+  },
+  "previous": {
+   "common_loss": 279482.39,
+   "count": 114,
+   "opposite": 99,
+   "other": -1873809.78,
+   "own": -330375.83,
+   "total_loss": 694253.66
+  },
+  "previous_stock": {
+   "common_loss": 109201.37,
+   "count": 64,
+   "opposite": 23,
+   "other": -442789.95,
+   "own": -140540.51,
+   "total_loss": 831342.38
+  }
+ },
+ "411C": {
+  "bi": {
+   "common_loss": 55116.9954270604,
+   "count": 21,
+   "opposite": 27,
+   "other": -248251.8237179506,
+   "own": -64603.94,
+   "total_loss": 1016300.24
+  },
+  "previous": {
+   "common_loss": 547714.01,
+   "count": 162,
+   "opposite": 99,
+   "other": -2714579.69,
+   "own": -621287.73,
+   "total_loss": 1016300.24
+  },
+  "previous_stock": {
+   "common_loss": 261959.94,
+   "count": 101,
+   "opposite": 37,
+   "other": -961708.85,
+   "own": -284371.84,
+   "total_loss": 1326613.51
+  }
+ },
+ "412A": {
+  "bi": {
+   "common_loss": 129146.1391042468,
+   "count": 38,
+   "opposite": 43,
+   "other": -402878.75318530394,
+   "own": -193706.93,
+   "total_loss": 2073425.79
+  },
+  "previous": {
+   "common_loss": 901095.06,
+   "count": 261,
+   "opposite": 225,
+   "other": -3926152.43,
+   "own": -1135574.66,
+   "total_loss": 2073425.79
+  },
+  "previous_stock": {
+   "common_loss": 366559.32,
+   "count": 150,
+   "opposite": 75,
+   "other": -1180201.99,
+   "own": -419169.23,
+   "total_loss": 2680848.61
+  }
+ },
+ "412B": {
+  "bi": {
+   "common_loss": 124073.15254558876,
+   "count": 34,
+   "opposite": 37,
+   "other": -375933.8747513656,
+   "own": -188933.68,
+   "total_loss": 1943348.75
+  },
+  "previous": {
+   "common_loss": 866920.69,
+   "count": 240,
+   "opposite": 199,
+   "other": -3707368.3,
+   "own": -1066449.83,
+   "total_loss": 1943348.75
+  },
+  "previous_stock": {
+   "common_loss": 291760.15,
+   "count": 122,
+   "opposite": 65,
+   "other": -940149.59,
+   "own": -337802.59,
+   "total_loss": 2482099.06
+  }
+ },
+ "412C": {
+  "bi": {
+   "common_loss": 120983.94875141777,
+   "count": 34,
+   "opposite": 37,
+   "other": -367252.45598210546,
+   "own": -177852.75,
+   "total_loss": 1744072.6
+  },
+  "previous": {
+   "common_loss": 732355.54,
+   "count": 230,
+   "opposite": 199,
+   "other": -3343953.06,
+   "own": -930800.8,
+   "total_loss": 1744072.6
+  },
+  "previous_stock": {
+   "common_loss": 96751.68,
+   "count": 52,
+   "opposite": 13,
+   "other": -420191.72,
+   "own": -111331.59,
+   "total_loss": 2226080.02
+  }
+ },
+ "413A": {
+  "bi": {
+   "common_loss": 242302.51475852952,
+   "count": 51,
+   "opposite": 48,
+   "other": -391416.4384683192,
+   "own": -575184.47,
+   "total_loss": 8175492.34
+  },
+  "previous": {
+   "common_loss": 3476148.35,
+   "count": 397,
+   "opposite": 241,
+   "other": -6490361.17,
+   "own": -5853373.72,
+   "total_loss": 8175492.34
+  },
+  "previous_stock": {
+   "common_loss": 2187541.14,
+   "count": 490,
+   "opposite": 116,
+   "other": -3883256.49,
+   "own": -2709793.44,
+   "total_loss": 11319617.82
+  }
+ },
+ "413B": {
+  "bi": {
+   "common_loss": 251982.45928629386,
+   "count": 54,
+   "opposite": 51,
+   "other": -458377.7268414612,
+   "own": -561899.11,
+   "total_loss": 8066214.39
+  },
+  "previous": {
+   "common_loss": 3443582.62,
+   "count": 402,
+   "opposite": 250,
+   "other": -6385462.31,
+   "own": -5782258.54,
+   "total_loss": 8066214.39
+  },
+  "previous_stock": {
+   "common_loss": 2130308.0,
+   "count": 494,
+   "opposite": 118,
+   "other": -3866011.12,
+   "own": -2615625.65,
+   "total_loss": 11017723.57
+  }
+ },
+ "413C": {
+  "bi": {
+   "common_loss": 241723.30475852953,
+   "count": 51,
+   "opposite": 48,
+   "other": -391416.4384683192,
+   "own": -569187.37,
+   "total_loss": 8083285.1
+  },
+  "previous": {
+   "common_loss": 3437191.96,
+   "count": 391,
+   "opposite": 240,
+   "other": -6431603.98,
+   "own": -5789581.18,
+   "total_loss": 8083285.1
+  },
+  "previous_stock": {
+   "common_loss": 2169593.13,
+   "count": 483,
+   "opposite": 116,
+   "other": -3872467.4,
+   "own": -2675534.56,
+   "total_loss": 11179744.32
+  }
+ },
+ "414A": {
+  "bi": {
+   "common_loss": 203030.49445550234,
+   "count": 54,
+   "opposite": 45,
+   "other": -319040.4676469713,
+   "own": -625038.89,
+   "total_loss": 8020814.79
+  },
+  "difference": {
+   "first": -141797.17,
+   "last": 130388.52
+  },
+  "earlier_minus_observed": {
+   "base": 739,
+   "common": 739,
+   "delayed": 739,
+   "entry": 0.0,
+   "loss": 11408.65,
+   "sale": 9568.38,
+   "unmatched": 0.0,
+   "volume": 1840.27
+  },
+  "net_same": 489,
+  "previous": {
+   "common_loss": 7636729.25,
+   "count": 658,
+   "opposite": 42,
+   "other": -9004512.51,
+   "own": -7858849.2,
+   "total_loss": 8020814.79
+  },
+  "previous_stock": {
+   "common_loss": 11532853.66,
+   "count": 2448,
+   "opposite": 25,
+   "other": -11819060.19,
+   "own": -11596280.67,
+   "total_loss": 11667594.44
+  },
+  "q_same": 646,
+  "sell_same": 557
+ },
+ "414B": {
+  "bi": {
+   "common_loss": 199969.0783860673,
+   "count": 54,
+   "opposite": 53,
+   "other": -354797.23177432944,
+   "own": -629080.25,
+   "total_loss": 8725910.49
+  },
+  "difference": {
+   "first": 51514.61,
+   "last": -26173.28
+  },
+  "earlier_minus_observed": {
+   "base": 739,
+   "common": 739,
+   "delayed": 739,
+   "entry": 0.0,
+   "loss": -25341.33,
+   "sale": -27271.54,
+   "unmatched": 0.0,
+   "volume": 1930.21
+  },
+  "net_same": 562,
+  "previous": {
+   "common_loss": 8508118.4,
+   "count": 690,
+   "opposite": 22,
+   "other": -9396602.41,
+   "own": -8664993.88,
+   "total_loss": 8725910.49
+  },
+  "previous_stock": {
+   "common_loss": 12732827.7,
+   "count": 2629,
+   "opposite": 13,
+   "other": -12934943.09,
+   "own": -12765212.04,
+   "total_loss": 12803905.32
+  },
+  "q_same": 646,
+  "sell_same": 647
+ },
+ "414C": {
+  "bi": {
+   "common_loss": 227450.4882414445,
+   "count": 54,
+   "opposite": 50,
+   "other": -360749.7693255829,
+   "own": -660078.6,
+   "total_loss": 8774891.15
+  },
+  "difference": {
+   "first": -22512.97,
+   "last": 197721.91
+  },
+  "earlier_minus_observed": {
+   "base": 739,
+   "common": 739,
+   "delayed": 739,
+   "entry": 0.0,
+   "loss": -175208.94,
+   "sale": -176348.5,
+   "unmatched": 0.0,
+   "volume": 1139.56
+  },
+  "net_same": 560,
+  "previous": {
+   "common_loss": 8481953.83,
+   "count": 689,
+   "opposite": 26,
+   "other": -9281457.01,
+   "own": -8655689.52,
+   "total_loss": 8774891.15
+  },
+  "previous_stock": {
+   "common_loss": 12727227.19,
+   "count": 2651,
+   "opposite": 11,
+   "other": -12935396.97,
+   "own": -12775450.28,
+   "total_loss": 12800633.02
+  },
+  "q_same": 646,
+  "sell_same": 636
+ },
+ "415A": {
+  "bi": {
+   "common_loss": 239389.0486238736,
+   "count": 51,
+   "opposite": 44,
+   "other": -391416.4384683192,
+   "own": -538845.56,
+   "total_loss": 7592990.97
+  },
+  "previous": {
+   "common_loss": 3155404.87,
+   "count": 381,
+   "opposite": 224,
+   "other": -6275734.67,
+   "own": -5380635.18,
+   "total_loss": 7592990.97
+  },
+  "previous_stock": {
+   "common_loss": 1813849.09,
+   "count": 409,
+   "opposite": 91,
+   "other": -3432744.46,
+   "own": -2220313.96,
+   "total_loss": 10413111.74
+  }
+ },
+ "415B": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  },
+  "previous": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  },
+  "previous_stock": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  }
+ },
+ "415C": {
+  "bi": {
+   "common_loss": -0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  },
+  "previous": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  },
+  "previous_stock": {
+   "common_loss": 0.0,
+   "count": 0,
+   "opposite": 0,
+   "other": 0.0,
+   "own": 0.0,
+   "total_loss": 0.0
+  }
+ },
+ "416A": {
+  "bi": {
+   "common_loss": 217391.6578558503,
+   "count": 42,
+   "opposite": 53,
+   "other": -358227.4009543646,
+   "own": -401595.79,
+   "total_loss": 6272647.04
+  },
+  "previous": {
+   "common_loss": 2754238.51,
+   "count": 377,
+   "opposite": 247,
+   "other": -6222463.93,
+   "own": -4152610.44,
+   "total_loss": 6272647.04
+  },
+  "previous_stock": {
+   "common_loss": 2041817.08,
+   "count": 508,
+   "opposite": 118,
+   "other": -3694777.96,
+   "own": -2399798.64,
+   "total_loss": 8683391.38
+  }
+ },
+ "416B": {
+  "bi": {
+   "common_loss": 262589.93200871424,
+   "count": 49,
+   "opposite": 56,
+   "other": -367060.79179127415,
+   "own": -924681.25,
+   "total_loss": 14514289.36
+  },
+  "previous": {
+   "common_loss": 6442634.85,
+   "count": 548,
+   "opposite": 184,
+   "other": -8293197.89,
+   "own": -10972384.58,
+   "total_loss": 14514289.36
+  },
+  "previous_stock": {
+   "common_loss": 8570272.74,
+   "count": 1952,
+   "opposite": 172,
+   "other": -10096597.32,
+   "own": -9181219.83,
+   "total_loss": 22929794.23
+  }
+ },
+ "416C": {
+  "bi": {
+   "common_loss": 52579.83363369136,
+   "count": 20,
+   "opposite": 28,
+   "other": -153558.69848738538,
+   "own": -109278.12,
+   "total_loss": 1658152.59
+  },
+  "previous": {
+   "common_loss": 1069013.0,
+   "count": 169,
+   "opposite": 87,
+   "other": -3099316.03,
+   "own": -1253998.84,
+   "total_loss": 1658152.59
+  },
+  "previous_stock": {
+   "common_loss": 830812.71,
+   "count": 220,
+   "opposite": 41,
+   "other": -1331991.2,
+   "own": -1120923.63,
+   "total_loss": 1927832.97
+  }
+ },
+ "417A": {
+  "bi": {
+   "common_loss": 139394.25077870564,
+   "count": 31,
+   "opposite": 38,
+   "other": -345649.82955150405,
+   "own": -246315.5,
+   "total_loss": 3095817.72
+  },
+  "previous": {
+   "common_loss": 1530943.79,
+   "count": 264,
+   "opposite": 189,
+   "other": -4540511.23,
+   "own": -2003368.82,
+   "total_loss": 3095817.72
+  },
+  "previous_stock": {
+   "common_loss": 1053750.93,
+   "count": 277,
+   "opposite": 67,
+   "other": -2306144.17,
+   "own": -1244267.3,
+   "total_loss": 4251144.7
+  }
+ },
+ "417B": {
+  "bi": {
+   "common_loss": 183868.23894729585,
+   "count": 37,
+   "opposite": 50,
+   "other": -328819.06990528246,
+   "own": -349417.65,
+   "total_loss": 5547435.06
+  },
+  "previous": {
+   "common_loss": 2407392.91,
+   "count": 333,
+   "opposite": 229,
+   "other": -5532495.61,
+   "own": -3445428.17,
+   "total_loss": 5547435.06
+  },
+  "previous_stock": {
+   "common_loss": 1781012.38,
+   "count": 429,
+   "opposite": 96,
+   "other": -3509261.71,
+   "own": -1982800.4,
+   "total_loss": 8101711.35
+  }
+ },
+ "417C": {
+  "bi": {
+   "common_loss": 149696.23760073446,
+   "count": 31,
+   "opposite": 36,
+   "other": -367100.3960968041,
+   "own": -260291.48,
+   "total_loss": 2964972.35
+  },
+  "previous": {
+   "common_loss": 1341430.04,
+   "count": 233,
+   "opposite": 159,
+   "other": -3923679.48,
+   "own": -1757374.85,
+   "total_loss": 2964972.35
+  },
+  "previous_stock": {
+   "common_loss": 662161.62,
+   "count": 154,
+   "opposite": 35,
+   "other": -1233070.67,
+   "own": -784311.68,
+   "total_loss": 4016839.96
+  }
+ }
+}
