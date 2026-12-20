@@ -267,3 +267,26 @@ def verify181(p,sig):
             check(p,sig,t,z,s,u)
             assert np.all(sig[t+'weight']==1) and np.all(sig[t+'anchor']==h)
     return {k:46 for k in 'ABCDTU'}
+
+
+def fixed_filters(p,sig,z,s,e,masks):
+    for k,m in zip('ABCD',(*masks,e)):
+        check(p,sig,k,z,s,e,e&m)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
+    return {k:46 for k in 'ABCD'}
+
+
+def verify182(p,sig):
+    z,s,u=next(weekly(p))
+    y=p.close[:,:,45]
+    a,b,c=[np.zeros_like(u) for _ in range(3)]
+    for i,j in zip(*np.where(u)):
+        v=y[i-5:i+1,j]
+        if not np.isfinite(v).all():
+            u[i,j]=False
+            continue
+        loss=[np.log(v[t-1]/v[t]) for t in range(1,6) if v[t-1]>v[t]]
+        a[i,j]=max(loss)>=2*sum(loss)/3
+        b[i,j]=len(loss)>=4
+        c[i,j]=v[-1]<min(v[1:4])<v[-2]<v[0]
+    return fixed_filters(p,sig,z,s,reserve(p,u,5),(a,b,c))

@@ -105,3 +105,12 @@ def test_weekly_decline_and_other_stock_majority():
     assert major(x)[0,0]
     x[0,12]=np.nan
     assert not major(x)[0,0]
+
+
+def test_multiple_declines_and_false_recovery():
+    from .rules182 import path
+    y=np.array([[100,96,96,96,96,96],[100,99,98,97,96,95],[100,97,96,95,96,94]],float).T
+    a,b,c,m=path(y)
+    assert a[-1].tolist()==[True,False,False] and b[-1].tolist()==[False,True,True]
+    assert c[-1].tolist()==[False,False,True]
+    assert m[-1].all() and not m[:-1].any()
