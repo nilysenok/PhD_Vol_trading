@@ -328,3 +328,18 @@ def test_path_forms():
     p.close[120,:3,1:6]=[[94,95,96,96,97],[99,98,97,96,96.1],[96,97,96.5,95,94]]
     r=rules74.rules(p)
     assert np.array_equal(np.stack([r[k].accept[120,:3] for k in 'ABC']),np.eye(3))
+
+
+def test_midday_signal():
+    from rules75 import rules
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.close[:120,:,6]=p.close[:120,:,1]
+    p.close[:120,:,18]=p.close[:120,:,1]
+    p.close[120,0,6]=96
+    p.close[120,0,18]=95
+    p.close[120,0,12]=102
+    r=rules(p)
+    assert all(r[k].accept[120,0] for k in 'ABC')
+    p.close[120,0,12]=92
+    assert not rules(p)['B'].accept[120,0]

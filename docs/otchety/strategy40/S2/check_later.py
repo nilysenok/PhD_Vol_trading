@@ -86,3 +86,24 @@ def verify74(p,sig):
         repeated=a<r and (b>a or c>a) and z<a and t<=z
         for key,ok in zip('ABCD',(first,stairs,repeated,True)):
             assert sig[key+'accept'][d,j]==ok
+
+
+def verify75(p,sig):
+    from check_signals import robust
+    last=p.close[:,:,18]
+    morning=p.close[:,:,1:7]
+    opening=p.open[:,:,1]
+    midday=p.open[:,:,17]
+    center=np.sort(morning,axis=2)[:,:,2:4].mean(2)
+    ok=np.isfinite(morning).all(2)
+    a=np.where(ok,np.log(morning[:,:,5]/opening),np.nan)
+    b=np.where(ok,np.log(last/center),np.nan)
+    c=np.log(last/midday)-np.log(p.market[:,18,3]/p.market[:,17,0])[:,None]
+    c[~np.isfinite(p.close[:,:,17])]=np.nan
+    for keys,x,mask in zip(('AX','BY','CZ'),(a,b,c),
+                            (last<np.sqrt(opening*morning[:,:,5]),p.close[:,:,12]>=center,last<midday)):
+        s=robust(x)
+        events=(s>0)&(x < -2*s)
+        for k in keys:
+            assert np.array_equal(sig[k+'signal'],events[p.first:])
+            assert np.array_equal(sig[k+'accept'],(events&mask)[p.first:])

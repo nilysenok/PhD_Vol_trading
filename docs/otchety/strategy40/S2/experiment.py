@@ -47,7 +47,7 @@ def calculate(p, module, dest, number):
         snapshots['expected'] = p.forecast[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
-        if number == 62:
+        if number in (62,75):
             books, changed = module.trade(p, rules, cfg)
         elif number == 60:
             books, parts = module.trade(p, rules, cfg)
@@ -59,7 +59,7 @@ def calculate(p, module, dest, number):
         for key, b in books.items():
             arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
                                               parts if number == 60 and key == 'C' else None)
-        if number == 62:
+        if number in (62,75):
             for k, mask in changed.items():
                 arrays[k]['split'] = mask & (arrays[k]['q'] > 0)
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
@@ -100,6 +100,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n == 75:
+        sources.extend(['rules62.py'])
     if n == 72:
         sources.extend(['CARD72v2.md'])
     if n >= 72:
