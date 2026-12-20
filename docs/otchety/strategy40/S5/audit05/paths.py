@@ -77,6 +77,15 @@ def audit(t,mode):
         cat='AGAIN' if state!='-' else label
         q=[r for r in t['reserve'] if r['book']=='E_M' and r['kind']==cat and r['state']==state]
         strict[label]=[int(total(q,f)) for f in ('wanted','wanted_lost','own_denial','strict','need_full','different')]
+    denoms={}
+    seen=[q for q in t['reserve'] if q['book']=='E_M']
+    assert all(v['wanted'] in (0,v['n']) for v in seen)
+    for name,q in [('orders',seen),('fills',[r for r in seen if r['wanted']]),
+                   ('unfilled',[r for r in seen if not r['wanted']])]:
+        denoms[name]=[int(total(q,k)) for k in ('accepted','need_full','different','reserve_denied')]
+    assert all(a==b+c for a,b,c in zip(denoms['orders'],denoms['fills'],denoms['unfilled']))
+    for i in [1,2]:
+        assert denoms['orders'][i]==sum(r[i+3] for r in strict.values())
     base=[v for (_,_,j),v in rates.items() if not j]
     interactions=[v for (_,_,j),v in rates.items() if j==3]
     def symbols(subset):
@@ -86,13 +95,15 @@ def audit(t,mode):
             loss.update(r['year'])
             loss.update(r['paper'])
         return dict(all=counts,omissions=loss)
-    details=dict(records=records,maximum=str(check.err),equalities=check.n,keys=len(moves),strict=strict,
+    details=dict(records=records,maximum=str(check.err),equalities=check.n,keys=len(moves),strict=strict,denominators=denoms,
                  base=symbols(base),interaction=symbols(interactions))
     assert len(base)==88 and len(interactions)==8
     if mode=='matrix':
         assert strict['FIRST'][:4]==[1008,0,504,504] and strict['X'][:4]==[1015,558,0,457]
         assert strict['Y'][:4]==[1008,504,0,504] and strict['NIGHT'][:4]==[119,0,63,56]
-        assert sum(v[4] for v in strict.values())==1629 and sum(v[5] for v in strict.values())==1620
+        assert denoms==dict(orders=[4165,2187,2178,2187],fills=[3150,1629,1620,1629],
+                            unfilled=[1015,558,558,558])
+        assert sum(v[1] for v in strict.values())==1062 and sum(v[2] for v in strict.values())==567
     return metrics,details
 
 
@@ -109,6 +120,11 @@ def run(num,mode,pin):
         before=code()
         log('START',mode=mode,code=before,receipt=pin)
         try:
+            error='4c95af2ee6c1f116354e3fef845f603a5461092ae9c70dd2ace5edf8867812ea'
+            proof='accbeec4821e9b383bbad278a10f77d4784553c73071e9f42004031dcea781cf'
+            assert json.loads(read(HERE/'paths_fixtures_01.jsonl',error).splitlines()[-1])['event']=='ERROR'
+            assert json.loads(read(HERE/'reserve_matrix01.jsonl',proof).splitlines()[-1])['event']=='SUCCESS'
+            log('DIAGNOSIS',error=error,diagnostic=proof)
             head,*_,end=map(json.loads,read(root,pin).splitlines())
             assert (head['event'],end['event'])==('START','SUCCESS') and not head['calls'] and not end['calls']
             if mode=='R':
