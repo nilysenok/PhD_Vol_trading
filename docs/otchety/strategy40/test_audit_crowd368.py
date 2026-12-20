@@ -1,5 +1,8 @@
 import numpy as np
 import pytest
+import json
+from hashlib import sha256
+from pathlib import Path
 
 from audit_crowd368 import literal, sectors, snapshot, effect
 
@@ -42,3 +45,31 @@ def test_effect_on_simultaneous_and_later_sizes():
     b['sell'][0]=1
     with pytest.raises(ValueError,match='common prices'):
         effect('A',b,c)
+
+
+def test_archived_evidence_and_effects():
+    here=Path(__file__).resolve().parent
+    raw=(here/'crowd368_01.jsonl').read_bytes()
+    assert sha256(raw).hexdigest() in (here/'S2_CROWD368.md').read_text()
+    rows=[json.loads(line) for line in raw.splitlines()]
+    assert [r['event'] for r in rows]==['START','SOURCE','SAME']+11*['MATCH']+['PASS']
+    assert all(r['calls']==0 for r in rows) and rows[2]['count']==12 and rows[-1]['books']==66
+    for key,pin in rows[0]['code'].items():
+        assert sha256((here/key).read_bytes()).hexdigest()==pin
+    modes={r['mode']:r for r in rows[3:-1]}
+    assert len(modes)==11
+    for r in modes.values():
+        control=r['orders']['U']['cents']
+        for k in 'AC':
+            delta=r['orders'][k]['cents']-control
+            assert delta<0 and sum(v['cents'] for v in r['effects'][k].values())==delta
+    assert [modes[m]['orders']['B']['cents']-modes[m]['orders']['U']['cents']
+            for m in ['base','m50','m100']]==[-14870085,19256851,11381152]
+    base=modes['base']
+    assert [base['orders'][k]['over'] for k in 'CU']==[209,239]
+    for key,expected in [('A',[[102,43,-11205181],[649,44,324951]]),
+                         ('C',[[164,164,-36176454],[587,46,-183249]])]:
+        for part,values in zip(('rule','other'),expected):
+            item=base['effects'][key][part]
+            assert not item['fills_changed']
+            assert [item[k] for k in ('orders','changes','cents')]==values
