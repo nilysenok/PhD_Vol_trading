@@ -162,3 +162,15 @@ def test_acceleration_breakout_and_failed_bounce():
                           [10.,11.,9.,10.,8.],[10.,11.,10.9,10.8,9.]]).T)
     assert a.tolist()==[True,True,False,True]
     assert b.tolist()==[False,True,False,False] and c.tolist()==[False,False,True,False]
+
+
+def test_strict_worst_peer_and_missing_peer():
+    from .rules232 import SETS,rivals
+    x=np.zeros((3,17))
+    g=SETS[1]
+    x[0,g]=[-.03,-.01,-.02]
+    x[1,g]=[-.03,-.03,-.01]
+    x[2,g]=[-.03,np.nan,-.02]
+    ok,w=rivals(x)
+    assert w[0].sum()==1 and w[0,g[0]] and not w[1:].any()
+    assert ok[0,g].all() and not ok[2,g].any()

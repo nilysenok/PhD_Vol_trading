@@ -50,3 +50,31 @@ def verify231(p,sig):
     for k,m in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,x,s,e,m)
     return dict.fromkeys('ABCD',2)
+
+
+def subset(p,sig,raw,masks,rise=None):
+    x,s,_=next(impulses(p))
+    chosen=block(p,raw)&(previous(p) if rise is None else rise)
+    e=np.roll(reserve(p,chosen,5),1,0)&(p.close[:,:,1]<p.close[:,:,0])
+    confirm(p,sig,'D',x,s,e)
+    for k,m in zip('ABC',masks):
+        confirm(p,sig,k,x,s,e,e&np.roll(m,1,0))
+    return dict.fromkeys('ABCD',2)
+
+
+def verify232(p,sig):
+    from series04.verify_path import sectors
+    y=pd.DataFrame(p.close[:,:,45])
+    m=pd.Series(p.market[:,45,3])
+    source=impulses(p)
+    x=next(source)[0]
+    r,_,event=next(source)
+    raw,b,c=[np.zeros_like(event) for _ in range(3)]
+    gain=np.log(y.shift()/y.shift(21)).sub(np.log(m.shift()/m.shift(21)),axis=0).values
+    for g in sectors():
+        for j in g:
+            raw[:,j]=np.isfinite(x[:,g].sum(1)+gain[:,j])&(x[:,j]<0)&(r[:,j]<0)
+            b[:,j]=sum(x[:,j]<x[:,h] for h in g)==len(g)-1
+            c[:,j]=(gain[:,j]>0)&(2*r[:,j]+gain[:,j]<0)
+    a=event&(m.diff().values[:,None]>0)
+    return subset(p,sig,raw,(a,b,c))
