@@ -237,3 +237,27 @@ def verify278(p,sig):
                 c[i,j]=tail[j]<1 and sum(np.log(tail[k]) for k in names)>0 and series[h+2,3]>series[h,3]
             yield h,z,sc['A'],(a,b,c,d)
     return sector_proof(p,sig,rows())
+
+
+def verify279(p,sig):
+    from .verify_day import observations
+    prev=np.log(p.close[:,:,45]/p.market[:,45,3,None])
+    def rows():
+        for h,z,sc,valid in observations(p):
+            d=valid&(p.market[:,h+2,3:4]>p.market[:,h,0:1])
+            a,b,c=[np.zeros_like(d) for _ in range(3)]
+            for i,j in zip(*np.where(d)):
+                if i<50:
+                    continue
+                x=prev[i-50:i,j]
+                m=sum(x)/50
+                s=(sum((x-m)**2)/49)**.5
+                if not s>0:
+                    continue
+                today=np.log(p.close[i,j,:h+3]/p.market[i,:h+3,3])
+                a[i,j]=x[-1]>max(m,x[-6])
+                b[i,j]=max(x[-5:])<m and x[-2]<x[-1]<today[h+2]<m
+                early=today[1:7]
+                c[i,j]=(np.isfinite(early).all() and max(x[-1],today[h+2])<m-s<=max(early))
+            yield h,z,sc,(a,b,c,d)
+    return filtered(p,sig,rows())

@@ -75,3 +75,18 @@ def test_sector_switch_excludes_zero_recovery_and_equal_bar():
     a,b,c=lead(-.1,0.,-.2,-.1,.2,.3)
     assert not a and b and c
     assert not any(lead(0.,-.1,0.,0.,.1,.1))
+
+
+def test_discount_uses_no_current_day_in_band_and_requires_complete_hour():
+    from .rules279 import prior,discount
+    x=np.ones((51,1))
+    x[45:49]=-.5
+    x[49]=-.4
+    x[50]=99.
+    v=prior(x)[50:]
+    hour=np.ones((1,1,6))
+    close=np.array([[[-.2]]])
+    a,b,c=discount(v,hour,close)
+    assert v.max()==1 and not a and b and c
+    hour[0,0,3]=np.nan
+    assert not discount(v,hour,close)[2]
