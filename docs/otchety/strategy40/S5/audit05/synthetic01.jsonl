@@ -1,0 +1,5 @@
+{"calls": 0, "event": "START", "pairs": {"cash": "3ae066b7c848d393add277592ec8b677ab33fe27138d846da64fd668a74f01c2", "matrix": "c873e9879a9d9b3ebde257faf245c56dd0e7e18041bcef41ecec979f31efa5ef", "positive": "25d4a122f864804e0a03f81cd6751cefb1fcfba49cc13b8f93a107ade1603b2f"}, "source": "2b8e2c7a02adfe218aab11b5b7f2eefbc4bdeb8e67a45967679c5ef3cb3771c8"}
+{"absent": 1892, "calls": 0, "changed": 0, "checks": 8264, "event": "PAIR", "max_diff": "0.0", "mode": "cash", "omission_changed": 0, "rows": 14673, "tables": 35, "zero": 0}
+{"absent": 1892, "calls": 0, "changed": 0, "checks": 8336, "event": "PAIR", "max_diff": "4E-14", "mode": "positive", "omission_changed": 0, "rows": 16998, "tables": 35, "zero": 0}
+{"absent": 0, "calls": 0, "changed": 0, "checks": 8456, "event": "PAIR", "max_diff": "7E-14", "mode": "matrix", "omission_changed": 0, "rows": 26018, "tables": 35, "zero": 0}
+{"calls": 0, "event": "SUCCESS"}
