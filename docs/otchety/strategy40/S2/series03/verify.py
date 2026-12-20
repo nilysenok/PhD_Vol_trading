@@ -370,3 +370,18 @@ def verify155(p,sig):
         check(p,sig,k,z,s,base,w)
         assert not sig[k+'anchor'].any()
         assert np.all(sig[k+'weight']==(1/np.maximum(n[p.first:],1) if k=='B' else 1))
+
+
+def verify156(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        seq=np.flatnonzero(~np.isfinite(p.close[i,j,25:45]))+25
+        tests[0][i,j]=bool(len(seq)) and seq[-1]==44
+        tests[1][i,j]=not (seq>=40).any()
+        if tests[1][i,j] and (seq>=34).any():
+            vol=(p.volume[i-40:i+1,j,40:46]*p.low[i-40:i+1,j,40:46]).sum(1)
+            hist=pd.Series(vol[:-1]).dropna().tail(20)
+            tests[2][i,j]=len(hist)==20 and vol[-1]>=hist.median()
+    subset(p,sig,z,s,base,tests)

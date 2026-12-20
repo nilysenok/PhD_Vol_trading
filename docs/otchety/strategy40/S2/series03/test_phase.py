@@ -218,3 +218,13 @@ def test_one_sector_tie():
     z[0,[i,j]]=-2
     winner=one(z<0,z)
     assert winner[0,i] and not winner[0,j] and winner.sum()==1
+
+
+def test_quote_resumption_at_decision():
+    from series03.rules156 import availability
+    p=example()
+    p.present[120,0,44]=False
+    p.present[120,1,39]=False
+    a,b,c=availability(p)
+    assert a[120,0] and not b[120,0] and not c[120,0]
+    assert not a[120,1] and b[120,1] and c[120,1]
