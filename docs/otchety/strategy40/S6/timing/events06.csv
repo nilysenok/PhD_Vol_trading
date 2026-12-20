@@ -62,3 +62,39 @@ msk,category,action,id,detail
 2026-12-20T14:08:15+0300,wait,end,S606_author_external,PASS
 2026-12-20T14:08:15+0300,calc,start,S606_independent,64adb8c26
 2026-12-20T14:11:06+0300,docs,end,S606_analysis,c79e04897 79 tests
+2026-12-20T14:13:56+0300,calc,end,S606_independent,SUCCESS
+2026-12-20T14:13:56+0300,calc,elapsed,S606_independent,326.23
+2026-12-20T14:13:56+0300,wait,start,S606_independent_external,c33dfd07
+2026-12-20T14:13:56+0300,independent,start,S606_synthetic01,c79e04897
+2026-12-20T14:14:25+0300,docs,start,S606_review_code,schema and audit
+2026-12-20T14:15:33+0300,wait,end,S606_independent_external,PASS 104 IDs
+2026-12-20T14:20:01+0300,independent,end,S606_synthetic01,PASS
+2026-12-20T14:20:01+0300,independent,elapsed,S606_synthetic01,358.32
+2026-12-20T14:20:01+0300,independent,start,S606_pair,cb0a935ce
+2026-12-20T14:23:46+0300,independent,end,S606_pair,PASS
+2026-12-20T14:23:46+0300,independent,elapsed,S606_pair,212.65
+2026-12-20T14:23:55+0300,wait,start,S606_pair_external,0592b883f
+2026-12-20T14:24:29+0300,wait,end,S606_pair_external,PASS
+2026-12-20T14:24:29+0300,docs,end,S606_review_code,ab947dafe 41 tests
+2026-12-20T14:24:29+0300,calc,start,S606_prepare,0 CALL
+2026-12-20T14:24:35+0300,calc,end,S606_prepare,66 283 283
+2026-12-20T14:24:35+0300,independent,start,S606_totals01,ab947dafe
+2026-12-20T14:27:12+0300,independent,end,S606_totals01,STOP excluded process 44.10 s
+2026-12-20T14:27:12+0300,docs,start,S606_totals02,definitions and guards
+2026-12-20T14:29:30+0300,independent,elapsed,S606_totals01,44.10
+2026-12-20T14:29:30+0300,docs,end,S606_totals02,44f3a3c79 and 57 checks
+2026-12-20T14:29:30+0300,independent,start,S606_totals02,0 CALL incl previous
+2026-12-20T14:30:07+0300,docs,start,S606_reporting,fictional and code
+2026-12-20T14:32:58+0300,independent,end,S606_totals02,PASS
+2026-12-20T14:32:58+0300,independent,elapsed,S606_totals02,201.97
+2026-12-20T14:32:58+0300,wait,start,S606_totals02_external,0 CALL
+2026-12-20T14:33:55+0300,wait,end,S606_totals02_external,PASS
+2026-12-20T14:33:55+0300,calc,start,S606_analysis_author,1a35ed42e
+2026-12-20T14:38:32+0300,calc,end,S606_analysis_author,role exit 0
+2026-12-20T14:38:32+0300,calc,elapsed,S606_analysis_author,267.53
+2026-12-20T14:38:32+0300,wait,start,S606_author_external,283 SHA
+2026-12-20T14:39:44+0300,docs,end,S606_reporting,9e643a597 and 97 fictional tests
+2026-12-20T14:39:44+0300,docs,start,S6_scope,sources 14:30 preliminary
+2026-12-20T14:39:48+0300,wait,end,S606_author_external,PASS
+2026-12-20T14:39:48+0300,calc,start,S606_analysis_independent,38f052b06
+2026-12-20T14:41:54+0300,docs,end,S6_scope,29b0fcd5f with peer LABELS ee692de98
