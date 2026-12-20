@@ -163,7 +163,7 @@ def attempt(n,role,name,run=None):
             for f,pin in dep['output'].items():
                 require(sha(TEMP/dep['id']/f)==pin)
         views=obtain(clock,LOG,record,hashes)
-        yield dest,views,{k:TEMP[r['id']] for k,r in prior.items()}
+        yield dest,views,{k:TEMP/r['id'] for k,r in prior.items()}
         active(LOG,record,hashes)
         append(LOG,name,'COMPLETE',output={f.name:sha(f) for f in sorted(dest.iterdir())})
     except BaseException as e:

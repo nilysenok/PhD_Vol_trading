@@ -124,7 +124,7 @@ def publish_checked(n,name,audit,note):
     assert check['prior']['run']['id']==name and check['prior']['screen']==run['prior']['screen']
     for start,finish in ((screen,pre),(run,done),(check,checked)):
         assert start['views']==len(rows(n)) and start['code'][f'VIEWS{n}.csv']==sha(FOLDER/f'VIEWS{n}.csv')
-        assert all(sha(TEMP[start['id']]/path)==h for path,h in finish['output'].items())
+        assert all(sha(TEMP/start['id']/path)==h for path,h in finish['output'].items())
     assert sheet(n)==(FOLDER/f'VIEWS{n}.csv').read_text() and note.strip()
     s=json.loads((TEMP/origin/'screen.json').read_text())
     d=json.loads((TEMP/name/'summary.json').read_text())

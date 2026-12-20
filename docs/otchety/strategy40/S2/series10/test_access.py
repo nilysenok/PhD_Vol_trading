@@ -63,3 +63,29 @@ def test_clock_lifetime_and_incomplete_checks(bad):
             c.change()
             with pytest.raises(ValueError):
                 views['usd'](d)
+
+
+def test_synthetic_attempt_handoffs(monkeypatch):
+    from types import SimpleNamespace
+    with TemporaryDirectory(dir=TEMP) as path:
+        root=Path(path)
+        repo=root/'test'
+        repo.mkdir()
+        (repo/'VIEWS418.csv').write_text(sheet(418))
+        for name,value in [('FOLDER',repo),('TEMP',root),('LOG',repo/'journal.jsonl'),
+                           ('DEVELOPMENT',{}),('sources',lambda _:['VIEWS418.csv'])]:
+            monkeypatch.setattr(a,name,value)
+        fake=Fake()
+        monkeypatch.setattr(a,'clock_for',lambda n:(fake,{'usd':fake.spec('usd')}))
+        monkeypatch.setattr(a,'subprocess',SimpleNamespace(DEVNULL=None,run=lambda *args,**kw:SimpleNamespace(returncode=0)))
+        with a.attempt(418,'screen','s418fake') as (output,views,prior):
+            assert not prior
+            (output/'prediction').write_text('invented')
+        with a.attempt(418,'run','r418fake') as (output,views,prior):
+            assert prior['screen']==root/'s418fake'
+            assert (prior['screen']/'prediction').read_text()=='invented'
+            (output/'summary').write_text('invented')
+        with a.attempt(418,'audit','v418fake','r418fake') as (output,views,prior):
+            assert prior==dict(screen=root/'s418fake',run=root/'r418fake')
+            assert (prior['run']/'summary').read_text()=='invented'
+        assert fake.calls==3
