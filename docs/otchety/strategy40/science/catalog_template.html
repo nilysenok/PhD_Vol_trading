@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Исследования MOEX · Карточки механизмов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16363c;background:#f6f7f3;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:3rem auto}h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.04em;margin:.4em 0}
+p{max-width:780px}a{color:#006758;overflow-wrap:anywhere}header{border-top:5px solid #006758;padding-top:1.2rem}
+small{font-size:.84rem;font-weight:650;color:#12695c}label{display:grid;gap:4px;font-size:.84rem;color:#35575d}
+form{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem;border-top:1px solid #bbcfc8;padding:1rem 0}
+form label:first-child{flex:2 1 270px}input,select,button{padding:.68rem;font:inherit;font-size:.95rem;background:white;color:#16363c;border:1px solid #aebfb8;border-radius:5px;max-width:100%}
+button{color:white;background:#005b50;cursor:pointer;align-self:end}output{font-weight:bold;display:block;padding:.4rem 0 .9rem}
+details{border:1px solid #d5dfd9;border-radius:7px;background:white;padding:1rem 1.3rem;margin-bottom:.6rem}
+summary{cursor:pointer;overflow-wrap:anywhere}summary b,summary span{display:block}summary b{font-size:1.06rem;margin:.22rem 0}
+summary span{color:#4d6265;font-size:.9rem}details[open] summary{margin-bottom:1rem}
+details[open]{border-left:4px solid #007767}dl{display:grid;grid-template-columns:20% 1fr;gap:.85rem 1rem}
+dt{font-weight:bold}dd{margin:0;min-width:0;overflow-wrap:anywhere}dt:nth-last-of-type(3){color:#006758}
+@media(max-width:700px){dl{display:block}dt{margin-top:1rem}main{margin-top:1rem}label{width:100%}}
+@media print{form{display:none}details{break-inside:avoid}}
+</style></head>
+<body><main><header><small>С2 / С3 / С5 / С6 · 20 декабря 2026</small>
+<h1>Какие механизмы стоит проверить</h1>
+<p>160 работ для следующего пересмотра. Раскройте карточку, чтобы сопоставить формулу, правила, ограничения и новую гипотезу для MOEX. Номер R обозначает замену в исходной подборке. Каждая работа учтена один раз.</p>
+<p>Глубина чтения указана по разделам в конце карточки. Доступ к полному тексту не означает постраничной проверки. В наблюдательных работах вход и выход описывают границы измерения. Применение к MOEX требует отдельного испытания.</p></header>
+<form id="filters">
+<label>Поиск по тексту<input id="query" type="search" placeholder="Например, ликвидность" autocomplete="off"></label>
+<label>Стратегия<select id="strategy"><option value="">Все</option><option>S2</option><option>S3</option><option>S5</option><option>S6</option></select></label>
+<label>Тема<select id="topic"><option value="">Все темы</option>@@topics@@</select></label>
+<label>Источник<select id="scope"><option value="">Все источники</option>@@scope@@</select></label>
+<button type="reset">Сбросить</button>
+</form>
+<output id="count" aria-live="polite">160 работ</output>
+<section aria-label="Научные работы">
+@@cards@@
+</section></main>
+<script>
+const el=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/ё/g,"е");
+const cards=Array.from(document.querySelectorAll("details"),box=>({box,text:norm(box.textContent)}));
+function render(){
+ const words=norm(el("query").value.trim()).split(/\s+/);
+ const s=el("strategy").value,t=el("topic").value,c=el("scope").value;
+ let shown=0;
+ for(const {box,text} of cards){
+  const keep=box.id.startsWith(s)&&(!t||t===box.dataset.topic)&&(!c||c===box.dataset.scope)&&words.every(w=>text.includes(w));
+  box.hidden=!keep;
+  if(keep)shown++;
+ }
+ el("count").textContent="Показано "+shown+" из "+cards.length;
+}
+el("filters").addEventListener("input",render);
+el("filters").addEventListener("reset",()=>setTimeout(render,0));
+el("filters").addEventListener("submit",e=>e.preventDefault());
+render();
+</script></body></html>
