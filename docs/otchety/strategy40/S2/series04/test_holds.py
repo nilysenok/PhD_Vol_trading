@@ -302,3 +302,12 @@ def test_calendar_break_never_overrides_an_earlier_sale():
     p.close[120,0,50]=101
     assert not early(p,'B',120,0,100,100,Scenario())
     assert execute(p,'B',120,0,100,100,1000700,Scenario(),278)==278
+
+
+def test_first_observed_gap_can_trigger_on_final_morning():
+    from .rules199 import deadline
+    p,e=example()
+    p.open[125,0,1]=98.
+    assert deadline(p,e)[120,0]==272
+    p.open[121,0,1]=92.
+    assert deadline(p,e)[120,0]==56

@@ -16,7 +16,7 @@ FOLDER=HERE/'series04'
 
 
 def sources(n,module):
-    return [f'CARD{n}.md','ANALYSIS.md','runner.py','longbook.py','verify.py','verify_path.py','test_holds.py',
+    return [f'CARD{n}.md','ANALYSIS.md','runner.py','longbook.py','verify.py','verify_path.py','verify_more.py','test_holds.py',
             f'rules{n}.py','../series03/PROTOCOL.md','../series02/PROTOCOL.md','../PROTOCOL.md',
             '../series02/reference.py','../series02/verify.py','../series02/daily.py','../series03/night.py',
             '../series03/verify.py','../series03/verify_orders.py','../book.py','../rules65.py','../rules76.py',
