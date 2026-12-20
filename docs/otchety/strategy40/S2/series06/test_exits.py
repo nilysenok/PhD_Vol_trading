@@ -33,3 +33,16 @@ def test_same_day_waits_for_last_price_or_returns_to_original_deadline():
     p.present=np.isfinite(p.open)
     y=mixed(p,rules,Scenario(delay=1),GROUPS)
     assert all(not x[0]['early_due'] and x[0]['sell']==-1 for x in y.values())
+
+
+def test_fixed_tomorrow_time_uses_shock_not_delayed_purchase():
+    from .rules283 import execute,GROUPS
+    p,e=example()
+    p.execute=execute
+    p.restored=np.zeros_like(e)
+    r=trial(p,e,slots=10)
+    x=mixed(p,r,Scenario(delay=1),GROUPS)
+    assert [int(x[k]['sell'][0]) for k in 'ABCD']==[61,64,62,62]
+    p.restored[121,0]=True
+    x=mixed(p,r,Scenario(),GROUPS)
+    assert x['C']['sell'][0]==64 and x['C']['buy'][0]==10

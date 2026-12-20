@@ -63,3 +63,21 @@ def verify282(p,sig):
         return 224
     p.attempted,p.expected=attempted,expected
     return entry
+
+
+def verify283(p,sig):
+    from statistics import median
+    entry=same(p,sig)
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        h=int(entry[k][i-p.first,j])-3
+        if k=='A':
+            return 54+h
+        if k=='C':
+            def first(u):
+                return sum(p.low[u,j,t]*p.volume[u,j,t] for t in range(1,7))
+            old=[first(u) for u in range(i-39,i+1) if p.present[u,j,1:7].all()]
+            if len(old)>=20 and first(i+1)>=median(old[-20:]):
+                return 57+h
+        return 57+h if k=='B' else 62
+    p.expected=expected
+    return entry
