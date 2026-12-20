@@ -213,3 +213,15 @@ def test_auction_cap_fixed():
     b,(a,v)=trade(p,r,Scenario())
     assert b['A']['limit'][0]==100000
     assert a['limit'][0]<v['limit'][0]
+
+
+def test_offer_has_to_trade_through():
+    from book import exit_slot,Scenario,Rule
+    p=daily_fixture()
+    a=p.close[:,:,0]
+    r=Rule(a,a,a,a,a,a,a,2,10,'offer')
+    p.high[120,0,2]=150
+    p.high[120,0,3:10]=100
+    assert exit_slot(p,120,0,r,2,Scenario())[0]==10
+    p.high[120,0,4]=101
+    assert exit_slot(p,120,0,r,2,Scenario())==(4,'offer',100)

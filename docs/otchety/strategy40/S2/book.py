@@ -55,6 +55,11 @@ def shock(reference, close):
 def exit_slot(p, i, j, rule, buy, cfg):
     o = p.open[i, j]
     goal = rule.target[i, j]
+    if rule.exit=='offer':
+        for t in range(buy+1+cfg.delay,rule.end):
+            if p.high[i,j,t]>goal:
+                return t,'offer',goal
+        goal=np.inf
     if rule.exit == 'touch' and o[buy] < goal <= p.high[i, j, buy]:
         return buy, 'touch', goal
     pressure = 0
@@ -89,6 +94,8 @@ def exit_slot(p, i, j, rule, buy, cfg):
             if (path<=limit).all():
                 when,reason=k+1+cfg.delay,'stale'
                 break
+        if rule.exit=='confirm' and (k==buy+1 or not p.close[i,j,k-1]>=target):
+            continue
         if close >= target:
             when, reason = k + 1 + cfg.delay, 'target'
             break
@@ -211,7 +218,7 @@ def execute(p, rule, cfg, ceiling=None):
         side = -1 if short else 1
         r['side'] = side
         debit, fee1 = charge(q, price(opening, 0 if passive else side*cfg.bp))
-        credit, fee2 = charge(q, price(closing, -side*cfg.bp))
+        credit, fee2 = charge(q, price(closing, 0 if why=='offer' else -side*cfg.bp))
         split=0
         middle=closing
         early=sell

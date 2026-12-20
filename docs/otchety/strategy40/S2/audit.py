@@ -22,6 +22,13 @@ def amount(px, qty, bp):
 
 def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
     first = int(b['buy'])
+    if mode=='offer':
+        start=first+1+cfg.delay
+        passed=np.flatnonzero(p.high[i,j,start:end]>goal)
+        if len(passed):
+            assert (b['status'],b['sell'],b['x'])==('offer',start+passed[0],goal)
+            return
+        goal=np.inf
     if mode == 'touch' and b['o'] < goal <= p.high[i, j, first]:
         assert b['status'] == 'touch' and b['x'] == goal and b['sell'] == first
         return
@@ -35,7 +42,10 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         events.append((9,'time'))
     if mode == 'moving':
         goal = p.market[i,first+1:end,3]/p.market[i,3 if end==19 else 2,3]*goal
-    for m in np.flatnonzero(v >= goal):
+    reached=v>=goal
+    if mode=='confirm':
+        reached=reached & np.r_[False,reached[:-1]]
+    for m in np.flatnonzero(reached):
         events.append((first + m + 2 + cfg.delay, 'target'))
     if mode == 'reprice':
         index = p.market[i,first+1:end,3]
@@ -168,7 +178,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
         sign = int(row['side']) if 'side' in row.dtype.names else 1
         assert sign in (-1,1)
-        a, z = amount(row['o'],q,0 if passive else sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
+        a, z = amount(row['o'],q,0 if passive else sign*cfg.bp), amount(row['x'], q, 0 if row['status']=='offer' else -sign*cfg.bp)
         gross = integer(a)
         fee = integer(a / 2000) + integer(z / 2000) + (integer(a*20/36500) if sign < 0 else 0)
         assert gross + integer(a/2000) <= ceiling[d, j]
@@ -303,7 +313,7 @@ def audit(name, output, folder=HERE, extra=None):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
-        if result['number'] in (73,79,93):
+        if result['number'] in (73,79,93,117):
             for k in 'ABC':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])

@@ -379,3 +379,11 @@ def parts116(p,sig,b,cfg,ceiling,parts,oracle):
     assert np.array_equal(x['over_out'],x['q']*100>p.volume[x['day']+p.first,x['j'],x['sell']]*cfg.participation)
     assert np.all(b['debit']+np.ceil(.0005*b['debit']+1)<=ceiling[b['day'],b['j']])
     return u[0]+v[0],u[1]+v[1],u[2]|v[2]
+
+
+def verify117(p,sig):
+    verify116(p,sig)
+    ref=p.close[p.first-1:-1,:,51]
+    for k,t in zip('ABC',[0,0,1]):
+        q=np.sqrt(ref*p.close[p.first:,:,t])
+        assert np.allclose(q,sig[k+'target'],equal_nan=True)
