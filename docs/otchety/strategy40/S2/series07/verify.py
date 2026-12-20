@@ -35,6 +35,9 @@ def audit(p,name,n,output,folder):
     if n>=311:
         from . import verify_sales
         methods=vars(verify_sales)
+    if n>=314:
+        from . import verify_evening
+        methods=vars(verify_evening)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
