@@ -75,6 +75,12 @@ def validate_daily(raw, day, value):
     need(decimal(usd.findtext('Value')) == value, 'different USD')
 
 
+def metal_decimal(text):
+    if text is not None and re.fullmatch(r'[0-9]+', text):
+        return decimal(text + ',0')
+    return decimal(text)
+
+
 def decode(raw, a, b):
     need(FIRST <= a <= b <= LAST, 'interval')
     xml = parse(raw)
@@ -93,8 +99,8 @@ def decode(raw, a, b):
         need(a <= day <= b and (code not in last or day > last[code]), 'metal date')
         last[code] = day
         need([x.tag for x in rec] == ['Buy', 'Sell'], 'metal fields')
-        price = decimal(rec.findtext('Buy'))
-        need(price == decimal(rec.findtext('Sell')), 'accounting columns differ')
+        price = metal_decimal(rec.findtext('Buy'))
+        need(price == metal_decimal(rec.findtext('Sell')), 'accounting columns differ')
         values[day, code] = price
     need(values and len(last) == 4, 'empty series')
     return values
@@ -141,8 +147,8 @@ def run(attempt):
 
         pins = {p.name:sha(p.read_bytes()) for p in (Path(__file__), HERE/'METALS_METHOD.md', Path(fx.__file__))}
         log('START', code=pins, currency=FX, source_checks=2, return_tests=0,
-            previous='ccad21afc08bc3f7b8ac5c0f8691bddd1ed76daf216612591ce4c61990526daa',
-            header='e910ea67988a33ea8743fa000b9cb29ce616f4bb165e8465982b5e835e69f4b8')
+            previous='889bcec096c3350256c2ab64604183664838fb4ee0d0e59a20ad302485112d42',
+            header='708661ae0a85237335dd752c706541ba432a1f70a3a88c4f28a4b253268a6d07')
         try:
             values = read_fx()
             checks = [min(d for d in values if d.year == y and d.month == 7) for y in range(2015, 2022)]

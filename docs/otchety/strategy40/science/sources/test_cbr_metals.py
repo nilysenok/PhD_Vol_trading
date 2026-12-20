@@ -37,6 +37,18 @@ def test_daily():
             mod.validate_daily(wrong,FIRST,Decimal('1.12'))
 
 
+@pytest.mark.parametrize("text",["0","NaN","0,0","1.","1,","-1",None,"2e3"," 5"])
+def test_invalid_amount(text):
+    with pytest.raises(ValueError):
+        mod.metal_decimal(text)
+
+
+def test_integer():
+    assert mod.metal_decimal("3") == mod.metal_decimal("3,00") == Decimal("3")
+    with pytest.raises(ValueError):
+        mod.decimal("3")
+
+
 def test_summary():
     days = [FIRST+timedelta(i) for i in range((LAST-FIRST).days+1)]
     values = {(d,str(c)):Decimal('2') for d in days for c in range(1,5)}
