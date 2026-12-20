@@ -19,17 +19,39 @@ def location(n):
     return ROOT/('PACE'+n+'.csv')
 
 
+CAP=447  # 448 physical lines including the repeated header.
+
+
+def segment(n,index):
+    first=location(n)
+    assert type(index) is int and index>=1
+    return first if index==1 else first.with_name(first.stem+'_'+str(index)+'.csv')
+
+
 def read(n):
-    log=location(n)
-    if not log.exists():
-        return []
-    with log.open(encoding='utf-8',newline='') as f:
-        header,*rows=csv.reader(f,strict=True)
-    assert header==HEADER
-    return rows
+    first=location(n)
+    names=set(ROOT.glob(first.stem+'_*.csv'))
+    if first.exists():
+        names.add(first)
+    assert names=={segment(n,i+1) for i in range(len(names))}
+    data=[]
+    for i in range(1,len(names)+1):
+        log=segment(n,i)
+        assert log.resolve()==log and log.is_file()
+        with log.open(encoding='utf-8',newline='') as f:
+            src=csv.reader(f,strict=True)
+            assert next(src,None)==HEADER
+            rows=list(src)
+            assert 0<len(rows)<=CAP and (len(rows)==CAP or i==len(names))
+            assert src.line_num==len(rows)+1
+        assert all(len(row)==5 and row[0]==n for row in rows)
+        data.extend(rows)
+    track(data)
+    return data
 
 
 def track(rows):
+    assert len(set(map(tuple,rows)))==len(rows)
     opened={}
     closed=defaultdict(list)
     last=None
@@ -63,14 +85,15 @@ def union(spans):
 
 
 def add(n,kind,task,event):
-    log=location(n)
     rows=read(n)
+    index,offset=divmod(len(rows),CAP)
+    log=segment(n,index+1)
     item=[n,kind,task,event,datetime.now(MSK).isoformat(timespec='milliseconds')]
     track([*rows,item])
     assert log.resolve()==log
-    with log.open('a' if rows else 'x',encoding='utf-8',newline='') as f:
+    with log.open('a' if offset else 'x',encoding='utf-8',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
-        if not rows:
+        if not offset:
             writer.writerow(HEADER)
         writer.writerow(item)
         f.flush()
