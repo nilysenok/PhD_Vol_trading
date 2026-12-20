@@ -176,3 +176,12 @@ msk,category,action,id,detail
 2026-12-20T18:08:07+0300,independent,elapsed,S607_print_subset,9.936
 2026-12-20T18:10:05+0300,docs,start,S507_matrix03_report,three peer receipts only
 2026-12-20T18:10:05+0300,docs,end,S507_matrix03_report,Git and copy receipts confirmed
+2026-12-20T18:10:18+0300,docs,start,S507_R_mock,comparison and receipt code only no aggregate input
+2026-12-20T18:11:18+0300,independent,elapsed,S607_commission_tests,9.789
+2026-12-20T18:13:15+0300,independent,elapsed,S507_R_decode_tests,0.284
+2026-12-20T18:14:40+0300,independent,elapsed,S507_R_check_tests,0.427
+2026-12-20T18:15:34+0300,independent,elapsed,S507_R_fake_space,1.673
+2026-12-20T18:15:54+0300,independent,elapsed,S507_R_fake_full,2.749
+2026-12-20T18:16:20+0300,independent,elapsed,S507_R_mock_component_import,1.766
+2026-12-20T18:16:29+0300,independent,elapsed,S507_R_387,2.776
+2026-12-20T18:16:29+0300,docs,end,S507_R_mock,387 checks passed all fictitious
