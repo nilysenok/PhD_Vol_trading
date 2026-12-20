@@ -68,5 +68,5 @@ def checks(k,s):
     def better(sc):
         a,b=[s[sc]['arms'][h] for h in (k,'U')]
         return a['over_buy']+a['over_sell']<b['over_buy']+b['over_sell'] and a['annual_pct']>=b['annual_pct']
-    return dict(cash=min(z[k]['adjusted']-z['U']['adjusted'])>0,frequent=min(z[k]['frequent'])>0,
+    return dict(cash=min(np.subtract(z[k]['adjusted'],z['U']['adjusted']))>0,frequent=min(z[k]['frequent'])>0,
                 scaled=min(z[k]['scaled'])>0,pressure=all(better(sc) for sc in ('base','m50','m100')))

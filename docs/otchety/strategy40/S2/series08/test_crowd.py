@@ -105,3 +105,13 @@ def test368_observation_and_budget():
     assert fresh['effective']==1.
     p.vol8[124,c]=1000.
     assert m.choice(p,'B',124,{c:dict(q=100)},set(),Scenario())=={c}
+
+
+def test368_comparison_uses_both_ledger_parts():
+    from .rules368 import checks
+    m=dict(over_sell=2,over_buy=1,annual_pct=1.)
+    z=dict(A=dict(adjusted=[20.,1.],frequent=[1.,1.],scaled=[1.,1.]),U=dict(adjusted=[10.,1.]))
+    sc=dict.fromkeys(('base','m50','m100'),dict(extra=z,arms=dict(A=m,U=m)))
+    assert not checks('A',sc)['cash']
+    z['A']['adjusted'][1]=1.01
+    assert checks('A',sc)['cash']
