@@ -333,3 +333,28 @@ def verify170(p,sig):
     for k in 'ABCD':
         check(p,sig,k,z,s,e,valid.get(k,e))
         assert np.all(sig[k+'weight']==1)
+
+
+def verify171(p,sig):
+    from statistics import median
+    z,s,e,_=recovery(p)
+    p.hold=np.ones_like(e)
+    orders={k:np.zeros_like(e) for k in 'ABDT'}
+    history=[]
+    for i in np.flatnonzero(e.any(1)):
+        if i+6<len(e):
+            orders['A'][i]=e[i]
+            orders['D'][i+5]=e[i]
+        if len(history)>=5:
+            end=i+int(np.ceil(median(np.diff(history[-5:]))))
+            if end+1<len(e):
+                for j in np.flatnonzero(e[i]):
+                    if all(abs(t-end)>1 for t in np.flatnonzero(orders['T'][:,j])):
+                        orders['B'][i,j]=orders['T'][end,j]=True
+        history.append(i)
+    v=np.log(pd.DataFrame(p.close[:,:,45]).div(p.market[:,45,3],axis=0))
+    u=((v.diff()<=0)&(z<-2.5*s)&(s>0)).shift(fill_value=False)
+    orders['C']=orders['U']=block(p,u.values)
+    for k,a in orders.items():
+        check(p,sig,k,z,s,a,a&e if k=='C' else a)
+        assert np.all(sig[k+'weight']==1)

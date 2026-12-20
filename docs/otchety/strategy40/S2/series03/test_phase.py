@@ -398,3 +398,11 @@ def test_history_needs_both_sessions_before_decision():
     from series03.rules170 import counts
     e=np.ones((254,2),bool)
     assert counts(e)[[0,1,2,-1],0].tolist()==[0,0,1,251]
+
+
+def test_typical_delay_uses_only_previous_events():
+    from series03.rules171 import schedule
+    e=np.zeros((40,1),bool)
+    e[[0,2,4,8,14,24,32],0]=True
+    assert schedule(e,False)==[(24,0,27),(32,0,37)]
+    assert len(schedule(e,True))==7
