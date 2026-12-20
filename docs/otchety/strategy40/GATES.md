@@ -13,11 +13,11 @@ S1 BG11 закрыта. S4 G50A-a2+dv и её внутренняя S3h оста�
 
 | Этап | CHECK | EXPECT | EVIDENCE |
 |---|---|---|---|
-| 1. Анализ до плана | `python3 docs/otchety/strategy40/check.py analysis` | 4 разбора, источники, ограничения, проверка повторов | pending |
-| 2. Предрегистрация | `python3 docs/otchety/strategy40/check.py plan` | 4 плана по 40, проверяемые условия и связи с анализом | pending |
-| 3. Выполнение | `python3 docs/otchety/strategy40/check.py rounds` | 40 обоснованных исходов у каждой из четырёх стратегий | pending |
-| 4. Разбор всех кругов | `python3 docs/otchety/strategy40/check.py review` | проверены результаты всех 4 серий и предыдущая история | pending |
-| 5. Цель | `python3 docs/otchety/strategy40/check.py goals` | полная матрица 48 из 48 с проверкой исходных версий | pending |
+| 1. Анализ до плана | `python3 docs/otchety/strategy40/check.py analysis` | 4 разбора, источники, ограничения, проверка повторов | 4e4238fda и cc62eb235 |
+| 2. Предрегистрация | `python3 docs/otchety/strategy40/check.py plan` | 4 плана по 40, проверяемые условия и связи с анализом | eb41d3ae3, поправки S3 в 3eb0692c5 и S2 в 7a9d78f53 |
+| 3. Выполнение | `python3 docs/otchety/strategy40/check.py rounds` | 40 обоснованных исходов у каждой из четырёх стратегий | В работе. Счётчик по отчётам даёт `check.py status` |
+| 4. Разбор всех кругов | `python3 docs/otchety/strategy40/check.py review` | проверены результаты всех 4 серий и предыдущая история | После 40 кругов по соответствующей стратегии |
+| 5. Цель | `python3 docs/otchety/strategy40/check.py goals` | полная матрица 48 из 48 с проверкой исходных версий | Открыто, исходные версии в дневнике |
 
 Предварительная машинная проверка не заменяет проверку экономического смысла,
 корректности исполнения, происхождения данных и независимого воспроизведения.

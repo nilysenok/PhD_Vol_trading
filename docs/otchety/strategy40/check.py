@@ -78,7 +78,7 @@ def plan(folder):
     print(folder.name, 'план 40/40', sha(path)[:12])
 
 
-def rounds(folder):
+def status(folder):
     plan(folder)
     path = folder / 'RESULTS.csv'
     rows = table(path, RESULT) if path.exists() else []
@@ -92,7 +92,14 @@ def rounds(folder):
             key = evidence(folder, r, field)
             require(key not in seen, f"повтор свидетельства в круге {r['round']}")
             seen.add(key)
-    require(len(rows) == 40, f'{len(rows)}/40 завершённых кругов')
+    require(len(rows) <= 40, 'превышен размер серии')
+    print(folder.name, f'{len(rows)}/40 завершённых кругов')
+    return len(rows)
+
+
+def rounds(folder):
+    count = status(folder)
+    require(count == 40, f'{count}/40 завершённых кругов')
     print(folder.name, '40/40 пар отчётов')
 
 
@@ -128,7 +135,7 @@ def goals(folder):
 
 
 def main():
-    stages = {'analysis': analysis, 'plan': plan, 'rounds': rounds, 'review': review, 'goals': goals}
+    stages = {'status': status, 'analysis': analysis, 'plan': plan, 'rounds': rounds, 'review': review, 'goals': goals}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=stages)
     args = parser.parse_args()

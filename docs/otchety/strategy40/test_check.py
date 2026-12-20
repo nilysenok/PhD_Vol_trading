@@ -1,0 +1,99 @@
+"""Integrity checks for the evidence index. All cases use temporary inputs."""
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import check
+from prepare_refs import export
+
+
+def write(file, header, rows):
+    with file.open('w') as f:
+        print(header, file=f)
+        csv.writer(f).writerows(rows)
+
+
+class Registry(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.d = self.root/'S2'
+        self.d.mkdir()
+        (self.d/'ANALYSIS.md').write_text('S2 https://example.com/ source.md')
+        self.p = self.d/'PLAN.csv'
+        self.rows = [[i, f'q{i}', f'a{i}', f'b{i}', f'c{i}', 'base', 'threshold', 'link'] for i in range(1,41)]
+        write(self.p, check.PLAN, self.rows)
+        self.r = self.d/'RESULTS.csv'
+        self.goals = self.root/'GOALS.csv'
+
+    def test_exact_plan(self):
+        check.plan(self.d)
+        self.rows[1][2] = '  A1  '
+        write(self.p, check.PLAN, self.rows)
+        with self.assertRaises(ValueError):
+            check.plan(self.d)
+        write(self.p, check.PLAN, self.rows[:-1])
+        with self.assertRaises(ValueError):
+            check.plan(self.d)
+
+    def test_results_required(self):
+        self.assertEqual(check.status(self.d), 0)
+        with self.assertRaises(ValueError):
+            check.rounds(self.d)
+        rows = []
+        for i in range(1,41):
+            row = [i, check.sha(self.p), 'REJECT']
+            for field in ('report','verification'):
+                filename = self.d / f'{field}{i}'
+                filename.write_text(f'{i} {field}')
+                row.extend([filename.name, check.sha(filename)])
+            rows.append(row)
+        write(self.r, check.RESULT, rows)
+        check.rounds(self.d)
+        with self.assertRaises(FileNotFoundError):
+            check.review(self.d)
+        (self.d/'REVIEW.md').write_text('ANALYSIS.md '+check.sha(self.r))
+        check.review(self.d)
+        for field, value in [(0,2),(1,'0'*64),(2,'ERROR'),(3,'../GOALS.csv'),(6,'0'*64)]:
+            old = rows[0][field]
+            rows[0][field] = value
+            write(self.r, check.RESULT, rows)
+            with self.assertRaises(ValueError):
+                check.status(self.d)
+            rows[0][field] = old
+        rows[1][-2:] = rows[0][-2:]
+        write(self.r, check.RESULT, rows)
+        with self.assertRaises(ValueError):
+            check.status(self.d)
+
+    def test_nested_windows(self):
+        rows = []
+        for s, vals in check.TARGETS.items():
+            for i, w in enumerate(check.WINDOWS):
+                proof = self.root / f'proof{s}{i}'
+                proof.write_text(s+w)
+                rows.append([s, check.FROZEN.get(s, 'v1'), w, *vals, proof.name, check.sha(proof)])
+        write(self.goals, check.GOAL, rows)
+        check.goals(self.root)
+        for i, j, val in [(0,1,'v2'), (3,1,'v2'), (1,2,check.WINDOWS[0]), (2,3,'NaN'),
+                          (2,3,1.97), (4,4,16.399), (8,5,1.9), (11,6,101)]:
+            old = rows[i][j]
+            rows[i][j] = val
+            write(self.goals, check.GOAL, rows)
+            with self.assertRaises(ValueError):
+                check.goals(self.root)
+            rows[i][j] = old
+        write(self.goals, check.GOAL, rows[:-1])
+        with self.assertRaises(ValueError):
+            check.goals(self.root)
+
+    def test_cutoff(self):
+        src, dst = self.root/'in.csv', self.root/'out.csv'
+        write(src, 'record,cum,price', [('2021-12-30','2021-12-29','1'),
+                                         ('2021-12-31','2021-12-30','not_used'),
+                                         ('2021-12-29','2022-01-03','not_used')])
+        count, digest = export(src, dst, ('record','cum'))
+        self.assertEqual((count, digest), (1, check.sha(dst)))
+        self.assertNotIn('not_used', dst.read_text())
