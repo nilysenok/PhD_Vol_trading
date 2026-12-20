@@ -7,7 +7,8 @@ import pytest
 
 from candidate.path import clock
 from candidate.support import Case,both
-from conditional.schedule05 import Bar,address,prior
+from conditional.schedule05 import Bar,address
+from s502.artificial import artificial
 from r05_adapter import PAPERS
 from s502 import author,peer
 from s502.coverage import CONTROLS,compare,head_to_head
@@ -18,24 +19,6 @@ from r05_adapter import bind
 
 bind()
 import c104_book
-
-
-def artificial(day,mode):
-    """Five potential buyers. Twelve peer stocks supply breadth without crossing their own high."""
-    assert mode in ('A','B','C','ALL','JUMP','OUT')
-    rows=[]
-    for j in range(1,14):
-        for i,p in enumerate(PAPERS):
-            value=Q(100)
-            if i<5 and j>=4:
-                value=Q('101.2') if j<13 else Q(102 if mode=='ALL' else 100)
-            if i>=5 and (j==3 and mode in ('C','ALL') or j==4 and mode!='OUT'):
-                value=Q(99)
-            rows.append(Bar(p,address(day,j),value,max(value,Q(101)),value,value,Q(1)))
-    low={'B':'99','ALL':'99','JUMP':'100.1','OUT':'99'}.get(mode,'98')
-    values=[Q(100),Q(100),Q('101.1') if mode!='OUT' else Q(100),
-            Q('101.18') if mode in ('A','ALL') else Q('101.22')]
-    return rows,{day:dict(enumerate(values,1)),prior(day):{1:Q(low),54:Q(101)}}
 
 
 def generated(role,dates=20,papers=5):
