@@ -43,3 +43,22 @@ msk,category,action,id,detail
 2026-12-20T13:51:32+0300,calc,end,S606_place,PASS
 2026-12-20T13:51:32+0300,calc,elapsed,S606_place,234.81
 2026-12-20T13:52:31+0300,docs,end,S506_review,5 tables 27 rows
+2026-12-20T13:52:44+0300,docs,start,S606_admission,stage bindings
+2026-12-20T13:55:18+0300,docs,end,S606_admission,prepared
+2026-12-20T13:55:24+0300,independent,start,S606_CHECK01,0de5aa80f
+2026-12-20T13:55:29+0300,docs,start,S606_analysis,plan implementation
+2026-12-20T14:00:44+0300,independent,end,S606_CHECK01,PASS and verify
+2026-12-20T14:00:44+0300,independent,elapsed,S606_CHECK01,155.9332735
+2026-12-20T14:00:45+0300,wait,start,S606_external,CHECK01
+2026-12-20T14:02:31+0300,wait,end,S606_external,PASS
+2026-12-20T14:02:31+0300,independent,start,S606_holds,c133fb29d
+2026-12-20T14:02:39+0300,independent,end,S606_holds,PASS 102 distinct
+2026-12-20T14:03:02+0300,wait,start,S606_grant,transfer d5795e047
+2026-12-20T14:04:04+0300,wait,end,S606_grant,322de1dfe
+2026-12-20T14:04:04+0300,calc,start,S606_author,322de1dfe
+2026-12-20T14:07:29+0300,calc,end,S606_author,SUCCESS
+2026-12-20T14:07:29+0300,calc,elapsed,S606_author,187.77
+2026-12-20T14:07:29+0300,wait,start,S606_author_external,e810ffb4
+2026-12-20T14:08:15+0300,wait,end,S606_author_external,PASS
+2026-12-20T14:08:15+0300,calc,start,S606_independent,64adb8c26
+2026-12-20T14:11:06+0300,docs,end,S606_analysis,c79e04897 79 tests
