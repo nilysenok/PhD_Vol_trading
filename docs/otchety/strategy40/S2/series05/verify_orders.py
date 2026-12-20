@@ -75,3 +75,31 @@ def verify242(p,sig):
     p.retry_slots=retry_slots
     p.submitted=submitted
     return {k:np.full(e[p.first:].shape,2) for k in 'ABCDUVW'}
+
+
+def verify243(p,sig):
+    x,s,e=hits(p)
+    for k in 'ABCD':
+        confirm(p,sig,k,x,s,e)
+
+    def verify_ceiling(key,i,j,cfg,normal):
+        if key=='A':
+            return min(normal,turnover(p,i,j,46,cfg))
+        if key=='D':
+            return normal
+        slot=8 if key=='B' else 2+cfg.delay
+        levels=p.high if cfg.upper else p.low
+        values=[]
+        for t in range(i-1,i-41,-1):
+            if np.isfinite(levels[t,j,slot]+p.close[t,j,-1]):
+                values.append(levels[t,j,slot]*p.volume[t,j,slot])
+                if len(values)==20:
+                    break
+        if len(values)<20:
+            return 0
+        if key=='C':
+            return min(normal,Fraction(str(min(values[:5]))))
+        a,b,c,d=[median(values[h:h+5]) for h in range(0,20,5)]
+        return min(normal,Fraction(str(a))) if a<b<c<d else normal
+    p.verify_ceiling=verify_ceiling
+    return dict.fromkeys('ABCD',2)

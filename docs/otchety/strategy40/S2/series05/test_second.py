@@ -331,3 +331,13 @@ def test_open_only_does_not_replace_an_uncertain_limit():
     p.low[0,0,3]=100.
     assert submit(p,'W',0,0,3,Decimal('1000'),1,cfg,r) is None
     assert retry(p,'W',r,cfg) and r['retry']==6
+
+
+def test_decline_in_four_previous_volume_windows():
+    from .rules243 import restrict
+    a=np.repeat([10.,8.,6.,4.],5)
+    a[-1]=1.
+    assert restrict('B',a,9.)==4. and restrict('C',a,9.)==1.
+    assert np.isnan(restrict('B',a[1:],9.))
+    a[:5]=8.
+    assert restrict('B',a,9.)==9.
