@@ -167,3 +167,13 @@ def test_yesterday_range():
     assert yesterday(p)[120,0]==np.log(3)
     p.present[119,0,22:29]=False
     assert np.isnan(yesterday(p)[120,0])
+
+
+def test_peers_exclusion():
+    from series02.rules113 import peers
+    from k12dev import NAMES
+    j=NAMES.index('SBER')
+    x=np.zeros((1,17))
+    x[0,j]=100
+    a,b=peers(x)
+    assert a[0,j]==b[0,j]==0 and b[0,NAMES.index('VTBR')]==100

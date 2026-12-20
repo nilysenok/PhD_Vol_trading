@@ -308,3 +308,26 @@ def verify112(p,sig):
     for k,t in zip('ABCD',[g<old_median(x)-2*a,g<old_median(g)-2*b,g+w<0,g<-.01]):
         for key in ('signal','accept'):
             assert np.array_equal((ok&t)[p.first:],sig[k+key])
+
+
+def verify113(p,sig):
+    from k12dev import NAMES
+    names=['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']
+    h=pd.DataFrame(p.close[:,:,51],columns=NAMES)
+    x=np.log(pd.DataFrame(p.close[:,:,0],columns=NAMES)/h.shift())
+    a=x.copy()
+    b=x*np.nan
+    i=pd.Series(p.market[:,1,3])/pd.Series(p.market[:,51,3]).shift()
+    for t in NAMES:
+        rest=x.drop(columns=t)
+        a[t]=x[t]-rest.median(axis=1).where(rest.count(axis=1)>=10)
+    for group in names:
+        for t in group.split():
+            other=x[group.split()].drop(columns=t)
+            b[t]=x[t]-other.mean(axis=1,skipna=False)
+    vals=[v.to_numpy() for v in (a,b,x.sub(np.log(i),axis=0),x)]
+    flags=[(a>0)&np.isfinite(v) for v in vals for a in [robust(v)]]
+    ok=np.logical_and.reduce(flags)&(x.to_numpy()<0)
+    for k,v in zip('ABCD',vals):
+        for attr in ('signal','accept'):
+            assert np.array_equal((ok&(v < -2*robust(v)))[p.first:],sig[k+attr])
