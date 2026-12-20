@@ -315,6 +315,8 @@ def audit(name, output, folder=HERE, extra=None):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
+        if result['number']==125:
+            check_later.same(books,[('A','B'),('A','C')])
         if result['number']==122:
             check_later.same(books,[('A','D')])
         if result['number']==119:

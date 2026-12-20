@@ -18,6 +18,13 @@ def route(p,i,j,k,rule,forecast,passive=True):
         (mode=='depleted' and p.close[i,j,k]*1.0022>=np.sqrt(p.open[i,j,1]*p.close[i,j,2])) or
         (mode=='follows' and not p.market[i,k,3]>=p.market[i,2,3])):
         return k,np.nan,False,mode
+    if mode=='kept' and p.close[i,j,k]>=np.sqrt(limit*p.close[i-2,j,51]):
+        return k,np.nan,False,'recovered'
+    if mode=='refill':
+        eligible=np.flatnonzero(p.low[i,j,k:6]*p.volume[i,j,k:6]>=forecast/2)
+        if not len(eligible):
+            return k,np.nan,False,'thin'
+        k+=eligible[0]
     if mode=='once':
         return k,np.nan,False,'expired'
     if mode=='withdraw' and p.low[i,j,k]*p.volume[i,j,k]<forecast/2:

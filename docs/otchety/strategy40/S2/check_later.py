@@ -153,6 +153,27 @@ def verify77(p,sig):
 
 
 def route(p,i,j,mode,limit,k,cfg):
+    if mode in ('kept','refill'):
+        if not np.isfinite(p.open[i,j,k]):
+            return k,np.nan,False,'no_open'
+        if p.low[i,j,k]<limit:
+            return k,limit,True,'limit1'
+        if mode=='kept' and p.close[i,j,k]**2>=limit*p.close[i-2,j,51]:
+            return k,np.nan,False,'recovered'
+        t=k+1
+        if mode=='refill':
+            px=p.high if cfg.upper else p.low
+            past=[px[d,j,k]*p.volume[d,j,k] for d in range(i-40,i)
+                  if np.isfinite(px[d,j,k]+p.close[d,j,-1])]
+            while t<=6 and not 2*p.low[i,j,t-1]*p.volume[i,j,t-1]>=median(past[-20:]):
+                t+=1
+            if t>6:
+                return k,np.nan,False,'thin'
+        if not np.isfinite(p.open[i,j,t]):
+            return t,np.nan,False,'no_open'
+        if p.low[i,j,t]<limit:
+            return t,limit,True,'limit2'
+        return t,np.nan,False,'expired'
     if mode not in ('once','retry','withdraw','rest','null_retry','phase','depleted','follows'):
         return k,p.open[i,j,k],False,'no_open'
     if mode=='phase' and cfg.delay:

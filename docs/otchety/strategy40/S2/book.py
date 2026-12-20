@@ -185,7 +185,7 @@ def execute(p, rule, cfg, ceiling=None):
         passive = False
         opening = p.open[i, j, buy]
         path = 'market' if np.isfinite(opening) else 'no_open'
-        if rule.exit in ('once','rest','retry','withdraw','null_retry','phase','depleted','follows'):
+        if rule.exit in ('kept','refill','once','rest','retry','withdraw','null_retry','phase','depleted','follows'):
             from limit_order import route
             buy,opening,passive,path = route(p,i,j,slot,rule,med[i,j])
         r['route'] = path

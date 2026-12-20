@@ -296,3 +296,15 @@ def test_other_groups():
     assert h[0,NAMES.index('VTBR')] and not h[0,NAMES.index('LKOH')]
     x[0,NAMES.index('SBER')]=np.nan
     assert not groups(x)[0][0,0]
+
+
+def test_wait_for_seen_volume():
+    from series02.rules125 import rules
+    from limit_order import route
+    p=daily_fixture()
+    r=rules(p)
+    p.close[120,0,1]=80
+    p.volume[120,0,1:4]=1
+    p.low[120,0,5]=65
+    assert route(p,120,0,1,r['C'],1000)==(5,70,True,'limit2')
+    assert route(p,120,0,1,r['B'],1000)[-1]=='expired'

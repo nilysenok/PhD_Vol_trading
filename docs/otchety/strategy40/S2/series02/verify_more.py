@@ -145,3 +145,11 @@ def verify124(p,sig):
         event[1:]&=np.isfinite(m.to_numpy()[:-1])&(s[:-1]>0)
         for attr in ('signal','accept'):
             assert np.array_equal(event[p.first-1:-1],sig[k+attr])
+
+
+def verify125(p,sig):
+    raw=history(p)['A'][p.first-1:-1]
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(raw,sig[k+attr])
+        assert np.allclose(p.close[p.first-1:-1,:,51][raw],sig[k+'anchor'][raw])

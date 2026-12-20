@@ -182,6 +182,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
         if number==118 and left=='C':
             t['powered'] &= min(main['extra']['different'])>=10
+        if number==125 and left in 'BC':
+            t['powered'] &= min(main['extra'][left]['count'])>=10
         if number==117:
             t['powered'] &= min(main['extra'][left])>=10
         if number==115 and left=='C':
@@ -221,6 +223,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==125 and left in 'BC':
+            t['checks']['added']=min(main['extra'][left]['repeat'])>0
         if number==121:
             t['checks']['without_best']=main['extra'][left]['without']>0
         if number==120 and left=='C':
