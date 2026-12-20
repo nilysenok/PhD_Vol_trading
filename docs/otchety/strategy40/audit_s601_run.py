@@ -1,4 +1,4 @@
-"""Check S6-01 bookkeeping and SHA-256 without decoding any financial tables."""
+"""Check S6-01 and S6-02 bookkeeping without decoding any financial tables."""
 import csv
 import json
 from pathlib import Path
@@ -10,18 +10,22 @@ from audit_s601 import ARMS, digest
 
 ROLES = ('author','independent')
 ORDER = ['S6-01:'+k for k in ARMS]
+SECOND = ['S6-02:'+k for k in 'CTRL REF ALL N MA A TT BT TZ BZ RC C'.split()]
 
 
-def verified_entries(folder, role, kind, grant, pin, seen):
+def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
+    demand(wave in ('S601','S602'),'unknown wave')
+    version,order,files = ('S6-01:v2',ORDER,275) if wave=='S601' else ('S6-02:v1',SECOND,307)
+    count = len(order)
     demand(folder.parent==BASE and role in ROLES and grant['role']==role,'location')
     demand(kind in ('cash','positive','R') and grant['synthetic'] is (kind!='R'),'domain')
     if kind=='R':
-        demand(re.fullmatch('S601_'+role+'_[0-9]{2}',folder.name),'R location')
+        demand(re.fullmatch(wave+'_'+role+'_[0-9]{2}',folder.name),'R location')
     else:
-        demand(re.fullmatch('S601_test_'+kind+'_[0-9]{2}_'+role,folder.name),'fixture location')
+        demand(re.fullmatch(wave+'_test_'+kind+'_[0-9]{2}_'+role,folder.name),'fixture location')
     demand({p.name for p in folder.iterdir()}=={'run.jsonl',role},'wave')
     log = lines(read(folder/'run.jsonl',pin))
-    demand([r['event'] for r in log]==['START','BOOT']+['CALL']*9+['PUBLISHED','SUCCESS']
+    demand([r['event'] for r in log]==['START','BOOT']+['CALL']*count+['PUBLISHED','SUCCESS']
            and all(r['role']==role for r in log),'sequence')
     demand(log[0]['grant']==grant and log[0]['kind']==kind,'grant')
     root = folder/role
@@ -29,8 +33,10 @@ def verified_entries(folder, role, kind, grant, pin, seen):
     inv = p['inventory']
     paths = list(root.rglob('*'))
     demand(0<p['charged']<=(2**31 if kind=='R' else 2**28),'charge')
-    demand(len(inv)==275 and not any(x.is_symlink() for x in paths)
+    demand(len(inv)==files and not any(x.is_symlink() for x in paths)
            and set(inv)=={x.relative_to(root).as_posix() for x in paths if x.is_file()},'inventory')
+    if wave=='S602':
+        demand(sum(k.endswith('.parquet') for k in inv)==270,'Parquet count')
     for key,h in inv.items():
         demand(re.fullmatch('[a-f0-9]{64}',h),'file hash')
         read(root/key,h)
@@ -44,24 +50,24 @@ def verified_entries(folder, role, kind, grant, pin, seen):
     prov = json.loads(item('selected/provenance.json'),object_pairs_hook=unique)
     scope = prov['provenance']
     demand(prov['run_id']==run and scope['authority']==grant and scope['kind']==kind
-           and scope['role']==role and scope['ids']==ORDER and scope['version']=='S6-01:v2'
+           and scope['role']==role and scope['ids']==order and scope['version']==version
            and scope['synthetic'] is grant['synthetic'],'provenance')
     raw = item('selected/lifecycle.jsonl')
     journal = lines(raw)
-    demand([v['status'] for v in journal]==['RUN_START']+['START','SUCCESS']*9+['RUN_SUCCESS'],'events')
+    demand([v['status'] for v in journal]==['RUN_START']+['START','SUCCESS']*count+['RUN_SUCCESS'],'events')
     demand(all(v['role']==role and v['run_id']==run and v['provenance_sha256']==prov['provenance_sha256']
                for v in journal+lines(boot)),'ids')
     ends = json.loads(item('selected/completion.json'),object_pairs_hook=unique)
     prior = b''.join(raw.splitlines(keepends=True)[:-1])
     demand(len(prior)==ends['lifecycle_prefix_size'] and digest(prior)==ends['lifecycle_prefix_sha256'],
            'completion prefix')
-    demand(len(ends['attempts'])==9 and len(ends['inventory'])==261 and
+    demand(len(ends['attempts'])==count and len(ends['inventory'])==files-14 and
            all(inv['selected/'+k]==v for k,v in ends['inventory'].items()),'completion')
     registry = item('attempts.csv').splitlines(keepends=True)
     records = list(csv.reader(s.decode() for s in registry))
-    demand(len(records)==10,'number of calls')
+    demand(len(records)==count+1,'number of calls')
     ids = []
-    for i,name in enumerate(ORDER,1):
+    for i,name in enumerate(order,1):
         a,b = journal[2*i-1:2*i+1]
         entry = log[1+i]
         demand(entry['start']==a and a['name']==name and a['strategy']=='S6' and a['inputs']==p['bound'],
@@ -75,7 +81,7 @@ def verified_entries(folder, role, kind, grant, pin, seen):
         demand(lines(item(path+'START.json'))==[a] and 'selected/'+b['manifest']==path+'manifest.json'
                and b['manifest_sha256']==inv[path+'manifest.json'],'binding')
         demand(ends['attempts'][token]==dict(name=name,strategy='S6',terminal='SUCCESS'),'terminal status')
-        label = f"{name}; START; S6-01:v2 {kind}; attempt_id={token}; run_id={run}; " \
+        label = f"{name}; START; {version} {kind}; attempt_id={token}; run_id={run}; " \
                 f"provenance_sha256={a['provenance_sha256']}; inputs={p['bound']}"
         demand(records[i]==[str(i),label]+['']*6 and digest(b''.join(registry[:i+1]))==entry['registry'],
                'CSV prefix')
