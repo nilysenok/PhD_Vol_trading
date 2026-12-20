@@ -175,6 +175,11 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number == 81:
+            for scen in ('base','late'):
+                ar=out[scen]['arms']
+                t['checks']['tail_'+scen]=(ar[left]['worst'][0][1]>ar[right]['worst'][0][1]
+                                           and ar[left]['drawdown_pct']<ar[right]['drawdown_pct'])
         if number == 80:
             t['checks']['equal']=min(t['equal'])>0
         if number in (73,79):

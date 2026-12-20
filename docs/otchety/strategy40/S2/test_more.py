@@ -25,3 +25,13 @@ def test_one_budget_and_duplicate_alarms():
     assert all(r[k].sum()==1 for k in 'ABCD')
     assert [r[k][0,0] for k in 'ABCDE']==[0,1/3,1,.5,1]
     assert r['A'][0,1]==1
+
+
+def test_group_and_cross():
+    from rules81 import divide,rules
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.market[120,5,3]=99
+    assert exit_slot(p,120,0,rules(p)['A'],4,Scenario())[0]==6
+    w=divide(np.ones((1,17),bool))
+    assert w[0,0]==1 and w[0,-1]==.5 and w[0,2]==1/3

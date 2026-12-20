@@ -248,3 +248,29 @@ def verify80(p,sig):
                 w=votes.get(j,(0,))[0]/sum(it[0] for it in votes.values())
                 weights=(j==top,int(j in votes)/len(votes),j==lead if idx[i]<0 else w,w,j in votes)
                 assert all(sig[k+'weight'][d,j]==a for k,a in zip('ABCDE',weights))
+
+
+def histturn(p,i,j,k):
+    vals=[p.volume[t,j,k]*p.low[t,j,k] for t in range(i-40,i)
+          if np.isfinite(p.close[t,j,k]+p.close[t,j,-1])]
+    return median(vals[-20:]) if len(vals)>=20 else None
+
+
+def verify81(p,sig):
+    from check_signals import robust
+    x=np.log(p.close[:,:,3]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1:4]).all(2)]=np.nan
+    x[~np.isfinite(p.market[:,1:4]).all((1,2))]=np.nan
+    scale=robust(x)
+    e=((scale>0)&(x < -2*scale))[p.first:]
+    for k in 'ABCD':
+        assert np.array_equal(e,sig[k+'signal'])
+        if k!='B':
+            assert np.array_equal(e,sig[k+'accept'])
+    for d,j in zip(*np.nonzero(e)):
+        a,b=[histturn(p,d+p.first,j,t) for t in (4,19)]
+        w=min(1,b/a) if a and b else 0
+        assert w==sig['Bweight'][d,j] and sig['Baccept'][d,j]==(w>0)
+        group=next((v.split() for v in ['VTBR SBER','IRAO OGKB HYDR','TATN LKOH NVTK','RTKM MTSS']
+                    if NAMES[j] in v.split()),[NAMES[j]])
+        assert sig['Cweight'][d,j]==1/sum(e[d,NAMES.index(h)] for h in group)

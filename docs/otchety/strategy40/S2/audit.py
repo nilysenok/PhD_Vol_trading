@@ -35,6 +35,10 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         index = p.market[i,first+1:end,3]
         for m in np.flatnonzero(np.isfinite(v)&(index<=p.market[i,2,3]*math.exp(shock))):
             events.append((first+m+2+cfg.delay,'reprice'))
+    if mode=='cross':
+        path=p.market[i,first:end,3]-p.market[i,1,0]
+        for m in np.flatnonzero((path[:-1]>=0)&(path[1:]<0)):
+            events.append((first+m+2+cfg.delay,'cross'))
     if mode=='wave':
         path=p.market[i,first+1:end,3]
         for m in np.flatnonzero((path[:-1]<p.market[i,3,3])&(np.diff(path)<0)):
