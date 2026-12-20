@@ -107,3 +107,10 @@ def test_matched_tie_and_veto():
     z=np.array([[-3,-1,-1,-.1]]*2)
     a,b,d=choose(z,np.array([[1,1,1,-1]]*2),np.array([[1,2,2,1],[1,3,3,1]]),1)
     assert a.sum()==b.sum()==1 and b[0,1] and d[0]==-1
+
+
+def test_training_minimum():
+    from rules90 import estimate
+    x=np.array([[1,np.nan],[0,2],[2,1]])
+    m,s=estimate(x,3)
+    assert m[0]==1 and s[0]==1.4826 and np.isnan(s[1])

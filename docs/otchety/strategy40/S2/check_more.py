@@ -204,3 +204,29 @@ def verify89(p,sig):
             for k,ids in ((a,l),(b,r)):
                 assert list(np.flatnonzero(sig[k+'signal'][d]))==sorted(l+r)
                 assert list(np.flatnonzero(sig[k+'accept'][d]))==ids
+
+
+def verify90(p,sig):
+    x,s,e=own(p,1,2)
+    y=p.calendar.year
+    def fit(vals,n):
+        a=vals[np.isfinite(vals)]
+        if len(a)<n:
+            return np.nan,np.nan
+        m=median(a)
+        return m,1.4826*median(abs(a-m))
+    for k in 'ABCD':
+        assert np.array_equal(sig[k+'signal'],sig[k+'accept'])
+        assert not sig[k+'signal'][p.days.year<2017].any()
+    for j in range(len(NAMES)):
+        m0,b=fit(x[(y==2015)|(y==2016),j],250)
+        for year in range(2017,2022):
+            v=fit(x[y==year-1,j],120)[1]
+            for i in np.flatnonzero(y==year):
+                val=x[i,j]
+                h=x[i-120:i,j]
+                m,t=fit(h[np.isfinite(h)][-60:],60)
+                gap=(p.calendar[i]-p.calendar[i-1]).days
+                ok=val<0 and b>0 and v>0 and t>0
+                tests=(val<m0-2*b,val<m0-2*v,val<m-2*t and gap<3,val<m-2*t)
+                assert all(sig[k+'signal'][i-p.first,j]==(ok and z) for k,z in zip('ABCD',tests))

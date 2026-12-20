@@ -200,6 +200,9 @@ def judge(out, pairs, number):
             t['checks']['equal']=min(t['equal'])>0
             t['checks']['single']=all(min(np.subtract(m['halves'],main['arms'][k]['halves']))>0
                                       for k in 'TU')
+        if number==90:
+            vals=[t['years'][str(y)] for y in range(2017,2022)]
+            t['checks']['years']=sum(vals)>max(vals) and vals[-1]>0
         if number==87:
             vals=list(t['years'].values())
             t['checks']['years']=sum(vals)>max(vals)
