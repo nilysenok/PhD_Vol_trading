@@ -175,7 +175,8 @@ def market_snapshot(panel, seen, day, paper, upto, moment):
     first = next((i for i in range(3, len(history)) if history[i] > level), None)
     if first is None or history[-1] <= level:
         return "UNCONFIRMED", history[-1], level, None
-    publication = publications[first]
+    # The crossing cannot be known before its range, prior closes and prefix.
+    publication = max(max(publications[:first + 1]), max(r["available_ts"] for r in refs))
     status = "EARLIER" if publication < moment else "SIMULTANEOUS"
     return status, history[-1], level, publication
 
