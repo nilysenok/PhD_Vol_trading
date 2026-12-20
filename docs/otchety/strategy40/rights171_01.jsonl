@@ -1,0 +1,8 @@
+{"calls": 0, "code": {"audit_rights171.py": "23331b549376ad6c6adb2b5bc53eb3de6eee4ea0ab9fff924144eacb9518b509", "audit_trend.py": "bd864a23dad9403bb732782bc148d1fac993eb83746bebe7ba53c89c7da392db"}, "event": "START", "utc": "2026-12-20T05:32:20.268870+00:00"}
+{"books": {"B": "213a99a12d177443c4309a099a5579bc0992b5d526b2d4b311c5f4d12be9be91", "E": "cc57c707686bd2ac62c50c25b773a85a73cdb099490cf828587fdb45373bdf4d", "H": "52d53a3a271935fb6bbc1686a660cb5e30e5160ef1f50c78f25855b62ce8ca56"}, "calls": 0, "event": "PINS", "utc": "2026-12-20T05:32:20.270820+00:00"}
+{"calls": 0, "cells": 0, "days": 0, "denied": 105, "event": "VERIFIED", "granted": 132, "names": 0, "scenario": "main", "tag": "B", "utc": "2026-12-20T05:32:20.275806+00:00"}
+{"calls": 0, "cells": 146, "days": 146, "denied": 95, "event": "VERIFIED", "granted": 142, "names": 4, "scenario": "entry", "tag": "B", "utc": "2026-12-20T05:32:20.279231+00:00"}
+{"calls": 0, "cells": 48, "days": 48, "denied": 110, "event": "VERIFIED", "granted": 127, "names": 3, "scenario": "exit", "tag": "B", "utc": "2026-12-20T05:32:20.282713+00:00"}
+{"calls": 0, "cells": 153, "days": 153, "denied": 102, "event": "VERIFIED", "granted": 135, "names": 4, "scenario": "both", "tag": "B", "utc": "2026-12-20T05:32:20.286121+00:00"}
+{"calls": 0, "cells": 0, "days": 0, "denied": 97, "event": "VERIFIED", "granted": 140, "names": 0, "scenario": "main", "tag": "E", "utc": "2026-12-20T05:32:20.297205+00:00"}
+{"calls": 0, "description": "'entry_rights is not a file in the archive'", "event": "ERROR", "utc": "2026-12-20T05:32:20.297276+00:00"}
