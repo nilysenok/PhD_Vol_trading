@@ -1,0 +1,72 @@
+"""One signal per non-overlapping pair. Decompose at the last and first observations."""
+import numpy as np
+from k12dev import past
+from book import Rule
+from performance import holm
+from rules76 import detail
+from series02.daily import lag
+
+
+def events(p,slot=45):
+    e=p.close[:,:,slot]
+    x=np.log(e/lag(e))
+    m=p.market[:,slot,3,None]
+    r=x-np.log(m/lag(m))
+    y=np.log(e/p.open[:,:,1])
+    out=[]
+    for z in [x,r,y]:
+        med,s=past(z,60,120),past(z,60,120,True)
+        test=(z<0)&(s>0)&(z<med-2*s)
+        if z is r:
+            test&=x<0
+        out.append((z,s,test))
+    return out
+
+
+def starts(p,condition):
+    out=np.zeros_like(condition)
+    for i in range(p.first,len(out)-1):
+        out[i]=condition[i]&~out[i-1]
+    return out
+
+
+def order(p,z,s,e,slot=45):
+    value=p.close[:,:,slot]
+    return Rule(value,z,s,e,e,np.full_like(z,np.inf),value,slot+1,49,'hold')
+
+
+def info(p,b):
+    v=detail(p,dict(A=b,B=b[:0]))['A']
+    c=b[b['sell']>=54]
+    gross=c['debit'].sum()
+    blocked=np.zeros(len(p.days))
+    np.add.at(blocked,c['day'],c['debit']/100)
+    v.update(first=(c['net']-c['next_net']).sum()/100,second=c['next_net'].sum()/100,
+             after=c['next_net'].sum()/100-v['overnight'],peak=blocked.max(),
+             average=gross/100/len(p.days),interest=blocked[:-1]@p.rf[1:])
+    return v
+
+
+def decision(result,module):
+    scores=result['scenarios']
+    base=scores['base']
+    tests=base['tests']
+    raw=[]
+    for k,right,_ in result['pairs']:
+        t=tests[k]
+        entry=base['extra'][k]
+        powered=t['powered'] and (not entry['count'] or min(entry['halves'])>=20)
+        if hasattr(module,'power'):
+            powered &= module.power(k,base)
+        t['powered']=t['checks']['coverage']=bool(powered)
+        t['checks']['joint']=bool(scores['joint']['arms'][k]['net']>0)
+        if hasattr(module,'checks'):
+            t['checks'].update(module.checks(k,scores))
+        raw.append(t['blocks']['21']['p'] if t['powered'] else 1.)
+    for k,v in zip('ABC',holm(raw)):
+        t=tests[k]
+        t['adjusted']=v
+        t['checks']['holm']=v<.05
+        t['effect']=all(t['checks'].values())
+    status='REJECT' if all(t['powered'] for t in tests.values()) else 'INSUFFICIENT'
+    result['decision']='ADVANCE' if any(t['effect'] for t in tests.values()) else status

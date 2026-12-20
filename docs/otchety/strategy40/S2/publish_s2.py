@@ -128,11 +128,14 @@ def publish(name, audit, note, folder=HERE, first=58):
                 f"Воспроизведение из S2 на версии кода из журнала с новыми именами каталогов "
                 f"`python3 -B experiment.py {n} rerun{n}`, затем `python3 -B audit.py rerun{n} check{n}`. "
                 "Перед новым просмотром требуется действующий допуск только к разработке."]
-    if first==98:
+    if first in (98,138):
+        runner=folder.name+'.runner'
+        if first==138:
+            evidence[4]='В ячейках события / активные бумаго-дни / итого в копейках. Перенос даёт два дня. Локальные файлы под data/run/strategy40/S2.'
         evidence[2]=evidence[2].replace('](audit.py)','](../audit.py)')
         evidence[-1]=(f"Из каталога S2 на версии кода из журнала с новыми именами каталогов "
-                      f"`python3 -B -m series02.runner run {n} repeat{n}`, "
-                      f"затем `python3 -B -m series02.runner audit {n} repeat{n} verify{n}`. "
+                      f"`python3 -B -m {runner} run {n} repeat{n}`, "
+                      f"затем `python3 -B -m {runner} audit {n} repeat{n} verify{n}`. "
                       f"Отдельная сверка событий в [verify.py](verify.py). "
                       f"Календарь BI03 calendar02a SHA-256 `{d['reference_sha']}`. "
                       "Допуск только к разработке.")

@@ -1,0 +1,72 @@
+"""Independent evening observations and replay of aggregate position checks."""
+import json
+import numpy as np
+import pandas as pd
+from check_signals import robust
+from series02.verify import old_median
+from k12dev import TEMP
+
+
+def impulses(p,slot=45):
+    e=pd.DataFrame(p.close[:,:,slot])
+    m=pd.Series(p.market[:,slot,3])
+    x=np.log(e/e.shift())
+    residual=x.sub(np.log(m/m.shift()),axis=0)
+    y=np.log(e/p.open[:,:,1])
+    for i,r in enumerate((x,residual,y)):
+        z=r.to_numpy()
+        s=robust(z)
+        event=(s>0)&(z<0)&(z<old_median(z)-2*s)
+        if i==1:
+            event&=(e<e.shift()).to_numpy()
+        yield z,s,event
+
+
+def block(p,e):
+    used=np.zeros_like(e)
+    for j in range(e.shape[1]):
+        first=p.first
+        for t in np.flatnonzero(e[:-1,j]):
+            if t>=first:
+                used[t,j]=True
+                first=t+2
+    return used
+
+
+def check(p,sig,k,z,s,e,a=None,slot=45):
+    for attr,w in [('signal',e),('accept',e if a is None else a)]:
+        assert np.array_equal(sig[k+attr],w[p.first:])
+    for name,val in [('reference',p.close[:,:,slot]),('shock',z),('scale',s)]:
+        assert np.allclose(sig[k+name],val[p.first:],equal_nan=True,rtol=0,atol=1.e-12)
+    assert np.isposinf(sig[k+'target']).all()
+
+
+def verify138(p,sig):
+    p.hold=np.ones_like(p.present[:,:,0])
+    for (k,d),(z,s,e) in zip(zip('ABC','DTU'),impulses(p)):
+        for t in (k,d):
+            check(p,sig,t,z,s,block(p,e))
+            assert (sig[t+'weight']==1).all()
+
+
+def validate(name,n):
+    dest=TEMP/name
+    r=json.loads((dest/'summary.json').read_text())
+    assert r['number']==n
+    for sc,t in r['scenarios'].items():
+        with np.load(dest/(sc+'.npz')) as file:
+            books=dict(file)
+        for k in 'ABC':
+            v=t['extra'][k]
+            rows=books[k]
+            overnight=rows[rows['sell']>=54]
+            assert len(overnight)==v['count']
+            assert round(v['second']*100)==sum(int(x['next_net']) for x in overnight)
+            assert round(v['first']*100)==sum(int(x['net']-x['next_net']) for x in overnight)
+            assert not ({(x['day']+1,x['j']) for x in overnight}&
+                        {(x['day'],x['j']) for x in rows if x['q']>0})
+        if n==138:
+            for a,d in zip('ABC','DTU'):
+                assert r['spec'][a]==[46,49,'hold','past'] and r['spec'][d]==[46,49,'target','past']
+                for x,y in zip(books[a],books[d],strict=True):
+                    assert all(x[s]==y[s] for s in ('debit','o','q','buy','day','j'))
