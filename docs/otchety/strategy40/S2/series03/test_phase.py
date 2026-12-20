@@ -290,3 +290,13 @@ def test_morning_limit_needs_strict_cross():
     x=execute(p,a,Scenario())
     assert x[0]['sell']==55 and x[0]['x']==102 and x[0]['status']=='offer'
     assert execute(p,a,Scenario(delay=1))[0]['sell']==62
+
+
+def test_scheduled_late_leg_waits_for_1130():
+    from dataclasses import replace
+    p=example()
+    r=rules138.rules(p)['A']
+    h=replace(r,exit='morning',anchor=np.full_like(r.anchor,10))
+    assert execute(p,h,Scenario())[0]['sell']==64
+    p.present[121,0,10]=False
+    assert execute(p,h,Scenario())[0]['sell']==65

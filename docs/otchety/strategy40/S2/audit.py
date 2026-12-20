@@ -184,7 +184,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
                 due=1
             if mode=='morning':
                 stamp=sig[key+'anchor'][d,j]
-                due={0:1,1:1+cfg.delay,2:2+cfg.delay,8:8}[stamp]
+                due={0:1,1:1+cfg.delay,2:2+cfg.delay,8:8,10:10}[stamp]
             sell=next(t for t in range(due,53) if np.isfinite(p.open[i+1,j,t]))
             value=p.open[i+1,j,sell]
             if mode=='offer_am':

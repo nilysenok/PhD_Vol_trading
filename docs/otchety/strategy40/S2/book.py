@@ -223,7 +223,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
                 due=1
             if rule.exit=='morning':
                 request=int(rule.anchor[i,j])
-                due=1 if request==0 else request+cfg.delay if request<8 else 8
+                due=1 if request==0 else request+cfg.delay if request<8 else request
             if rule.exit=='liquid' and not p.liquid[i+1,j]:
                 due=10
             sell=due+np.flatnonzero(p.present[i+1,j,due:53])[0]

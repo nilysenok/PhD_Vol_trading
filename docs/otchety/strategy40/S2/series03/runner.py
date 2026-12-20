@@ -85,6 +85,10 @@ def main(action,n,name,other=None):
             from experiment import calculate
             p=panel()
             d=calculate(p,module,output,n)
+            if n==162:
+                for sc in d['scenarios'].values():
+                    for k,v in sc['arms'].items():
+                        v['missed_deadline']=sum(sc['extra'][k]['miss'])
             decision(d,module)
             breakdown(output,d,p)
             print(d['decision'])

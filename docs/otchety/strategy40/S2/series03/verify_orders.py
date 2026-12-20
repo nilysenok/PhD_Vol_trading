@@ -69,3 +69,32 @@ def verify161(p,sig):
         levels=[price,np.sqrt(price*p.close[i,j,45]),np.sqrt(price*g) if price>g else np.inf]
         for k,r in zip('ABC',levels):
             assert np.isclose(sig[k+'anchor'][i-p.first,j],r,rtol=1.e-12)
+
+
+def verify162(p,sig):
+    z,s,e,_=recovery(p)
+    def hist(i,j,k):
+        values=p.low[i-40:i,j,k]*p.volume[i-40:i,j,k]
+        available=np.isfinite(p.close[i-40:i,j,53]+values)
+        return np.median(values[available][-20:]) if available.sum()>=20 else np.nan
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==.5)
+    for i,j in zip(*np.where(e)):
+        early=hist(i,j,1)>=hist(i,j,8)
+        good=p.low[i+1,j,1]*p.volume[i+1,j,1]>=hist(i+1,j,1)
+        for k,r in zip('ABCD',[0,0 if early else 8,8 if good else 10,8]):
+            assert sig[k+'anchor'][i-p.first,j]==r
+
+
+def legs162(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    answers=[]
+    for leg,k in zip(legs,dict(A='AD',B='BD',C='AC',D='DD')[key]):
+        answers.append(oracle(p,sig,k,leg,cfg,funds-2,(46,49,'morning','past')))
+    assert np.array_equal(legs[0]['q'],legs[1]['q'])
+    for row in legs[0][legs[0]['q']>0]:
+        from audit import amount,integer
+        paid=amount(row['o'],row['q'],cfg.bp)
+        assert 2*(integer(paid)+integer(paid/2000))<=funds[row['day'],row['j']]
+    return audit_sum(p,b,cfg,legs,answers)
