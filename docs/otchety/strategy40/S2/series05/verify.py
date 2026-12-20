@@ -130,3 +130,21 @@ def verify219(p,sig):
     for k,w in zip('ABCD',[a,b,c,e]):
         confirm(p,sig,k,x,s,e,w)
     return dict.fromkeys('ABCD',2)
+
+
+def verify220(p,sig):
+    from series03.verify_orders import up
+    from series03.verify import check
+    z,s,u=up(p)
+    e=reserve(p,u,5)
+    d=np.roll(e,1,0)
+    hit=d&(p.close[:,:,1]<p.close[:,:,0])
+    confirm(p,sig,'A',z,s,d,hit)
+    for k in 'BCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(e)):
+        a=hit[i+1,j]
+        for k,r in zip('BCD',(278 if a else 56,278,62 if a else 56)):
+            assert sig[k+'anchor'][i-p.first,j]==r
+    return dict(A=2,B=46,C=46,D=46)

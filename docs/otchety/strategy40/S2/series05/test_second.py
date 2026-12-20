@@ -37,3 +37,22 @@ def test_two_recovery_groups_can_overlap_but_neither_falls():
     assert a.tolist()==[False,False,True,False,False]
     assert b.tolist()==[True,True,False,False,False]
     assert c.tolist()==[True,False,False,True,False]
+
+
+def test_evening_choice_cannot_use_tomorrow_f():
+    from . import rules220,rules218
+    from series04 import rules179
+    from unittest.mock import patch
+    p,e=example()
+    data=e.astype(float),e.astype(float),e
+    with patch.object(rules218,'signal',return_value=data),patch.object(rules179,'signal',return_value=data):
+        for f,signal in [(101.,False),(99.,True)]:
+            p.close[121,0,1]=f
+            u=rules220.rules(p)
+            assert all(u[k].accept[120,0] for k in 'BCD')
+            b=trade(p,u,Scenario(),rules220.GROUPS)
+            assert bool(b['A']['q'][0])==signal
+            assert b['B']['sell'][0]==(278 if signal else 56)
+            assert b['D']['sell'][0]==(62 if signal else 56)
+            assert b['C']['sell'][0]==278
+            rules220.payment(b['A'],b['B'],Scenario())
