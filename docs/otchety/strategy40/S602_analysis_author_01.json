@@ -1,0 +1,8 @@
+{
+  "calls": 0,
+  "decision": "GO",
+  "method": "S6-02:v1:R:MARKET_A_COUNTER_B2",
+  "out": "data/run/strategy40/S6/S602_analysis_author_01",
+  "plan_sha256": "d3d41a47ad54517e0f5be0f3a4fea373fb5ab67397b83651a75404fb688faa5b",
+  "role": "author"
+}
