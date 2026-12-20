@@ -125,3 +125,18 @@ def strength(k,s):
 
 def band_check(k,s):
     return dict(**normal(k,s),size=min(s['base']['extra'][k]['adjust'])>0)
+
+
+def different(p,b,arr,cfg):
+    extra={}
+    for k in 'ABC':
+        x,y=arr[k],arr['D']
+        both=(x['q']>0)&(y['q']>0)
+        values=[]
+        for j in (k,'D'):
+            h=b[j]
+            mask=both[h['day'],h['j']]
+            values.append(h['net'][~mask].sum()/100)
+        extra[k]=dict(**info(p,b[k]),equal=scaled(b[k],b['D'],p.split),
+                      common=both.sum(),outside=values)
+    return extra

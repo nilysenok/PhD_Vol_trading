@@ -195,3 +195,28 @@ def verify145(p,sig):
             tests[1][i,j]=y>x>=1
             tests[2][i,j]=y>=1>x
     subset(p,sig,z,s,base,tests)
+
+
+def verify146(p,sig):
+    sl=slice(19,40)
+    v=p.volume[:,:,sl]
+    c=(p.high[:,:,sl]+p.low[:,:,sl]+p.close[:,:,sl])/3
+    a=pd.DataFrame((c*v).sum(2))
+    b=pd.DataFrame(v.sum(2))
+    last=v.copy()
+    gate=np.median(p.volume[:,:,1:21],axis=2)
+    changed=np.zeros_like(gate,bool)
+    for i in reversed(range(21)):
+        take=(v[:,:,i]>=gate)&~changed
+        last[:,:,i][take]=0
+        changed|=take
+    last[~np.isfinite(gate)]=np.nan
+    prices=[(a/b).values,(a.rolling(5).sum()/b.rolling(5).sum()).values,
+            (last*c).sum(2)/last.sum(2),c.mean(axis=2)]
+    data=[np.log(p.close[:,:,45]/price) for price in prices]
+    scales=[robust(z) for z in data]
+    ok=np.all(np.isfinite(data)&(np.array(scales)>0),axis=0)
+    for k,z,s in zip('ABCD',data,scales):
+        e=block(p,ok&(z<0)&(z<old_median(z)-2*s))
+        check(p,sig,k,z,s,e)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)

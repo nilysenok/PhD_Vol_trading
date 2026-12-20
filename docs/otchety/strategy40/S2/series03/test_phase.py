@@ -109,3 +109,15 @@ def test_hour_volume_available_before_order():
     assert np.isfinite(ratio(p,40)[120,0])
     p.low[99,0,45]=np.nan
     assert np.isnan(ratio(p,40)[120,0])
+
+
+def test_time_and_volume_centres():
+    from series03.rules146 import levels
+    p=example()
+    for arr in (p.close,p.high,p.low):
+        arr[120,0,39]=80
+    p.volume[120,0,39]*=10
+    a,b,c,d=levels(p)
+    assert a[120,0]<b[120,0]<d[120,0]<c[120,0]==100.
+    p.volume[119,0,25]=np.nan
+    assert np.isnan(levels(p)[1][120,0])
