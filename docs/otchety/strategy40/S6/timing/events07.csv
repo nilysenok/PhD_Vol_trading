@@ -161,3 +161,10 @@ msk,category,action,id,detail
 2026-12-20T17:54:51+0300,independent,start,S607_headers_receipt01,only signed totals01.jsonl source
 2026-12-20T17:54:57+0300,independent,end,S607_headers_receipt01,PASS 52 variants 53412 checks 57 mutations no differences from rounding
 2026-12-20T17:54:57+0300,independent,elapsed,S607_headers_receipt01,0.838
+2026-12-20T17:55:23+0300,wait,start,S607_print_review,await scope of code only and S5 terminal
+2026-12-20T17:55:52+0300,wait,end,S607_print_review,code only approved
+2026-12-20T17:55:52+0300,docs,start,S607_print_code,fixed names and artificial summaries only
+2026-12-20T18:02:31+0300,independent,start,S507_peer_matrix03,21 pins 2 prior STOP 44 artificial only
+2026-12-20T18:02:44+0300,independent,end,S507_peer_matrix03,17345 bytes
+2026-12-20T18:02:44+0300,independent,elapsed,S507_peer_matrix03,1.292
+2026-12-20T18:02:51+0300,independent,elapsed,S607_print_checks,5.700
