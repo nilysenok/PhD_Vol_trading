@@ -60,3 +60,19 @@ def test_proceeds_cannot_alter_second_order():
     for h in (51,52):
         assert two.available('A',dict(q=1,sell=216+h))==-1
     assert two.available('A',dict(q=0,sell=216+8))==-1
+
+
+def test_long_calendar_comparison():
+    from .verify_restart import compare350
+    p,r=example350()
+    cfg=Scenario()
+    b=two.trade(p,r,cfg,two.GROUPS)
+    p.market=np.tile(p.market,(8,1,1))
+    p.split=800
+    for v in b.values():
+        v['trigger_day']+=700
+        v['day']+=700
+    for k in 'ABC':
+        x,y=b[k],b['W']
+        assert 54*int(x[0]['day'])>32767
+        compare350(p,x,y,two.contrast(p,x,y,cfg),cfg)

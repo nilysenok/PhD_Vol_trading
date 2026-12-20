@@ -23,7 +23,7 @@ def compare350(p,x,y,v,cfg):
             return integer(z)+integer(z/2000)
         q=purchase(b)-purchase(a)
         items['common'][h]+=1
-        items['shifted'][h]+=int(54*int(a['day'])+a['buy']!=54*int(b['day'])+b['buy'])
+        items['shifted'][h]+=int((a['day'],a['buy'])!=(b['day'],b['buy']))
         items['quote'][h]+=q
         items['size'][h]+=int(a['net'])-int(b['net'])-q
         exit_time=54*int(a['day'])+int(a['sell'])
