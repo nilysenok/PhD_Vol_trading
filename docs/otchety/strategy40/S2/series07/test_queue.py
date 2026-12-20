@@ -51,3 +51,31 @@ def test_recovery_replay_consumes_the_four_field_independent_reconstruction():
             data[k+f]=np.broadcast_to(getattr(r,f),r.signal.shape)[p.first:]
     out=verify335(p,data)
     assert set(out)==set('ABCTU')
+
+
+def test_only_same_slot_competes_and_future_auction_cannot_change_winner():
+    from .rules336 import setup,GROUPS,GROUP
+    p,m=example()
+    y=p.close[:,:,45]
+    r=order(p,y,y,m,224)
+    peers=np.flatnonzero(GROUP==GROUP[0])
+    assert len(peers)>1
+    h=int(peers[1])
+    j=next(x for x in range(17) if x not in (0,h))
+    m[120,h]=m[120,j]=True
+    later=np.zeros_like(m)
+    later[120,h]=later[120,j]=True
+    p.volume[:120,h,2]=200000.
+    def run():
+        p.med={}
+        empty=order(p,y,y,np.zeros_like(m),224)
+        src={1:(r,2),2:(empty,13),3:(empty,46),4:(order(p,y,y,later,224),51)}
+        return mixed(p,setup(p,src),Scenario(),GROUPS)
+    b=run()
+    assert b['A'][0]['effective']==0 and (b['B']['effective']==.333333).all()
+    assert (b['C']['effective']==.5).all() and (b['T']['cohort']==3).all()
+    p.open[120,h,2]=102.
+    p.volume[120,h,2]=0.
+    later[:]=False
+    c=run()
+    assert c['A'][0]['effective']==0 and np.array_equal(c['A']['posted'],b['A']['posted'])

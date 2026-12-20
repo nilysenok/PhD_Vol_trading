@@ -108,3 +108,79 @@ def verify335(p,sig):
                     flow_check(p,x,b[r],t[r],cfg)
     p.prove_pairs=prove
     return entries
+
+
+def joint_sources(p):
+    from series06.verify_pause import original_group
+    from series05.verify_loss import hits
+    from .verify_wait import base
+    z,s,u=hits(p)
+    m=original_group(p,u)
+    morning=tuple(np.roll(a,1,axis=0) for a in (p.close[:,:,45],z,s))
+    a,h,values=base(p)
+    r,v,b,_=recovery(p)
+    options={1:m,2:a,3:reserve(p,b,1),4:reserve(p,pressure(p,49,51),4)}
+    src={1:(2,morning),2:(h,values),3:(46,(p.close[:,:,45],r,v)),4:(51,late(p))}
+    return options,src
+
+
+def chronological(p,options,order):
+    index=np.zeros(options[1].shape,int)
+    for j in range(index.shape[1]):
+        possible=sorted((i,k) for k in order for i in np.flatnonzero(options[k][:,j]))
+        next_free=p.first
+        for i,k in possible:
+            end=i+(1 if k==3 else 4)
+            if i>=next_free and end<len(index):
+                index[i,j]=k
+                next_free=end+1
+    return index
+
+
+def verify336(p,sig):
+    from series04.verify_path import sectors
+    from .verify_retry import historical
+    from book import Scenario
+    groups={j:set(g) for g in sectors() for j in g}
+    other=set(range(17))-groups.keys()
+    options,src=joint_sources(p)
+    idx=chronological(p,options,(1,2,3,4))
+    due=np.full(idx.shape,224)
+    due[idx==3]=62
+    end=np.arange(len(idx))[:,None]-p.first+due//54
+    mapping=lambda x:dict.fromkeys('ABCT',x)
+    entries=check(p,sig,src,mapping(idx),mapping(due),mapping(end))
+    counts={}
+    def weight(k,d,j,prior):
+        i=p.first+d
+        t=entries[k][d,j]
+        same=[a for a in np.flatnonzero(idx[i]) if entries[k][d,a]==t]
+        counts[d,j]=len(same)
+        if k=='A':
+            available=groups.get(j,other).intersection(same)
+            best=min(available,key=lambda a:(-historical(p,i,a,t,Scenario()),a))
+            return float(j==best)
+        if k=='B':
+            return divmod(10**6,len(same))[0]/10**6
+        return float(.5 if k=='C' and idx[i,j] in (1,2) else 1.)
+    p.check_weight=weight
+    def prove(b,v,cfg):
+        for k,r in b.items():
+            amounts=np.zeros((4,2),np.int64)
+            changed=[0,0]
+            for x,y in zip(r,b['T']):
+                d,j=int(x['day']),x['j']
+                assert (x['cohort'],x['origin'],x['episode'],x['release'])==(
+                      counts[d,j],idx[d+p.first,j],d,end[d+p.first,j])
+                assert (x['day'],x['j'],x['buy'])==(y['day'],y['j'],y['buy'])
+                if x['q']:
+                    amounts[x['origin']-1]+=[1,x['net']]
+                changed[int(d>=p.split)]+=int(x['q']!=y['q'])
+            t=v[k]
+            assert np.array_equal(t['counts'],amounts[:,0]) and np.array_equal(t['pieces'],amounts[:,1]/100)
+            assert t['simultaneous']==sum(r['cohort']>1) and t['partial']==sum(r['effective']<1)
+            if k!='T':
+                assert changed==t['changed']
+                flow_check(p,r,b['T'],t,cfg)
+    p.prove_pairs=prove
+    return entries
