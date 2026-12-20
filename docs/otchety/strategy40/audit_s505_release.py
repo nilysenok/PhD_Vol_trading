@@ -146,6 +146,50 @@ def balances(tables):
     return rights(tables['reserve'])
 
 
+def advances(tables):
+    """Rebuild the 58 mandatory comparisons from the money rows and the entry cohorts."""
+    controls={'A':'N MA OA M','B':'N MB OB M','C':'N M L CP CH'}
+    agenda={'A':'X','B':'Y','C':'XY'}
+    primary={'A':'MA','B':'MB','C':'M'}
+    def good(row):
+        return min(row['net'],row['xs'],row['clean'])>0 and row['k']>=0
+    amounts={(r['a'],r['b'],r['part']):r for r in tables['differences']}
+    states={(r['book'],r['state'],r['part']):r for r in tables['states']}
+    demand(len(states)==len(tables['states'])==96,'entry arms')
+    day={(r['book'],r['label']):r for r in tables['slices'] if r['group']=='part'}
+    trials=Counter()
+    for r in tables['stage']:
+        tag,part=r['book'],r['part']
+        letter=tag[-1]
+        prefix=tag[:-1]
+        arms=[prefix+k for k in controls[letter].split()]
+        if prefix:
+            arms.append('E_REF')
+        rejected=[]
+        for k in arms:
+            passed=good(amounts[tag,k,part])
+            trials[passed]+=1
+            if not passed:
+                rejected.append(k)
+        demand(r['failed']==','.join(rejected) and r['money']==(not rejected),'money rules')
+        demand(r['primary']==(prefix+primary[letter] not in rejected) and
+               r['evening']==(('E_REF' not in rejected) if prefix else None),'benchmarks')
+        alone=day[letter,part]
+        demand(r['day']==(alone['net']>0 and alone['xs']>0),'day return')
+        deficit=False
+        negative=False
+        for key in agenda[letter]:
+            s=states[tag,key,part]
+            enough=s['dates']>=20 and s['stocks']>=5
+            demand(enough==s['supported'],'support')
+            deficit|=not enough
+            negative|=enough and s['net']<=0
+        demand(r['retry']==('REJECT' if negative else 'INSUFFICIENT' if deficit else 'POSITIVE'),
+               'retry income')
+    demand(sum(trials.values())==58,'money roster')
+    return trials[True]
+
+
 def release_spec(count,act,study):
     return dict(mode='R',trial='01',calls=0,round='S505',decision='GO',grant=act,N=20888,
                 count=count,audit=study)
@@ -179,6 +223,7 @@ def check(folder,receipt,scope,approval,cost,prior=0):
     balances(tables)
     checks,err = flows(tables['slices'],tables['differences'])
     stats = contrasts(tables)
+    stats['money_passed']=advances(tables)
     adjustment(tables,scope['N'])
     print(scope['mode'],sum(map(len,tables.values())),checks,err,stats,end['total'])
     return end['used']

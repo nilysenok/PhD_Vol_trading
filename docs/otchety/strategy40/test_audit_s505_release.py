@@ -2,6 +2,7 @@ import json
 import pytest
 
 from audit_s505_contrasts import contrast, coverage
+from audit_s505_release import advances
 from audit_s505_release import BASE, PUBLISHED, artificial, balances, graph, lines, read, records, rights, table
 
 
@@ -54,6 +55,16 @@ def test_s505_published_sign_kept_even_if_decision_equal():
     r['axes']=''
     with pytest.raises(ValueError,match='displayed discrepancy'):
         graph(data['scores'],data['dominance'],records())
+
+
+@pytest.mark.parametrize('which',['failed','money','day','retry','primary','evening'])
+def test_s505_money_requirements(which):
+    tables=sample('slices','states','stage','differences')
+    assert advances(tables)==16
+    r=next(r for r in tables['stage'] if r['book']=='E_A')
+    r[which]='invalid' if which in ('retry','failed') else not r[which]
+    with pytest.raises(ValueError):
+        advances(tables)
 
 
 def test_s505_denominator_before_and_after_cancellations():
