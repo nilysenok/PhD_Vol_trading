@@ -36,6 +36,9 @@ def audit(p,name,n,output,folder):
     if n>=347:
         from . import verify_fixed
         methods=vars(verify_fixed)
+    if n>=350:
+        from . import verify_restart
+        methods=vars(verify_restart)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
@@ -61,6 +64,8 @@ def audit(p,name,n,output,folder):
         for k,b in books.items():
             group,=[g for g in result['groups'] if k in g]
             funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
+            if hasattr(p,'withheld'):
+                funds=funds-p.withheld(k,cfg)
             restore=split_replay if isinstance(entry[k],np.ndarray) else replay
             current,slots=sig,entry[k]
             if hasattr(p,'reschedule'):
