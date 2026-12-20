@@ -105,3 +105,27 @@ def verify103(p,sig):
     for k,w in masks.items():
         for attr in ('signal','accept'):
             assert np.array_equal(w[p.first-1:-1],sig[k+attr])
+
+
+def verify104(p,sig):
+    raw=history(p)['C']
+    x=p.close[:,:,51]
+    m=p.market[:,51,3]
+    for k in 'ABCD':
+        assert not (sig[k+'signal']&~raw[p.first-1:-1]).any()
+        assert not (sig[k+'accept']&~sig[k+'signal']).any()
+    for i,j in zip(*np.nonzero(raw)):
+        if i<p.first-1 or i==len(raw)-1:
+            continue
+        h=[]
+        ok=True
+        for v in (x[:,j],m):
+            t=v[max(0,i-220):i]
+            h.append(t[np.isfinite(t)][-200:])
+            ok &= len(h[-1])==200 and np.isfinite(v[i-np.array([1,5,21])]).all()
+        d=i-p.first+1
+        for k in 'ABCD':
+            assert sig[k+'signal'][d,j]==ok
+        if ok:
+            tests=(x[i,j]>h[0].mean(),m[i]>max(h[1].mean(),m[i-5]),x[i-1,j]>x[i-21,j],True)
+            assert all(sig[k+'accept'][d,j]==w for k,w in zip('ABCD',tests))

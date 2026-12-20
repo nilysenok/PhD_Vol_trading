@@ -199,6 +199,9 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==104:
+            extra=main['extra'][left]
+            t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
         if number in (98,99,100,101):

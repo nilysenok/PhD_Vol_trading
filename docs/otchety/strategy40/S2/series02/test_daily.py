@@ -71,3 +71,11 @@ def test_mark_after_gap():
     x[50]=np.nan
     t,s=band(x)
     assert s[50]>0 and s[101]>0 and np.isnan(s[51:101]).all()
+
+
+def test_long_history():
+    from series02.rules104 import mean200
+    x=np.arange(223.)[:,None]
+    x[200:]=np.nan
+    a=mean200(x)
+    assert a[200]==a[220]==99.5 and np.isnan(a[221])
