@@ -96,3 +96,30 @@ def verify403(p,sig):
         for k in 'ABCT':
             flow_check(p,b[k],b['M'],v[k]['M'],cfg)
     return joined(p,entry,'M',4,extra)
+
+
+def verify404(p,sig):
+    from .verify_prices import standard
+    today=10*standard(p,10)
+    hours=clocks(p)['T']
+    z={k:np.zeros_like(hours) for k in 'ABC'}
+    for i in range(1,len(hours)):
+        t,y=p.calendar[i],p.calendar[i-1]
+        a=(t.date()-y.date()).days
+        if a==1:
+            z['A'][i]=hours[i]
+        if y.weekday()==4 and t.weekday()==0 and a==3:
+            z['B'][i]=hours[i]
+        if a>=4:
+            z['C'][i]=today[i]
+    entry=verify(p,sig,dict(z,T=hours,U=today),'CU')
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            t=v[k]['U']
+            flow_check(p,b[k],b['U'],t,cfg)
+            a=earliest_net(b[k],p.split)-earliest_net(b['U'],p.split)
+            assert [a/100,(b[k]['net'].sum()-b['U']['net'].sum()-a)/100]==t['cash']
+    p.prove_pairs=prove
+    return entry

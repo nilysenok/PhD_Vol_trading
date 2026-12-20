@@ -44,3 +44,19 @@ def test403_chain_signed():
     p.open[120,0,4]=99.
     assert list(chain(p,b)[0])==[1,-.01,-1.,-1.]
     assert np.array_equal(exact(p,b),chain(p,b))
+
+
+def test404_elapsed():
+    import pandas as pd
+    from .rules404 import calendar
+    p=shock()
+    p.calendar=pd.date_range(end='2019-04-05',periods=120)
+    def selected(day,last):
+        p.calendar=p.calendar[:120].append(pd.date_range(day,periods=18)).append(pd.DatetimeIndex([last]))
+        return ''.join(k for k,t in calendar(p).items() if t[120,0])
+    assert selected('2019-04-06','2019-05-04')=='ATU'
+    assert selected('2019-04-07','2019-05-04')=='TU'
+    assert selected('2019-04-08','2019-05-04')=='BTU'
+    assert selected('2019-04-09','2019-05-04')=='CTU'
+    p.close[119,0,49]=np.nan
+    assert selected('2019-04-09','2019-06-05')=='CU'
