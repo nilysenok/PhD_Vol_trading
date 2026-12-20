@@ -64,3 +64,22 @@ def test_recovery_after_missing_sale_waits_to_long_deadline():
     x=mixed(p,rules,Scenario(),GROUPS)
     assert x['A']['early_miss'][0] and x['B']['early_miss'][0]
     assert [int(x[k]['sell'][0]) for k in 'ABCD']==[224,224,100,224]
+
+
+def test_turnover_clock_is_frozen_and_sale_waits_one_extra_bar_when_delayed():
+    from .rules285 import setup,execute
+    p,e=example()
+    trial(p,e)
+    p.volume[120:123,0,40:43]=10.
+    p.volume[121,0,43]=1e8
+    setup(p)
+    cfg=Scenario(delay=1)
+    args=(120,0,100.,1,1,cfg,224)
+    assert execute(p,'A',*args)==224
+    assert execute(p,'B',*args)==3*54+44
+    assert execute(p,'C',*args)==62
+    p.close[120,0,39]=99.
+    p.close[120,0,42]=98.
+    assert execute(p,'C',*args)==224
+    p.normal[120,0,13]=np.nan
+    assert execute(p,'C',*args)==62

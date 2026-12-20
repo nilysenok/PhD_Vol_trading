@@ -3,11 +3,11 @@ import numpy as np
 from .verify_day import clock_rows,ordinary
 
 
-def same(p,sig):
+def same(p,sig,keys='ABCD'):
     def rows():
         for h,z,sc,masks in clock_rows(p):
-            yield h,z,sc['A'],[masks[0]]*4
-    entry=ordinary(p,sig,rows())
+            yield h,z,sc['A'],[masks[0]]*len(keys)
+    entry=ordinary(p,sig,rows(),keys=keys)
     prior=p.proof
     recovered={}
     def proof(key,book,report):
@@ -28,7 +28,7 @@ def same(p,sig):
                 sums[i+1]+=int(r['future_net'][i])
         assert report['flows']==[x/100 for x in sums]
         recovered[key]=used,report
-        if len(recovered)==4:
+        if len(recovered)==len(keys):
             ref=recovered['D'][0]
             for data,out in recovered.values():
                 count=[0,0]
@@ -108,4 +108,59 @@ def verify284(p,sig):
             return limit
         return next((h*54+46 for h in [1,2,3] if trigger(k,i,j,h)),224)
     p.attempted,p.expected=attempted,expected
+    return entry
+
+
+def verify285(p,sig):
+    from statistics import median
+    entry=same(p,sig,'ABCDT')
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        if k in 'DT':
+            return 224 if k=='D' else 62
+        a=int(entry[k][i-p.first,j])-3
+        def value(t,start):
+            return sum(p.low[t,j,u]*p.volume[t,j,u] for u in range(start,start+3))
+        old=[value(t,a) for t in range(i-120,i) if p.present[t,j,a:a+3].all()]
+        if len(old)<60:
+            return 62
+        norm=median(old[-60:])
+        current=value(i,a)
+        if k=='C':
+            prior=p.close[i,j,a-1]
+            longer=prior<p.open[i,j,a-3] and prior>p.close[i,j,a+2] and value(i,a-3)>current
+            return 224 if longer else 62
+        if current>=norm:
+            return 62
+        if k=='B':
+            for u in range(i+1,i+4):
+                if value(u,a)>=norm:
+                    return 54*(u-i)+a+3+cfg.delay
+        return 224
+    p.expected=expected
+    prior=p.proof
+    cache={}
+    def proof(key,book,report):
+        prior(key,book,report)
+        cache[key]=(book,report)
+        if len(cache)!=5:
+            return
+        for rows,v in cache.values():
+            count=[0,0]
+            net=[0,0]
+            cost=[0.,0.]
+            for x,y in zip(rows,cache['T'][0]):
+                if x['sell']==y['sell']:
+                    continue
+                d=int(x['day'])
+                a=int(d>=p.split)
+                count[a]+=1
+                net[a]+=int(x['net']-y['net'])
+                for h in range(2,1+int(x['sell'])//54):
+                    cost[a]+=p.rf[d+h]*int(x['debit'])/100
+            assert np.allclose(v['cost_more'],cost,rtol=0,atol=1.e-6)
+            assert abs(sum(cost)+cache['T'][1]['interest']-v['interest'])<1.e-6
+            assert count==v['longer'] and [x/100 for x in net]==v['short']
+            assert np.allclose(v['after'],np.array(net)/100-cost,rtol=0,atol=1.e-6)
+        cache.clear()
+    p.proof=proof
     return entry
