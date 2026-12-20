@@ -61,7 +61,15 @@ def exit_slot(p, i, j, rule, buy, cfg):
     when, reason = rule.end, 'time'
     for k in range(buy + 1, rule.end - cfg.delay - 1):
         close = p.close[i, j, k]
-        if close >= goal:
+        target = goal
+        if rule.exit in ('moving','reprice'):
+            move = p.market[i,k,3]/p.market[i,rule.entry-1,3]
+            if rule.exit == 'moving':
+                target = goal*move
+            elif np.isfinite(close) and close < goal and move <= np.exp(rule.shock[i,j]):
+                when,reason = k+1+cfg.delay,'reprice'
+                break
+        if close >= target:
             when, reason = k + 1 + cfg.delay, 'target'
             break
         pressure = pressure + 1 if close <= rule.anchor[i, j] else 0

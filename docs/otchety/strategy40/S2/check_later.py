@@ -50,3 +50,18 @@ def fill72(books,sig):
         for r in b[b['side']==1]:
             match=books['D'][books['D']['day']==r['day']]
             assert len(match)==1 and r==match[0]
+
+
+def verify73(p,sig):
+    from check_signals import robust
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    s=robust(x)
+    event=(s>0)&(x < -2*s)
+    goal=np.sqrt(p.close[:,:,2]*p.open[:,:,1])
+    for key in 'ABCD':
+        for attr in ['signal','accept']:
+            assert np.array_equal(sig[key+attr],event[p.first:])
+        if key!='D':
+            assert np.allclose(sig[key+'target'],goal[p.first:],equal_nan=True)

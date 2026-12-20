@@ -41,7 +41,7 @@ def test_price_budget_money_and_oracle():
     assert (rows['q'] == 1030).all() and (rows['lot'] == 10).all()
     assert (rows['debit'] == 9992998).all() and (rows['credit'] == 10194961).all()
     assert (rows['fee'] == 10093).all() and (rows['net'] == 191870).all()
-    sig = {'A'+k: getattr(r,k)[120:] for k in ('signal','accept','target','anchor')}
+    sig = {'A'+k: getattr(r,k)[120:] for k in ('signal','accept','target','anchor','shock')}
     sig['Aweight'] = np.ones((2, 17))
     verify_book(p, sig, 'A', rows, cfg, np.full((2, 17), cfg.reserve), (2,28,'target','past'))
     rows['fee'][0] += 1
@@ -130,7 +130,7 @@ def test_split():
     assert list(b['status']) == ['second','first','both','both']
     assert (b['debit']+b['fee']//2 <= cfg.reserve).all()
     assert b['q'][0] == b['q'][1] and b['q'][2] == 2*b['q'][0]
-    sig = {'C'+k: getattr(rr['C'],k)[120:] for k in ('signal','accept','target','anchor')}
+    sig = {'C'+k: getattr(rr['C'],k)[120:] for k in ('signal','accept','target','anchor','shock')}
     sig['Cweight'] = np.ones((2,17))
     check_signals.verify_split(p,sig,b,cfg,np.full((2,17), cfg.reserve),
                                (3,28,'target','split'),legs,verify_book)
@@ -305,3 +305,17 @@ def test_pair_legs():
     r=rules(p)
     assert r['D'].accept[120,IDS[3]]
     assert np.isclose(r['C'].weight[120,IDS[:3]].sum(),1)
+
+
+def test_moving_reference():
+    from rules73 import rules
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.close[:120,:,2]=p.close[:120,:,1]
+    p.market[120,4:6,3]=[98,96]
+    p.close[120,0,4:7]=[97,97,99]
+    r=rules(p)
+    times=lambda:[execute(p,r[k],Scenario())['sell'][0] for k in 'ABCD']
+    assert times()==[7,5,6,9]
+    p.market[120,4,3]=np.nan
+    assert times()==[7,6,6,9]

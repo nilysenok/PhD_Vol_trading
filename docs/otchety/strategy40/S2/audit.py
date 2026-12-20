@@ -20,15 +20,21 @@ def amount(px, qty, bp):
     return Fraction(str(px)) * int(qty) * (10000 + bp) / 10000
 
 
-def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end):
+def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
     first = int(b['buy'])
     if mode == 'touch' and b['o'] < goal <= p.high[i, j, first]:
         assert b['status'] == 'touch' and b['x'] == goal and b['sell'] == first
         return
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
+    if mode == 'moving':
+        goal = p.market[i,first+1:end,3]/p.market[i,2,3]*goal
     for m in np.flatnonzero(v >= goal):
         events.append((first + m + 2 + cfg.delay, 'target'))
+    if mode == 'reprice':
+        index = p.market[i,first+1:end,3]
+        for m in np.flatnonzero(np.isfinite(v)&(index<=p.market[i,2,3]*math.exp(shock))):
+            events.append((first+m+2+cfg.delay,'reprice'))
     if mode == 'pressure':
         weak = v <= anchor
         for m in np.flatnonzero(weak[1:] & weak[:-1]):
@@ -124,7 +130,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             assert row['status'] == status and row['q'] == row['net'] == row['fee'] == 0
             continue
         assert row['o'] == p.open[i, j, k]
-        audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end)
+        audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
         sign = int(row['side']) if 'side' in row.dtype.names else 1
         assert sign in (-1,1)
         a, z = amount(row['o'],q,sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
@@ -201,6 +207,10 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==73:
+            for k in 'ABC':
+                for field in ('day','j','q','debit','buy'):
+                    assert np.array_equal(books[k][field],books['D'][field])
         if result['number']==72:
             check_later.fill72(books,sig)
         if result['number']==69:
