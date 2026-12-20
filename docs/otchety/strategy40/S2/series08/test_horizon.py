@@ -191,3 +191,23 @@ def test_gap_to_industry_needs_all_other_names_and_no_sale_quote(delay):
     assert run()==[440,440,332]
     p.open[120,h,43+delay]=np.nan
     assert run()==[224]*3
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_majority_excludes_own_and_needs_twelve_peers(delay):
+    from .rules346 import choose
+    p,n,run=synthetic(choose,delay)
+    p.close[124,:9,1]=99.
+    p.market[124,1,3]=101.
+    a=run()
+    assert [a[k][0]['sell'] for k in 'ABC']==[224,440,440]
+    p.market[124,1,3]=np.nan
+    p.close[124,9,1]=99.
+    b=run()
+    assert [b[k][0]['sell'] for k in 'ABC']==[224,224,278]
+    assert b['C'][0]['release']==8
+    p.close[124,12:,1]=np.nan
+    p.market[124,1,3]=99.
+    c=run()
+    assert c['C'][0]['sell']==224 and c['A'][0]['sell']==440
+    assert c['C'][0]['q']==a['C'][0]['q']

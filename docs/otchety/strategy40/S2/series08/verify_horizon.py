@@ -306,3 +306,38 @@ def verify345(p,sig):
             assert np.allclose(net,v[k]['sector'],atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entry
+
+
+def verify346(p,sig):
+    from fractions import Fraction
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        prev=p.close[i+3,:,45]
+        curr=p.close[i+4,:,1]
+        if k=='C':
+            sample=[a>b for m,(a,b) in enumerate(zip(prev,curr)) if m!=j and np.isfinite(a+b)]
+            if len(sample)<12 or not np.isfinite(prev[j]+curr[j]):
+                return 224
+            if sum(sample)>len(sample)//2 and prev[j]>curr[j]:
+                return 278
+            return 440
+        a,b=p.market[i+3,45,3],p.market[i+4,1,3]
+        if not np.isfinite(a+b):
+            return 224
+        if k=='A':
+            return 440 if a>b else 224
+        if not np.isfinite(prev[j]+curr[j]):
+            return 224
+        f=lambda t:Fraction(str(t))
+        return 440 if b>a and f(curr[j])/f(prev[j])<f(b)/f(a) else 224
+    entry=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        m=b['C']['sell']//54==5
+        compare(p,b['C'][m],b['T'][m],v['C']['fifth'])
+    p.prove_pairs=prove
+    return entry
