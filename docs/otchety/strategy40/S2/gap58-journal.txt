@@ -1,0 +1,7 @@
+2026-12-20T01:29:32Z START 01 26e3fca8d659f89128db3bc8794f6fb289cd7d9c
+0b0ce587fe8a4e8116aeeeed3eda821cfb45becb5f615ece459309237c308b60  docs/otchety/strategy40/S2/GAP58.md
+b08d9f6dfbce77a6fd7d1e51a977b52097ceb9af412b5f65ffb428621a838e29  docs/otchety/strategy40/S2/model58.py
+748b6afbc3687abc59c9d71e4806c2d2a86a3d3c516eee9e937e5b58401981de  docs/otchety/strategy40/S2/gap58.py
+f097b27f3c5c003d0a6e0613e6daf15419d669a4ea112ca118c52d8285c60e17  docs/otchety/strategy40/S2/CARD01.md
+bfa3e6d8ec3c81270dcbdc4018d52302291bed82a4c7dfd250eaecfeae86de52  docs/otchety/strategy40/S2/DECISION01.md
+2026-12-20T01:31:24Z COMPLETE 6ab16900e35d1801399b84b747935c5ddf20e14695988e4e9fccfbf64066d627  data/run/strategy40/gap58-01/result.json
