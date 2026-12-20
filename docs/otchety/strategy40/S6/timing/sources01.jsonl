@@ -1,0 +1,8 @@
+{"calls": 0, "commit": "448104345f9508bec41a6aa0ab015fe4179f7c99", "event": "START", "prefixes": {"early": "510d7a22", "index": "dd5e56ef", "map": "fb9db75e", "pre100": "aa524bcf", "retro": "473c35ba", "space": "042972e1"}}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/revision_early_report.md", "name": "early", "sha": "510d7a22af41e1a50eb223d34c95bd538cb70f60f499c72c7c3c5ab1ef2ffb04"}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/revision_index.md", "name": "index", "sha": "dd5e56efc1a0cf625ec235200022bfafbc3d93836e90b0006fcb08bb16f420f6"}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/revision_map_report.md", "name": "map", "sha": "fb9db75e5d84935c2a1df69f1066346ddff647983a374035a20868ac45ce9a47"}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/revision_space.md", "name": "space", "sha": "042972e12be224089a49d5e63999df89f4209f07fb9215ab4ce697a876ac08a8"}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/retro_R.md", "name": "retro", "sha": "473c35baa871876ce019bbe3d222abd407f581b699f0d4d27897e71fa83f8245"}
+{"calls": 0, "event": "PIN", "file": "docs/plany/diap/krugi/pre100_R_review.md", "name": "pre100", "sha": "aa524bcf64c69c3c1e07afa2066f1b5dc159a91ee7c624f24ed7371a8d48ae44"}
+{"calls": 0, "event": "PASS", "texts": 6}
