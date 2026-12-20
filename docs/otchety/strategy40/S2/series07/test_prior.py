@@ -39,3 +39,41 @@ def test_later_entry_or_exit_does_not_change_prior_veto():
     y['day'],y['buy'],y['sell']=1003,51,224
     assert common_dates(x,y)==1
     assert before(x,'Y',1003,0,1)==-1 and before(x,'B',1003,0,1)==1000
+
+
+def test_calendar_excludes_not_yet_settled_pair_and_future_cash():
+    from .rules330 import settled,decision
+    years=np.repeat([2016,2017,2018],12)
+    a=np.zeros(7,dtype=FIELDS)
+    a['day']=[0,1,2,3,4,9,13]
+    a['sell']=224
+    a['buy']=46
+    a['net']=[7,8,2,4,1,500,600]
+    a['q']=1
+    b=a.copy()
+    b['sell']=62
+    b['net']=0
+    data=settled(years,dict(B=(a,b)))
+    assert decision(data,'B',2017,0,10)==(5,3)
+    a['net'][-2:]=-900
+    data=settled(years,dict(B=(a,b)))
+    assert decision(data,'B',2017,0,10)==(5,3)
+    assert decision(data,'B',2018,0,10)==(1,0)
+
+
+def test_lag_price_tie_and_exact_fifth_excludes_current_issuer():
+    from .rules330 import settled,decision,prepare
+    from types import SimpleNamespace
+    y=np.full(26,2018)
+    a=np.zeros(12,dtype=FIELDS)
+    a['q'],a['sell'],a['buy'],a['o']=1,224,10,100.
+    a['buy'][10]=16
+    a['j'][11]=1
+    b=a.copy()
+    b['o'][:3]=[100.5,100.51,100.51]
+    data=settled(y,dict(C=(a,b)))
+    assert decision(data,'C',2019,1,15)==(10,2)
+    p=SimpleNamespace(first=0,annual={('C',0,1):(10,2)},entries={'C':np.full((1,2),15)})
+    row=dict(day=0,j=1)
+    prepare(p,'C',row,None,None)
+    assert not row['effective']

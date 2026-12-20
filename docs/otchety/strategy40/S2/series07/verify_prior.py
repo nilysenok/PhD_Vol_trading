@@ -95,3 +95,145 @@ def verify329(p,sig):
                 assert np.allclose(t['comparison'],comp,atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entries
+
+
+def prior_year(p,cfg):
+    from fractions import Fraction
+    name,=[k for k,v in SCENARIOS.items() if v==cfg]
+    ref=json.loads((HERE/'series07'/'TRAIN330.json').read_text())
+    def load(n,k,scenario=name):
+        loc=TEMP/n/(scenario+'.npz')
+        assert sha(loc)==ref[n][scenario]
+        with np.load(loc) as data:
+            return {(x['day'],x['j']):x for x in data[k] if x['q']}
+    history={}
+    for key,a,b in [('A',load('r298a','B'),load('r298a','T')),
+                    ('B',load('r311a','U'),load('r311a','B')),
+                    ('C',load('r298a','T','base'),load('r298a','T','late'))]:
+        for d,j in a.keys()&b.keys():
+            x,y=a[d,j],b[d,j]
+            last=int(d)+int(x['sell'])//54
+            yr=p.days[last].year
+            if yr!=p.days[int(d)+int(y['sell'])//54].year:
+                continue
+            amount=int(x['net'])-int(y['net'])
+            if key=='C':
+                amount=int(200*Fraction(str(y['o']))>201*Fraction(str(x['o'])))
+            history.setdefault((key,yr+1),[]).append((j,last,int(x['buy']),amount))
+    return history
+
+
+def cash330(p,x,y,t,paired=True):
+    counts=[0,0]
+    net=np.zeros(2)
+    debit=np.zeros((2,2))
+    sums=debit.copy()
+    for a,b in zip(x,y):
+        d=a['day']
+        half=int(d>=p.split)
+        moves=[]
+        for i,r in enumerate((a,b)):
+            if not r['q']:
+                continue
+            buy=p.market[p.first+d,r['buy'],0]
+            sale=p.market[p.first+d+r['sell']//54,r['sell']%54,0]
+            if np.isfinite(buy+sale):
+                excess=r['net']-r['debit']*(sale-buy)/buy
+                moves.append(excess/r['debit'])
+                sums[half,i]+=excess
+                debit[half,i]+=r['debit']
+        if len(moves)==2:
+            counts[half]+=1
+            net[half]+=(moves[0]-moves[1])*min(a['debit'],b['debit'])/100
+    assert np.allclose(t['equal' if paired else 'additional'],net,atol=1.e-6,rtol=0)
+    if paired:
+        assert counts==t['paired']
+        if 'scaled' in t:
+            scaled=[(a/max(1,u)-b/max(1,v))*min(u,v)/100 for (a,b),(u,v) in zip(sums,debit)]
+            assert np.allclose(t['scaled'],scaled,atol=1.e-6,rtol=0)
+
+
+def verify330(p,sig):
+    from .verify_wait import base,protect,confirm
+    from .verify_sales import compare
+    from series04.verify_path import sectors
+    src=base(p)
+    entries=protect(p,sig,src,'ABCTUV',lambda k,i,j,h:(46 if k in 'BUV' else h,True),{})
+    industry={j:i for i,g in enumerate(sectors()) for j in g}
+    for k,e in entries.items():
+        assert np.array_equal(e,sig[k+'entry'])
+    histories={}
+    enabled={}
+    def reassign(k,b,cfg,funds,sig):
+        if cfg not in histories:
+            histories.clear()
+            histories[cfg]=prior_year(p,cfg)
+        slots=sig[k+'entry'].copy()
+        accepted=sig[k+'accept'].copy()
+        anchors=sig[k+'anchor'].copy()
+        for x in b:
+            d,j=x['day'],x['j']
+            i=p.first+d
+            h=int(src[1][i,j])
+            old=histories[cfg].get((k,p.days[d].year),[])
+            slot=int(slots[d,j])
+            n=val=0
+            active=True
+            short=k=='V'
+            if k=='A':
+                rows=[m for t,_,_,m in old if industry.get(t)!=industry.get(j)]
+                n,val=len(rows),sum(rows)
+                if n>=20 and val>0:
+                    slot=46
+            if k=='B':
+                by_date={}
+                for _,date,_,m in old:
+                    by_date[date]=by_date.get(date,0)+m
+                n=len(old)
+                val=sum(sorted(by_date.values(),reverse=True)[3:])
+                short=n>=20 and val<=0
+            if k=='C':
+                left=h-(h-10)%6
+                rows=[m for t,d0,s,m in old if j!=t and left<=s<left+6]
+                n,val=len(rows),sum(rows)
+                active=n<10 or val*5<n
+            assert (x['training'],x['result'],x['effective'],x['slot'],x['short'])==(n,val,active,slot,short)
+            enabled[k,d,j]=int(active)
+            slots[d,j]=slot
+            accepted[d,j]=np.isfinite(p.close[i,j,slot-1])
+            anchors[d,j]=62 if short else 224
+        entries[k]=slots
+        update=dict(sig)
+        update[k+'entry'],update[k+'accept'],update[k+'anchor']=slots,accepted,anchors
+        return update,slots
+    p.reschedule=reassign
+    p.check_weight=lambda k,d,j,prior:enabled[k,d,j]
+    def prove(b,v,cfg):
+        for k,r in zip('ABC','TUT'):
+            x,y=b[k],b[r]
+            t=v[k]
+            cash330(p,x,y,t)
+            if k=='B':
+                compare(p,x,y,t)
+                compare(p,x,b['V'],t['alternate'])
+            else:
+                confirm(p,x,y,t,cfg)
+                if k=='A':
+                    confirm(p,x,b['U'],t['alternate'],cfg)
+            actions=np.zeros(7,int)
+            gains=np.zeros(7,np.int64)
+            for a,c in zip(x,y):
+                w=p.days[a['day']].year-2015
+                gains[w]+=a['net']-c['net']
+                actions[w]+=int(a['q']!=c['q'] or (a['q']>0 and (a['buy']!=c['buy'] or a['sell']!=c['sell'])))
+            assert np.array_equal(gains/100,t['annual']) and np.array_equal(actions,t['actions'])
+            assert np.array_equal(t['changes'],[actions[:4].sum(),actions[4:].sum()])
+            assert abs((gains[2:].sum()-max(gains[2:]))/100-t['without'])<1.e-6
+            if k in 'AB':
+                z=b['U' if k=='A' else 'V']
+                cash330(p,x,z,t,False)
+                for other,w in zip((y,z),t['delta']):
+                    diff=x['net']-other['net']
+                    assert np.array_equal(w,[diff[x['day']<p.split].sum()/100,diff[x['day']>=p.split].sum()/100])
+    p.prove_pairs=prove
+    return entries
