@@ -253,3 +253,49 @@ def verify207(p,sig):
         if k!='C':
             assert np.all(sig[k+'anchor']==278)
     return {k:46 for k in 'ABCD'}
+
+
+def verify208(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    from audit import amount
+    from .verify_path import verify197
+    from series03.verify_orders import up
+    entry=verify197(p,sig)
+    del p.attempted
+    z,s,u=up(p)
+    check(p,sig,'U',z,s,reserve(p,u,5))
+    assert np.array_equal(sig['Uanchor'],sig['Banchor']) and np.all(sig['Uweight']==1)
+    def submitted(row,key,i,j,k,money,lot,cfg):
+        e=p.close[i,j,45]
+        assert k>45
+        lim=key in 'BU'
+        px=amount(e,lot,0) if lim else amount(e,lot,cfg.bp)*Fraction(201,200)
+        q=(money//px)*lot
+        if key=='C':
+            for slot in (2,8):
+                v=[p.volume[t,j,slot] for t in range(i-40,i)
+                   if np.isfinite(p.close[t,j,-1]+p.volume[t,j,slot])]
+                if len(v)<20:
+                    assert row['status']=='no_budget'
+                    return None
+                shares=Fraction(str(median(v[-20:])))*cfg.participation*cfg.fraction/10000
+                q=min(q,shares//lot*lot)
+        assert row['posted']==q
+        o=p.open[i,j,k]
+        why=None
+        if not q:
+            why='sub_lot'
+        elif not np.isfinite(o):
+            why='no_open'
+        elif lim and not (p.low[i,j,k]<e and (key!='U' or o<e)):
+            why='no_fill'
+        elif not lim and Fraction(str(o))>Fraction(str(e))*Fraction(201,200):
+            why='guard'
+        if why:
+            assert row['status']==why
+            return None
+        assert row['route']==('limit' if lim else 'market')
+        return (e if lim else o),q
+    p.submitted=submitted
+    return dict(entry,U=46)

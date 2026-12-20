@@ -62,11 +62,17 @@ def exact(row,funds,p,cfg,sig,key,k,size=None):
     if not lot or not money:
         assert row['status']=='no_budget'
         return None
-    opening=p.open[i,j,k]
-    if not np.isfinite(opening):
-        assert row['status']=='no_open'
-        return None
-    q=(money//amount(opening,lot,cfg.bp))*lot
+    if hasattr(p,'submitted') and key!='D':
+        result=p.submitted(row,key,i,j,k,money,lot,cfg)
+        if result is None:
+            return None
+        opening,q=result
+    else:
+        opening=p.open[i,j,k]
+        if not np.isfinite(opening):
+            assert row['status']=='no_open'
+            return None
+        q=(money//amount(opening,lot,cfg.bp))*lot
     if not q:
         assert row['status']=='sub_lot'
         return None
@@ -93,7 +99,7 @@ def exact(row,funds,p,cfg,sig,key,k,size=None):
              if np.isfinite(p.open[i+r,j,t]))
     close=p.open[i+h,j,t]
     assert (row['due'],row['sell'],row['x'])==(planned,54*h+t,close)
-    a=amount(opening,q,cfg.bp)
+    a=amount(opening,q,0 if row['route']=='limit' else cfg.bp)
     b=amount(close,q,-cfg.bp)
     pay,bill=integer(a)+integer(a/2000),integer(b)-integer(b/2000)
     assert pay<=funds

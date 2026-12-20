@@ -432,3 +432,19 @@ def test_postpone_skips_no_longer_than_two_sessions():
     f,a,due=postpone(e,ok)
     assert f.sum()==3 and a.sum()==2 and not a[122,2]
     assert due[121,0]==224 and due[122,1]==170
+
+
+def test_limit_touch_is_not_a_fill_and_open_is_not_seen_before_posting():
+    from .rules208 import submit
+    from decimal import Decimal
+    p,_=example()
+    row={}
+    def call(k):
+        return submit(p,k,120,0,46,Decimal(1000),1,Scenario(),row)
+    assert call('B') is None and row['posted']==10
+    p.low[120,0,46]=99.
+    assert call('B')[0]==100. and call('U') is None
+    p.open[120,0,46]=99.
+    assert call('U')[0]==100. and row['posted']==10
+    p.open[120,0,46]=101.
+    assert call('A') is None and row['status']=='guard' and row['posted']==9

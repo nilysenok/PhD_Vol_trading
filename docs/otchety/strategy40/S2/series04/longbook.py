@@ -44,12 +44,18 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
     if not lot or not budget:
         row['status']='no_budget'
         return
-    if not p.present[i,j,k]:
-        row['status']='no_open'
-        return
-    opening=p.open[i,j,k]
-    paid=price(opening,cfg.bp)
-    q=int(budget//(paid*lot))*lot
+    if hasattr(p,'submit') and key!='D':
+        result=p.submit(p,key,i,j,k,budget,lot,cfg,row)
+        if result is None:
+            return
+        opening,paid,q=result
+    else:
+        if not p.present[i,j,k]:
+            row['status']='no_open'
+            return
+        opening=p.open[i,j,k]
+        paid=price(opening,cfg.bp)
+        q=int(budget//(paid*lot))*lot
     if not q:
         row['status']='sub_lot'
         return
@@ -83,6 +89,8 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
     closing=p.open[i+h,j,sale]
     credit,sell_fee=charge(q,price(closing,-cfg.bp))
     row['q'],row['side'],row['status'],row['route']=q,1,'carry','market'
+    if hasattr(p,'submit') and key in 'BU':
+        row['route']='limit'
     row['o'],row['x'],row['sell']=opening,closing,h*54+sale
     row['gross']=cents(q*(Decimal(str(closing))-Decimal(str(opening))))
     row['net']=credit-sell_fee-debit-buy_fee
