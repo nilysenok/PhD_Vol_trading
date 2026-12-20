@@ -66,3 +66,7 @@ msk,category,action,id,detail
 2026-12-20T16:32:07+0300,calc,elapsed,S607_load01,207.88
 2026-12-20T16:32:28+0300,docs,start,S607_load_note,separate both forecasts and charges from observations
 2026-12-20T16:33:07+0300,docs,end,S607_load_note,forecast physical measurement and recovery verified
+2026-12-20T16:33:18+0300,docs,start,S607_admission,prepare gates and fictitious tests only
+2026-12-20T16:42:26+0300,independent,elapsed,S607_gate_mock,0.34
+2026-12-20T16:42:26+0300,docs,end,S607_admission,89 tests on invented rows and 502 collected without trial
+2026-12-20T16:42:26+0300,wait,start,S607_wait_check,separate approval and S5 window before synthetic CHECK only
