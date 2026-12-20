@@ -96,3 +96,29 @@ def verify85(p,sig):
         tests=(2*(abs(a)+abs(b))<=s[i,j] and -c>s[i,j],
                all(x[i,j]<=2*z<0 for z in (a,b,c)),b<a<0 and 2*c>b,True)
         assert all(sig[k+'accept'][d,j]==flag for k,flag in zip('ABCD',tests))
+
+
+def verify86(p,sig):
+    x,_,e=own(p,1,3)
+    v=p.market[:,1:4,3]
+    wide=np.isfinite(x).sum(1)>=13
+    good=wide&np.isfinite(v).all(1)
+    m=np.log(v[:,2]/p.market[:,1,0])
+    y=x-m[:,None]
+    y[~good]=np.nan
+    s=robust(y)
+    last=np.full(len(v),np.nan)
+    for k in range(3):
+        last=np.where(np.isfinite(v[:,k]),v[:,k],last)
+    z=x-np.log(last/p.market[:,1,0])[:,None]
+    a,b,c=p.close[:,:,1:4].transpose(2,0,1)
+    u=np.log(c/a)
+    u[~np.isfinite(x)]=np.nan
+    t=robust(u)
+    short=(a>=p.open[:,:,1])&(t>0)&(u < -2*t)
+    run=(c<b)&(b<a)&(x<0)&(short|((a<p.open[:,:,1])&e))
+    checks=dict(A=(x<0)&(s>0)&(y < -2*s),B=run,C=e&~good[:,None],D=e,
+                F=(x<0)&(s>0)&wide[:,None]&(z < -2*s))
+    for k,w in checks.items():
+        assert np.array_equal(w[p.first:],sig[k+'accept'])
+        assert np.array_equal((e if k=='C' else w)[p.first:],sig[k+'signal'])

@@ -70,3 +70,14 @@ def test_paths():
     d=np.array([[0,0,-4],[-1,-1,-1],[-1,-3,1]])
     z=filters(*d.T,d.sum(1),np.ones(3))
     assert np.array_equal(np.stack([z[k] for k in 'ABC']),np.eye(3,dtype=bool))
+
+
+def test_calendar_break():
+    import rules86
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.close[:120,:,3]=p.close[:120,:,1]
+    p.close[120,0,1:4]=[99,98,97]
+    p.market[120,2]=np.nan
+    r=rules86.rules(p)
+    assert [r[k].accept[120,0] for k in 'ABCDF']==[False,True,True,True,True]
