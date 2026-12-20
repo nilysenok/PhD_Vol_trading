@@ -79,3 +79,28 @@ def test_only_same_slot_competes_and_future_auction_cannot_change_winner():
     later[:]=False
     c=run()
     assert c['A'][0]['effective']==0 and np.array_equal(c['A']['posted'],b['A']['posted'])
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_first_reservation_survives_short_sale_and_failed_close_at_evening_tie(delay):
+    from .rules337 import setup,GROUPS
+    p,m=example()
+    y=p.close[:,:,45]
+    def make(*days):
+        h=np.zeros_like(m)
+        h[list(days),0]=True
+        return order(p,y,y,h,224)
+    def run():
+        src={1:(make(),2),2:(make(125),43),3:(make(122,125,130),46),4:(make(123,125,132),51)}
+        return mixed(p,setup(p,src,make(120)),Scenario(delay=delay),GROUPS)
+    b=run()
+    assert b['C']['origin'].tolist()==[1,2,3,4]
+    assert b['A']['origin'].tolist()==[1,4,4]
+    assert tuple(b['C']['sell'])==(62,224,62,224)
+    assert b['C'][1]['buy']==46+delay
+    assert b['V'][1]['sell']==62 and b['V'][1]['release']==9
+    p.close[125,0,45]=np.nan
+    c=run()
+    assert c['C'][1]['status']=='filter' and c['C'][1]['release']==9
+    assert c['C']['origin'].tolist()==[1,2,3,4]
+    assert c['A'][1]['q'] and c['A'][1]['buy']==51+delay

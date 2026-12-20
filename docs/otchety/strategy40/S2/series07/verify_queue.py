@@ -184,3 +184,74 @@ def verify336(p,sig):
                 flow_check(p,r,b['T'],t,cfg)
     p.prove_pairs=prove
     return entries
+
+
+def verify337(p,sig):
+    from .verify_prior import cash330
+    from series05.verify_loss import hits
+    options,src=joint_sources(p)
+    strong=options[1]
+    options[1]=hits(p)[2]
+    src[2]=src[2][0]+3,src[2][1]
+    shape=strong.shape
+    times=np.full(shape,2)
+    codes={k:np.zeros(shape,int) for k in 'ABCTUVW'}
+    last={k:np.full(shape,-1) for k in codes}
+    due={k:np.full(shape,224) for k in codes}
+    for i in range(p.first,len(strong)-4):
+        for j in range(shape[1]):
+            period,key=divmod(i-p.first+7*j,22)
+            if not key:
+                times[i,j]=[2,34,51][period%3]
+                codes['W'][i,j]=5
+                last['W'][i,j]=i-p.first+4
+    src[5]=times,(np.full(shape,np.nan),)*3
+    for k,r,order in [('A','T',(1,4)),('B','U',(1,2,4)),('C','V',(1,2,3,4))]:
+        idx=chronological(p,options,order)
+        codes[k]=codes[r]=idx
+        for i,j in zip(*np.where(idx)):
+            tag=idx[i,j]
+            last[r][i,j]=last[k][i,j]=i-p.first+(1 if tag==3 else 4)
+            due[r][i,j]=62
+            if tag==3 or tag==1 and not strong[i,j]:
+                due[k][i,j]=62
+    entries=check(p,sig,src,codes,due,last)
+    p.check_weight=lambda *args:1
+    def prove(b,v,cfg):
+        for k,r in b.items():
+            amounts=np.zeros((5,2),np.int64)
+            blocked={}
+            for x in r:
+                d,j=int(x['day']),x['j']
+                i=d+p.first
+                assert (x['origin'],x['release'],x['episode'])==(codes[k][i,j],last[k][i,j],d)
+                assert blocked.get(j,-1)<d
+                blocked[j]=int(x['release'])
+                if x['q']:
+                    assert d+int(x['sell'])//54<=blocked[j]
+                    amounts[x['origin']-1]+=[1,x['net']]
+            t=v[k]
+            assert np.array_equal(t['counts'],amounts[:,0]) and np.array_equal(t['pieces'],amounts[:,1]/100)
+        for k,r,origin in zip('ABC','TUV',(4,2,3)):
+            x,y=b[k],b[r]
+            counts=np.zeros((2,2),int)
+            for a,c in zip(x,y):
+                assert tuple(a[z] for z in ('day','j','buy','q','debit'))==tuple(c[z] for z in ('day','j','buy','q','debit'))
+                if a['q']:
+                    counts[int(a['day']>=p.split)]+=[a['sell']!=c['sell'],a['origin']==origin]
+            t=v[k]
+            assert np.array_equal(t['changed'],counts[:,0]) and np.array_equal(t['added'],counts[:,1])
+            cash330(p,x,y,t)
+            flow_check(p,x,b['W'],t['regular'],cfg)
+            if k!='A':
+                z=b['A' if k=='B' else 'B']
+                flow_check(p,x,z,t['previous'],cfg)
+                def early(r):
+                    result=0
+                    for a in r[r['day']<p.split]:
+                        result+=int(a['net'])-sum(a['future_net'][p.split-int(a['day'])-1:])
+                    return result
+                first=early(x)-early(z)
+                assert t['delta']==[first/100,(x['net'].sum()-z['net'].sum()-first)/100]
+    p.prove_pairs=prove
+    return entries
