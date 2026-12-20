@@ -57,3 +57,17 @@ def test_mark_ignores_future_sale_and_today_later_observations():
         assert weight(p,'C',5,a,rows)==1.
     rows['net']=-1
     assert weight(p,'C',6,a,rows)==0. and weight(p,'C',26,a,rows)==1.
+
+
+def test_new_entry_after_release_only_with_prior_reclaim():
+    from .rules251 import assign
+    p,n=example()
+    n[123,0]=True
+    p.close[119,0,45]=110.
+    hit=np.ones_like(n)
+    assert not assign(p,n,hit,'A')[124,0]
+    assert assign(p,n,hit,'B')[124,0]==62
+    p.close[122,0,45]=110.
+    assert assign(p,n,hit,'A')[124,0]==62
+    c=assign(p,n,hit,'C')
+    assert c[123,0]==116 and not c[124,0] and not c[122,0]

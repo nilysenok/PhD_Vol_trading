@@ -283,3 +283,38 @@ def verify250(p,sig):
         return 1.
     p.check_weight=check
     return plain(p,sig)
+
+
+def verify251(p,sig):
+    from series03.verify_orders import up
+    x,s,n=up(p)
+    hit=p.close[:,:,0]>p.close[:,:,1]
+    y=p.close[:,:,45]
+    for k in 'ABCD':
+        due=np.full(n.shape,224)
+        e=np.zeros_like(n)
+        for j in range(n.shape[1]):
+            t=p.first
+            while t+5<len(n):
+                if not n[t,j]:
+                    t+=1
+                    continue
+                d=t+1
+                e[d,j]=hit[d,j]
+                if hit[d,j] and y[d,j]>=p.close[d,j,0]:
+                    due[d,j]=62
+                    if k=='C':
+                        again=np.flatnonzero(hit[d+2:d+4,j])
+                        if len(again):
+                            z=d+2+again[0]
+                            e[z,j]=True
+                            due[z,j]=116 if z==d+2 else 62
+                    if k in 'AB':
+                        t=d+2
+                        if k=='A':
+                            while t<d+5 and not any(y[h,j]>=y[d-2,j] for h in range(d+1,t)):
+                                t+=1
+                        continue
+                t+=6
+        confirm(p,sig,k,x,s,e,deadline=due[p.first:])
+    return dict.fromkeys('ABCD',2)
