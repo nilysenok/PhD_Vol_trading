@@ -1,0 +1,19 @@
+{
+  "attempt": "01",
+  "author_run_sha256": "e810ffb4f7bcad3a7a01ceb984658b034d522cf3974ce6233f7868773d330c1e",
+  "before": {
+    "N": 21004,
+    "S5": 9743,
+    "S6": 11261
+  },
+  "calls": 26,
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "limit": 3221225472,
+  "out": "data/run/strategy40/S6/S606_independent_01",
+  "proof_sha256": "e2b006e1918fd59b7849fc0f0d2ac3721a8de209b8e3edb17265a7ae664c2421",
+  "release_sha256": "f836417de456639733d58f54d45a310c836ce33ff59af3b2150cd528f1ee922d",
+  "reserve": 3221225472,
+  "role": "independent",
+  "round": "S6-06:v1"
+}
