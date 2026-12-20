@@ -158,3 +158,6 @@ msk,category,action,id,detail
 2026-12-20T17:54:22+0300,docs,start,S607_verify_names,entry procedure and toy signature records
 2026-12-20T17:54:44+0300,docs,end,S607_verify_names,entry with SHA and metadata only
 2026-12-20T17:54:44+0300,independent,elapsed,S607_header_tests,1.112
+2026-12-20T17:54:51+0300,independent,start,S607_headers_receipt01,only signed totals01.jsonl source
+2026-12-20T17:54:57+0300,independent,end,S607_headers_receipt01,PASS 52 variants 53412 checks 57 mutations no differences from rounding
+2026-12-20T17:54:57+0300,independent,elapsed,S607_headers_receipt01,0.838
