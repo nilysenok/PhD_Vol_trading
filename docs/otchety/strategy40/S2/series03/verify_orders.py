@@ -20,3 +20,28 @@ def verify159(p,sig):
             assert not sig[k+'anchor'].any()
         else:
             assert np.allclose(sig[k+'anchor'],p.close[p.first:,:,45]*.9986,equal_nan=True)
+
+
+def verify160(p,sig):
+    z,s,e=up(p)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def legs160(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    assert len(legs)==1+int(key!='D')
+    result=[oracle(p,sig,key,legs[0],cfg,funds//2,(46,49,'morning','past'))]
+    if len(legs)>1:
+        h=dict(sig)
+        yes=np.zeros_like(sig[key+'signal'])
+        for row in legs[0]:
+            if row['q']>0:
+                i,j,t=row['day']+p.first,row['j'],row['buy']
+                end=p.close[i,j,t]
+                yes[row['day'],j]=(key=='A' or (key=='B' and end<row['o']) or
+                    (key=='C' and end>row['o'] and end>=p.close[i,j,45]))
+        h[key+'accept']=yes
+        result.append(oracle(p,h,key,legs[1],cfg,funds//2,(47,49,'morning','past')))
+    return audit_sum(p,b,cfg,legs,result)

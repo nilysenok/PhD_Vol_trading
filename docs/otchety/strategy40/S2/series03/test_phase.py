@@ -263,3 +263,16 @@ def test_evening_limit_and_market_rescue():
     p.low[120,0,47]=99
     h=execute(p,r['C'],Scenario())[0]
     assert h['route']=='rescue' and h['buy']==48 and h['sell']==55
+
+
+def test_halves_have_independent_commissions_and_one_exit():
+    from series03.rules160 import rules,trade
+    p=example()
+    p.close[119,0,45]=115.
+    p.close[120,0,46]=90.
+    p.close[120,0,47]=120.
+    for delay,k in [(0,'B'),(1,'C')]:
+        b,parts=trade(p,rules(p),Scenario(delay=delay))
+        assert parts[k][1][0]['q']>0
+        assert np.array_equal(b['A'][0],b[k][0])
+        assert b['A'][0]['fee']==sum(v[0]['fee'] for v in parts['A'])

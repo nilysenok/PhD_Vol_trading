@@ -139,6 +139,8 @@ def publish(name, audit, note, folder=HERE, first=58):
                       f"Отдельная сверка событий в [verify.py](verify.py). "
                       f"Календарь BI03 calendar02a SHA-256 `{d['reference_sha']}`. "
                       "Допуск только к разработке.")
+    if n>=159:
+        evidence[-1]=evidence[-1].replace('[verify.py](verify.py)','[verify_orders.py](verify_orders.py)')
     report.write_text(reporting(d,note))
     proof.write_text('\n\n'.join(evidence)+'\n')
     with index.open('a') as f:
