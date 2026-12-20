@@ -420,3 +420,15 @@ def test_priority_known():
     e=np.array([[False,True,True],[False,False,False]])
     score=np.array([[.2,.9,.3],[.3,.4,.5]])
     assert one(e,score).tolist()==[[False,False,True],[False,False,False]]
+
+
+def test_capacity_split():
+    from series02.rules136 import rules,trade
+    from book import Scenario
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(136).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    b,v=trade(p,rules(p),Scenario())
+    assert b['A']['q'][0]==0 and b['D']['q'][0]>0
+    assert v['C'][1]['buy'][0]==2 and v['C'][2]['buy'][0]==3

@@ -231,6 +231,13 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==136:
+            v=[out[k]['arms'][left] for k in ('m50','m100')]
+            t['checks']['growth']=m['net']<v[0]['net']<v[1]['net']
+            t['checks']['capacity']=all(min(out[k]['tests'][left]['halves']+
+                    out[k]['arms'][left]['halves'])>0 for k in ('m50','m100'))
+            t['checks']['pressure']=all(out[k]['arms'][left]['over_buy']<=out[k]['arms']['D']['over_buy']
+                                        for k in ('m50','m100'))
         if number==135:
             info=main['extra']
             t['checks']['equal']=min(info['A']['rate']-info['X']['rate'])>0 if left=='A' else min(t['equal'])>0
