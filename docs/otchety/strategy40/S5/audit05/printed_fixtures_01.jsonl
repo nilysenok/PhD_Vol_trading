@@ -1,0 +1,5 @@
+{"calls": 0, "code": {"aggregate.py": "2b8e2c7a02adfe218aab11b5b7f2eefbc4bdeb8e67a45967679c5ef3cb3771c8", "effects.py": "de978a783ee6aa4ea371296e2b89fc1e19f69f81eb3e3b41596a4a8b147c6be8", "paths.py": "7a62d4e307bd267cc492f18cdeeb138c486a6703a07d9d5bb51f78a8283d8599", "public.py": "78d825fc35a3c8eb3eda207656b1896dc038620551b3c354699281f21118323d", "tables.py": "6cb7fbf7296cf88a48ac19d12b401d997519d0154afc612248598ca75d24b1fc"}, "event": "START", "mode": "fixtures", "module": "20040b8d3ebe078224d46cde4c8b5abf81ab62fa4ba94215707d1fff769b8cdd", "sha": "39ea0425bc6e9c2ec593bb492e9ab0f543c52aac4cf9b2a2356a173e3ef9678e"}
+{"bytes": 7920, "calls": 0, "cash": 950, "event": "PRINT", "mode": "cash", "n": 7885, "sha": "1374d2163f23c0df51700d7215920695511f3fc0496632a2630144afd93716bd"}
+{"bytes": 8392, "calls": 0, "cash": 950, "event": "PRINT", "mode": "positive", "n": 7885, "sha": "fd762cd6e07b8c9f63052a1ac580be692fef78e710d62bc2c07256705f6adfda"}
+{"bytes": 9197, "calls": 0, "cash": 950, "event": "PRINT", "mode": "matrix", "n": 8317, "sha": "310bd99c8eb54d38bba159fffed8d0343550c45535a6adbf9b49387e14b7657c"}
+{"calls": 0, "event": "SUCCESS"}
