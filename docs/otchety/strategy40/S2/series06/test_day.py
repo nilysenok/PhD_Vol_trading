@@ -1,0 +1,39 @@
+"""No order may move forward to exploit an unavailable slot."""
+import numpy as np
+from dataclasses import replace
+from series04.test_holds import example,Scenario
+from .at_open import mixed
+
+
+def test_lot_depends_only_on_twenty_earlier_sessions():
+    from k12dev import lot_series
+    v=np.full((45,1,2),100.)
+    v[20:]=75.
+    daily,lot=lot_series(v)
+    assert daily[20]==75 and lot[20]==100 and lot[21]==25 and lot[40]==75
+    v[20]=np.nan
+    altered,prior=lot_series(v)
+    assert altered[20]==0 and prior[20]==100 and prior[21]==0
+
+
+def test_first_assigned_slot_survives_absence_refusal_and_later_candidate():
+    from .rules267 import choose
+    p,_=example()
+    p.entries={}
+    shape=(139,17,12)
+    hit=np.zeros(shape,bool)
+    hit[[120,121,124,125],0,:3]=True
+    z=np.ones(shape)
+    r=choose(p,'D',-z,z,hit)
+    assert np.flatnonzero(r.signal[:,0]).tolist()==[120,125]
+    p.present[120,0,10]=False
+    p.open[120,0,10]=np.nan
+    b=mixed(p,{'D':r},Scenario(),[('D',)])['D']
+    assert list(b['buy'])==[10,10] and b[0]['status']=='no_open' and b[1]['q']
+    no=replace(r,accept=np.zeros_like(r.signal))
+    rows=mixed(p,{'D':no},Scenario(delay=1),[('D',)])['D']
+    assert list(rows['buy'])==[11,11] and not rows['q'].any()
+    assert (rows['status']=='filter').all()
+    r.signal[124,0]=r.accept[124,0]=True
+    with __import__('pytest').raises(AssertionError):
+        mixed(p,{'D':r},Scenario(delay=1),[('D',)])

@@ -10,7 +10,7 @@ FOLDER=HERE/'series06'
 
 
 def sources(n,module):
-    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_pause.py','verify_pause.py','publish.py',
+    return [f'CARD{n}.md','ANALYSIS.md','runner.py','verify.py','test_pause.py','verify_pause.py','test_day.py','verify_day.py','publish.py',
             '../series05/runner.py','../series05/verify.py','../series05/verify_loss.py','../series05/PROTOCOL.md','__init__.py',f'rules{n}.py',
             '../series04/runner.py','../series04/longbook.py','../series04/verify.py','../series04/PROTOCOL.md',
             '../series03/PROTOCOL.md','../series02/PROTOCOL.md','../PROTOCOL.md','../series02/reference.py',
