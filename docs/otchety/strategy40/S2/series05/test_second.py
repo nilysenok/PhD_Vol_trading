@@ -240,3 +240,15 @@ def test_second_bar_containment_and_turnover():
                 pairs([[12,11],[12,11],[12,11]]),pairs([[2,1],[2,1],[2,2]]),np.array([[2,3]]))
     assert a.tolist()==[[True,False,False]] and b.tolist()==[[False,False,True]]
     assert np.array_equal(a,c)
+
+
+def test_equal_wallet_comparison_without_holdings():
+    from types import SimpleNamespace
+    from book import SCENARIOS,FIELDS
+    from series04.longbook import EXTRA
+    from .pair236 import compare
+    p=SimpleNamespace(first=0,days=np.arange(12),split=6,nbars=np.ones((12,17)),market=np.ones((12,54,4)))
+    books={k:np.zeros(0,dtype=FIELDS+EXTRA) for k in 'AB'}
+    inputs={k:{k+'signal':np.zeros((12,17),bool)} for k in books}
+    t=compare(p,books,SCENARIOS['base'],inputs)
+    assert t['net']==[0,0] and t['cut']==[0,0]
