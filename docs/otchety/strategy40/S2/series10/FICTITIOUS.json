@@ -1,0 +1,322 @@
+{
+  "copy": {
+    "days": 91,
+    "decisions": {
+      "Q(X)": {
+        "filled": 250,
+        "net": 1732.0,
+        "ordered": 275
+      },
+      "Q(X)+(Z|Q(X))": {
+        "filled": 250,
+        "net": 1732.0,
+        "ordered": 275
+      },
+      "X": {
+        "filled": 247,
+        "net": 1729.0,
+        "ordered": 272
+      },
+      "X+(Z|X)": {
+        "filled": 247,
+        "net": 1729.0,
+        "ordered": 272
+      },
+      "X+Z": {
+        "filled": 247,
+        "net": 1639.0,
+        "ordered": 272
+      }
+    },
+    "n": 1547,
+    "pairs": {
+      "Q(X) vs X": {
+        "changed": 3,
+        "gain": 3.0,
+        "mse_gain": -0.031146029264501607
+      },
+      "Q(X)+(Z|Q(X)) vs Q(X)": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 0.0
+      },
+      "Q(X)+(Z|Q(X)) vs X": {
+        "changed": 3,
+        "gain": 3.0,
+        "mse_gain": -0.031146029264501607
+      },
+      "X+(Z|X) vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 0.0
+      },
+      "X+(Z|X) vs X+Z": {
+        "changed": 4,
+        "gain": 90.0,
+        "mse_gain": 2.8964561167798486
+      },
+      "X+Z vs X": {
+        "changed": 4,
+        "gain": -90.0,
+        "mse_gain": -2.8964561167798486
+      }
+    },
+    "training_skips": 5
+  },
+  "external": {
+    "days": 91,
+    "decisions": {
+      "Q(X)": {
+        "filled": 7,
+        "net": 147.0,
+        "ordered": 8
+      },
+      "Q(X)+(Z|Q(X))": {
+        "filled": 713,
+        "net": 14973.0,
+        "ordered": 782
+      },
+      "X": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X+(Z|X)": {
+        "filled": 713,
+        "net": 14973.0,
+        "ordered": 782
+      },
+      "X+Z": {
+        "filled": 713,
+        "net": 14973.0,
+        "ordered": 782
+      }
+    },
+    "n": 1547,
+    "pairs": {
+      "Q(X) vs X": {
+        "changed": 7,
+        "gain": 147.0,
+        "mse_gain": -0.9378997882304247
+      },
+      "Q(X)+(Z|Q(X)) vs Q(X)": {
+        "changed": 706,
+        "gain": 14826.0,
+        "mse_gain": 1010.2681963191908
+      },
+      "Q(X)+(Z|Q(X)) vs X": {
+        "changed": 713,
+        "gain": 14973.0,
+        "mse_gain": 1009.3302965309604
+      },
+      "X+(Z|X) vs X": {
+        "changed": 713,
+        "gain": 14973.0,
+        "mse_gain": 1010.4258918981852
+      },
+      "X+(Z|X) vs X+Z": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": -8.526512829121202e-14
+      },
+      "X+Z vs X": {
+        "changed": 713,
+        "gain": 14973.0,
+        "mse_gain": 1010.4258918981853
+      }
+    },
+    "training_skips": 5
+  },
+  "late": {
+    "days": 91,
+    "decisions": {
+      "Q(X)": {
+        "filled": 7,
+        "net": 147.0,
+        "ordered": 8
+      },
+      "Q(X)+(Z|Q(X))": {
+        "filled": 59,
+        "net": -371.0,
+        "ordered": 67
+      },
+      "X": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X+(Z|X)": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X+Z": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      }
+    },
+    "n": 1547,
+    "pairs": {
+      "Q(X) vs X": {
+        "changed": 7,
+        "gain": 147.0,
+        "mse_gain": -0.9378997882304247
+      },
+      "Q(X)+(Z|Q(X)) vs Q(X)": {
+        "changed": 54,
+        "gain": -518.0,
+        "mse_gain": -7.935870942036445
+      },
+      "Q(X)+(Z|Q(X)) vs X": {
+        "changed": 59,
+        "gain": -371.0,
+        "mse_gain": -8.87377073026687
+      },
+      "X+(Z|X) vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": -1.28631936396323
+      },
+      "X+(Z|X) vs X+Z": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 0.0
+      },
+      "X+Z vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": -1.28631936396323
+      }
+    },
+    "training_skips": 5
+  },
+  "product": {
+    "days": 91,
+    "decisions": {
+      "Q(X)": {
+        "filled": 433,
+        "net": 15509.875,
+        "ordered": 475
+      },
+      "Q(X)+(Z|Q(X))": {
+        "filled": 433,
+        "net": 15509.875,
+        "ordered": 475
+      },
+      "X": {
+        "filled": 50,
+        "net": 254.375,
+        "ordered": 54
+      },
+      "X+(Z|X)": {
+        "filled": 436,
+        "net": 15762.25,
+        "ordered": 479
+      },
+      "X+Z": {
+        "filled": 438,
+        "net": 15762.375,
+        "ordered": 481
+      }
+    },
+    "n": 1547,
+    "pairs": {
+      "Q(X) vs X": {
+        "changed": 427,
+        "gain": 15255.5,
+        "mse_gain": 1531.3773627816424
+      },
+      "Q(X)+(Z|Q(X)) vs Q(X)": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 0.0
+      },
+      "Q(X)+(Z|Q(X)) vs X": {
+        "changed": 427,
+        "gain": 15255.5,
+        "mse_gain": 1531.3773627816424
+      },
+      "X+(Z|X) vs X": {
+        "changed": 434,
+        "gain": 15507.875,
+        "mse_gain": 1553.338951189085
+      },
+      "X+(Z|X) vs X+Z": {
+        "changed": 2,
+        "gain": -0.125,
+        "mse_gain": -0.4796026132735278
+      },
+      "X+Z vs X": {
+        "changed": 434,
+        "gain": 15508.0,
+        "mse_gain": 1553.8185538023586
+      }
+    },
+    "training_skips": 5
+  },
+  "too_small": {
+    "days": 91,
+    "decisions": {
+      "Q(X)": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "Q(X)+(Z|Q(X))": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X+(Z|X)": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      },
+      "X+Z": {
+        "filled": 0,
+        "net": 0.0,
+        "ordered": 0
+      }
+    },
+    "n": 1547,
+    "pairs": {
+      "Q(X) vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": -0.012250119683011818
+      },
+      "Q(X)+(Z|Q(X)) vs Q(X)": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 13.195339707026166
+      },
+      "Q(X)+(Z|Q(X)) vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 13.183089587343154
+      },
+      "X+(Z|X) vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 13.19739940438446
+      },
+      "X+(Z|X) vs X+Z": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 8.881784197001252e-16
+      },
+      "X+Z vs X": {
+        "changed": 0,
+        "gain": 0.0,
+        "mse_gain": 13.19739940438446
+      }
+    },
+    "training_skips": 5
+  }
+}
