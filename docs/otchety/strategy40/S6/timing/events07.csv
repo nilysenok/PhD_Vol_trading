@@ -193,3 +193,6 @@ msk,category,action,id,detail
 2026-12-20T18:18:28+0300,independent,elapsed,S507_R_01,0.684
 2026-12-20T18:18:28+0300,independent,elapsed,S607_PRINT_98,9.561
 2026-12-20T18:18:45+0300,docs,end,S607_print_code,11 tables 168 rows 98 mock tests
+2026-12-20T18:19:16+0300,docs,start,S507_sign_diag,4 signed layouts only
+2026-12-20T18:20:29+0300,independent,elapsed,S507_sign_diag_tests,2.920
+2026-12-20T18:20:30+0300,docs,end,S507_sign_diag,436 mock tests passed
