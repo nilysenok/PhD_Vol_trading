@@ -152,3 +152,25 @@ def test_regular_leader_is_known_before_session_and_before_later_change_of_rank(
     assert c['A'][0]['sell']==440 and c['B'][0]['sell']==224
     p.close[120,0,45]=130.
     assert run()['W'][0]['q']==b['W'][0]['q']
+
+
+def test_available_cash_before_the_shock_and_previous_three_days_only():
+    from .rules344 import choose,amounts,OTHERS
+    p,_=example()
+    j=next(iter(OTHERS))
+    def sale(k):
+        return choose(p,k,120,j,-1,100.,100,0,Scenario())
+    p.volume[120,j]=1.e9
+    p.volume[121:124,j,:]=np.array([.95,1.05,1.10])[:,None]*100000.
+    amounts(p)
+    assert [sale(k) for k in 'ABC']==[224,440,440]
+    p.volume[124:,j]=1.e10
+    p.volume[121:124,OTHERS[j]]=2.e5
+    amounts(p)
+    assert [sale(k) for k in 'ABC']==[224,224,440]
+    p.volume[121:124,j]=2.e4
+    amounts(p)
+    assert sale('A')==440
+    p.present[122,j,1:14]=False
+    amounts(p)
+    assert sale('A')==224

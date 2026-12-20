@@ -213,3 +213,32 @@ def verify343(p,sig):
             flow_check(p,b[k],b['W'],v[k]['ordinary'],cfg)
     p.prove_pairs=prove
     return entry
+
+
+def verify344(p,sig):
+    from series04.verify_path import sectors
+    from functools import lru_cache
+    groups={j:[m for m in g if j!=m] for g in sectors() for j in g}
+    cash=p.low[:,:,1:53]*p.volume[:,:,1:53]
+    daily=np.nansum(cash,axis=2)
+    daily[np.isfinite(cash).sum(axis=2)<40]=np.nan
+    @lru_cache(None)
+    def ratio(i,j):
+        past=daily[i-40:i,j]
+        tail=past[np.isfinite(past)][-20:]
+        if len(tail)!=20:
+            return np.nan
+        return sum(daily[i+1:i+4,j])/3/np.median(tail)
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        r=ratio(i,j)
+        if k=='B':
+            others=[ratio(i,m) for m in groups.get(j,[])]
+            return 440 if r>1 and others and np.median(others)<=1 else 224
+        if k=='C':
+            return 440 if r>=1 and (np.diff(daily[i+1:i+4,j])>0).all() else 224
+        return 440 if r<1 else 224
+    return verify(p,sig,decision,True)
