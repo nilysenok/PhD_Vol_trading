@@ -72,3 +72,39 @@ def verify288(p,sig):
         assert not a['posted'].any() and not a['guard'].any()
     p.proof=proof
     return entry
+
+
+def verify289(p,sig):
+    from .verify_later import neighbors
+    from .verify_day import filtered
+    from series04.verify import reserve
+    groups=neighbors()
+    history=list(clock_rows(p))
+    raw=np.logical_or.reduce([v[3][0] for v in history])
+    free=reserve(p,raw,4)
+    blocked=np.zeros(len(raw),bool)
+    used=np.zeros_like(raw)
+    def generate():
+        for h,z,sc,masks in history:
+            d=masks[0]
+            eligible=free&d
+            free[eligible]=False
+            if (h-7)%6==0:
+                blocked[:]=False
+            a,b,c=[np.zeros_like(d) for _ in range(3)]
+            for i in np.flatnonzero(eligible.any(1)):
+                names=np.flatnonzero(eligible[i])
+                def score(j):
+                    old=[p.low[u,j,h+3]*p.volume[u,j,h+3] for u in range(i-40,i)
+                         if p.present[u,j,h+3] and p.present[u,j,53]]
+                    return median(old[-20:]) if len(old)>=20 else -1.
+                if not blocked[i]:
+                    a[i,min(names,key=lambda j:z[i,j]/sc['A'][i,j])]=True
+                    b[i,max(names,key=score)]=True
+                    blocked[i]=True
+                for j in names:
+                    if not used[i,j]:
+                        c[i,j]=True
+                        used[i,[j,*groups.get(j,[])]]=True
+            yield h,z,sc['A'],(a,b,c,d)
+    return filtered(p,sig,generate())

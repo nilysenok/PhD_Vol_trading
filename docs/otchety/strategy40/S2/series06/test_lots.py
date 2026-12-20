@@ -38,3 +38,15 @@ def test_posted_is_unchanged_under_better_unavailable_or_expensive_open():
                 assert order[-1]==99
             else:
                 assert order is None and row['status'] in ('no_open','guard')
+
+
+def test_late_better_candidate_cannot_replace_the_first_hour_order():
+    from .rules289 import choose
+    t={1:10,2:10,3:13,4:16}
+    z={1:-5.,2:-6.,3:-50.,4:-3.}
+    v={1:5.,2:1.,3:500.,4:np.nan}
+    a,b,c=choose(t,z,{j:1. for j in t},v)
+    assert a=={2,4} and b=={1,4} and 1 in c
+    v[2]=v[1]
+    z[2]=z[1]
+    assert choose(t,z,{j:1. for j in t},v)[:2]==({1,4},{1,4})
