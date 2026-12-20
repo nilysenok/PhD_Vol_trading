@@ -52,3 +52,23 @@ def test360_first_or_discount():
     assert run(p,'B',r['B'],Scenario())[0]['kept']==2**a
     p.close[124,a,1]=np.nan
     assert run(p,'B',r['B'],Scenario())[0]['kept']==2**c
+
+
+def test361_pair_ranks_and_unavailable():
+    from .rules361 import choice,history
+    p,events=example()
+    p.raw=np.full_like(events,100.,float)
+    p.close[124,:3,1]=[98.,97.,95.]
+    p.volume[121:124,0,:]=20000
+    history(p)
+    for k,selected in zip('ABCTU',({1},{0},{0},set(),{0,1})):
+        ready={j:dict(buy=10 if j<2 else 13,q=10) for j in range(3)}
+        assert choice(p,k,124,ready,set(ready),Scenario())==selected
+        assert ready[0]['mate']==1 and ready[1]['pair_id']==1 and 'mate' not in ready[2]
+        p.volume[124:]=5
+        history(p)
+        assert choice(p,k,124,ready,set(ready),Scenario())==selected
+    p.vol8[124,1]=np.nan
+    assert not choice(p,'C',124,ready,set(ready),Scenario())
+    p.close[124,1:,1]=100.
+    assert not choice(p,'A',124,ready,set(ready),Scenario())

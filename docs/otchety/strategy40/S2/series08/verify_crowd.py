@@ -93,3 +93,79 @@ def verify360(p,sig):
             ranks.append((score,j))
         return {min(ranks)[1]} if ranks else set()
     return snapshot(p,sig,choose)
+
+
+def verify361(p,sig):
+    def rank(k,i,j,q):
+        if k=='A':
+            return p.close[i,j,1]/sig[k+'reference'][i-p.first-4,j]
+        h=i-4 if k=='B' else i
+        def value(t):
+            if not p.present[t,j,53]:
+                return np.nan
+            if k=='C':
+                return p.volume[t,j,8]
+            valid=p.present[t,j]
+            return np.sum(p.volume[t,j,valid]*p.low[t,j,valid])
+        history=[value(t) for t in range(h-40,h)]
+        last=[x for x in history if np.isfinite(x)][-20:]
+        if len(last)<20:
+            return np.nan
+        numerator=q if k=='C' else sum(value(t) for t in range(i-3,i))/3
+        return numerator/np.median(last)
+    def choose(p,sig,k,d,pool,active,cfg):
+        i=p.first+d+4
+        ordered=sorted((int(a['buy']),j) for j,a in pool.items() if
+                       sig[k+'reference'][d,j]>p.close[i,j,1])
+        ids=[j for h,j in ordered[:2]] if len(ordered)>1 else []
+        for j in ids:
+            assert pool[j]['pair_id']==d+1 and pool[j]['mate']==sum(ids)-j
+        if k=='T' or not ids:
+            return set()
+        if k=='U':
+            return set(ids)
+        scores=[(rank(k,i,j,int(pool[j]['q'])),j) for j in ids]
+        return {min(scores)[1]} if all(np.isfinite(h) for h,j in scores) else set()
+    entries=snapshot(p,sig,choose)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k,r in b.items():
+            first=r['pair_id']>0
+            assert np.all(r['mate'][~first]==-1) and np.all(r['q'][first]>0)
+            for d in np.unique(r['day'][first]):
+                a=r[r['day']==d]
+                pool={int(x['j']):x for x in a if x['q'] and x['nday']==-1 and k!='X'}
+                choose(p,sig,k,int(d),pool,set(),cfg)
+                assert np.sum(a['pair_id']>0)==2
+            if k not in 'ABC':
+                continue
+            for key in 'TU':
+                y=b[key]
+                values=np.zeros((2,4))
+                for d in np.unique(r['day'][first]):
+                    ids=np.flatnonzero((r['day']==d)&first)
+                    if any(y['mate'][h]!=r['mate'][h] for h in ids):
+                        continue
+                    if all(y['due'][h]==r['due'][h] for h in ids):
+                        continue
+                    weight=min(int(row[h]['debit']) for h in ids for row in (r,y))
+                    cash=0.
+                    indexed=0.
+                    valid=True
+                    for h in ids:
+                        a,z=r[h],y[h]
+                        net=int(a['net'])/int(a['debit'])-int(z['net'])/int(z['debit'])
+                        cash+=weight*net
+                        def move(x):
+                            t,u=divmod(int(x['sell']),54)
+                            return p.market[d+p.first+t,u,0]/p.market[d+p.first,x['buy'],0]
+                        diff=move(z)-move(a)
+                        if np.isfinite(diff):
+                            indexed+=min(a['debit'],z['debit'])*(net+diff)
+                        else:
+                            valid=False
+                    values[int(d>=p.split)]+=[1,cash/100,indexed/100,valid]
+                assert np.allclose(v[k]['pair_'+key.lower()],values,rtol=0,atol=1.e-6)
+    p.prove_pairs=prove
+    return entries
