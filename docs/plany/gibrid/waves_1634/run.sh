@@ -33,30 +33,30 @@ check_screen() {
         11) module soft ;;
         12) module soft_extra 12 ;;
         13) module coherent 13 ;;
-        1|2|3|4|5|6|7|8|9|14|15) module screen "$1" ;;
+        1|2|3|4|5|6|7|8|9|14|15|16|17) module screen "$1" ;;
         *) exit 2 ;;
     esac
 }
 diagnostics() {
-    for experiment in box hull joint scale common regime_limit order refine ordinal extend bind cold
+    for experiment in box hull joint scale common regime_limit order refine ordinal extend bind cold finalbound
     do
         module "$experiment"
     done
 }
 case "${1:-check}" in
-    check) sh "$P/check_research.sh"; module rounds 8 ;;
-    audit) module audit; module rounds 8 ;;
+    check) sh "$P/check_research.sh"; module rounds 10 ;;
+    audit) module audit; module rounds 10 ;;
     rebuild) verified_cache ;;
     replay)
-        case "${2:-}" in 1|2|3|4|5|6|7|8) verified_cache; module run "$2" --replay ;; *) exit 2 ;; esac ;;
-    bounds) verified_cache; check_screen "${2:?1-15}" ;;
+        case "${2:-}" in 1|2|3|4|5|6|7|8|9|10) verified_cache; module run "$2" --replay ;; *) exit 2 ;; esac ;;
+    bounds) verified_cache; check_screen "${2:?1-17}" ;;
     geometry) verified_cache; diagnostics ;;
     full)
         sh "$P/check_research.sh"
-        module rounds 8
+        module rounds 10
         verified_cache
-        for g in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do check_screen "$g"; done
-        for w in 1 2 3 4 5 6 7 8; do module run "$w" --replay; done
+        for g in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17; do check_screen "$g"; done
+        for w in 1 2 3 4 5 6 7 8 9 10; do module run "$w" --replay; done
         diagnostics ;;
-    *) printf '%s\n' 'check | audit | rebuild | replay 1-8 | bounds 1-15 | geometry | full'; exit 2 ;;
+    *) printf '%s\n' 'check | audit | rebuild | replay 1-10 | bounds 1-17 | geometry | full'; exit 2 ;;
 esac
