@@ -43,6 +43,32 @@ def comparison(a,b):
                 equal_net=sum(a[k]==b[k] for k in common))
 
 
+def fills(book, parts, days):
+    """Keep simultaneous duplicate legs. Reconcile both the entry ledger and settlement dates."""
+    require(len(parts)>=2,'missing legs')
+    expected,active = ledger(book,days)
+    total = np.zeros_like(expected)
+    occupied = np.zeros_like(active)
+    orders = Counter()
+    for leg in parts:
+        for field in ('day','j'):
+            require(np.array_equal(leg[field],book[field]),'misaligned legs')
+        cash,mask = ledger(leg,days)
+        total += cash
+        occupied |= mask
+        used = leg['q']>0
+        require((leg['side'][used]==book['side'][used]).all(),'side conflict')
+        for r in leg[used]:
+            require(not r['partial'] and np.isfinite(r['o']) and np.isfinite(r['x'])
+                    and min(r['o'],r['x'])>0 and r['sell']>r['buy'],'leg execution')
+            key = tuple(int(r[k]) for k in ('day','j','side','buy','sell','q'))
+            orders[key+(float(r['o']),float(r['x']))] += 1
+    require(np.array_equal(total,expected) and np.array_equal(occupied,active),'settlement by leg')
+    for field in ('q','debit','credit','gross','fee','net','next_net'):
+        require(np.array_equal(sum(v[field] for v in parts),book[field]),field)
+    return orders
+
+
 def corr(x,y):
     # Signed integer sums keep exact zeros when a series is constant.
     n = len(x)
@@ -64,6 +90,7 @@ def clusters(positions, daily):
 
 def audit(emit, stop=97):
     positions, daily, focus, dates = {}, {}, {}, None
+    executed = {}
     for i,r,journal,source_dir in registry(stop):
         folder,pins = trace(r,journal,source_dir)
         report = json.loads(signed(folder/'summary.json',pins['summary.json']))
@@ -84,6 +111,15 @@ def audit(emit, stop=97):
                 if k in ('84C','90A','97A'):
                     require(report['spec'][tag][3]!='split','single entry')
                     focus[k] = keys(book,True)
+                if report['spec'][tag][3]=='legs':
+                    pin = pins['base_parts.npz']
+                    with np.load(BytesIO(signed(folder/'base_parts.npz',pin))) as raw:
+                        names = sorted(t for t in raw.files if t.startswith(tag))
+                        require(names==[tag+str(i) for i in range(len(names))],'leg labels')
+                        orders = fills(book,[raw[t] for t in names],len(dates))
+                    executed[k] = orders
+                    emit('LEGS',key=k,sha=pin,count=len(names),rows=len(positions[k]),
+                         fills=sum(orders.values()),distinct=len(orders))
         emit('SOURCE',round=i,source=folder.name,sha=pins['base.npz'],calendar=pins['signals.npz'])
     require(len(daily)==3*(stop-57),'variant count')
     groups = clusters(positions,daily)
@@ -98,6 +134,13 @@ def audit(emit, stop=97):
         counts['undefined'] += int(rho is None)
         counts['same_positions'] += int(bool(size) and size==shared)
         counts['same_daily'] += int(bool(size) and np.array_equal(daily[i],daily[j]))
+        if i in executed and j in executed:
+            x,y = executed[i],executed[j]
+            counts['leg_pairs'] += 1
+            counts['same_fills'] += int(bool(x) and x==y)
+            if (size and shared==size) or i[:-1]==j[:-1]:
+                emit('LEG_PAIR',pair=[i,j],same_positions=bool(size and shared==size),
+                     shared=sum((x&y).values()),only=[sum((x-y).values()),sum((y-x).values())])
         if size and shared>=size*.99 and rho is not None and rho>=.99:
             counts['near'] += 1
             emit('NEAR',pair=[i,j],rho=rho,union=size,shared=shared)
