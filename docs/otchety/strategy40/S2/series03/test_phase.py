@@ -197,3 +197,14 @@ def test_prior_location_unchanged_after_drop():
     assert regimes(x)[1][0][51,0] and regimes(x)[1][2][52,0]
     x[51]=np.nan
     assert regimes(x)[0][51,0] and not regimes(x)[0][52,0]
+
+
+def test_night_sequence_after_missing_bar():
+    from series03.rules154 import times
+    x=np.zeros((12,1),bool)
+    x[[5,6,7,9]]=True
+    a,b,c,d=times(x,np.ones_like(x))
+    assert [np.flatnonzero(y).tolist() for y in (a,b,c)]==[[5],[6],[9]]
+    ok=np.ones_like(x)
+    ok[4]=False
+    assert not times(x,ok)[3].any()

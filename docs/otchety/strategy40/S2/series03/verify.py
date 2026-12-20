@@ -337,3 +337,18 @@ def verify153(p,sig):
     d=(x-band.mean()).values
     w=band.std().values
     subset(p,sig,z,s,block(p,fall)&(w>0),[d>w,abs(d)<=w,d<-w])
+
+
+def verify154(p,sig):
+    v=np.log(pd.DataFrame(p.close[:,:,45]).div(p.market[:,45,3],axis=0))
+    h=v.shift().rolling(50)
+    dev=h.std()
+    z=v-h.mean()
+    ok=((dev>0)&v.notna()).rolling(6).sum()==6
+    low=z<-2.5*dev
+    recent=low.shift().rolling(5).sum()
+    repeat=low.shift(fill_value=False)
+    masks=[recent==0,repeat&~low.shift(2,fill_value=False),~repeat&(recent>0),low]
+    for k,f in zip('ABCD',masks):
+        check(p,sig,k,z.values,dev.values,block(p,(low&ok&f).values))
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
