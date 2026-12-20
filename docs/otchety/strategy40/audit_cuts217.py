@@ -1,4 +1,4 @@
-"""Reconcile S2 held positions over the fourth series on the development calendar only."""
+"""Reconcile multi-session S2 books, one complete series on the development calendar."""
 from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
@@ -48,15 +48,40 @@ def cohorts(series):
                        also_vs_control=sorted(superior))
 
 
-def audit(emit,pin):
-    raw = signed(HERE/'reversal217_01.jsonl',pin)
+def scope(stop):
+    require(stop>=217 and (stop-217)%40==0,'complete multi-session series')
+    return stop-39, 3*(stop-57)
+
+
+def purchases(book):
+    """Compare filled orders at the same time and stock independently of their size."""
+    bought = book[book['q']>0]
+    cells = {(int(r['day']),int(r['j']),int(r['buy'])) for r in bought}
+    require(len(cells)==len(bought),'duplicate purchase')
+    return cells
+
+
+def overlap(keys,groups):
+    by_orders = {}
+    for k in keys:
+        by_orders.setdefault(tuple(sorted(groups[k])),[]).append(k)
+    observed = set().union(*(groups[k] for k in keys))
+    common = set.intersection(*(groups[k] for k in keys)) if keys else set()
+    return dict(total=sum(len(groups[k]) for k in keys),distinct=len(observed),shared=len(common),
+                groups=[dict(keys=v,orders=len(k)) for k,v in by_orders.items()])
+
+
+def audit(emit,pin,stop=217):
+    first_round,candidates=scope(stop)
+    raw = signed(HERE/f'reversal{stop}_01.jsonl',pin)
     rows = [json.loads(r) for r in raw.splitlines()]
-    require(rows[0]['last']==217 and rows[-1]['event']=='PASS' and rows[-1]['tests']==483,'receipt')
+    require(rows[0]['last']==stop and rows[-1]['event']=='PASS' and
+            rows[-1]['tests']==candidates+3,'receipt')
     earlier = {r['key']:r['results'] for r in rows if r['event']=='CHECKED'}
-    require(len(earlier)==480,'earlier candidates')
-    outcomes = {}
-    for n,r,journal,source in registry(217):
-        if n<178:
+    require(len(earlier)==candidates,'earlier candidates')
+    outcomes,groups = {},{}
+    for n,r,journal,source in registry(stop):
+        if n<first_round:
             continue
         folder,pins = trace(r,journal,source)
         emit('SOURCE',n=n,id=folder.name,pins=pins)
@@ -73,7 +98,10 @@ def audit(emit,pin):
                 for key,peer,offset in report['pairs']:
                     label = str(n)+key
                     stats = report['scenarios'][mode]['arms']
-                    own,mask = ledger(b[key],len(dates))
+                    book = b[key]
+                    own,mask = ledger(book,len(dates))
+                    if mode=='base':
+                        groups[label]=purchases(book)
                     control,_ = ledger(b[peer],len(dates))
                     for money,tag in ((own,key),(control,peer)):
                         require(round(stats[tag]['net']*100)==money.sum(),'published cash')
@@ -90,22 +118,26 @@ def audit(emit,pin):
                     emit('DETAIL',key=label,mode=mode,**record)
     require(len(outcomes)==120 and all(set(v)==set(CASES) for v in outcomes.values()),'coverage')
     for record in cohorts(outcomes):
-        emit('COHORT',**record)
+        emit('COHORT',**record,purchases=overlap(record['passed'],groups),
+             superior_purchases=overlap(record['also_vs_control'],groups))
 
 
 if __name__=='__main__':
     target,pin = sys.argv[1:]
-    require(re.fullmatch(r'cuts217_\d\d.jsonl',target) and re.fullmatch('[a-f0-9]{64}',pin),'scope')
+    match=re.fullmatch(r'cuts([1-9]\d+)_\d\d.jsonl',target)
+    require(match and re.fullmatch('[a-f0-9]{64}',pin),'scope')
+    stop=int(match[1])
+    start,_=scope(stop)
     with (HERE/target).open('x') as out:
         def log(event,**fields):
             record = dict(event=event,calls=0,utc=datetime.now(timezone.utc).isoformat(),**fields)
             print(json.dumps(record,sort_keys=True,allow_nan=False),file=out,flush=True)
             os.fsync(out.fileno())
-        log('START',prior=pin,rounds=[178,217],cases=CASES,
+        log('START',prior=pin,rounds=[start,stop],cases=CASES,
             code={p:sha256((HERE/p).read_bytes()).hexdigest() for p in
                   (Path(__file__).name,'audit_cuts189.py','audit_reversal.py')})
         try:
-            audit(log,pin)
+            audit(log,pin,stop)
             log('PASS',comparisons=600)
         except BaseException as e:
             log('ERROR',description=str(e)[:200])
