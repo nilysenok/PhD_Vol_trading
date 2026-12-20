@@ -1,0 +1,2 @@
+{"calls": 0, "code": "517605b1432a9d271020f0595580c517118f44f3faf16bc5a73ba6208596ae43", "event": "START", "free": 284142583808, "generator": "061ca8679894134b507fa4b8633977437dfcb46ae1b15cf91442d071af670f16", "probe": "799cb88f05f75349f302a3f949c5bc426e8eeacf045111696a70200f880d6ceb", "safety": 294912, "service": 16777216, "utc": "2026-12-20T02:42:01.926023+00:00"}
+{"calls": 0, "event": "ERROR", "reason": "ValueError(\"schema REF118/source_native [(['minute', 'int64', True], ['minute', 'int32', True])]\")", "utc": "2026-12-20T02:42:06.066778+00:00"}
