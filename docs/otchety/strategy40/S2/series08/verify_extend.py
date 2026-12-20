@@ -193,7 +193,7 @@ def verify356(p,sig):
         return 224
     p.snapshot,p.expected=snapshot,expected
     def prove(b,v,cfg):
-        prior(dict(b,X=b['R']),v,cfg)
+        prior({k:b['R' if k=='X' else k] for k in 'ABCTUX'},v,cfg)
         for k in 'ABCTUR':
             stats={label:np.zeros((2,2),np.int64) for label in ('active','future','free','sold','other')}
             for r in b[k]:
