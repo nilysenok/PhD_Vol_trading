@@ -139,3 +139,48 @@ def verify320(p,sig):
         verify_sector(p,b,v)
     p.prove_pairs=prove
     return entry
+
+
+def verify321(p,sig):
+    from series04.verify import reserve
+    from series04.verify_path import sectors as ids
+    from check_signals import robust
+    from series02.verify import old_median
+    z=np.log(p.close[:,:,50]/p.open[:,:,49])
+    z[~np.isfinite(p.close[:,:,49])]=np.nan
+    valid=np.isfinite(z).all(1)&(robust(z)>0).all(1)
+    events=pressure(p,49,51)&valid[:,None]
+    names=[sorted(g) for g in ids()]
+    offers=reserve(p,events,4)
+    allowed={k:np.zeros_like(offers) for k in 'ABC'}
+    for d in np.flatnonzero(offers.any(1)):
+        js=np.flatnonzero(offers[d])
+        prev=[events[t].sum() for t in range(d-120,d) if valid[t]]
+        if len(prev)>=60:
+            allowed['A'][d,js[:1] if events[d].sum()>median(prev[-60:]) else js]=True
+        for g in names:
+            choices=sorted(set(js)&set(g))
+            if not choices or sum(z[d,g])>=0:
+                continue
+            other=[h for h in names if h!=g]
+            if not all(np.isfinite(p.close[d,j,46:49]).all() for h in other for j in h):
+                continue
+            pre=lambda j:np.log(p.close[d,j,48]/p.open[d,j,46])
+            if sum(np.mean([pre(j) for j in h]) for h in other)<0<sum(np.mean(z[d,h]) for h in other):
+                allowed['B'][d,choices[0]]=True
+        if events[d].sum()==1 and sum(z[d]>0)>8:
+            allowed['C'][d,js]=True
+    entry=verify(p,sig,events,allowed)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCU':
+            seen={}
+            for r in b[k]:
+                if r['q']:
+                    seen.setdefault(r['day'],[]).append(int(r['net']))
+            sets=[x for x in seen.values() if len(x)>1]
+            assert v[k]['several']==len(sets) and v[k]['many']==sum(map(len,sets))
+            assert v[k]['together']==sum(map(sum,sets))/100
+    p.prove_pairs=prove
+    return entry

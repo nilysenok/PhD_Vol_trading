@@ -48,3 +48,25 @@ def test_sector_uses_only_other_names_and_actual_slot(monkeypatch):
     assert rule.sector(p,a)[0][0]==0 and rule.calendar(p)[120,j]
     p.close[120,other,20]=np.nan
     assert not rule.calendar(p)[120,j]
+
+
+def test_recent_ordinary_count_and_binding_first_order():
+    from .rules321 import counts,select
+    from .evening import create
+    from .at_open import mixed
+    from dataclasses import replace
+    p,x=example()
+    y=np.tile(np.arange(len(x))[:,None]%7*.001,(1,17))
+    y[120,:2]=-1.
+    raw,n,m=counts(y,np.isfinite(y))
+    assert n[120]==2 and m[120]==0
+    y[120,2:]=-1.
+    raw,n,m=counts(y,np.isfinite(y))
+    assert n[120]==17 and m[120]==0
+    a=select(p,raw,n,m,y)
+    assert np.flatnonzero(a['A'][120]).tolist()==[0]
+    rules=create(p,dict(A=raw,U=raw),51)
+    rules['A']=replace(rules['A'],accept=a['A'])
+    p.open[120,0,51]=102.
+    b=mixed(p,rules,Scenario(),[('A','U')])
+    assert b['A'][0]['status']=='guard' and b['A'][1]['status']=='filter' and b['U'][1]['q']>0
