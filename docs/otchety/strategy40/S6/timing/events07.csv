@@ -185,3 +185,6 @@ msk,category,action,id,detail
 2026-12-20T18:16:20+0300,independent,elapsed,S507_R_mock_component_import,1.766
 2026-12-20T18:16:29+0300,independent,elapsed,S507_R_387,2.776
 2026-12-20T18:16:29+0300,docs,end,S507_R_mock,387 checks passed all fictitious
+2026-12-20T18:17:10+0300,docs,start,S507_R_trade_order,book follows all rows of a book
+2026-12-20T18:17:19+0300,independent,elapsed,S507_R_389,2.763
+2026-12-20T18:17:19+0300,docs,end,S507_R_trade_order,389 checks passed

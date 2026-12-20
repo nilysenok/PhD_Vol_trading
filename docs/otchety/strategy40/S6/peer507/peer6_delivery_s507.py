@@ -75,7 +75,12 @@ def trades(blob,spec,layouts):
     check(len(keys)==len(set(keys)) and set(keys)<=set(layouts["positive"]["trades"]),"trade columns")
     data=rows(raw,keys)
     check(len(data)==natural(spec["rows"]),"row signature")
-    order=dict.fromkeys(k for r in data for k in names(r))
+    # Each book appends its identifier after taking the union of its observed columns.
+    books={}
+    for row in data:
+        book=books.setdefault(row["book"],{})
+        book.update(dict.fromkeys(k for k in names(row) if k!="book"))
+    order=dict.fromkeys(k for book in books.values() for k in (*book,"book"))
     check(list(order)==keys,"first appearance")
     return data
 

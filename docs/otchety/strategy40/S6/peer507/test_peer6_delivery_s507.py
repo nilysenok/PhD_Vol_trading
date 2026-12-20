@@ -1,5 +1,4 @@
 """Only in-memory payloads. The fixed release is never opened in tests."""
-import json
 import pytest
 import peer6_delivery_s507 as d
 from codec_s507 import compress
@@ -19,7 +18,13 @@ def record(n,extra=False):
 
 def source(items,rename=None):
     if rename is None:
-        rename=list(dict.fromkeys(k for r in items for k in r))
+        rename=[]
+        for name in dict.fromkeys(r["book"] for r in items):
+            for r in items:
+                if r["book"]==name:
+                    rename.extend(k for k in r if k not in rename and k!="book")
+            if "book" not in rename:
+                rename.append("book")
     header=d.packed(dict(columns=rename,rows=len(items)))
     body=d.packed([[r.get(k) for k in rename] for r in items])
     raw=header+body
@@ -109,3 +114,21 @@ def test_digest(monkeypatch,option):
         last["files"]["support"][option]=0
     with pytest.raises((TypeError,ValueError)):
         d.metadata(first,last)
+
+
+def test_late_columns_in_one_book():
+    rows=[record(1),record(2,True)]
+    result=d.trades(*source(rows))
+    assert list(result[0])[-1]=="book" and result[0]["first_p95"] is None
+    premature=list(dict.fromkeys(k for r in rows for k in r))
+    with pytest.raises(ValueError,match="first appearance"):
+        d.trades(*source(rows,premature))
+
+
+def test_late_columns_in_second_book():
+    items=[record(1),dict(record(2,True),book="A")]
+    result=d.trades(*source(items))
+    cols=list(result[0])
+    assert cols.index("book")<cols.index("first_p95")
+    with pytest.raises(ValueError,match="first appearance"):
+        d.trades(*source(items,[k for k in cols if k!="book"]+["book"]))
