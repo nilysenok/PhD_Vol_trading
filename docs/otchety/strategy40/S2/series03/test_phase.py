@@ -356,3 +356,13 @@ def test_reuse_strictly_after_sale():
     assert b['C']['debit'][1]<b['D']['debit'][1]
     p.present[121,0,1]=False
     assert trade(p,r,Scenario())[0]['C']['q'][1]==0
+
+
+def test_five_session_episode_is_causal():
+    from series03.rules167 import masks
+    n=np.zeros((14,2),bool)
+    n[:,0]=True
+    r=masks(n,np.ones_like(n),-np.arange(28.).reshape(n.shape))
+    for k,t in zip('ABCD',[[1,6],[3,8],[1,6],[0,5]]):
+        assert np.flatnonzero(r[k].any(1)).tolist()==t
+        assert r[k][:,int(k=='A')].sum()==2

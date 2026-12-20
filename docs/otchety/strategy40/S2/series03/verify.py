@@ -71,7 +71,7 @@ def validate(name,n):
             for r in overnight:
                 buy=booked.get((r['day']+1,r['j']))
                 if buy is not None:
-                    assert n==166 and k=='C' and 1==r['sell']-54<buy
+                    assert n in (166,167) and k=='C' and 1==r['sell']-54<buy
         if n==138:
             for a,d in zip('ABC','DTU'):
                 assert r['spec'][a]==[46,49,'hold','past'] and r['spec'][d]==[46,49,'target','past']

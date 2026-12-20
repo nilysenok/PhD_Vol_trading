@@ -193,3 +193,47 @@ def legs166(p,sig,key,b,cfg,funds,legs,oracle):
         for f in ('buy','sell','o','x','q'):
             assert np.array_equal(b[f][m],row[f][m])
     return audit_sum(p,b,cfg,legs,answers)
+
+
+def verify167(p,sig):
+    z,s,n=up(p)
+    _,_,fall=next(impulses(p))
+    v={k:np.zeros_like(n) for k in 'ABCD'}
+    i=p.first
+    while i+4<len(n):
+        if not n[i].any():
+            i+=1
+            continue
+        v['D'][i]=n[i]
+        v['C'][i+1]=n[i]
+        v['A'][i+1]=fall[i+1]&~n[i]
+        v['B'][i+3]=n[i]&(p.close[i+3,:,45]<p.close[i,:,45])
+        i+=5
+    for k in v:
+        check(p,sig,k,z,s,v['A']|v['B']|v['C']|v['D'],v[k])
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)
+
+
+def legs167(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    spec=(46,49,'morning','past')
+    answers=[oracle(p,sig,'D',legs[0],cfg,funds,spec)]
+    if key!='D':
+        h=dict(sig)
+        eligible=np.zeros_like(sig[key+'signal'])
+        for t in legs[0]:
+            if t['q']>0:
+                d,j=t['day'],t['j']
+                if key=='A':
+                    eligible[d+1]=True
+                elif key=='B':
+                    eligible[d+3,j]=True
+                elif t['sell']==55 and min(t['net'],t['next_net'])>0:
+                    eligible[d+1,j]=True
+        h[key+'accept']=sig[key+'accept']&eligible
+        answers.append(oracle(p,h,key,legs[1],cfg,funds,spec))
+    for row in legs:
+        m=row['q']>0
+        for f in ('buy','sell','o','x','q'):
+            assert np.array_equal(b[f][m],row[f][m])
+    return audit_sum(p,b,cfg,legs,answers)
