@@ -147,3 +147,13 @@ def test_calendar_window():
     days=pd.date_range('2015-03-01',periods=388)
     rows=pd.DataFrame([dict(ticker=NAMES[0],record_date=days[0],dps_rub=1.)])
     assert np.flatnonzero(estimate(days,rows)[:,0]).tolist()==list(range(344,387))
+
+
+def test_auction_lock():
+    from series02.rules111 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(111).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    assert rules(p)['A'].signal[120,0]
+    p.close[119,0,10:17]=np.nan
+    assert not rules(p)['A'].signal[120,0]

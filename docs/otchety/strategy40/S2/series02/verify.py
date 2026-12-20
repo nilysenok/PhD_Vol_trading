@@ -273,3 +273,22 @@ def verify110(p,sig):
     for k in 'ABCD':
         for attr in ('signal','accept'):
             assert np.array_equal(p.hold[p.first:],sig[k+attr])
+
+
+def verify111(p,sig):
+    cs=p.close[:,:,1:52]
+    n=np.isfinite(cs).sum(2)
+    mean=np.nansum(cs,axis=2)/n.clip(min=1)
+    mean[n<45]=np.nan
+    inputs=dict(A=p.close[:,:,51],B=mean,D=p.close[:,:,53])
+    ok=np.isfinite(p.close[:,:,45])
+    targets={}
+    for key,v in inputs.items():
+        x=np.log(p.close[1:,:,0]/v[:-1])
+        s=robust(x)
+        ok[:-1]&=np.isfinite(x)&(s>0)
+        targets[key]=x < -2*s
+    targets['C']=targets['A']&(inputs['A'][:-1]>=p.close[:-1,:,45])
+    for key,v in targets.items():
+        for attr in ('signal','accept'):
+            assert np.array_equal((v&ok[:-1])[p.first-1:],sig[key+attr])
