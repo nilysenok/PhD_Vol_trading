@@ -1,0 +1,57 @@
+{
+  "N": 20572,
+  "current": {
+    "S5": 9463,
+    "S6": 11109
+  },
+  "event": "PASS",
+  "previous": "ee5620565b495029fc4e39d7521cdfdd1965ae73266e29c9611f04dd8d00cb62",
+  "publications": [
+    {
+      "charged": 349261824,
+      "files": 275,
+      "grant": "f6906c252771c9a44e4571d1015fcf24046abb6680025a793a4effe838ec5947",
+      "ids": [
+        "9389f115dbf34b92ae4fb42259643e7c",
+        "b3eec2f6341f4f1eb3b41e780b15d883",
+        "ee91d36e72ac401da64283c0ef8a1fa6",
+        "058d001cbc1248eaa488470e521b146b",
+        "921ae16c612c46f999ba5f514d2b8ee9",
+        "e4b752c77b064f26bc89a1ef8d37c14a",
+        "42254b2a7eca471d8c337ad3912c1bb8",
+        "4998a63048014c368520a195bb10b46e",
+        "4c72b44ed79242baab9547e5b73b6ecc"
+      ],
+      "lifecycle": "dab0f147828f0535bb017b2e8bcd4176a5eef097118fc3ef19bf7017b4c857fb",
+      "proof": "4958a9585e084e1c890b39834ab813c38f0582766e65a2e159042b82b4653b83",
+      "receipt": "4e3863750a5fbcefe073150d8882c70a12c64d66525bc4ab88aba6e2fc23bcd9",
+      "registry": "886e655e654562e49c21f4683276cb2074500d58293f7babb563e01d6a5bdb8e",
+      "role": "author",
+      "run": "d7affa742c6346ac88252c9a1d18c28b",
+      "strategy": "S6"
+    },
+    {
+      "charged": 369733632,
+      "files": 275,
+      "grant": "ac5fba3b871298ead5707d3ef5bf6e355fd3f02fe59d17ef92ba5587f7c959e7",
+      "ids": [
+        "e4111f9446d44871897f2b24913fc59f",
+        "9690d13f3ab04c4796be1cf8a945050f",
+        "7558fc6e9f5244dfb02c4ff61f379e50",
+        "07357f3329fe435a9eef21cb2789840f",
+        "d74a32b4d9ca44eab14a51132349ac57",
+        "8d5d941c30014446868535c3f907091c",
+        "a13cecd575da438d9b508e60e11b230b",
+        "44c1fe605e324269bb5093dc39e51808",
+        "2acf1bc2ad7240fb86e20bd6f1a6bd5b"
+      ],
+      "lifecycle": "2d40cf2ccffc45ea696077917a1e6a0439908c0534d346d6d6c84316c5cad73b",
+      "proof": "4958a9585e084e1c890b39834ab813c38f0582766e65a2e159042b82b4653b83",
+      "receipt": "03658be97d3900395a97c6500b09be4d14659783756dbe046d4fdcfb668ec4ad",
+      "registry": "655fa13ca8ce0bd48dc9c8a25c035280341c08f0b06fdca4710e4a4c20f956a3",
+      "role": "independent",
+      "run": "38e3d1a08bf5417a83973adf92780920",
+      "strategy": "S6"
+    }
+  ]
+}
