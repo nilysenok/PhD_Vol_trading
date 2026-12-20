@@ -1,0 +1,16 @@
+{
+  "attempt": "01",
+  "author_run_sha256": "e1ea96ddd980644babe1f6c8a13ecfea150d162b06988845c57a0b39fc0c38c5",
+  "calls": 20,
+  "counters": [
+    9519,
+    11133
+  ],
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "out": "data/run/strategy40/S5/S502_independent_01",
+  "proof_sha256": "d07ad632c4373a70be81eed3310da54023babb6893296e9e4eeacea3dcd8fa6e",
+  "queue_sha256": "999cf216e8ba7a9dc39d328e035047759cfdcb46edcf26acfa79fb1647699b06",
+  "role": "independent",
+  "round": "S502"
+}
