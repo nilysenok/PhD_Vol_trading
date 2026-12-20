@@ -366,3 +366,22 @@ def test_five_session_episode_is_causal():
     for k,t in zip('ABCD',[[1,6],[3,8],[1,6],[0,5]]):
         assert np.flatnonzero(r[k].any(1)).tolist()==t
         assert r[k][:,int(k=='A')].sum()==2
+
+
+def test_loss_sequence_depends_only_on_realized_own_cash():
+    from book import FIELDS
+    from series03.rules168 import apply
+    p=example()
+    p.first=0
+    x=np.zeros(4,dtype=FIELDS)
+    x['day']=[0,2,4,6]
+    x['net']=[-8,20,10,5]
+    x['o']=120
+    x['q']=2
+    x['sell']=62
+    y=x.copy()
+    y['q']=1
+    y['net']=[-4,6,3,2]
+    p.close[4,0,45]=120
+    for k,v in zip('ABC',[[2,0,2,2],[2,1,1,2],[2,0,2,2]]):
+        assert apply(p,k,x,y,np.zeros_like(x))['q'].tolist()==v

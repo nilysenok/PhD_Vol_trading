@@ -237,3 +237,42 @@ def legs167(p,sig,key,b,cfg,funds,legs,oracle):
         for f in ('buy','sell','o','x','q'):
             assert np.array_equal(b[f][m],row[f][m])
     return audit_sum(p,b,cfg,legs,answers)
+
+
+def verify168(p,sig):
+    z,s,e=up(p)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+        for i,j in zip(*np.where(e)):
+            assert sig[k+'anchor'][i-p.first,j]==(8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2)
+
+
+def legs168(p,sig,key,b,cfg,funds,legs,oracle):
+    from series02.legs import audit_sum
+    h=dict(sig)
+    accept=sig[key+'signal'].copy()
+    weights=np.ones_like(accept,float)
+    for j in range(accept.shape[1]):
+        price=None
+        skip=False
+        value=peak=0
+        cursor=p.first
+        for row in b[b['j']==j]:
+            d=row['day']
+            if price and any(x>=price for x in p.close[cursor:p.first+d+1,j,45]):
+                price=None
+            if key=='A' and price or key=='C' and skip:
+                accept[d,j]=False
+            if key=='B' and value<peak:
+                weights[d,j]=.5
+            value+=int(row['net'])
+            peak=max(value,peak)
+            skip=row['net']<0 and row['sell']>=62
+            if row['net']<0:
+                price=row['o']
+            cursor=p.first+d+1
+    h[key+'accept']=accept
+    h[key+'weight']=weights
+    v=oracle(p,h,key,legs[0],cfg,funds,(46,49,'morning','past'))
+    return audit_sum(p,b,cfg,legs,[v])
