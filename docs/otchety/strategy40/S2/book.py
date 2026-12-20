@@ -149,7 +149,9 @@ def execute(p, rule, cfg, ceiling=None, external=False):
     med = cap(p, buy, cfg.upper)
     if rule.exit in ('scatter','hybrid'):
         med=np.where(rule.anchor==1,cap(p,buy+1,cfg.upper),med)
-    if rule.budget=='fixed':
+    if rule.budget=='common_two':
+        med=np.minimum(cap(p,46+cfg.delay,cfg.upper),cap(p,47+cfg.delay,cfg.upper))
+    elif rule.budget=='fixed':
         med=np.minimum(med,10000000/cfg.participation)
     elif rule.budget == 'pool':
         med=np.broadcast_to(np.min(np.where(rule.signal,med,np.inf),axis=1,keepdims=True),med.shape)

@@ -104,6 +104,8 @@ def verify_signals_58(p, signals):
 def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
     k = b['buy'] if isinstance(b,np.void) else b
     v = p.high if cfg.upper else p.low
+    if budget=='common_two':
+        return min(recalc_limit(p,i,j,h+cfg.delay,cfg,fund,'past',weight) for h in (46,47))
     if budget=='pool':
         return min(recalc_limit(p,i,m,b,cfg,fund,'past',weight)
                    for m in np.flatnonzero(p.pool[i-p.first]))

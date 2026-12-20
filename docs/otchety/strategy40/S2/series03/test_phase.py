@@ -436,3 +436,13 @@ def test_pressure_requires_both_past_sides():
     assert constrained(a,b)[21,0]==1
     b[5]=np.nan
     assert constrained(a,b)[21,0]==.5
+
+
+def test_two_slots_respect_lower_turnover():
+    from dataclasses import replace
+    p=example()
+    p.volume[:120,:,47]=1000
+    r=replace(rules138.rules(p)['A'],budget='common_two',weight=.5)
+    x=execute(p,r,Scenario())
+    y=execute(p,replace(r,entry=47),Scenario())
+    assert x['limit'][0]==y['limit'][0]==500000
