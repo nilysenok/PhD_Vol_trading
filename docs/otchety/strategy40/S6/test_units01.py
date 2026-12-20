@@ -268,3 +268,21 @@ def test_numeric_weights_preserve_fractional_part():
     corrected.loc[300:,"volume"] = np.floor(corrected.volume.loc[300:])
     with pytest.raises(ValueError):
         u.check_bars("IRAO",raw,corrected)
+
+
+@pytest.mark.parametrize("weight,accepted",[(math.nextafter(300.,0.),False),
+                                            (300.,True),(math.nextafter(300.,math.inf),True)])
+def test_threshold_adjacent_binary64(weight,accepted):
+    frame,_ = generated()
+    frame["volume"] = frame.volume.astype(float)
+    frame.loc[frame.volume.eq(300.),"volume"] = weight
+    ctx = c110_source.prepare(frame,"IRAO")
+    peer = c110_independent_source.prepare(frame,"IRAO")
+    key = "C118:S6-1"
+    a = c118_sides.evaluate({"IRAO":ctx},key,0,None)
+    b = c118_independent_source.evening({"IRAO":peer},
+        c118_independent_source.crossings({"IRAO":peer},"S6",0),key,0)
+    assert bool(a["crossings"].volume_ok.iat[0]) is accepted
+    assert len(a["events"]) == int(accepted)
+    for k in ("crossings","evening","events"):
+        pd.testing.assert_frame_equal(a[k],b[k],check_exact=True)
