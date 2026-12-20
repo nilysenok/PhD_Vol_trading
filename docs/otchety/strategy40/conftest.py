@@ -27,6 +27,12 @@ def isolate_rules(folder, patch):
 def s3_paths(module, patch):
     """Keep the CLI's imports available to later tests without leaking them to S2."""
     project = HERE / 'S3'
+    # S5 imports a namespace package named conditional. The diagnostics CLI
+    # uses the same bare name for a single file. Scope its alias to that test.
+    if project / 'series07' in module.parents or HERE / 'science' / 'sources' in module.parents:
+        patch.syspath_prepend(str(HERE))
+        from science.sources import conditional
+        patch.setitem(sys.modules, 'conditional', conditional)
     if project / 'series07' in module.parents:
         for n in range(2, 8):
             patch.syspath_prepend(str(project / f'series{n:02}'))
