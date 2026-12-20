@@ -41,6 +41,23 @@ def source(path,revision,pin):
     return raw
 
 
+def deletions(t):
+    grid={(r["p"],int(r["year"]),r["t"]):float(r["net"]) for r in t["ticker_year"]}
+    names={k[2] for k in grid}
+    require(len(names)==17 and len(grid)==len(t["ticker_year"])==19*7*17,"grid")
+    out={}
+    for path in ("E_A","E_B","E_C"):
+        series={(y,s):(grid[path,y,s]-grid["REF",y,s])/17 for y in range(2015,2022) for s in names}
+        annual=[fsum(v for (y,s),v in series.items() if y==year) for year in range(2015,2022)]
+        for half in ("R1","R2","R"):
+            a={k:v for k,v in series.items() if half=="R" or (k[0]<2019)==(half=="R1")}
+            orig=fsum(a.values())
+            omit_one=orig-min(a.values())
+            omit_two=max(fsum(v for (y,t),v in a.items() if y!=year and s!=t) for year,s in a)
+            out[path+"_"+half]=dict(total=orig,annual=annual,one=omit_one,two=omit_two)
+    return out
+
+
 def local(t):
     audit(t)
     info={}
@@ -52,12 +69,13 @@ def local(t):
                dd=float(r["prosadka_pct"]),days=float(r["dolya_pribylnyh_dnej_pct"]),
                exposure=float(r["ekspoziciya_pct"]),k=float(one(t["S"],i=i,p=5)["k"])/17)
         v.update({k:float(c[j])/17 for j,k in zip(("net","fee","xs","rf"),("net","fee","x","funding"))})
-        require(abs(v["fee"]-.001*v["trades"]/17)<1e-12,"fee")
+        v["sells"]=int(float(d["sell"]))
+        require(abs(v["fee"]-.0005*(v["trades"]+v["sells"])/17)<1e-12,"fee")
         if name.startswith("E_"):
             counts,amounts=evening(t,name)
             v.update(common=list(map(int,counts)),effects=[float(x)/17 for x in amounts])
         info[name]=v
-    return dict(portfolios=info,contrasts=t["pairs"],
+    return dict(portfolios=info,contrasts=t["pairs"],deletions=deletions(t),
                 early=[x for x in t["direct"] if x["test"]=="early" and x["exclusion"]=="all"],
                 support=[x for x in t["matched"] if x["exclusion"]=="all"])
 
