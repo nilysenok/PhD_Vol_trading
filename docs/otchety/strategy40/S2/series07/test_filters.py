@@ -70,3 +70,27 @@ def test_recent_ordinary_count_and_binding_first_order():
     p.open[120,0,51]=102.
     b=mixed(p,rules,Scenario(),[('A','U')])
     assert b['A'][0]['status']=='guard' and b['A'][1]['status']=='filter' and b['U'][1]['q']>0
+
+
+def test_discount_is_measured_after_costs_and_stable_ties(monkeypatch):
+    from . import rules322 as model
+    from .evening import create
+    from .at_open import mixed
+    p,x=example()
+    p.split=1
+    monkeypatch.setattr(model,'fall',lambda *args:x)
+    p.close[120,0,50]=99.99
+    p.close[120,0,6]=102.
+    for price in (99.,100.):
+        p.open[120,0,51]=price
+        u,a=model.levels(p)
+        assert u[120,0] and a['A'][120,0] and a['C'][120,0] and not a['B'][120,0]
+        assert model_value(p,'A')==model_value(p,'C')==100.
+        rows=create(p,dict(A=x),51)
+        b=mixed(p,rows,Scenario(),[('A',)])
+        r=model.differences(p,'A',b['A'],Scenario())
+        assert r['vanished'][0]==int(price==100.)
+
+
+def model_value(p,k):
+    return p.pricing[k,120,0]

@@ -184,3 +184,54 @@ def verify321(p,sig):
             assert v[k]['together']==sum(map(sum,sets))/100
     p.prove_pairs=prove
     return entry
+
+
+def verify322(p,sig):
+    from functools import lru_cache
+    from fractions import Fraction
+    from audit import amount,integer
+    mask=pressure(p,49,51)
+    raw=np.zeros_like(mask)
+    allowed={k:raw.copy() for k in 'ABC'}
+    refs={}
+    exact=lambda x:Fraction(str(x))
+    @lru_cache(None)
+    def prices(d,j):
+        if not np.isfinite(p.close[d,j,1:49]).all():
+            return []
+        def turnover(h):
+            return sum(p.low[d,j,t]*p.volume[d,j,t] for t in range(h-2,h+1))
+        hours=sorted(range(3,49,3),key=lambda h:(-turnover(h),h))
+        return [exact(p.close[d,j,h]) for h in hours[:4]]
+    for i,j in zip(*np.where(mask)):
+        if i<p.first or not p.close[i,j,50]<p.close[i-1,j,50]:
+            continue
+        chosen=prices(i,j)
+        if not chosen:
+            continue
+        past=[prices(d,j)[0] for d in range(i-40,i) if prices(d,j)]
+        if len(past)<20:
+            continue
+        raw[i,j]=True
+        newest=exact(p.close[i,j,50])
+        for k,y in zip('ABC',(chosen[0],sum(chosen)/4,median(past[-20:]))):
+            refs[k,i,j]=y
+            allowed[k][i,j]=newest<y and (k!='B' or y<=exact(p.close[i,j,48]))
+    entry=verify(p,sig,raw,allowed)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            left=[0,0]
+            lost=[0,0]
+            for a in b[k]:
+                if a['q']:
+                    actual=amount(a['o'],a['q'],cfg.bp)
+                    ref=refs[k,p.first+a['day'],a['j']]*int(a['q'])
+                    diff=integer(ref)-integer(actual)-integer(actual/2000)
+                    t=int(a['day']>=p.split)
+                    left[t]+=diff
+                    lost[t]+=int(diff<=0)
+            assert lost==v[k]['vanished'] and [x/100 for x in left]==v[k]['discount']
+    p.prove_pairs=prove
+    return entry
