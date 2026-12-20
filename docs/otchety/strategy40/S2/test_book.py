@@ -273,3 +273,17 @@ def test_past_beta():
     assert a['A'][60,0]==30.5
     x[61]=10000
     assert scores(x,m)['C'][60,0]==57
+
+
+def test_market_path():
+    import rules71
+    p=fixture()
+    p.market=np.full((122,54,4),100.)
+    p.market[:120,3,3]=p.close[:120,0,1]
+    p.market[120,1,3]=99
+    assert rules71.rules(p)['B'].accept[120,0]
+    p.market[120,3,3]=99
+    assert rules71.rules(p)['A'].accept[120,0]
+    assert not rules71.rules(p)['B'].accept[120,0]
+    p.market[120,3,3]=98
+    assert not rules71.rules(p)['A'].accept[120,0]

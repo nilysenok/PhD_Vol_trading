@@ -419,3 +419,23 @@ def verify70(p,sig):
             for k,sub in zip('ABCD',(np.dot(v,w)/denom*m[i],sorted(w)[rank],median(x[match,j]),m[i])):
                 scores[k][i,j]=x[i,j]-sub
     residuals(p,sig,scores,x<0)
+
+
+def verify71(p,sig):
+    ref=np.roll(p.close[:,:,53],1,axis=0)
+    ref[0]=np.nan
+    x=np.log(p.close[:,:,1]/ref)
+    s=robust(x)
+    first=p.market[:,1,3]/p.market[:,1,0]
+    later=p.market[:,3,3]/p.market[:,1,3]
+    later[~np.isfinite(p.market[:,1:4]).all((1,2))]=np.nan
+    t=robust(np.log(later[:,None]))[:,0]
+    end=p.close[:,:,3]
+    d=(s>0)&(x < -2*s)&np.isfinite(p.close[:,:,1:4]).all(2)&(end<np.sqrt(p.close[:,:,1]*ref))
+    d &= ((t>0)&np.isfinite(later))[:,None]
+    a=d&(later[:,None]>=1)
+    b=a&((first<1)&(later*later*first>=1))[:,None]
+    c=d&(abs(np.log(later))<=t/2)[:,None]&(np.log(end/ref)-np.log(later)[:,None]<x/2)
+    for k,events in zip('ABCD',(a,b,c,d)):
+        assert np.array_equal(sig[k+'signal'],d[p.first:])
+        assert np.array_equal(sig[k+'accept'],events[p.first:])

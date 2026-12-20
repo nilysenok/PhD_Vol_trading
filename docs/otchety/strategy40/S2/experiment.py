@@ -70,6 +70,8 @@ def calculate(p, module, dest, number):
         if number == 67:
             for a,b in [('A','C'),('S','B')]:
                 summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
+        if number == 71 and scenario == 'base':
+            summary[scenario]['market'] = module.attribution(p,books)
         if number == 69:
             summary[scenario]['breadth']=module.examine(p,books,cfg)
         if number == 66:
@@ -94,6 +96,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n == 71:
+        sources.extend(['rules59.py','rules70.py'])
     if n >= 67:
         sources.extend(['market.py','check_signals.py'])
     with attempt(name, sources + (['rules59.py'] if n in (63,69) else [])) as output:
