@@ -96,3 +96,17 @@ def verify139(p,sig):
         assert not sig[d+'signal'][0].any()
         assert np.isposinf(sig[d+'target']).all()
         assert (sig[d+'weight']==1).all() and (sig[k+'weight']==1).all()
+        # No shift in submitted evening quantities from the next session.
+
+
+def verify140(p,sig):
+    z,s,e=list(impulses(p))[1]
+    v=block(p,e)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,v)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(v)):
+        last=p.close[i,j,np.flatnonzero(p.present[i,j])[-1]]
+        auction,first=p.close[i+1,j,:2]
+        for k,r in zip('ABCD',[0,1 if auction>last else 8,2 if first<auction else 8,8]):
+            assert sig[k+'anchor'][i-p.first,j]==r

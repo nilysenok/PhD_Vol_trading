@@ -176,10 +176,13 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             carry=not requested
         if mode=='hybrid':
             carry=p.hold[i,j]
-        if mode in ('earlier','liquid'):
+        if mode in ('earlier','liquid','morning'):
             carry=True
         if carry:
             due=6 if mode=='earlier' else 10 if mode=='liquid' and not p.liquid[i+1,j] else 8
+            if mode=='morning':
+                stamp=sig[key+'anchor'][d,j]
+                due={0:1,1:1+cfg.delay,2:2+cfg.delay,8:8}[stamp]
             sell=next(t for t in range(due,53) if np.isfinite(p.open[i+1,j,t]))
             assert row['sell']==54+sell and row['x']==p.open[i+1,j,sell]
         elif stop:

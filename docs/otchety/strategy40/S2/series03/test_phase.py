@@ -44,3 +44,18 @@ def test_await_next_open():
     assert v['equal']==[0.,0.]
     y[0]['q']=y[0]['debit']=y[0]['net']=0
     assert compare(x,y,1)['only']==[1,0]
+
+
+def test_scheduled_and_conditional_sales():
+    from series03.rules140 import rules
+    p=example()
+    p.close[121,0,:2]=[110.,108.]
+    r=rules(p)
+    for delay,expected in [(0,[1,1,2,8]),(1,[1,2,3,8])]:
+        for k,t in zip('ABCD',expected):
+            b=execute(p,r[k],Scenario(delay=delay))
+            assert b[0]['sell']==54+t
+    p.close[121,0,0]=np.nan
+    h=rules(p)
+    assert h['C'].anchor[120,0]==h['B'].anchor[120,0]==8
+    assert np.array_equal(r['A'].signal,h['B'].signal)

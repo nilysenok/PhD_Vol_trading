@@ -215,10 +215,13 @@ def execute(p, rule, cfg, ceiling=None, external=False):
             overnight=wanted==0
         if rule.exit=='hybrid':
             overnight=p.hold[i,j]
-        if rule.exit in ('earlier','liquid'):
+        if rule.exit in ('earlier','liquid','morning'):
             overnight=True
         if overnight:
             due=6 if rule.exit=='earlier' else 8
+            if rule.exit=='morning':
+                request=int(rule.anchor[i,j])
+                due=1 if request==0 else request+cfg.delay if request<8 else 8
             if rule.exit=='liquid' and not p.liquid[i+1,j]:
                 due=10
             sell=due+np.flatnonzero(p.present[i+1,j,due:53])[0]
