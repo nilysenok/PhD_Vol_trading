@@ -341,3 +341,10 @@ def test_decline_in_four_previous_volume_windows():
     assert np.isnan(restrict('B',a[1:],9.))
     a[:5]=8.
     assert restrict('B',a,9.)==9.
+
+
+def test_select_before_opening_no_second_attempt():
+    from .rules244 import choose
+    e=np.array([[False,True,True],[True,True,True],[True,False,True],[False,False,False]])
+    scores=np.array([[5.,3.,3.],[np.nan,np.nan,np.nan],[0.,8.,1.],[1.,2.,3.]])
+    assert np.array_equal(choose(e,scores),np.eye(3,dtype=bool)[[1,0,2,0]]&e)

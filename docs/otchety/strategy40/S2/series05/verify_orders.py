@@ -103,3 +103,32 @@ def verify243(p,sig):
         return min(normal,Fraction(str(a))) if a<b<c<d else normal
     p.verify_ceiling=verify_ceiling
     return dict.fromkeys('ABCD',2)
+
+
+def verify244(p,sig):
+    from check_signals import robust
+    from book import SCENARIOS
+    from series04.verify_path import sectors
+    x,s,e=hits(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    y=p.close[:,:,45]
+    r=np.log(p.close[:,:,1]/p.close[:,:,0])
+    sd=robust(r)
+    for i in np.flatnonzero(e.any(1)):
+        candidates=np.flatnonzero(e[i])
+        gain=y[i-2]/y[i-22]-1
+        scores={}
+        for j in candidates:
+            h=np.nan
+            for group in sectors():
+                if j in group:
+                    h=gain[j]-sum(gain[t] for t in group if j!=t)/(len(group)-1)
+            diff=x[i-1,j]/s[i-1,j]-r[i,j]/sd[i,j] if sd[i,j]>0 else np.nan
+            amount=turnover(p,i,j,2,SCENARIOS['base'])
+            pressure=-min(1e7/17,float(amount)/10)/(p.low[i,j,1]*p.volume[i,j,1]) if amount else np.nan
+            scores[j]=[v if np.isfinite(v) else -np.inf for v in (h,diff,pressure)]
+        for h,out in enumerate((a,b,c)):
+            out[i,max(candidates,key=lambda j:scores[j][h])]=True
+    for k,m in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,x,s,e,m)
+    return dict.fromkeys('ABCD',2)
