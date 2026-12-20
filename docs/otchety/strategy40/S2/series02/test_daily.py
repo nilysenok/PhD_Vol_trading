@@ -51,3 +51,15 @@ def test_sources_disjoint():
     from series02.rules101 import split
     groups=split(np.array([-1,-1,.5]),np.array([0,-.1,.7]),np.ones(3))
     assert np.array_equal([groups[k] for k in 'ABC'],np.eye(3,dtype=bool))
+
+
+def test_run_expiry():
+    from series02.rules102 import episodes
+    ok=np.ones((20,1),bool)
+    low=~ok
+    low[[7,8,11,12,13,16,17]]=True
+    ok[15]=False
+    masks=episodes(ok,low,np.ones_like(ok))
+    assert np.flatnonzero(masks['A']).tolist()==[7,11]
+    assert np.flatnonzero(masks['B']).tolist()==[11]
+    assert np.flatnonzero(masks['C']).tolist()==[8,12]

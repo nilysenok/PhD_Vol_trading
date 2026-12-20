@@ -60,3 +60,28 @@ def verify101(p,sig):
                               (abs(2*x)<=s)&(change>0),raw]):
         assert np.array_equal(raw[p.first-1:-1],sig[k+'signal'])
         assert np.array_equal((test&raw)[p.first-1:-1],sig[k+'accept'])
+
+
+def verify102(p,sig):
+    raw=history(p)
+    d,ok=raw['C'],raw['D']
+    x=p.close[:,:,51]
+    index=p.market[:,51,3]
+    change=np.full_like(x,np.nan)
+    change[1:]=np.log(x[1:]/x[:-1])-np.log(index[1:]/index[:-1])[:,None]
+    masks={k:np.zeros_like(d) for k in 'ABCD'}
+    for i,j in zip(*np.nonzero(d)):
+        if not ok[i-1,j]:
+            continue
+        masks['D'][i,j]=True
+        t=i
+        while t>0 and d[t-1,j]:
+            t-=1
+        if t==i:
+            masks['A'][i,j]=True
+            masks['B'][i,j]=ok[i-10:i,j].all() and d[i-10:i,j].any()
+        elif ok[t-1,j] and change[i,j]>0 and not (change[t+1:i,j]>0).any():
+            masks['C'][i,j]=True
+    for k,v in masks.items():
+        assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
+        assert np.array_equal(v[p.first-1:-1],sig[k+'accept'])
