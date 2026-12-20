@@ -68,7 +68,7 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
-        if number==84:
+        if number in (84,85):
             summary[scenario]['matched']=module.matched(p,rules['D'],books)
         if number==83:
             summary[scenario]['shared']=module.shared(p,arrays,cfg)
@@ -113,6 +113,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n==85:
+        sources.extend(['rules84.py'])
     if n >= 82:
         sources.extend(['rules81.py','check_more.py'])
     if n >= 79:

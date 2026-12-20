@@ -82,3 +82,17 @@ def verify84(p,sig):
             falling=(rest<0).sum()
             tests=(3*falling>=2*m and a+b<2,3*falling<=m and b<1,a<1<=b,min(a,b)>=1)
             assert all(sig[k+'accept'][d,j]==t for k,t in zip('ABCN',tests))
+
+
+def verify85(p,sig):
+    x,s,e=own(p,1,3)
+    for k in 'ABCD':
+        assert np.array_equal(e[p.first:],sig[k+'signal'])
+        assert not (sig[k+'accept']&~sig[k+'signal']).any()
+    for d,j in zip(*np.nonzero(e[p.first:])):
+        i=d+p.first
+        path=np.r_[p.open[i,j,1],p.close[i,j,1:4]]
+        a,b,c=np.log(path[1:]/path[:-1])
+        tests=(2*(abs(a)+abs(b))<=s[i,j] and -c>s[i,j],
+               all(x[i,j]<=2*z<0 for z in (a,b,c)),b<a<0 and 2*c>b,True)
+        assert all(sig[k+'accept'][d,j]==flag for k,flag in zip('ABCD',tests))

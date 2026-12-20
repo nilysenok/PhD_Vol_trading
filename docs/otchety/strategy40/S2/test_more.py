@@ -63,3 +63,10 @@ def test_boundary_liquidity():
     from rules84 import filters
     a=filters(np.array([2/3,1/3,.5]),np.array([.5,2,.5]),np.array([.5,.9,1.]))
     assert np.array_equal(np.stack([a[k] for k in 'ABC']),np.eye(3,dtype=bool))
+
+
+def test_paths():
+    from rules85 import filters
+    d=np.array([[0,0,-4],[-1,-1,-1],[-1,-3,1]])
+    z=filters(*d.T,d.sum(1),np.ones(3))
+    assert np.array_equal(np.stack([z[k] for k in 'ABC']),np.eye(3,dtype=bool))

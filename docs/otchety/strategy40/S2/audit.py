@@ -241,6 +241,8 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==85:
+            check_later.same(books,[(k,'D') for k in 'ABC'])
         if result['number']==78:
             check_later.same(books,[('A','D'),('B','T'),('C','D')])
         if result['number']==76:
