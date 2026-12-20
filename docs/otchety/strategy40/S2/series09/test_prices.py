@@ -169,3 +169,27 @@ def test382_two_moves(delay):
     x=mixed(p,rules(p),cfg,GROUPS)
     assert len(x['B'])==1 and x['B'][0]['status']=='guard'
     assert b['T'][0]['net']==x['T'][0]['net']
+
+
+def test383_shapes():
+    from .rules383 import rules
+    p=shock()
+    def eligible():
+        rules(p)
+        return ''.join(k for k in 'ABCT' if p.entries[k][120,0]==10)
+    assert eligible()=='T'
+    p.close[120,0,1]=101.
+    p.open[120,0,9]=101.
+    assert eligible()=='AT'
+    p.open[120,0,9]=100.
+    p.close[120,0,7:9]=[99.,100.]
+    assert eligible()=='T'
+    p.close[120,0,8]=99.5
+    assert eligible()=='BT'
+    p.close[120,0,7:9]=[99.5,98.75]
+    assert eligible()=='T'
+    p.close[120,0,8]=99.
+    p.close[120,0,10:]=115.
+    assert eligible()=='CT'
+    p.present[120,0,8]=False
+    assert eligible()==''

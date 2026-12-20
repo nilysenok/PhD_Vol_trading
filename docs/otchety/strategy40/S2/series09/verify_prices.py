@@ -235,3 +235,16 @@ def verify382(p,sig):
             assert np.array_equal(check/100,v[k]['timing'])
     p.prove_pairs=prove
     return entries
+
+
+def verify383(p,sig):
+    from .verify_select import validate
+    def shape(p,t,key):
+        low,_,high,o,c=basis(p,t)
+        first,second=np.moveaxis(p.close[:,:,t-3:t-1],2,0)
+        down,mid,end=o-first,first-second,second-c
+        options=dict(A=(high<=p.open[:,:,t-1])&(high!=low),
+                     B=(down>0)&(mid<0)&(second<o)&(c<first),
+                     C=(down>0)&(mid>0)&(end>mid))
+        return standard(p,t)&options[key]
+    return validate(p,sig,dict({k:lambda p,h,k=k:shape(p,h,k) for k in 'ABC'},T=standard))
