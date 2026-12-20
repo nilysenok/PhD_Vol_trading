@@ -47,7 +47,34 @@ def levels(t,show,scaled,render):
     return dict(local=local,waits=wait)
 
 
+def whole(value,grid):
+    limit={"B7":128,"B4":16}[grid]
+    require(isinstance(value,str) and value and value.isascii(),"counter format")
+    x=D(value)
+    require(x.is_finite() and 1<=x<=limit and x==x.to_integral_value(),"counter range or fraction")
+    return int(x)
+
+
+def verify_counters(t):
+    counts={}
+    for mask in t["masks"]:
+        key=tuple(mask[k] for k in ("a","b","part","metric","grid"))
+        pair=tuple(int(mask[k]) for k in ("n","nmax"))
+        require(counts.setdefault(key,pair)==pair,"mask counters")
+    require(len(counts)==152,"two grids")
+    for row in t["pairs"]:
+        a,b,part=(row[k] for k in ("a","b","part"))
+        for f in ("X","K"):
+            for grid in ("B7","B4"):
+                vals=[row["_".join((f,grid,k))] for k in ("n","nmax")]
+                if (a,b) in PAIRS:
+                    require(tuple(whole(v,grid) for v in vals)==counts[a,b,part,f,grid],"pair counters")
+                else:
+                    require(vals==["",""],"auxiliary counts")
+
+
 def concentration(t,show,render):
+    verify_counters(t)
     rows=[]
     for a,b in PAIRS:
         cells=[]
@@ -59,7 +86,7 @@ def concentration(t,show,render):
             cells.append("/".join(counts))
         p=matching(t["pairs"],a=a,b=b)
         def minimum(k):
-            return str(min(int(r[f+"_"+k]) for f in ("X","K") for r in p))
+            return str(min(whole(r[f+"_"+k],k[:2]) for f in ("X","K") for r in p))
         rows.append([a+"/"+b,*cells,*[minimum(g+"_"+k) for g in ("B7","B4") for k in ("n","nmax")]])
     masks=render(["Пара","Смены R1","Смены R2","n7","max7","n4","max4"],rows)
     rows=[]
