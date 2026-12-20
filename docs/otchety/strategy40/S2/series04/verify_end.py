@@ -34,3 +34,50 @@ def verify211(p,sig):
             assert np.all(sig[key+'weight']==1) and np.isposinf(sig[key+'target']).all()
             assert np.all(sig[key+'anchor']==224)
     return {k:2 for k in 'ABCDTU'}
+
+
+def verify212(p,sig):
+    from .verify_path import sectors
+    from .verify_more import capacity
+    from statistics import median
+    z,s,u,_=source184(p)
+    groups=sectors()
+    p.peer={}
+    for k,h in zip('ABC','DTU'):
+        events={key:np.zeros_like(u) for key in (k,h)}
+        busy=set()
+        for t in np.where(u.any(axis=1))[0]:
+            j=min(np.where(u[t])[0],key=lambda m:z[t,m])
+            g=next((group for group in groups if j in group),[])
+            candidates=[v for v in range(u.shape[1]) if v!=j and z[t,v]<0]
+            if k=='B':
+                liquid={v:capacity(p,2,t+1,v) for v in candidates}
+                rank=[(-c,v) for v,c in liquid.items() if np.isfinite(c)]
+            elif not g:
+                continue
+            elif k=='A':
+                others=[v for v in g if v!=j]
+                if not all(np.isfinite(z[t,v]) for v in others):
+                    continue
+                m=median(z[t,others])
+                rank=[(abs(z[t,v]-m),v) for v in others]
+            else:
+                rank=[(abs(z[t,v]-z[t,j]),v) for v in candidates if v in sum(groups,[]) and v not in g]
+            if not rank:
+                continue
+            v=min(rank)[1]
+            visits={(d,a) for d in range(t+1,t+6) for a in (v,j)}
+            if visits&busy:
+                continue
+            busy|=visits
+            events[k][t+1,j]=events[h][t+1,v]=True
+            p.peer[k,t+1,j]=v
+            p.peer[h,t+1,v]=j
+        for key,f in events.items():
+            for field in ('signal','accept'):
+                assert np.array_equal(sig[key+field],f[p.first:])
+            for name,val in [('reference',p.close[:,:,45]),('scale',s),('shock',z)]:
+                assert np.allclose(sig[key+name],val[p.first-1:-1],atol=1.e-12,rtol=0,equal_nan=True)
+            assert np.all(sig[key+'weight']==1) and np.isposinf(sig[key+'target']).all()
+            assert np.all(sig[key+'anchor']==224)
+    return {k:2 for k in 'ABCDTU'}

@@ -55,6 +55,11 @@ def exact(row,funds,p,cfg,sig,key,k,size=None):
     prev=[x[t,j,k]*p.volume[t,j,k] for t in range(i-40,i)
           if np.isfinite(x[t,j,k]) and np.isfinite(p.close[t,j,-1])]
     cap=Fraction(str(median(prev[-20:]))) if len(prev)>=20 else 0
+    if hasattr(p,'peer'):
+        v=p.peer[key,i,j]
+        second=[x[t,v,k]*p.volume[t,v,k] for t in range(i-40,i)
+                if np.isfinite(x[t,v,k]+p.close[t,v,-1])]
+        cap=min(cap,Fraction(str(median(second[-20:])))) if len(second)>=20 else 0
     money=min(Fraction(max(0,funds-2)*20,2001),cap*cfg.participation/100 if cap else 0)
     weight=sig[key+'weight'][d,j] if size is None else size
     money=money*Fraction(str(weight))*cfg.fraction/100
@@ -152,7 +157,10 @@ def replay(p,sig,b,key,cfg,entry,funds):
         if hasattr(p,'check_weight'):
             size=p.check_weight(key,d,j,b[b['day']<d])
             assert row['effective']==size
-        ans=exact(row,int(funds[d,j]),p,cfg,sig,key,entry+cfg.delay,size)
+        limit=funds[d,j]
+        if hasattr(p,'peer'):
+            limit=min(limit,funds[d,p.peer[key,d+p.first,j]])
+        ans=exact(row,int(limit),p,cfg,sig,key,entry+cfg.delay,size)
         if ans is None:
             assert all(row[k]==0 for k in ('q','debit','credit','net','next_net','fee'))
             assert not row['future_net'].any() and row['sell']==-1
