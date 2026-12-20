@@ -219,3 +219,37 @@ def verify206(p,sig):
         masks[2][i,j]=broad and a[j]>=0 and b[j]<0
     from .verify import fixed_filters
     return fixed_filters(p,sig,z,s,e,masks)
+
+
+def capacity(p,slot,i,j):
+    from statistics import median
+    a=[p.low[t,j,slot]*p.volume[t,j,slot] for t in range(i-40,i)
+       if np.isfinite(p.close[t,j,-1]+p.low[t,j,slot])]
+    return median(a[-20:])/10 if len(a)>=20 else np.nan
+
+
+def verify207(p,sig):
+    from series03.verify_orders import up
+    z,s,u=up(p)
+    e=reserve(p,u,5)
+    a,b,c,f=[np.zeros_like(e) for _ in range(4)]
+    for i,j in zip(*np.where(e)):
+        v=[capacity(p,k,i,j) for k in (46,8,45,47,7,9)]
+        a[i,j]=v[0]>=1e7/17 and v[1]>=1e7/17
+        b[i,j]=np.isfinite(v).all()
+        w=min(v)/v[0] if b[i,j] else 0
+        assert sig['Bweight'][i-p.first,j]==w
+        for t in range(i,i+3):
+            ok=capacity(p,46,t,j)>=1e7/17
+            if ok:
+                break
+        f[t,j]=True
+        c[t,j]=ok
+        assert sig['Canchor'][t-p.first,j]==54*(i+5-t)+8
+    for k,m in zip('ABCD',(a,b,c,e)):
+        check(p,sig,k,z,s,f if k=='C' else e,m)
+        if k!='B':
+            assert np.all(sig[k+'weight']==1)
+        if k!='C':
+            assert np.all(sig[k+'anchor']==278)
+    return {k:46 for k in 'ABCD'}

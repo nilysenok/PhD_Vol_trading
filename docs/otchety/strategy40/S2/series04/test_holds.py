@@ -421,3 +421,14 @@ def test_two_session_breadth_needs_the_same_names():
     assert a[-1,0] and not b[-1,0] and c[-1,0]
     y[0,2]=np.nan
     assert not any(m[-1,0] for m in breadth(y))
+
+
+def test_postpone_skips_no_longer_than_two_sessions():
+    from .rules207 import postpone
+    p,e=example()
+    e[120,:3]=True
+    ok=np.zeros_like(e)
+    ok[121,0]=ok[122,1]=ok[123,2]=True
+    f,a,due=postpone(e,ok)
+    assert f.sum()==3 and a.sum()==2 and not a[122,2]
+    assert due[121,0]==224 and due[122,1]==170
