@@ -1,0 +1,38 @@
+{
+  "before": 303761,
+  "code": {
+    "../fundamental_2133/release.py": "516c8ddabf8fcb1f4afcdb73dd936199578905b3488b906a6dd46f07c34ceaf1",
+    "../fundamental_2133/result/INTENT.json": "366eb3ae75e9a944b96abb2a8b5ca2b2a9e280fe32105a04131c436c5f8e266e",
+    "BOUNDS.md": "b38ec70ad3afdd99e945dc35a3eb8fc500dfd0bf52aefcf9f5028b8f4990e459",
+    "GATES.md": "0a796e16416b50e87c6098d427f9aff0f7e79e27a271f04710cbe537cb45ea72",
+    "MECHANISM.md": "199b52f02b13dcf741263222fa77a0060cab0466a3c0692c0e537ed4448f234a",
+    "PRIOR.md": "e0eab719c7f2bf2312a473d2d51475dbd659dea58fce4dcea76a88c742830a62",
+    "RELEASE.md": "d46170983cca2cccff2a6831b76aedc90c9ff9bb872155b7694e328b52adda11",
+    "capacity.csv": "31e12c03ce2c3f6a290b9693245db00fbdee871df3b42a6f08ecae6b08438eca",
+    "contrast.py": "3a7238ca1e4c31add810d925e46f197df1bdde97f66d2b2abd44219afb69b126",
+    "floor.csv": "d8a5ca925410fa5514a5fe46a3730aebd7a18ceb6a7fc9dbe31e22aa580dd3d6",
+    "frontier.py": "0af9fbc924b4ab31dca8ba942a0b59e9612085fa0e1a7c644d64b2bc902353fc",
+    "issue.py": "020986c4a88bf5aac7495a3c0c205839632cc9e1947a49791079f43d53a842de",
+    "laws.py": "2d1799bae7501ad7605e39003a943761590d8b47cc8862a8f1b963c973315b8f",
+    "limits.csv": "92c4c848034f039085135e7d5f07417ef09827a9954e07fa565a0a3c570b697d",
+    "verify_laws.py": "b1d19e1c1cf593e5473009c6818ec6c8fe23693b085531b93f4378bf058462b0",
+    "verify_limits.py": "a367963d4ca90aa675c6560243474859f900c34d3575ae44064b754fb4d0f7e3",
+    "verify_transfer.py": "47f775c3cff6a93cc9cbe4c6ed4864caebe087c7b3db9c1ea2bb4f392bb46356"
+  },
+  "excluded": [
+    2148,
+    2150
+  ],
+  "numbers": [
+    2144,
+    2145,
+    2146,
+    2147,
+    2149,
+    2151,
+    2152,
+    2153
+  ],
+  "prior": "384a08bbff4c313e1393fb10485e0d1c4dc182a20a441c8afd95b5c2e3fbe6f0",
+  "scope": "DEV54"
+}
