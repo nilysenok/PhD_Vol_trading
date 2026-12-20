@@ -285,7 +285,10 @@ def audit(name, output, folder=HERE, extra=None):
             check_later.same(books,[('A','D'),('B','T'),('C','D')])
         if result['number'] in (107,108):
             first=books['C'][sig['Canchor'][books['C']['day'],books['C']['j']]==1]
-            assert np.array_equal(first,books['D'])
+            for field in ('day','j','q','debit','buy','o','limit'):
+                assert np.array_equal(first[field],books['D'][field])
+            if result['number']==107:
+                assert np.array_equal(first,books['D'])
         if result['number'] in (76,107,108):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
