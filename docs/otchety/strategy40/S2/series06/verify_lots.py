@@ -197,3 +197,59 @@ def verify290(p,sig):
         cache.clear()
     p.proof=proof
     return entry
+
+
+def verify291(p,sig):
+    from .verify_later import neighbors
+    entry=base(p,sig)
+    groups=neighbors()
+    def sector(j):
+        return min(j,*groups[j]) if j in groups else -1
+    years=p.days.year.to_numpy()
+    months=p.days.month.to_numpy()
+    cache={}
+    details={}
+    def decision(k,d,j,prior):
+        year=years[d]
+        if year==2015 or k=='D':
+            return 1,0,0
+        slot=entry[k][d,j]
+        flag=(p.scenario,k,year,slot if k=='B' else sector(j))
+        if flag in cache:
+            return cache[flag]
+        rows=[r for r in prior if years[r['day']+4]==year-1]
+        if k=='B':
+            near=[r for r in rows if r['buy']-p.scenario.delay in (slot-3,slot+3)]
+            count=sum(bool(r['over_in'] or r['over_out']) for r in near)
+            result=int(len(near)<10 or count*3<len(near)),0,len(near)
+        elif k=='A':
+            hits=[r['x']>=sig['Dreference'][r['day'],r['j']] for r in rows if sector(r['j'])!=sector(j)]
+            result=1,int(len(hits)>=20 and sum(hits)<len(hits)/2),len(hits)
+        else:
+            values={}
+            n=0
+            for r in rows:
+                if sector(r['j'])==sector(j):
+                    m=months[r['day']+4]
+                    values[m]=values.get(m,0)+int(r['net'])
+                    n+=1
+            if values:
+                del values[max(sorted(values),key=values.get)]
+            result=int(n<10 or sum(values.values())>0),0,n
+        cache[flag]=result
+        return result
+    def check(k,d,j,rows):
+        details[k,d,j]=decision(k,d,j,rows)
+        return details[k,d,j][0]
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        return 62 if details[k,i-p.first,j][1] else 224
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        for r in book:
+            model=details[key,r['day'],r['j']]
+            assert model==(r['effective'],r['short'],r['training'])
+    p.proof=proof
+    p.training=True
+    p.expected,p.check_weight=expected,check
+    return entry

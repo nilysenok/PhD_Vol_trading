@@ -91,7 +91,12 @@ def mixed(p,rules,cfg,groups):
                     gain=old[1] if old and old[0]<d else 0
                     money=min(money,wallets[h][peer]+gain)
             if hasattr(p,'prepare'):
-                p.prepare(p,k,row,cfg,books[k][books[k]['day']<d])
+                if getattr(p,'training',False):
+                    old=books['D']
+                    past=old[(old['q']>0)&(old['day']+old['sell']//54<d)]
+                else:
+                    past=books[k][books[k]['day']<d]
+                p.prepare(p,k,row,cfg,past)
             fill(p,row,rule,cfg,money,turn,weights,k)
             if row['q'] and getattr(p,'market_only',False):
                 row['route']='market' 

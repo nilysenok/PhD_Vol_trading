@@ -77,3 +77,25 @@ def test_paired_reservation_survives_missing_price_and_one_sided_fill():
     assert list(x['day'])==[0,5] and list(y['pair_id'])==[1,6]
     assert x[0]['q']==0<y[0]['q'] and x[0]['mate']==v and y[0]['mate']==j
     assert x[1]['limit']==y[1]['limit']<x[0]['limit']
+
+
+def test_year_control_excludes_last_december_if_liquidation_in_january():
+    from .rules291 import choice,GROUP
+    from book import FIELDS
+    p,e=example()
+    e[130,0]=True
+    trial(p,e)
+    p.year=np.full(139,2015)
+    p.year[130:]=2016
+    h=np.zeros(21,dtype=FIELDS)
+    h['sell']=224
+    h['day'][-1]=6
+    h['j']=np.flatnonzero(GROUP!=GROUP[0])[0]
+    h['buy']=40
+    h['over_in'][:7]=True
+    assert choice(p,'A',130,0,Scenario(),h)==(1,1,20)
+    assert choice(p,'B',130,0,Scenario(),h)==(0,0,20)
+    h['day'][-1]=5
+    assert choice(p,'B',130,0,Scenario(),h)==(0,0,21)
+    h['over_in'][0]=False
+    assert choice(p,'B',130,0,Scenario(),h)==(1,0,21)
