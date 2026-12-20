@@ -39,3 +39,21 @@ def test_partial_cash_after_recovery(key,night,lots,delay,miss):
         b['trim_credit'][0]+=1
         with pytest.raises(AssertionError):
             run()
+
+
+def test_mark_ignores_future_sale_and_today_later_observations():
+    from book import FIELDS
+    from .rules250 import SETS,weight
+    p,_=example()
+    p.scenario=Scenario()
+    a,b=SETS[0]
+    rows=np.zeros(2,dtype=FIELDS)
+    rows['day'],rows['j'],rows['o'],rows['q']=1,[a,7],100.,10
+    rows['net']=999999
+    for later in (50.,150.):
+        p.close[125,:,2:]=later
+        rows['net']*=-1
+        assert weight(p,'A',5,b,rows)==.5 and weight(p,'B',5,b,rows)==0
+        assert weight(p,'C',5,a,rows)==1.
+    rows['net']=-1
+    assert weight(p,'C',6,a,rows)==0. and weight(p,'C',26,a,rows)==1.

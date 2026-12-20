@@ -249,3 +249,37 @@ def verify249(p,sig):
     from .verify_trim249 import replay
     p.special_replay=replay
     return plain(p,sig)
+
+
+def verify250(p,sig):
+    from series04.verify_path import sectors
+    def check(k,d,j,rows):
+        if k=='D':
+            return 1.
+        old={}
+        for r in reversed(rows):
+            if not r['q']:
+                continue
+            t=r['day']
+            if k=='C':
+                if r['j']==j and 1<=d-t-4<=20:
+                    return float(r['net']>=0)
+                continue
+            if d-t>4:
+                break
+            name=r['j']
+            i=p.first+d
+            f=p.close[i,name,1]
+            if np.isnan(f):
+                f=next(a for a in p.close[i-1,name,::-1] if np.isfinite(a))
+            qty=int(r['q'])
+            a=amount(r['o'],qty,p.scenario.bp)
+            net=integer(amount(f,qty,0))-integer(a)-integer(a/2000)
+            if k=='A' and net<0 and any(j in g and name in g for g in sectors()):
+                return .5
+            old.setdefault(t,[]).append(net)
+        if k=='B' and any(len(v)>1 and sum(v)<0 for v in old.values()):
+            return 0.
+        return 1.
+    p.check_weight=check
+    return plain(p,sig)
