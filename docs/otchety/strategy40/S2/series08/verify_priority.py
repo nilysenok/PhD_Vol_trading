@@ -204,3 +204,75 @@ def verify366(p,sig):
         flow_check(p,x,y,v['C']['evening'],cfg)
     p.prove_pairs=prove
     return entries
+
+
+def verify367(p,sig):
+    class Response:
+        @staticmethod
+        def edge(k):
+            return 8 if k in 'ABCUR' else 4
+
+        @staticmethod
+        def select(p,k,d,j,a,x,h,late,morning):
+            dmax=len(late)-d-1
+            code=0
+            if x:
+                code=2 if dmax<Response.edge(k) else 6
+                if k!='R' and code!=2:
+                    return 1,1,-1
+            if k in 'ABCTR' and late[d,j] and (k not in 'CR' or dmax>=8):
+                return 2,code,-1
+            return 0,code,-1
+
+        @staticmethod
+        def stop(k,d,j,flag,n,paid):
+            mark=-1
+            if flag==2:
+                hold=8 if k in 'RC' else 4
+                if paid and k=='C':
+                    days=np.flatnonzero(sig['Xsignal'][d+1:d+4,j])
+                    if days.size:
+                        mark=d+1+int(days[0])
+                        hold=mark+4-d
+            elif k in 'TX':
+                hold=4
+            else:
+                hold=8
+                dates=np.flatnonzero(n[d:d+(8 if k=='B' else 4),j])
+                if paid and dates.size:
+                    mark=d+int(dates[0])
+                    hold=mark-d+1 if k=='B' else 4
+            return 54*hold+8,d+hold,mark
+    entries=combined(p,sig,'ABCTUXR',[(k,'T',0.) for k in 'ABC'],Response,'U')
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            r=b[k]
+            flow_check(p,r[r['buy']>=51],b['R'],v[k]['late'],cfg)
+            flow_check(p,r[r['buy']<51],b['U'],v[k]['day'],cfg)
+            altered=np.zeros((2,2),int)
+            for x in r[r['q']>0]:
+                d=int(x['day'])
+                y=b['T']
+                m=(y['day']==d)&(y['j']==x['j'])&(y['buy']==x['buy'])&(y['q']>0)
+                altered[int(d>=p.split)]+=[int(m.any() and x['due']!=224),int(x['buy']>=51 and x['due']<440 and k=='C')]
+            assert np.array_equal(v[k]['altered'],altered)
+        z=np.zeros((2,3,3),np.int64)
+        y=b['U']
+        for x in b['R'][b['R']['q']>0]:
+            d,j=int(x['day']),x['j']
+            seen=0
+            count=0
+            for a in y[(y['q']>0)&(y['j']==j)&(abs(y['day']-d)<=8)]:
+                t=54*(int(a['day'])-d)
+                left=max(int(x['buy']),t+int(a['buy']))
+                right=min(int(x['sell']),t+int(a['sell']))
+                if left<right:
+                    if not seen:
+                        seen=1 if t+int(a['buy'])<x['buy'] else 2
+                    count+=p.present[p.first+d:p.first+d+9,j].ravel()[left:right].sum()
+            z[int(d>=p.split),seen]+=[1,int(x['net']),count]
+        assert np.array_equal(v['R']['joint_hours'],z/[1,100,1])
+    p.prove_pairs=prove
+    return entries

@@ -73,3 +73,31 @@ def test366_previous_day_required_and_late_does_not_use_next_day(delay):
     assert c[1]['sell']==62 and c[1]['release']==6
     r['A'].signal[120,0]=False
     assert not len(sim('B')[0]) and sim('A')[0][0]['origin']==2
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test367_one_owner_until_actual_sale(delay):
+    from . import rules367 as m
+    p,r=synth(m.Policy,m.KEYS)
+    p.daytime=r['X'].signal
+    def sim(key):
+        return run(p,key,r[key],Scenario(delay=delay))
+    p.late[122,0]=True
+    a,z=sim('A')
+    assert a[0]['sell']==224 and not z['accepted'][2,0]
+    b,z=sim('B')
+    assert b[0]['sell']==62 and b[1]['buy']==51+delay
+    p.n[:]=False
+    p.n[127,0]=True
+    b,z=sim('B')
+    assert b[0]['sell']==440 and b[0]['nday']==7
+    p.daytime[120,0]=False
+    p.open[125,0,10+delay]=103.
+    c,z=sim('C')
+    assert c[0]['sell']==386 and c[0]['nday']==5 and z['reason'][5,0]==3
+    p.daytime[125,0]=False
+    y,z=sim('C')
+    assert y[0]['sell']==440 and y[0]['posted']==c[0]['posted']
+    p.open[122,0,51+delay]=110.
+    y,z=sim('C')
+    assert y[0]['release']==10 and not y[0]['q'] and z['reason'][10,0]==5
