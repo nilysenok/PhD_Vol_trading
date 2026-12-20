@@ -1,0 +1,5 @@
+{"calls": 0, "code": "a95a17c8b726b25f19af30b9cb7d058ce99f88f1ab2ad40b25d97d5772218260", "columns": [3, 4, 7], "dates": ["2018-12-29", "2019-01-09", "2019-01-10"], "event": "START", "prior": "6576067631f0dfdf4f3ff74347210bf8f83ea8774967efd7af7782687a406174", "return_tests": 0, "source": "22edfb0b392fd7a74e3c97e68dd0fcf35acee1f0445e15bcf505b2ee74fef0aa", "tenor": "d1", "utc": "2026-12-20T15:18:12.230820+00:00"}
+{"bulletin_bp": [773, 773, null], "calls": 0, "date": "2018-12-29", "event": "PRINT", "return_tests": 0, "utc": "2026-12-20T15:18:12.630629+00:00", "xml_bp": ["77283/100", "77303/100", null]}
+{"bulletin_bp": [758, 750, 777], "calls": 0, "date": "2019-01-09", "event": "PRINT", "return_tests": 0, "utc": "2026-12-20T15:18:12.631032+00:00", "xml_bp": ["37891/50", "750", "77727/100"]}
+{"bulletin_bp": [757, 751, 768], "calls": 0, "date": "2019-01-10", "event": "PRINT", "return_tests": 0, "utc": "2026-12-20T15:18:12.631100+00:00", "xml_bp": ["18918/25", "75113/100", "76767/100"]}
+{"calls": 0, "cells": 9, "event": "COMPARED", "return_tests": 0, "utc": "2026-12-20T15:18:12.631160+00:00"}
