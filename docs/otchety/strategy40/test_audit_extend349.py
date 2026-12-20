@@ -22,6 +22,14 @@ def test_calendar():
         a.check_path(data)
 
 
+def test_added_timing_slot():
+    assert a.labels(345)==a.labels(344)+['A_main_signal_to_reentry']
+    assert a.labels(346)==a.labels(344)
+    assert 4628+sum(len(a.labels(n))+3 for n in range(330,346))==5127
+    with pytest.raises(ValueError,match='timing'):
+        a.signed(lambda key:b'{}',345)
+
+
 @pytest.mark.parametrize('mutate', ['','slot','mix','start','terminal'])
 def test_accounting(mutate):
     previews=a.labels(338)

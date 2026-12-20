@@ -16,7 +16,8 @@ from audit_extend329 import old, extend
 
 BASE='118be70ca464f5cbf03e3ec6b20967652357248ee44c45b686c2c3fed8576b26'
 MIX='642e234f8ed5fe71cf4002d86791dbf4bcf82463ff9a652af8de74b38c07b34d'
-CLOSE={339:4934,349:5246}
+CLOSE={339:4934,349:5247}
+TIMING='7bb9cd36f087bd0634018a067875e9253908d18da4397b2a204dba0f8a441c61'
 PARTS={339:((330,339),(330,337),(338,339)),
        349:((330,349),(338,343),(344,347),(348,349),(340,349))}
 
@@ -26,6 +27,8 @@ def labels(n):
     terms=('close','next','entry','exit','both','main_double_fee','both_double_fee')
     common=[k+'_'+v for k in 'ABC' for v in terms]+list('DEFGIJ')
     extra=['mix_'+k for k in ('DG','EI','FJ')] if 338<=n<=343 else []
+    if n==345:
+        extra.append('A_main_signal_to_reentry')
     return common+extra
 
 
@@ -33,6 +36,8 @@ def signed(load,n):
     expected=labels(n)
     m=f'views{n}_01.json'
     raw=load(S3+m)
+    if n==345:
+        need(HASH(raw)==TIMING,'timing registration')
     a=json.loads(raw)
     need(a==dict(number=n,attempt='01',family='internal',role='S3_development',
                  spec={},previews=expected,ordinary=list('ABC')),'view identity')
