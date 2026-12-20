@@ -5,6 +5,7 @@ from .rules245 import full,FILES as PRIOR
 from .rules230 import strongest,lag
 from .rules224 import MATCH,scale,normalized,FILES as MORE
 from series04.rules211 import common
+from series04.longbook import block
 
 FILES=(*PRIOR,*MORE,'rules245.py','rules224.py','rules230.py','../series04/rules211.py',
        '../series04/rules184.py','../series04/rules182.py')
@@ -45,7 +46,7 @@ def rules(p):
     b=hot&((d+j-p.first)%6==0)&(p.close[:,:,1]>=p.close[:,:,0])
     c,u=shifts(p,n.signal)
     out=dict(A=n,B=n)
-    for k,m in zip('DTCU',(a,b,c,u)):
+    for k,m in zip('DTCU',(block(p,a,4),b,c,u)):
         e=m&(d>=p.first)&(d+4<len(d))
         out[k]=replace(n,signal=e,accept=e)
     return out

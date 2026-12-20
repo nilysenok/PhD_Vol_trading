@@ -12,6 +12,7 @@ def verify252(p,sig):
             for z in range(i,i-3,-1):
                 if (p.calendar[i]-p.calendar[z]).days<=2:
                     d[i]|=strong[z]&~strong[z-1]
+            d[i]&=~d[max(p.first,i-4):i].any(axis=0)
         for j in range(e.shape[1]):
             t[i,j]=strong[i,j] and (i-p.first+j)%6==0 and p.close[i,j,1]>=p.close[i,j,0]
     for j in range(e.shape[1]):

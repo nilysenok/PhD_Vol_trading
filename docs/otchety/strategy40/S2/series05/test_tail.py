@@ -84,3 +84,10 @@ def test_calendar_delay_only_with_five_closed_earlier_observations():
     assert np.flatnonzero(a[:,0]).tolist()==[90,96] and np.flatnonzero(b[:,0]).tolist()==[92,98]
     p.close[90:,0,45]=120.
     assert shifts(p,e)[1][92,0]
+
+
+def test_calendar_short_week_does_not_reopen_on_sale_day():
+    from .rules252 import block
+    p,e=example()
+    e[124,0]=e[125,0]=True
+    assert np.flatnonzero(block(p,e,4)[:,0]).tolist()==[120,125]
