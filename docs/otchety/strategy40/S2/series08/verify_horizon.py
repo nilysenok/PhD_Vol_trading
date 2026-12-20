@@ -140,3 +140,31 @@ def verify341(p,sig):
         assert n==v['T']['no_f']
     p.prove_pairs=prove
     return entry
+
+
+def verify342(p,sig):
+    from fractions import Fraction
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        prev=Fraction(str(o))
+        night=day=Fraction(1)
+        gaps=[]
+        for t in range(i,i+4):
+            value=p.open[t+1,j,1]
+            if not np.isfinite(value):
+                return 224
+            stamp=max(np.flatnonzero(np.isfinite(p.close[t,j])))
+            close=Fraction(str(p.close[t,j,stamp]))
+            day*=close/prev
+            prev=Fraction(str(value))
+            gaps.append(prev/close)
+            night*=gaps[-1]
+        if k=='A':
+            return 440 if night<1 else 224
+        if k=='B':
+            return 440 if night>1 and day<1 else 224
+        return 440 if gaps[1]<gaps[2]<gaps[3] else 224
+    return verify(p,sig,decision,True)

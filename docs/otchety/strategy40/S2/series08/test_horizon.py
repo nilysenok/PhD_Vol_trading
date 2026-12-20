@@ -109,3 +109,23 @@ def test_reference_does_not_move_with_fill_or_sale_quote(delay):
     p.close[124,0,1]=np.nan
     w=run()
     assert all(w[k][0]['sell']==224 for k in 'ABC')
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_first_four_gaps_are_frozen_by_sale_time(delay):
+    from .rules342 import choose
+    p,n,run=synthetic(choose,delay)
+    b=run()
+    assert [b[k][0]['sell'] for k in 'ABC']==[224,440,224]
+    p.close[120:124,0,-1]=100.
+    assert all(run()[k][0]['sell']==224 for k in 'ABC')
+    p.open[121:125,0,1]=[99.,97.,98.,99.]
+    c=run()
+    assert [c[k][0]['sell'] for k in 'ABC']==[440,224,440]
+    p.close[124,0,-1]=110.
+    p.open[125,0,1]=90.
+    assert run()['C'][0]['sell']==440
+    p.open[124,0,1]=np.nan
+    p.present[124,0,1]=False
+    d=run()
+    assert all(d[k][0]['sell']==224 for k in 'ABC')
