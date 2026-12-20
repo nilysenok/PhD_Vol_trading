@@ -45,3 +45,43 @@ def test_requires_log():
     with patch('liquid.pd.read_parquet',side_effect=AssertionError('unexpected read')):
         with pytest.raises(ValueError,match='START'):
             rules95.prepare(None,None)
+
+
+def test_current_log(tmp_path):
+    import pytest
+    import liquid
+    import json
+    folder = tmp_path/'95'/'02'
+    folder.mkdir(parents=True)
+    file = folder/'journal.jsonl'
+    start = json.dumps(dict(event='START',number=95,attempt='02'))+'\n'
+    panel = json.dumps(dict(event='PANEL'))+'\n'
+
+    def forbidden():
+        with pytest.raises(ValueError,match='START'):
+            rules95.prepare(None,None)
+
+    def fake(*args):
+        forbidden()
+        file.write_text(start+panel+json.dumps(dict(event='STOP')))
+        forbidden()
+        file.write_text(start.replace('95','96')+panel)
+        forbidden()
+        return 42
+
+    with patch.object(gated.series,'ROOT',tmp_path),patch('liquid.pd.read_parquet',
+            side_effect=AssertionError('unexpected read')) as read:
+        forbidden()
+        with patch.dict(liquid.manifest,started=False):
+            forbidden()
+        file.write_text(start)
+        with patch.object(gated,'calc',fake):
+            assert liquid.trial(folder,None,95,'02')==42
+        forbidden()
+        file.write_text(start)
+        with patch.object(gated,'calc',side_effect=RuntimeError('synthetic')):
+            with pytest.raises(RuntimeError):
+                liquid.trial(folder,None,95,'02')
+        forbidden()
+        assert not liquid.manifest
+        read.assert_not_called()

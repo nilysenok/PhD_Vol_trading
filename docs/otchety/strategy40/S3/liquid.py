@@ -11,7 +11,13 @@ manifest = {}
 
 
 def prepare(f,g):
-    demand("started" in manifest,"volume requires trial START")
+    demand(manifest.get("started") is True,"volume requires trial START")
+    number,attempt,identity = manifest['binding']
+    path = gated.series.ROOT/str(number)/attempt/'journal.jsonl'
+    demand((path.stat().st_dev,path.stat().st_ino)==identity,"journal replaced")
+    records = [json.loads(x) for x in path.read_text().splitlines()]
+    demand(records[0]==manifest['first'] and [r['event'] for r in records]==['START','PANEL'],
+           "requires current START and PANEL")
     h = pd.read_parquet(DEST/'h1.parquet')
     day = h.datetime.dt.normalize()
     col = pd.Index(o.T).get_indexer(h.ticker)
@@ -64,18 +70,35 @@ def calculate(g,rule,check=True):
     return {},result
 
 
+def trial(folder,emit,trial_number,attempt):
+    path = folder/'journal.jsonl'
+    demand(folder==gated.series.ROOT/str(trial_number)/attempt and path.is_file(),"log missing")
+    rows = path.read_text().splitlines()
+    demand(len(rows)==1,"single START")
+    first = json.loads(rows[0])
+    demand(first['event']=='START' and first['number']==trial_number and first['attempt']==attempt,
+           "matching START required")
+    demand(not manifest,'active session')
+    try:
+        manifest.update(started=True,first=first,
+                        binding=(trial_number,attempt,(path.stat().st_dev,path.stat().st_ino)))
+        return gated.calc(folder,emit,trial_number)
+    finally:
+        manifest.clear()
+
+
 def run(n,attempt):
     original = gated.market
-    def trial(folder,emit,trial_number):
-        demand((folder/"journal.jsonl").is_file(),"log missing")
-        manifest["started"] = json.loads((folder/"journal.jsonl").read_text().splitlines()[0])["event"]=="START"
-        demand(manifest["started"],"START required")
-        return gated.calc(folder,emit,trial_number)
+    def active(folder,emit,number):
+        demand(number==n,"trial identifier")
+        return trial(folder,emit,number,attempt)
     def market(f,books):
-        return dict(original(f,books),volume=manifest)
-    with patch.object(gated,'market',market),patch.object(gated.series,"calc",trial):
+        volume = {k:manifest[k] for k in ('valid','bars','windows')}
+        return dict(original(f,books),volume=volume)
+    with patch.object(gated,'market',market),patch.object(gated.series,"calc",active):
         gated.series.main(n,attempt)
 
 
 if __name__=='__main__':
-    run(int(sys.argv[1]),sys.argv[2])
+    import liquid
+    liquid.run(int(sys.argv[1]),sys.argv[2])
