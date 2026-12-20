@@ -194,3 +194,28 @@ def verify237(p,sig):
     for k,v in zip('ABCD',(a,b,c,d)):
         confirm(p,sig,k,x,s,d,v)
     return dict.fromkeys('ABCD',2)
+
+
+def verify238(p,sig):
+    from fractions import Fraction
+    from .verify import morning
+    from series02.verify import old_median
+    x,s,e=morning(p)
+    f=p.low[:,:,1]*p.volume[:,:,1]
+    g=p.low[:,:,0]*p.volume[:,:,0]
+    f[f<=0]=np.nan
+    g[g<=0]=np.nan
+    w=np.log(p.high[:,:,1]/p.low[:,:,1])
+    v,m,t=map(old_median,(f,f/g,w))
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    for i,j in zip(*np.where(e)):
+        if not (p.close[i,j,1]<p.close[i,j,0] and np.isfinite(v[i,j]+m[i,j]+t[i,j]+g[i,j]+f[i,j])):
+            e[i,j]=False
+            continue
+        lo,hi,end=[Fraction(str(y[i,j,1])) for y in (p.low,p.high,p.close)]
+        a[i,j]=2*f[i,j]<v[i,j]
+        b[i,j]=f[i,j]>v[i,j] and hi>lo and end-lo<=(hi-lo)/4
+        c[i,j]=f[i,j]/g[i,j]>2*m[i,j] and w[i,j]<=t[i,j]
+    for k,z in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,x,s,e,z)
+    return dict.fromkeys('ABCD',2)

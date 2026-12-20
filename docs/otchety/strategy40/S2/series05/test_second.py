@@ -224,3 +224,9 @@ def test_industry_equal_debit_excluding_self():
     m=peers(x)
     assert np.isclose(m[0,i],1.1) and np.isclose(m[0,j],.95)
     assert np.isnan(m[1,j]) and m[1,k]==1.
+
+
+def test_strict_positive_range_inclusive_quarter():
+    from .rules238 import bottom
+    y=np.array([[.15,.151,.1,.13]])
+    assert bottom(y,np.array([[.3,.3,.1,.3]]),np.full_like(y,.10)).tolist()==[[True,False,False,True]]
