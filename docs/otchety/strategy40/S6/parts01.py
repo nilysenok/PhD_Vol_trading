@@ -44,6 +44,8 @@ def inputs(tables):
     require(true.isin(d.index).all() and d.loc[~d.index.isin(true)].eq(0.).all().all(),"missing accrual")
     require(pd.DatetimeIndex(true.get_level_values("den").unique()).sort_values().equals(dates),"union")
     t = tables["trades"][FIELDS].copy()
+    if t.empty:
+        t["rezultat"] = t.rezultat.astype(float)
     for name in ("vhod","vyhod"):
         t[name]=pd.to_datetime(t[name])
     require(t.vhod.notna().all() and t.vhod.dt.normalize().isin(dates).all() and
