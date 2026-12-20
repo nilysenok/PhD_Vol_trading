@@ -47,3 +47,16 @@ def verify99(p,sig):
 
 def verify100(p,sig):
     verify99(p,sig)
+
+
+def verify101(p,sig):
+    raw=history(p)['B']
+    x=np.full_like(p.close[:,:,51],np.nan)
+    stock=p.close[:,:,51]
+    x[1:]=np.log(stock[1:]/stock[:-1])
+    s=robust(x)
+    change=np.r_[np.nan,np.diff(p.market[:,51,3])][:,None]
+    for k,test in zip('ABCD',[(2*x < -s)&(change>=0),(2*x < -s)&(change<0),
+                              (abs(2*x)<=s)&(change>0),raw]):
+        assert np.array_equal(raw[p.first-1:-1],sig[k+'signal'])
+        assert np.array_equal((test&raw)[p.first-1:-1],sig[k+'accept'])

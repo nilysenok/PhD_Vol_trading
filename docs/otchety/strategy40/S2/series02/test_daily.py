@@ -45,3 +45,9 @@ def test_day_trading_cost():
     q=100
     after=lambda r:cash(q,r,Scenario())[0]
     assert after(x)+after(y)<after(dict(o=100,x=101))
+
+
+def test_sources_disjoint():
+    from series02.rules101 import split
+    groups=split(np.array([-1,-1,.5]),np.array([0,-.1,.7]),np.ones(3))
+    assert np.array_equal([groups[k] for k in 'ABC'],np.eye(3,dtype=bool))
