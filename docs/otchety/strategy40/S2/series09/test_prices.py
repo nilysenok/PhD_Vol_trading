@@ -140,3 +140,32 @@ def test381_minimum_and_boundaries(delay):
     assert a['posted']==b['posted'] and b['status']=='guard'
     p.low[120,0,8]=97.1
     assert eligible()==''
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test382_two_moves(delay):
+    from .rules382 import rules,GROUPS,clocks
+    p=shock()
+    cfg=Scenario(delay=delay)
+    p.close[120,0,10:22]=100.
+    p.open[120,0,12:22]=100.
+    p.close[120,0,15]=98.
+    p.open[120,0,16:18]=98.
+    h,_,_=clocks(p)
+    assert h['B'][120,0]==16 and not h['A'][120,0]
+    p.close[120,0,15]=100.
+    p.close[120,0,10]=99.
+    p.close[120,0,21]=98.
+    p.open[120,0,22:24]=98.
+    b=mixed(p,rules(p),cfg,GROUPS)
+    for k in 'ABC':
+        r=b[k][0]
+        assert r['initial']==10 and r['reset']==11 and r['buy']==22+delay
+    p.close[120,0,11:13]=99.
+    h,_,_=clocks(p)
+    assert h['B'][120,0]==22 and not h['C'][120,0]
+    p.open[120,0,22+delay]=99.
+    p.close[120,0,24:31]=100.
+    x=mixed(p,rules(p),cfg,GROUPS)
+    assert len(x['B'])==1 and x['B'][0]['status']=='guard'
+    assert b['T'][0]['net']==x['T'][0]['net']

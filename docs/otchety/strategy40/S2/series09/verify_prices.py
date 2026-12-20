@@ -39,7 +39,7 @@ def close_hit(p,i,j,h,mid):
     return next((t for t in range(h,51) if p.close[i,j,t]>=mid),-1)
 
 
-def prepare(p,sig,calendar,exit_order):
+def prepare(p,sig,calendar,exit_order,reference=None):
     entries={}
     bounds={}
     for k,times in calendar.items():
@@ -52,9 +52,10 @@ def prepare(p,sig,calendar,exit_order):
         for d,j in zip(*np.where(mask)):
             i=p.first+d
             t=h[d,j]
-            v=np.sort(p.close[i,j,t-9:t-3])
+            t0=reference[k][i,j] if reference and k in reference else t
+            v=np.sort(p.close[i,j,t0-9:t0-3])
             # Missing input at an ordinary clock leaves the summary undefined.
-            line=p.close[i,j,t-9:t-3]
+            line=p.close[i,j,t0-9:t0-3]
             if np.isfinite(line).all():
                 low[d,j],mid[d,j],high[d,j]=v[0],(v[2]+v[3])/2,v[5]
             end[d,j]=p.close[i,j,t-1]
@@ -179,3 +180,58 @@ def verify381(p,sig):
                        &(bottom<c)&(hi-lo<=c-bottom))
         return standard(p,t)&condition
     return validate(p,sig,dict({k:lambda p,h,k=k:select(p,h,k) for k in 'ABC'},T=standard))
+
+
+def verify382(p,sig):
+    from .verify_select import validate
+    ok={t:standard(p,t) for t in range(10,44,3)}
+    f=assignment(p,standard)
+    schedule={k:np.zeros_like(f) for k in 'ABC'}
+    reset=np.zeros_like(f)
+    for i,j in zip(*np.where(f)):
+        t=f[i,j]
+        line=p.close[i,j]
+        lo,_,m,n,_,hi=sorted(line[t-9:t-3])
+        mid=(m+n)/2
+        rec=next((k for k in range(t,40) if line[k]>=mid),0)
+        if not rec:
+            continue
+        reset[i,j]=rec
+        for h in range(43,t,-3):
+            if rec>=h-3:
+                continue
+            if ok[h][i,j]:
+                schedule['A'][i,j]=h
+                if rec<h-9:
+                    schedule['C'][i,j]=h
+            if t<=19 and np.isfinite(line[h-9:h]).all() and lo<=p.open[i,j,h-3]<=hi:
+                c=line[h-1]
+                if c<lo and mid-c>hi-lo and 100*c<99*mid:
+                    schedule['B'][i,j]=h
+    events={k:lambda p,h,k=k:schedule[k]==h for k in 'ABC'}
+    entries=validate(p,sig,dict(events,T=standard),reference={'B':f})
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        first={(a['day'],a['j']):a for a in b['T'] if a['q']}
+        for k,r in b.items():
+            if k not in 'ABC':
+                assert not r['reset'].any()
+                continue
+            assert np.array_equal(reset[r['day']+p.first,r['j']],r['reset'])
+            check=np.zeros((2,3),np.int64)
+            for a in r:
+                other=first.get((a['day'],a['j']))
+                if not a['q'] or other is None:
+                    continue
+                q=min(a['q'],other['q'])
+                m=check[int(a['day']>=p.split)]
+                for sign,t in ((1,a),(-1,other)):
+                    buy=amount(t['o'],q,cfg.bp)
+                    sale=amount(t['x'],q,-cfg.bp)
+                    m+=sign*np.array([-integer(buy)-integer(buy/2000),
+                                       integer(sale)-integer(sale/2000),t['net']])
+            check[:,2]-=check[:,:2].sum(1)
+            assert np.array_equal(check/100,v[k]['timing'])
+    p.prove_pairs=prove
+    return entries

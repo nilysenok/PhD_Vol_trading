@@ -26,10 +26,10 @@ def partition(p,x,y):
     return z/[1,100]
 
 
-def validate(p,sig,events,limited=False):
+def validate(p,sig,events,limited=False,reference=None):
     clocks={k:assignment(p,fn) for k,fn in events.items()}
     clocks['W']=usual(p)
-    entries=prepare(p,sig,clocks,lambda p,k,i,j,b,t,cfg:b+6)
+    entries=prepare(p,sig,clocks,lambda p,k,i,j,b,t,cfg:b+6,reference)
     old=p.prove_pairs
     def prove(b,v,cfg):
         old(b,v,cfg)
