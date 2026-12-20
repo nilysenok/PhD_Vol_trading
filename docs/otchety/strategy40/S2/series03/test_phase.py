@@ -79,3 +79,10 @@ def test_breadth_does_not_count_target():
     assert others(x)[0,0]==9 and others(x)[0,-1]==10
     x[0,0]=False
     assert others(x)[0,0]==9 and others(x)[0,-1]==9
+
+
+def test_low_sequence_and_retest():
+    from series03.rules143 import labels
+    v=labels(np.array([90,80,80,90]),np.array([81,81,81,81]),
+             np.array([80,80,79,85]),np.array([88,90,93,85]),np.full(4,100.))
+    assert np.array_equal(v,np.eye(3,4,dtype=bool))

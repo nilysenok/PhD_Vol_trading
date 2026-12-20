@@ -145,3 +145,19 @@ def verify142(p,sig):
         tests[1][i,j]=1/3<r<2/3
         tests[2][i,j]=r<=1/3 and np.mean(ok>0)>.5
     subset(p,sig,z,s,base,tests)
+
+
+def verify143(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        seq=p.low[i,j,1:46]
+        if np.isnan(seq).any():
+            base[i,j]=False
+        elif seq.argmin()<12:
+            tests[1][i,j]=True
+        elif seq.argmin()>=39:
+            retrace=p.close[i,j,39]**2>=seq[:39].min()*p.close[i-1,j,45]
+            tests[2 if retrace else 0][i,j]=True
+    subset(p,sig,z,s,base,tests)

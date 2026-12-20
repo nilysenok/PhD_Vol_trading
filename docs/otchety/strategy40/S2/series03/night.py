@@ -99,3 +99,29 @@ def books(p,z,s,e,masks):
     from dataclasses import replace
     r=replace(order(p,z,s,e),exit='morning',anchor=np.zeros_like(z))
     return {k:replace(r,accept=e&a) for k,a in zip('ABCD',list(masks)+[e])}
+
+
+def layers(p,b,arr,cfg):
+    extra=filtered(p,b,arr,cfg)
+    ref=b['D']
+    cell=p.layer[ref['day']+p.first,ref['j']]
+    for k in 'ABC':
+        result=np.zeros(2)
+        sizes=[]
+        for value in np.unique(cell):
+            mask=cell==value
+            x,y=b[k][mask],ref[mask]
+            result+=scaled(x,y,p.split)
+            for part in (x['day']<p.split,x['day']>=p.split):
+                if (y['q'][part]>0).any():
+                    sizes.append((x['q'][part]>0).sum())
+        extra[k].update(bands=sizes,adjust=result)
+    return extra
+
+
+def strength(k,s):
+    return min(s['extra'][k]['bands'],default=0)>=10
+
+
+def band_check(k,s):
+    return dict(**normal(k,s),size=min(s['base']['extra'][k]['adjust'])>0)
