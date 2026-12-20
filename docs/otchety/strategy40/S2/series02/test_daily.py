@@ -88,3 +88,13 @@ def test_turnover_observation():
     assert rules(p)['A'].accept[120,0]
     p.present[119,0,46]=False
     assert not rules(p)['D'].signal[120,0]
+
+
+def test_auction_breadth():
+    from series02.rules106 import rules
+    p=daily_fixture()
+    p.close[120,:,0]=60
+    r=rules(p)
+    assert r['B'].accept[120,0] and not r['C'].accept[120,0]
+    p.close[120,10:,0]=np.nan
+    assert not rules(p)['D'].signal[120,0]

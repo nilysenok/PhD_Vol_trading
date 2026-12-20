@@ -159,3 +159,21 @@ def verify105(p,sig):
     for k,m in masks.items():
         assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
         assert np.array_equal(m[p.first-1:-1],sig[k+'accept'])
+
+
+def verify106(p,sig):
+    raw=history(p)['A']
+    masks={k:np.zeros_like(raw) for k in 'ABCD'}
+    for i,j in zip(*np.nonzero(raw[:-1])):
+        g=p.close[i+1,:,0]
+        c=p.close[i,:,51]
+        use=[t for t in range(17) if t!=j and np.isfinite(g[t]+c[t])]
+        if not np.isfinite(g[j]+c[j]) or len(use)<10:
+            continue
+        masks['D'][i,j]=True
+        masks['A'][i,j]=g[j]**2<c[j]*p.close[i-1,j,51]
+        masks['B'][i,j]=g[j]<c[j]
+        masks['C'][i,j]=sum(g[t]<c[t] for t in use)/len(use)<2/3
+    for k,m in masks.items():
+        assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
+        assert np.array_equal(m[p.first-1:-1],sig[k+'accept'])
