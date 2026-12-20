@@ -116,7 +116,7 @@ if __name__=='__main__':
              for p in (Path(__file__).name,'audit_cuts217.py','audit_reversal.py','audit_marks179.py')})
         try:
             audit(emit)
-            emit('PASS')
+            # audit() writes the single terminal record.
         except BaseException as e:
             emit('ERROR',description=str(e)[:200])
             raise
