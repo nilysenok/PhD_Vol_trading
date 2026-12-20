@@ -231,6 +231,9 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==133:
+            t['checks']['sectors']=min(main['extra'][left])>0
+            t['checks']['equal']=min(t['equal'])>0
         if number==132:
             t['checks']['without_year']=m['net']>max(m['years'].values())
         if number==131:

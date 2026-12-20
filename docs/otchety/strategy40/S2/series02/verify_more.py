@@ -370,3 +370,20 @@ def verify132(p,sig):
             for attr in ('signal','accept'):
                 assert not sig[k+attr][p.days.year<2017].any()
                 assert np.array_equal((move|gap)&valid,sig[k+attr][p.days.year==year])
+
+
+def verify133(p,sig):
+    y,g=flags(p)
+    h=pd.DataFrame(p.close[:,:,51])
+    price=h.shift().to_numpy()
+    x=np.log(h/h.shift()).to_numpy()
+    calm=(abs(x)<=robust(x))[p.first-1:-1]
+    z=np.log(p.close[p.first:,:,0]/price[p.first:])
+    n=np.isfinite(z).sum(1)
+    b=((z<0).sum(1)/n.clip(min=1))[:,None]
+    e=(y|g)&(n>=11)[:,None]
+    f=p.close[p.first:,:,1]
+    tests=[g&(b>=1/3)&(b<=2/3),y&(f>price[p.first:])&(b<2/3),g&calm,e]
+    for k,v in zip('ABCD',tests):
+        assert np.array_equal(e,sig[k+'signal'])
+        assert np.array_equal(e&v,sig[k+'accept'])

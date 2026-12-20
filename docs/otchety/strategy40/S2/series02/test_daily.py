@@ -390,3 +390,12 @@ def test_long_gap_reset():
     v[21]=4
     h=ready(g,v)[:,0]
     assert h[20] and not h[21:41].any() and h[41]
+
+
+def test_breadth_boundary():
+    from series02.rules133 import breadth
+    y=np.ones((2,12))
+    y[0,:8]=-1
+    y[1,:2]=np.nan
+    ok,mid,quiet=breadth(y)
+    assert mid[0] and not quiet[0] and not ok[1]
