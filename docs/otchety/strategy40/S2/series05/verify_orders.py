@@ -191,3 +191,40 @@ def verify246(p,sig):
         return limit
     p.expected=expected
     return dict.fromkeys('ABCD',2)
+
+
+def scheduled(p,sig,deadlines):
+    x,s,e=hits(p)
+    for k,v in deadlines.items():
+        confirm(p,sig,k,x,s,e,deadline=v[p.first:])
+    confirm(p,sig,'D',x,s,e)
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        h,t=divmod(limit,54)
+        if limit<224 and not np.isfinite(p.open[i+h,j,t+cfg.delay:53]).any():
+            return 224
+        return limit
+    p.expected=expected
+    return dict.fromkeys('ABCD',2)
+
+
+def verify247(p,sig):
+    from series04.verify_path import sectors
+    _,_,e=hits(p)
+    due={k:np.full(e.shape,224) for k in 'ABC'}
+    for i,j in zip(*np.where(e)):
+        prior=[]
+        for t in [i,i+1,i+2]:
+            last=next(v for v in p.close[t,j,::-1] if np.isfinite(v))
+            prior.append(last)
+        hit=np.flatnonzero(p.close[i+1:i+4,j,0]<prior)
+        if not len(hit):
+            continue
+        h=int(hit[0])+1
+        due['A'][i,j]=54*h+1
+        if not p.close[i+h,j,1]>=prior[h-1]:
+            due['B'][i,j]=54*h+2
+        names=next(([v for v in group if v!=j] for group in sectors() if j in group),[])
+        v=p.close[i+h,:,1]/p.close[i-2,:,45]
+        if not names or not v[j]>=sum(v[names])/len(names):
+            due['C'][i,j]=54*h+2
+    return scheduled(p,sig,due)

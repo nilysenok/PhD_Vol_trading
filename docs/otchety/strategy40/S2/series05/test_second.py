@@ -378,3 +378,16 @@ def test_price_market_and_two_drops_before_the_first_sale():
     assert level(p,'C',2,0,0,7)
     p.present[3,0,46]=True
     assert settle(p,'A',2,0,0,0,0,SCENARIOS['late'],100)==224
+
+
+def test_auction_rebound_vs_previous_sector_level():
+    from types import SimpleNamespace
+    from .rules247 import recovery,SETS,SECTOR
+    y=np.ones((5,17,54))
+    j,t=SETS[0]
+    p=SimpleNamespace(close=y)
+    y[3,t,1]=1.01
+    assert recovery(p,2,j,1,1.)==(True,False)
+    y[3,j,1]=1.01
+    assert recovery(p,2,j,1,1.02)==(False,True)
+    assert recovery(p,2,np.flatnonzero(SECTOR<0)[0],1,1.)==(True,False)
