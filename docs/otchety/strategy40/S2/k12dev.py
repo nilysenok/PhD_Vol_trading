@@ -34,10 +34,10 @@ def write(path, obj):
 
 
 @contextmanager
-def attempt(name, files):
+def attempt(name, files, folder=HERE):
     if not __debug__:
         raise RuntimeError('checks required')
-    log = HERE / 'journal.jsonl'
+    log = folder / 'journal.jsonl'
     TEMP.mkdir(parents=True, exist_ok=True)
     loc = TEMP / name
     loc.mkdir()
@@ -48,8 +48,9 @@ def attempt(name, files):
             print(json.dumps(dict(id=name, utc=stamp, state=state, **detail),
                              ensure_ascii=False, sort_keys=True), file=f)
 
-    sources = ('k12dev.py', 'gap58.py', 'model58.py', 'PLAN.csv', 'PROTOCOL.md', *files)
-    save('START', command=sys.argv[1:], code={p: sha(HERE / p) for p in sources},
+    stem='' if folder==HERE else '../'
+    sources=[stem+x for x in ('k12dev.py','gap58.py','model58.py')]+['PLAN.csv','PROTOCOL.md',*files]
+    save('START', command=sys.argv[1:], code={p: sha(folder / p) for p in sources},
          inputs={p.name: h for p, h in INPUTS.items()})
     try:
         for path, digest in INPUTS.items():
