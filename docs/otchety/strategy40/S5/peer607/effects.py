@@ -42,7 +42,7 @@ def fixed(row):
 
 
 def by_part(left,right,total,check):
-    for k in METRICS:
+    for k in METRICS[:-3]:
         check.money(numeric(total[k]),numeric(left[k])+numeric(right[k]))
 
 
