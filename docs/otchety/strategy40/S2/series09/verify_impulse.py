@@ -177,3 +177,43 @@ def verify396(p,sig):
                 assert np.allclose(result/100,v[k]['sector'],atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entry
+
+
+def verify397(p,sig):
+    from .verify_prices import standard,assignment,basis
+    from .verify_select import validate
+    first=assignment(p,standard)
+    a,b,c=[np.zeros_like(first) for _ in range(3)]
+    mids={h:basis(p,h)[1] for h in range(10,44,3)}
+    for i,day in enumerate(first):
+        prior=sorted((int(h),j) for j,h in enumerate(day) if h)
+        if not prior:
+            continue
+        for t,j in prior:
+            if sum(h<t for h,_ in prior)>=2:
+                b[i,j]=t
+        h,j=prior[0]
+        if len(prior)>1 and prior[1][0]==h:
+            continue
+        a[i,j]=h
+        for t,k in prior[1:]:
+            if (p.close[i,j,h:t]>=mids[h][i,j]).any():
+                c[i,day==t]=t
+                break
+    entry=validate(p,sig,dict(A=a,B=b,C=c,T=first))
+    old=p.prove_pairs
+    def prove(books,v,cfg):
+        old(books,v,cfg)
+        for k in 'ABCT':
+            byday={}
+            for r in books[k]:
+                assert r['initial']==r['buy']-cfg.delay
+                if r['q']:
+                    byday.setdefault(r['day'],[]).append(int(r['net']))
+            z=np.zeros((2,3),np.int64)
+            for d,values in byday.items():
+                if len(values)>1:
+                    z[int(d>=p.split)]+=[1,len(values),sum(values)]
+            assert np.array_equal(v[k]['wave'],z/[1,1,100])
+    p.prove_pairs=prove
+    return entry

@@ -71,3 +71,23 @@ def test396_sector(delay):
     p.open[120,3,10+delay]=99.
     b=mixed(p,rules(p),cfg,GROUPS)
     assert b['U'][0]['q'] and b['T'][0]['net']==a['T'][0]['net']
+
+
+def test397_order():
+    from .rules397 import calendar
+    p=shock()
+    p.close[120,[2,3],12]=98.
+    p.close[120,4,15]=98.
+    p.close[120,0,18]=95.
+    def selected():
+        return {k:np.flatnonzero(a[120]).tolist() for k,a in calendar(p).items()}
+    assert selected()==dict(A=[0],B=[4],C=[],T=[0,2,3,4])
+    p.close[120,0,13]=100.
+    assert selected()['C']==[4]
+    p.close[120,0,12]=100.
+    assert selected()['C']==[2,3]
+    p.close[120,2,8]=np.nan
+    p.present[120,2,8]=False
+    assert selected()['C']==[3] and selected()['B']==[4]
+    p.close[120,5,9]=98.
+    assert selected()==dict(A=[],B=[3,4],C=[],T=[0,3,4,5])
