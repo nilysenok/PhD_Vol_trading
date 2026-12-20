@@ -1,0 +1,121 @@
+{
+  "N": 20608,
+  "current": {
+    "S5": 9499,
+    "S6": 11109
+  },
+  "event": "PASS",
+  "previous": "ee5620565b495029fc4e39d7521cdfdd1965ae73266e29c9611f04dd8d00cb62",
+  "publications": [
+    {
+      "charged": 349261824,
+      "files": 275,
+      "grant": "f6906c252771c9a44e4571d1015fcf24046abb6680025a793a4effe838ec5947",
+      "ids": [
+        "9389f115dbf34b92ae4fb42259643e7c",
+        "b3eec2f6341f4f1eb3b41e780b15d883",
+        "ee91d36e72ac401da64283c0ef8a1fa6",
+        "058d001cbc1248eaa488470e521b146b",
+        "921ae16c612c46f999ba5f514d2b8ee9",
+        "e4b752c77b064f26bc89a1ef8d37c14a",
+        "42254b2a7eca471d8c337ad3912c1bb8",
+        "4998a63048014c368520a195bb10b46e",
+        "4c72b44ed79242baab9547e5b73b6ecc"
+      ],
+      "lifecycle": "dab0f147828f0535bb017b2e8bcd4176a5eef097118fc3ef19bf7017b4c857fb",
+      "proof": "4958a9585e084e1c890b39834ab813c38f0582766e65a2e159042b82b4653b83",
+      "receipt": "4e3863750a5fbcefe073150d8882c70a12c64d66525bc4ab88aba6e2fc23bcd9",
+      "registry": "886e655e654562e49c21f4683276cb2074500d58293f7babb563e01d6a5bdb8e",
+      "role": "author",
+      "run": "d7affa742c6346ac88252c9a1d18c28b",
+      "strategy": "S6"
+    },
+    {
+      "charged": 369733632,
+      "files": 275,
+      "grant": "ac5fba3b871298ead5707d3ef5bf6e355fd3f02fe59d17ef92ba5587f7c959e7",
+      "ids": [
+        "e4111f9446d44871897f2b24913fc59f",
+        "9690d13f3ab04c4796be1cf8a945050f",
+        "7558fc6e9f5244dfb02c4ff61f379e50",
+        "07357f3329fe435a9eef21cb2789840f",
+        "d74a32b4d9ca44eab14a51132349ac57",
+        "8d5d941c30014446868535c3f907091c",
+        "a13cecd575da438d9b508e60e11b230b",
+        "44c1fe605e324269bb5093dc39e51808",
+        "2acf1bc2ad7240fb86e20bd6f1a6bd5b"
+      ],
+      "lifecycle": "2d40cf2ccffc45ea696077917a1e6a0439908c0534d346d6d6c84316c5cad73b",
+      "proof": "4958a9585e084e1c890b39834ab813c38f0582766e65a2e159042b82b4653b83",
+      "receipt": "03658be97d3900395a97c6500b09be4d14659783756dbe046d4fdcfb668ec4ad",
+      "registry": "655fa13ca8ce0bd48dc9c8a25c035280341c08f0b06fdca4710e4a4c20f956a3",
+      "role": "independent",
+      "run": "38e3d1a08bf5417a83973adf92780920",
+      "strategy": "S6"
+    },
+    {
+      "charged": 200921088,
+      "files": 247,
+      "grant": "9b6ced83cf1ec81a873d99499b4f140a425f0a735acd46b62f1b5742f93d9d7a",
+      "ids": [
+        "8abe3aa07b2e400a9c07ad9ddef11df0",
+        "4dd410ccc7a5487196da743f73bc26c4",
+        "8c7416f154c54404be17ce93c781ad0b",
+        "ff13bb3e00b9456b936c8c2aeff965e5",
+        "8acc9d6ed1d042b58bd2e6b74dd0f8c8",
+        "180bed14011b436bbfbd1ed53f4f1822",
+        "13b5f5aadc864b6398ea8100f02cfa3b",
+        "2e434a8324a5437fafad1286ef4bd3e0",
+        "518cced20d9442a2a177e5a0b7bfd019",
+        "a7ed8ea8e905482c9c9f72ac779167a1",
+        "12dc5ca4b91248d294cc85f1b44c1013",
+        "a291e96c8d0949798e94a5675f6bc11f",
+        "7170d6ad80384589b43046bbce55c7c1",
+        "be3ba7285d0b43b39d57143a4bf3898e",
+        "14bcb5fa147846eda9a12a98c49ce084",
+        "c2d97d63a011491bb3947f7fd4cf41b6",
+        "b1422f926b6f46dc8a48dac6356a9a8e",
+        "a191559680a1400ab39b9a114e26bf41"
+      ],
+      "lifecycle": "05fdc0825f1ea50410688514781c12ae04d64899033cddf00ac9ff13a272c123",
+      "proof": "6afc25f8c84caeb1ae059175bf3b9a1619b085034fdcffa4450ad15ffa4db8ef",
+      "receipt": "95620c9f288f4136d2da43ec0a4a60084ed4dbba71a2fdd9d4ddbcb7eba052d0",
+      "registry": "f774f370a9e1c2f7535c3c24a8ad75ef69e180af07948d80d92755281b0c6e11",
+      "role": "author",
+      "run": "828526d203874ad0a9cd16c8bc91a16e",
+      "strategy": "S5"
+    },
+    {
+      "charged": 181927936,
+      "files": 247,
+      "grant": "bdd8d48367663a28177e0be5654d92d308c4e7e257737081057e7753e034da9c",
+      "ids": [
+        "f1e6e6ea31e84fe1ae695da0cab60dd5",
+        "7d8f137459274f7f87dad02b6d17465c",
+        "4ce9dedd7f6441c9950dc3c25177f89e",
+        "ec93a684de994237b281f16458627f0a",
+        "22aac07b2da64f58ace987063c7367a6",
+        "a075037a041d4a9a81e0eca78c05f265",
+        "a87c590fffab4663ae290a57918cd855",
+        "183f2c26d03a433f9ebe26a908f867aa",
+        "46a1523956834730a6b9a67c8022e83f",
+        "097a20716e384e7cba0889f9be2a204b",
+        "16125fc2595f4f90b79a9f5cb47c5630",
+        "d3f920d829c44ad9bc65d361626b1230",
+        "69086ec969994960b74f7d1bd2e3e527",
+        "9e0aafc5f1344e8fa400bc0d2f7c3587",
+        "7296bcf0ac414434b87ff48a9b4f87c0",
+        "82aef24af3dd47208ee3bcfeb40abbc6",
+        "13a11ebdfdd94c269fc0fb55a7753dac",
+        "1b0bf45c8b874f31843cc9199ea3f4c2"
+      ],
+      "lifecycle": "f9897ad5adc2938f3c685a646357e257a66b17dc28d430a2e51257dccea3cee5",
+      "proof": "6afc25f8c84caeb1ae059175bf3b9a1619b085034fdcffa4450ad15ffa4db8ef",
+      "receipt": "2de2357a6337da23592f232c3cc6978d308e54ebb5b3f873d8ff017592bbccea",
+      "registry": "294ad12899390e7c0d22db7bbcc47e1aba113307fa249935fb7b23d8cf6daeea",
+      "role": "independent",
+      "run": "5a976de797404bc5b979ffbca08b2f53",
+      "strategy": "S5"
+    }
+  ]
+}
