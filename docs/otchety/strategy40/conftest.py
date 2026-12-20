@@ -73,26 +73,37 @@ def guarded_reader_factory():
 
 
 @pytest.fixture(autouse=True)
-def archive_324_first_attempt(request, monkeypatch):
-    """Run the pinned attempt-01 count test against its actual registry at df2a7b304.
+def archive_first_attempt(request, monkeypatch):
+    """Recreate the registry of each signed first-attempt unit test.
 
     All later tests and all runners use the cumulative registry, including retries.
     No replacement of count(), manifest() or expected values.
     """
-    if (request.path != HERE/'S3/series07/test_s3_index7.py'
-            or request.node.name != 'test_controlled'):
+    tests = {
+        # Commit df2a7b304, 515 previews
+        ('test_s3_index7.py', 'test_controlled'): (
+            324, '4cb92cdbc822d1339f9f4de90b9efd5cf9bf640dfd0f8eac0a86f84905b30f47'),
+        # Commit 360db6e19, 689 previews including both attempts at 324
+        ('test_s3_bank7.py', 'test_flows'): (
+            327, '6b168c7bf2b29915aca21267298d94375bc040c6484c1730a96e2dc063344491'),
+    }
+    key = request.path.name, request.node.name
+    if request.path.parent != HERE/'S3/series07' or key not in tests:
         return
+    last, expected = tests[key]
     from hashlib import sha256
     target = request.getfixturevalue('tmp_path')
     source = request.path.parent
     registry = sha256()
-    for n in range(310, 325):
-        name = f'views{n}_01.json'
-        data = (source/name).read_bytes()
-        registry.update(sha256(data).digest())
-        (target/name).write_bytes(data)
-    assert registry.hexdigest() == '4cb92cdbc822d1339f9f4de90b9efd5cf9bf640dfd0f8eac0a86f84905b30f47'
-    monkeypatch.setattr(request.module.stage324.a, 'HERE', target)
+    for n in range(310, last + 1):
+        for attempt in (('01','02') if n == 324 and last > n else ('01',)):
+            name = f'views{n}_{attempt}.json'
+            data = (source/name).read_bytes()
+            registry.update(sha256(data).digest())
+            (target/name).write_bytes(data)
+    assert registry.hexdigest() == expected
+    gate = getattr(request.module, f'stage{last}').a
+    monkeypatch.setattr(gate, 'HERE', target)
 
 
 @pytest.fixture(autouse=True)
