@@ -102,3 +102,34 @@ def verify298(p,sig):
     def when(key,i,j,h):
         return dict(A=h+6,B=46,C=51,D=h,T=h)[key],True
     return protect(p,sig,base(p),'ABCDT',when,dict(A='T',B='T',C='T',T='D'))
+
+
+def verify299(p,sig):
+    from statistics import median
+    def when(key,i,j,h):
+        return dict(A=h+6,B=46,C=51,D=h,T=h,U=h+6,V=46,W=51)[key],True
+    entry=protect(p,sig,base(p),'ABCDTUVW',when,dict(A='U',B='V',C='W',T='D'))
+    def amount_limit(k,i,j,cfg,normal):
+        if k not in 'ABC':
+            return normal
+        x=p.high if cfg.upper else p.low
+        stops=[entry['T'][i-p.first,j]+cfg.delay]
+        if k=='C':
+            stops.append(46+cfg.delay)
+        for h in stops:
+            amounts=[x[t,j,h]*p.volume[t,j,h] for t in range(i-40,i)
+                     if np.isfinite(x[t,j,h]+p.close[t,j,-1])]
+            if len(amounts)<20:
+                return 0
+            normal=min(normal,Fraction(str(median(amounts[-20:]))))
+        return normal
+    p.verify_ceiling=amount_limit
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k,r in zip('ABC','UVW'):
+            confirm(p,b[k],b['T'],v[k]['original'],cfg)
+            assert v[k]['debit_saved']==(sum(b[r]['debit'])-sum(b[k]['debit']))/100
+            assert v[k]['loss']==(sum(b[r]['net'])-sum(b[k]['net']))/100
+    p.prove_pairs=prove
+    return entry

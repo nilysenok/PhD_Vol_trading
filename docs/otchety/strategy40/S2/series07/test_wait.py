@@ -42,3 +42,23 @@ def test_missing_previous_quote_cannot_post_or_choose_a_new_hour():
     a,=b['A']
     assert a['status']=='filter' and not a['posted'] and not a['q'] and a['buy']==49
     assert b['T'][0]['q'] and b['D'][0]['q'] and not b['D'][0]['posted']
+
+
+def test_ceiling_uses_only_preceding_dates_and_slots_known_before_the_first_order():
+    from .rules299 import ceiling
+    p,e=example()
+    p.entries={'T':np.full(e.shape,10)}
+    p.volume[:,0,10]=20000
+    p.volume[:,0,46]=15000
+    cfg=Scenario()
+    for current in (0.,1000000.,np.nan):
+        p.med={}
+        p.volume[120,0,:]=current
+        p.present[120,0,:]=np.isfinite(current)
+        assert ceiling(p,'A',120,0,cfg,5e6)==2e6
+        assert ceiling(p,'C',120,0,cfg,5e6)==1.5e6
+        assert ceiling(p,'W',120,0,cfg,5e6)==5e6
+        assert ceiling(p,'C',120,0,Scenario(delay=1),5e6)==5e6
+    p.med={}
+    p.volume[80:102,0,46]=np.nan
+    assert np.isnan(ceiling(p,'C',120,0,cfg,5e6))
