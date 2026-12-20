@@ -344,7 +344,7 @@ def audit(name, output, folder=HERE, extra=None):
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']
                 if result['number']==109:
-                    net,exp,active=program.parts109(p,sig,b,cfg,ceiling,parts,verify_book,books)
+                    net,exp,active=extra.parts109(p,sig,b,cfg,ceiling,parts,verify_book,books)
                 else:
                     net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book,key)
             else:
