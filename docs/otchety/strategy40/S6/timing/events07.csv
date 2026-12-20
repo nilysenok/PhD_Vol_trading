@@ -217,3 +217,7 @@ msk,category,action,id,detail
 2026-12-20T18:31:07+0300,independent,elapsed,S507_R_03,2.532
 2026-12-20T18:31:14+0300,docs,start,S507_R_03_text,own SHA verified receipt only
 2026-12-20T18:33:28+0300,independent,elapsed,S507_R_03_text_mock,0.423
+2026-12-20T18:33:34+0300,independent,start,S507_R_03_print,own receipt df52dffe
+2026-12-20T18:33:43+0300,independent,end,S507_R_03_print,SUCCESS
+2026-12-20T18:33:43+0300,independent,elapsed,S507_R_03_print,0.053
+2026-12-20T18:35:45+0300,docs,end,S507_R_03_text,9 panels 86 rows verified
