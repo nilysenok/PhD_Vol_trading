@@ -246,3 +246,12 @@ def test_exit_depends_on_actual_delayed_entry():
         for delay,stamp in enumerate(expected):
             b=trade(p,{k:u},Scenario(delay=delay),[(k,)])[k]
             assert b['sell'][0]==stamp
+
+
+def test_gain_must_cover_both_fees_and_already_elapsed_interest():
+    from .rules195 import response
+    p,_=example()
+    y=p.close[:,:,45]
+    y[119:125,0]=[110,99,100.14,100.2,100.1,105]
+    deadlines=[response(p,k,120,0,100,100,1000700,Scenario(),278) for k in 'ABCD']
+    assert deadlines==[154,262,208,278]

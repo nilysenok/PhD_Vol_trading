@@ -277,3 +277,26 @@ def verify194(p,sig):
             low=min(low,r[n])
         return bound
     return conditional(p,sig,expected)
+
+
+def verify195(p,sig):
+    from audit import amount,integer
+    def expected(k,t,j,opening,q,pay,cfg,bound):
+        if k=='D' or bound==56:
+            return bound
+        y=p.close[t-1:t+5,j,45]
+        debit=integer(amount(opening,q,cfg.bp))
+        last=[]
+        cost=0.
+        for h in range(1,5):
+            cost+=debit*p.rf[t-p.first+h]
+            if not np.isfinite(y[h+1]):
+                continue
+            sale=amount(y[h+1],q,-cfg.bp)
+            net=integer(sale)-integer(sale/2000)-pay-cost
+            if (k=='A' and net>=0 or k=='B' and y[0]>opening and y[h+1]>=(opening+y[0])/2
+                    or k=='C' and any(v>0 for v in last) and net<=0):
+                return h*54+46
+            last.append(net)
+        return bound
+    return conditional(p,sig,expected)
