@@ -68,3 +68,35 @@ def verify253(p,sig):
         confirm(p,sig,k,x,s,left)
         confirm(p,sig,h,x,s,right)
     return dict.fromkeys('ABCDTU',2)
+
+
+def verify254(p,sig):
+    from .verify_orders import plain
+    from series04.verify_path import sectors
+    import pandas as pd
+    y=pd.DataFrame(p.close[:,:,45]).shift(2)
+    band=y.rolling(50)
+    strong=(y>band.mean()+2*band.std()).values[p.first:]
+    sector={j:t for t,g in enumerate(sectors()) for j in g}
+    def check(k,d,j,rows):
+        year=p.days[d].year
+        if k=='D' or year==2015:
+            return 1.
+        old=[r for r in rows if p.days[r['day']+4].year==year-1]
+        if k=='C':
+            flags=[r['over_in'] or r['over_out'] for r in old if sector.get(r['j'])==sector.get(j)]
+            return float(len(flags)<3 or sum(flags)<len(flags)/2)
+        groups=[[],[]]
+        for r in old:
+            if k=='B' and (r['j']+j)%2==0:
+                continue
+            idx=r['day'],r['j']
+            groups[int(strong[idx])].append(r['x']>=y.values[p.first+idx[0],idx[1]])
+        left,right=groups
+        if min(len(left),len(right))<3:
+            return 1.
+        score=sum(right)*len(left)-sum(left)*len(right)
+        return float(score==0 or strong[d,j]==(score>0))
+    p.training=True
+    p.check_weight=check
+    return plain(p,sig)

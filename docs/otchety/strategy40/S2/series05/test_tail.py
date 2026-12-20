@@ -104,3 +104,20 @@ def test_substitute_previous_strength_does_not_count_self():
     assert choose('A',j,r,hot,weak,gain)==v and choose('C',j,r,hot,weak,gain)==v
     weak[j]=True
     assert choose('B',j,r,hot,weak,gain) is None
+
+
+def test_yearly_transfer_uses_other_panel_and_only_previous_year():
+    from .rules254 import choose
+    from book import FIELDS
+    p,_=example()
+    p.years=np.array([2015]*9+[2016]*10)
+    p.high_group=np.zeros((19,17),bool)
+    p.high_group[0,1]=p.high_group[10,0]=True
+    p.reference=np.full((19,17),100.)
+    h=np.zeros(7,dtype=FIELDS)
+    h['j']=1
+    h['day']=[0,0,0,1,1,1,6]
+    h['sell']=224
+    h['x']=[100.,101.,99.,98.,97.,100.,102.]
+    assert choose(p,'B',10,0,h)==1. and choose(p,'B',10,2,h)==0.
+    assert choose(p,'B',10,1,h)==1. and choose(p,'A',10,1,h)==0.
