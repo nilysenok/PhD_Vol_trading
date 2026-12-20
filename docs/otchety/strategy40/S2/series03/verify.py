@@ -283,3 +283,27 @@ def verify150(p,sig):
             tests[1][i,j]=(r>1).sum()>n/2
             tests[2][i,j]=sum(np.log(r[h]) for h in group)>0 and m<=1
     subset(p,sig,z,s,base,tests)
+
+
+def verify151(p,sig):
+    a,b,_=impulses(p)
+    ok=(a[0]<0)&(a[1]>0)&(b[1]>0)&np.isfinite(a[0]+b[0])
+    for (k,d),(z,v,_) in zip(zip('ABC','DTU'),[a,b,a]):
+        g=(z-old_median(z))/np.where(v>0,v,np.nan)
+        l=np.zeros_like(ok)
+        h=l.copy()
+        prior=set()
+        for i in range(p.first,len(ok)-1):
+            signs=np.sign(p.close[i,:,45]-p.close[i,:,39]) if k=='C' else np.ones(z.shape[1])
+            row=sorted((g[i,j],j) for j in np.flatnonzero(ok[i]) if j not in prior and abs(signs[j])>0)
+            prior=set()
+            if row and row[0][0]<-2:
+                first=row[0][1]
+                for _,j in row[1:]:
+                    if signs[j]==signs[first]:
+                        l[i,first]=h[i,j]=True
+                        prior={first,j}
+                        break
+        for key,w in ((k,l),(d,h)):
+            check(p,sig,key,z,v,l|h,w)
+            assert not sig[key+'anchor'].any() and np.all(sig[key+'weight']==1)

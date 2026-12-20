@@ -167,3 +167,14 @@ def test_peers_exclude_own_return():
     assert t[2][0,i] and not t[2][0,j]
     x[0,j]=np.nan
     assert not background(x,np.zeros((1,1)))[0][0,i]
+
+
+def test_pair_with_embargo_and_direction():
+    from series03.rules151 import choose
+    p=example()
+    p.first=0
+    g=np.tile([-4.,-3.,-3.,-2.5],(4,1))
+    u=np.tile([1,-1,1,-1],(4,1))
+    l,h=choose(p,g,g<0,u)
+    assert l[0,0] and h[0,2] and l[1,1] and h[1,3]
+    assert l[2,0] and not l[3].any()
