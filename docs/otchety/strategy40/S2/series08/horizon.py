@@ -41,3 +41,26 @@ def core(k,s):
 
 def power(k,s):
     return coverage(s,'TUX') and min(s['extra'][k]['changes'])>=10
+
+
+CONDITIONAL=[(k,'U',0.) for k in 'ABC']
+
+
+def conditional(choose):
+    def decide(p,k,i,j,t,o,q,cost,cfg):
+        if t>=0:
+            return 224
+        if k=='U':
+            return 440
+        return choose(p,k,i,j,o,q,cost,cfg)
+    decide.conditional=True
+    return decide
+
+
+def condition_power(k,s):
+    return power(k,s) and min(s['extra'][k]['long']['changes'])>=10
+
+
+def condition_checks(k,s):
+    t=s['base']['extra']
+    return dict(**core(k,s),continuation=min(np.subtract(t[k]['adjusted'],t['U']['adjusted']))>0)

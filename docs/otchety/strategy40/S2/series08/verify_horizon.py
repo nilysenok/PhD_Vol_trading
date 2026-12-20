@@ -110,3 +110,33 @@ def verify340(p,sig):
                 assert np.array_equal(v[k][label],w/scale)
     p.prove_pairs=prove
     return entry
+
+
+def verify341(p,sig):
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        first=sig[k+'reference'][i-p.first,j]
+        g,f=p.close[i+4,j,:2]
+        if not np.isfinite(f):
+            return 224
+        accepted='B' if first<=f else 'AC' if g<f else 'A'
+        return 440 if k in accepted else 224
+    entry=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        n=0
+        for a,z,t,u in zip(*(b[k] for k in 'ABTU')):
+            if not t['q'] or t['nday']>=0:
+                continue
+            if np.isfinite(p.close[p.first+t['day']+4,t['j'],1]):
+                assert a['net']+z['net']==t['net']+u['net']
+            else:
+                n+=1
+                assert a['sell']==z['sell']==t['sell']
+        assert n==v['T']['no_f']
+    p.prove_pairs=prove
+    return entry

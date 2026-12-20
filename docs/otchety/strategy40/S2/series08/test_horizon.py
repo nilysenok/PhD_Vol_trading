@@ -89,3 +89,23 @@ def test_additional_evening_only_after_initial_admission(delay):
     n[121,0]=True
     d=run()
     assert all(d[k][0]['sell']==224 for k in 'ABCU')
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_reference_does_not_move_with_fill_or_sale_quote(delay):
+    from .rules341 import choose
+    p,n,run=synthetic(choose,delay)
+    p.open[120,0,40]=101.
+    p.open[120,0,41]=99.
+    p.close[124,0,:2]=[99.,100.]
+    b=run()
+    assert [b[k][0]['sell'] for k in 'ABC']==[440,224,440]
+    p.open[124,0,8]=120.
+    assert run()['A'][0]['sell']==440
+    p.close[124,0,1]=101.
+    c=run()
+    assert [c[k][0]['sell'] for k in 'ABC']==[224,440,224]
+    assert c['A'][0]['q']==b['A'][0]['q']
+    p.close[124,0,1]=np.nan
+    w=run()
+    assert all(w[k][0]['sell']==224 for k in 'ABC')
