@@ -66,7 +66,12 @@ def review():
 if __name__=='__main__':
     rows=list(review())
     ps=[r['p'] for r in rows]
-    prev=[p for k,p,h in pool()]+[r['p'] for r in previous()]+[r['p'] for r in third()]+[r['p'] for r in fourth()]+[r['p'] for r in fifth()]+[r['p'] for r in sixth()]+[r['p'] for r in seventh()]+[r['p'] for r in eighth()]
+    from .prior import archived
+    import sys
+    hist=list(archived())
+    if '--full' in sys.argv:
+        assert hist==[r['p'] for fn in (previous,third,fourth,fifth,sixth,seventh,eighth) for r in fn()]
+    prev=[p for k,p,h in pool()]+hist
     assert len(prev)==963
     for row,v,h in zip(rows,holm(ps),holm(prev+ps)[len(prev):]):
         row.update(series=v,history=h)
