@@ -292,3 +292,19 @@ def verify111(p,sig):
     for key,v in targets.items():
         for attr in ('signal','accept'):
             assert np.array_equal((v&ok[:-1])[p.first-1:],sig[key+attr])
+
+
+def verify112(p,sig):
+    ref=pd.DataFrame(p.close[:,:,51]).shift()
+    x=np.log(ref/ref.shift()).to_numpy()
+    g=np.log(p.close[:,:,0]/ref.to_numpy())
+    high=np.fmax.reduce(p.high[:,:,1:52],axis=2)
+    low=np.fmin.reduce(p.low[:,:,1:52],axis=2)
+    ranges=np.log(high/low)
+    ranges[np.isfinite(p.close[:,:,1:52]).sum(2)<45]=np.nan
+    w=pd.DataFrame(ranges).shift().to_numpy()
+    a,b=robust(x),robust(g)
+    ok=(a>0)&(b>0)&(w>0)&(g<0)
+    for k,t in zip('ABCD',[g<old_median(x)-2*a,g<old_median(g)-2*b,g+w<0,g<-.01]):
+        for key in ('signal','accept'):
+            assert np.array_equal((ok&t)[p.first:],sig[k+key])

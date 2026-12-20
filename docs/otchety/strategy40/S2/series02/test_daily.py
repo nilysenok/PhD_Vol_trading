@@ -157,3 +157,13 @@ def test_auction_lock():
     assert rules(p)['A'].signal[120,0]
     p.close[119,0,10:17]=np.nan
     assert not rules(p)['A'].signal[120,0]
+
+
+def test_yesterday_range():
+    from series02.rules112 import yesterday
+    p=daily_fixture()
+    p.low[119,0,1]=50
+    p.high[119,0,3]=150
+    assert yesterday(p)[120,0]==np.log(3)
+    p.present[119,0,22:29]=False
+    assert np.isnan(yesterday(p)[120,0])
