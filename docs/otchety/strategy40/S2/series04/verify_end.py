@@ -81,3 +81,37 @@ def verify212(p,sig):
             assert np.all(sig[key+'weight']==1) and np.isposinf(sig[key+'target']).all()
             assert np.all(sig[key+'anchor']==224)
     return {k:2 for k in 'ABCDTU'}
+
+
+def fixed193(p,sig):
+    from .verify_path import extended
+    e=extended(p,sig)
+    v=np.log(p.close[:,:,45]/p.market[:,45,3,None])
+    for i,j in zip(*np.where(e)):
+        due=56
+        if p.close[i+1,j,1]<p.close[i+1,j,0]:
+            mean=v[i-20:i,j].mean()
+            due=next((54*a+46 for a in range(1,5) if v[i,j]<mean<=v[i+a,j]),278)
+        assert all(sig[k+'anchor'][i-p.first,j]==due for k in 'ABCD')
+    p.training=True
+    return {k:46 for k in 'ABCD'}
+
+
+def verify213(p,sig):
+    from .verify_path import sectors
+    years=p.days.year.values
+    def weight(k,d,j,rows):
+        if k=='D' or years[d]==2015:
+            return 1.
+        year=2015 if k=='A' else years[d]-1
+        data=[r for r in rows if r['q']>0 and years[r['day']+r['sell']//54]==year]
+        if k=='C':
+            other=next((set(g)-{j} for g in sectors() if j in g),set())
+            return float(sum(m['net'] for m in data if m['j'] in other)>0)
+        own=[m for m in data if m['j']==j]
+        if k=='A':
+            return float(len(own)>=3)
+        bill=sum(m['debit']*p.rf[m['day']+i] for m in own for i in range(1,1+m['sell']//54))
+        return float(sum(m['net'] for m in own)>=bill)
+    p.check_weight=weight
+    return fixed193(p,sig)

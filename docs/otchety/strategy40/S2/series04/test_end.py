@@ -26,3 +26,16 @@ def test_two_names_share_capacity_and_charge_previous_loss():
     p.low[:120,1,2]=np.nan
     b=trade(p,r,Scenario(),[('A','D')])
     assert not b['A']['q'].any() and not b['D']['q'].any()
+
+
+def test_only_completed_sales_and_overnight_interest():
+    from .rules213 import choose
+    from .test_holds import example,Scenario,order,trade
+    p,e=example()
+    p.years=np.repeat([2015,2016,2017],[5,7,7])
+    h=trade(p,dict(D=order(p,e,e,e,62)),Scenario(),[('D',)])['D']
+    h['net']=1
+    assert choose(p,'B',0,0,h) and not choose(p,'B',5,0,h)
+    assert choose(p,'B',12,0,h) and choose(p,'A',12,0,np.repeat(h,3))
+    h['sell']=278
+    assert choose(p,'B',5,0,h) and not choose(p,'B',12,0,h)

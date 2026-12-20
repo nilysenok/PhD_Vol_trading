@@ -155,7 +155,10 @@ def replay(p,sig,b,key,cfg,entry,funds):
         d,j=int(row['day']),int(row['j'])
         size=None
         if hasattr(p,'check_weight'):
-            size=p.check_weight(key,d,j,b[b['day']<d])
+            prior=b[b['day']<d]
+            if hasattr(p,'history'):
+                prior=p.history[(p.history['q']>0)&(p.history['sell']<54*(d-p.history['day']))]
+            size=p.check_weight(key,d,j,prior)
             assert row['effective']==size
         limit=funds[d,j]
         if hasattr(p,'peer'):
@@ -216,6 +219,8 @@ def audit(p,name,n,output,folder):
         report=result['scenarios'][sc]
         with np.load(loc/(sc+'.npz')) as file:
             books=dict(file)
+        if getattr(p,'training',False):
+            p.history=books['D']
         wallets={k:settled(b,cfg,len(p.days)) for k,b in books.items()}
         totals[sc]={}
         money={}

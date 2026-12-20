@@ -171,6 +171,9 @@ def trade(p,rules,cfg,groups):
             for k,row in jobs:
                 if hasattr(p,'adjust'):
                     prior=books[k][books[k]['day']<d]
+                    if getattr(p,'training',False):
+                        old=books['D'][books['D']['day']<d]
+                        prior=old[(old['q']>0)&(old['day']+old['sell']//54<d)]
                     row['effective']=p.adjust(p,k,d,j,prior)
                     assert 0<=row['effective']<=1
                 if rules[k].accept[d+p.first,j]:
