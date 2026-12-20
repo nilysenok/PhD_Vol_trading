@@ -87,3 +87,36 @@ def verify292(p,sig):
         valid[i,j]=not p.late_hit[i-1,j]
     choices=dict(A=merged(p,d,t),B=merged(p,good,t),C=merged(p,valid,t),D=d,T=2*t)
     return check(p,sig,src,choices)
+
+
+def evening(p,src):
+    from series03.verify_orders import up
+    z,s,u=up(p)
+    active=reserve(p,u,5)
+    src[3]=active,np.full(z.shape,46),(p.close[:,:,45],z,s)
+    return active
+
+
+def verify293(p,sig):
+    from series03.verify_orders import recovery
+    src=sources(p)
+    u=evening(p,src)
+    t,d=src[1][0],src[2][0]
+    h=recovery(p)[2]
+    choices=dict(D=d*2,T=t,U=u*3)
+    for k in 'ABC':
+        choices[k]=np.zeros_like(d,int)
+    due={k:np.full(d.shape,278 if k=='U' else 224) for k in choices}
+    for i,j in zip(*np.where(d)):
+        choices['A'][i,j]=0 if u[i-5:i,j].any() else 2
+        choices['C'][i,j]=2 if h[i-20:i,j].any() else 0
+        starts=np.flatnonzero(t[i-3:i+1,j])
+        if len(starts):
+            start=i-3+starts[0]
+            if not d[start:i,j].any():
+                choices['B'][i,j]=2
+                due['B'][i,j]=224-54*(i-start)
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        return 56 if k=='U' and not t[i+1,j] else limit
+    p.expected=expected
+    return check(p,sig,src,choices,due)
