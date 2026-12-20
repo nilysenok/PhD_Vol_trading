@@ -168,3 +168,11 @@ msk,category,action,id,detail
 2026-12-20T18:02:44+0300,independent,end,S507_peer_matrix03,17345 bytes
 2026-12-20T18:02:44+0300,independent,elapsed,S507_peer_matrix03,1.292
 2026-12-20T18:02:51+0300,independent,elapsed,S607_print_checks,5.700
+2026-12-20T18:04:39+0300,independent,elapsed,S607_print_exhibits,9.940
+2026-12-20T18:04:51+0300,independent,elapsed,S607_funnel_fake,5.213
+2026-12-20T18:06:02+0300,independent,elapsed,S607_funding_quarters,10.366
+2026-12-20T18:06:40+0300,independent,elapsed,S607_fake_labels,5.155
+2026-12-20T18:07:20+0300,independent,elapsed,S607_filter_empty,5.572
+2026-12-20T18:08:07+0300,independent,elapsed,S607_print_subset,9.936
+2026-12-20T18:10:05+0300,docs,start,S507_matrix03_report,three peer receipts only
+2026-12-20T18:10:05+0300,docs,end,S507_matrix03_report,Git and copy receipts confirmed
