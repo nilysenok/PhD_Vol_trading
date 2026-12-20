@@ -212,3 +212,47 @@ def verify356(p,sig):
                 assert v[k]['intersection'][name]==[[n,z/100] for n,z in data]
     p.prove_pairs=prove
     return entries
+
+
+def verify357(p,sig):
+    from .verify_horizon import verify
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        t=i-p.first+4
+        if k=='C':
+            first=p.days[t].date()
+            ordinals=(first.fromordinal(day) for day in range(first.toordinal()+1,first.toordinal()+8))
+            return 440 if [a.month for a in ordinals if a.isoweekday()<6][3]==first.month else 224
+        for h in range(t if k=='A' else t+1,t+4):
+            when=p.days[h].date()
+            if k=='A' and when.isoweekday()==5 or (k=='B' and when.isoweekday()==1
+                and when.toordinal()-p.days[h-1].date().toordinal()==3):
+                return (h-t+4)*54+8
+        return 440
+    entries=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k,r in b.items():
+            totals=np.zeros((2,5))
+            gaps={}
+            mismatch=0
+            for x in r[r['q']>0]:
+                d=int(x['day'])
+                h=int(x['sell'])//54
+                for a in range(d+1,d+h+1):
+                    gap=(p.days[a]-p.days[a-1]).days
+                    amount=p.rf[a]*x['debit']/100
+                    totals[int(d>=p.split)]+=[gap,int(gap>2),gap if gap>2 else 0,amount,amount if gap>2 else 0]
+                if k=='A' and h<8 and x['nday']<0:
+                    key=str((p.days[d+h+1]-p.days[d+h]).days)
+                    gaps[key]=gaps.get(key,0)+1
+                if k=='C' and x['nday']<0:
+                    mismatch+=int((h==4)==(p.days[d+4].strftime('%Y%m')==p.days[d+8].strftime('%Y%m')))
+            assert np.allclose(v[k]['calendar'],totals,atol=1.e-6,rtol=0)
+            assert v[k]['miss']==mismatch and v[k]['following']==gaps
+    p.prove_pairs=prove
+    return entries

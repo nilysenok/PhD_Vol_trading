@@ -112,3 +112,20 @@ def test_owner_boundary_before_sale_and_future_entry():
     assert late.find(p,'A',605,0)==-1
     p.daybook[601,0]['sell']=267
     assert late.find(p,'A',605,0)==601
+
+
+def test_calendar_decision_uses_elapsed_dates_only():
+    import pandas as pd
+    from .rules357 import choose,fits
+    p,e=example()
+    p.days=pd.bdate_range('2019-01-21',periods=19)
+    def clock(k):
+        return choose(p,k,p.first,0,-1,None,None,None,None)
+    assert clock('A')==224 and clock('B')==278 and clock('C')==440
+    assert fits(p.days[4]) and not fits(p.days[5])
+    p.days=p.days[:6].append(pd.bdate_range('2019-02-01',periods=13))
+    p.rf[:]=.99
+    assert clock('A')==224 and clock('B')==278 and clock('C')==440
+    p.days=p.days[:5].append(pd.bdate_range('2019-01-29',periods=14))
+    assert clock('A')==224 and clock('B')==440 and clock('C')==440
+    assert choose(p,'B',p.first,0,p.first+3,None,None,None,None)==224
