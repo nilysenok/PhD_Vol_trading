@@ -174,3 +174,24 @@ def verify144(p,sig):
         t=1 if jumps.sum()>=h.sum() else 0 if h.max()<h.sum()/3 else 2
         tests[t][i,j]=True
     subset(p,sig,z,s,base,tests)
+
+
+def verify145(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        rates=[]
+        for start in [34,40]:
+            w=slice(start,start+6)
+            values=(p.low[i-40:i+1,j,w]*p.volume[i-40:i+1,j,w]).sum(1)
+            hist=pd.Series(values[:-1]).dropna().tail(20)
+            rates.append(values[-1]/hist.median() if len(hist)==20 else np.nan)
+        x,y=rates
+        if not np.isfinite(x+y) or not p.close[i,j,45]<p.close[i,j,39]:
+            base[i,j]=False
+        else:
+            tests[0][i,j]=y<=x and y<1
+            tests[1][i,j]=y>x>=1
+            tests[2][i,j]=y>=1>x
+    subset(p,sig,z,s,base,tests)

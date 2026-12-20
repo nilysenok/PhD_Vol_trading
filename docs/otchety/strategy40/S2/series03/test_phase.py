@@ -97,3 +97,15 @@ def test_gap_and_diffuse_declines():
     masks,initial=split(o,c,np.full((1,3),100.))
     assert np.array_equal(np.vstack(masks),np.eye(3,dtype=bool))
     assert initial.tolist()==[[False,True,False]]
+
+
+def test_hour_volume_available_before_order():
+    from series03.rules145 import ratio
+    p=example()
+    p.volume[120,:,40:46]*=2
+    p.volume[120,:,46:]=np.nan
+    assert np.allclose(ratio(p,40)[120],2.)
+    p.low[100:120,0,45]=np.nan
+    assert np.isfinite(ratio(p,40)[120,0])
+    p.low[99,0,45]=np.nan
+    assert np.isnan(ratio(p,40)[120,0])
