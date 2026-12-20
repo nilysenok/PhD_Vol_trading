@@ -129,3 +129,6 @@ msk,category,action,id,detail
 2026-12-20T17:34:07+0300,calc,end,S607_analysis_synthetic01,terminal 17:33:59 PASS receipt 12357c9c...6d9b
 2026-12-20T17:34:07+0300,calc,elapsed,S607_analysis_synthetic01,368.56
 2026-12-20T17:34:07+0300,independent,mark,S507_COUNT_01,17:33:10-17:33:24 concurrent two acts verified 104 distinct ids
+2026-12-20T17:37:51+0300,independent,start,S507_peer_matrix01,44 files synthetic only
+2026-12-20T17:37:57+0300,independent,end,S507_peer_matrix01,STOP year-symbol grid zero calls
+2026-12-20T17:37:57+0300,independent,elapsed,S507_peer_matrix01,0.249
