@@ -104,3 +104,13 @@ def test_boundary_age_without_future_prices():
     a,b,c,d=prior(w)
     assert a.tolist()==[[True,False,False,False]] and b.tolist()==[[False,True,False,False]]
     assert c.tolist()==[[False,False,True,False]] and d.sum()==3
+
+
+def test_gain_from_last_week_and_one_jump():
+    from .rules226 import prior
+    w=np.tile(np.linspace(100.,120.,61),(1,17,1))
+    w[0,0,:56]=100.
+    w[0,0,56:]=130.
+    a,b,c,d=prior(w)
+    assert d[0,0] and not a[0,0] and not b[0,0] and not c[0,0]
+    assert a[0,1] and b[0,1] and c[0,1]

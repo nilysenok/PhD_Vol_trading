@@ -247,3 +247,19 @@ def verify225(p,sig):
     b=d&(y<prior)&(later<=prior)&(y>y.shift())
     c=d&(y>prior)&(y.shift()>prior)&(y.shift(2)>prior)
     return prior_signals(p,sig,[v.values for v in [a,b,c,d]])
+
+
+def verify226(p,sig):
+    import pandas as pd
+    y=pd.DataFrame(p.close[:,:,45]).shift()
+    valid=y.rolling(61).count().values==61
+    u=np.log(y/y.shift(60)).values
+    past=np.log(y.shift(5)/y.shift(60)).values
+    peak=np.log(y/y.shift()).rolling(60).max().values
+    a,b,d=[np.zeros_like(valid) for _ in range(3)]
+    for i in np.flatnonzero(valid.sum(1)>=13):
+        a[i]=rank(past[i],valid[i])&(past[i]>0)
+        d[i]=rank(u[i],valid[i])&(u[i]>0)
+        for j in np.flatnonzero(valid[i]&(u[i]>0)):
+            b[i,j]=sum(p.close[t,j,45]>p.close[t-5,j,45] for t in range(i-1,i-61,-5))>=8
+    return prior_signals(p,sig,(a,b,d&(peak<u/2),d))
