@@ -32,6 +32,9 @@ def current():
     pins = {str(p.relative_to(HERE.parent)):digest(checked_bytes(p)) for p in paths}
     require([pins[k] for k in ('S503_COUNT_01.json','S5/candidate/check02.jsonl','S5/s504/place01.jsonl',
             'S5/s504/estimate01.jsonl','S5/s504/replay02.jsonl')]==[STAMP,OLD,PLACEMENT,PLAN,REPLAY],'pins')
+    require(pins['audit_s504.py']=='6e3591aeacfab091e52afafa879f0cd326ebe4150f4ea115ada9269adf118560'
+            and pins['audit_s504_disk.py']=='2b0db702f00411b791e4ec1278ede14755ee6d6c20adc9f86a61ed25414218e9',
+            'unreviewed verification')
     require(pins['S5/RESULTS.csv']=='02e03bca6318c0ef8923fbcc115df06b0520dc334e5a05a3dff5761ba14d9552',
             'S5 registry changed')
     return dict(control=ctrl.current(),source=smoke.freeze(),files=pins)
