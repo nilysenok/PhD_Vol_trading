@@ -28,3 +28,13 @@ def test388_sequence(delay):
     p.nbars=p.present.sum(2)
     x=run()['B']
     assert x['early_due']==51+delay and x['early_miss'] and x['sell']==62
+
+
+def test388_daily_market_has_no_stock_dimension():
+    from .rules388 import rules,GROUPS
+    from .milestone import same
+    p=shock()
+    b=mixed(p,rules(p),Scenario(),GROUPS)
+    p.market[121,8,0]=110.
+    t=same(p,b['A'],b['F'])
+    assert t['paired']==[1,0] and t['equal'][0]<t['profit'][0]

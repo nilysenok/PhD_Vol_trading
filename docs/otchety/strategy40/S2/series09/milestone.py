@@ -43,7 +43,7 @@ def same(p,x,y):
     i,j=p.first+a['day'],a['j']
     opening=p.market[i,a['buy'],0]
     def sale(t):
-        return p.market[i+t['sell']//54,j,t['sell']%54,0]
+        return p.market[i+t['sell']//54,t['sell']%54,0]
     diff=a['net']-b['net']-a['debit']*(sale(a)-sale(b))/opening
     use=np.isfinite(diff)
     result=split(p,x,y)
