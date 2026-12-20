@@ -90,3 +90,17 @@ def test_discount_uses_no_current_day_in_band_and_requires_complete_hour():
     assert v.max()==1 and not a and b and c
     hour[0,0,3]=np.nan
     assert not discount(v,hour,close)[2]
+
+
+def test_activity_ignores_today_and_requires_yesterday():
+    from .rules280 import liquidity
+    t=np.ones((28,1))
+    w=t.copy()
+    t[20:25]=.5
+    t[25]=2.
+    t[26]=np.nan
+    w[25]=.5
+    z=np.full((28,1,1),-2.)
+    a,b,c=liquidity(t,w,z)
+    assert a[26] and b[26] and c[26]
+    assert not a[27] and not b[27] and not c[27]

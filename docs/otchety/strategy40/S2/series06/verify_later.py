@@ -261,3 +261,32 @@ def verify279(p,sig):
                 c[i,j]=(np.isfinite(early).all() and max(x[-1],today[h+2])<m-s<=max(early))
             yield h,z,sc,(a,b,c,d)
     return filtered(p,sig,rows())
+
+
+def verify280(p,sig):
+    from statistics import median
+    def rows():
+        t=np.sum(p.volume[:,:,1:43]*p.low[:,:,1:43],axis=-1)
+        move=abs(np.log(p.close[:,:,42]/p.open[:,:,1]))
+        for h,z,sc,masks in clock_rows(p):
+            d=masks[0]
+            a,b,c=[np.zeros_like(d) for _ in range(3)]
+            for i,j in zip(*np.where(d)):
+                data=[(t[l,j],move[l,j]) for l in range(max(0,i-60),i) if np.isfinite(t[l,j])]
+                if len(data)<26 or not np.isfinite(t[i-1,j]):
+                    continue
+                x,y=zip(*data[-26:])
+                m,r=median(x[:20]),median(y[:20])
+                a[i,j]=sum(u<m for u in x[-5:])>=3
+                b[i,j]=all(u<m for u in x[20:25]) and x[25]>=m
+                c[i,j]=x[25]>m and y[25]<r<abs(z[i,j])
+            yield h,z,sc['A'],(a,b,c,d)
+    entry=filtered(p,sig,rows())
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        cost=sum(int(r['debit']) for r in book)
+        profit=sum(int(r['net']) for r in book)
+        assert cost/100==report['debit'] and abs(10000*profit/max(1,cost)-report['earned_bp'])<1.e-8
+    p.proof=proof
+    return entry
