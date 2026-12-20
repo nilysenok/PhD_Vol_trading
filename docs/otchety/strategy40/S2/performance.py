@@ -19,11 +19,22 @@ def bootstrap(x, split, block, repeats=20000):
         n = len(v)
         starts = rng.integers(n, size=(repeats, (n + block - 1) // block))
         ends = starts + np.minimum(block, n - np.arange(0, n, block))
-        prefix = np.r_[0., np.cumsum(np.tile(v, 2))]
-        sm = (prefix[ends] - prefix[starts]).sum(axis=1) / n
+        prefix = np.r_[0, np.cumsum(np.tile(v, 2))]
+        sums = (prefix[ends] - prefix[starts]).sum(axis=1)
+        sm = sums / n
         means.append(sm)
-        pv.append((1 + int((sm >= 2 * v.mean()).sum())) / (1 + repeats))
+        pv.append((1 + int((sums >= 2 * v.sum()).sum())) / (1 + repeats))
     return dict(lb=np.sort(np.minimum(*means))[repeats // 20 - 1], p=max(pv))
+
+
+def money_bootstrap(net_kopecks, shift, split, block, capital):
+    per_bp=capital//100
+    assert per_bp*100==capital and (shift*per_bp).is_integer()
+    x=net_kopecks+int(shift*per_bp)
+    assert x.dtype.kind=='i'
+    result=bootstrap(x,split,block)
+    result['lb']/=per_bp
+    return result
 
 
 def holm(values):
@@ -118,7 +129,7 @@ def contrast(p, a, b, cfg, shift, full):
     if full:
         top = np.argsort(-daily, kind='stable')[:3]
         stats.update(
-            blocks={str(k): bootstrap(feature, p.split, k) for k in (21, 10, 42)},
+            blocks={str(k): money_bootstrap(gap.sum(1),float(shift),p.split,k,cfg.capital) for k in (21, 10, 42)},
             top3=[str(p.days[k].date()) for k in top],
             without_top3=np.delete(daily, top).mean(),
             years={str(y): gap[p.days.year == y].sum()/100 for y in p.days.year.unique()},

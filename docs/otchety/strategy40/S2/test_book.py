@@ -343,3 +343,13 @@ def test_midday_signal():
     assert all(r[k].accept[120,0] for k in 'ABC')
     p.close[120,0,12]=92
     assert not rules(p)['B'].accept[120,0]
+
+
+def test_exact_equalities():
+    from performance import money_bootstrap
+    v=np.zeros(146,dtype=np.int64)
+    v[[5,37,84,108]]=[1523,-118,1221,522]
+    for k in (10,21,42):
+        r=money_bootstrap(v,0.,70,k,10000000)
+        lb,p=sampling(v,70,k)
+        assert r['p']==p and r['lb']==lb/100000

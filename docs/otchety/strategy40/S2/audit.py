@@ -170,13 +170,13 @@ def sampling(x, split, block=21):
     for part in np.split(x, [split]):
         n = len(part)
         indexes = rng.integers(0, n, size=(20000, math.ceil(n/block)))
-        sums = np.zeros(len(indexes))
+        sums = np.zeros(len(indexes),dtype=part.dtype)
         for k, starts in enumerate(indexes.T):
             length = min(block, n-k*block)
             slices = np.lib.stride_tricks.sliding_window_view(np.r_[part, part[:length]], length)
             sums += slices.sum(axis=1)[starts]
         means.append(sums/n)
-        pvals.append((1 + (sums/n - part.mean() >= part.mean()).sum())/20001)
+        pvals.append((1 + (sums >= 2 * part.sum()).sum())/20001)
     return np.partition(np.min(means, axis=0), 999)[999], max(pvals)
 
 
@@ -258,9 +258,12 @@ def audit(name, output):
             if scenario == 'base':
                 tested[left] = {}
                 for k in (21, 10, 42):
-                    lb, pv = sampling(x+shift, p.split, k)
+                    daily = (money[left]-money[right]).sum(axis=1)
+                    unit=cfg.capital//100
+                    lb, pv = sampling(daily+round(shift*unit), p.split, k)
+                    lb/=unit
                     ref = test['blocks'][str(k)]
-                    assert abs(lb-ref['lb']) < 1.e-10 and abs(pv-ref['p']) <= 1/20001+1e-12
+                    assert abs(lb-ref['lb']) < 1.e-10 and pv==ref['p']
                     tested[left][k] = (lb, pv)
     details = dict(source=name, summary=sha(loc/'summary.json'), max_error=max(errors),
                    totals=totals, bootstrap=tested, comparisons=len(errors)*4)
