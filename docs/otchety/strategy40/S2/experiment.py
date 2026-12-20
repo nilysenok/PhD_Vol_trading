@@ -68,6 +68,9 @@ def calculate(p, module, dest, number):
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number==97:
+            for k in 'AB':
+                summary[scenario]['C_'+k]=contrast(p,arrays['C'],arrays[k],cfg,0,False)
         if number==95 and scenario=='base':
             summary[scenario]['orientation']=module.distribution(p,books)
         if number==93:
@@ -127,6 +130,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n==97:
+        sources.extend(['rules90.py'])
     if n==96:
         sources.extend(['rules60.py','rules90.py'])
     if n==88:

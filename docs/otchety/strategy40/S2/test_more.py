@@ -171,3 +171,10 @@ def test_priority_limited():
     r=np.array([[.2,.2,.1],[np.nan,.5,.3]])
     mask=np.array([[True,True,False],[True,False,False]])
     assert priority(mask,r).tolist()==[[True,False,False],[False,False,False]]
+
+
+def test_switch_no_double():
+    from rules97 import filters
+    a=np.array([True,False,True])
+    b=filters(a,~a,np.array([0,-1,1]),np.array([.4,.5,1]),np.ones(3))
+    assert b['C'].tolist()==[True,True,False]

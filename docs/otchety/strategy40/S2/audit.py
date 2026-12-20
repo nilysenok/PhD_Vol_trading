@@ -263,6 +263,8 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number']==97:
+            check_signals.common_orders(books)
         if result['number']==88:
             for k in 'ABCD':
                 rows=books[k][books[k]['q']>0]

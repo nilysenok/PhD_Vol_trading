@@ -156,6 +156,8 @@ def judge(out, pairs, number):
         t = tests[left]
         t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number==97 and left=='C':
+            t['powered'] &= all(min(main['C_'+k]['different'])>=10 for k in 'AB')
         if number==93 and left in 'BC':
             t['powered'] &= min(main['partial'][left]['halves'])>=10
             if left=='C':
@@ -244,6 +246,10 @@ def judge(out, pairs, number):
             t['checks']['fill'] = m['fill_requested'] >= .5
         t['goals'] = [m['sharpe'] >= 1.98, m['annual_pct'] >= 4.4,
                       m['drawdown_pct'] <= 4.8, m['positive_pct'] >= 58.8]
+        if number==97:
+            t['checks']['goals']=all(t['goals'])
+            if left=='C':
+                t['checks']['single']=all(min(main['C_'+k]['halves'])>0 for k in 'AB')
         t['effect'] = all(t['checks'].values())
     rejected = not any(tests[a]['effect'] for a, _, _ in pairs)
     powered = all(tests[a]['powered'] for a, _, _ in pairs)

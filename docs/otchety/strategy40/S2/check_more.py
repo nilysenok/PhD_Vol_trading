@@ -396,3 +396,40 @@ def verify96(p,sig):
             turn=min(histturn(p,i,j,h) or 0 for h in (3,9))
             assert sig['Cweight'][d,j]==(1 if turn*17>=100000000 else .25)
         assert list(np.flatnonzero(sig['Aaccept'][d]))==([min(risk,key=risk.get)] if risk else [])
+
+
+def verify97(p,sig):
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    x[~np.isfinite(p.market[:,1:3]).all((1,2))]=np.nan
+    m=np.log(p.market[:,2,3]/p.market[:,1,0])
+    y=p.calendar.year
+    def threshold(v):
+        a=v[(y>=2015)&(y<=2016)&np.isfinite(v)]
+        if len(a)<250:
+            return np.nan
+        center=median(a)
+        s=median(abs(a-center))*1.4826
+        return min(0,center-2*s) if s>0 else np.nan
+    tests={k:np.zeros_like(x,bool) for k in 'ABCDT'}
+    for j in range(len(NAMES)):
+        a,b=threshold(x[:,j]),threshold(x[:,j]-m)
+        if not np.isfinite(a+b):
+            continue
+        d=(x[:,j]<a)&(y>=2017)
+        t=(x[:,j]-m<b)&(y>=2017)
+        for i in np.flatnonzero(d|t):
+            ratios=[]
+            for k in (1,2):
+                v=p.volume[i-40:i+1,j,k]*p.low[i-40:i+1,j,k]
+                hist=v[:-1][np.isfinite(v[:-1])]
+                if len(hist)>=20:
+                    ratios.append(v[-1]/median(hist[-20:]))
+            if len(ratios)==2:
+                tests['D'][i,j],tests['T'][i,j]=d[i],t[i]
+                if ratios[0]<1<=ratios[1]:
+                    tests['A'][i,j],tests['B'][i,j]=d[i],t[i]
+                    tests['C'][i,j]=t[i] if m[i]<0 else d[i]
+    for k,w in tests.items():
+        for name in ('signal','accept'):
+            assert np.array_equal(w[p.first:],sig[k+name])
