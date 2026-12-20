@@ -76,3 +76,58 @@ def test_long_calendar_comparison():
         x,y=b[k],b['W']
         assert 54*int(x[0]['day'])>32767
         compare350(p,x,y,two.contrast(p,x,y,cfg),cfg)
+
+
+def second_case():
+    import pandas as pd
+    from . import rules351
+    p,n=example()
+    p.days=pd.date_range('2018-12-29',periods=19)
+    p.split=3
+    n[:]=False
+    n[122,6]=True
+    m=np.zeros_like(n)
+    m[[120,125,130],:8]=True
+    src=order(p,np.where(m,-.1,np.nan),np.where(m,.01,np.nan),m,224)
+    src.reference=np.where(m,100.,np.nan)
+    p.close[126,:,1]=99.9
+    p.open[126,:,2:4]=99.9
+    p.open[126,1,2:4]=100.
+    p.present[124,2,8:51]=False
+    p.open[120,3,10:12]=110.
+    p.open[124,4,8]=90.
+    p.close[126,5,1]=np.nan
+    hits=np.zeros_like(n,int)
+    hits[:,0:7]=22
+    r=rules351.setup(p,src,np.full_like(m,10,int),n,hits)
+    return p,r
+
+
+def test_second_requires_fill_and_sold_funds():
+    from . import rules351 as repeat
+    from .verify_restart import prove351
+    from series07.at_open import mixed
+    p,r=second_case()
+    for delay in (0,1):
+        cfg=Scenario(delay=delay)
+        b=mixed(p,r,cfg,repeat.GROUPS)
+        for k in 'ABC':
+            x=b[k]
+            y=x[x['phase']==2]
+            assert y[3]['reason']=='no_first' and y[6]['reason']=='N'
+            assert y[2]['source_sell']==51
+            assert y[0]['trigger_day']==0 and y[0]['release']==8
+            if k=='C':
+                assert y[1]['status']=='guard' and y[1]['guard']==100
+                assert y[0]['q'] and y[0]['guard']==100
+                assert y[4]['reason']=='no_confirm' and y[5]['reason']=='no_guard'
+            elif k=='B':
+                assert y[7]['reason']=='no_hit'
+            else:
+                assert y[4]['posted']<y[0]['posted']
+            v=repeat.breakdown(p,x,b['U'],b['T'],cfg)
+            from book import matrices
+            for label,key in [('short','T'),('frequent','X')]:
+                a=matrices(p,x,cfg)['net']-matrices(p,b[key],cfg)['net']
+                v[label]=[z.sum()/100 for z in np.split(a,[p.split])]
+            prove351(p,x,b['T'],b['U'],b['X'],cfg,v)

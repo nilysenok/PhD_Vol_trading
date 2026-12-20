@@ -139,3 +139,156 @@ def verify350(p,sig):
                 assert v[k][name]==[early/100,(total-early)/100]
     p.prove_pairs=prove
     return entries
+
+
+def verify351(p,sig):
+    from fractions import Fraction
+    from series07.verify_final import protected_fill
+    entries=delayed(p,sig,{},False)
+    n=reserve(p,up(p)[2],5)
+    new={slot:pressure(p,slot-3,slot) for slot in (22,25,28,31)}
+    ref=sig['Tsignal']
+    cases={}
+    for k in 'ABC':
+        delay=6 if k=='C' else 5
+        after=np.roll(ref,delay,0)
+        assert not (ref&after).any()
+        clocks=entries['T'].copy()
+        triggers=sig['Ttrigger_day'].copy()
+        for d,j in zip(*np.where(ref)):
+            i=p.first+d+delay
+            new_hit=next((z for z in new if new[z][i,j]),None)
+            clocks[d+delay,j]=(new_hit or 31) if k=='B' else 2
+            triggers[d+delay,j]=d
+            cases[k,d+delay,j]=(d,new_hit)
+        entries[k]=clocks
+        for f,v in [('signal',after|ref),('accept',ref|after),('trigger_day',triggers),
+                    ('anchor',np.where(after,116 if k=='C' else 170,224))]:
+            assert np.array_equal(sig[k+f],v)
+        for f in ('reference','shock','scale'):
+            values=sig['T'+f].copy()
+            values[after]=values[ref]
+            assert np.allclose(sig[k+f],values,equal_nan=True)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'target']==np.inf)
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        return 224 if k=='U' and any(n[i:i+4,j]) else limit
+    def snapshot(b,cfg):
+        p.prior={(k,a['day'],a['j']):a for k in 'ABC' for a in b[k] if ref[a['day'],a['j']]}
+    def reason(k,d,j):
+        if (k,d,j) not in cases:
+            return 'order'
+        t,hit=cases[k,d,j]
+        prior=p.prior[k,t,j]
+        if prior['q']==0:
+            return 'no_first'
+        assert (int(t)+int(prior['sell'])//54)<d
+        if n[p.first+t:p.first+t+4,j].any():
+            return 'N'
+        if k=='B' and hit is None:
+            return 'no_hit'
+        z=p.close[p.first+d,j,entries[k][d,j]-1]
+        if not np.isfinite(z):
+            return 'no_guard'
+        return 'no_confirm' if k=='C' and not z<prior['x'] else 'order'
+    def submitted(row,k,i,j,h,money,lot,cfg):
+        if k!='C' or (k,i-p.first,j) not in cases:
+            return protected_fill(row,k,i,j,h,money,lot,cfg,p)
+        prior=p.prior[k,i-p.first-6,j]
+        limit=Fraction(str(prior['x']))
+        guard=min(limit,Fraction(str(p.close[i,j,1]))*201/200)
+        q=lot*(money//(guard*Fraction(10000+cfg.bp,10000)*lot))
+        assert (row['posted'],row['guard'])==(q,float(guard))
+        o=p.open[i,j,h]
+        if not q:
+            assert row['status']=='sub_lot'
+        elif not np.isfinite(o):
+            assert row['status']=='no_open'
+        elif Fraction(str(o))>=limit or Fraction(str(o))>guard:
+            assert row['status']=='guard'
+        else:
+            assert row['route']=='market'
+            return o,q
+        return None
+    p.snapshot,p.expected,p.submitted=snapshot,expected,submitted
+    p.check_weight=lambda k,d,j,prior:int(reason(k,d,j)=='order')
+    def prove(b,v,cfg):
+        compare(p,b['U'],b['T'],v['U'])
+        for k,r in b.items():
+            kept=set()
+            for a in r:
+                d,j=a['day'],a['j']
+                second=(k,d,j) in cases
+                t=cases[k,d,j][0] if second else d
+                nd=-1 if k=='X' else next((z for z in range(t,t+4) if n[p.first+z,j]),-1)
+                key=t,j,1+int(second)
+                assert key==(a['trigger_day'],a['j'],a['phase']) and key not in kept
+                kept.add(key)
+                assert (a['nday'],a['release'])==(nd,t+(4 if k=='X' else 8))
+                sell=-1
+                if second and p.prior[k,t,j]['q']:
+                    sell=p.prior[k,t,j]['sell']%54
+                assert (a['reason'],a['source_sell'])==(reason(k,d,j),sell)
+                if a['status']=='filter':
+                    assert not any(a[h] for h in ('posted','guard','limit'))
+            if k in 'ABC':
+                prove351(p,r,b['T'],b['U'],b['X'],cfg,v[k])
+    p.prove_pairs=prove
+    return entries
+
+
+def prove351(p,r,t,u,x,cfg,v):
+    fields='unchanged changed absent repeat complete skip year boundary first later gross fee slip size missed new'.split()
+    values={k:[0,0] for k in fields}
+    residual=[0.,0.]
+    def indexed(z):
+        if not z['q']:
+            return 0.
+        i=p.first+int(z['day'])
+        a=p.market[i,z['buy'],0]
+        b=p.market[i+z['sell']//54,z['sell']%54,0]
+        return z['net']-(b-a)/a*z['debit']
+    by_id={(a['trigger_day'],a['j'],a['phase']):a for a in r}
+    assert len(by_id)==2*len(t)==len(r)
+    for c,d in zip(t,u):
+        day,j=c['day'],c['j']
+        a=by_id[day,j,1]
+        b=by_id[day,j,2]
+        h=int(day>=p.split)
+        shared=bool(a['q'] and c['q'])
+        if shared:
+            assert (a['x'],a['sell'],a['o'],a['buy'])==(c['x'],c['sell'],c['o'],c['buy'])
+            values['unchanged' if a['q']==c['q'] else 'changed'][h]+=1
+            q=min(a['debit'],d['debit'])
+            gain=(indexed(a)+indexed(b))*q/a['debit']-indexed(d)*q/d['debit']
+            if np.isfinite(gain):
+                residual[h]+=gain/100
+                values['complete'][h]+=int(b['q']>0)
+        values['first'][h]+=int(a['net']-c['net'])
+        values['later'][h]+=int(b['net'])
+        values['absent'][h]+=int(a['q']==0)
+        if b['q']:
+            values['year'][h]+=int(p.days[day].year!=p.days[b['day']].year)
+            values['boundary'][h]+=int(day<p.split<=b['day'])
+        if shared and b['q']:
+            assert (int(b['day'])+b['sell']//54,b['sell']%54,b['x'])==(day+8,d['sell']%54,d['x'])
+            q=int(min(a['q'],b['q'],c['q']))
+            cash=amount(a['x'],q,-cfg.bp)
+            purchase=amount(b['o'],q,cfg.bp)
+            before=integer(amount(a['x'],q,0))-integer(amount(b['o'],q,0))
+            fee=integer(cash/2000)+integer(purchase/2000)
+            paid=integer(cash)-integer(purchase)
+            values['repeat'][h]+=1
+            values['gross'][h]+=before
+            values['fee'][h]+=fee
+            values['slip'][h]+=before-paid
+            values['size'][h]+=int(c['net']+b['net']-d['net'])-paid+fee
+        else:
+            values['skip'][h]+=int(c['sell']!=d['sell'])
+            values['missed'][h]+=int(d['net']-c['net'])
+            values['new'][h]+=int(b['net'])
+    assert np.allclose(residual,v['adjusted'],atol=1.e-6,rtol=0)
+    for i,k in enumerate(fields):
+        assert np.array_equal(v[k],np.array(values[k])/(1 if i<8 else 100))
+    for label,ref in [('short',t),('frequent',x)]:
+        early=earliest_net(r,p.split)-earliest_net(ref,p.split)
+        assert v[label]==[early/100,(sum(r['net'])-sum(ref['net'])-early)/100]
