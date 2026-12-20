@@ -241,3 +241,11 @@ def test385_same_previous_day():
     p.open[120,0,7]=205.
     p.close[120,0,9]=198.
     assert choose_today()=='T'
+
+
+def test385_missing_before_sorting():
+    from .verify_prices import basis,complete_prior
+    p=shock()
+    p.close[119,0,1]=np.nan
+    assert np.isfinite(basis(p,10)[1][119,0])
+    assert not complete_prior(p,10)[119,0]

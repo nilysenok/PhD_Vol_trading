@@ -255,6 +255,10 @@ def verify384(p,sig):
     return verify384(p,sig)
 
 
+def complete_prior(p,t):
+    return np.isfinite(p.close[:-1,:,t-9:t-3]).all(2)
+
+
 def verify385(p,sig):
     from .verify_select import validate
     clocks={k:np.zeros(p.close.shape[:2],int) for k in 'ABCTU'}
@@ -262,7 +266,7 @@ def verify385(p,sig):
         today=standard(p,t)
         clocks['T'][today]=t
         lo,m,hi,_,c=basis(p,t)
-        a=(lo[1:]<=m[:-1])&(m[:-1]<=hi[1:])
+        a=complete_prior(p,t)&(lo[1:]<=m[:-1])&(m[:-1]<=hi[1:])
         clocks['A'][1:][today[1:]&a]=t
         yesterday=p.close[:-1,:,53]
         clocks['C'][1:][today[1:]&(99*yesterday>100*c[1:])]=t
