@@ -86,7 +86,9 @@ def rules(p):
     return setup(p,first,s,fall(p,49,51))
 
 
-def changes(p,x,y):
+def changes(p,x,y,cfg):
+    from book import price,charge
+    term=np.zeros(2,np.int64)
     right={(r['day'],r['j'],r['buy']):r for r in y if r['q']}
     totals=np.zeros((2,6),np.int64)
     for r in x[x['q']>0]:
@@ -95,12 +97,17 @@ def changes(p,x,y):
         if old is None:
             a[:2]+=[1,r['net']]
         else:
-            assert r['sell']==old['sell'] and r['o']==old['o'] and r['x']==old['x']
+            assert r['o']==old['o']
+            q=int(min(r['q'],old['q']))
+            def credit(row):
+                value,fee=charge(q,price(row['x'],-cfg.bp))
+                return value-fee
+            term[int(r['day']>=p.split)]+=credit(r)-credit(old)
             a[2:4]+=[1,r['net']-old['net']]
     for old in right.values():
         totals[int(old['day']>=p.split),4:]+=[1,old['net']]
     assert totals[:,1].sum()+totals[:,3].sum()-totals[:,5].sum()==x['net'].sum()-y['net'].sum()
-    return dict(flow=totals[:,::2],amount=totals[:,1::2]/100,
+    return dict(term=term/100,size=(totals[:,3]-term)/100,flow=totals[:,::2],amount=totals[:,1::2]/100,
                 scaled=normalized(scale(p,x),scale(p,y)))
 
 
@@ -113,7 +120,7 @@ def detail(p,b,arr,cfg):
         extra[k]=dict(late_count=[(yes&m).sum() for m in halves],
               late_net=[x['net'][yes&m].sum()/100 for m in halves],again=(x['retry']>0).sum(),
               first_guard=(x['reason']=='guard').sum(),
-              morning=changes(p,x,b['T']),evening=changes(p,x,b['U']))
+              morning=changes(p,x,b['T'],cfg),evening=changes(p,x,b['U'],cfg))
     return extra
 
 

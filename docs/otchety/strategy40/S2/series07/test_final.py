@@ -87,3 +87,22 @@ def test_mixed_calendar_dependencies_all_resolve_in_the_series_folder():
     from .runner import FOLDER,sources
     from . import rules333
     assert all((FOLDER/path).is_file() for path in sources(333,rules333))
+
+
+def test_shared_evening_purchase_does_not_imply_a_common_sale():
+    from .rules333 import setup,GROUPS,changes
+    from .verify_final import flow_check
+    from .at_open import mixed
+    p,m=example()
+    p.split=10
+    e=np.zeros_like(m)
+    e[122,0]=True
+    p.open[126,0,8]=102.
+    y=p.close[:,:,45]
+    r=order(p,y,y,m,224,2)
+    cfg=Scenario()
+    b=mixed(p,setup(p,r,np.zeros_like(m),e),cfg,GROUPS)
+    assert b['C'][1]['sell']==116 and b['U'][0]['sell']==224
+    t=changes(p,b['C'],b['U'],cfg)
+    assert t['term'][0]<0 and t['flow'][0,1]==1
+    flow_check(p,b['C'],b['U'],t,cfg)

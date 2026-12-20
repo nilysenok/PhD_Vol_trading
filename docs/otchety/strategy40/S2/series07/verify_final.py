@@ -99,7 +99,8 @@ def protected_fill(row,key,i,j,k,money,lot,cfg,p):
     return o,qty
 
 
-def flow_check(p,x,y,t):
+def flow_check(p,x,y,t,cfg):
+    term=np.zeros(2,np.int64)
     def group(z):
         return {(r['day'],r['j'],r['buy']):r for r in z if r['q']}
     left,right=group(x),group(y)
@@ -111,8 +112,12 @@ def flow_check(p,x,y,t):
         h=0 if b is None else 2 if a is None else 1
         flow[idx,h]+=1
         if h==1:
-            assert (a['sell'],a['x'],a['o'])==(b['sell'],b['x'],b['o'])
+            assert a['o']==b['o']
+            for side,row in ((1,a),(-1,b)):
+                proceeds=amount(row['x'],int(min(a['q'],b['q'])),-cfg.bp)
+                term[idx]+=side*(integer(proceeds)-integer(proceeds/2000))
         value[idx,h]+=a['net'] if h==0 else b['net'] if h==2 else a['net']-b['net']
+    assert np.array_equal(term/100,t['term']) and np.array_equal((value[:,1]-term)/100,t['size'])
     assert np.array_equal(flow,t['flow']) and np.array_equal(value/100,t['amount'])
     def amounts(rows):
         totals=np.zeros((2,2))
@@ -223,7 +228,7 @@ def verify333(p,sig):
                     dates[int(a['day']>=p.split)]+=[1,a['net']]
             assert np.array_equal(dates[:,0],t['late_count']) and np.array_equal(dates[:,1]/100,t['late_net'])
             assert (t['again'],t['first_guard'])==((x['retry']>0).sum(),(x['reason']=='guard').sum())
-            flow_check(p,x,b['T'],t['morning'])
-            flow_check(p,x,b['U'],t['evening'])
+            flow_check(p,x,b['T'],t['morning'],cfg)
+            flow_check(p,x,b['U'],t['evening'],cfg)
     p.prove_pairs=prove
     return slots
