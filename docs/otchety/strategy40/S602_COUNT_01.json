@@ -1,0 +1,63 @@
+{
+  "N": 20632,
+  "current": {
+    "S5": 9499,
+    "S6": 11133
+  },
+  "event": "PASS",
+  "previous": "a7e9ae5a86345828e0f9c9f5721fc782fbdef5110370795024e7f9d5e0fb44a7",
+  "publications": [
+    {
+      "charged": 409059328,
+      "files": 307,
+      "grant": "ad71418a69e48dd181dbc82a66678e998802ea0bdc302dba61f26a29b4ee69f2",
+      "ids": [
+        "36615d8bd9624ed48b0210330d1f3e92",
+        "316506001da54c0193d4ed7bde5ed79e",
+        "4dca42881d5a4951ae11bd0555857426",
+        "231b8c1458994b0390b8833661c319f4",
+        "f85076a088784256bc3049871c195a5b",
+        "fa4bec081b13427a9106783b7dd339d0",
+        "c7b3896aac8d43dab3acd5cc86ebf8e5",
+        "61e87231bda34782a74f0ab3a23ab7f9",
+        "24ffcdad716441b4bd57c9438ff50770",
+        "9a8c3ddec0914d5dabdbc81f76673cde",
+        "a33c464ea7f24d2482cf95ff5561f5f3",
+        "091d0912e4be4f0e8d927f7ad9197519"
+      ],
+      "lifecycle": "039ea17d61435670bdbcf424d0c9e2d38c792ef6cea2a5845b513398b57bf4cb",
+      "proof": "cfe8ebe8757ed4ddae78536d421b490d1df5f5358dbdaf2817890da0c5cee03a",
+      "receipt": "bf2c7f8e6b576716fe7787c3831f2f49b691a14e7abf1a83e2b20f12c6d98924",
+      "registry": "f4ef679dba4f3b13a16fd2b6050f37285fb56182f0ddda73dca355a206aa5045",
+      "role": "author",
+      "run": "7dde4b3e3e06420c87ef6aed861f555e",
+      "strategy": "S6"
+    },
+    {
+      "charged": 444153856,
+      "files": 307,
+      "grant": "5db7032302c7e2beb7fdef38e201fe0899089eadbaff9fd99b7d59ab4b0eb45f",
+      "ids": [
+        "cdf8f9e4e60249e39d5aa287bcdc9916",
+        "0cf944ce043140c69799b4d012d020c5",
+        "ec7a793d7ece48e4969dc96593696e98",
+        "bbd3ce9286734e9f8ce3c9fc5ce78fc3",
+        "ac4e736c1358445da44c4a80a8e86cc2",
+        "7e1f5f70b90c45e9b68063e49c754b5f",
+        "3931212e6b134bd888e88ffde2fe2118",
+        "944e7c0a9a844feeb56dce072679fa9e",
+        "44cc801f59ae4b7981a4369785ce80be",
+        "139768db8dbb4df9a79255a464c4e521",
+        "52821c569fd1491e8cdbb2c5ee231b3e",
+        "128192ddfdea4271aa7e2ab30b04dbfd"
+      ],
+      "lifecycle": "f9b889092eda1f2d210fcb0d69e1428f9db475336156b4e22b465f8a7bbef31f",
+      "proof": "cfe8ebe8757ed4ddae78536d421b490d1df5f5358dbdaf2817890da0c5cee03a",
+      "receipt": "b5841fd58cbd038cba7ca52ffa4ea187a82b0ef40a9f874c76e3096df63db901",
+      "registry": "6df53d92aa86a39daf2c66f843549754df7fa67ff83733fd5db7f1e10fbcc98c",
+      "role": "independent",
+      "run": "fd8274b0a9de4770b1bd319d7adcc138",
+      "strategy": "S6"
+    }
+  ]
+}
