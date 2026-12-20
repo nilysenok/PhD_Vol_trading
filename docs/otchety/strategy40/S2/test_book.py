@@ -1,0 +1,101 @@
+"""Small fully specified intraday books, no real prices."""
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rules58
+from audit import verify_book, sampling
+from book import execute, Scenario
+from experiment import paired
+from k12dev import lot_series, past
+from performance import holm, bootstrap
+
+
+def fixture():
+    shape = (122, 17, 54)
+    a = np.full(shape, 100.)
+    v = np.full(shape, 100000.)
+    c = a.copy()
+    c[:120, :, 1] = np.where(np.arange(120)[:, None] % 2, 100.1, 99.9)
+    c[120:, :2, 1] = 96
+    c[120:, :2, 2:5] = 97
+    c[120:, :2, 5] = 98
+    a[120:, :2, 2:6] = 97
+    a[120:, :2, 6] = 99
+    v[:, :, 1] += 10
+    daily, lot = lot_series(v)
+    return SimpleNamespace(days=['one', 'two'], open=a, close=c, volume=v, low=np.minimum(a, c),
+                           high=np.maximum(a, c), first=120, present=np.isfinite(a),
+                           daily=daily, lot=lot, nbars=np.isfinite(a).sum(2), med={})
+
+
+def test_price_budget_money_and_oracle():
+    p = fixture()
+    cfg = Scenario(capital=1_700_000)
+    r = rules58.rules(p)['A']
+    rows = execute(p, r, cfg)
+    assert len(rows) == 4 and (rows['buy'] == 2).all() and (rows['sell'] == 6).all()
+    assert (rows['q'] == 1030).all() and (rows['lot'] == 10).all()
+    assert (rows['debit'] == 9992998).all() and (rows['credit'] == 10194961).all()
+    assert (rows['fee'] == 10093).all() and (rows['net'] == 191870).all()
+    sig = {'A'+k: getattr(r,k)[120:] for k in ('signal','accept','target','anchor')}
+    sig['Aweight'] = np.ones((2, 17))
+    verify_book(p, sig, 'A', rows, cfg, np.full((2, 17), cfg.reserve), (2,28,'target','past'))
+    rows['fee'][0] += 1
+    with pytest.raises(AssertionError):
+        verify_book(p, sig, 'A', rows, cfg, np.full((2, 17), cfg.reserve), (2,28,'target','past'))
+
+
+def test_causal_mad_units_and_age():
+    a = np.arange(10, dtype=float)[:, None]
+    a[2:4] = np.nan
+    assert np.isnan(past(a, 2, 3)[4, 0])
+    assert past(a, 2, 4)[4, 0] == .5
+    p = fixture()
+    p.volume[120:, :, 3] = 1
+    _, lot = lot_series(p.volume)
+    assert lot[120, 0] == 10 and lot[121, 0] == 1
+    p.close[:120, :, 1] = 100
+    assert not rules58.rules(p)['A'].signal[120].any()
+
+
+def test_receipt_not_future():
+    p = fixture()
+    r = rules58.rules(p)['A']
+    b = execute(p, r, Scenario())
+    p.high[120, 0, 2] = p.close[120, 0, 2] = 1000
+    p.volume[120, 0, 2] = 1
+    p.med = {}
+    changed = execute(p, rules58.rules(p)['A'], Scenario())
+    assert changed['limit'][0] == b['limit'][0] and changed['q'][0] == b['q'][0]
+    assert changed['sell'][0] == b['sell'][0] and changed['over_in'][0]
+    p.open[120, 0, 2] = np.nan
+    row = execute(p, r, Scenario())[0]
+    assert row['status'] == 'no_open' and row['net'] == row['fee'] == 0
+
+
+def test_rejection_and_exits():
+    p = fixture()
+    p.high[120, 0, 2] = np.sqrt(9600)
+    p.close[120, 1, 2] = 96
+    p.close[120, 0, 3:5] = 96
+    p.close[120, 1, 3:6] = [95, np.nan, 95]
+    b = paired(p, rules58.rules(p), rules58.GROUPS, Scenario())
+    assert b['T']['sell'][0] == 2 and b['A']['sell'][0] == 6
+    assert b['C']['sell'][0] == 5 and b['C']['sell'][1] == 7
+    assert b['B']['status'][1] == 'filter' and b['D']['buy'][1] == 3
+    assert (b['T']['q'] == b['A']['q']).all()
+    p.close[120, 0, 3:28] = 97
+    p.open[120, 0, 28] = np.nan
+    assert execute(p, rules58.rules(p)['A'], Scenario())['sell'][0] == 29
+
+
+def test_sampling():
+    x = np.random.default_rng(108).normal(size=135)
+    for k in (10, 21, 42):
+        r = bootstrap(x, 71, k)
+        assert np.allclose([r['lb'],r['p']], sampling(x,71,k))
+    assert np.allclose(holm([.09, .01, .05]), [.1,.03,.1])

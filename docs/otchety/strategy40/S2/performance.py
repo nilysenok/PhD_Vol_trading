@@ -1,0 +1,152 @@
+"""K-073 development metrics, coverage and paired calendar tests."""
+from collections import Counter
+
+import numpy as np
+
+from book import SCENARIOS, matrices
+from k12dev import M, NAMES
+
+
+def halves(x, split):
+    return [float(x[:split].mean()), float(x[split:].mean())]
+
+
+def bootstrap(x, split, block, repeats=20000):
+    """Cyclic block means from a doubled vector's prefix sums."""
+    rng = np.random.default_rng(5801)
+    means, pv = [], []
+    for v in x[:split], x[split:]:
+        n = len(v)
+        starts = rng.integers(n, size=(repeats, (n + block - 1) // block))
+        ends = starts + np.minimum(block, n - np.arange(0, n, block))
+        prefix = np.r_[0., np.cumsum(np.tile(v, 2))]
+        sm = (prefix[ends] - prefix[starts]).sum(axis=1) / n
+        means.append(sm)
+        pv.append((1 + int((sm >= 2 * v.mean()).sum())) / (1 + repeats))
+    return dict(lb=np.sort(np.minimum(*means))[repeats // 20 - 1], p=max(pv))
+
+
+def holm(values):
+    order = np.argsort(values)
+    sorted_p = np.asarray(values)[order] * np.arange(len(order), 0, -1)
+    return np.minimum(1, np.maximum.accumulate(sorted_p))[np.argsort(order)]
+
+
+def dd(series):
+    c = series.cumsum(axis=0)
+    return (np.maximum.accumulate(c, axis=0) - c).max(axis=0)
+
+
+def coverage(mask, split):
+    n = mask.sum()
+    first = mask[:split].sum()
+    names = mask.any(0).sum()
+    dates = mask.any(1).sum()
+    return dict(n=int(n), first=int(first), second=int(n-first), names=int(names),
+                dates=int(dates), ok=bool(n >= 50 and min(first, n-first) >= 20
+                                         and names >= 5 and dates >= 25))
+
+
+def metrics(p, rule, b, cfg):
+    a = matrices(p, b, cfg)
+    filled = a['q'] > 0
+    count = filled.sum(0)
+    days = p.days
+    years = ((days[-1] - days[0]).days + 1) / 365.25
+    scale = np.sqrt(len(days) / years)
+    net = a['net'] * M / (cfg.capital * 100)
+    trade = net.mean(1)
+    exp = a['exp'].mean(1)
+    free = (1 - exp) * p.rf
+    total = trade + free
+    extra = total - p.rf
+    sd = total.std(ddof=1)
+    sharpe = extra.mean() * scale / sd if sd else 0
+    positive = ((net > 0).sum(0) / count.clip(min=1)).mean()
+    active = filled.sum(1)
+    worst = np.argsort(trade)[:3]
+    best = np.argsort(trade)[-3:]
+    cents = cfg.capital * 100
+    booked = b['status'] != 'filter'
+    hit = b['q'] > 0
+    i, j = b['day'][hit] + p.first, b['j'][hit]
+    return dict(
+        sharpe=sharpe, sharp252=sharpe * np.sqrt(252) / scale,
+        excess_sd_sharpe=extra.mean() * scale / extra.std(ddof=1) if extra.std() else None,
+        annual_pct=trade.sum() / years * 100, drawdown_pct=dd(net).mean() * 100,
+        portfolio_dd_pct=dd(trade) * 100, positive_pct=positive * 100,
+        free_annual_pct=free.sum() / years * 100, exposure_pct=exp.mean() * 100,
+        turnover=(b['debit'] + b['credit']).sum() / cents,
+        potential=len(b), orders=booked.sum(), coverage=coverage(filled, p.split),
+        common_days=(active > 1).sum(), max_active=active.max(), idle_days=(active == 0).sum(),
+        over_buy=b['over_in'].sum(), over_sell=b['over_out'].sum(),
+        lot_conflict=(b['q'][hit] % p.daily[i, j] != 0).sum(),
+        fill_requested=b['debit'].sum() / max(1, int(booked.sum()) * cfg.reserve),
+        fill_limit=b['debit'].sum() / max(1, b['limit'].sum()),
+        status=dict(Counter(b['status'].tolist())), missed_deadline=(b['sell'] > rule.end).sum(),
+        crossed=(b['o'][hit] >= rule.target[i, j]).sum(),
+        gross=b['gross'].sum()/100, fee=b['fee'].sum()/100, net=b['net'].sum()/100,
+        impact=(b['gross'] - b['net'] - b['fee']).sum()/100,
+        bp_day=trade.mean()*1e4, halves=halves(trade*1e4, p.split),
+        without_top3=(trade.sum() - trade[best].sum()) * 1e4 / (len(days)-3),
+        worst=[[str(days[k].date()), trade[k] * 1e4, active[k]] for k in worst],
+        years={str(y): trade[days.year == y].sum() * cfg.capital for y in days.year.unique()},
+        stocks=dict(zip(NAMES, a['net'].sum(0)/100)),
+        omit_one_bp_day=dict(zip(NAMES, (a['net'].sum() - a['net'].sum(0)) * 1e4 / cents / len(days)))
+    ), a
+
+
+def contrast(p, a, b, cfg, shift, full):
+    gap = a['net'] - b['net']
+    daily = gap.sum(1) * 100 / cfg.capital
+    both = (a['q'] > 0) & (b['q'] > 0)
+    changed = ((a['q'] > 0) != (b['q'] > 0)) | (both & (
+        (a['buy'] != b['buy']) | (a['sell'] != b['sell']) | (a['q'] != b['q'])))
+    feature = daily + shift
+    stats = dict(bp_day=daily.mean(), halves=halves(daily, p.split),
+                 shifted=halves(feature, p.split), common=coverage(both, p.split),
+                 different=[changed[:p.split].sum(), changed[p.split:].sum()],
+                 common_bp_day=gap[both].sum() * 100 / cfg.capital / len(daily),
+                 left_only=((a['q'] > 0) & ~both).sum(), right_only=((b['q'] > 0) & ~both).sum(),
+                 nominal_diff=(both & (a['debit'] != b['debit'])).sum())
+    if full:
+        top = np.argsort(-daily, kind='stable')[:3]
+        stats.update(
+            blocks={str(k): bootstrap(feature, p.split, k) for k in (21, 10, 42)},
+            top3=[str(p.days[k].date()) for k in top],
+            without_top3=np.delete(daily, top).mean(),
+            years={str(y): gap[p.days.year == y].sum()/100 for y in p.days.year.unique()},
+            stocks=dict(zip(NAMES, gap.sum(0)/100)),
+            omit_one=dict(zip(NAMES, (gap.sum()-gap.sum(0))*100/cfg.capital/len(daily))))
+    return stats
+
+
+def judge(out, pairs, number):
+    main = out['base']
+    tests = main['tests']
+    raw = []
+    for left, right, shift in pairs:
+        t = tests[left]
+        t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right))
+                        and min(t['different']) >= 10)
+        raw.append(t['blocks']['21']['p'] if t['powered'] else 1.)
+    for (left, right, shift), adjusted in zip(pairs, holm(raw)):
+        t = tests[left]
+        t['adjusted'] = adjusted
+        t['checks'] = {
+            'coverage': t['powered'],
+            'interval': t['blocks']['21']['lb'] > 0, 'holm': adjusted < .05,
+            **{s: min(out[s]['tests'][left]['shifted']) > 0 for s in ('base', 'b7', 'late')}
+        }
+        if shift:
+            t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
+                                          for s in ('base', 'b7'))
+        m = main['arms'][left]
+        t['goals'] = [m['sharpe'] >= 1.98, m['annual_pct'] >= 4.4,
+                      m['drawdown_pct'] <= 4.8, m['positive_pct'] >= 58.8]
+        t['effect'] = all(t['checks'].values())
+    rejected = not any(tests[a]['effect'] for a, _, _ in pairs)
+    powered = all(tests[a]['powered'] for a, _, _ in pairs)
+    if not rejected:
+        return 'ADVANCE'
+    return 'REJECT' if powered else 'INSUFFICIENT'

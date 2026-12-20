@@ -1,0 +1,221 @@
+"""Reconstruct fills from signal rows, compute cash as integer fractions and test exported books."""
+import json
+import math
+import sys
+from fractions import Fraction
+from statistics import median
+
+import numpy as np
+import pandas as pd
+
+from book import SCENARIOS
+from k12dev import HERE, M, TEMP, attempt, panel, sha, write
+
+
+def integer(x):
+    return int(100 * x + Fraction(1, 2))
+
+
+def amount(px, qty, bp):
+    return Fraction(str(px)) * int(qty) * (10000 + bp) / 10000
+
+
+def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end):
+    first = int(b['buy'])
+    if mode == 'touch' and b['o'] < goal <= p.high[i, j, first]:
+        assert b['status'] == 'touch' and b['x'] == goal and b['sell'] == first
+        return
+    v = p.close[i, j, first+1:end]
+    events = [(end, 'time')]
+    for m in np.flatnonzero(v >= goal):
+        events.append((first + m + 2 + cfg.delay, 'target'))
+    if mode == 'pressure':
+        weak = v <= anchor
+        for m in np.flatnonzero(weak[1:] & weak[:-1]):
+            events.append((first + m + 3 + cfg.delay, 'pressure'))
+    when, reason = min(events, key=lambda x: x[0])
+    sale = np.flatnonzero(np.isfinite(p.open[i, j, when:53]))[0] + when
+    assert (reason, sale, p.open[i, j, sale]) == (b['status'], b['sell'], b['x'])
+
+
+def verify_signals_58(p, signals):
+    for j in range(M):
+        a = p.open[:, j, 1]
+        z = p.close[:, j, 1]
+        logs = np.log(z / a)
+        for day in range(len(p.days)):
+            i = day + p.first
+            window = logs[i-120:i]
+            raw = window[np.isfinite(window)][-60:].tolist()
+            if len(raw) == 60:
+                mid = median(raw)
+                sigma = 1.4826 * median([abs(y-mid) for y in raw])
+                assert math.isclose(sigma, signals['Ascale'][day, j], abs_tol=1e-14)
+                event = sigma > 0 and logs[i] < -2*sigma
+            else:
+                event = False
+            for key in 'ATBDC':
+                assert signals[key+'signal'][day, j] == event
+            if event:
+                next_c = p.close[i, j, 2]
+                goal = math.sqrt(a[i]*z[i])
+                assert signals['Daccept'][day, j] == (next_c < goal)
+                assert signals['Baccept'][day, j] == (z[i] < next_c < goal)
+                for key in 'ATC':
+                    assert signals[key+'accept'][day, j]
+                    assert signals[key+'target'][day, j] == goal
+
+
+def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
+    k = b['buy']
+    v = p.high if cfg.upper else p.low
+    if budget == 'current':
+        t = k - cfg.delay - 1
+        turn = v[i, j, t] * p.volume[i, j, t]
+    elif budget == 'unlimited':
+        turn = 1e15
+    else:
+        hist = [v[t, j, k] * p.volume[t, j, k] for t in range(i - 40, i)
+                if np.isfinite(p.close[t, j, -1]) and np.isfinite(v[t, j, k])]
+        turn = median(hist[-20:]) if len(hist) >= 20 else 0
+    if not np.isfinite(turn) or fund <= 2:
+        return Fraction(0)
+    return (min(Fraction(int(fund-2)*20, 2001), Fraction(str(turn))*cfg.participation/100)
+            * cfg.fraction * Fraction(str(weight)) / 100)
+
+
+def verify_book(p, sig, key, b, cfg, ceiling, spec):
+    entry, end, mode, budget = spec
+    x, j = np.nonzero(sig[key+'signal'])
+    assert np.array_equal(x, b['day']) and np.array_equal(j, b['j'])
+    net = np.zeros_like(ceiling)
+    exp = np.zeros(net.shape)
+    used = np.zeros_like(net, dtype=bool)
+    for row in b:
+        d, j = int(row['day']), int(row['j'])
+        i, k = d+p.first, entry+cfg.delay
+        assert row['buy'] == k
+        if not sig[key+'accept'][d, j]:
+            status = 'filter'
+        else:
+            lot = int(np.gcd.reduce(p.daily[i-20:i, j])) * cfg.multiple
+            if 0 in p.daily[i-20:i, j]:
+                lot = 0
+            assert row['lot'] == lot
+            lim = recalc_limit(p, i, j, row, cfg, ceiling[d, j], budget, sig[key+'weight'][d, j])
+            assert row['limit'] == integer(lim)
+            status = 'no_budget'
+            if lim and lot:
+                status = 'no_open'
+                if np.isfinite(p.open[i, j, k]):
+                    unit = amount(p.open[i, j, k], 1, cfg.bp)
+                    q = (lim // (lot * unit)) * lot
+                    assert row['q'] == q
+                    status = 'sub_lot' if q == 0 else None
+        if status:
+            assert row['status'] == status and row['q'] == row['net'] == row['fee'] == 0
+            continue
+        assert row['o'] == p.open[i, j, k]
+        audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end)
+        a, z = q * unit, amount(row['x'], q, -cfg.bp)
+        gross = integer(a)
+        fee = integer(a / 2000) + integer(z / 2000)
+        assert gross + integer(a/2000) <= ceiling[d, j]
+        assert (gross, integer(z), fee) == (row['debit'], row['credit'], row['fee'])
+        net[d, j] = integer(z) - gross - fee
+        assert net[d, j] == row['net']
+        filled = np.isfinite(p.open[i, j])
+        weight = filled[k:row['sell']].sum() / filled.sum()
+        exp[d, j] = gross * weight / cfg.reserve
+        used[d, j] = True
+    return net, exp, used
+
+
+def check_metrics(p, cfg, money, exp, mask, m):
+    block = pd.DataFrame(money * M / (cfg.capital * 100))
+    dd = block.cumsum()
+    days = len(block)
+    years = (p.days[-1].toordinal() - p.days[0].toordinal() + 1)/365.25
+    free = (1 - pd.DataFrame(exp).mean(axis=1))*p.rf
+    ret = block.mean(axis=1) + free
+    computed = [(ret - p.rf).mean() * math.sqrt(days/years) / ret.std(),
+                block.sum().mean() / years * 100, (dd.cummax()-dd).max().mean()*100,
+                (block > 0).astype(float).where(mask).mean().fillna(0).mean()*100]
+    published = [m[k] for k in ('sharpe', 'annual_pct', 'drawdown_pct', 'positive_pct')]
+    assert money.sum() == round(m['net']*100)
+    err = max(abs(a-b) for a,b in zip(computed, published))
+    assert err < 1e-9, (computed, published)
+    return err
+
+
+def sampling(x, split, block=21):
+    rng = np.random.Generator(np.random.PCG64(5801))
+    means, pvals = [], []
+    for part in np.split(x, [split]):
+        n = len(part)
+        indexes = rng.integers(0, n, size=(20000, math.ceil(n/block)))
+        sums = np.zeros(len(indexes))
+        for k, starts in enumerate(indexes.T):
+            length = min(block, n-k*block)
+            slices = np.lib.stride_tricks.sliding_window_view(np.r_[part, part[:length]], length)
+            sums += slices.sum(axis=1)[starts]
+        means.append(sums/n)
+        pvals.append((1 + (sums/n - part.mean() >= part.mean()).sum())/20001)
+    return np.partition(np.min(means, axis=0), 999)[999], max(pvals)
+
+
+def audit(name, output):
+    loc = TEMP / name
+    journal = [json.loads(x) for x in (HERE/'journal.jsonl').read_text().splitlines()]
+    records = [r for r in journal if r['id'] == name]
+    assert [r['state'] for r in records] == ['START', 'COMPLETE']
+    for path, digest in records[-1]['output'].items():
+        assert sha(loc/path) == digest
+    result = json.loads((loc/'summary.json').read_text())
+    p = panel()
+    with np.load(loc/'signals.npz') as data:
+        sig = dict(data)
+    assert np.array_equal(sig['days'], p.days.values)
+    if result['number'] == 58:
+        verify_signals_58(p, sig)
+    groups = result['groups']
+    errors, tested, totals = [], {}, {}
+    for scenario,cfg in SCENARIOS.items():
+        report = result['scenarios'][scenario]
+        with np.load(loc/(scenario+'.npz')) as data:
+            books = dict(data)
+        history = {}
+        for key,b in books.items():
+            prior = np.zeros((len(p.days), M), dtype=np.int64)
+            prior[b['day'], b['j']] = b['net']
+            history[key] = np.vstack([np.zeros((1, M), dtype=int), prior.cumsum(axis=0)[:-1]])
+        money = {}
+        totals[scenario] = {}
+        for key,b in books.items():
+            group = next((g for g in groups if key in g), [key])
+            ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
+            net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, result['spec'][key])
+            errors.append(check_metrics(p, cfg, net, exp, active, report['arms'][key]))
+            totals[scenario][key] = [len(b), active.sum(), net.sum()]
+            money[key] = net
+        for left,right,shift in result['pairs']:
+            x = (money[left] - money[right]).sum(axis=1) * 100/cfg.capital
+            test = report['tests'][left]
+            assert np.allclose([v.mean() for v in np.split(x,[p.split])],
+                               test['halves'], atol=1e-12, rtol=0)
+            if scenario == 'base':
+                tested[left] = {}
+                for k in (21, 10, 42):
+                    lb, pv = sampling(x+shift, p.split, k)
+                    ref = test['blocks'][str(k)]
+                    assert abs(lb-ref['lb']) < 1.e-10 and abs(pv-ref['p']) <= 1/20001+1e-12
+                    tested[left][k] = (lb, pv)
+    details = dict(source=name, summary=sha(loc/'summary.json'), max_error=max(errors),
+                   totals=totals, bootstrap=tested, comparisons=len(errors)*4)
+    write(output/'audit.json', details)
+    print(details['source'], details['comparisons'], max(errors), totals['base'])
+
+
+if __name__ == '__main__':
+    with attempt(sys.argv[2], ['audit.py', 'book.py']) as dest:
+        audit(sys.argv[1], dest)

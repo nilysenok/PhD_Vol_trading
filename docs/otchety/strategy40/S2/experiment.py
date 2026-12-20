@@ -1,0 +1,71 @@
+"""One registered round per invocation, no implicit sweep."""
+from importlib import import_module
+import sys
+
+import numpy as np
+
+from book import SCENARIOS, execute, matrices
+from k12dev import M, attempt, panel, write
+from performance import contrast, judge, metrics
+
+
+def paired(p, rules, groups, cfg):
+    """Causal fixed point: daily ceiling depends only on earlier executions."""
+    books = {k: execute(p, r, cfg) for k, r in rules.items()}
+    for group in groups:
+        for _ in range(len(p.days) + 1):
+            bound = np.full((len(p.days), M), cfg.reserve)
+            for key in group:
+                prior = matrices(p, books[key], cfg)['net'].cumsum(0)[:-1]
+                bound[1:] = np.minimum(bound[1:], cfg.reserve + prior)
+            updates = {k: execute(p, rules[k], cfg, bound) for k in group}
+            if all(np.array_equal(books[k], updates[k]) for k in group):
+                break
+            books.update(updates)
+        else:
+            raise RuntimeError('no causal convergence')
+    return books
+
+
+def calculate(p, module, dest, number):
+    rules = module.rules(p)
+    pairs = module.PAIRS
+    assert len(pairs) == 3 and [t[0] for t in pairs] == list('ABC')
+    summary = {}
+    snapshots = {}
+    for key, rule in rules.items():
+        snapshots[key+'weight'] = np.broadcast_to(rule.weight, rule.signal.shape)[p.first:]
+        for field in ('reference', 'shock', 'scale', 'signal', 'accept', 'target', 'anchor'):
+            snapshots[key + field] = getattr(rule, field)[p.first:]
+    np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
+    for scenario, cfg in SCENARIOS.items():
+        books = paired(p, rules, module.GROUPS, cfg)
+        np.savez_compressed(dest / (scenario + '.npz'), **books)
+        arms, arrays = {}, {}
+        for key, b in books.items():
+            arms[key], arrays[key] = metrics(p, rules[key], b, cfg)
+        tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
+                 for a, b, offset in pairs}
+        summary[scenario] = dict(arms=arms, tests=tests)
+        if number == 58:
+            summary[scenario]['B_A'] = contrast(p, arrays['B'], arrays['A'], cfg, 0, False)
+            assert all(tests[a]['nominal_diff'] == 0 for a in 'ABC')
+            assert all(tests[a]['left_only'] == tests[a]['right_only'] == 0 for a in 'AC')
+    decision = judge(summary, pairs, number)
+    spec = {k: (r.entry, r.end, r.exit, r.budget) for k, r in rules.items()}
+    result = dict(number=number, decision=decision, scenarios=summary, pairs=pairs,
+                  spec=spec, groups=module.GROUPS)
+    write(dest / 'summary.json', result)
+    return result
+
+
+if __name__ == '__main__':
+    n, name = int(sys.argv[1]), sys.argv[2]
+    module = import_module('rules' + str(n))
+    sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
+               'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    with attempt(name, sources) as output:
+        result = calculate(panel(), module, output, n)
+        print(result['decision'])
+        for key, values in result['scenarios']['base']['tests'].items():
+            print(key, values['halves'], values['different'], values['checks'])

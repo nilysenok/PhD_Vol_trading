@@ -1,0 +1,172 @@
+"""Intraday long-only S2 execution. One order per stock/session."""
+from dataclasses import dataclass
+from decimal import Decimal as D, ROUND_HALF_UP
+
+import numpy as np
+
+from k12dev import M, cap, past
+
+
+@dataclass(frozen=True)
+class Scenario:
+    bp: int = 2
+    delay: int = 0
+    fraction: int = 100
+    capital: int = 10_000_000
+    participation: int = 10
+    upper: bool = False
+    multiple: int = 1
+
+    @property
+    def reserve(self):
+        return self.capital * 100 // M
+
+
+SCENARIOS = dict(base=Scenario(), b7=Scenario(7), b12=Scenario(12), late=Scenario(delay=1),
+                 half=Scenario(fraction=50), joint=Scenario(7, 1, 50),
+                 m50=Scenario(capital=50_000_000), m100=Scenario(capital=100_000_000),
+                 part25=Scenario(participation=25), high=Scenario(upper=True),
+                 lot10=Scenario(multiple=10))
+
+
+@dataclass
+class Rule:
+    reference: np.ndarray
+    shock: np.ndarray
+    scale: np.ndarray
+    signal: np.ndarray
+    accept: np.ndarray
+    target: np.ndarray
+    anchor: np.ndarray
+    entry: int
+    end: int = 28
+    exit: str = 'target'
+    budget: str = 'past'
+    weight: object = 1.
+    side: int = 1
+
+
+def shock(reference, close):
+    x = np.log(close / reference)
+    s = past(x, 60, 120, mad=True)
+    return x, s, (s > 0) & (x < -2 * s)
+
+
+def exit_slot(p, i, j, rule, buy, cfg):
+    o = p.open[i, j]
+    goal = rule.target[i, j]
+    if rule.exit == 'touch' and o[buy] < goal <= p.high[i, j, buy]:
+        return buy, 'touch', goal
+    pressure = 0
+    when, reason = rule.end, 'time'
+    for k in range(buy + 1, rule.end - cfg.delay - 1):
+        close = p.close[i, j, k]
+        if close >= goal:
+            when, reason = k + 1 + cfg.delay, 'target'
+            break
+        pressure = pressure + 1 if close <= rule.anchor[i, j] else 0
+        if rule.exit == 'pressure' and pressure >= 2:
+            when, reason = k + 1 + cfg.delay, 'pressure'
+            break
+    for k in range(when, 53):
+        if np.isfinite(o[k]):
+            return k, reason, o[k]
+    raise ValueError(('unclosed', p.days[i-p.first], j, buy, reason))
+
+
+def price(x, bp):
+    return D(str(x)) * (10000 + bp) / 10000
+
+
+def cents(x):
+    return int((x * 100).to_integral_value(rounding=ROUND_HALF_UP))
+
+
+def charge(quantity, px):
+    cost = quantity * px
+    return cents(cost), cents(cost / 2000)
+
+
+def allowance(reserve, turn, cfg, weight):
+    if not np.isfinite(turn) or reserve <= 2:
+        return D(0)
+    available = D(reserve - 2) / D('100.05')
+    amount = min(available, D(str(turn)) * cfg.participation / 100)
+    return amount * D(str(weight)) * cfg.fraction / 100
+
+
+FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 'U12'),
+          ('limit', 'i8'), ('lot', 'i8'), ('q', 'i8'), ('o', 'f8'), ('x', 'f8'),
+          ('debit', 'i8'), ('credit', 'i8'), ('fee', 'i8'), ('gross', 'i8'),
+          ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2')]
+
+
+def execute(p, rule, cfg, ceiling=None):
+    assert rule.side == 1
+    buy = rule.entry + cfg.delay
+    assert 2 <= buy < rule.end <= 52
+    med = cap(p, buy, cfg.upper)
+    if rule.budget == 'unlimited':
+        med = np.full_like(med, 1.e15)
+    elif rule.budget == 'current':
+        med = (p.high if cfg.upper else p.low)[:, :, rule.entry-1] * p.volume[:, :, rule.entry-1]
+    else:
+        assert rule.budget == 'past'
+    weight = np.broadcast_to(rule.weight, rule.signal.shape)
+    assert ((weight >= 0) & (weight <= 1)).all()
+    wallet = [cfg.reserve] * M
+    days, js = np.nonzero(rule.signal[p.first:])
+    ledger = np.zeros(len(days), dtype=FIELDS)
+    ledger['day'], ledger['j'], ledger['buy'] = days, js, buy
+    ledger['sell'] = -1
+    for r, day, j in zip(ledger, days, js):
+        i = day + p.first
+        if not rule.accept[i, j]:
+            r['status'] = 'filter'
+            continue
+        lot = int(p.lot[i, j]) * cfg.multiple
+        r['lot'] = lot
+        fund = min(cfg.reserve, wallet[j])
+        if ceiling is not None:
+            fund = min(fund, int(ceiling[day, j]))
+        limit = allowance(fund, med[i, j], cfg, weight[i, j])
+        r['limit'] = cents(limit)
+        if not lot or not limit:
+            r['status'] = 'no_budget'
+            continue
+        opening = p.open[i, j, buy]
+        if not np.isfinite(opening):
+            r['status'] = 'no_open'
+            continue
+        px = price(opening, cfg.bp)
+        q = int(limit // (lot * px)) * lot
+        if not q:
+            r['status'] = 'sub_lot'
+            continue
+        sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
+        debit, fee1 = charge(q, px)
+        credit, fee2 = charge(q, price(closing, -cfg.bp))
+        assert debit + fee1 <= min(wallet[j], cfg.reserve)
+        net = credit - debit - fee1 - fee2
+        wallet[j] += net
+        r['status'], r['sell'], r['q'], r['o'], r['x'] = why, sell, q, opening, closing
+        r['net'], r['fee'], r['debit'], r['credit'] = net, fee1 + fee2, debit, credit
+        r['gross'] = cents(D(q) * (D(str(closing)) - D(str(opening))))
+        r['bars'] = p.present[i, j, buy:sell].sum()
+        r['over_in'] = q * 100 > p.volume[i, j, buy] * cfg.participation
+        r['over_out'] = q * 100 > p.volume[i, j, sell] * cfg.participation
+    return ledger
+
+
+def matrices(p, book, cfg):
+    shape = len(p.days), M
+    d, j = book['day'], book['j']
+    arrays = {}
+    for key in ('net', 'q', 'buy', 'sell', 'debit'):
+        a = np.zeros(shape, dtype=np.int64)
+        a[d, j] = book[key]
+        arrays[key] = a
+    arrays['exp'] = np.zeros(shape)
+    arrays['exp'][d, j] = (book['debit'] / cfg.reserve * book['bars']
+                           / p.nbars[d + p.first, j])
+    return arrays
