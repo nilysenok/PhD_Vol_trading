@@ -90,3 +90,22 @@ def test_auxiliary_zero(last):
         assert fn(index(bars),D,A,5,'CM')[-2:]==(0,0 if last==100 else 3)
         with pytest.raises(ValueError):
             fn(index(bars),D,A,5,'C')
+
+
+def test_mixed_halves_cannot_fill_distinct_dates():
+    from candidate.support import screen, verify
+    first = cases(n=10)
+    second = [replace(x,date=x.date.replace('2017-','2019-')) for x in first]
+    assert both(first)['status']==both(second)['status']=='INSUFFICIENT'
+    for fn in (both,screen,verify):
+        with pytest.raises(ValueError,match='mixed R1 and R2'):
+            fn(first+second)
+
+
+def test_different_halves_never_make_a_cell():
+    first = [x for x in cases() if x.allowed]
+    second = [replace(x,date=x.date.replace('2017-','2019-'),allowed=False) for x in first]
+    assert first[0].stratum!=second[0].stratum
+    assert both(first)['common']==both(second)['common']==0
+    with pytest.raises(ValueError,match='mixed R1 and R2'):
+        both(first+second)

@@ -2,6 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from datetime import date
 from itertools import groupby
 import math
 
@@ -19,7 +20,17 @@ class Case:
 
     @property
     def stratum(self):
-        return self.paper, self.slot, *self.layers
+        return self.part, self.paper, self.slot, *self.layers
+
+    @property
+    def part(self):
+        day = date.fromisoformat(self.date)
+        require(day.isoformat()==self.date and date(2015,1,1)<=day<=date(2021,12,30),'trade date')
+        return 'R1' if day.year<=2018 else 'R2'
+
+
+def one_part(rows):
+    require(len({q.part for q in rows})<=1,'mixed R1 and R2')
 
 
 def count(rows):
@@ -27,6 +38,7 @@ def count(rows):
 
 
 def screen(rows):
+    one_part(rows)
     require(len({(q.date,q.paper) for q in rows})==len(rows),'duplicated opportunity')
     require(all(math.isfinite(q.money) and 4<=q.slot<=10 and '2015-01-01'<=q.date<='2021-12-30'
                 for q in rows),'non-finite sample')
@@ -54,6 +66,7 @@ def screen(rows):
 
 def verify(rows):
     """Independent sort/group scan, exact rational means for binary64 money."""
+    one_part(rows)
     ordered = sorted(rows,key=lambda x:(x.paper,x.slot,x.layers,x.date))
     cells = list(list(values) for _,values in groupby(ordered,key=lambda x:(x.paper,x.slot,x.layers)))
     eligible,excluded,weights = [],[],[]
@@ -83,6 +96,7 @@ def verify(rows):
 
 
 def both(rows):
+    one_part(rows)
     a,b = screen(rows), verify(rows)
     for k in a:
         if k=='contrast' and a[k] is not None:
