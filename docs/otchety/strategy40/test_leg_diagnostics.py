@@ -5,6 +5,17 @@ from audit_legs import joint, payments, check_sums
 
 
 class Legs(unittest.TestCase):
+    def test_index_only(self):
+        from science.S2.ay_independent import _daily
+        x=np.array([10.])
+        a=(np.array(['2018-01-03T11:10'],dtype='datetime64[ns]'),x+1,x,x-1)
+        with self.assertRaises(ValueError):
+            _daily(a)
+        self.assertEqual(_daily(a,index_close_only=True).close[0],9.)
+        for bad in (x*0,x*np.nan,-x):
+            with self.assertRaises(ValueError):
+                _daily((*a[:3],bad),index_close_only=True)
+
     def test_joint(self):
         a=np.array([1.,-2.,-3.,3.,1e-10])
         b=np.array([0.,-5.,1.,3.,1.])

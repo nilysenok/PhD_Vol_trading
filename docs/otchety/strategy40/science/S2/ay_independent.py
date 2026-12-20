@@ -29,7 +29,7 @@ class _Daily(NamedTuple):
     close: np.ndarray
 
 
-def _daily(bars, earliest=_WARM):
+def _daily(bars, earliest=_WARM, *, index_close_only=False):
     stamps, high, low, close = map(np.asarray, bars)
     if stamps.ndim != 1 or any(x.shape != stamps.shape for x in (high, low, close)):
         raise ValueError("M10 shape")
@@ -51,7 +51,10 @@ def _daily(bars, earliest=_WARM):
     if take.size == 0:
         raise ValueError("no main session")
     h, l, c = (x[take].astype(float) for x in (high, low, close))
-    if not np.all(np.isfinite(h) & (h >= c) & (c >= l) & (l > 0)):
+    if not np.all(np.isfinite(h) & np.isfinite(l) & np.isfinite(c)
+                  & (h >= l) & (l > 0) & (c > 0)):
+        raise ValueError("invalid M10 price")
+    if not index_close_only and not np.all((h >= c) & (c >= l)):
         raise ValueError("invalid M10 price")
     labels, starts, count = np.unique(days[take], return_index=True, return_counts=True)
     ends = starts + count - 1
@@ -165,7 +168,9 @@ def ay06(ticker, stock, index, events=()):
     на бумагу до веса 1,4, усреднения по 17 и умножения на номинал.
     """
     a = _daily(stock, _IRAO if ticker == "IRAO" else _WARM)
-    b = _daily(index)
+    # The market filter and log spread use only raw official closing values.
+    # The calling audit pins and reports all twelve M10 envelope violations.
+    b = _daily(index, index_close_only=True)
     factor, ratio = _payments(a, events)
     signal, cross, index_last = _signals(a, b, factor)
     buy, sell, poz = _positions(signal, cross)

@@ -25,7 +25,8 @@ FILES={
     DATA/'calendar02a/reference.npz':'a4487c7e2b3bf323772ad04223bd67bdfecdbf1944e4c43bd923246eeca2b043',
     HERE/'S2/ATTRIBUTION.json':'28fe375a323f3774648d27340e712f232ed98235774f4ce60665df5ff41046be',
     REPO/'docs/plany/kontr/pravila/varianty/AY06.json':'ea6059c2ce1f987ff802507474162f6fb8db1438080fe0aec91d180824be9d64',
-    OUTPUT/'ay_independent.py':'e3c5ee55ac9d81be8477bfdbad0a9fb710f3e1ecea64ef22ed80107b66786fc6',
+    OUTPUT/'ay_independent.py':'a916897dc409de57083811f98ffe74868d85fd3ed82f1da058799ed692f14c96',
+    OUTPUT/'index_01.jsonl':'7c5b18808c1cfbe5b83da6dfaad51c965ee7f1e55b0eb022e4bd99689ea31d86',
 }
 EPS=1e-8  # RUB. Aggregate check allows 1e-6 RUB.
 FIRST='2015-03-27'
@@ -187,6 +188,11 @@ def audit(emit):
     emit('PINS',days=len(days),files=len(raw))
     bars=market(raw['bars_10m.parquet'])
     index=market(raw['indeks_10m.parquet'],True)
+    from audit_ay_index import diagnose
+    expected=json.loads(raw['index_01.jsonl'].splitlines()[-1])
+    anomalies=diagnose(index)
+    require(anomalies=={k:expected[k] for k in ('last','bars')},'index envelope drift')
+    emit('INDEX',**anomalies)
     events=payments(raw['s2_events.csv'])
     sys.path.insert(0,str(REPO))
     rows=original(bars,index,raw,days,old)
@@ -209,7 +215,7 @@ def audit(emit):
 def run(target):
     require(re.fullmatch(r'legs_[0-9]{2}\.jsonl',target),'name')
     codes=[Path(__file__),OUTPUT/'ay_independent.py',OUTPUT/'gap_clock.py',HERE/'audit_feasible377.py',
-           HERE/'audit_reversal.py']
+           HERE/'audit_reversal.py',HERE/'audit_ay_index.py']
     with (OUTPUT/target).open('x') as out:
         def emit(event,**fields):
             row=dict(event=event,utc=datetime.now(timezone.utc).isoformat(),candidates=0,**fields)
