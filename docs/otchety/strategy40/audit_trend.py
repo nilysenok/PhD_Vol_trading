@@ -84,6 +84,31 @@ def portfolio(net, exposure, dates, rate):
     return (mu*math.sqrt(252)/vol if vol > 1e-12 else 0.), excess
 
 
+def cash_metrics(position, pnl, observed, years):
+    """Rebuild the five other metrics from cash already net of the actual fees."""
+    need(position.shape==pnl.shape==observed.shape and observed.dtype.kind=='b', 'panel')
+    need(position.shape[1]==17 and years>0, 'scale')
+    def drawdown(series):
+        equity = np.cumsum(series)
+        return (np.maximum.accumulate(equity)-equity).max()*100
+    measures = []
+    for j in range(17):
+        valid = observed[:,j]
+        if valid.sum()<30:
+            continue
+        x = pnl[valid,j]
+        weights = np.abs(position[valid,j])
+        active = weights>0
+        wr = np.count_nonzero(x[active]>0)/active.sum() if active.any() else 0.
+        measures.append((round(math.fsum(x)*100/years,2),
+                         -np.round(drawdown(x/(17/3)),2),
+                         np.round(wr*100,1),np.round(np.mean(weights)*100,1)))
+    need(bool(measures),'no eligible instruments')
+    answer = dict(zip(('ret','dd','wr','expo'),np.mean(measures,axis=0)))
+    answer['dd_port'] = -round(float(drawdown(pnl.sum(axis=1)/17)),2)
+    return answer
+
+
 def deflate(sr, excess, trials, count):
     mean = math.fsum(trials)/len(trials)
     var = math.fsum((x-mean)**2 for x in trials)/(len(trials)-1)
@@ -161,11 +186,17 @@ def audit(stop, emit):
                     matrices = [data[s+'_'+k][-len(dates):] for k in ('P', 'G', 'C')]
                     need(all(a.shape == (len(dates),17) and np.isfinite(a).all() for a in matrices), key)
                     p, g, c = matrices
+                    observed = data[s+'_M'][-len(dates):]
                     net = (g-c).sum(axis=1)/17
                     expo = np.abs(p).sum(axis=1)/17
                     for part, mask in windows.items():
                         sr, ex = portfolio(net[mask], expo[mask], dates[mask], rate)
                         need(round(sr,3) == r['metrics'][s][part]['sharpe'], (key,s,part,sr))
+                        actual = cash_metrics(p[mask],(g-c)[mask],observed[mask],
+                                              dict(full=7,h1=4,h2=3)[part])
+                        for k,value in actual.items():
+                            ref = r['metrics'][s][part][k]
+                            need(abs(value-ref)<1e-10,(key,s,part,k,float(value),ref))
                         if s == 'main' and part == 'full':
                             scores[key] = sr, ex
                             universe[key] = mask, expo>0, net
@@ -189,7 +220,7 @@ def audit(stop, emit):
                 need(x[0] == y[0], key)
                 err = max(err, abs(x[1]-y[1]), abs(x[2]-y[2]))
             need(err <= 2e-12, (key, err))
-            emit('VERIFIED', key=key, comparisons=len(pairs), sharpe_checks=12, error=err,
+            emit('VERIFIED', key=key, comparisons=len(pairs), sharpe_checks=12, cash_checks=60, error=err,
                  duplicates=len(blocked), trial_values=len(trials), count=count, repeats=repeats,
                  dsr=r['dsr']['dsr'], correlation=near[2])
 

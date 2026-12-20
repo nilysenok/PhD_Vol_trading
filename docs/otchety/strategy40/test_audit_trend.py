@@ -32,3 +32,20 @@ def test_trials_change_benchmark():
     assert first['var'] == pytest.approx(.01)
     assert first['skew'] == 0. and last['kurt'] == 1.
     assert first['sr0'] < last['sr0'] and first['dsr'] > last['dsr']
+
+
+def test_cash_uses_observed_days_and_rounded_per_security_figures():
+    from audit_trend import cash_metrics
+    pos = np.zeros((31,17))
+    pnl = np.zeros_like(pos)
+    seen = np.zeros_like(pos,dtype=bool)
+    seen[1:,:2] = True
+    seen[2:,2] = True
+    pos[1:4,0] = 17/3
+    pnl[1:4,0] = [.01,-.02,.03]
+    pnl[-1,2] = .5
+    # Second eligible name is inactive. Third misses the minimum by a day.
+    result = cash_metrics(pos,pnl,seen,2)
+    assert result==pytest.approx(dict(ret=.5,dd=-.175,wr=33.35,expo=28.35,dd_port=-.12))
+    with pytest.raises(ValueError):
+        cash_metrics(pos,pnl,seen&False,2)
