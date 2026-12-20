@@ -96,3 +96,12 @@ def test_boundary_mass():
     r=next(x for x in t["boundaries"] if x["a"]=="B" and x["stage"]=="weighted")
     r.update(net="1.25",mass="25.5")
     assert "1,250" in cells(t)["earlier"] and "25,50" in clock(t)["breaks"]
+
+
+def test_columns():
+    from report_numbers import books
+    t=invented()
+    t["scores"][0].update(mera="0.51234",without_best5="1.273456")
+    header,_,example,*_=books(t)["scores"].splitlines()
+    values=dict(zip(header.split(" | "),example.split(" | ")))
+    assert values["W5"]=="1,273456" and values["Мера"]=="0,51234"

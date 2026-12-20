@@ -47,7 +47,7 @@ def books(t):
             r=one(result,name=p)
             gates=[str(5-len(r["primary"].split())),str(4-len(r["goals"].split()))]
         rows.append([p,*[show(m[v],n) for v,n in zip(COLUMNS.values(),(4,4,4,4,6,5,3))],*gates])
-    out["scores"]=render(["Книга","Sharpe","Год","DD","Дни","Мера","W5","Участие","Из 5","Из 4"],rows)
+    out["scores"]=render(["Книга","Sharpe","Год","DD","Дни","W5","Мера","Участие","Из 5","Из 4"],rows)
     rows=[]
     for p in ("REF",*CENTERS):
         m=coordinates(t,p)
