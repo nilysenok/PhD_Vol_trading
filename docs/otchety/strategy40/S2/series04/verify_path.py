@@ -70,3 +70,31 @@ def verify187(p,sig):
     for k,r in zip('ABCD',(x-a,x-b,x-c,x.sub(u,axis=0))):
         delayed(p,sig,k,r.values,base.values&use)
     return {k:8 for k in 'ABCD'}
+
+
+def verify188(p,sig):
+    from .verify import weekly
+    z,s,u=next(weekly(p))
+    y=p.close[:,:,45]
+    masks={k:np.zeros_like(u) for k in 'ABCDTU'}
+    for g in sectors():
+        last=[-10]*3
+        for i in range(p.first,len(y)-5):
+            if not np.isfinite(y[i-5:i+1,g]).all():
+                continue
+            names=sorted(g,key=lambda j:(z[i,j],j))
+            j=names[0]
+            if not u[i,j]:
+                continue
+            a=np.diff(np.log(y[i-5:i+1,j]))
+            b=np.diff(np.log(y[i-5:i+1,names[1:]]),axis=0).mean(1)
+            first=lambda x: next((h for h,r in enumerate(x) if r<0),5)
+            keep=[first(a)<first(b),b[-2]<0<b[-1] and a[-1]<0,
+                  sum(b)<0 and all(sum(a[:h])<sum(b[:h]) for h in (3,4,5))]
+            for h,(k,d) in enumerate(zip('ABC','DTU')):
+                if keep[h] and i-last[h]>5:
+                    masks[k][i,j]=masks[d][i,names[1]]=True
+                    last[h]=i
+    for k,m in masks.items():
+        delayed(p,sig,k,z,m)
+    return {k:8 for k in masks}

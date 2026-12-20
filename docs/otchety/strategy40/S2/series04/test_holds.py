@@ -169,3 +169,11 @@ def test_nearest_precedes_the_week_and_never_uses_self():
     assert nearest(y)[-1].tolist()[:2]==[1,0]
     y[-6,1]=np.nan
     assert nearest(y)[-1].tolist()[:2]==[2,-1]
+
+
+def test_sector_order_distinguishes_renewed_decline():
+    from .rules188 import stages
+    w=np.array([[-3,1],[0,-1],[-1,-1],[0,-1],[-1,.5]])
+    assert tuple(stages(w))==(True,True,True)
+    w[0,1]=-1
+    assert not stages(w)[0]
