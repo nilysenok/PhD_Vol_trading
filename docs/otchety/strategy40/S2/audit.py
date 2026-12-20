@@ -295,7 +295,7 @@ def audit(name, output, folder=HERE, extra=None):
                 rows=books[k][books[k]['q']>0]
                 z=sig[k+'shock'][rows['day'],rows['j']]
                 assert np.array_equal(rows['side'],np.where(z>0,-1,1))
-        if result['number'] in (85,91,101,102,104,105,106,114):
+        if result['number'] in (85,91,101,102,104,105,106,114,126):
             check_later.same(books,[(k,'D') for k in 'ABC'])
         if result['number'] in (115,121):
             check_later.same(books,[('A','D'),('B','T'),('C','T')])

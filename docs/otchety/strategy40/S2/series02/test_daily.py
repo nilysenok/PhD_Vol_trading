@@ -308,3 +308,14 @@ def test_wait_for_seen_volume():
     p.low[120,0,5]=65
     assert route(p,120,0,1,r['C'],1000)==(5,70,True,'limit2')
     assert route(p,120,0,1,r['B'],1000)[-1]=='expired'
+
+
+def test_unique_union():
+    from series02.rules126 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(126).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    r=rules(p)
+    assert r['C'].accept[120,0]
+    assert np.array_equal(sum(r[k].accept.astype(int) for k in 'ABC'),r['D'].accept)

@@ -153,3 +153,17 @@ def verify125(p,sig):
         for attr in ('signal','accept'):
             assert np.array_equal(raw,sig[k+attr])
         assert np.allclose(p.close[p.first-1:-1,:,51][raw],sig[k+'anchor'][raw])
+
+
+def flags(p):
+    y=history(p)['A'][p.first-1:-1]
+    g=gaps(p)&(p.close[p.first:,:,1]<p.close[p.first:,:,0])
+    return y,g
+
+
+def verify126(p,sig):
+    y,g=flags(p)
+    count=y.astype(int)+g
+    for k,test in zip('ABCD',[y&(count==1),g&(count==1),count==2,count>0]):
+        assert np.array_equal(count>0,sig[k+'signal'])
+        assert np.array_equal(test,sig[k+'accept'])

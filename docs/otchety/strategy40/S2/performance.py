@@ -225,6 +225,8 @@ def judge(out, pairs, number):
         m = main['arms'][left]
         if number==125 and left in 'BC':
             t['checks']['added']=min(main['extra'][left]['repeat'])>0
+        if number==126:
+            t['checks']['additional']=min(main['extra'][left]['half'])>0 if left in 'AB' else main['extra']['without']>0
         if number==121:
             t['checks']['without_best']=main['extra'][left]['without']>0
         if number==120 and left=='C':
