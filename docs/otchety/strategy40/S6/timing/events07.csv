@@ -40,3 +40,6 @@ msk,category,action,id,detail
 2026-12-20T16:12:21+0300,independent,start,S607_pair_audit01,verify 3666 files and all saved orders without new books
 2026-12-20T16:12:53+0300,independent,end,S607_pair_audit01,PASS 3666 SHA 156 ID all charges and motions
 2026-12-20T16:12:53+0300,independent,elapsed,S607_pair_audit01,25.787
+2026-12-20T16:13:11+0300,docs,start,S607_trials,report synthetic receipts and verification limits
+2026-12-20T16:13:56+0300,docs,end,S607_trials,report 3 small pairs and exact audit
+2026-12-20T16:13:56+0300,docs,start,S607_headers,schema verification for artificial matrix only
