@@ -6,3 +6,17 @@ msk,category,action,id,detail
 2026-12-20T15:28:59+0300,docs,start,S607_card,proposed method and manual examples
 2026-12-20T15:37:24+0300,docs,end,S607_card,924ff05cb three drafts ready for review
 2026-12-20T15:37:24+0300,wait,start,S607_reviews,await two reviews and separate decision
+2026-12-20T15:37:50+0300,wait,end,S607_reviews,both reviews authorized
+2026-12-20T15:37:50+0300,docs,start,S607_bounds,deductions for nested actions and price threshold
+2026-12-20T15:40:52+0300,docs,end,S607_bounds,29779e8d5 W=96.5 correction and mathematical bounds
+2026-12-20T15:40:52+0300,wait,start,S607_signed,signed reviews pending
+2026-12-20T15:42:16+0300,wait,end,S607_signed,two approvals with conditions
+2026-12-20T15:42:16+0300,docs,start,S607_decision,SHA checks and disposition of both reviews
+2026-12-20T15:43:10+0300,docs,end,S607_decision,9119da1d8 six SHA two accepted reviews
+2026-12-20T15:43:10+0300,docs,start,S607_implementation,role code and independent in-memory fixtures
+2026-12-20T15:50:22+0300,docs,end,S607_implementation,191107637 both methods and in-memory tests
+2026-12-20T15:50:22+0300,independent,elapsed,S607_unit_01,15.13
+2026-12-20T15:50:22+0300,docs,start,S607_synthetic,prepare three pairs without launch
+2026-12-20T15:53:24+0300,independent,elapsed,S607_unit_02,15.53
+2026-12-20T15:53:24+0300,docs,end,S607_synthetic,1082a8964 synthetic protocol for three pairs prepared
+2026-12-20T15:53:24+0300,wait,start,S607_wait_s5,S5 first and distinct GO required
