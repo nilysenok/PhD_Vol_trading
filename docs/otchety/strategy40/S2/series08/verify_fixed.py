@@ -210,3 +210,21 @@ def delayed(p,sig,slots,filtered):
 
 def verify348(p,sig):
     return delayed(p,sig,dict.fromkeys('ABCW',8),True)
+
+
+def verify349(p,sig):
+    from series07.verify_wait import confirm
+    entry=delayed(p,sig,dict(L=8,A=2,B=25,C=51),False)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['L']
+        for k in 'ABC':
+            x=b[k]
+            cash330(p,x,y,v[k])
+            confirm(p,x,y,v[k],cfg)
+            clean=[i for i,(l,r) in enumerate(zip(x,y)) if
+                   all(not z['over_in'] and not z['over_out'] for z in (l,r))]
+            confirm(p,x[clean],y[clean],v[k]['no_pressure'],cfg)
+    p.prove_pairs=prove
+    return entry

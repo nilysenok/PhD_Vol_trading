@@ -115,3 +115,28 @@ def test_reconcile_period_boundary():
     v=bridge(*args)
     assert v['year']==v['half'] and v['year'][0]==8
     check_bridge(*args,v)
+
+
+def test_retiming_after_day_four():
+    from .rules349 import GROUPS,SLOTS
+    p,n=example()
+    n[:]=False
+    p.close[124,2,0]=np.nan
+    p.close[124,3,1]=np.nan
+    p.close[124,4,50]=np.nan
+    def replay():
+        return mixed(p,delayed_case(p,n,SLOTS),Scenario(delay=1),GROUPS)
+    b=replay()
+    assert b['A'][2]['q'] and b['A'][3]['reason']=='no_guard'
+    assert b['C'][4]['reason']=='no_guard'
+    for k,t in SLOTS.items():
+        assert b[k][0]['buy']==t+1 and b[k][0]['sell']==224
+        assert b[k][0]['release']==8 and b[k][8]['trigger_day']==10
+    p.close[124,0,51]=10
+    p.open[124,0,52]=101
+    p.volume[124,0,52]=1
+    p.present[124,1,52]=False
+    x=replay()['C']
+    assert x[0]['status']=='guard' and x[1]['status']=='no_open'
+    assert x[0]['guard']==100.5 and x[0]['posted']==b['C'][0]['posted']
+    assert not x[0]['future_net'].any() and x[0]['release']==8
