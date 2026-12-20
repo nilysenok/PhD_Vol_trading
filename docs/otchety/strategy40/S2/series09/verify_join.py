@@ -206,3 +206,75 @@ def verify416(p,sig):
             assert count==v[k]['direct']
     p.prove_pairs=prove
     return entries
+
+
+def verify417(p,sig):
+    from series07.verify_wait import base
+    src,_=streams(p)
+    x,clock,values=base(p)
+    m,strong,first=independent_m(p)
+    src[1],src[4]=first,(clock,values)
+    short=5*reserve(p,src[5][0]>0,1)
+    ix=dict(dict.fromkeys('ABCTUV',short),W=7*reserve(p,src[7][0]>0,1))
+    slots=audit_entries(p,sig,src,ix,{k:np.full(m.shape,62) for k in ix},1)
+    slots.update(audit_entries(p,sig,src,dict(X=4*x,M=m.astype(int)),
+                 dict(M=np.where(m&~strong,62,224),X=np.full(m.shape,224))))
+    def time(i,j,k,t):
+        window=sorted(p.close[i,j,t-9:t-3])
+        return next((s for s in range(k,51) if window[0]<=p.close[i,j,s]<=window[-1]),-1)
+    def hits(k,i,j,cfg):
+        t=int(slots[k][i-p.first,j])
+        buy=t+cfg.delay
+        own=time(i,j,buy,t)
+        if k!='A':
+            return own,own
+        group=np.flatnonzero(slots['T'][i-p.first]==t)
+        times=[time(i,n,buy,t) for n in group]
+        return own,min((s for s in times if s>=0),default=-1)
+    def attempt(k,i,j,o,q,cfg):
+        if k in 'MXU':
+            return False
+        t=hits(k,i,j,cfg)[1] if k in 'ABC' else -1
+        p.quick=t+1 if t>=0 else 51
+        return k!='B' or t>=0
+    def snapshot(b,cfg):
+        held=np.zeros((len(p.days)*54,17),int)
+        intervals=np.zeros_like(held,bool)
+        for k,flag in [('M',1),('X',2)]:
+            for a in b[k][b[k]['q']>0]:
+                d=54*int(a['day'])
+                held[d+a['buy']+1:d+a['sell']+1,a['j']]+=flag
+                intervals[d+a['buy']:d+a['sell'],a['j']]=True
+        p.intervals=intervals
+        def weight(k,d,j,prior):
+            return int(k not in 'CV' or not held[54*d+slots[k][d,j],j])
+        p.check_weight=weight
+        for k,x in b.items():
+            assert np.array_equal(x['held'],held[x['known_at'],x['j']] if k in 'CV' else np.zeros(len(x)))
+    def proof(b,v,cfg):
+        compare(p,b,v,cfg,sig,dict(A='TW',B='UWA',C='VWAT'))
+        for k,d in zip('ABC','TUV'):
+            counts=np.zeros((2,3),int)
+            z=np.zeros((2,3,2),np.int64)
+            apart=np.zeros(2,np.int64)
+            for x,y,t in zip(b[k],b[d],b['T']):
+                day,j=int(x['day']),x['j']
+                part=int(day>=p.split)
+                assert (day,j)==(t['day'],t['j'])==(y['day'],y['j'])
+                if x['held'] and t['q']:
+                    counts[part,2]+=1
+                if not x['q']:
+                    continue
+                own,first=hits(k,p.first+day,j,cfg)
+                assert x['own']==own and x['trigger']==first
+                moved=bool(y['q'] and y['sell']!=x['sell'])
+                other=moved and first>=0 and first!=own
+                counts[part,:2]+=[moved,other]
+                z[part,0 if other else 1 if own>=0 else 2]+=[1,x['net']]
+                if not p.intervals[day*54+x['buy']:day*54+x['sell'],j].any():
+                    apart[part]+=x['net']
+            assert np.array_equal(counts,v[k]['counts'])
+            assert np.array_equal(z/[1,100],v[k]['classes'])
+            assert np.array_equal(apart/100,v[k]['apart'])
+    p.snapshot,p.attempted,p.prove_pairs=snapshot,attempt,proof
+    return slots

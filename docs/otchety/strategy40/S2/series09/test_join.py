@@ -67,3 +67,23 @@ def test416_choice():
     assert exit_time(p,'C',120,0,98,1,1,Scenario(),224)==62
     p.close[121,0,1]=98.
     assert exit_time(p,'C',120,0,98,1,1,Scenario(),224)==224
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test417_other(delay):
+    from .rules417 import schedule
+    p,_=example()
+    y=np.zeros(p.close.shape[:2],int)
+    y[120,:2]=10
+    p.entries=dict.fromkeys('ABCT',y)
+    p.close[120,:2,10:]=102.
+    p.close[120,1,10]=100.
+    p.close[120,0,20]=100.
+    p.row={}
+    cfg=Scenario(delay=delay)
+    assert schedule(p,'A',120,0,98.,1,cfg)
+    assert p.quick==(21 if delay else 11)
+    assert schedule(p,'B',120,0,98.,1,cfg) and p.quick==21
+    p.close[120,0,20]=101.
+    assert not schedule(p,'B',120,0,98.,1,cfg)
+    assert schedule(p,'C',120,0,98.,1,cfg) and p.quick==51
