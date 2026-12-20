@@ -25,3 +25,14 @@ def test_observation_day_and_open():
         assert np.array_equal(h[k][119:-1],after[k].signal[120:])
     p.market[118,51,3]=np.nan
     assert not rules98.rules(p)['D'].signal[120].any()
+
+
+def test_early_split():
+    from series02 import rules99
+    from book import Scenario
+    p=daily_fixture()
+    rules=rules99.rules(p)
+    b,legs=rules99.trade(p,rules,Scenario())
+    assert (legs[0]['buy']==1).all() and (legs[1]['buy']==2).all()
+    assert np.array_equal(legs[0]['q']+legs[1]['q'],b['C']['q'])
+    assert (b['D']['buy']==3).all()

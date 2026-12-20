@@ -36,3 +36,10 @@ def verify98(p,sig):
         for attr in ('signal','accept'):
             assert np.array_equal(v[p.first-1:-1],sig[k+attr])
         assert np.allclose(p.close[p.first-1:-1,:,51],sig[k+'reference'],equal_nan=True)
+
+
+def verify99(p,sig):
+    low=history(p)['C'][p.first-1:-1]
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(low,sig[k+attr])

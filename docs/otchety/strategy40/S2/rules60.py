@@ -42,7 +42,7 @@ def trade(p, ruleset, cfg):
     for _ in range(len(p.days)+1):
         books = {k: execute(p, r, cfg, funds) for k,r in ruleset.items() if k != 'C'}
         first = replace(ruleset['C'], budget='past')
-        legs = [execute(p, leg, cfg, funds//2) for leg in (first, replace(first,entry=4))]
+        legs = [execute(p, leg, cfg, funds//2) for leg in (first, replace(first,entry=first.entry+1))]
         books['C'] = combine(p, *legs, cfg)
         new = initial.copy()
         for b in books.values():
