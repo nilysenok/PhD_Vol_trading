@@ -50,3 +50,32 @@ def test_return_to_target_uses_close_and_does_not_guarantee_price():
         z=detail(p,b,{},cfg)['C']
         assert z['early_loss']==z['missed']==1
         assert z['by_night'][1]<0 and z['short']['changes']==[1,0]
+
+
+def test_second_shock_uses_original_clock_cut_and_closed_evenings():
+    from .rules313 import prepare,execute,GROUPS,detail
+    for delay in (0,1):
+        p,x=example()
+        p.split=2
+        p.h=np.full(x.shape,10)
+        p.close[120,0,45]=99.
+        p.open[120,0,46:48]=99.
+        p.close[121,0,45]=98.
+        p.close[121,0,9]=95.
+        p.volume[121,0,45]*=2
+        p.close[122,0,45]=1000.
+        prepare(p)
+        assert p.rich[121,0] and p.threshold[120,0,0]==0.
+        p.threshold[121,0,0]=-1.
+        p.execute=execute
+        src=order(p,np.zeros_like(x,float),np.ones_like(x,float),x,224)
+        rows=install(p,src,dict.fromkeys('ABCDU',46))
+        cfg=Scenario(delay=delay)
+        b=mixed(p,rows,cfg,GROUPS)
+        assert [b[k][0]['due'] for k in 'ABCU']==[100+delay,100+delay,64+delay,224]
+        assert detail(p,b,{},cfg)['C']['changes']==[1,0]
+        p.market[121,45,3]=98.
+        p.close[121,0,45]=99.
+        p.shift[121,0,0]=0.
+        b=mixed(p,rows,cfg,GROUPS)
+        assert all(t[0]['due']==224 for t in b.values())

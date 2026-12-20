@@ -120,3 +120,51 @@ def verify312(p,sig):
             assert np.allclose(z['equal'],cash,atol=1.e-6,rtol=0) and n==z['paired']
     p.prove_pairs=prove
     return entry
+
+
+def verify313(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    from series02.verify import old_median
+    from check_signals import robust
+    repeat={}
+    for t in range(7,41,3):
+        z=np.log(p.close[:,:,t+2]/p.open[:,:,t])
+        z[~np.isfinite(p.close[:,:,t:t+3]).all(2)]=np.nan
+        repeat[t]=z,old_median(z)-3*robust(z)
+    def strong(i,j):
+        def cash(t):
+            r=p.low[t,j,43:46]*p.volume[t,j,43:46]
+            return sum(r) if np.isfinite(p.close[t,j,43:46]).all() else np.nan
+        earlier=[v for v in map(cash,range(i-40,i)) if np.isfinite(v)]
+        return len(earlier)>=20 and cash(i)>median(earlier[-20:])
+    def expected(k,i,j,o,q,money,cfg,limit):
+        if k=='C':
+            h=p.signal_slot[i,j]
+            v,w=repeat[h-3]
+            if v[i+1,j]<w[i,j] and v[i+1,j]<0:
+                return h+54+cfg.delay
+        if k in 'AB':
+            for n in (1,2,3):
+                t=i+n
+                if k=='A':
+                    yes=all(p.close[t,j,45]<p.close[y,j,45] for y in range(i,t)) and strong(t,j)
+                else:
+                    f=lambda z:Fraction(str(z))
+                    yes=True
+                    for y in (t-1,t):
+                        old,new=p.close[y-1:y+1,j,45]
+                        a,b=p.market[y-1:y+1,45,3]
+                        if not (np.isfinite(old+new+a+b) and f(new)/f(old)<min(1,f(b)/f(a))):
+                            yes=False
+                if yes:
+                    return n*54+46
+        return limit
+    entry=verify(p,sig,expected)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            check_events(b[k],b['U'],v[k])
+    p.prove_pairs=prove
+    return entry
