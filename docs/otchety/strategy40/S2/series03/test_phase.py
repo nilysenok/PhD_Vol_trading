@@ -385,3 +385,10 @@ def test_loss_sequence_depends_only_on_realized_own_cash():
     p.close[4,0,45]=120
     for k,v in zip('ABC',[[2,0,2,2],[2,1,1,2],[2,0,2,2]]):
         assert apply(p,k,x,y,np.zeros_like(x))['q'].tolist()==v
+
+
+def test_priority_excludes_unavailable_and_breaks_ties():
+    from series03.rules169 import choose
+    e=np.array([[False,True,True],[False,False,False]])
+    assert choose(e,0).tolist()==[[False,True,False],[False]*3]
+    assert choose(e,np.array([-3,-1,-2]))[0,2]

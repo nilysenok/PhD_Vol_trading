@@ -276,3 +276,28 @@ def legs168(p,sig,key,b,cfg,funds,legs,oracle):
     h[key+'weight']=weights
     v=oracle(p,h,key,legs[0],cfg,funds,(46,49,'morning','past'))
     return audit_sum(p,b,cfg,legs,[v])
+
+
+def verify169(p,sig):
+    z,s,e=up(p)
+    masks={k:np.zeros_like(e) for k in 'ABD'}
+    for d in np.flatnonzero(e.any(1)):
+        js=np.flatnonzero(e[d])
+        def liquidity(j):
+            amounts=[]
+            for k in (46,2,8):
+                xs=[p.low[t,j,k]*p.volume[t,j,k] for t in range(d-40,d)
+                    if p.present[t,j,53] and p.present[t,j,k]]
+                if len(xs)<20:
+                    return 0
+                amounts.append(np.median(xs[-20:]))
+            return min(amounts)
+        masks['A'][d,min(js,key=lambda j:z[d,j])]=True
+        masks['B'][d,max(js,key=liquidity)]=True
+        masks['D'][d,js[0]]=True
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e,masks.get(k,e))
+        w=1/e[p.first:].sum(1,keepdims=True).clip(min=1) if k=='C' else 1
+        assert np.all(sig[k+'weight']==w)
+        for i,j in zip(*np.where(e)):
+            assert sig[k+'anchor'][i-p.first,j]==(8 if p.close[i+1,j,1]<p.close[i+1,j,0] else 2)
