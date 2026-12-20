@@ -154,3 +154,11 @@ def test_full_retracement_after_three_advances():
     assert a[-1].tolist()==[False,True,True,False]
     assert b[-1].tolist()==[False,False,True,False] and np.array_equal(c,b|a)
     assert d.sum()==3
+
+
+def test_acceleration_breakout_and_failed_bounce():
+    from .rules231 import path
+    a,b,c=path(*np.array([[10.,9.,10.,9.,7.],[10.,11.,10.5,10.,9.5],
+                          [10.,11.,9.,10.,8.],[10.,11.,10.9,10.8,9.]]).T)
+    assert a.tolist()==[True,True,False,True]
+    assert b.tolist()==[False,True,False,False] and c.tolist()==[False,False,True,False]

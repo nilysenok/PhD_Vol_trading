@@ -29,3 +29,24 @@ def verify230(p,sig):
     b=up&(y<y.shift().rolling(5).min()).values
     c=good&(y.diff().shift().rolling(3).min()>0).values&(y<y.shift(4)).values
     return rebuild(p,sig,(a,b,c,good&shock),previous(p))
+
+
+def verify231(p,sig):
+    from check_signals import robust
+    from series02.verify import old_median
+    y=pd.DataFrame(p.close[:,:,45])
+    z=np.log(y/y.shift(3)).values
+    sd=robust(z)
+    flag=(y.rolling(5).count().values==5)&(z<0)&(y.diff().values<0)&(sd>0)&(z<old_median(z)-sd)
+    selected=block(p,flag)&np.roll(previous(p),2,0)
+    e=np.roll(reserve(p,selected,5),1,0)&(p.close[:,:,1]<p.close[:,:,0])
+    x,s,_=next(impulses(p))
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    for i,j in zip(*np.where(e)):
+        w,r,u,v,last=p.close[i-5:i,j,45]
+        a[i,j]=v<u and last/v<v/u
+        b[i,j]=r>w>last and r>u>v>last and min(u/r,v/u,last/v)**2>=last/r
+        c[i,j]=last<u<v<r
+    for k,m in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,x,s,e,m)
+    return dict.fromkeys('ABCD',2)
