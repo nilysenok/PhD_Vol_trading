@@ -117,6 +117,7 @@ def contrast(p, a, b, cfg, shift, full):
     both = (a['q'] > 0) & (b['q'] > 0)
     changed = ((a['q'] > 0) != (b['q'] > 0)) | (both & (
         (a['buy'] != b['buy']) | (a['sell'] != b['sell']) | (a['q'] != b['q'])))
+    changed |= both & ((a['opening'] != b['opening']) | (a['debit'] != b['debit']))
     if 'split' in a:
         changed |= a['split']
     feature = daily + shift

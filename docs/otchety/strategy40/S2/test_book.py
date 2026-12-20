@@ -389,3 +389,16 @@ def test_repost():
     assert execute(p,rr['C'],Scenario())[0]['status']=='withdrawn'
     p.present[120,0,5]=False
     assert execute(p,rr['A'],Scenario())[0]['status']=='no_open'
+
+
+def test_price_change_same_lot():
+    from book import matrices
+    from performance import contrast
+    p=fixture()
+    p.split=1
+    cfg=Scenario()
+    b=execute(p,rules58.rules(p)['A'],cfg)
+    x=matrices(p,b,cfg)
+    b['o']+=.01
+    y=matrices(p,b,cfg)
+    assert contrast(p,x,y,cfg,0,False)['different']==[2,2]

@@ -206,6 +206,8 @@ def matrices(p, book, cfg):
         a = np.zeros(shape, dtype=np.int64)
         a[d, j] = book[key]
         arrays[key] = a
+    arrays['opening'] = np.zeros(shape)
+    arrays['opening'][d,j] = book['o']
     arrays['exp'] = np.zeros(shape)
     arrays['exp'][d, j] = (book['debit'] / cfg.reserve * book['bars']
                            / p.nbars[d + p.first, j])
