@@ -1,0 +1,30 @@
+import numpy as np
+import pytest
+from series07.at_open import mixed
+from .test_prices import Scenario,shock
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test388_sequence(delay):
+    from .rules388 import rules,GROUPS
+    p=shock()
+    p.close[120,0,1:7]=[99.5,100.,100.,100.,100.,100.5]
+    p.close[120,0,10:16]=[99.5,99.5,np.nan,100.,100.5,100.51]
+    p.present[120,0,12]=False
+    p.open[120,0,12]=np.nan
+    p.nbars=p.present.sum(2)
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['trigger']==10+delay and b['A']['hit']==13
+    assert b['B']['trigger']==15 and b['C']['trigger']==(14 if delay else 11)
+    assert b['F']['trigger']==-1 and b['T']['trigger']==13
+    p.close[120,0,13:51]=98.
+    a=run()
+    assert b['A']['sell']==a['A']['sell'] and a['A']['hit']==-1
+    p.close[120,0,50]=101.
+    p.present[120,0,51:53]=False
+    p.close[120,0,51:53]=p.open[120,0,51:53]=np.nan
+    p.nbars=p.present.sum(2)
+    x=run()['B']
+    assert x['early_due']==51+delay and x['early_miss'] and x['sell']==62

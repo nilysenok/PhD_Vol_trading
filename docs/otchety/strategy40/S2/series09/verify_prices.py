@@ -352,3 +352,8 @@ def verify387(p,sig):
     clocks=dict(dict.fromkeys('ABCT',np.where(f>0,f+1,0)),U=f)
     t=validate(p,sig,clocks,reference=dict.fromkeys('ABCT',f),approved=accept,initial=f)
     return with_timing(p,t,'U','ABCT')
+
+
+def verify388(p,sig):
+    from .verify_milestone import verify388
+    return verify388(p,sig)
