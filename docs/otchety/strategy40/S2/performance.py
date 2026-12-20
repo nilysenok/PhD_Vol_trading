@@ -176,7 +176,7 @@ def judge(out, pairs, number):
                 t['powered'] &= min(main['C_B']['different'])>=10
         if number==92:
             t['powered'] &= min(main['transfer'][left]['dates'])>=20
-        if number==89:
+        if number in (89,134):
             t['powered'] &= all(b['n']>=20 for b in main['balance'][left])
         if number==88 and left in 'BC':
             t['powered'] &= min(main['risk'][left]['halves'])>=20
@@ -285,7 +285,7 @@ def judge(out, pairs, number):
         if number==92:
             t['checks']['group']=main['transfer'][left]['minimum']>0
             t['checks']['equal']=min(t['equal'])>0
-        if number==89:
+        if number in (89,134):
             t['checks']['balance']=all(abs(b['bias'])<=.25 for b in main['balance'][left])
             t['checks']['equal']=min(t['equal'])>0
         if number==88:

@@ -91,7 +91,7 @@ def calculate(p, module, dest, number):
                 summary[scenario][k+'_'+v]=contrast(p,arrays[k],arrays[v],cfg,0,False)
         if number==92:
             summary[scenario]['transfer']=module.detail(p,arrays)
-        if number==89:
+        if number in (89,134):
             summary[scenario]['balance']=module.balance(p,arrays)
         if number==88:
             summary[scenario]['risk']=module.risk(p,books)

@@ -387,3 +387,48 @@ def verify133(p,sig):
     for k,v in zip('ABCD',tests):
         assert np.array_equal(e,sig[k+'signal'])
         assert np.array_equal(e&v,sig[k+'accept'])
+
+
+def verify134(p,sig):
+    raw=history(p)['A']
+    h=p.close[:,:,51]
+    g=p.close[:,:,0]
+    f=p.close[:,:,1]
+    x=np.log(g[1:]/h[:-1])
+    s=robust(x)
+    score=x/np.where(s>0,s,np.nan)
+    z=(score < -2)&(f[1:]<g[1:])
+    event=z|raw[:-1]
+    sector=[t.split() for t in ['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']]
+    for d in range(p.first,len(h)):
+        i=d-1
+        day=d-p.first
+        names=np.flatnonzero(z[i])
+        if len(names):
+            j=min(names,key=lambda t:score[i,t])
+        def length(t):
+            r=h[d-4:d,t]
+            if np.isfinite(r).all():
+                return int(np.cumprod(np.diff(r)[::-1]<0).sum())
+        def auction(t):
+            a=p.low[d-40:d,t,0]*p.volume[d-40:d,t,0]
+            vals=a[np.isfinite(a+p.close[d-40:d,t,-1])]
+            return np.median(vals[-20:]) if len(vals)>=20 else np.nan
+        for k,r in zip('ABC','XYZ'):
+            candidates=[]
+            for t in range(17) if len(names) else ():
+                if not (-2<=score[i,t]<0 and np.isfinite(f[d,t])):
+                    continue
+                if k=='A' and length(j) is not None and length(j)==length(t):
+                    dist=abs(score[i,j]-score[i,t])/3
+                elif k=='B' and f[d,t]<g[d,t]:
+                    dist=abs(np.log(auction(j))-np.log(auction(t)))/np.log(2)
+                elif k=='C' and any(NAMES[j] in a and NAMES[t] in a for a in sector):
+                    dist=abs(event[i-20:i,j].sum()-event[i-20:i,t].sum())/2
+                else:
+                    continue
+                if dist<=1:
+                    candidates.append((dist,t))
+            for key,ids in [(k,[j] if candidates else []),(r,[min(candidates)[1]] if candidates else [])]:
+                assert list(np.flatnonzero(sig[key+'accept'][day]))==ids
+                assert set(np.flatnonzero(sig[key+'signal'][day]))==({j,min(candidates)[1]} if candidates else set())

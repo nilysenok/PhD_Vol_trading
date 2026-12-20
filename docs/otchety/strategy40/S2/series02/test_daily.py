@@ -399,3 +399,10 @@ def test_breadth_boundary():
     y[1,:2]=np.nan
     ok,mid,quiet=breadth(y)
     assert mid[0] and not quiet[0] and not ok[1]
+
+
+def test_streak_uses_only_history():
+    from series02.rules134 import streak
+    x=np.array([1.,-1.,-1.,1.,np.nan,1.])[:,None]
+    n=streak(x)
+    assert n[3]==2 and n[4]==0 and np.isnan(n[5])
