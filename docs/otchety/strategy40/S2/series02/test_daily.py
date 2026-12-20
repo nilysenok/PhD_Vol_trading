@@ -381,3 +381,12 @@ def test_held_group():
     y[0,NAMES.index('SBER')]=1
     assert groups(y)[0,NAMES.index('VTBR')]
     assert groups(y).sum()==2
+
+
+def test_long_gap_reset():
+    from series02.rules132 import ready
+    g=np.ones((44,1))
+    v=np.ones(44)
+    v[21]=4
+    h=ready(g,v)[:,0]
+    assert h[20] and not h[21:41].any() and h[41]

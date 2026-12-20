@@ -334,3 +334,39 @@ def legs131(p,sig,key,b,cfg,funds,legs,oracle):
     h[key+'accept']=z
     v=oracle(p,h,key,legs[1],cfg,funds//2,(2,10,'target','past'))
     return audit_sum(p,b,cfg,legs,[a,v])
+
+
+def verify132(p,sig):
+    from .verify import old_median
+    h=pd.DataFrame(p.close[:,:,51])
+    raw=np.log(h/h.shift())
+    x=raw.shift().to_numpy()
+    g=np.log(p.close[:,:,0]/h.shift().to_numpy())
+    years=p.calendar.year
+    train=(years==2015)|(years==2016)
+    def fit(q,n):
+        window=pd.DataFrame(q)
+        center=window.median()
+        scale=(window-center).abs().median()*1.4826
+        return center.to_numpy(),scale.where(window.count()>=n).to_numpy()
+    center,s=fit(raw.loc[train],250)
+    _,b=fit(g[train],250)
+    r=robust(x)
+    a=robust(g)
+    v=old_median(x)
+    restart=(pd.Series(p.calendar).diff().dt.days>3).cumsum()
+    count=pd.DataFrame(g).notna().astype(int)
+    ok=(count.groupby(restart).cumsum()-count).to_numpy()>=20
+    first=p.close[:,:,1]<p.close[:,:,0]
+    for year in np.unique(years[years>=2017]):
+        _,adapt=fit(raw.loc[years==year-1],120)
+        i=years==year
+        valid=np.isfinite(x[i]+g[i])&(r[i]>0)&(a[i]>0)&(s>0)&(b>0)&(adapt>0)
+        for k in 'ABCD':
+            move=(x[i]<0)&(x[i]<(v[i] if k=='D' else center)-2*dict(A=s,B=adapt,C=s,D=r[i])[k])
+            gap=(g[i]< -2*(a[i] if k=='D' else b))&first[i]
+            if k=='C':
+                gap &=ok[i]
+            for attr in ('signal','accept'):
+                assert not sig[k+attr][p.days.year<2017].any()
+                assert np.array_equal((move|gap)&valid,sig[k+attr][p.days.year==year])
