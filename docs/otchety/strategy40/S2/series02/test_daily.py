@@ -115,3 +115,12 @@ def test_mark_and_reopen():
     arr=matrices(p,a,cfg)
     assert arr['active'][:,0].all() and arr['net'][1,0]>0
     assert a['net'].sum()==arr['net'].sum()
+
+
+def test_stopping_boundary():
+    from series02.rules108 import hit
+    v=np.full((1,3,54),50.)
+    v[0,0,[2,42]]=100
+    v[0,1,[3,5]]=100
+    v[0,2,41]=100
+    assert hit(v,np.full((1,3),100.)).tolist()==[[0,4,42]]

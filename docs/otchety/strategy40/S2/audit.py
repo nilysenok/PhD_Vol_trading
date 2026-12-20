@@ -150,9 +150,16 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             continue
         assert row['o'] == opening
         carry=mode in ('hold','calm') and getattr(p,mode)[i,j]
+        stop=mode in ('atband','atstock')
+        if stop:
+            requested=getattr(p,mode)[i,j]
+            carry=not requested
         if carry:
             sell=next(t for t in range(8,53) if np.isfinite(p.open[i+1,j,t]))
             assert row['sell']==54+sell and row['x']==p.open[i+1,j,sell]
+        elif stop:
+            t=next(t for t in range(requested+cfg.delay,53) if np.isfinite(p.open[i,j,t]))
+            assert (row['sell'],row['x'],row['status'])==(t,p.open[i,j,t],'recover')
         else:
             audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
         sign = int(row['side']) if 'side' in row.dtype.names else 1
@@ -276,10 +283,10 @@ def audit(name, output, folder=HERE, extra=None):
             check_later.same(books,[(k,'D') for k in 'ABC'])
         if result['number']==78:
             check_later.same(books,[('A','D'),('B','T'),('C','D')])
-        if result['number']==107:
+        if result['number'] in (107,108):
             first=books['C'][sig['Canchor'][books['C']['day'],books['C']['j']]==1]
             assert np.array_equal(first,books['D'])
-        if result['number'] in (76,107):
+        if result['number'] in (76,107,108):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])

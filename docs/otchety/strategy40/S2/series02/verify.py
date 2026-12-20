@@ -201,3 +201,29 @@ def verify107(p,sig):
             assert np.array_equal(p.hold[p.first:],sig['Canchor'])
         for attr in ('signal','accept'):
             assert np.array_equal(event[p.first:],sig[k+attr])
+
+
+def verify108(p,sig):
+    raw=history(p)
+    l=np.log(pd.DataFrame(p.close[:,:,51]).div(p.market[:,51,3],axis=0))
+    h=l.shift(2).rolling(50)
+    cutoff=(h.mean()-h.std()*2.5).to_numpy()
+    p.hold=np.zeros_like(raw['C'])
+    p.hold[2:-1]=raw['C'][1:-2]&~raw['C'][:-3]&raw['D'][:-3]
+    p.atband=np.zeros_like(p.hold,dtype=int)
+    p.atstock=p.atband.copy()
+    for i,j in zip(*np.nonzero(p.hold)):
+        for t in range(3,42):
+            if not p.atband[i,j] and p.close[i,j,t]>=np.exp(cutoff[i,j])*p.market[i,t,3]:
+                p.atband[i,j]=t+1
+            if not p.atstock[i,j] and p.close[i,j,t]>=p.close[i-2,j,51]:
+                p.atstock[i,j]=t+1
+    for k in 'ABCD':
+        event=p.hold.copy()
+        ok=event.copy()
+        if k=='C':
+            event[1:] |= p.hold[:-1]
+            ok[1:] |= p.hold[:-1]&raw['C'][:-1]
+            assert np.array_equal(p.hold[p.first:],sig['Canchor'])
+        assert np.array_equal(event[p.first:],sig[k+'signal'])
+        assert np.array_equal(ok[p.first:],sig[k+'accept'])

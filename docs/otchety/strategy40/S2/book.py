@@ -189,10 +189,19 @@ def execute(p, rule, cfg, ceiling=None):
             r['status'] = 'sub_lot'
             continue
         overnight = rule.exit in ('hold','calm') and getattr(p,rule.exit)[i,j]
+        stop=rule.exit in ('atband','atstock')
+        if stop:
+            wanted=getattr(p,rule.exit)[i,j]
+            overnight=wanted==0
         if overnight:
             sell=8+np.flatnonzero(p.present[i+1,j,8:53])[0]
             closing=p.open[i+1,j,sell]
             why='carry'
+        elif stop:
+            after=wanted+cfg.delay
+            sell=after+np.flatnonzero(p.present[i,j,after:53])[0]
+            closing=p.open[i,j,sell]
+            why='recover'
         else:
             sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
         side = -1 if short else 1

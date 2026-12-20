@@ -178,6 +178,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(main['shared']['dates'])>=20
         if number in (82,87):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
+        if number==108:
+            t['powered'] &= bool(min(main['extra'][left]['actions'])>=20)
         if number==107 and left in 'AB':
             t['powered'] &= bool(min(main['extra'][left]['halves'])>=20)
         if number == 76 and left in 'AB':
