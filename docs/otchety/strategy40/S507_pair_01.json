@@ -1,0 +1,19 @@
+{
+  "attempt": "01",
+  "calls": 0,
+  "counters": [
+    9795,
+    11287
+  ],
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "out": "data/run/strategy40/S5/S507_pair_01.jsonl",
+  "proof_sha256": "e8ddbfb9ce531502ec62de348f98395a052741fa8e903e7f5f1717e20d43996c",
+  "queue_sha256": "7beced82756250ec40d20b66398c34b49995dcbfcab76f72c6f04ffda264b85a",
+  "role": "pair",
+  "round": "S507",
+  "runs": {
+    "author": "7790a788a5e70aea92287def387e73d922620d6b651530ddc655b29f1d097bad",
+    "independent": "d6caeb7c763d74c93731944bcfae57283f549cf51362cd60018969eff9f79523"
+  }
+}
