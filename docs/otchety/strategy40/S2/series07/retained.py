@@ -56,7 +56,7 @@ def holding(p,u,t):
 
 
 def study(p,sc):
-    pairs=['304C 298T','309C 298T','321C 298T','329Y 329X','329C 329X','332A 298T',
+    pairs=['304C 298T','309C 298T','321C 298T','329Y 316X','329C 316X','332A 298T',
            '333B 297A','333C 297A','336A 298T','336A 335U','336A 336T','337A 297A',
            '337A 335U','337B 298T','337C 336T','337C 337B','337A 337W']
     keys={k for name in pairs for k in name.split()}|{'332T','332U'}
@@ -69,7 +69,7 @@ def study(p,sc):
 if __name__=='__main__':
     files=['retained.py','runner.py','RESULTS.csv','../series06/retained.py','../series06/RESULTS.csv',
            '../series06/journal.jsonl','../series06/CONCENTRATION.csv','CONCENTRATION.csv','../book.py',
-           '../market.py','../series04/economics.py','../series05/runner.py','CARD332.md','SERIES.csv']
+           '../market.py','../series04/economics.py','../series05/runner.py','CARD332.md','SERIES.csv','RESERVES329.json','CARD329.md']
     with attempt(sys.argv[1],files,FOLDER) as output:
         p=panel()
         index(p)
