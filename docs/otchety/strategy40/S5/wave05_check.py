@@ -56,7 +56,7 @@ def pairs(version,create):
         require(boot['role']==pub['role']==role and boot['run_id']==pub['summary']['run_id']
                 and pub['meta']['role']==role and pub['meta']['synthetic'] is True
                 and pub['meta']['proof']['method']==digest(packed(rows[0]['sources']))
-                and pub['charged']<GIB and len(pub['files'])==88
+                and pub['charged']<GIB and len(pub['files'])==90
                 and sum(k.endswith('.parquet') for k in pub['files'])==76,'role proof')
         require(tuple(e['start']['name'] for e in (first,second))==PLAN and
                 all(e['start']['run_id']==boot['run_id'] and e['start']['role']==role

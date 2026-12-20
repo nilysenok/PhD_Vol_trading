@@ -86,6 +86,7 @@ def run_role(root,mode,role,evidence,gate,locations,log):
     session = Role(root,mode,role,evidence)
     try:
         emit(log,'BOOT',role=role,run_id=session.uid,boot=sha(session.boot))
+        session.probe()
         price,aux,old,spec,descriptors = locations(session)
         dispatch(session,price,aux,old,spec,descriptors,gate,log)
         _,_,summary = validate(root,session.meta)

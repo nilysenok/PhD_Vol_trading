@@ -76,3 +76,39 @@ def test_no_go_no_registry(monkeypatch):
 def test_bad_proof_name():
     with pytest.raises(ValueError,match='CHECK path'):
         api.Grant('author','01',Path('check05_01.jsonl'))
+
+
+def test_clone_unavailable_before_etl(monkeypatch):
+    from wave05_run import run_role
+    from wave05_store import Budget
+    monkeypatch.setattr('wave05_store.native_clone',lambda src,dst:False)
+    with TemporaryDirectory(dir=TEMP) as folder:
+        root = Path(folder)
+        out = root/'author'
+        def forbidden(session):
+            pytest.fail('must fail before invoking the input provider')
+        with pytest.raises(OSError,match='clonefile not supported'):
+            run_role(out,'cash','author',dict(generated=True),lambda:None,forbidden,root/'run.jsonl')
+        crash = Budget.recover(out)
+        assert crash['status']=='ERROR' and crash['attempt_id']=='BOOT'
+        assert not (out/'attempts.csv').exists()
+        assert not (out/'selected/sources.json').exists()
+        assert not (out/'clone.bin').exists()
+
+
+def test_clone_without_copy_is_rejected(monkeypatch):
+    from wave05_store import Budget
+    with TemporaryDirectory(dir=TEMP) as folder:
+        root = Path(folder)/'independent'
+        root.mkdir()
+        unit = Role(root,'cash','independent',{})
+        recorded = []
+        def bad_clone(src,dst):
+            recorded.append(dst.name)
+            dst.write_bytes(b'wrong')
+            return True
+        monkeypatch.setattr('wave05_store.native_clone',bad_clone)
+        with pytest.raises(ValueError,match='probe') as e:
+            unit.probe()
+        unit.aborted(e.value)
+        assert recorded==['clone.bin'] and Budget.recover(root)['attempt_id']=='BOOT'

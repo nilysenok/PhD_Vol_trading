@@ -22,6 +22,8 @@ TABLES = ('positions dni trades rate best5_selected best5_ranking best5_reduced_
 
 def validate(base, meta):
     require(Budget.recover(base) is None,'prior incomplete publication')
+    require(checked_bytes(base/'probe.bin')==checked_bytes(base/'clone.bin')==bytes(range(256))*256,
+            'probe readback')
     selected = base/'selected'
     doc = parse_entry(checked_bytes(selected/'provenance.json'))
     uid, h = doc['run_id'], doc['provenance_sha256']

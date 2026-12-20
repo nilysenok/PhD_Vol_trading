@@ -11,9 +11,10 @@ bind()
 from c104_artifacts import canonical, directory_sync, lifecycle_attempts, tree_inventory
 from c104_registry import HEADER
 from c118_stage import MONEY, TRACE, SCORES
-from c131_budget import Budget, GIB, checked_bytes, digest, parse_entry, regular
+from c131_budget import Budget, GIB, META, checked_bytes, digest, parse_entry, regular
 from c131_stage import Publication, Writer, packed, goals, standard_facts
 from ctrl05_run import NAME, VIEWS
+from archive_r import clone as native_clone
 
 REF = 'C118:S5-1'
 PLAN = (NAME,REF)
@@ -21,6 +22,12 @@ PLAN = (NAME,REF)
 
 LIMITS = HERE.parent/'S6/preflight/limit02.jsonl'
 LIMIT_PIN = 'c228ea315023cfccb43a7a4cdb5626a561a5b441e3761319d0f60b4696e890bc'
+
+
+def strict_clone(src, dst):
+    if native_clone(src,dst) is not True:
+        raise OSError('clonefile not supported')
+    return True
 
 
 def forecast(role):
@@ -78,12 +85,25 @@ class Role(Publication):
         try:
             self.log('START',boot=True,attempt_id='BOOT',name='BOOT')
             self.b.mkdir(self.root)
-            self.writer = Writer(self.root,self.b)
+            self.writer = Writer(self.root,self.b,clone=strict_clone)
             self.b.write(self.root/'provenance.json', self.provenance())
             self.log('RUN_START', name='run')
         except BaseException as e:
             self.aborted(e)
             raise
+
+    def probe(self):
+        require(not self.starts and not self.sources,'probe before ETL')
+        self.guard()
+        src,dst = self.b.root/'probe.bin',self.b.root/'clone.bin'
+        raw = bytes(range(256))*256
+        self.b.write(src,raw)
+        cost = META+self.b.roundup(len(raw))
+        with self.b.operation(cost,cost,len(raw)):
+            self.writer.clone(src,self.b.destination(dst))
+            directory_sync(self.b.root)
+            require(not os.path.samestat(regular(src),regular(dst)) and
+                    checked_bytes(src)==checked_bytes(dst)==raw,'clone probe')
 
     def replan(self):
         self.b.plan(8*1024**2 + sum(x[1] for x in self.due.values()))
