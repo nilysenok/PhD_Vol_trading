@@ -17,3 +17,34 @@ def test_recent_volumes_never_use_current_or_future_trades():
     assert a['A'][120,0] and not a['B'][120,0] and a['C'][120,0]
     p.present[80:120,0,51]=False
     assert not any(w[120,0] for w in filters(p).values())
+
+
+def test_sector_uses_only_other_names_and_actual_slot(monkeypatch):
+    from . import rules320 as rule
+    from .at_open import mixed
+    from .evening import create
+    p,x=example()
+    p.split=1
+    j=next(iter(rule.OTHERS))
+    other,=rule.OTHERS[j]
+    assert other!=j
+    u=np.zeros_like(x)
+    u[120,j]=True
+    monkeypatch.setattr(rule,'fall',lambda *args:u)
+    p.close[120,j,48:51]=99.
+    p.close[120,j,50]=98.
+    p.market[120,48,3]=99.
+    p.close[120,other,50]=101.
+    p.open[120,j,51]=98.
+    assert all(v[120,j] for v in rule.filters(p,rule.calendar(p)).values())
+    orders=create(p,dict(A=u),51)
+    a=mixed(p,orders,Scenario(),[('A',)])['A']
+    p.open[124,other,8]=102.
+    n,z=rule.sector(p,a)
+    assert n[0]==1 and abs(z[0,0]-a['net'][0]/100+z[0,1]*.02)<1.e-6
+    p.open[124,j,8]=1.
+    assert np.array_equal(rule.sector(p,a)[1],z)
+    p.open[124,other,8]=np.nan
+    assert rule.sector(p,a)[0][0]==0 and rule.calendar(p)[120,j]
+    p.close[120,other,20]=np.nan
+    assert not rule.calendar(p)[120,j]

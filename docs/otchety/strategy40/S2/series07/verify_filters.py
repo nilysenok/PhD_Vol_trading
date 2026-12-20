@@ -68,3 +68,74 @@ def verify319(p,sig):
         allowed['B'][d,j]=observation(8,5,10)>y>=x
         allowed['C'][d,j]=x>=1.e8/17 and y>=1.e8/17
     return verify(p,sig,raw,allowed,overnight=True)
+
+
+def sectors():
+    from series04.verify_path import sectors as ids
+    return {j:sorted(set(g)-{j}) for g in ids() for j in g}
+
+
+def universe(p,raw):
+    others=sectors()
+    valid=np.zeros_like(raw)
+    for d,j in zip(*np.where(raw)):
+        if j in others and np.isfinite(p.market[d,1:51,3]).all() and np.isfinite(p.market[d,49,0]):
+            valid[d,j]=all(np.isfinite(p.open[d,t,49]) and np.isfinite(p.close[d,t,1:51]).all()
+                          for t in [j]+others[j])
+    return valid
+
+
+def verify_sector(p,books,v):
+    groups=sectors()
+    for k in 'UABC':
+        count=[0,0]
+        cash=np.zeros(2)
+        value=np.zeros(2)
+        for a in books[k]:
+            if not a['q']:
+                continue
+            d=a['day']+p.first
+            names=groups[a['j']]
+            assert a['j'] not in names
+            r=0.
+            for j in names:
+                start=p.open[d,j,a['buy']]
+                end=p.open[d+a['sell']//54,j,a['sell']%54]
+                r+=(end-start)/start/len(names)
+            if np.isfinite(r):
+                t=int(a['day']>=p.split)
+                count[t]+=1
+                value[t]+=(a['net']-a['debit']*r)/100
+                cash[t]+=a['debit']/100
+        assert count==v[k]['sector_n']
+        assert np.allclose(v[k]['sector'],value,atol=1.e-6,rtol=0)
+        assert np.allclose(v[k]['sector_debit'],cash,atol=1.e-5,rtol=0)
+        if k=='U':
+            u,y=value,cash
+        else:
+            diff=np.minimum(y,cash)*(value/cash.clip(min=1)-u/y.clip(min=1))
+            assert np.allclose(v[k]['against'],diff,atol=1.e-6,rtol=0)
+
+
+def verify320(p,sig):
+    raw=universe(p,pressure(p,49,51))
+    others=sectors()
+    allowed={k:np.zeros_like(raw) for k in 'ABC'}
+    for d,j in zip(*np.where(raw)):
+        m=p.market[d,:,3]
+        close=p.close[d,j]
+        allowed['A'][d,j]=m[48]<max(m[1:48])<=m[50]
+        allowed['B'][d,j]=m[48]<m[45]<=m[50] and max(close[48],close[50])<close[45]
+        names=others[j]
+        inc=sum(p.close[d,t,50]/p.open[d,t,49] for t in names)
+        def ratio(slot):
+            other=sum(p.close[d,t,slot]/p.close[d,t,1] for t in names)
+            return close[slot]/other
+        allowed['C'][d,j]=inc>len(names) and all(ratio(50)<ratio(z) for z in range(1,50))
+    entry=verify(p,sig,raw,allowed)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        verify_sector(p,b,v)
+    p.prove_pairs=prove
+    return entry
