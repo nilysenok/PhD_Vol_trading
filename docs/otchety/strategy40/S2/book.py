@@ -107,12 +107,12 @@ FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 
           ('limit', 'i8'), ('lot', 'i8'), ('q', 'i8'), ('o', 'f8'), ('x', 'f8'),
           ('debit', 'i8'), ('credit', 'i8'), ('fee', 'i8'), ('gross', 'i8'),
           ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2'), ('side', 'i2'),
-          ('mark','f8'),('next_net','i8'),('next_bars','i2')]
+          ('mark','f8'),('next_net','i8'),('next_bars','i2'),('route','U10')]
 
 
 def execute(p, rule, cfg, ceiling=None):
     assert rule.side in (-1,0,1)
-    buy = rule.entry + cfg.delay
+    slot = buy = rule.entry + cfg.delay
     assert 2 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
     if rule.budget == 'groups':
@@ -133,6 +133,7 @@ def execute(p, rule, cfg, ceiling=None):
     ledger['sell'] = -1
     for r, day, j in zip(ledger, days, js):
         i = day + p.first
+        buy = slot
         if not rule.accept[i, j]:
             r['status'] = 'filter'
             continue
@@ -146,12 +147,19 @@ def execute(p, rule, cfg, ceiling=None):
         if not lot or not limit:
             r['status'] = 'no_budget'
             continue
+        passive = False
         opening = p.open[i, j, buy]
+        path = 'market' if np.isfinite(opening) else 'no_open'
+        if rule.exit in ('once','rest','retry','withdraw','null_retry'):
+            from limit_order import route
+            buy,opening,passive,path = route(p,i,j,slot,rule,med[i,j])
+        r['route'] = path
+        r['buy'] = buy
         if not np.isfinite(opening):
-            r['status'] = 'no_open'
+            r['status'] = path
             continue
         short = rule.side == -1 or (rule.side == 0 and rule.shock[i,j] > 0)
-        px = price(opening, cfg.bp)
+        px = price(opening, 0 if passive else cfg.bp)
         q = int(limit // (lot * px)) * lot
         if short:
             safe = D(fund-3)/100 / (price(opening,-cfg.bp)*(D('1.0005')+D(1)/1825))
@@ -168,7 +176,7 @@ def execute(p, rule, cfg, ceiling=None):
             sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
         side = -1 if short else 1
         r['side'] = side
-        debit, fee1 = charge(q, price(opening, side*cfg.bp))
+        debit, fee1 = charge(q, price(opening, 0 if passive else side*cfg.bp))
         credit, fee2 = charge(q, price(closing, -side*cfg.bp))
         if short:
             fee1 += cents(price(opening, -cfg.bp)*q/1825)

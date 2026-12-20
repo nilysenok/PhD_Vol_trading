@@ -372,3 +372,20 @@ def test_marked_night():
     m=matrices(p,b,Scenario())
     assert m['net'][0,0]<0 and m['net'][1,0]>0
     assert m['net'].sum()==b['net'].sum() and m['active'].sum()==2
+
+
+def test_repost():
+    from rules77 import rules
+    p=fixture()
+    p.close[:120,:,2]=p.close[:120,:,1]
+    p.close[120,0,3]=96.5
+    rr=rules(p)
+    p.low[120,0,4]=rr['A'].anchor[120,0]
+    p.low[120,0,5]=96.7
+    a=execute(p,rr['A'],Scenario())[0]
+    assert a['buy']==5 and a['o']==.999*97 and a['route']=='limit2'
+    assert execute(p,rr['N'],Scenario())[0]['buy']==6
+    p.volume[120,0,4]=1
+    assert execute(p,rr['C'],Scenario())[0]['status']=='withdrawn'
+    p.present[120,0,5]=False
+    assert execute(p,rr['A'],Scenario())[0]['status']=='no_open'

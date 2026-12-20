@@ -134,3 +134,41 @@ def verify76(p,sig):
         hist=Series(m[i-40:i]).dropna().tail(20)
         if len(hist)==20 and m[i]<hist.median():
             p.calm[i]=p.hold[i]
+
+
+def verify77(p,sig):
+    from check_signals import robust
+    base=p.open[:,:,1]
+    c=p.close[:,:,2]
+    z=p.close[:,:,3]
+    x=np.log(c/base)
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    s=robust(x)
+    e=(s>0)&(x < -2*s)&(z < np.sqrt(base*c))
+    for k in 'ABCDTHN':
+        assert np.array_equal(e[p.first:],sig[k+'signal'])
+        use=e&(z>c) if k=='B' else e
+        assert np.array_equal(use[p.first:],sig[k+'accept'])
+        assert np.allclose(sig[k+'anchor'],(c if k=='B' else z*.999)[p.first:],equal_nan=True)
+
+
+def route(p,i,j,mode,limit,k,cfg):
+    if mode not in ('once','retry','withdraw','rest','null_retry'):
+        return k,p.open[i,j,k],False,'no_open'
+    periods=1 if mode=='once' else 2
+    for ix in range(periods):
+        t=k+ix
+        if not np.isfinite(p.open[i,j,t]):
+            return t,np.nan,False,'no_open'
+        value=p.close[i,j,k]*.999 if ix and mode=='retry' else limit
+        if mode!='null_retry' and value>p.low[i,j,t]:
+            return t,value,True,'limit'+str(ix+1)
+        if ix==0 and mode=='withdraw':
+            px=p.high if cfg.upper else p.low
+            past=[px[d,j,k]*p.volume[d,j,k] for d in range(i-40,i)
+                  if np.isfinite(px[d,j,k]) and np.isfinite(p.close[d,j,-1])]
+            if p.low[i,j,k]*p.volume[i,j,k]*2<median(past[-20:]):
+                return k,np.nan,False,'withdrawn'
+    if mode.endswith('retry'):
+        return k+2,p.open[i,j,k+2],False,'no_open'
+    return k+periods-1,np.nan,False,'expired'

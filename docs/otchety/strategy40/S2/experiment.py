@@ -72,6 +72,10 @@ def calculate(p, module, dest, number):
                 summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
         if number == 73:
             summary[scenario]['C_A']=contrast(p,arrays['C'],arrays['A'],cfg,0,False)
+        if number == 77:
+            from collections import Counter
+            summary[scenario]['routes']={k:dict(Counter(b['route'].tolist())) for k,b in books.items()}
+            summary[scenario]['A_T']=contrast(p,arrays['A'],arrays['T'],cfg,0,False)
         if number == 76:
             summary[scenario]['night'] = module.detail(p,books)
         if number == 72:
@@ -102,6 +106,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n >= 77:
+        sources.extend(['limit_order.py'])
     if n == 76:
         sources.extend(['rules65.py'])
     if n == 75:

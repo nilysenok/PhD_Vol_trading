@@ -73,7 +73,7 @@ def verify_signals_58(p, signals):
 
 
 def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
-    k = b['buy']
+    k = b['buy'] if isinstance(b,np.void) else b
     v = p.high if cfg.upper else p.low
     if budget == 'groups':
         values = [recalc_limit(p,i,NAMES.index(key),b,cfg,fund,'past',weight)
@@ -104,7 +104,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
     for row in b:
         d, j = int(row['day']), int(row['j'])
         i, k = d+p.first, entry+cfg.delay
-        assert row['buy'] == k
+        from check_later import route
         if not sig[key+'accept'][d, j]:
             status = 'filter'
         else:
@@ -112,13 +112,14 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             if 0 in p.daily[i-20:i, j]:
                 lot = 0
             assert row['lot'] == lot
-            lim = recalc_limit(p, i, j, row, cfg, ceiling[d, j], budget, sig[key+'weight'][d, j])
+            lim = recalc_limit(p, i, j, k, cfg, ceiling[d, j], budget, sig[key+'weight'][d, j])
             assert row['limit'] == integer(lim)
             status = 'no_budget'
             if lim and lot:
-                status = 'no_open'
-                if np.isfinite(p.open[i, j, k]):
-                    unit = amount(p.open[i, j, k], 1, cfg.bp)
+                k,opening,passive,status=route(p,i,j,mode,sig[key+'anchor'][d,j],k,cfg)
+                assert row['buy']==k
+                if np.isfinite(opening):
+                    unit = amount(opening,1,0 if passive else cfg.bp)
                     q = (lim // (lot * unit)) * lot
                     if spec[2] == 'short' or (spec[2]=='mixed' and sig[key+'shock'][d,j] > 0):
                         rate = 1+Fraction(1,2000)+Fraction(1,1825)
@@ -129,7 +130,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
         if status:
             assert row['status'] == status and row['q'] == row['net'] == row['fee'] == 0
             continue
-        assert row['o'] == p.open[i, j, k]
+        assert row['o'] == opening
         carry=mode in ('hold','calm') and getattr(p,mode)[i,j]
         if carry:
             sell=next(t for t in range(8,53) if np.isfinite(p.open[i+1,j,t]))
@@ -138,7 +139,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end, sig[key+'shock'][d,j])
         sign = int(row['side']) if 'side' in row.dtype.names else 1
         assert sign in (-1,1)
-        a, z = amount(row['o'],q,sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
+        a, z = amount(row['o'],q,0 if passive else sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
         gross = integer(a)
         fee = integer(a / 2000) + integer(z / 2000) + (integer(a*20/36500) if sign < 0 else 0)
         assert gross + integer(a/2000) <= ceiling[d, j]
