@@ -1,0 +1,12 @@
+{"phase": "docs", "utc": "2026-12-20T15:34:10.928037+00:00", "clock_ns": 12111166}
+{"phase": "code", "utc": "2026-12-20T15:34:11.737193+00:00", "clock_ns": 10653208, "elapsed_s": 0.809156}
+{"phase": "synthetic", "utc": "2026-12-20T15:34:48.390192+00:00", "clock_ns": 9526000, "elapsed_s": 36.652999}
+{"phase": "admission", "utc": "2026-12-20T15:34:59.143761+00:00", "clock_ns": 10394500, "elapsed_s": 10.753569}
+{"phase": "synthetic", "utc": "2026-12-20T15:35:04.202299+00:00", "clock_ns": 13140291, "elapsed_s": 5.058538}
+{"phase": "admission", "utc": "2026-12-20T15:35:06.071254+00:00", "clock_ns": 9735541, "elapsed_s": 1.868955}
+{"phase": "admission", "utc": "2026-12-20T15:35:12.569376+00:00", "clock_ns": 12910958, "elapsed_s": 6.498122}
+{"phase": "calculate", "utc": "2026-12-20T15:35:16.228673+00:00", "clock_ns": 9752541, "elapsed_s": 3.659297}
+{"phase": "verify", "utc": "2026-12-20T15:35:51.441082+00:00", "clock_ns": 9780458, "elapsed_s": 35.212409}
+{"phase": "analysis", "utc": "2026-12-20T15:35:53.877425+00:00", "clock_ns": 9802083, "elapsed_s": 2.436343}
+{"phase": "register", "utc": "2026-12-20T15:36:09.486006+00:00", "clock_ns": 12538041, "elapsed_s": 15.608581}
+{"phase": "done", "utc": "2026-12-20T15:36:10.602262+00:00", "clock_ns": 9408625, "elapsed_s": 1.116256}
