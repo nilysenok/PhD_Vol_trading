@@ -51,6 +51,8 @@ def audit(p,name,n,output,folder):
     if n>=362:
         from . import verify_split
         methods=vars(verify_split)
+    if n==364:
+        methods=vars(verify_horizon)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}

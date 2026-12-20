@@ -211,3 +211,25 @@ def test_majority_excludes_own_and_needs_twelve_peers(delay):
     c=run()
     assert c['C'][0]['sell']==224 and c['A'][0]['sell']==440
     assert c['C'][0]['q']==a['C'][0]['q']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test364_daytime_alarm_precedes_possible_second_opening(delay):
+    from .horizon import conditional
+    from .rules364 import option
+    p,n,run=synthetic(conditional(option),delay)
+    p.daytime=np.zeros_like(n)
+    assert run()['A'][0]['sell']==440
+    p.daytime[125,0]=True
+    p.open[125,0,43+delay]=110.
+    x=run()
+    assert x['A'][0]['sell']==313+delay and not x['X'][1]['q']
+    assert x['B'][0]['sell']==326+delay and x['C'][0]['sell']==316+delay
+    p.close[125,0,45]=99.
+    assert run()['C'][0]['sell']==440
+    p.close[125,0,45]=np.nan
+    assert run()['C'][0]['sell']==440
+    p.present[125,0,43:52]=False
+    assert run()['A'][0]['sell']==322
+    n[123,0]=True
+    assert run()['A'][0]['sell']==224

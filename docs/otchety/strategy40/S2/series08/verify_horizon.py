@@ -341,3 +341,46 @@ def verify346(p,sig):
         compare(p,b['C'][m],b['T'][m],v['C']['fifth'])
     p.prove_pairs=prove
     return entry
+
+
+def verify364(p,sig):
+    from audit import integer,amount
+    def locate(d,j):
+        m=np.flatnonzero(sig['Xsignal'][d+4:d+8,j])
+        if m.size:
+            t=d+4+int(m[0])
+            return t,int(sig['Xentry'][t,j])
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        d=i-p.first
+        event=locate(d,j)
+        if k=='U' or not event:
+            return 440
+        t,h=event
+        if k=='B':
+            return (t-d+1)*54+2
+        if k=='C':
+            close=p.close[t+p.first,j]
+            if not np.isfinite(close[h+2]) or close[h+2]<close[h-1]:
+                return 440
+            h+=3
+        return (t-d)*54+h+(cfg.delay if h!=46 else 0)
+    entries=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCU':
+            values=np.zeros((2,7),np.int64)
+            for x in b[k][(b[k]['q']>0)&(b[k]['nday']==-1)]:
+                d,j,q=int(x['day']),x['j'],int(x['q'])
+                result=locate(d,j)
+                if result:
+                    t,h=result
+                    y,=b['X'][(b['X']['day']==t)&(b['X']['j']==j)]
+                    before=integer(amount(p.close[t+p.first,j,h-1],q,0))-x['debit']-integer(amount(x['o'],q,cfg.bp)/2000)
+                    assert 54*d+int(x['sell'])>=54*t+h+cfg.delay
+                    values[int(d>=p.split)]+=[1,before,x['net']-before,int(y['q']>0),y['net'],y['debit'],int(y['over_in'])]
+            assert np.array_equal(v[k]['repeated'],values/[1,100,100,1,100,100,1])
+    p.prove_pairs=prove
+    return entries
