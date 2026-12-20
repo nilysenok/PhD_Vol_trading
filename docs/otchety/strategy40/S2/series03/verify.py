@@ -236,3 +236,16 @@ def verify147(p,sig):
         tests[1][i,j]=lo[5]<lo[4]<=p.close[i,j,45]<=hi[4]
         tests[2][i,j]=max(lo)<=min(hi)
     subset(p,sig,z,s,base,tests)
+
+
+def verify148(p,sig):
+    z,s,_=next(impulses(p))
+    prev=pd.DataFrame(p.close[:,:,45]).shift().values
+    edge=old_median(z)-2*s
+    x=np.log(p.close[:,:,39]/prev)
+    mid=np.log(p.close[:,:,42]/prev)
+    e=block(p,(x<0)&(x<edge)&(s>0))
+    final=e&(z<0)&(z<edge)
+    for k,w in zip('ABCD',[e,final,final&(mid<0)&(mid<edge),e]):
+        check(p,sig,k,x,s,e,w,39)
+        assert not sig[k+'anchor'].any() and np.all(sig[k+'weight']==1)

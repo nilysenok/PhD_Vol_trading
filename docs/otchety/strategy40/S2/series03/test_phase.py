@@ -132,3 +132,15 @@ def test_six_ranges_and_missing_history():
     assert a[5] and b[5] and c[5] and not a[6] and not c[6]
     l[0]=np.nan
     assert np.flatnonzero(crossing(l,h,h)[0]).tolist()==[6]
+
+
+def test_recovery_before_repeated_drop():
+    from series03.rules148 import rules
+    p=example()
+    p.close[120,0,39]=80
+    p.close[120,0,42]=110
+    r=rules(p)
+    assert r['A'].signal[120,0] and r['B'].accept[120,0] and not r['C'].accept[120,0]
+    p.close[120,0,45]=110
+    h=rules(p)
+    assert h['A'].signal[120,0] and not h['B'].accept[120,0]
