@@ -76,3 +76,49 @@ def test_first_cash_cannot_increase_after_expiry(delay):
             assert b[k][name]==c[k][name]
         assert c[k]['limit']<=c[k]['frozen']
     assert c['C']['status']=='no_open' and c['C']['retry']==56+delay
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_standing_limit_excludes_a_touch_and_cancellation_precedes_next_bar(delay):
+    from .rules327 import assign,GROUPS
+    from .at_open import mixed
+    p,m=example()
+    cfg=Scenario(delay=delay)
+    h=46+delay
+    p.volume[:120,0,h+1]=10000.
+    p.low[120,0,h+1]=98.
+    p.open[120,0,h+1]=99.
+    def run():
+        return {k:x[0] for k,x in mixed(p,assign(p,m),cfg,GROUPS).items()}
+    b=run()
+    assert b['A']['status']=='no_fill'
+    for k in 'BCVW':
+        x=b[k]
+        assert x['buy']==h+1 and x['q']==x['posted']==1000 and x['o']==100.
+        assert x['frozen']==10000000 and x['expired']==h+2 and x['route']=='limit'
+    p.close[120,0,h]=101.
+    p.volume[120,0,h:h+2]=123.
+    c=run()
+    assert c['B']['q'] and c['C']['status']=='rebound' and c['C']['cancelled']==h+1
+    assert all(c[k]['posted']==b[k]['posted'] and c[k]['frozen']==b[k]['frozen'] for k in 'ABCTVW')
+    p.low[120,0,h]=99.
+    d=run()
+    assert all(d[k]['q'] and d[k]['buy']==h and not d[k]['cancelled'] for k in 'ABC')
+    assert all(d[k]['status']=='uncertain' and d[k]['buy']==h for k in 'TVW')
+    p.open[120,0,h]=np.nan
+    p.present[120,0,h]=False
+    a=run()
+    for k in 'ABCTVW':
+        assert a[k]['status']=='no_open' and a[k]['posted']==b[k]['posted']
+        assert a[k]['buy']==h and not a[k]['future_net'].any()
+
+
+def test_no_future_history_means_no_two_slot_budget():
+    from .rules327 import assign,GROUPS
+    from .at_open import mixed
+    p,m=example()
+    p.low[99:120,0,47]=np.nan
+    p.low[120,0,46]=99.
+    b=mixed(p,assign(p,m),Scenario(),GROUPS)
+    assert b['A'][0]['q']>0
+    assert all(b[k][0]['status']=='no_budget' for k in 'BCVW')

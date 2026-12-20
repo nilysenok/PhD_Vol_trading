@@ -72,7 +72,9 @@ def compare(p,x,y,cfg):
         a,b=x[idx],y[idx]
         assert a['sell']==b['sell'] and a['x']==b['x']
         q=int(min(a['q'],b['q']))
-        quote[idx]=sum(charge(q,price(b['o'],cfg.bp)))-sum(charge(q,price(a['o'],cfg.bp)))
+        def debit(r):
+            return sum(charge(q,price(r['o'],0 if r['route']=='limit' else cfg.bp)))
+        quote[idx]=debit(b)-debit(a)
     delta=x['net']-y['net']
     def split(t):
         return [v.sum()/100 for v in np.split(t,[np.searchsorted(x['day'],p.split)])]

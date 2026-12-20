@@ -105,6 +105,13 @@ def mixed(p,rules,cfg,groups):
                     past=books[k][books[k]['day']<d]
                 p.prepare(p,k,row,cfg,past)
             fill(p,row,rule,cfg,money,turn,weights,k)
+            if hasattr(p,'carry_order') and p.carry_order(k,row):
+                assert row['q']==0 and row['sell']==-1 and row['posted']>0
+                slot+=1
+                turn=cap(p,slot+cfg.delay,cfg.upper)
+                fill(p,row,replace(rule,entry=slot),cfg,money,turn,weights,k)
+            if row['q'] and hasattr(p,'order_type'):
+                row['route']=p.order_type(k,row)
             if row['q'] and getattr(p,'market_only',False):
                 row['route']='market'
             if row['q']:

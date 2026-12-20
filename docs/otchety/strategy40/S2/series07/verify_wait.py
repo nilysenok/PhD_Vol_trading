@@ -78,7 +78,7 @@ def confirm(p,x,y,r,cfg):
             grouped['paired_raw'][m]+=1
             grouped['shifted'][m]+=int(a['buy']!=b['buy'])
             def cost(row):
-                val=amount(row['o'],int(min(a['q'],b['q'])),cfg.bp)
+                val=amount(row['o'],int(min(a['q'],b['q'])),0 if row['route']=='limit' else cfg.bp)
                 return integer(val)+integer(val/2000)
             quote=cost(b)-cost(a)
             grouped['quote'][m]+=quote

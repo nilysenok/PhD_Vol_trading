@@ -145,3 +145,89 @@ def verify326(p,sig):
     p.submitted=submitted
     p.prove_pairs=prove
     return entries
+
+
+def verify327(p,sig):
+    from audit import amount
+    from .verify_wait import confirm
+    entries=validate(p,sig,dict.fromkeys('ABCUTVW',pressure(p,43,46)))
+    standard=p.submitted
+    def ceiling(k,i,j,cfg,v):
+        if k not in 'BCVW':
+            return v
+        return min(historical(p,i,j,h+cfg.delay,cfg) for h in (46,47))
+    def outcome(key,i,j,h,first):
+        level=p.close[i,j,45]
+        if not np.isfinite(p.open[i,j,h]):
+            return 'no_open'
+        if p.low[i,j,h]<level:
+            if key in 'TVW' and p.open[i,j,h]>=level:
+                return 'uncertain'
+            return 'filled'
+        if first and key in 'CW' and level<p.close[i,j,h]:
+            return 'rebound'
+        return 'no_fill'
+    def slots(key,b,entries,cfg):
+        current=entries.copy()
+        h=46+cfg.delay
+        for x in b:
+            d,j=x['day'],x['j']
+            i=d+p.first
+            if key=='U' or x['status']=='no_budget':
+                assert not any(x[z] for z in ('primary','reason','expired','cancel_after','cancelled','frozen','passive'))
+                continue
+            assert not x['guard'] and x['primary']==h
+            start=outcome(key,i,j,h,True) if x['posted'] else 'sub_lot'
+            assert x['reason']==start
+            allow=start=='no_fill' and key in 'BCVW'
+            if allow:
+                current[d,j]+=1
+            assert x['expired']==(h+1+int(allow) if x['posted'] else 0)
+            assert (x['cancel_after'],x['cancelled'])==((h,h+1) if start=='rebound' else (0,0))
+        return current
+    def submitted(x,key,i,j,k,money,lot,cfg):
+        if key=='U':
+            return standard(x,key,i,j,k,money,lot,cfg)
+        e=p.close[i,j,45]
+        size=money//(Fraction(str(e))*lot)*lot
+        assert (x['passive'],x['posted'],x['frozen'])==(e,size,integer(money))
+        status=outcome(key,i,j,k,k==46+cfg.delay) if size else 'sub_lot'
+        if status!='filled':
+            assert x['status']==status
+            return None
+        assert x['route']=='limit'
+        return e,size
+    def prove(b,v,cfg):
+        for k in 'ABCTVW':
+            t=v[k]
+            confirm(p,b[k],b['U'],t,cfg)
+            if k in 'BC':
+                confirm(p,b[k],b['A' if k=='B' else 'B'],t['earlier'],cfg)
+            counts=np.zeros(6,np.int64)
+            cash=np.zeros((2,3),np.int64)
+            for x,u,continuous in zip(b[k],b['U'],b['B']):
+                d=x['day']
+                second=x['q']>0 and x['buy']==47+cfg.delay
+                missed=x['cancelled'] and continuous['q']
+                fee=0
+                immediate=0
+                if x['q']:
+                    def cost(bp):
+                        money=amount(x['passive'],int(x['q']),bp)
+                        return integer(money)+integer(money/2000)
+                    fee=cost(cfg.bp)-cost(0)
+                    immediate=int(p.open[p.first+d,x['j'],x['buy']]<x['passive'])
+                counts+=[immediate,fee,int(second),int(bool(x['cancelled'])),
+                         continuous['net'] if missed else 0,int(x['posted']>0)]
+                action=x['q'] if k in 'AT' else second if k in 'BV' else missed
+                net=int(x['net']-u['net'])
+                cash[int(d>=p.split)]+=[int(bool(action)),net-fee,net]
+            for f,m,x in zip(('immediate','saved','added','cancel','missed','sent'),(1,100,1,1,100,1),counts):
+                assert t[f]==x/m
+            for f,m,x in zip(('actions','expensive','advantage'),(1,100,100),cash.T):
+                assert np.array_equal(t[f],x/m)
+    p.verify_ceiling=ceiling
+    p.retry_slots=slots
+    p.submitted=submitted
+    p.prove_pairs=prove
+    return entries
