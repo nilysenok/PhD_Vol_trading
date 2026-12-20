@@ -11,7 +11,10 @@ def show(x,n=3):
     if n==0:
         require(D(x)==int(D(x)),"whole")
         return f"{int(D(x)):,}".replace(","," ")
-    return f"{D(x):.{n}f}".replace(".",",").replace("-","−")
+    text=f"{D(x):.{n}f}"
+    if D(text)==0 and D(x)!=0:
+        text=f"{D(x):.6f}"
+    return text.replace(".",",").replace("-","−")
 
 
 def render(header,rows):
@@ -34,7 +37,7 @@ def tables(t):
                   total(r,"selected"),total(matching(r,own="div"),"n"),
                   total(r,"selected")-total(matching(r,own="div"),"n")-total(r,"filled"),
                   total(r,"filled"),total(r,"unclosed"))])
-    out["execution"]=render("Путь Прав Занято Заявок Запрет Без открытия Покупок Осталось".split(),rows)
+    out["execution"]=render(["Путь","Прав","Занято","Заявок","Запрет","Без открытия","Покупок","Осталось"],rows)
     rows=[]
     for name in CENTERS:
         for part in ("R1","R2"):
@@ -86,7 +89,7 @@ def tables(t):
         q=matching(t["quantiles"],p=p,field="all")
         rows.append([p,*[show(D(one(q,measure="net")[k])*100,4) for k in ("mean","q10","median","q90")],
                    *[show(D(one(q,measure=k)["median"])*100,4) for k in ("lo","hi","evening","first")]])
-    out["trades"]=render(["Путь","Среднее","10%","Медиана","90%","MAE","MFE","Вечер","Первый разрыв"],rows)
+    out["trades"]=render(["Путь","Среднее","10%","Медиана","90%","MAE","MFE","Вечер","К утру"],rows)
     rows=[]
     for i,p in enumerate(NAMES):
         rows.append([p,*[show(D(one(t["S"],i=i,p=k)["k"])*WEIGHT) for k in (1,5,10)],
