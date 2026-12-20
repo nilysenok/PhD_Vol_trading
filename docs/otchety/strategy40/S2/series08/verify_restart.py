@@ -333,3 +333,59 @@ def verify352(p,sig):
             assert np.allclose(v[k]['savings'],saved,atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entries
+
+
+def verify353(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    from series07.verify_wait import confirm
+    from series07.verify_prior import cash330
+    entries=delayed(p,sig,dict.fromkeys('ABCL',8),False)
+    base=p.submitted
+    old=p.prove_pairs
+    def past(i,j,t,cfg,shares=False):
+        hist=[]
+        for d in range(i-1,i-41,-1):
+            if np.isfinite(p.close[d,j,53]+p.close[d,j,t]):
+                z=p.volume[d,j,t]
+                hist.append(z if shares else z*(p.high if cfg.upper else p.low)[d,j,t])
+            if len(hist)==20:
+                return Fraction(str(median(hist)))
+        return 0
+    def cap(k,i,j,cfg,v):
+        if k=='A':
+            return min(v,past(i-4,j,int(entries['T'][i-4-p.first,j])+cfg.delay,cfg))
+        if k=='C':
+            required=Fraction(20*(cfg.reserve-2),2001)
+            if min(v,past(i,j,8,cfg))*cfg.participation/100<required:
+                return 0
+        return v
+    def submitted(r,k,i,j,t,money,lot,cfg):
+        if k!='B':
+            return base(r,k,i,j,t,money,lot,cfg)
+        shares=past(i,j,8,cfg,True)
+        limit=lot*(shares*cfg.participation//(100*lot))
+        guard=Fraction(str(p.close[i,j,7]))*201/200
+        assert r['exit_cap']==limit
+        if limit==0:
+            assert r['guard']==float(guard) and not r['posted'] and r['status']=='sub_lot'
+            return None
+        return base(r,k,i,j,t,min(money,guard*limit*Fraction(10000+cfg.bp,10000)),lot,cfg)
+    p.verify_ceiling,p.submitted=cap,submitted
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['L']
+        for k in 'ABC':
+            x=b[k]
+            cash330(p,x,y,v[k])
+            confirm(p,x,y,v[k],cfg)
+            assert v[k]['saved']==sum(y['debit']-x['debit'])/100
+            n=[0,0]
+            for a,c in zip(x,y):
+                assert a['q']<=c['q']
+                n[int(a['day']>=p.split)]+=int(a['q']!=c['q'])
+                if k!='B' or a['status'] in ('no_budget','filter'):
+                    assert not a['exit_cap']
+            assert n==v[k]['changes']
+    p.prove_pairs=prove
+    return entries

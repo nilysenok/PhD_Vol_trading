@@ -159,3 +159,33 @@ def test_delayed_first_mark_and_next_opening():
     p.open[125,2,4:]*=.9
     p.close[125,2,2:]=1
     assert run(1)['B'][2]['due']==57
+
+
+def test_prescribed_slot_ceiling_and_no_use_of_current_volume():
+    from .test_fixed import delayed_case
+    from .rules353 import install,GROUPS
+    from series07.at_open import mixed
+    p,n=example()
+    n[:]=False
+    p.volume[:120,0,10:12]=10000.
+    p.volume[:124,1,8]=1015.
+    p.volume[:124,2,8]=np.nan
+    p.volume[:124,3,8]=10001.
+    p.lot[:,1]=10
+    def run(delay):
+        rules=delayed_case(p,n,dict.fromkeys('ABCL',8))
+        install(p)
+        return mixed(p,rules,Scenario(delay=delay),GROUPS)
+    for delay in (0,1):
+        p.med={}
+        b=run(delay)
+        assert 0<b['A'][0]['q']<b['L'][0]['q']
+        assert b['B'][1]['exit_cap']==100 and b['B'][1]['posted']<=100
+        assert b['C'][3]['status']=='no_budget'
+        assert b['C'][2]['status']=='no_budget'
+        assert b['B'][2]['status']==('sub_lot' if delay else 'no_budget')
+    p.volume[124:,1,8:]=1.
+    p.open[124,1,9]=110.
+    p.med={}
+    y=run(1)
+    assert y['B'][1]['status']=='guard' and y['B'][1]['posted']==b['B'][1]['posted']
