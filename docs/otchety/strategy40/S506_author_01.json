@@ -1,0 +1,16 @@
+{
+  "attempt": "01",
+  "author_run_sha256": null,
+  "calls": 26,
+  "counters": [
+    9691,
+    11235
+  ],
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "out": "data/run/strategy40/S5/S506_author_01",
+  "proof_sha256": "36426e2698d634760a84bfdb72e6dd2c3784681b899ecf39dce0f9b67ac01c8c",
+  "queue_sha256": "3c878666703039e397f1f8553f69f51ceaaa736cea126fe584e5fd1527caca01",
+  "role": "author",
+  "round": "S506"
+}
