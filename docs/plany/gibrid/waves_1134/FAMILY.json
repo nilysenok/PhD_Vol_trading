@@ -1,0 +1,401 @@
+{
+  "accepted": false,
+  "h": 22,
+  "procedures": {
+    "1445": {
+      "locks": {
+        "T2019_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "T2019_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "8241e23b03da9aba4c2b665974fea8186c4d105c9cf3692648f0d1b2602e5e53"
+        },
+        "T2019_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "1125e75db53c79487123a6ececc945252042ca35f2602c77014e648ab9874a34"
+        },
+        "T2019_2015Q4_22": {
+          "coefficient": [
+            0.41525633566564435,
+            0.0
+          ],
+          "prediction": "8c29485fd04e46a127429234908bbfabfd22b8ebdc10bfb6a9387448ee72e47e"
+        },
+        "T2019_2016Q1_22": {
+          "coefficient": [
+            0.4721265536583803,
+            0.0
+          ],
+          "prediction": "6215dc6d8c0ce2fa5d8f7fa74725f7fd13d1e12f793dc47de10e91ca94565817"
+        },
+        "T2019_2016Q2_22": {
+          "coefficient": [
+            0.3519649880841982,
+            0.0
+          ],
+          "prediction": "c18ef343de338054e4bbdca2a71d605943502f48cbc36de69139941e62dec587"
+        },
+        "T2019_2016Q3_22": {
+          "coefficient": [
+            0.3427726949070896,
+            0.0
+          ],
+          "prediction": "4790d0ae82f669031fe52e8780d7c344766902342e6a77c72b08f95114c25a40"
+        },
+        "T2019_2016Q4_22": {
+          "coefficient": [
+            0.24635994416908288,
+            0.0
+          ],
+          "prediction": "f0c9e8bafaa45cee752c85ceb270ed5e4fce52025ed98ac9ef1f8b030b6f3bb2"
+        },
+        "T2019_2017Q1_22": {
+          "coefficient": [
+            0.22046808806545784,
+            0.0
+          ],
+          "prediction": "5e300e39e2f9e9639e0231ab200d2a3993803f304353c58c14cec62bd1b0fa35"
+        },
+        "T2019_2017Q2_22": {
+          "coefficient": [
+            0.23051459163913526,
+            0.0
+          ],
+          "prediction": "0119482fcb9aa68ef4f40d443f83299d0aab4be2c2d2ebe2ae3fc09d4ebb3516"
+        },
+        "T2019_2017Q3_22": {
+          "coefficient": [
+            0.22614279086598896,
+            0.0
+          ],
+          "prediction": "8f5581627690eae1435851e9d8f893a3873e7410f52c6f87c66ccb806b7bce27"
+        },
+        "T2019_2017Q4_22": {
+          "coefficient": [
+            0.2551243666407568,
+            0.0
+          ],
+          "prediction": "96fb262126be235098288ad7122a73b599c79919452329a9ad6476acbb40b85d"
+        },
+        "T2019_2018_22": {
+          "coefficient": [
+            0.13526689839334052,
+            0.0
+          ],
+          "prediction": "35ab1dbdd0c3c32c58afa7243bb652d1099688035e0feb78b42dededb8e65116"
+        },
+        "full_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "full_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "8241e23b03da9aba4c2b665974fea8186c4d105c9cf3692648f0d1b2602e5e53"
+        },
+        "full_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "1125e75db53c79487123a6ececc945252042ca35f2602c77014e648ab9874a34"
+        },
+        "full_2015Q4_22": {
+          "coefficient": [
+            0.41525633566564435,
+            0.0
+          ],
+          "prediction": "8c29485fd04e46a127429234908bbfabfd22b8ebdc10bfb6a9387448ee72e47e"
+        },
+        "full_2016_22": {
+          "coefficient": [
+            0.4721265536583803,
+            0.0
+          ],
+          "prediction": "8715f459770a065ff948ab73faecc4b0a44735b744063668f1c9f22882c80fab"
+        }
+      },
+      "receipt": "56ada5325dcd87da1a204da1767761642796d90167d71a8ef332d0a96a1ba495"
+    },
+    "1495": {
+      "locks": {
+        "T2019_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "T2019_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            -0.02577740232943381
+          ],
+          "prediction": "9b149c0596900937f06b2cb545069c1f58a4f7855fab2f849f803ccb99ba49fa"
+        },
+        "T2019_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            -0.18462643974379603
+          ],
+          "prediction": "748b8453b0b23135e30da8f864601c03902dd255b785e157585735a287ecd187"
+        },
+        "T2019_2015Q4_22": {
+          "coefficient": [
+            0.4206621483566819,
+            1.0
+          ],
+          "prediction": "4d08b5d359d9a9cd3c04575a255c1ce9392050c7d9a6780bb40385353418f403"
+        },
+        "T2019_2016Q1_22": {
+          "coefficient": [
+            0.479949937774098,
+            1.0
+          ],
+          "prediction": "140dbe9f691f26ae43edaf2c7777dde76887f55d8f465ed31090c91969e77493"
+        },
+        "T2019_2016Q2_22": {
+          "coefficient": [
+            0.3552431484122093,
+            1.0
+          ],
+          "prediction": "9f2b6db84bc0b9a13713f761e75f7f9e1aa1355268df438905524cca5cd16558"
+        },
+        "T2019_2016Q3_22": {
+          "coefficient": [
+            0.36092040001274905,
+            1.0
+          ],
+          "prediction": "1f52f347b629e50d34fb5781b8f6f74280281996ece9c2650824930005b026b0"
+        },
+        "T2019_2016Q4_22": {
+          "coefficient": [
+            0.270061913757455,
+            1.0
+          ],
+          "prediction": "8d3f69da9b915b9615daceb0182430f6354922f534d6d5cee561ae635105c077"
+        },
+        "T2019_2017Q1_22": {
+          "coefficient": [
+            0.2548425398332113,
+            1.0
+          ],
+          "prediction": "ce7c9b55c03758e3696514e132d4ff99959f8afb4d50673f8b89c19ddd0ea3dd"
+        },
+        "T2019_2017Q2_22": {
+          "coefficient": [
+            0.2675531543550795,
+            1.0
+          ],
+          "prediction": "902f73e6f41a03d704c58b0a0ae564a7237290d7b0ce2ba2ee93a40919b84099"
+        },
+        "T2019_2017Q3_22": {
+          "coefficient": [
+            0.2636795959851046,
+            1.0
+          ],
+          "prediction": "7f95c681b1ef47f1435ba0d2e914a375381dfde3235123c667e3fe9c71c869a1"
+        },
+        "T2019_2017Q4_22": {
+          "coefficient": [
+            0.29518603121545955,
+            1.0
+          ],
+          "prediction": "50b8d4c418624a7a39ee9876174369ac40be008d51b768d77cec57b515f137b4"
+        },
+        "T2019_2018_22": {
+          "coefficient": [
+            0.18000834519767325,
+            1.0
+          ],
+          "prediction": "497ce8dc3f3f8bffea80f507977dac3310f08ebdeccd5e0da8f0cb3cb019bec3"
+        },
+        "full_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "full_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            -0.02577740232943381
+          ],
+          "prediction": "9b149c0596900937f06b2cb545069c1f58a4f7855fab2f849f803ccb99ba49fa"
+        },
+        "full_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            -0.18462643974379603
+          ],
+          "prediction": "748b8453b0b23135e30da8f864601c03902dd255b785e157585735a287ecd187"
+        },
+        "full_2015Q4_22": {
+          "coefficient": [
+            0.4206621483566819,
+            1.0
+          ],
+          "prediction": "4d08b5d359d9a9cd3c04575a255c1ce9392050c7d9a6780bb40385353418f403"
+        },
+        "full_2016_22": {
+          "coefficient": [
+            0.479949937774098,
+            1.0
+          ],
+          "prediction": "ff4755b6ab003d611c32c6613d2585c6c65c393f4f20a881f4c96ba6e14dab93"
+        }
+      },
+      "receipt": "9895ebf0dae746f7627b3acc320cd738eea9edc0df054d82f9ab084216263313"
+    },
+    "1520": {
+      "locks": {
+        "T2019_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "T2019_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            -0.03414999802625925
+          ],
+          "prediction": "3d7c8a0a827366646bf10a5fb3cf873c6935016d54001427f54a804e6db2af3f"
+        },
+        "T2019_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            -0.235669395365587
+          ],
+          "prediction": "3f0eebfd523ef3dd7db88a62df9129fb54fa2e29e7d1638a49e862dc28b5fcc1"
+        },
+        "T2019_2015Q4_22": {
+          "coefficient": [
+            0.3954133530059781,
+            0.9682523531824531
+          ],
+          "prediction": "b740f2bedbbad7644f1449c9851a352cfd51a9c744218ed7629ddeea791a895d"
+        },
+        "T2019_2016Q1_22": {
+          "coefficient": [
+            0.4560530068514427,
+            0.9700279106081795
+          ],
+          "prediction": "e10457fdbe918dbd32ba477ea0ff844c147bdeee1e8200386a315226ab84c4be"
+        },
+        "T2019_2016Q2_22": {
+          "coefficient": [
+            0.33633826480270135,
+            0.8666037590600284
+          ],
+          "prediction": "3c0032ee58a6ccf551d82c8c100889d216501a067a3fdf1b59fce0f0cb1a974c"
+        },
+        "T2019_2016Q3_22": {
+          "coefficient": [
+            0.33424118460924435,
+            1.0
+          ],
+          "prediction": "fcfa9b1895381d4b8ff6eacdd72a45d3d0c723b937c43199b06e1e7796a72e34"
+        },
+        "T2019_2016Q4_22": {
+          "coefficient": [
+            0.24282895497737492,
+            0.9872528681138795
+          ],
+          "prediction": "9495af86daa30715a823221da544152bc589790ab4673e62d1133f20c92ba5f9"
+        },
+        "T2019_2017Q1_22": {
+          "coefficient": [
+            0.22556655860896402,
+            1.0
+          ],
+          "prediction": "32f6e3ba6e5ce90bb8b4abca69a6ccf57575db3d20a81784ee2db4d50cd617b7"
+        },
+        "T2019_2017Q2_22": {
+          "coefficient": [
+            0.23882375144505869,
+            1.0
+          ],
+          "prediction": "cb02f823564e40c728ca6b05688055c20aab80b82e163ded306e07caca370748"
+        },
+        "T2019_2017Q3_22": {
+          "coefficient": [
+            0.23533356760622343,
+            1.0
+          ],
+          "prediction": "b84a16262b4a7cfb53a2b2eb3808b26b445fb4458bfebeac32026b0cb1dbecc1"
+        },
+        "T2019_2017Q4_22": {
+          "coefficient": [
+            0.2667280775609934,
+            1.0
+          ],
+          "prediction": "0adb01f01701d4f978287a8ae6154ac99d5fe930cabbbf75521732f7ffb813b5"
+        },
+        "T2019_2018_22": {
+          "coefficient": [
+            0.1510412587163386,
+            1.0
+          ],
+          "prediction": "aaede23733a9d406fa5aa7d7820e8cff62b0f722c1dede23eec0035162e228f7"
+        },
+        "full_2015Q1_22": {
+          "coefficient": [
+            0.0,
+            0.0
+          ],
+          "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+        },
+        "full_2015Q2_22": {
+          "coefficient": [
+            0.0,
+            -0.03414999802625925
+          ],
+          "prediction": "3d7c8a0a827366646bf10a5fb3cf873c6935016d54001427f54a804e6db2af3f"
+        },
+        "full_2015Q3_22": {
+          "coefficient": [
+            0.0,
+            -0.235669395365587
+          ],
+          "prediction": "3f0eebfd523ef3dd7db88a62df9129fb54fa2e29e7d1638a49e862dc28b5fcc1"
+        },
+        "full_2015Q4_22": {
+          "coefficient": [
+            0.3954133530059781,
+            0.9682523531824531
+          ],
+          "prediction": "b740f2bedbbad7644f1449c9851a352cfd51a9c744218ed7629ddeea791a895d"
+        },
+        "full_2016_22": {
+          "coefficient": [
+            0.4560530068514427,
+            0.9700279106081795
+          ],
+          "prediction": "298afd8b21cf3633dcc7081a4adcfd9a40ae9b836fae1537841b7ef096e3d2c2"
+        }
+      },
+      "receipt": "9895ebf0dae746f7627b3acc320cd738eea9edc0df054d82f9ab084216263313"
+    }
+  },
+  "source": "V838",
+  "status": "DEV_ONLY"
+}
