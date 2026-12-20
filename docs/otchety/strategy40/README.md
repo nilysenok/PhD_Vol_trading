@@ -34,6 +34,7 @@
 | С3 | 70–109 | [Анализ](S3/ANALYSIS.md) · [План](S3/PLAN.csv) | [Решения](S3/RESULTS.csv) | [1–109](S3/REVIEW.md) |
 | С3 | 110–149 | [Анализ](S3/series02/ANALYSIS.md) · [План](S3/series02/PLAN.csv) | [Решения](S3/series02/RESULTS.csv) | [1–149](S3/series02/REVIEW.md) |
 | С3 | 150–189 | [Анализ](S3/series03/ANALYSIS.md) · [План](S3/series03/PLAN.csv) | [Решения](S3/series03/RESULTS.csv) | [1–189](S3/series03/REVIEW.md) |
+| С3 | 190–229 | [Анализ управления открытой позицией](S3/series04/ANALYSIS.md) | Подготовка | Предыдущий обзор завершён |
 
 - [С2. Цена ожидания, пропущенные покупки, совпадение 111 продаж и переносы](REVERSAL_AUDIT.md)
 - [С3. Сравнение трёх серий, выплаты, частичные продажи и устойчивость](TREND_AUDIT.md)
@@ -54,6 +55,7 @@
 | С5‑01 | [Проверка С5‑01](S5/candidate/CHECK.md) · [Этап k+2](S501_RELEASE.md) | [Причина остановки сверки](S501_RANK_REVIEW.md) · [Дневные сделки и расходы](S501_REVIEW.md) · [Решение по первому кругу](S5/report01/REPORT.md) |
 | С5‑02 | [Рецензия второго круга](S502_REVIEW.md) · [Нагрузка С5‑02](S502_STORAGE_REVIEW.md) · [Условия второго круга](S502_RELEASE.md) | [Затраты и результат С5‑02](S502_PAIR_REVIEW.md) · [Решение второго круга](S5/report02/REPORT.md) · [Пересмотр](S5/report02/REVISION.md) |
 | С5‑03 | [Проверка условий С5‑03](S503_REVIEW.md) · [Нагрузка С5‑03](S503_STORAGE_REVIEW.md) · [Условия С5‑03](S503_RELEASE.md) | [Сверка С5‑03](S503_PAIR_REVIEW.md) · [Рецензия С6](S6/peer503/RESULT.md) · [Решение С5‑03](S5/report03/REPORT.md) · [Разбор](S5/report03/REVISION.md) · [Итог трёх кругов С5](S5/REVISION03.md) |
+| С5‑04 | [Рецензия](S504_REVIEW.md) · [Условия расчёта](S504_RELEASE.md) | [Сравнение с вечером и проверка знаков](S504_PAIR_REVIEW.md) · [Подтверждённые сводки](S5/report04/published504_R_01.jsonl) |
 | С6, C131 | [Переходный C131](C131_REVIEW.md) | [Причины отказа](S6/market/REPORT.md) · [Рецензия](S5/C131_PEER.md) · [Разбор трёх опытов](S6/REVISION131.md) |
 | С6, подготовка | [Проверка числовых весов](S6_CONDITIONAL_REVIEW.md) · [Три искусственных сценария](S6/WAVE01.md) · [Сверка файлов](S6_BUDGET01.md) | [Нагрузка и аварийная запись](S6_STORAGE_REVIEW.md) · [Восстановление контрольных таблиц](R_RESTORE.md) |
 | С6‑01 | [Первый круг С6](S601_RELEASE.md) | [Сверка первого круга](S601_REVIEW.md) · [Отчёт 01](S6/study/REPORT.md) · [Рецензия](S5/peer01/REVIEW.md) · [Разбор](S6/study/REVISION.md) |
