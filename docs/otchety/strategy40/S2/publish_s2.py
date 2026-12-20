@@ -112,7 +112,9 @@ def publish(name, audit, note):
                 'и источник K12 ограничивают независимость. Повторный расчёт не создаёт новой выборки.',
                 table(['Сценарий', *sorted(d['spec'])], [[LABELS[k], *[f"{a} / {b} / {c}" for key in
                       sorted(d['spec']) for a,b,c in [v0[key]]]] for k,v0 in verify['totals'].items()]),
-                'В ячейках события / исполнения / итого в копейках. Локальные файлы под data/run/strategy40/S2.',
+                ('В ячейках события / активные бумаго-дни / итого в копейках. Перенос даёт два дня.'
+                 if n==76 else 'В ячейках события / исполнения / итого в копейках.')+
+                ' Локальные файлы под data/run/strategy40/S2.',
                 f"SHA-256 {name}/summary.json `{sha(s)}` и {audit}/audit.json `{sha(v)}`.",
                 f"Воспроизведение из S2 на версии кода из журнала с новыми именами каталогов "
                 f"`python3 -B experiment.py {n} rerun{n}`, затем `python3 -B audit.py rerun{n} check{n}`. "
