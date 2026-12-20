@@ -111,3 +111,32 @@ def test380_midpoint_and_future_clock(delay):
     p.volume[120,0,3]=0.
     assert not references(p,10)['A'][120,0]>0
     assert clocks(p)[0]['A'][120,0]!=10
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test381_minimum_and_boundaries(delay):
+    from .rules381 import rules,GROUPS
+    p=shock()
+    p.close[120,0,1]=101.
+    p.low[120,0,7:10]=[99.,97.,97.5]
+    p.open[120,0,9]=99.
+    def eligible():
+        rules(p)
+        return ''.join(k for k in 'ABC' if p.entries[k][120,0]==10)
+    assert eligible()=='ABC'
+    p.low[120,0,1]=98.
+    assert eligible()=='BC'
+    p.open[120,0,9]=100.
+    assert eligible()=='C'
+    p.low[120,0,9]=97.
+    assert eligible()==''
+    p.low[120,0,9]=97.5
+    cfg=Scenario(delay=delay)
+    a=mixed(p,rules(p),cfg,GROUPS)['C'][0]
+    assert a['buy']==10+delay and a['sell']==16+delay
+    p.low[120,0,10:]=50.
+    p.open[120,0,10+delay]=100.
+    b=mixed(p,rules(p),cfg,GROUPS)['C'][0]
+    assert a['posted']==b['posted'] and b['status']=='guard'
+    p.low[120,0,8]=97.1
+    assert eligible()==''

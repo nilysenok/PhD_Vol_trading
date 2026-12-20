@@ -162,3 +162,20 @@ def verify379(p,sig):
 def verify380(p,sig):
     from .verify_select import verify380
     return verify380(p,sig)
+
+
+def verify381(p,sig):
+    from .verify_select import validate
+    def select(p,t,k):
+        lo,_,hi,_,c=basis(p,t)
+        prev=p.low[:,:,t-9:t-3]
+        if k=='A':
+            condition=(prev>c[:,:,None]).all(2)
+        elif k=='B':
+            condition=lo>np.maximum(p.open[:,:,t-1],c)
+        else:
+            bottom=np.minimum(p.low[:,:,t-3],p.low[:,:,t-2])
+            condition=((prev>bottom[:,:,None]).all(2)&(p.low[:,:,t-1]>bottom)
+                       &(bottom<c)&(hi-lo<=c-bottom))
+        return standard(p,t)&condition
+    return validate(p,sig,dict({k:lambda p,h,k=k:select(p,h,k) for k in 'ABC'},T=standard))
