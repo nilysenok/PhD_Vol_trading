@@ -1,0 +1,103 @@
+{
+  "accepted": false,
+  "anchor": 1281,
+  "blocked": "DEV2018 5/12, ceiling 7/12",
+  "extra": "V838",
+  "horizon": 22,
+  "locks": {
+    "T2019_2015Q1_22": {
+      "coefficient": 0.0,
+      "labels": "fdcfa004605a9e58040e92b265a30796c7ceea552ccedf38870cd1acdf770b4a",
+      "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+    },
+    "T2019_2015Q2_22": {
+      "coefficient": 0.0,
+      "labels": "5423b9dd1ad20769f74c9fb811e967b9b862fd5d3682c2f1608cd7e701ee0e42",
+      "prediction": "8241e23b03da9aba4c2b665974fea8186c4d105c9cf3692648f0d1b2602e5e53"
+    },
+    "T2019_2015Q3_22": {
+      "coefficient": 0.0,
+      "labels": "3ea9e9ff0a88757fcf55ff7803b654530365a25c86bcaa795928706cafa74b7f",
+      "prediction": "1125e75db53c79487123a6ececc945252042ca35f2602c77014e648ab9874a34"
+    },
+    "T2019_2015Q4_22": {
+      "coefficient": 0.41525633566564435,
+      "labels": "354edba69fd4e304d75ecbb96305f922842a0b5e02fa0ea51fbb7880fcb43173",
+      "prediction": "8c29485fd04e46a127429234908bbfabfd22b8ebdc10bfb6a9387448ee72e47e"
+    },
+    "T2019_2016Q1_22": {
+      "coefficient": 0.4721265536583803,
+      "labels": "40751536971ecc119a771b384c0ede9f4e8130805fd4e6c17a93d9db956f1856",
+      "prediction": "6215dc6d8c0ce2fa5d8f7fa74725f7fd13d1e12f793dc47de10e91ca94565817"
+    },
+    "T2019_2016Q2_22": {
+      "coefficient": 0.3519649880841982,
+      "labels": "57e788b17a64ffb9ff55814ea3051fba2d7f4f3cc600c306cb6d4531e9467a02",
+      "prediction": "c18ef343de338054e4bbdca2a71d605943502f48cbc36de69139941e62dec587"
+    },
+    "T2019_2016Q3_22": {
+      "coefficient": 0.3427726949070896,
+      "labels": "ca2a1497acf5d0c173d1a29194dfd467d9cd4463031c30fc538ef8dfa14f9c18",
+      "prediction": "4790d0ae82f669031fe52e8780d7c344766902342e6a77c72b08f95114c25a40"
+    },
+    "T2019_2016Q4_22": {
+      "coefficient": 0.24635994416908288,
+      "labels": "b8f9e44594edd1a9eb665ed3f130e2eaade7f9546537ce0e079d2cbbd9ceeac7",
+      "prediction": "f0c9e8bafaa45cee752c85ceb270ed5e4fce52025ed98ac9ef1f8b030b6f3bb2"
+    },
+    "T2019_2017Q1_22": {
+      "coefficient": 0.22046808806545784,
+      "labels": "cdb49e71540fc1054e905f679f4c38903a20c52f4edbcd2bfa1040b1f2b7c97d",
+      "prediction": "5e300e39e2f9e9639e0231ab200d2a3993803f304353c58c14cec62bd1b0fa35"
+    },
+    "T2019_2017Q2_22": {
+      "coefficient": 0.23051459163913526,
+      "labels": "26e3cb00167742ec226fd5a1025ad0e70cc3f5b5e2d3b0b729ea5f43d2533665",
+      "prediction": "0119482fcb9aa68ef4f40d443f83299d0aab4be2c2d2ebe2ae3fc09d4ebb3516"
+    },
+    "T2019_2017Q3_22": {
+      "coefficient": 0.22614279086598896,
+      "labels": "bb3bdc5fb62e9b8c614249197e78400f1475a0455f35982be199bc76905f8047",
+      "prediction": "8f5581627690eae1435851e9d8f893a3873e7410f52c6f87c66ccb806b7bce27"
+    },
+    "T2019_2017Q4_22": {
+      "coefficient": 0.2551243666407568,
+      "labels": "1885ad0bfef48160d40cb87bbd3a0e200d1e2aa5c50cfbecd876427390d22950",
+      "prediction": "96fb262126be235098288ad7122a73b599c79919452329a9ad6476acbb40b85d"
+    },
+    "T2019_2018_22": {
+      "coefficient": 0.13526689839334052,
+      "labels": "c4b8eae4926fe49756eeffa1d8457d83dc15954533834fe16954b4cb7d9a0ec5",
+      "prediction": "35ab1dbdd0c3c32c58afa7243bb652d1099688035e0feb78b42dededb8e65116"
+    },
+    "full_2015Q1_22": {
+      "coefficient": 0.0,
+      "labels": "fdcfa004605a9e58040e92b265a30796c7ceea552ccedf38870cd1acdf770b4a",
+      "prediction": "c954b365b1a357491a312b6fa3e27b3bc450cc459dff2937e54abc3a58063db6"
+    },
+    "full_2015Q2_22": {
+      "coefficient": 0.0,
+      "labels": "5423b9dd1ad20769f74c9fb811e967b9b862fd5d3682c2f1608cd7e701ee0e42",
+      "prediction": "8241e23b03da9aba4c2b665974fea8186c4d105c9cf3692648f0d1b2602e5e53"
+    },
+    "full_2015Q3_22": {
+      "coefficient": 0.0,
+      "labels": "3ea9e9ff0a88757fcf55ff7803b654530365a25c86bcaa795928706cafa74b7f",
+      "prediction": "1125e75db53c79487123a6ececc945252042ca35f2602c77014e648ab9874a34"
+    },
+    "full_2015Q4_22": {
+      "coefficient": 0.41525633566564435,
+      "labels": "354edba69fd4e304d75ecbb96305f922842a0b5e02fa0ea51fbb7880fcb43173",
+      "prediction": "8c29485fd04e46a127429234908bbfabfd22b8ebdc10bfb6a9387448ee72e47e"
+    },
+    "full_2016_22": {
+      "coefficient": 0.4721265536583803,
+      "labels": "e3a3a7b6e1038a4d3528ce39817e108210e5164b47133f14fff7a5826187300c",
+      "prediction": "8715f459770a065ff948ab73faecc4b0a44735b744063668f1c9f22882c80fab"
+    }
+  },
+  "passed_only": "DEV2016",
+  "procedure": 1445,
+  "receipt": "8e1faff7d57e12b6181fe636d47c62972664908654cf428ee19536dea429ca72",
+  "status": "RESEARCH_ONLY"
+}
