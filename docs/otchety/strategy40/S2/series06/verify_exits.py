@@ -81,3 +81,31 @@ def verify283(p,sig):
         return 57+h if k=='B' else 62
     p.expected=expected
     return entry
+
+
+def verify284(p,sig):
+    entry=same(p,sig)
+    def trigger(k,i,j,h):
+        start=int(entry[k][i-p.first,j])-3
+        mark=p.close[i+h,j,45]
+        value=p.open[i,j,start]
+        if k=='D':
+            return False
+        if k=='C':
+            peak=max(range(start,start+3),key=lambda u:p.volume[i,j,u])
+            return mark>p.close[i,j,peak]
+        if k=='A':
+            return value<=mark
+        def behind(day,t):
+            rel=p.close[day,:,t]/p.open[i,:,start]
+            return rel[j]-np.mean(np.delete(rel,j))
+        return behind(i,start+2)<0<=behind(i+h,45)
+    def attempted(k,i,j,o,q,cfg):
+        p.quick=46
+        return trigger(k,i,j,0)
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        if trigger(k,i,j,0):
+            return limit
+        return next((h*54+46 for h in [1,2,3] if trigger(k,i,j,h)),224)
+    p.attempted,p.expected=attempted,expected
+    return entry

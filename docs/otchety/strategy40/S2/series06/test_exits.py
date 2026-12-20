@@ -46,3 +46,21 @@ def test_fixed_tomorrow_time_uses_shock_not_delayed_purchase():
     p.restored[121,0]=True
     x=mixed(p,r,Scenario(),GROUPS)
     assert x['C']['sell'][0]==64 and x['C']['buy'][0]==10
+
+
+def test_recovery_after_missing_sale_waits_to_long_deadline():
+    from .rules284 import early,execute,GROUPS
+    p,e=example()
+    p.early,p.execute=early,execute
+    rules=trial(p,e)
+    p.close[120,0,42]=98.
+    p.close[120,0,45]=100.
+    p.close[120,0,40]=101.
+    p.close[121,0,45]=102.
+    x=mixed(p,rules,Scenario(delay=1),GROUPS)
+    assert [int(x[k]['sell'][0]) for k in 'ABCD']==[47,47,101,224]
+    p.open[120,0,46:53]=np.nan
+    p.present=np.isfinite(p.open)
+    x=mixed(p,rules,Scenario(),GROUPS)
+    assert x['A']['early_miss'][0] and x['B']['early_miss'][0]
+    assert [int(x[k]['sell'][0]) for k in 'ABCD']==[224,224,100,224]
