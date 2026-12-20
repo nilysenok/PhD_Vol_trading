@@ -317,7 +317,7 @@ def audit(name, output):
             elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']
-                net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book)
+                net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book,key)
             else:
                 net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, spec)
             errors.append(check_metrics(p, cfg, net, exp, active, report['arms'][key]))

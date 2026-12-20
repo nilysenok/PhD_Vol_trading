@@ -56,10 +56,10 @@ def verify60(p, sig):
                 records.append((i,x))
 
 
-def verify_split(p, sig, b, cfg, ceiling, spec, parts, oracle):
+def verify_split(p, sig, b, cfg, ceiling, spec, parts, oracle, name='C'):
     entry, end, mode, budget = spec
     assert budget == 'split' and mode == 'target'
-    records = [oracle(p, sig, 'C', leg, cfg, ceiling//2, (entry+i, end, mode, 'past'))
+    records = [oracle(p, sig, name, leg, cfg, ceiling//2, (entry+i, end, mode, 'past'))
                for i,leg in enumerate(parts)]
     cash, exp = [records[0][i]+records[1][i] for i in range(2)]
     mask = records[0][2] | records[1][2]

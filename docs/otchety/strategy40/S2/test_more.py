@@ -164,3 +164,10 @@ def test_block_balance():
     from rules95 import draws
     a,b=draws(65,23)
     assert (a.sum(1)==0).all() and (b.sum(1)==0).all()
+
+
+def test_priority_limited():
+    from rules96 import priority
+    r=np.array([[.2,.2,.1],[np.nan,.5,.3]])
+    mask=np.array([[True,True,False],[True,False,False]])
+    assert priority(mask,r).tolist()==[[True,False,False],[False,False,False]]

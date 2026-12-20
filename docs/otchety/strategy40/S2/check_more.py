@@ -361,3 +361,38 @@ def check95(p,key,books,reconciled,report):
             pv=(1+np.count_nonzero(draws[:,k]@gross>=gross.sum()))/20001
             assert pv==report['orientation'][origin]['p'][i]
     return out,exp,mask
+
+
+def verify96(p,sig):
+    x,s,e=own(p,1,2)
+    y=p.calendar.year
+    def mad(a):
+        return median(abs(a-median(a)))*1.4826
+    events=np.zeros_like(e)
+    for j in range(len(NAMES)):
+        base=x[(y>=2015)&(y<=2016),j]
+        a=base[np.isfinite(base)]
+        if len(a)<250 or mad(a)<=0:
+            continue
+        fixed=min(0,median(a)-2*mad(a))
+        for t in range(2017,2022):
+            h=x[y==t-1,j]
+            h=h[np.isfinite(h)]
+            if len(h)>=120 and mad(h)>0:
+                events[y==t,j]=(s[y==t,j]>0)&(x[y==t,j]<fixed)
+    e=events[p.first:]
+    for k in 'ABCD':
+        assert np.array_equal(e,sig[k+'signal'])
+        if k!='A':
+            assert np.array_equal(e,sig[k+'accept'])
+    for d in range(len(p.days)):
+        i=p.first+d
+        risk={}
+        for j in np.flatnonzero(e[d]):
+            hist=np.log(p.high[i-40:i,j,3]/p.low[i-40:i,j,3])
+            hist=hist[np.isfinite(hist)][-20:]
+            if len(hist)==20:
+                risk[j]=median(hist)
+            turn=min(histturn(p,i,j,h) or 0 for h in (3,9))
+            assert sig['Cweight'][d,j]==(1 if turn*17>=100000000 else .25)
+        assert list(np.flatnonzero(sig['Aaccept'][d]))==([min(risk,key=risk.get)] if risk else [])

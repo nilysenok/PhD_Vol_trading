@@ -52,7 +52,7 @@ def calculate(p, module, dest, number):
     for scenario, cfg in SCENARIOS.items():
         if number in (62,75,95):
             books, changed = module.trade(p, rules, cfg)
-        elif number == 60:
+        elif number in (60,96):
             books, parts = module.trade(p, rules, cfg)
             np.savez_compressed(dest / (scenario + '_parts.npz'), first=parts[0], second=parts[1])
         else:
@@ -61,7 +61,7 @@ def calculate(p, module, dest, number):
         arms, arrays = {}, {}
         for key, b in books.items():
             arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
-                                              parts if number == 60 and key == 'C' else None)
+                                              parts if rules[key].budget=='split' else None)
         if number in (62,75,95):
             for k, mask in changed.items():
                 arrays[k]['split'] = mask & (arrays[k]['q'] > 0)
@@ -127,6 +127,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n==96:
+        sources.extend(['rules60.py','rules90.py'])
     if n==88:
         sources.extend(['rules68.py','rules72.py'])
     if n==85:
