@@ -16,7 +16,7 @@ def stable(block):
 
 
 def plan(f,g):
-    gate = np.ones_like(g['o'],bool)
+    gate = np.zeros_like(g['o'],bool)
     for j in range(gate.shape[1]):
         use = np.isfinite(g['h'][:,j])
         high = pd.Series(g['h'][use,j]).rolling(20).max().shift()

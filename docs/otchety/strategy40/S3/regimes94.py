@@ -24,4 +24,4 @@ def effects(n,attempt):
 
 
 if __name__=='__main__':
-    effects(94,'01')
+    effects(94,'02')

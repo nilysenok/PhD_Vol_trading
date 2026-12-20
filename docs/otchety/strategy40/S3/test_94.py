@@ -29,3 +29,13 @@ def test_market():
     for k,a in gate.items():
         assert (~a).any() and a[120*9].all()
         np.testing.assert_array_equal(a[:150*9],b[k][:150*9])
+
+
+def test_gap_in_unstable_regime():
+    f = dummy()
+    p = np.ones((1620,17))
+    p[901,0] = np.nan
+    g = dict(lag_index=np.arange(180.)+100,aligned=np.ones(180,bool),
+             c=p,h=p,o=p,k=np.ones_like(p,bool))
+    _,b = measured(94,f,g)
+    assert not b['A'][901,0]
