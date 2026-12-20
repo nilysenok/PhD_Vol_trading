@@ -1,0 +1,154 @@
+"""Rebuild the assignment from a sorted set of six completed closes."""
+import numpy as np
+from audit import integer,amount
+from series04.verify import reserve
+from series07.verify_final import protected_fill
+from series08.verify_fixed import exposure,equivalent
+from series08.verify_horizon import earliest_net
+
+
+def basis(p,h):
+    prev=np.sort(p.close[:,:,h-9:h-3],axis=2)
+    a,b=prev[:,:,0],prev[:,:,-1]
+    ref=.5*(prev[:,:,2]+prev[:,:,3])
+    return a,ref,b,p.open[:,:,h-3],p.close[:,:,h-1]
+
+
+def standard(p,h):
+    a,m,b,o,c=basis(p,h)
+    full=np.isfinite(p.close[:,:,h-9:h]).all(2)
+    return full&(o>=a)&(o<=b)&(c<a)&(m-c>b-a)&(99*m>100*c)
+
+
+def assignment(p,select):
+    h=np.zeros(p.close.shape[:2],int)
+    for t in range(43,9,-3):
+        h[select(p,t)]=t
+    return h
+
+
+def usual(p):
+    schedule=np.zeros(p.close.shape[:2],int)
+    for j in range(17):
+        for d in range((-7*j)%24,len(p.days),24):
+            schedule[p.first+d,j]=10+((d+7*j)%288)//8
+    return schedule
+
+
+def close_hit(p,i,j,h,mid):
+    return next((t for t in range(h,51) if p.close[i,j,t]>=mid),-1)
+
+
+def prepare(p,sig,calendar,exit_order):
+    entries={}
+    bounds={}
+    for k,times in calendar.items():
+        use=reserve(p,times>0,1)
+        h=entries[k]=np.where(use,times,2)[p.first:]
+        assert np.array_equal(h,sig[k+'entry'])
+        mask=use[p.first:]
+        assert np.array_equal(mask,sig[k+'signal'])
+        low,mid,high,end=[np.full(mask.shape,np.nan) for _ in range(4)]
+        for d,j in zip(*np.where(mask)):
+            i=p.first+d
+            t=h[d,j]
+            v=np.sort(p.close[i,j,t-9:t-3])
+            # Missing input at an ordinary clock leaves the summary undefined.
+            line=p.close[i,j,t-9:t-3]
+            if np.isfinite(line).all():
+                low[d,j],mid[d,j],high[d,j]=v[0],(v[2]+v[3])/2,v[5]
+            end[d,j]=p.close[i,j,t-1]
+        bounds[k]=(low,mid,high)
+        assert np.array_equal(sig[k+'accept'],mask&np.isfinite(end))
+        for field,v in [('reference',mid),('shock',end-mid),('scale',high-low)]:
+            assert np.allclose(v,sig[k+field],equal_nan=True,rtol=0,atol=1.e-12)
+        assert (sig[k+'weight']==1).all() and (sig[k+'anchor']==62).all()
+        assert np.isposinf(sig[k+'target']).all()
+    p.submitted=lambda *args:protected_fill(*args,p)
+    def attempted(k,i,j,o,q,cfg):
+        t=int(entries[k][i-p.first,j])+cfg.delay
+        m=bounds[k][1][i-p.first,j]
+        target=exit_order(p,k,i,j,t,close_hit(p,i,j,t,m),cfg)
+        if target:
+            p.quick=target-cfg.delay
+        return bool(target)
+    p.attempted=attempted
+    def validate(b,v,cfg):
+        for k,r in b.items():
+            for a in r:
+                d,j=int(a['day']),a['j']
+                t=entries[k][d,j]
+                assert (a['known_at'],a['release'])==(54*d+t,d+1)
+                expected=np.array([x[d,j] for x in bounds[k]])
+                assert np.allclose([a['floor'],a['center'],a['roof']],expected,
+                                   equal_nan=True,rtol=0,atol=1.e-12)
+                if a['q']:
+                    assert a['hit']==close_hit(p,p.first+d,j,t+cfg.delay,expected[1])
+                    if a['sell']<54:
+                        assert not a['next_net'] and not a['future_net'].any()
+                else:
+                    assert a['hit']==-1 and not a['early_due'] and not a['early_miss']
+                    if a['status'] in ('no_budget','filter'):
+                        assert not a['guard'] and not a['posted']
+    p.prove_pairs=validate
+    return entries
+
+
+def paired(p,x,y,v):
+    assert len(x)==len(y)
+    for label in ('day','j','buy','limit','posted','guard','o','q','debit','hit'):
+        assert np.array_equal(x[label],y[label])
+    change=x['sell']!=y['sell']
+    clean=~(x['over_in']|x['over_out']|y['over_out'])
+    total=x['net']-y['net']
+    for side,mask in enumerate((x['day']<p.split,x['day']>=p.split)):
+        assert change[mask].sum()==v['changes'][side] and (change&clean&mask).sum()==v['clean_n'][side]
+        assert total[mask].sum()==round(100*v['profit'][side])
+        assert total[clean&mask].sum()==round(100*v['clean'][side])
+    index=exposure(p,x,y)
+    assert np.array_equal(v['paired'],index[:,2])
+    assert np.allclose(v['equal'],index[:,0],rtol=0,atol=1.e-6)
+
+
+def movement(p,r,cfg):
+    totals=np.zeros((2,7),np.int64)
+    for a in r[r['q']>0]:
+        t=int(a['hit'])
+        d,j=int(a['day']),a['j']
+        row=totals[int(d>=p.split)]
+        if t<0:
+            row[3]+=1
+            row[4]+=a['net']
+        else:
+            assert t<a['sell']
+            level=integer(amount(p.close[p.first+d,j,t],int(a['q']),0))
+            sale=amount(a['x'],int(a['q']),-cfg.bp)
+            after=integer(sale)-integer(sale/2000)-level
+            row[:3]+=[1,a['net']-after,after]
+        row[5]+=int(a['early_due']>0 and a['sell']>=54)
+        row[6]+=int(a['due']!=a['sell'])
+    return totals/[1,100,100,1,100,1,1]
+
+
+def verify378(p,sig):
+    def sale(p,k,i,j,b,t,cfg):
+        if k in ('T','W'):
+            return 51+cfg.delay
+        if k=='B' or k=='C' and t<0:
+            return 0
+        return b+6 if k=='A' else t+1+cfg.delay
+    h=assignment(p,standard)
+    entries=prepare(p,sig,dict(dict.fromkeys('ABCT',h),W=usual(p)),sale)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            paired(p,b[k],b['T'],v[k])
+            equivalent(exposure(p,b[k]),exposure(p,b['W']),v[k]['ordinary'])
+            early=earliest_net(b[k],p.split)-earliest_net(b['W'],p.split)
+            late=b[k]['net'].sum()-b['W']['net'].sum()-early
+            assert v[k]['cash']==[early/100,late/100]
+            if k in 'BC':
+                assert np.array_equal(v[k]['path'],movement(p,b[k],cfg))
+    p.prove_pairs=prove
+    return entries
