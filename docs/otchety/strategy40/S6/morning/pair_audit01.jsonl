@@ -1,0 +1,5 @@
+{"calls":0,"event":"START","script":"546a802492e1171e8ecd4c2f47f18d1589a5e8bc4d258ef8cefa63eeeccc0e8f","waves":{"cash_01":"6efc0986ab91b820d56b2989551798837654ac48a5bc8281e4ecad3797ef8c04","matrix_01":"09290a0e9568608d6d0cb2baed368262abe79c7ed905516b2b69039640647004","oracle_01":"bcbe99778b69d6f3b651a3ce132e941fe5d3b50f8de52fa178b258ab24d85e76"}}
+{"calls":0,"case":"cash_01","counts":{"None":516},"distinct":0,"event":"VERIFIED","spread":0.0,"trades":0}
+{"calls":0,"case":"oracle_01","counts":{"None":516},"distinct":1,"event":"VERIFIED","spread":0.0,"trades":24}
+{"calls":0,"case":"matrix_01","counts":{"-1":298,"1":218},"distinct":2023,"event":"VERIFIED","spread":2.7755575615628914e-17,"trades":39032}
+{"calls":0,"event":"PASS","files":3666,"ids":156}
