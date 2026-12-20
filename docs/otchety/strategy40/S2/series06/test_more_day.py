@@ -104,3 +104,16 @@ def test_activity_ignores_today_and_requires_yesterday():
     a,b,c=liquidity(t,w,z)
     assert a[26] and b[26] and c[26]
     assert not a[27] and not b[27] and not c[27]
+
+
+def test_auction_split_rejects_ties_and_a_missing_prior_bar():
+    from .rules281 import levels
+    y=np.array([9.,9.1,9.3,9.2,9.3,8.])
+    t=np.array([.9,.85,.85,.88,.95,1.])
+    assert levels(y,10.,t,3)==(False,True,True)
+    y[0]=10.
+    assert not any(levels(y,10.,t,3))
+    y[0]=11.
+    assert levels(y,9.,t,3)[0]
+    y[1]=np.nan
+    assert not any(levels(y,9.,t,3))

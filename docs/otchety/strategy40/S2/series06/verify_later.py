@@ -290,3 +290,40 @@ def verify280(p,sig):
         assert cost/100==report['debit'] and abs(10000*profit/max(1,cost)-report['earned_bp'])<1.e-8
     p.proof=proof
     return entry
+
+
+def verify281(p,sig):
+    groups=neighbors()
+    def rows():
+        for h,z,sc,masks in clock_rows(p):
+            a,b,c,d=[np.zeros_like(z,bool) for _ in range(4)]
+            for i,j in zip(*np.where(masks[0])):
+                if j not in groups or i==0:
+                    continue
+                y=p.close[i,j]
+                e=p.close[i-1,j,45]
+                g=y[0]
+                if not np.isfinite(e+g):
+                    continue
+                d[i,j]=True
+                a[i,j]=g>e>y[h+2] and all(y[1:h]>=e)
+                b[i,j]=y[h+2]<g<e and all(y[1:h]<e) and any(y[1:h]>g)
+                names=groups[j]
+                def ratio(k):
+                    return sum(p.close[i,u,k]/p.close[i-1,u,45] for u in names)/len(names)
+                c[i,j]=(g<e and all(y[h+2]<y[:h+2]) and ratio(0)<1 and
+                        ratio(h-1)<ratio(h)<ratio(h+1)<ratio(h+2)<=1)
+            yield h,z,sc['A'],(a,b,c,d)
+    entry=sector_proof(p,sig,rows())
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        a,b=[0.,0.],[0,0]
+        for r in book[book['q']>0]:
+            u=int(r['day']>=p.split)
+            a[u]+=r['q']*(r['o']-p.close[p.first+r['day'],r['j'],0])
+            b[u]+=int(r['net'])
+        assert np.allclose(report['before'],a,rtol=0,atol=1.e-6)
+        assert [x/100 for x in b]==report['earned']
+    p.proof=proof
+    return entry
