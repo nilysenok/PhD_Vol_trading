@@ -41,3 +41,34 @@ def verify287(p,sig):
         return 0 if k=='A' else normal
     p.verify_ceiling=ceiling
     return entry
+
+
+def verify288(p,sig):
+    entry=base(p,sig)
+    def submitted(row,key,i,j,k,money,lot,cfg):
+        a=entry[key][i-p.first,j]-3
+        assert a+3+cfg.delay==k
+        y=p.close[i,j,a+2]
+        price=Fraction(str(y))
+        if key=='B':
+            price=Fraction(str(max(p.high[i,j,h] for h in range(a,a+3))))
+        elif key=='A' or p.close[i,j,a-1]>=p.open[i,j,a-3] or p.close[i,j,a-1]<=y:
+            price*=Fraction(201,200)
+        q=(money//(lot*price*Fraction(10000+cfg.bp,10000)))*lot
+        assert float(price)==row['guard'] and q==row['posted']
+        o=p.open[i,j,k]
+        reason=('sub_lot' if not q else 'no_open' if not np.isfinite(o)
+                else 'guard' if Fraction(str(o))>price else '')
+        if reason:
+            assert row['status']==reason
+            return None
+        assert row['route']=='market'
+        return o,q
+    p.submitted=submitted
+    previous=p.proof
+    def proof(key,book,report):
+        previous(key,book,report)
+        a=book if key=='D' else book[book['status']=='no_budget']
+        assert not a['posted'].any() and not a['guard'].any()
+    p.proof=proof
+    return entry
