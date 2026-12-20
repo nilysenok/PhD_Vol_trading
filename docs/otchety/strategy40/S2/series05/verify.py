@@ -34,7 +34,10 @@ def audit(p,name,n,output,folder):
         sig=dict(data)
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     methods=globals()
-    if n>=242:
+    if n>=252:
+        from . import verify_final
+        methods=vars(verify_final)
+    elif n>=242:
         from . import verify_orders
         methods=vars(verify_orders)
     elif n>=230:

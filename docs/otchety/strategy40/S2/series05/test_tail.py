@@ -71,3 +71,16 @@ def test_new_entry_after_release_only_with_prior_reclaim():
     assert assign(p,n,hit,'A')[124,0]==62
     c=assign(p,n,hit,'C')
     assert c[123,0]==116 and not c[124,0] and not c[122,0]
+
+
+def test_calendar_delay_only_with_five_closed_earlier_observations():
+    from .rules252 import shifts
+    p,e=example()
+    p.first=50
+    e[:]=False
+    e[60:100:6,0]=True
+    p.close[60:100:6,0,45]=95.
+    a,b=shifts(p,e)
+    assert np.flatnonzero(a[:,0]).tolist()==[90,96] and np.flatnonzero(b[:,0]).tolist()==[92,98]
+    p.close[90:,0,45]=120.
+    assert shifts(p,e)[1][92,0]
