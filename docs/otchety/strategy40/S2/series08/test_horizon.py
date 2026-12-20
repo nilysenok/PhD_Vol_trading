@@ -174,3 +174,20 @@ def test_available_cash_before_the_shock_and_previous_three_days_only():
     p.present[122,j,1:14]=False
     amounts(p)
     assert sale('A')==224
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_gap_to_industry_needs_all_other_names_and_no_sale_quote(delay):
+    from .rules345 import choose,OTHERS
+    p,_=example()
+    j=next(j for j in OTHERS if len(OTHERS[j])==2)
+    p.entries=dict.fromkeys('ABC',np.full(p.close.shape[:2],43))
+    p.close[124,j,1]=99.
+    def run():
+        return [choose(p,k,120,j,-1,100.,100,0,Scenario(delay=delay)) for k in 'ABC']
+    assert run()==[440,440,278]
+    h=OTHERS[j][0]
+    p.close[125,h,1]=np.nan
+    assert run()==[440,440,332]
+    p.open[120,h,43+delay]=np.nan
+    assert run()==[224]*3

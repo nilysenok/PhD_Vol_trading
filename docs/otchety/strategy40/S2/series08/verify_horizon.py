@@ -242,3 +242,67 @@ def verify344(p,sig):
             return 440 if r>=1 and (np.diff(daily[i+1:i+4,j])>0).all() else 224
         return 440 if r<1 else 224
     return verify(p,sig,decision,True)
+
+
+def verify345(p,sig):
+    from decimal import Decimal,localcontext
+    from series04.verify_path import sectors
+    members={j:[x for x in g if x!=j] for g in sectors() for j in g}
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        if j not in members:
+            return 224
+        slot=sig[k+'entry'][i-p.first,j]+cfg.delay
+        group=members[j]
+        for h in range(4,8):
+            idx=[*group,j]
+            a=p.open[i,idx,slot]
+            b=p.close[i+h,idx,1]
+            if not np.isfinite(a+b).all():
+                if h==4:
+                    return 224
+                continue
+            with localcontext() as ctx:
+                ctx.prec=96
+                base=[Decimal(str(v)) for v in a]
+                values=[Decimal(str(v)) for v in b]
+                if len(group)==1:
+                    right=values[0]
+                    den=base[0]
+                else:
+                    right=values[0]*base[1]+values[1]*base[0]
+                    den=2*base[0]*base[1]
+                behind=values[-1]*den<right*base[-1]
+                if k=='B':
+                    return 440 if values[-1]<base[-1] and right>=den else 224
+                if not behind:
+                    return h*54+8
+                if k=='A':
+                    return 440
+        return 440
+    entry=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            count=[0,0]
+            net=[0.,0.]
+            for x,y in zip(b[k],b['T']):
+                if x['sell']==y['sell']:
+                    continue
+                start=int(x['day'])+p.first
+                def rate(r,j):
+                    h,t=divmod(int(r['sell']),54)
+                    return p.open[start+h,j,t]/p.open[start,j,r['buy']]-1
+                delta=np.mean([rate(x,j)-rate(y,j) for j in members[x['j']]])
+                if np.isfinite(delta):
+                    part=int(start>=p.first+p.split)
+                    count[part]+=1
+                    net[part]+=(x['net']-y['net']-x['debit']*delta)/100
+            assert np.array_equal(count,v[k]['tracked'])
+            assert np.allclose(net,v[k]['sector'],atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entry
