@@ -205,3 +205,21 @@ def test_season_cutoff():
     records = pd.DataFrame(dict(record_date=days[[0,390]], ticker=['AFLT','AFLT'], dps_rub=[2.,99.]))
     y=estimate(days,records)
     assert np.all(y[344:387,0]==2) and y.sum()==86
+
+
+def test_sides_and_cost():
+    import rules66
+    p=fixture()
+    p.close[:120,:,2]=p.close[:120,:,1]
+    p.close[120,:6,2]=103
+    p.close[120,6:13,2]=97
+    p.open[120,:,3]=100
+    p.open[120,:,9]=99
+    cfg=Scenario(capital=1_700_000)
+    r=rules66.rules(p)
+    b=paired(p,r,rules66.GROUPS,cfg)
+    assert (b['B']['net']>0).all() and (b['A']['net'][:7]<0).all()
+    assert b['C']['q'][0] < b['B']['q'][0]
+    assert b['A']['q'][0] < b['U']['q'][0]
+    assert b['B']['fee'][0] > b['U']['fee'][0]
+    assert len(b['Z'])==0

@@ -110,6 +110,10 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
                 if np.isfinite(p.open[i, j, k]):
                     unit = amount(p.open[i, j, k], 1, cfg.bp)
                     q = (lim // (lot * unit)) * lot
+                    if spec[2] == 'short' or (spec[2]=='mixed' and sig[key+'shock'][d,j] > 0):
+                        rate = 1+Fraction(1,2000)+Fraction(1,1825)
+                        cash = Fraction(int(ceiling[d,j])-3,100)
+                        q = min(q,(cash//(lot*amount(p.open[i,j,k],1,-cfg.bp)*rate))*lot)
                     assert row['q'] == q
                     status = 'sub_lot' if q == 0 else None
         if status:
@@ -117,12 +121,14 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             continue
         assert row['o'] == p.open[i, j, k]
         audit_exit(p, i, j, row, sig[key+'target'][d, j], sig[key+'anchor'][d, j], cfg, mode, end)
-        a, z = q * unit, amount(row['x'], q, -cfg.bp)
+        sign = int(row['side']) if 'side' in row.dtype.names else 1
+        assert sign in (-1,1)
+        a, z = amount(row['o'],q,sign*cfg.bp), amount(row['x'], q, -sign*cfg.bp)
         gross = integer(a)
-        fee = integer(a / 2000) + integer(z / 2000)
+        fee = integer(a / 2000) + integer(z / 2000) + (integer(a*20/36500) if sign < 0 else 0)
         assert gross + integer(a/2000) <= ceiling[d, j]
         assert (gross, integer(z), fee) == (row['debit'], row['credit'], row['fee'])
-        net[d, j] = integer(z) - gross - fee
+        net[d, j] = sign*(integer(z) - gross) - fee
         assert net[d, j] == row['net']
         filled = np.isfinite(p.open[i, j])
         weight = filled[k:row['sell']].sum() / filled.sum()
@@ -189,6 +195,8 @@ def audit(name, output):
             books = dict(data)
         if result["number"] in (61,64,65):
             check_signals.subset(books)
+        if result['number'] == 66:
+            check_signals.sides(books,sig,p,cfg)
         history = {}
         for key,b in books.items():
             prior = np.zeros((len(p.days), M), dtype=np.int64)

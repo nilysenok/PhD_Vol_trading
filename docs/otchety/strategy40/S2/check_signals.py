@@ -246,3 +246,36 @@ def verify65(p,sig):
     for k,mask in zip('ABCD',(a,b,confirm,d)):
         assert np.array_equal(event[p.first-1:],sig[k+'signal'])
         assert np.array_equal(mask[p.first-1:],sig[k+'accept'])
+
+
+def verify66(p,sig):
+    ref=p.open[:,:,1]
+    x=np.log(p.close[:,:,2]/ref)
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    s=robust(x)[p.first:]
+    x=x[p.first:]
+    buy=(x < -2*s)&(s>0)
+    sell=(x > 2*s)&(s>0)
+    for k,mask in zip('UABCZ',(buy,buy,sell,buy|sell,buy&sell)):
+        assert np.array_equal(mask,sig[k+'signal']) and np.array_equal(mask,sig[k+'accept'])
+        w=np.ones(mask.shape)
+        for day in range(len(mask)):
+            if k in 'AC' and buy[day].sum()>=5:
+                w[day,buy[day]]=4.25/buy[day].sum()
+            if k=='C' and sell[day].sum()>=5:
+                w[day,sell[day]]=4.25/sell[day].sum()
+        assert np.array_equal(w[mask],sig[k+'weight'][mask])
+
+
+def sides(books,sig,p,cfg):
+    for k,b in books.items():
+        filled=b[b['q']>0]
+        expected=-np.sign(sig[k+'shock'][filled['day'],filled['j']])
+        assert np.array_equal(filled['side'],expected)
+        if k in 'AC':
+            for side in (-1,1):
+                f = filled[filled['side']==side]
+                cnt=np.bincount(f['day'],weights=f['debit'])
+                assert (cnt<=cfg.capital*25).all()
+    longs=books['C'][books['C']['side']==1]
+    assert np.array_equal(longs,books['A'][books['A']['q']>0])

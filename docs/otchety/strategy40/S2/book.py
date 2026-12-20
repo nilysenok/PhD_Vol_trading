@@ -98,11 +98,11 @@ def allowance(reserve, turn, cfg, weight):
 FIELDS = [('day', 'i4'), ('j', 'i2'), ('buy', 'i2'), ('sell', 'i2'), ('status', 'U12'),
           ('limit', 'i8'), ('lot', 'i8'), ('q', 'i8'), ('o', 'f8'), ('x', 'f8'),
           ('debit', 'i8'), ('credit', 'i8'), ('fee', 'i8'), ('gross', 'i8'),
-          ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2')]
+          ('net', 'i8'), ('over_in', '?'), ('over_out', '?'), ('bars', 'i2'), ('side', 'i2')]
 
 
 def execute(p, rule, cfg, ceiling=None):
-    assert rule.side == 1
+    assert rule.side in (-1,0,1)
     buy = rule.entry + cfg.delay
     assert 2 <= buy < rule.end <= 52
     med = cap(p, buy, cfg.upper)
@@ -138,20 +138,28 @@ def execute(p, rule, cfg, ceiling=None):
         if not np.isfinite(opening):
             r['status'] = 'no_open'
             continue
+        short = rule.side == -1 or (rule.side == 0 and rule.shock[i,j] > 0)
         px = price(opening, cfg.bp)
         q = int(limit // (lot * px)) * lot
+        if short:
+            safe = D(fund-3)/100 / (price(opening,-cfg.bp)*(D('1.0005')+D(1)/1825))
+            q = min(q, int(safe//lot)*lot)
         if not q:
             r['status'] = 'sub_lot'
             continue
         sell, why, closing = exit_slot(p, i, j, rule, buy, cfg)
-        debit, fee1 = charge(q, px)
-        credit, fee2 = charge(q, price(closing, -cfg.bp))
+        side = -1 if short else 1
+        r['side'] = side
+        debit, fee1 = charge(q, price(opening, side*cfg.bp))
+        credit, fee2 = charge(q, price(closing, -side*cfg.bp))
+        if short:
+            fee1 += cents(price(opening, -cfg.bp)*q/1825)
         assert debit + fee1 <= min(wallet[j], cfg.reserve)
-        net = credit - debit - fee1 - fee2
+        net = side*(credit - debit) - fee1 - fee2
         wallet[j] += net
         r['status'], r['sell'], r['q'], r['o'], r['x'] = why, sell, q, opening, closing
         r['net'], r['fee'], r['debit'], r['credit'] = net, fee1 + fee2, debit, credit
-        r['gross'] = cents(D(q) * (D(str(closing)) - D(str(opening))))
+        r['gross'] = side*cents(D(q) * (D(str(closing)) - D(str(opening))))
         r['bars'] = p.present[i, j, buy:sell].sum()
         r['over_in'] = q * 100 > p.volume[i, j, buy] * cfg.participation
         r['over_out'] = q * 100 > p.volume[i, j, sell] * cfg.participation

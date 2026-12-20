@@ -61,6 +61,8 @@ def calculate(p, module, dest, number):
         summary[scenario] = dict(arms=arms, tests=tests)
         if number == 60:
             summary[scenario]['C_A'] = contrast(p, arrays['C'], arrays['A'], cfg, 0, False)
+        if number == 66:
+            summary[scenario]['charges'] = module.cost(p,books,cfg)
         if number == 65 and scenario == 'base':
             summary[scenario]['calendar'] = module.attribution(p,books)
             summary[scenario]['C_B'] = contrast(p,arrays['C'],arrays['B'],cfg,0,False)

@@ -133,8 +133,10 @@ def judge(out, pairs, number):
     raw = []
     for left, right, shift in pairs:
         t = tests[left]
-        t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right))
+        t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number == 66 and left in 'AC':
+            t['powered'] &= bool(min(main['charges']['long' if left=='A' else 'short']) >= 10)
         raw.append(t['blocks']['21']['p'] if t['powered'] else 1.)
     for (left, right, shift), adjusted in zip(pairs, holm(raw)):
         t = tests[left]
