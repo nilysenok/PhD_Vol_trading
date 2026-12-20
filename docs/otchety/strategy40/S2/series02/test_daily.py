@@ -406,3 +406,10 @@ def test_streak_uses_only_history():
     x=np.array([1.,-1.,-1.,1.,np.nan,1.])[:,None]
     n=streak(x)
     assert n[3]==2 and n[4]==0 and np.isnan(n[5])
+
+
+def test_full_history_for_balance():
+    from series02.rules134 import rules
+    p=daily_fixture()
+    rules(p)
+    assert len(p.delta['A'])==len(p.close)

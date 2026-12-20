@@ -43,7 +43,7 @@ def rules(p):
                 t=np.where(use,abs(gap),np.inf).argmin()
                 a[d,j]=b[d,t]=True
                 delta[d]=gap[t]
-        p.delta[k]=delta[p.first:]
+        p.delta[k]=delta
         for name,accepted in [(k,a),(key,b)]:
             out[name]=replace(u,entry=2,signal=a|b,accept=accepted,budget='pool')
     return out
