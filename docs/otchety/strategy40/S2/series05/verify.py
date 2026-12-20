@@ -201,3 +201,37 @@ def verify223(p,sig):
     for k,w in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,z,s,e,w)
     return dict.fromkeys('ABCD',2)
+
+
+def rank(row,valid):
+    ids=np.flatnonzero(valid)
+    mask=np.zeros_like(valid)
+    if len(ids)>=13:
+        top=sorted(ids,key=lambda j:(-row[j],j))[:(len(ids)+2)//3]
+        mask[top]=True
+    return mask
+
+
+def prior_signals(p,sig,levels):
+    from series03.verify import impulses,block
+    x,s,e=next(impulses(p))
+    initial=block(p,e)
+    for k,m in zip('ABCD',levels):
+        t=np.roll(reserve(p,initial&m,5),1,0)
+        t&=p.close[:,:,0]>p.close[:,:,1]
+        confirm(p,sig,k,x,s,t)
+    return dict.fromkeys('ABCD',2)
+
+
+def verify224(p,sig):
+    import pandas as pd
+    y=pd.DataFrame(p.close[:,:,45]).shift()
+    peak=y.rolling(252).max()
+    a,b=[np.zeros_like(p.close[:,:,0],bool) for _ in range(2)]
+    valid=np.isfinite(peak.values)
+    for i,(high,ret) in enumerate(zip((y/peak).values,(y/y.shift(126)).values)):
+        a[i]=rank(high,valid[i])
+        b[i]=rank(ret,valid[i])
+    band=y.rolling(50)
+    d=(y>band.mean()+band.std()).values&(band.std().values>0)&valid&(valid.sum(1)[:,None]>=13)
+    return prior_signals(p,sig,(a,b,a&~b,d))

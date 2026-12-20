@@ -78,3 +78,16 @@ def test_gap_split_equality_and_remainder():
     assert a.tolist()==[True,False,False,False,False]
     assert b.tolist()==[False,True,False,False,False]
     assert c.tolist()==[False,False,False,False,True]
+
+
+def test_causal_window_and_tie_breaks():
+    from .rules224 import past_window,leaders
+    y=np.ones((5,17))
+    y[3]=3.
+    a=past_window(y,3)
+    assert np.isnan(a[2,:,0]).all() and (a[3]==1).all() and (a[4,:,-1]==3).all()
+    valid=np.ones_like(y,bool)
+    valid[0,12:]=False
+    valid[1,0]=False
+    b=leaders(y,valid)
+    assert not b[0].any() and np.flatnonzero(b[1]).tolist()==[1,2,3,4,5,6]
