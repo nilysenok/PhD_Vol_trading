@@ -55,3 +55,68 @@ def verify311(p,sig):
     def expected(k,i,j,o,q,money,cfg,limit):
         return 54+{'A':2,'B':8,'C':46}[k] if k in 'ABC' else limit
     return verify(p,sig,expected,chain='ABCU')
+
+
+def check_events(x,u,v):
+    counts=[0,0,0]
+    loss=missed=0
+    for a,b in zip(x,u):
+        if a['q'] and a['sell']!=b['sell']:
+            counts[a['sell']//54-1]+=int(a['net']-b['net'])
+            loss+=int(a['net']<0)
+            missed+=int(a['sell']>a['due'])
+    assert loss==v['early_loss'] and missed==v['missed']
+    assert [a/100 for a in counts]==v['by_night']
+
+
+def verify312(p,sig):
+    from audit import amount,integer
+    from fractions import Fraction
+    def expected(k,i,j,o,q,money,cfg,limit):
+        if k not in 'ABC':
+            return 56 if k=='V' else limit
+        for due in [56,100,110,154,164,208]:
+            day=i+due//54
+            slot=due%54-1
+            c=p.close[day,j,slot]
+            if not np.isfinite(c):
+                continue
+            if k=='A' and p.open[i,j,p.signal_slot[i,j]-3]<=c:
+                return due
+            if k=='B':
+                y=p.close[i-1,j,45]
+                a,b=p.market[i-1,45,3],p.market[day,slot,3]
+                f=lambda z:Fraction(str(z))
+                if np.isfinite(y+a+b) and f(c)/f(y)>=f(b)/f(a):
+                    return due
+            if k=='C':
+                z=amount(c,q,-cfg.bp)
+                if integer(z)-integer(z/2000)>=money:
+                    return due
+        return limit
+    entry=verify(p,sig,expected,'ABCDUV')
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            check_events(b[k],b['U'],v[k])
+            z=v[k]['short']
+            compare(p,b[k],b['V'],z)
+            cash=[0.,0.]
+            n=[0,0]
+            for a,r in zip(b[k],b['V']):
+                if not a['q']:
+                    continue
+                i=p.first+a['day']
+                start=p.market[i,a['buy'],0]
+                def excess(x):
+                    end=p.market[i+x['sell']//54,x['sell']%54,0]
+                    return x['net']-x['debit']*(end/start-1)
+                d=excess(a)-excess(r)
+                if np.isfinite(d):
+                    pos=int(a['day']>=p.split)
+                    n[pos]+=1
+                    cash[pos]+=d/100
+            assert np.allclose(z['equal'],cash,atol=1.e-6,rtol=0) and n==z['paired']
+    p.prove_pairs=prove
+    return entry
