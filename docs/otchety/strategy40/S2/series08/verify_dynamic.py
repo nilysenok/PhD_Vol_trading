@@ -120,3 +120,23 @@ def verify358(p,sig):
             return d+8
         return d+int(a['sell'])//54
     return reconstruct(p,sig,hold,end,[('A','T',0),('B','U',0),('C','V',0)],'ABCTUVX')
+
+
+def verify359(p,sig):
+    def hold(k,i,j,t,ref):
+        return 440 if t<0 and k!='X' else 224
+    def end(k,d,a):
+        if k=='X':
+            return d+4
+        if k!='U' and a['q']:
+            return d+int(a['sell'])//54
+        expiry={'A':{'no_budget':4,'sub_lot':4},'B':{'guard':0}}
+        return d+(0 if k=='C' else expiry.get(k,{}).get(str(a['status']),8))
+    entries=reconstruct(p,sig,hold,end,[(k,'T',0.) for k in 'ABC'],'ABCTUX')
+    prior=p.prove_pairs
+    def verify(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCT':
+            flow_check(p,b[k],b['U'],v[k]['fixed'],cfg)
+    p.prove_pairs=verify
+    return entries

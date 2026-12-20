@@ -49,3 +49,30 @@ def test_dynamic_eligibility_and_expiry():
     assert b[(b['day']==5)&(b['j']==0)][0]['posted']<x['posted']
     b,q=dynamic.run(p,'A',r['A'],Scenario(delay=1))
     assert q['accepted'][5,2] and b[0]['buy']==11
+
+
+def test359_why_cancelled():
+    from . import rules359 as m
+    for cause,allowed in [('guard','BC'),('no_open','C'),('filter','C'),('no_budget','AC'),('sub_lot','AC')]:
+        p,r=queue(m.execute,m.release,m.KEYS)
+        if cause=='no_open':
+            p.present[120,2,10]=False
+        if cause=='no_budget':
+            p.lot[120,2]=0
+        if cause=='sub_lot':
+            p.lot[120,2]=100000
+        if cause=='filter':
+            for key,rule in r.items():
+                rule.accept[120,2]=False
+        for key in 'ABCTU':
+            b,z=dynamic.run(p,key,r[key],Scenario())
+            assert b[2]['status']==cause
+            assert z['accepted'][5,2]==(key in allowed)
+            assert z['accepted'][5,0]==(key!='U')
+            initial=b[2].copy()
+            p.open[126:,2,:]=99.
+            y,w=dynamic.run(p,key,r[key],Scenario())
+            assert y[2]==initial and w['reason'][5,2]==z['reason'][5,2]
+    p,r=queue(m.execute,m.release,m.KEYS)
+    b,z=dynamic.run(p,'B',r['B'],Scenario(delay=1))
+    assert b[2]['q'] and b[2]['buy']==11 and b[2]['release']==4
