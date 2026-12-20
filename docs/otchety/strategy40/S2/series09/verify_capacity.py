@@ -237,3 +237,46 @@ def verify410(p,sig):
     p.calendar_proof,p.prove_pairs=calendar,prove
     p.reschedule=lambda k,b,cfg,funds,sig:(dict(sig,**{k+'signal':p.mapped[k]==1}),entry[k])
     return entry
+
+
+def verify411(p,sig):
+    from .verify_select import with_timing,validate
+    event={k:np.zeros(p.present.shape[:2],int) for k in 'ABCT'}
+    for t in range(43,9,-3):
+        for i,j in zip(*np.where(standard(p,t))):
+            event['T'][i,j]=t
+            if i<20:
+                continue
+            q=[p.low[m,j,t]*p.volume[m,j,t] for m in range(i-20,i) if np.isfinite(p.close[m,j,53])]
+            if len(q)<20 or not np.isfinite(q).all():
+                continue
+            group=[sorted(q[z:z+5])[2] for z in range(0,20,5)]
+            low=min(p.close[i,j,t-9:t-3])
+            if min(group)*2>=max(group):
+                event['A'][i,j]=t
+            if q[18]<median(q[:18])<q[19]:
+                event['B'][i,j]=t
+            if q[19]<median(q[:19]) and p.close[i,j,t-1]*(1005*10028)<=low*10**7:
+                event['C'][i,j]=t
+    entry=with_timing(p,validate(p,sig,event),'T','ABC')
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        time,net={},{}
+        for k in 'ABCT':
+            rows=b[k]
+            first=earliest_net(rows,p.split)
+            net[k]=first,rows['net'].sum()-first
+            length=time[k]=[0.,0.]
+            for a in rows[rows['q']>0]:
+                d,j=int(a['day']),a['j']
+                for s in range(1+int(a['sell'])//54):
+                    n=a['bars'] if not s else a['next_bars']
+                    length[int(d+s>=p.split)]+=a['debit']*n/p.nbars[d+s+p.first,j]/cfg.reserve
+        for k in 'ABC':
+            for n in range(2):
+                x,y=time[k][n],time['T'][n]
+                value=0 if not x*y else (net[k][n]/x-net['T'][n]/y)*min(x,y)/100
+                assert abs(v[k]['loaded'][n]-value)<1.e-6
+    p.prove_pairs=prove
+    return entry

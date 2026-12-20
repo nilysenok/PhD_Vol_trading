@@ -99,3 +99,25 @@ def test410_reset(delay):
     p.open[120,0,16+delay:53]=p.close[120,0,16+delay:53]=np.nan
     a=run()
     assert a['U'][0]['sell']==62 and a['U'][1]['day']==2
+
+
+def test411_before():
+    from .rules411 import forms,rules
+    x=np.ones(20)
+    x[-5:]=2
+    assert forms(x,100.,98.)==(True,False,False)
+    x[-1]=.9
+    assert forms(x,100.,98.)[-1] and not forms(x,100.,99.5)[-1]
+    x[-2:]=[.9,1.1]
+    assert forms(x,100.,98.)[1]
+    assert not any(forms(x[1:],100.,98.))
+    p=shock()
+    a=rules(p)['A']
+    assert a.signal[120,0]
+    p.volume[120:,0,10]=5
+    assert rules(p)['A'].signal[120,0]
+    p.present[119,0,53]=False
+    assert not rules(p)['A'].signal[120,0]
+    p.present[119,0,53]=True
+    p.low[119,0,10]=np.nan
+    assert not rules(p)['A'].signal[120,0]

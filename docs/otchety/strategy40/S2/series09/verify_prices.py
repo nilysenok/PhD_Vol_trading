@@ -473,3 +473,8 @@ def verify409(p,sig):
 def verify410(p,sig):
     from .verify_capacity import verify410
     return verify410(p,sig)
+
+
+def verify411(p,sig):
+    from .verify_capacity import verify411
+    return verify411(p,sig)
