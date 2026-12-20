@@ -54,3 +54,15 @@ def test_self_excluded_with_equal_middles_and_no_industry():
         else:
             assert np.isnan(peers(z)[:,j]).all()
     assert len(OTHERS)==10
+
+
+def test_majority_excludes_target_and_counts_only_other_shocks():
+    from .rules277 import breadth
+    z=np.zeros((1,17,1))
+    z[0,1:10]=1.
+    z[0,0]=-1.
+    a,b,c=breadth(z,-z,z<0,1.,1.)
+    assert a[0,0] and not b[0,0] and c[0,0] and not c[0,1]
+    z[0,10]=-1.
+    a,b,c=breadth(z,-z,z<0,1.,1.)
+    assert not a[0,0] and b[0,0] and c[0,0]

@@ -170,3 +170,43 @@ def verify276(p,sig):
                     c[i,j]=z[i,j]<sector and np.sign(sector)==np.sign(x[i,0])!=0
             yield h,z,sc['A'],(a,b,c,d)
     return sector_proof(p,sig,rows())
+
+
+def verify277(p,sig):
+    from check_signals import robust
+    from series02.verify import old_median
+    groups=neighbors()
+    def rows():
+        for h,z,sc,masks in clock_rows(p):
+            x=np.log(p.market[:,h+2,3:4]/p.market[:,h,0:1])
+            i=np.log(p.market[:,h-1,3]/p.market[:,h-3,0])
+            sigma=robust(x)[:,0]
+            prev=p.close[:,:,h-3:h]
+            ok=np.isfinite(z).all(1)&np.isfinite(prev).all((1,2))&(sc['A']>0).all(1)
+            use=ok&np.isfinite(x[:,0]+i)&(sigma>0)
+            a,b,c,d=[np.zeros_like(z,bool) for _ in range(4)]
+            severe=z<old_median(z)-3*sc['A']
+            for row,j in zip(*np.where(masks[0]&use[:,None])):
+                if j not in groups:
+                    continue
+                d[row,j]=True
+                others=sorted(set(range(17))-{j})
+                n=sum(severe[row,k] and z[row,k]<0 for k in others)
+                up=sum(z[row,k]>0 for k in others)
+                down=sum(prev[row,k,2]<p.open[row,k,h-3] for k in others)
+                a[row,j]=n==0 and up>8
+                b[row,j]=n>0 and abs(x[row,0])<=sigma[row]
+                c[row,j]=down>8 and up>8
+            yield h,z,sc['A'],(a,b,c,d)
+    entry=sector_proof(p,sig,rows())
+    prior=p.proof
+    def proof(key,book,report):
+        from collections import Counter
+        prior(key,book,report)
+        a=book[book['q']>0]
+        days=Counter(a['day'])
+        both=[r for r in a if days[r['day']]>1]
+        assert report['related_net']==sum(int(r['net']) for r in both)/100
+        assert report['related']==len(both) and report['crowded']==sum(n>1 for n in days.values())
+    p.proof=proof
+    return entry
