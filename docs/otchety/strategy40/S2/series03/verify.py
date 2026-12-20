@@ -307,3 +307,24 @@ def verify151(p,sig):
         for key,w in ((k,l),(d,h)):
             check(p,sig,key,z,v,l|h,w)
             assert not sig[key+'anchor'].any() and np.all(sig[key+'weight']==1)
+
+
+def verify152(p,sig):
+    p.hold=np.ones_like(p.present[:,:,0])
+    v=np.log(pd.DataFrame(p.close[:,:,45]).div(p.market[:,45,3],axis=0))
+    h=v.shift().rolling(50)
+    dev=h.std()
+    z=v-h.mean()
+    valid=(dev>0)&v.notna()
+    low=(z<-2.5*dev)&valid
+    first=low&(valid&~low).shift(fill_value=False)
+    again=low&low.shift(fill_value=False)
+    masks=[first,again&next(impulses(p))[2]&(v.diff()<0),again&(v.diff()>0)&(v.diff().shift()<=0)]
+    for (a,d),mask in zip(zip('ABC','DTU'),masks):
+        e=block(p,mask.to_numpy())
+        check(p,sig,a,z.values,dev.values,e)
+        for field in ('signal','accept','reference','anchor','shock','scale'):
+            assert np.allclose(sig[a+field][:-1],sig[d+field][1:],equal_nan=True)
+        assert not sig[d+'signal'][0].any()
+        assert np.isposinf(sig[d+'target']).all()
+        assert (sig[d+'weight']==1).all() and (sig[a+'weight']==1).all()

@@ -178,3 +178,13 @@ def test_pair_with_embargo_and_direction():
     l,h=choose(p,g,g<0,u)
     assert l[0,0] and h[0,2] and l[1,1] and h[1,3]
     assert l[2,0] and not l[3].any()
+
+
+def test_first_night_and_first_recovery():
+    from series03.rules152 import phases
+    x=np.arange(60,dtype=float)[:,None]%2
+    x[55:58,0]=[-10,-14,-13]
+    a,b,c=phases(x,x<0)[2]
+    assert a[55,0] and b[56,0] and c[57,0]
+    x[54,0]=np.nan
+    assert not any(w[55,0] for w in phases(x,x<0)[2])
