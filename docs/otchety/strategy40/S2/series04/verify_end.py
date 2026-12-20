@@ -154,3 +154,36 @@ def verify214(p,sig):
         return float(diff==0 or (diff>0)==(now[d,j]<=.97*before[d,j]))
     p.check_weight=weight
     return fixed193(p,sig)
+
+
+def verify215(p,sig):
+    from fractions import Fraction
+    from statistics import median
+    r=fixed193(p,sig)
+    initial={}
+    for j in range(sig['Dsignal'].shape[1]):
+        pending=list(np.nonzero(sig['Dsignal'][:,j])[0]+p.first)
+        while pending:
+            start=pending[0]
+            while pending and pending[0]<start+20:
+                initial[pending.pop(0),j]=start
+    def weight(k,d,j,rows):
+        if k=='B':
+            recent=[r for r in rows[::-1] if r['j']==j][:2]
+            if sum(v['over_in'] or v['over_out'] for v in recent)==2:
+                return .5
+        return 1.
+    def ceiling(k,i,j,cfg,cap):
+        px=p.high if cfg.upper else p.low
+        def estimate(t,slot):
+            x=[px[v,j,slot]*p.volume[v,j,slot] for v in range(t-1,t-41,-1)
+               if np.isfinite(px[v,j,slot]+p.close[v,j,-1])]
+            return Fraction(str(median(x[:20]))) if len(x)>=20 else 0
+        if k=='A':
+            return min(cap,estimate(i,2+cfg.delay),estimate(i,8))
+        if k=='C':
+            return min(cap,estimate(initial[i,j],46+cfg.delay))
+        return cap
+    p.check_weight=weight
+    p.verify_ceiling=ceiling
+    return r

@@ -60,6 +60,8 @@ def exact(row,funds,p,cfg,sig,key,k,size=None):
         second=[x[t,v,k]*p.volume[t,v,k] for t in range(i-40,i)
                 if np.isfinite(x[t,v,k]+p.close[t,v,-1])]
         cap=min(cap,Fraction(str(median(second[-20:])))) if len(second)>=20 else 0
+    if hasattr(p,'verify_ceiling'):
+        cap=p.verify_ceiling(key,i,j,cfg,cap)
     money=min(Fraction(max(0,funds-2)*20,2001),cap*cfg.participation/100 if cap else 0)
     weight=sig[key+'weight'][d,j] if size is None else size
     money=money*Fraction(str(weight))*cfg.fraction/100

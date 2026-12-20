@@ -42,6 +42,8 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
     avail=turn[i,j]
     if hasattr(p,'peer'):
         avail=np.minimum(avail,turn[i,p.peer[key,i,j]])
+    if hasattr(p,'ceiling'):
+        avail=p.ceiling(p,key,i,j,cfg,avail)
     budget=allowance(wallet,avail,cfg,size)
     row['limit']=cents(budget)
     if not lot or not budget:

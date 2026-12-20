@@ -59,3 +59,15 @@ def test_censor_current_year_and_avoid_double_counting_overload():
     h['day'][3]=2
     p.large[2,0]=True
     assert not choose(p,'B',5,0,h)
+
+
+def test_twenty_sessions_and_switch():
+    from .rules215 import choose,first
+    from .test_holds import example,Scenario,order,trade
+    p,e=example()
+    e[[100,119,126],0]=True
+    assert list(first(e)[e])==[100,100,120,120]
+    h=trade(p,dict(D=order(p,e,e,e,62)),Scenario(),[('D',)])['D']
+    h['over_in']=[True,False]
+    h['over_out']=[False,True]
+    assert choose(p,'B',10,0,h)==.5 and choose(p,'B',10,0,h[:1])==1.
