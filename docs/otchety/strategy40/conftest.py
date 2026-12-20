@@ -35,6 +35,13 @@ def guarded_reader_factory():
 
 @pytest.fixture(autouse=True)
 def local_rules(request, monkeypatch):
+    if request.path.parent == HERE:
+        # A separate S6 preflight suite also supplies a top-level check.py.
+        monkeypatch.syspath_prepend(str(HERE))
+        existing = sys.modules.get('check')
+        if existing is not None and Path(existing.__file__).resolve() != HERE/'check.py':
+            monkeypatch.delitem(sys.modules, 'check')
+        return
     # Later series import helpers from the first series by their bare names.
     # Resolve the original strategy even for tests nested under seriesNN.
     folder = HERE / request.path.relative_to(HERE).parts[0]
