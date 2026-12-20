@@ -1,0 +1,26 @@
+name,failed_years,primary,goals,failed_coverage,positive,unstable,missing,stage
+REF,,measure w5,year days,,,,,CONTROL
+Q,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+T,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+RH,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+Z,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+AD,2016 2017 2018 2019 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+A,2016 2017 2018 2019 2021,sh years measure w5,sh year days,0,43,0,0,REJECT
+BZ,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+B,2016 2017 2018 2019 2020 2021,sh years measure w5,sh year days,3,48,0,0,INSUFFICIENT
+CP,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+CF,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+CU,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+C,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,0,43,0,0,REJECT
+E_Q,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_T,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_RH,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_Z,2016 2017 2018 2019 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_AD,2019,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_A,,measure dd w5,sh year dd days,0,43,0,0,REJECT
+E_BZ,,measure dd w5,sh year dd days,,,,,CONTROL
+E_B,,measure dd w5,sh year dd days,3,48,0,0,INSUFFICIENT
+E_CP,2015 2016 2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_CF,2016 2017 2018 2019 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_CU,2017 2018 2019 2021,sh years measure dd w5,sh year dd days,,,,,CONTROL
+E_C,2018 2019,sh years measure dd w5,sh year dd days,0,43,0,0,REJECT
