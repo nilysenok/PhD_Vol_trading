@@ -1,6 +1,5 @@
 """Descriptive comparisons of stored S2 fills. No new signals, selection or trades."""
 from collections import Counter
-import csv
 from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
@@ -14,7 +13,7 @@ import sys
 
 import numpy as np
 
-from audit_reversal import HERE, S2, ledger, require, signed, trace
+from audit_reversal import HERE, S2, ledger, require, signed, trace, registry
 
 
 def digest(path):
@@ -54,15 +53,19 @@ def corr(x,y):
     return (n*sum(u*v for u,v in zip(a,b))-sum(a)*sum(b))/math.sqrt(xx*yy)
 
 
-def audit(emit):
-    with (S2/'RESULTS.csv').open() as f:
-        rows = list(csv.DictReader(f))
-    require(len(rows)==40,'incomplete')
-    journal = list(map(json.loads,(S2/'journal.jsonl').read_text().splitlines()))
+def clusters(positions, daily):
+    """Collapse equal sets of opening dates, securities and sides, never equal P&L alone."""
+    groups = {}
+    for label,values in daily.items():
+        if int(values.sum())-int(np.sort(values)[-3:].sum())>0:
+            groups.setdefault(frozenset(positions[label]),[]).append(label)
+    return list(groups.values())
+
+
+def audit(emit, stop=97):
     positions, daily, focus, dates = {}, {}, {}, None
-    for i,r in enumerate(rows,58):
-        require(r['report']==f'REPORT{i}.md' and int(r['round'])==i-57,'round')
-        folder,pins = trace(r,journal)
+    for i,r,journal,source_dir in registry(stop):
+        folder,pins = trace(r,journal,source_dir)
         report = json.loads(signed(folder/'summary.json',pins['summary.json']))
         require(report['number']==i and report['decision']==r['decision'],'record')
         with np.load(BytesIO(signed(folder/'signals.npz',pins['signals.npz']))) as f:
@@ -82,6 +85,9 @@ def audit(emit):
                     require(report['spec'][tag][3]!='split','single entry')
                     focus[k] = keys(book,True)
         emit('SOURCE',round=i,source=folder.name,sha=pins['base.npz'],calendar=pins['signals.npz'])
+    require(len(daily)==3*(stop-57),'variant count')
+    groups = clusters(positions,daily)
+    emit('POSITIVE_WITHOUT_TOP3',groups=groups)
     counts = Counter()
     for i,j in combinations(positions,2):
         a,b = positions[i],positions[j]
@@ -95,7 +101,11 @@ def audit(emit):
         if size and shared>=size*.99 and rho is not None and rho>=.99:
             counts['near'] += 1
             emit('NEAR',pair=[i,j],rho=rho,union=size,shared=shared)
-    require(counts['pairs']==7140,'coverage')
+    require(counts['pairs']==math.comb(len(daily),2),'coverage')
+    for i,j in combinations([group[0] for group in groups],2):
+        emit('CALENDAR',pair=[i,j],rho=corr(daily[i],daily[j]),
+             loss_dates=int(((daily[i]<0)&(daily[j]<0)).sum()),
+             **comparison(positions[i],positions[j]))
     for i,j in combinations(focus,2):
         emit('TIMED',pair=[i,j],rho=corr(daily[i],daily[j]),**comparison(focus[i],focus[j]))
     common = set.intersection(*(set(x) for x in focus.values()))
@@ -108,8 +118,9 @@ def audit(emit):
     emit('PASS',counts=dict(counts))
 
 
-def run(target):
-    require(re.fullmatch(r'overlap_[0-9]{2}\.jsonl',target),'path')
+def run(target,stop=97):
+    stem = 'overlap' if stop==97 else 'overlap'+str(stop)
+    require(97<=stop<=137 and re.fullmatch(stem+r'_[0-9]{2}\.jsonl',target),'path')
     with (HERE/target).open('x') as out:
         def emit(event,**fields):
             t = datetime.now(timezone.utc).isoformat()
@@ -117,13 +128,14 @@ def run(target):
                   file=out,flush=True)
             os.fsync(out.fileno())
         emit('START',code=digest(Path(__file__)),base=digest(HERE/'audit_reversal.py'),
-             results=digest(S2/'RESULTS.csv'),cutoff='2021-12-30')
+             results=digest(S2/'RESULTS.csv'),last=stop,cutoff='2021-12-30')
         try:
-            audit(emit)
+            audit(emit,stop)
         except BaseException as e:
             emit('ERROR',error=str(e)[:250])
             raise
 
 
 if __name__=='__main__':
-    run(sys.argv[1])
+    require(len(sys.argv) in (2,3),'output [last round]')
+    run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)==3 else 97)

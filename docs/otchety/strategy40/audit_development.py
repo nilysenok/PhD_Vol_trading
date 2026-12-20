@@ -30,7 +30,7 @@ def series(folder, count, seen):
 
 def observations(name,count,number=1,seen=None):
     base_dir = ROOT/name
-    require(number==1 or (name=='S2' and number==2),'unknown series')
+    require(name in ('S2','S3') and number in (1,2),'unknown series')
     if number==2:
         history = (base_dir/'REVIEW.md').read_text()
         require(sha(base_dir/'RESULTS.csv') in history and 'ANALYSIS.md' in history
@@ -51,7 +51,7 @@ def observations(name,count,number=1,seen=None):
             base = result['scenarios']['base']
         else:
             _, candidates, _, _, _ = saved(i)
-            pin = sha(ROOT/name/f'out{i}.json')
+            pin = sha(base_dir/f'out{i}.json')
         for tag in 'ABC':
             if name=='S2':
                 data = base['arms'][tag]
@@ -85,9 +85,10 @@ def summary(rows):
                 advance_rounds=len({r['id'][:-1] for r in rows if r['status']=='ADVANCE'}))
 
 
-def run(s2,s3,target,next_s2=0):
+def run(s2,s3,target,next_s2=0,next_s3=0):
     require(re.fullmatch(r'development_[0-9]{2}\.jsonl',target),'new log needed')
     require(0<=next_s2<=40 and (not next_s2 or s2==40),'prior S2 scope')
+    require(0<=next_s3<=40 and (not next_s3 or s3==40),'prior S3 scope')
     with (ROOT/target).open('x') as out:
         def log(event,**data):
             when = datetime.now(timezone.utc).isoformat()
@@ -95,10 +96,10 @@ def run(s2,s3,target,next_s2=0):
                   file=out,flush=True)
             os.fsync(out.fileno())
         pins = {k:sha(ROOT/k) for k in ('audit_development.py','audit_reversal.py','audit_trend.py','check.py')}
-        log('START',code=pins,rounds=[s2,s3],next_s2=next_s2,cutoff='2021-12-30')
+        log('START',code=pins,rounds=[s2,s3],next_s2=next_s2,next_s3=next_s3,cutoff='2021-12-30')
         try:
             seen = set()
-            for name,count,number in [('S2',s2,1),('S3',s3,1),('S2',next_s2,2)]:
+            for name,count,number in [('S2',s2,1),('S3',s3,1),('S2',next_s2,2),('S3',next_s3,2)]:
                 if number==2 and not count:
                     continue
                 rows = list(observations(name,count,number,seen))
@@ -113,5 +114,5 @@ def run(s2,s3,target,next_s2=0):
 
 
 if __name__=='__main__':
-    require(len(sys.argv) in (4,5),'S2 S3 development_NN.jsonl [S2_series02]')
-    run(int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],int(sys.argv[4]) if len(sys.argv)==5 else 0)
+    require(len(sys.argv) in (4,5,6),'S2 S3 development_NN.jsonl [S2_series02 [S3_series02]]')
+    run(int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],*map(int,sys.argv[4:]))

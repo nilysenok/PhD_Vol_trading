@@ -5,6 +5,19 @@ import pytest
 from audit_trend import deflate, portfolio, similarity
 
 
+def test_series_boundary():
+    from audit_trend import source_folder, S3
+    from audit_development import run
+    assert source_folder(70)==source_folder(109)==S3
+    assert source_folder(110)==source_folder(149)==S3/'series02'
+    for outside in (69,150):
+        with pytest.raises(ValueError):
+            source_folder(outside)
+    for s2,s3 in [(39,40),(40,39)]:
+        with pytest.raises(ValueError,match='scope'):
+            run(s2,s3,'development_99.jsonl',1,1)
+
+
 def test_carry_and_excess():
     dates = pd.to_datetime(['2021-12-24','2021-12-27','2021-12-28'])
     sr, ex = portfolio(np.array([.01, .02, -.04]), np.array([.5, 1., 0.]),

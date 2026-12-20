@@ -1,7 +1,14 @@
 import numpy as np
 import pytest
 
-from audit_overlap import keys, comparison, corr
+from audit_overlap import keys, comparison, corr, clusters
+
+
+def test_common_entry_groups_are_descriptive():
+    pnl = dict(a=np.array([5,-3,7,10,4]),b=np.array([5,2,7,10,4]),
+               c=np.array([9,-4,8,7,4]),d=np.array([5,2,7,10,4]))
+    pos = dict(a={(1,0,1):23},b={(1,0,1):28},c={(1,0,1):24},d={(1,0,-1):28})
+    assert clusters(pos,pnl)==[['a','b'],['d']]
 
 
 def test_overlap_location_timing_and_direction():

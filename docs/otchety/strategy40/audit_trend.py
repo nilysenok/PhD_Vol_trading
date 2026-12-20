@@ -141,7 +141,14 @@ def similarity(key, universe):
     return scores
 
 
+def source_folder(n):
+    need(70 <= n <= 149, 'round outside first two S3 plans')
+    return S3 if n<=109 else S3/'series02'
+
+
 def saved(n):
+    evidence = source_folder(n)
+    original = 'INPUT70.json' if evidence==S3 else '../INPUT70.json'
     base = RUN/'evidence70' if n == 70 else RUN/'S3'/str(n)
     attempts, repeats = [], 0
     for folder in sorted(base.iterdir()):
@@ -149,11 +156,11 @@ def saved(n):
             continue
         rows = (folder/'journal.jsonl').read_bytes()
         log = list(map(json.loads, rows.splitlines()))
-        need(log[0]['event'] == 'START' and log[0]['files']['INPUT70.json'] == FIRST, 'START')
+        need(log[0]['event'] == 'START' and log[0]['files'][original] == FIRST, 'START')
         stage = log[-1]['event']
         need(stage in ('STOP','COMPLETE'), 'unfinished attempt')
         name = f'attempt{folder.name}' if n == 70 else ('log' if stage == 'COMPLETE' else 'stop')+str(n)
-        need((S3/(name+'.jsonl')).read_bytes() == rows, name)
+        need((evidence/(name+'.jsonl')).read_bytes() == rows, name)
         if stage == 'STOP':
             repeats += sum(r.get('name') in ('A','B','C') for r in log if r['event']=='PAIR_AGREES')
         else:
@@ -161,7 +168,7 @@ def saved(n):
     (folder, log), = attempts
     pin = log[-1]['result']
     raw = signed(folder/'result.json', pin)
-    need(raw == signed(S3/f'out{n}.json', pin), n)
+    need(raw == signed(evidence/f'out{n}.json', pin), n)
     files = {r['name']: r['output'] for r in log if r['event']=='PAIR_AGREES'}
     return folder, json.loads(raw)['candidates'], files, repeats, log[1]
 
@@ -226,7 +233,12 @@ def audit(stop, emit):
 
 
 def run(stop, name):
-    need(70 <= stop <= 109 and re.fullmatch('trend[0-9]{2,3}_[0-9]{2}.jsonl', name), 'scope')
+    source_folder(stop)
+    need(re.fullmatch(rf'trend{stop}_[0-9]{{2}}\.jsonl', name), 'scope')
+    if stop>=110:
+        from check import review, plan
+        review(S3)
+        plan(source_folder(stop))
     with (HERE/name).open('x') as out:
         def emit(event, **details):
             row = dict(event=event, utc=datetime.now(timezone.utc).isoformat(), **details)
