@@ -87,6 +87,7 @@ def solve(prior,prices,closing):
     return dict(**out,**seen,**{name:True for name in answers},state="READY",
                 trace=";".join(f"{w.numerator}/{w.denominator}" for w in averages),
                 moved_k=moved_k,moved_r=moved_r,
+                below_r="r" in seen and bars[seen["r"]][3]<P,
                 same_g="u" in seen and seen["u"]==seen["g"],end_r=seen.get("r")==8,
                 A_cell=gate+(1 if close<=(L+U)/2 else 2),
                 B_cell=(1 if H<L else 3)+int((close-H)/(H-F)>Fraction(1,2)),

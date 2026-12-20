@@ -56,7 +56,7 @@ def solve(prior,prices,closing):
         hit=hit,g=g,past=past,first_w=first(lambda i:above[i],0,g-1) if g>=0 else -1,
         u=u,k=k,r=r,under=first(lambda i:c[i]<p,u+1) if u>=0 else -1,
         moved_k=k>=0 and old[k],moved_r=r>=0 and not old[r],
-        same_g=u>=0 and u==g,end_r=r==8,
+        below_r=r>=0 and c[r]<p,same_g=u>=0 and u==g,end_r=r==8,
         A_cell=1+2*((o[0]>=lo)+(o[0]>hi))+(2*c[8]>lo+hi),
         B_cell=1+2*(H>=lo)+(2*(c[8]-H)>H-F),
         C_cell=1+2*(2*(p-o[0])>hi-lo)+(2*(c[8]-p)>hi-lo),

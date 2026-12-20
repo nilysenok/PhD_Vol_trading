@@ -6,7 +6,7 @@ IDS=tuple("S6-06:"+p for p in ARM)
 QUOTES="open high low close volume".split()
 LEVELS="L U P O F H C0 C1 C2 C8 old pre".split()
 EVENTS_AT="accepted back jumped touch break_high j hit g past first_w u k r under".split()
-FLAGS="moved_k moved_r same_g end_r".split()
+FLAGS="moved_k moved_r below_r same_g end_r".split()
 CONTEXT="ticker den source_id at bar prior own last prebar previous_count previous_slots cause gaps zeros state".split()
 FIELDS=(CONTEXT+LEVELS+EVENTS_AT+[k+"_minute" for k in EVENTS_AT]+FLAGS+
         ["A_cell","B_cell","C_cell","trace"]+BRANCHES)
