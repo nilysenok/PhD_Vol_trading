@@ -1,0 +1,11 @@
+{
+  "N": 20672,
+  "audit": "9fd4f6e61e2a3fe49ea4e7ddbeea5899cb11e92be33ca1a8e7b6df8f6d8dee62",
+  "calls": 0,
+  "count": "0a5982aada72482d7b3756f9463c37a569ce55ee015c076cf03711bc6c5f8d0d",
+  "decision": "GO",
+  "grant": "417041ee3080d88f54b6ea4f66b985aae5f1754f86367213500957154021f813",
+  "mode": "R",
+  "round": "S502",
+  "trial": "01"
+}
