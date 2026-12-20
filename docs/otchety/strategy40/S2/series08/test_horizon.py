@@ -66,3 +66,26 @@ def test_missed_sale_quotes_do_not_change_requested_hours(delay):
     for k in 'ABC':
         assert a[k][0]['sell']==224 and b[k][0]['q']==a[k][0]['q']
         assert a[k][0]['release']==8 and not a[k][0]['future_net'][4:].any()
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_additional_evening_only_after_initial_admission(delay):
+    from .rules340 import choose
+    p,n,run=synthetic(choose,delay)
+    b=run()
+    n[124,0]=True
+    a=run()
+    assert a['C'][0]['sell']==278 and a['B'][0]['sell']==a['U'][0]['sell']==440
+    assert a['A'][0]['q']==b['A'][0]['q'] and a['A'][0]['nday']==-1
+    p.close[125,0,1]=np.nan
+    w=run()
+    assert w['C'][0]['sell']==w['B'][0]['sell']==440 and w['A'][0]['sell']==278
+    p.close[125,0,1]=99.
+    assert run()['B'][0]['sell']==278
+    n[124,0]=False
+    n[127,0]=True
+    c=run()
+    assert all(c[k][0]['sell']==440 for k in 'ABCU')
+    n[121,0]=True
+    d=run()
+    assert all(d[k][0]['sell']==224 for k in 'ABCU')

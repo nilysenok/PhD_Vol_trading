@@ -13,12 +13,16 @@ def earliest_net(book,split):
     return result
 
 
-def verify(p,sig,decision):
-    entry=verify332(p,sig)
+def verify(p,sig,decision,conditional=False):
+    if conditional:
+        from .verify_conditional import schedule
+        entry=schedule(p,sig)
+    else:
+        entry=verify332(p,sig)
     old=p.prove_pairs
     dates=reserve(p,up(p)[2],5)
     def expected(k,i,j,o,q,cost,cfg,limit):
-        if k=='U':
+        if k=='U' and not conditional:
             return 440
         if k in 'TX':
             return 224
@@ -68,5 +72,41 @@ def verify339(p,sig):
             x,y=b['U'],b['C']
             m=(x['nday']!=-1)==val
             compare(p,x[m],y[m],v['U'][name])
+    p.prove_pairs=prove
+    return entry
+
+
+def verify340(p,sig):
+    from audit import amount,integer
+    dates=reserve(p,up(p)[2],5)
+    def alarm(i,j):
+        return next((h for h in range(4,8) if dates[i+h,j]),None)
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if lag is not None:
+            return 224
+        h=alarm(i,j)
+        if h is None or k=='U':
+            return 440
+        t=i+h
+        f=p.close[t+1,j,1]
+        chosen='B' if f<p.close[t,j,45] else 'C' if np.isfinite(f) else ''
+        return (h+1)*54+8 if k=='A' or k==chosen else 440
+    entry=verify(p,sig,decision,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCU':
+            values=np.zeros((3,4),np.int64)
+            for x in b[k]:
+                if not x['q'] or x['nday']>=0:
+                    continue
+                i,j=p.first+int(x['day']),x['j']
+                h=alarm(i,j)
+                if h is not None:
+                    e=p.close[i+h,j,45]
+                    rest=integer(amount(e,int(x['q']),0))-x['debit']
+                    values[:,h-4]+=[1,rest,int(x['net'])-rest]
+            for label,w,scale in zip(('second','before_second','after_second'),values,(1,100,100)):
+                assert np.array_equal(v[k][label],w/scale)
     p.prove_pairs=prove
     return entry

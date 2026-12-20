@@ -9,7 +9,7 @@ def setup(p,src,h,n,choose):
     r=old.setup(p,src,h,n)
     def execute(p,k,i,j,o,q,cost,cfg,limit):
         assert p.entries[k][i,j]+cfg.delay<=44
-        if k in 'XTU':
+        if k in 'XT' or k=='U' and not getattr(choose,'conditional',False):
             return 440 if k=='U' else 224
         due=choose(p,k,i,j,later(p.n,i,j),o,q,cost,cfg)
         assert due<=limit
