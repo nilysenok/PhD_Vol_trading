@@ -193,3 +193,27 @@ def test383_shapes():
     assert eligible()=='CT'
     p.present[120,0,8]=False
     assert eligible()==''
+
+
+def test384_last_slot_delay():
+    from .rules384 import rules,GROUPS
+    p,_=example()
+    p.split=10
+    p.close[120,0,44:]=98.
+    p.open[120,0,45:]=98.
+    def run():
+        return mixed(p,rules(p),Scenario(delay=1),GROUPS)['C'][0]
+    x=run()
+    assert x['buy']==46 and x['sell']==52 and x['initial']==0
+    p.open[120,0,52]=p.close[120,0,52]=np.nan
+    p.present[120,0,52]=False
+    p.nbars=p.present.sum(2)
+    a=run()
+    assert a['early_due']==52 and a['early_miss'] and a['sell']==62
+    assert a['posted']==x['posted']
+    p.close[120,0,14:]=98.
+    p.open[120,0,15:52]=98.
+    p.open[120,0,15]=100.
+    assert run()['initial']==0 and run()['buy']==16
+    p.close[120,0,15]=100.
+    assert run()['initial']==0 and run()['buy']==16

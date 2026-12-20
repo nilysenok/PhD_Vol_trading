@@ -27,7 +27,7 @@ def partition(p,x,y):
 
 
 def validate(p,sig,events,limited=False,reference=None):
-    clocks={k:assignment(p,fn) for k,fn in events.items()}
+    clocks={k:fn if isinstance(fn,np.ndarray) else assignment(p,fn) for k,fn in events.items()}
     clocks['W']=usual(p)
     entries=prepare(p,sig,clocks,lambda p,k,i,j,b,t,cfg:b+6,reference)
     old=p.prove_pairs
@@ -115,5 +115,43 @@ def verify380(p,sig):
                     z[int(d>=p.split),int(0<=hit<x['sell'])]+=[1,x['net']]
             if k!='W':
                 assert np.array_equal(v[k]['recovered'],z/[1,100])
+    p.prove_pairs=prove
+    return entries
+
+
+def verify384(p,sig):
+    from .verify_prices import standard
+    from audit import amount,integer
+    refs={k:np.zeros(p.close.shape[:2],int) for k in 'ABCT'}
+    for t in range(45,9,-1):
+        m=standard(p,t)
+        if (45-t)%6==0:
+            refs['C'][m]=t
+        if (t-10)%3==0:
+            refs['T'][m]=t
+            if (t-10)%6==0:
+                refs['A'][m]=t
+            if t>=16:
+                refs['B'][m]=t
+    entries=validate(p,sig,refs,True)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        baseline={(a['day'],a['j']):a for a in b['T'] if a['q']}
+        for k in 'ABC':
+            sums=np.zeros((2,3),np.int64)
+            for x in b[k]:
+                y=baseline.get((x['day'],x['j']))
+                if not x['q'] or y is None or x['buy']==y['buy']:
+                    continue
+                q=min(x['q'],y['q'])
+                m=sums[int(x['day']>=p.split)]
+                for sign,t in ((1,x),(-1,y)):
+                    cost=amount(t['o'],q,cfg.bp)
+                    sale=amount(t['x'],q,-cfg.bp)
+                    m+=sign*np.array([-integer(cost)-integer(cost/2000),
+                                       integer(sale)-integer(sale/2000),t['net']])
+            sums[:,2]-=sums[:,:2].sum(1)
+            assert np.array_equal(sums/100,v[k]['timing'])
     p.prove_pairs=prove
     return entries

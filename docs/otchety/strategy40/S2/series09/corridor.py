@@ -53,7 +53,7 @@ def preparation(p,k,a,cfg,earlier):
     p.current=a
 
 
-def install(p,events,decide):
+def install(p,events,decide,slots=TIMES):
     p.extra_fields=FIELDS.copy()
     p.market_only,p.submit,p.prepare=True,submit,preparation
     p.entries,p.band={},{}
@@ -62,7 +62,7 @@ def install(p,events,decide):
         use=block(p,times>0,1)
         p.entries[k]=np.where(use,times,2)
         low,mid,high,c=[np.full(use.shape,np.nan) for _ in range(4)]
-        for h in TIMES:
+        for h in slots:
             pick=use&(times==h)
             a=p.close[:,:,h-9:h-3][pick]
             low[pick],mid[pick],high[pick]=a.min(1),np.median(a,1),a.max(1)

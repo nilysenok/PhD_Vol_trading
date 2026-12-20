@@ -248,3 +248,8 @@ def verify383(p,sig):
                      C=(down>0)&(mid>0)&(end>mid))
         return standard(p,t)&options[key]
     return validate(p,sig,dict({k:lambda p,h,k=k:shape(p,h,k) for k in 'ABC'},T=standard))
+
+
+def verify384(p,sig):
+    from .verify_select import verify384
+    return verify384(p,sig)
