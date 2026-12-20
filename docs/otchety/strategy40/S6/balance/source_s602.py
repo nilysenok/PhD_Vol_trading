@@ -114,7 +114,9 @@ class Callbacks(Original):
             events = tables["events"] = route(tables,p)
             positions,evidence = execute(self.role,self.cache.contexts,events)
             tables.update(evidence)
-            tables.update(lib.assemble(m,positions))
+            # Independent reducer also supplies generic event stubs. Preserve the actual decisions.
+            tables = {**lib.assemble(m,positions),**tables}
+            require(list(tables["events"])==EVENTS,"event schema")
             tables["source_calendar"] = pd.DataFrame(dict(date=m["dni"]))
             view = dict(tables=tables,market=m,metadata=dict(policy_id="S6-02:"+p,offset=0,
                 policy_years=list(YEARS),input_arrays=lib.input_proof(m),input_bar_inventory=lib.input_inventory(m),
