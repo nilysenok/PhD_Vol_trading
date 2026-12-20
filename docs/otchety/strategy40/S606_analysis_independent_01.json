@@ -1,0 +1,8 @@
+{
+  "calls": 0,
+  "decision": "GO",
+  "method": "S6-06:v1:R:MARKET_A_COUNTER_B2",
+  "out": "data/run/strategy40/S6/S606_analysis_independent_01",
+  "plan_sha256": "dfb65e1a4491fcf8014e6a431ce012059590999b44a1b9eac8cded5723db1935",
+  "role": "independent"
+}
