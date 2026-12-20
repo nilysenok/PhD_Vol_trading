@@ -478,3 +478,8 @@ def verify410(p,sig):
 def verify411(p,sig):
     from .verify_capacity import verify411
     return verify411(p,sig)
+
+
+def verify412(p,sig):
+    from .verify_free import verify412
+    return verify412(p,sig)
