@@ -47,3 +47,23 @@ def test415_missing_history():
     p.present[120,0,1]=False
     values=streams(p)[0][7][1]
     assert all(np.isnan(x[120,0]) for x in values)
+
+
+def test416_choice():
+    from .rules416 import priority,exit_time
+    p,m=example()
+    t=np.zeros(m.shape,int)
+    t[120,:2]=10
+    x=t>0
+    h=t.copy()
+    h[120,1]=13
+    ix=priority(p,m,t,x,h,m,t)
+    assert list(ix['B'][120,:2])==[4,5] and list(ix['A'][120,:2])==[1,5]
+    p.origin,p.entries,p.basis=ix,dict(B=t),np.full(t.shape,100.)
+    p.close[120:124,1]=99.
+    p.close[120,1,10]=100.
+    assert exit_time(p,'B',120,1,98,1,1,Scenario(),224)==62
+    assert exit_time(p,'B',120,1,98,1,1,Scenario(delay=1),224)==224
+    assert exit_time(p,'C',120,0,98,1,1,Scenario(),224)==62
+    p.close[121,0,1]=98.
+    assert exit_time(p,'C',120,0,98,1,1,Scenario(),224)==224

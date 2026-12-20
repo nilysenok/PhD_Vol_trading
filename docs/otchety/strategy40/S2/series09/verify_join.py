@@ -163,3 +163,46 @@ def verify415(p,sig):
     p.snapshot=snapshot
     p.prove_pairs=lambda b,v,cfg:compare(p,b,v,cfg,sig,dict(A='TWV',B='UWT',C='VWU'))
     return entry
+
+
+def verify416(p,sig):
+    from series07.verify_wait import base
+    src,late=streams(p)
+    x,clock,values=base(p)
+    m,strong,first=independent_m(p)
+    src[1],src[4]=first,(clock,values)
+    h=src[5][0]
+    a=np.where(reserve(p,m|(h>0),4),np.where(m,1,5),0)
+    b=np.zeros_like(a)
+    for i,j in zip(*np.where(reserve(p,x|(h>0),4))):
+        b[i,j]=5 if h[i,j]>0 and (not x[i,j] or h[i,j]<clock[i,j]) else 4
+    c=6*reserve(p,late,4)
+    ix=dict(A=a,T=a,B=b,U=b,C=c,V=c,M=m.astype(int),X=4*x,W=7*reserve(p,src[7][0]>0,4))
+    due={k:np.full(m.shape,224) for k in ix}
+    due['M']=np.where(m&~strong,62,224)
+    due['A']=np.where((a==1)&strong,224,62)
+    for k in 'TW':
+        due[k].fill(62)
+    entries=audit_entries(p,sig,src,ix,due)
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        if k=='C':
+            g,f=p.close[i+1,j,:2]
+            return 224 if np.isfinite(g+f) and g>f else 62
+        if k=='B' and b[i,j]==5:
+            start=h[i,j]+cfg.delay
+            mid=sig['Breference'][i-p.first,j]
+            return next((62+(v//54)*54 for v in range(start,216)
+                         if mid<=p.close[i+v//54,j,v%54]),224)
+        return limit
+    p.expected=expected
+    def prove(b,v,cfg):
+        compare(p,b,v,cfg,sig,dict(A='TWM',B='UWX',C='VW'))
+        for k,r in zip('ABC','TUV'):
+            count=[0,0]
+            for a,x in zip(b[k],b[r]):
+                assert (a['day'],a['j'],a['buy'])==(x['day'],x['j'],x['buy'])
+                if a['q'] and x['q'] and a['sell']!=x['sell']:
+                    count[int(a['day']>=p.split)]+=1
+            assert count==v[k]['direct']
+    p.prove_pairs=prove
+    return entries

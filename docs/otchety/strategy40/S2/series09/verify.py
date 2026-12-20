@@ -33,6 +33,9 @@ def audit(p,name,n,output,folder,subset=None):
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     from . import verify_prices
     methods=vars(verify_prices)
+    if n>=416:
+        from . import verify_join
+        methods=vars(verify_join)
     p.archive=loc
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
