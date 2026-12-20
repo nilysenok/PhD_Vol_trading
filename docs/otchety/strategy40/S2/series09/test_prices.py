@@ -64,3 +64,27 @@ def test378_hit_and_transfer(delay):
     p.open[120,0,10+delay]=100.
     z=run()['C'][0]
     assert z['status']=='guard' and z['hit']==-1 and not z['early_due']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test379_first_ineligible_and_future_order(delay):
+    from .rules379 import rules,GROUPS
+    from .verify_select import eligibility
+    p=shock()
+    p.close[120,0,1]=101.
+    p.close[120,0,18]=96.
+    p.open[120,0,19:21]=96.
+    cfg=Scenario(delay=delay)
+    r=rules(p)
+    for k in 'ABCT':
+        h=assignment(p,lambda p,t:eligibility(p,t,k))
+        assert p.entries[k][120,0]==h[120,0] or not h[120,0]
+    b=mixed(p,r,cfg,GROUPS)
+    assert b['T'][0]['buy']==10+delay and b['A'][0]['buy']==19+delay
+    assert b['A'][0]['initial']==10
+    p.open[120,0,19:21]=101.
+    new=mixed(p,rules(p),cfg,GROUPS)
+    assert new['A'][0]['status']=='guard'
+    assert b['T'][0]['net']==new['T'][0]['net']
+    p.close[120,0,9]=99.
+    assert not eligibility(p,10,'T')[120,0]

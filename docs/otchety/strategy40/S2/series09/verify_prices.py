@@ -152,3 +152,8 @@ def verify378(p,sig):
                 assert np.array_equal(v[k]['path'],movement(p,b[k],cfg))
     p.prove_pairs=prove
     return entries
+
+
+def verify379(p,sig):
+    from .verify_select import verify379
+    return verify379(p,sig)
