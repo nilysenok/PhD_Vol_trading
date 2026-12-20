@@ -77,3 +77,25 @@ def test_lag_price_tie_and_exact_fifth_excludes_current_issuer():
     row=dict(day=0,j=1)
     prepare(p,'C',row,None,None)
     assert not row['effective']
+
+
+def test_status_adapter_recovers_counts_and_cents_with_missing_status():
+    from .verify import order_totals
+    from .verify_wait import protect
+    from types import SimpleNamespace
+    from book import Scenario
+    import pytest
+    cfg=Scenario()
+    p=SimpleNamespace(first=0)
+    mask=np.array([[True]])
+    protect(p,{},(mask,mask,[]),'',None,{})
+    b=np.zeros(2,dtype=FIELDS+[('guard','f8'),('posted','i8')])
+    b['status']=['guard','carry']
+    b['debit'][1]=1234563
+    a=dict(status=dict(guard=1,carry=1),orders=2,fill_requested=1234563/(cfg.reserve*2))
+    t=order_totals({},a,cfg)
+    assert t==dict(refused=1,no_open=0,unposted=0,debit=12345.63)
+    p.proof('A',b,t)
+    a['status']['guard']=2
+    with pytest.raises(AssertionError):
+        p.proof('A',b,order_totals({},a,cfg))

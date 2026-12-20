@@ -13,6 +13,13 @@ from series04.verify import replay,settled,reserve
 from series05.verify import stress,split_replay
 
 
+def order_totals(v,a,cfg):
+    status=a['status']
+    debit=round(a['fill_requested']*max(1,a['orders']*cfg.reserve))
+    return dict(v,refused=status.get('guard',0),no_open=status.get('no_open',0),
+                unposted=status.get('filter',0),debit=debit/100)
+
+
 def audit(p,name,n,output,folder):
     records=[x for x in map(json.loads,(folder/'journal.jsonl').read_text().splitlines()) if x['id']==name]
     assert [x['state'] for x in records]==['START','COMPLETE']
@@ -84,7 +91,7 @@ def audit(p,name,n,output,folder):
             errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
             v=report['extra'][k]
             if hasattr(p,'proof'):
-                p.proof(k,b,v)
+                p.proof(k,b,order_totals(v,report['arms'][k],cfg) if n>=330 else v)
             assert abs(cost-v['interest'])<1.e-6 and claims==round(100*v['claims'])
             assert np.allclose(v['market'],[np.nansum(x)/100 for x in np.split(r,[p.split])],atol=1.e-6,rtol=0)
             totals[sc][k]=[len(b),active.sum(),net.sum()]
