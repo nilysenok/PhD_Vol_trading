@@ -46,7 +46,7 @@ def detail(p,b,arr,cfg):
     m=a['q']>0
     assert np.array_equal(a[m],d[m])
     extra['A'].update(comparison=normalized(scale(p,a),scale(p,d)),omitted=d['net'][~m].sum()/100)
-    extra['C'].update(compare(p,b['C'],d,p.split))
+    extra['C'].update(compare(p,b['C'],d))
     return extra
 
 
