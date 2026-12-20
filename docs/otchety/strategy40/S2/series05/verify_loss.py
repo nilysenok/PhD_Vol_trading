@@ -78,3 +78,24 @@ def verify232(p,sig):
             c[:,j]=(gain[:,j]>0)&(2*r[:,j]+gain[:,j]<0)
     a=event&(m.diff().values[:,None]>0)
     return subset(p,sig,raw,(a,b,c))
+
+
+def verify233(p,sig):
+    from series02.verify import old_median
+    m=pd.Series(p.market[:,45,3]).shift().values[:,None]
+    y=pd.DataFrame(p.close[:,:,45]).shift().values
+    source=impulses(p)
+    x=next(source)[0]
+    v,s,_=next(source)
+    raw=(x<0)&(v<0)&(s>0)&(v<old_median(v)-s)
+    a,b,c=[np.zeros_like(raw) for _ in range(3)]
+    for i,j in zip(*np.where(raw)):
+        hourly=[np.log(p.close[i,j,h]/y[i,j])-np.log(p.market[i,h,3]/m[i,0]) for h in range(6,43,6)]
+        if not np.isfinite(hourly).all():
+            raw[i,j]=False
+            continue
+        low=min(hourly)
+        a[i,j]=hourly.index(low) in (2,3,4) and low<v[i,j]
+        b[i,j]=max(hourly)<0
+        c[i,j]=min(hourly[:2])>0
+    return subset(p,sig,raw,(a,b,c))

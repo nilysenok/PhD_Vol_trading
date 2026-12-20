@@ -174,3 +174,11 @@ def test_strict_worst_peer_and_missing_peer():
     ok,w=rivals(x)
     assert w[0].sum()==1 and w[0,g[0]] and not w[1:].any()
     assert ok[0,g].all() and not ok[2,g].any()
+
+
+def test_first_midday_low_and_initial_gain():
+    from .rules233 import paths
+    x=np.array([[[-4,-1,-4,-1,-1,-1,-1,-2],[2,1,-1,-4,-1,-1,-1,-2],[1,1,1,-2,1,1,1,-2]]])
+    a,b,c=paths(x)
+    assert a.tolist()==[[False,True,False]] and b.tolist()==[[True,False,False]]
+    assert c.tolist()==[[False,True,True]]
