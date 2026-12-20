@@ -127,3 +127,10 @@ def test_expiry_before_retouch():
     r=rules91.rules(p)
     assert [route(p,120,0,3,r[k],1)[3] for k in 'ABCD']==['phase','depleted','follows','limit2']
     assert route(p,120,0,4,r['A'],1)[3]=='phase'
+
+
+def test_group_transfer():
+    from rules92 import select
+    z=np.array([-3,-2,-1,-1.7])
+    assert select(z,z<0,lambda j:z>=-2)==(0,1)
+    assert select(z,z<0,lambda j:z>-1.7)==(0,None)

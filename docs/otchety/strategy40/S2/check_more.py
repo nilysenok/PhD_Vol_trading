@@ -242,3 +242,47 @@ def verify91(p,sig):
         for name in ('signal','accept'):
             assert np.array_equal(e,sig[k+name])
         assert np.allclose(p.close[p.first:,:,2][e]*.999,sig[k+'anchor'][e])
+
+
+def verify92(p,sig):
+    x,s,e=own(p,1,2)
+    sector={NAMES.index(t):g for g in ['VTBR SBER','LKOH TATN NVTK','RTKM MTSS','HYDR IRAO OGKB']
+            for t in g.split()}
+    six={NAMES.index(t) for t in 'VTBR SBER MOEX LKOH NVTK TATN'.split()}
+    history=[]
+    for i in range(len(x)):
+        src={}
+        dst={}
+        if np.isfinite(x[i]).all():
+            mid=median(x[i])
+            width=median(abs(x[i]-mid))*1.4826
+            past=[w for d,w in history[-60:] if i-d<=120]
+            history.append((i,width))
+            if i>=p.first and (s[i]>0).all() and e[i].any():
+                l=[histturn(p,i,j,3) for j in range(len(NAMES))]
+                if all(l):
+                    ids=list(range(len(NAMES)))
+                    z=x[i]/s[i]
+                    large=sorted(ids,key=lambda j:-l[j])[:8]
+                    busy=[j for j in ids if p.volume[i,j,2]*p.low[i,j,2]>=(histturn(p,i,j,2) or np.inf)]
+                    sectors=[j for j in sector if len(past)==60 and width<=median(past) and x[i,j]<mid]
+                    for j in sorted(ids,key=lambda h:z[h]):
+                        if z[j]<-2:
+                            if j in six:
+                                src.setdefault('X',j)
+                            if j in large and j in busy:
+                                src.setdefault('Y',j)
+                            if j in sectors:
+                                src.setdefault('Z',j)
+                        elif z[j]<-1:
+                            if j not in six and 'X' in src:
+                                dst.setdefault('A',j)
+                            if j not in large and j in busy and 'Y' in src:
+                                dst.setdefault('B',j)
+                            if j in sectors and 'Z' in src and sector[j]!=sector[src['Z']]:
+                                dst.setdefault('C',j)
+        if i>=p.first:
+            for a,b in zip('ABC','XYZ'):
+                for k,selected in ((a,dst),(b,src)):
+                    assert list(np.flatnonzero(sig[k+'accept'][i-p.first]))==([selected[k]] if k in selected else [])
+                    assert set(np.flatnonzero(sig[k+'signal'][i-p.first]))==({src.get(b),dst.get(a)}-{None})

@@ -154,6 +154,8 @@ def judge(out, pairs, number):
         t = tests[left]
         t['powered'] = (all(main['arms'][a]['coverage']['ok'] for a in (left, right) if not (number==66 and a=='Z'))
                         and min(t['different']) >= 10)
+        if number==92:
+            t['powered'] &= min(main['transfer'][left]['dates'])>=20
         if number==89:
             t['powered'] &= all(b['n']>=20 for b in main['balance'][left])
         if number==88 and left in 'BC':
@@ -187,6 +189,9 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==92:
+            t['checks']['group']=main['transfer'][left]['minimum']>0
+            t['checks']['equal']=min(t['equal'])>0
         if number==89:
             t['checks']['balance']=all(abs(b['bias'])<=.25 for b in main['balance'][left])
             t['checks']['equal']=min(t['equal'])>0
