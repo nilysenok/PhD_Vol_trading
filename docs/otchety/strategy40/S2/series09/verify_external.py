@@ -70,3 +70,45 @@ def verify401(p,sig):
                     both[int(a['day']>=p.split)]+=1
             assert np.array_equal(both,v[k]['observed'])
     return joined(p,entry,'X',4,extra)
+
+
+def verify402(p,sig):
+    from series03.verify_orders import recovery,check
+    from .verify_select import with_timing
+    z,s,u,_=recovery(p)
+    check(p,sig,'H',z,s,u)
+    assert np.all(sig['Hanchor']==62) and np.all(sig['Hweight']==1)
+    raw=pd.DataFrame(np.log(p.close[:,:,45]/p.market[:,45,3,None]))
+    fall=(s>0)&(z<-2.5*s)
+    diff=raw.diff().values
+    clocks={k:np.zeros_like(u,int) for k in 'ABCT'}
+    for t in range(43,9,-3):
+        for i,j in zip(*np.where(standard(p,t))):
+            if i<p.first:
+                continue
+            clocks['T'][i,j]=t
+            if u[i-1,j]:
+                clocks['A'][i,j]=t
+            if fall[i-2:i,j].all() and diff[i-1,j]<=0:
+                clocks['B'][i,j]=t
+            if u[i-1,j] or not (s[i-2:i,j]>0).all() or not np.isfinite(diff[i-2:i,j]).all():
+                continue
+            earlier=p.close[i,j,t-9:t-3]/p.market[i,t-9:t-3,3]
+            start=p.open[i,j,t-3]/p.market[i,t-3,0]
+            current=p.close[i,j,t-1]/p.market[i,t-1,3]
+            if np.isfinite(earlier).all() and current<min(earlier)<=start<=max(earlier):
+                clocks['C'][i,j]=t
+    entry=with_timing(p,validate(p,sig,clocks),'T','ABC')
+    entry['H']=np.where(u,46,2)[p.first:]
+    assert np.array_equal(sig['Hentry'],entry['H'])
+    def extra(b,v,cfg):
+        for k in 'ABCT':
+            flow_check(p,b[k],b['H'],v[k]['H'],cfg)
+            lookup={(r['day'],r['j']):r['net'] for r in b[k] if r['q']}
+            out=np.zeros((2,3),np.int64)
+            for x in b['H']:
+                a=int(x['day'])+1
+                if x['q'] and (a,x['j']) in lookup:
+                    out[int(a>=p.split)]+=[1,lookup[a,x['j']],x['net']]
+            assert np.array_equal(out/[1,100,100],v[k]['yesterday'])
+    return joined(p,entry,'H',1,extra)

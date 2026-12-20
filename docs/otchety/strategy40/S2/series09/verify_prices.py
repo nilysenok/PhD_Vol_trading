@@ -422,3 +422,8 @@ def verify400(p,sig):
 def verify401(p,sig):
     from .verify_external import verify401
     return verify401(p,sig)
+
+
+def verify402(p,sig):
+    from .verify_external import verify402
+    return verify402(p,sig)
