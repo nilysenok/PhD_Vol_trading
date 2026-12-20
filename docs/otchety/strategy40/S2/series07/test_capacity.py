@@ -38,3 +38,28 @@ def test_late_exit_does_not_move_the_next_signal_or_forget_skipped_slots():
         assert b['A']['day'].tolist()==[0,5] and recover(b['A'])==[1,1]
         assert b['A'][0]['sell']==106 and b['C'][0]['sell']==224
         assert b['B'][0]['sell']==(116 if morning<100 else 106)
+
+
+def test_full_term_comparison_uses_saved_order_amounts(monkeypatch):
+    from . import verify_late
+    from .verify_capacity import term_setup
+    from .rules324 import execute,detail
+    from .evening import create
+    from .at_open import mixed
+    p,x=example()
+    p.split=1
+    p.execute=execute
+    p.open[121,0,8]=101.
+    p.open[124,0,8]=103.
+    rules=create(p,dict.fromkeys('ABCUX',x),51)
+    cfg=Scenario()
+    b=mixed(p,rules,cfg,[tuple('ABCUX')])
+    v=detail(p,b,{},cfg)
+    for k in 'ABC':
+        v[k].update(equal=v[k]['profit'],paired=[1,0])
+    def bind(panel,*args):
+        panel.prove_pairs=lambda *args:None
+        return {}
+    monkeypatch.setattr(verify_late,'bind',bind)
+    term_setup(p,x,{},None)
+    p.prove_pairs(b,v,cfg)

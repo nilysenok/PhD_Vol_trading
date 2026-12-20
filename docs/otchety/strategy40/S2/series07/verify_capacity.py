@@ -100,7 +100,7 @@ def term_setup(p,signal,sig,expected,permitted=None):
             x=b[k]
             yes=x['q']>0
             assert np.array_equal(yes,b['U']['q']>0) or k in p.permitted
-            compare(p,x[yes],b['U'][yes],v[k],cfg)
+            compare(p,x[yes],b['U'][yes],v[k])
             score=np.zeros(2)
             num=[0,0]
             missing=skipped=0
