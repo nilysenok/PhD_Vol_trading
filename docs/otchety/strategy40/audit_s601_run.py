@@ -1,4 +1,4 @@
-"""Check S6-01 through S6-04 bookkeeping without decoding any financial tables."""
+"""Check S6-01 through S6-05 bookkeeping without decoding any financial tables."""
 import csv
 import json
 from pathlib import Path
@@ -13,8 +13,10 @@ ORDER = ['S6-01:'+k for k in ARMS]
 SECOND = ['S6-02:'+k for k in 'CTRL REF ALL N MA A TT BT TZ BZ RC C'.split()]
 THIRD = ['S6-03:'+k for k in 'CTRL REF ALL IN BOUNCE EARLY A UPPER B BASE EQ C'.split()]
 FOURTH = ['S6-04:'+k for k in 'CTRL REF Q LO HA HI ZB HB BOX HC A B C E_Q E_HA E_HB E_HC E_A E_B E_C'.split()]
+FIFTH = ['S6-05:'+k for k in 'CTRL REF ALL AU AD AJ AF A BU BJ BF B CM CX CY CF CG CS C'.split()]
 WAVES = {'S601':('S6-01:v2',ORDER,275), 'S602':('S6-02:v1',SECOND,307),
-         'S603':('S6-03:v1',THIRD,307), 'S604':('S6-04:v1',FOURTH,486)}
+         'S603':('S6-03:v1',THIRD,307), 'S604':('S6-04:v1',FOURTH,486),
+         'S605':('S6-05:v1',FIFTH,448)}
 
 
 def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
@@ -36,16 +38,18 @@ def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
     p = log[-2]
     inv = p['inventory']
     paths = list(root.rglob('*'))
-    demand(0<p['charged']<=(2**31 if kind=='R' else 2**28),'charge')
+    historical = (3 if wave=='S605' else 2)*2**30
+    demand(0<p['charged']<=(historical if kind=='R' else 2**28),'charge')
     demand(len(inv)==files and not any(x.is_symlink() for x in paths)
            and set(inv)=={x.relative_to(root).as_posix() for x in paths if x.is_file()},'inventory')
     if wave in ('S602','S603'):
         demand(sum(k.endswith('.parquet') for k in inv)==270,'Parquet count')
-    if wave=='S604':
-        demand(sum(k.endswith('.parquet') for k in inv)==433 and 'review/effects.parquet' in inv,
-               'S604 table coverage')
+    if wave in ('S604','S605'):
+        total,required = (433,'effects') if wave=='S604' else (397,'support')
+        demand(sum(k.endswith('.parquet') for k in inv)==total and f'review/{required}.parquet' in inv,
+               wave+' table coverage')
         demand(p['charged']>=p['observed']>=0 and
-               p['logical']==sum((root/k).stat().st_size for k in inv),'S604 accounting')
+               p['logical']==sum((root/k).stat().st_size for k in inv),wave+' accounting')
     for key,h in inv.items():
         demand(re.fullmatch('[a-f0-9]{64}',h),'file hash')
         read(root/key,h)
@@ -70,12 +74,12 @@ def verified_entries(folder, role, kind, grant, pin, seen, *, wave='S601'):
     prior = b''.join(raw.splitlines(keepends=True)[:-1])
     demand(len(prior)==ends['lifecycle_prefix_size'] and digest(prior)==ends['lifecycle_prefix_sha256'],
            'completion prefix')
-    outside = 15 if wave=='S604' else 14
+    outside = 15 if wave in ('S604','S605') else 14
     demand(len(ends['attempts'])==count and len(ends['inventory'])==files-outside and
            all(inv['selected/'+k]==v for k,v in ends['inventory'].items()),'completion')
-    if wave=='S604':
+    if wave in ('S604','S605'):
         covered = {k[9:] for k in inv if k.startswith('selected/')}
-        demand(covered==set(ends['inventory'])|{'lifecycle.jsonl','completion.json'},'S604 scope')
+        demand(covered==set(ends['inventory'])|{'lifecycle.jsonl','completion.json'},wave+' scope')
     registry = item('attempts.csv').splitlines(keepends=True)
     records = list(csv.reader(s.decode() for s in registry))
     demand(len(records)==count+1,'number of calls')
