@@ -33,6 +33,9 @@ def audit(p,name,n,output,folder):
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     from . import verify_horizon
     methods=vars(verify_horizon)
+    if n>=347:
+        from . import verify_fixed
+        methods=vars(verify_fixed)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
