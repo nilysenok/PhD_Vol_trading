@@ -1,0 +1,40 @@
+{
+  "end": "2021-12-30",
+  "module": "3ab2f7e6ac301d909494f0ec41ad780e89a18b2558d79fd4522c6944247ea148",
+  "sources": {
+    "bank": {
+      "bank.py": "a5f46c5c3e2a3da5377ff1b4270743ad605115cdad58dbce382b87751d95fa85",
+      "bank_01.jsonl": "ed63fd6d87509b229732540fedf2d48b63adb5a8f753a1d8b1bb98ecaa72cfb8",
+      "bank_01/all.xml": "39a50facfb52ac3736278864ea6b4705ffac3f808c2d28ec6b5a97ecfef671cf",
+      "bank_shape.py": "506dc5cded7fa3c33ef6ecb5c98d6b90229f3204ade2664ce77eb7bacb80ab2b",
+      "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7"
+    },
+    "cbr": {
+      "cbr_dates_1516.csv": "e445fb0c2a3ba8600ff3d62e14e97a99128ac033efd9c58a545cfbfa14bbf29a",
+      "cbr_dates_1718.csv": "0fb50139e64ab7544e59f94c3241aa6db053b00b65f1e64072edc74f256b477d",
+      "cbr_dates_1920.csv": "88bb521481b5b55963c2f71f9a9daa4858095f4cb6dcfffc4d858242fa5735cb",
+      "cbr_dates_edges.csv": "f582b6d78c0b6e0e40ed28ef4949682561a0544bb433bf33c8b5f5f69bc5071b",
+      "notices_01.jsonl": "9fb6f2de19f02a10b33e453cf5731ef3aa369fe0c8e2b37115403ecd492372a5"
+    },
+    "fomc": {
+      "fomc.csv": "52957f8d76c7ad53f87a8c0a7a89d5980f20e35c4d682cdac1dc0bf0857056ca"
+    },
+    "index": {
+      "index_notice.csv": "b940fecefbe36f313c07f39845f41983422d549edc32340e734419791bda13d9"
+    },
+    "metals": {
+      "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7",
+      "cbr_metals.py": "692f4f6ca25851ba574415cf26cc026b407bd5a25ba20ad97cb76998a2326d05",
+      "fx_01.jsonl": "5f9374bf72728f2cb2fccb175ab535c27dec6b2e2486dde34bd1c1186f9e2c86",
+      "fx_01/all.xml": "dffbf90e31ad7365c979a21f615f12bab0581312936d983af4d07cbafe890e39",
+      "metals_03.jsonl": "c86842fda9526324d49613f3214f4d875b561ac58689cb53809476a1ec5edeb0",
+      "metals_03/all.xml": "19f8bf8104e9cf2dc7a73127efef6fc32857f00ba63264b22a691b9ecfc15451"
+    },
+    "usd": {
+      "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7",
+      "fx_01.jsonl": "5f9374bf72728f2cb2fccb175ab535c27dec6b2e2486dde34bd1c1186f9e2c86",
+      "fx_01/all.xml": "dffbf90e31ad7365c979a21f615f12bab0581312936d983af4d07cbafe890e39"
+    }
+  },
+  "start": "2015-01-01"
+}
