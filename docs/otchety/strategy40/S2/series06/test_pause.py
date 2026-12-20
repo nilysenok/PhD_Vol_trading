@@ -85,3 +85,15 @@ def test_support_excludes_stock_and_requires_twelve_other_prices():
     assert support(p,'C',0,u,1)
     p.close[1,v,1]=np.nan
     assert not support(p,'C',0,u,1)
+
+
+def test_turnover_uses_complete_intervals_and_known_morning():
+    from .rules264 import resources
+    a=np.full((125,1,54),10.)
+    p=SimpleNamespace(close=a.copy(),volume=a.copy(),low=a.copy())
+    p.close[:,0,0]=11.
+    p.volume[-1,0,1]=30.
+    p.volume[-1,0,15]=np.nan
+    v,m,q=resources(p)
+    assert v[-1,0]==3 and m[-1,0]<m[-2,0]
+    assert q[-2,0] and not q[-1,0] and not q[59,0]

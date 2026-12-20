@@ -198,3 +198,21 @@ def verify263(p,sig):
         assert np.allclose(list(map(sum,values)),report['residual'],rtol=0,atol=1.e-6)
     p.proof=residual
     return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],ok)
+
+
+def verify264(p,sig):
+    from series02.verify import old_median
+    v=p.low[:,:,1]*p.volume[:,:,1]
+    v[v<=0]=np.nan
+    w=sum(p.low[:,:,t]*p.volume[:,:,t] for t in range(9,46))
+    w[w<=0]=np.nan
+    prev,high=old_median(v),old_median(w)
+    def ok(k,i,j,r):
+        if k=='A':
+            return v[r,j]>prev[r,j] and v[r,j]*prev[i,j]>v[i,j]*prev[r,j]
+        if k=='B':
+            def move(t):
+                return np.log(p.close[t,j,0])-np.log(p.close[t,j,1])
+            return move(i)*v[r,j]>move(r)*v[i,j]
+        return k=='D' or w[r-1,j]>=high[r-1,j]
+    return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],ok)
