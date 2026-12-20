@@ -93,3 +93,9 @@ def filtered(p,b,arr,cfg):
 
 def normal(k,s):
     return dict(equal=min(s['base']['extra'][k]['equal'])>0)
+
+
+def books(p,z,s,e,masks):
+    from dataclasses import replace
+    r=replace(order(p,z,s,e),exit='morning',anchor=np.zeros_like(z))
+    return {k:replace(r,accept=e&a) for k,a in zip('ABCD',list(masks)+[e])}

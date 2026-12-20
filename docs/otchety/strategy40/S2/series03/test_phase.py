@@ -71,3 +71,11 @@ def test_staggered_evenings():
     assert not r['D'].signal[121].any()
     x=execute(p,r['A'],Scenario())
     assert scaled(x,x,1)==[0.,0.]
+
+
+def test_breadth_does_not_count_target():
+    from series03.rules142 import others
+    x=np.arange(17)[None,:]<10
+    assert others(x)[0,0]==9 and others(x)[0,-1]==10
+    x[0,0]=False
+    assert others(x)[0,0]==9 and others(x)[0,-1]==9

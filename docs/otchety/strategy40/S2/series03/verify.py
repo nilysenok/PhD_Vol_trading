@@ -128,3 +128,20 @@ def verify141(p,sig):
         fifth[p.first+(-2*j)%25:-1:25,j]=True
     ok=eligible&np.isfinite(z)&(s>0)
     subset(p,sig,z,s,ok,(neg,(z>m+2*s)&(z>0),fifth&(z<=m+s)&(z>=m-s)))
+
+
+def verify142(p,sig):
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    tests=[np.zeros_like(base) for _ in 'ABC']
+    for i,j in zip(*np.where(base)):
+        a=np.delete(z[i],j)
+        ok=a[np.isfinite(a)]
+        if len(ok)<12:
+            base[i,j]=False
+            continue
+        r=np.mean(ok<0)
+        tests[0][i,j]=r>=2/3
+        tests[1][i,j]=1/3<r<2/3
+        tests[2][i,j]=r<=1/3 and np.mean(ok>0)>.5
+    subset(p,sig,z,s,base,tests)
