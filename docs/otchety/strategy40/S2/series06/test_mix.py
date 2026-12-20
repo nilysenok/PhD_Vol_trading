@@ -101,3 +101,18 @@ def test_late_signal_never_blocks_an_earlier_order_or_reuses_sale_cash():
     c=combine(p,d,t)
     assert np.flatnonzero(c[:,0]).tolist()==[120,125,127]
     assert list(c[[120,125,127],0])==[2,3,2]
+
+
+def test_mixed_pressure_ignores_earlier_orders_and_requires_one_weak_peer():
+    from .rules296 import GROUP,weight
+    p,e=example()
+    j,v=np.flatnonzero(GROUP==GROUP[0])[:2]
+    p.entries={k:np.full(e.shape,31) for k in 'AB'}
+    p.origin={'B':e.astype(int)}
+    p.origin['B'][120,[j,v]]=2
+    p.weak={31:np.zeros_like(e)}
+    p.weak[31][120,j]=True
+    assert weight(p,'B',120,j,[])==0 and weight(p,'A',120,j,[])==1
+    p.entries['B'][120,v]=28
+    p.weak[31][120,v]=True
+    assert weight(p,'B',120,j,[])==1 and weight(p,'A',120,j,[])==.5

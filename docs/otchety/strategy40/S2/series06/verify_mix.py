@@ -198,3 +198,47 @@ def verify295(p,sig):
     codes=dict(A=3*a,B=2*b,C=c,D=3*d,T=2*t)
     due={k:224-162*(x==3) for k,x in codes.items()}
     return check(p,sig,src,codes,due)
+
+
+def verify296(p,sig):
+    from series03.verify_orders import recovery
+    from .verify_later import neighbors
+    src=sources(p)
+    z,s,u,_=recovery(p)
+    d=reserve(p,u,1)
+    src[3]=d,np.full(d.shape,46),(p.close[:,:,45],z,s)
+    t=src[2][0]
+    c=np.zeros_like(d,int)
+    for j in range(17):
+        resume=p.first
+        for i in np.flatnonzero(d[:,j]|t[:,j]):
+            if i>=resume:
+                c[i,j]=2 if t[i,j] else 3
+                resume=i+(5 if t[i,j] else 2)
+    entry=check(p,sig,src,dict.fromkeys('ABCD',c),dict.fromkeys('ABCD',224-162*(c==3)))
+    groups=neighbors()
+    def members(j):
+        if j in groups:
+            return groups[j]
+        return [v for v in range(17) if v!=j and v not in groups]
+    from functools import lru_cache
+    @lru_cache(None)
+    def weak(i,j,h):
+        def cash(t):
+            return sum(p.low[t,j,v]*p.volume[t,j,v] for v in range(h-3,h))
+        history=[cash(l) for l in range(i-120,i) if p.present[l,j,h-3:h].all()]
+        return len(history)>=60 and cash(i)<median(history[-60:])
+    def weight(k,d,j,prior):
+        i=d+p.first
+        h=entry[k][d,j]
+        if k=='A' and weak(i,j,h) and any(weak(i,l,h) for l in members(j)):
+            return .5
+        if k=='B' and any(c[i,l] and entry[k][d,l]==h for l in members(j)):
+            return 0
+        if k=='C' and h>=31:
+            last=[r for r in prior if r['j']==j and entry['D'][r['day'],j]>=31]
+            if len(last)>=5 and sum(bool(r['over_in'] or r['over_out']) for r in last[-5:])>1:
+                return .5
+        return 1
+    p.training,p.check_weight=True,weight
+    return entry
