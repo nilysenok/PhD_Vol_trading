@@ -10,7 +10,7 @@ from series06.rules292 import merge,build
 from .late import fall,create,VARIABLE,MATCH,coverage,FILES as OLD
 from .orders import submit
 
-FILES=(*OLD,*MORE,'../series06/rules260.py','../series06/rules292.py',
+FILES=(*OLD,*('../series06/'+v if '/' not in v else v for v in MORE),'../series06/rules260.py','../series06/rules292.py',
        '../series06/verify_pause.py','../series06/verify_mix.py')
 GROUPS=[tuple('BCT'),('A',),('U',)]
 PAIRS=[(k,'T',0.) for k in 'ABC']

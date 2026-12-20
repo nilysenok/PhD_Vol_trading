@@ -81,3 +81,9 @@ def test_evening_only_after_expired_guard_or_realized_morning_sale(delay):
     s[120,0]=True
     f=run()
     assert f['A'][0]['buy']==2+delay and len(f['C'])==1
+
+
+def test_mixed_calendar_dependencies_all_resolve_in_the_series_folder():
+    from .runner import FOLDER,sources
+    from . import rules333
+    assert all((FOLDER/path).is_file() for path in sources(333,rules333))
