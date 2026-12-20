@@ -223,3 +223,15 @@ def test_sides_and_cost():
     assert b['A']['q'][0] < b['U']['q'][0]
     assert b['B']['fee'][0] > b['U']['fee'][0]
     assert len(b['Z'])==0
+
+
+def test_market_lag():
+    from rules67 import rules
+    p=fixture()
+    p.market=np.full((len(p.open),54,4),100.)
+    p.market[:,2,3]=110
+    p.market[:,3,3]=115
+    r=rules(p)
+    assert np.isclose(r['C'].shock[120,0]-r['A'].shock[120,0],np.log(115/110))
+    p.market[120,1,:]=np.nan
+    assert np.isnan(rules(p)['D'].shock[120,0])

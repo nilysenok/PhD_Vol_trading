@@ -28,6 +28,9 @@ def paired(p, rules, groups, cfg):
 
 
 def calculate(p, module, dest, number):
+    if number >= 67:
+        from market import index
+        index(p)
     rules = module.rules(p)
     pairs = module.PAIRS
     assert len(pairs) == 3 and [t[0] for t in pairs] == list('ABC')
@@ -61,6 +64,9 @@ def calculate(p, module, dest, number):
         summary[scenario] = dict(arms=arms, tests=tests)
         if number == 60:
             summary[scenario]['C_A'] = contrast(p, arrays['C'], arrays['A'], cfg, 0, False)
+        if number == 67:
+            for a,b in [('A','C'),('S','B')]:
+                summary[scenario][a+'_'+b] = contrast(p,arrays[a],arrays[b],cfg,0,False)
         if number == 66:
             summary[scenario]['charges'] = module.cost(p,books,cfg)
         if number == 65 and scenario == 'base':
@@ -83,6 +89,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n >= 67:
+        sources.extend(['market.py','check_signals.py'])
     with attempt(name, sources + (['rules59.py'] if n == 63 else [])) as output:
         result = calculate(panel(), module, output, n)
         print(result['decision'])

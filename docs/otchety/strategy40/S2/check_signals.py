@@ -279,3 +279,43 @@ def sides(books,sig,p,cfg):
                 assert (cnt<=cfg.capital*25).all()
     longs=books['C'][books['C']['side']==1]
     assert np.array_equal(longs,books['A'][books['A']['q']>0])
+
+
+def residuals(p, sig, scores, eligible):
+    cut=p.first
+    scales={k:robust(v)[cut:] for k,v in scores.items()}
+    use=eligible[cut:] & np.logical_and.reduce([v>0 for v in scales.values()])
+    for k,z in scores.items():
+        assert np.allclose(z[cut:],sig[k+'shock'],equal_nan=True,atol=1.e-12)
+        event=use & (z[cut:] < -2*scales[k])
+        assert np.array_equal(event,sig[k+'signal']) and np.array_equal(event,sig[k+'accept'])
+
+
+def verify67(p,sig):
+    from statistics import median
+    own=np.log(p.close[:,:,3]/p.open[:,:,2])
+    first=np.log(p.close[:,:,2]/p.open[:,:,1])
+    ix=np.log(p.market[:,3,3]/p.market[:,2,0])
+    lag=np.log(p.market[:,2,3]/p.market[:,1,0])
+    scores={k:np.full_like(own,np.nan) for k in 'ABCDS'}
+    for d in range(len(own)):
+        if not np.isfinite(p.market[d,1:4]).all():
+            continue
+        good=np.isfinite(p.close[d,:,1:4]).all(1)
+        if good.sum()<13:
+            continue
+        for j in np.flatnonzero(good):
+            pool=[i for i in np.flatnonzero(good) if i!=j]
+            y,x=median(first[d,pool]),median(own[d,pool])
+            for k,sub in zip('ABCDS',(ix[d],y,lag[d],0,x)):
+                scores[k][d,j]=own[d,j]-sub
+    residuals(p,sig,scores,own<0)
+
+
+def common_orders(books):
+    for name in 'ABC':
+        rows={}
+        for k in (name,'D'):
+            rows[k]={(b['day'],b['j']):b for b in books[k] if b['q']>0}
+        for key in rows[name].keys() & rows['D'].keys():
+            assert rows[name][key]==rows['D'][key]

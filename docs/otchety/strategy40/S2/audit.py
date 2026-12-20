@@ -179,6 +179,9 @@ def audit(name, output):
         assert sha(loc/path) == digest
     result = json.loads((loc/'summary.json').read_text())
     p = panel()
+    if result['number'] >= 67:
+        from market import index
+        index(p)
     with np.load(loc/'signals.npz') as data:
         sig = dict(data)
     assert np.array_equal(sig['days'], p.days.values)
@@ -193,6 +196,8 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
+        if result['number'] == 67:
+            check_signals.common_orders(books)
         if result["number"] in (61,64,65):
             check_signals.subset(books)
         if result['number'] == 66:
@@ -240,5 +245,5 @@ def audit(name, output):
 
 
 if __name__ == '__main__':
-    with attempt(sys.argv[2], ['audit.py', 'book.py', 'check_signals.py']) as dest:
+    with attempt(sys.argv[2], ['audit.py', 'book.py', 'check_signals.py', 'market.py']) as dest:
         audit(sys.argv[1], dest)
