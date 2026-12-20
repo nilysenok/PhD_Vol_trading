@@ -127,3 +127,28 @@ def test392_evening_signal(delay):
     assert x['A']['sell']==b['A']['sell']
     assert x['B']['sell']==x['C']['sell']==51+delay
     assert x['C']['hit']>=0 and x['C']['trigger']==-1 and not x['C']['future_net'].any()
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test393_morning_after_missing_evening(delay):
+    from .rules393 import rules,GROUPS
+    p=shock()
+    p.close[120,0,1]=99.5
+    p.close[120,0,50]=99.5
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['sell']==56+delay and b['B']['sell']==62
+    assert b['C']['morning']==0 and b['C']['sell']==56+delay
+    p.close[121,0,1]=np.nan
+    assert run()['C']['morning']==-1
+    p.close[121,0,1]=99.
+    p.present[121,0,7]=False
+    p.open[121,0,7]=p.close[121,0,7]=np.nan
+    p.close[120,0,50:53]=np.nan
+    p.present[120,0,51:53]=False
+    p.open[120,0,51:53]=np.nan
+    p.nbars=p.present.sum(2)
+    x=run()
+    assert x['C']['morning']==1 and x['C']['due']==61+delay and x['C']['sell']==62
+    assert x['A']['early_miss'] and x['A']['due']==62

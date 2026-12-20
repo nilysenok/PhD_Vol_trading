@@ -219,3 +219,43 @@ def verify392(p,sig):
             return 0
         return (44 if k=='A' else t+1 if t>=0 else 51)+cfg.delay
     return bridge(p,verify(p,sig,event,fallback=deadline))
+
+
+def verify393(p,sig):
+    def event(p,k,i,j,b,o,q,cfg,band):
+        c=p.close[i,j,50]
+        if k not in 'AB' or not c<band[1]:
+            return -1
+        return 50 if k=='A' or band[0]<=c else -1
+    def early(p,k,i,j,b,t,cfg):
+        return 51+cfg.delay if k in 'ABF' and t==-1 else 0
+    entries=bridge(p,verify(p,sig,event,fallback=early))
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        if k=='A':
+            f=h['A'][i-p.first,j]
+            v=sorted(p.close[i,j,f-9:f-3])
+            return 56 if p.close[i,j,50]<(v[2]+v[3])/2 else limit
+        if k=='C':
+            return 61+cfg.delay if p.close[i+1,j,0]>p.close[i+1,j,1] else 56
+        return limit
+    h=entries
+    p.expected=expected
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        data=np.zeros((2,3,3),np.int64)
+        for k,r in b.items():
+            for a,x in zip(r,b['T']):
+                state=-1
+                if k=='C' and a['q']:
+                    d,j=int(a['day']),a['j']
+                    a0,a1=p.close[p.first+d+1,j,:2]
+                    if np.isfinite(a0) and np.isfinite(a1):
+                        state=int(a0>a1)
+                    data[int(d>=p.split),state+1]+=[1,a['net'],a['net']-x['net']]
+                assert a['morning']==state
+                if a['early_miss']:
+                    assert a['due']==62
+        assert np.array_equal(data/[1,100,100],v['C']['state'])
+    p.prove_pairs=prove
+    return entries
