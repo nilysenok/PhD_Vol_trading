@@ -1,0 +1,20 @@
+{
+  "attempt": "01",
+  "before": {
+    "N": 20926,
+    "S5": 9691,
+    "S6": 11235
+  },
+  "calls": 0,
+  "cutoff": "2021-12-30",
+  "decision": "GO",
+  "out": "docs/otchety/strategy40/S6/conflict/pair_s605_01.jsonl",
+  "proof_sha256": "e83f414a6a4a24e23de0304d283a6fd2ae711b801d8c74c3b98388e2336e65b2",
+  "release_sha256": "091f7407214d186dff1c97b59f13d7af2d86858ff4833ef7b220a2306c2f2d34",
+  "role": "pair",
+  "round": "S6-05:v1",
+  "runs": {
+    "author": "6244719f4fbea04575abf4d5ad94116fba9a7548a593338d5f9d5d4dfa103aec",
+    "independent": "0d06ac50001ab9215acae70a32339b541bd732a74cdd7c5f54c926662c1636ca"
+  }
+}
