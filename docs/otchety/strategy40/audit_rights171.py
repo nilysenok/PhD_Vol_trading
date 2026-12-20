@@ -76,9 +76,12 @@ def verify(emit):
         return np.load(BytesIO(signed(folder/(tag+'.npz'),pins[tag])),allow_pickle=False)
     with book('H') as h:
         base = sessions(h['rights'])
-    for tag in 'BE':
+    expected = {'B':('main','entry','exit','both'),'E':('main',)}
+    for tag,scenarios in expected.items():
         with book(tag) as data:
             for label in ('main','entry','exit','both'):
+                need((label+'_rights' in data)==(label in scenarios),'scenario inventory')
+            for label in scenarios:
                 emit('VERIFIED',tag=tag,scenario=label,**inspect(tag,data,label,base))
 
 
