@@ -408,3 +408,23 @@ def verify157(p,sig):
     for k,w in zip('ABCD',[a,base,c,base]):
         check(p,sig,k,z,s,base,w)
         assert np.all(sig[k+'weight']==1)
+
+
+def verify158(p,sig):
+    z,s,fall=next(impulses(p))
+    x=pd.DataFrame(p.close[:,:,45]).shift()
+    band=x.rolling(50)
+    e=block(p,fall)&((x>band.mean()+band.std())&(band.std()>0)).values
+    a,b,c=e.copy(),np.ones_like(z),e.copy()
+    for i,t in enumerate(p.calendar):
+        d=t.dayofweek
+        if d>=4:
+            a[i]=False
+        if d==4:
+            b[i]/=3
+        if d<=4 and (t+pd.offsets.BDay(1)).month!=t.month:
+            c[i]=False
+    for k,w in zip('ABCD',[a,e,c,e]):
+        check(p,sig,k,z,s,e,w)
+        assert not sig[k+'anchor'].any()
+        assert np.all(sig[k+'weight']==(b[p.first:] if k=='B' else 1))

@@ -237,3 +237,12 @@ def test_calendar_month_is_from_previous_year():
     d=pd.to_datetime(['2018-06-01','2019-06-30','2019-07-01'])
     inputs=pd.DataFrame(dict(record_date=d[:1],ticker=[NAMES[0]]))
     assert month(d,inputs)[:,0].tolist()==[False,True,False]
+
+
+def test_last_weekday_and_weekend():
+    import pandas as pd
+    from series03.rules158 import dates
+    a,w,c=dates(pd.to_datetime(['2021-01-29','2021-01-31','2021-02-01','2021-03-31']))
+    assert a.ravel().tolist()==[False,False,True,True]
+    assert w.ravel().tolist()==[1/3,1.,1.,1.]
+    assert c.ravel().tolist()==[False,True,True,False]
