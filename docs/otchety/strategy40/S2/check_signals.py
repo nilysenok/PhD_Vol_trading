@@ -190,3 +190,32 @@ def verify63(p,sig):
         accept = signal if name!='A' else signal & (auction>z[:,:,-1]) & (c<z[:,:,-1])
         assert np.array_equal(sig[name+'signal'], signal[start:])
         assert np.array_equal(sig[name+'accept'], accept[start:])
+
+
+def verify64(p,sig):
+    def med(x):
+        result = np.full(x.shape,np.nan)
+        for j in range(x.shape[1]):
+            s = pd.Series(x[:,j]).dropna()
+            midpoint = s.rolling(20).median()
+            last = pd.Series(s.index,index=s.index).shift(19)
+            rows = np.arange(len(x))-1
+            prev = last.reindex(rows,method='ffill').to_numpy()
+            valid = prev >= rows+1-40
+            result[valid,j] = midpoint.reindex(rows,method='ffill').to_numpy()[valid]
+        return result
+
+    start=p.first
+    c1,c2,c3=[p.close[:,:,i] for i in range(1,4)]
+    raw=np.where(np.isfinite(c1+c2),np.log(c3/p.open[:,:,1]),np.nan)
+    s=robust(raw)
+    w=np.log(np.maximum.reduce([p.high[:,:,i] for i in range(1,4)])/
+             np.minimum.reduce([p.low[:,:,i] for i in range(1,4)]))
+    mid=med(w)
+    z1,z2,z3=[u/med(u) for u in [p.volume[:,:,i]*p.low[:,:,i] for i in (1,2,3)]]
+    total=z1+z2+z3
+    d=(s>0) & (raw < -2*s) & np.isfinite(total+mid)
+    for k,cond in zip('ABCD',(total>=6,(total<3)&(w>mid),
+                              (z1>z2)&(z2>z3)&(c1>c2)&(c2>c3),d)):
+        assert np.array_equal(d[start:],sig[k+'signal'])
+        assert np.array_equal((d&cond)[start:],sig[k+'accept'])

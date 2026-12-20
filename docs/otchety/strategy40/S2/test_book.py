@@ -181,3 +181,18 @@ def test_yesterday():
     assert before['B'][120,0]==90.5 and np.isnan(before['C'][120,0])
     p.close[120,1,:]=1
     assert refs(p)['C'][120,1]==before['C'][120,1]
+
+
+def test_relative_turnover():
+    from rules64 import rules
+    p=fixture()
+    p.close[:120,:,3]=p.close[:120,:,1]
+    p.close[120,:2,1:4]=[99,98,97]
+    p.low[120,:2,1:4]=[99,98,97]
+    p.volume[120,0,1:4]=[400000,300000,200000]
+    p.volume[120,1,1:4]=[30000,40000,50000]
+    r=rules(p)
+    assert r['A'].accept[120,0] and r['C'].accept[120,0]
+    assert r['B'].accept[120,1] and not r['C'].accept[120,1]
+    p.volume[120,0,4:]=1
+    assert rules(p)['A'].accept[120,0]
