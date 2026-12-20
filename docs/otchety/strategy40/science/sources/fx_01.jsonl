@@ -1,0 +1,26 @@
+{"calls": 0, "code": {"FX_METHOD.md": "9ef55434690efbfeb4f8ca3d869263cd3b5148bd8acc6d9c1a248d1d58152ece", "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7"}, "event": "START", "return_tests": 0, "source": "CBR_R01235", "source_checks": 1, "utc": "2026-12-20T11:40:32.839484+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "all", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2015&date_req2=30/12/2021&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:32.840201+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "dffbf90e31ad7365c979a21f615f12bab0581312936d983af4d07cbafe890e39", "size": 205228, "utc": "2026-12-20T11:40:33.091423+00:00"}
+{"calls": 0, "digest": "f32f3f75d99d30fa9aa613e5826d193024f9b4b577f97f9a1f45cbb4bf394c85", "event": "VERIFIED", "n": 1725, "name": "all", "utc": "2026-12-20T11:40:33.104514+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2015", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2015&date_req2=31/12/2015&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.104612+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "92c2d00530d718901b2f3229afc0fd773dd72bd61fe1cab15846a612d9a3e094", "size": 29527, "utc": "2026-12-20T11:40:33.228469+00:00"}
+{"calls": 0, "digest": "7f33b11324fe3b2085d5bf9de5186d4fa5ad2c5093df03cb46f3b5c1b2101c31", "event": "VERIFIED", "n": 247, "name": "2015", "utc": "2026-12-20T11:40:33.230852+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2016", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2016&date_req2=31/12/2016&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.230945+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "110f98b4a0443d88e937a43e42a19e9faa60ed5d7b9a0bd2731d51aaa9f7f739", "size": 29648, "utc": "2026-12-20T11:40:33.554231+00:00"}
+{"calls": 0, "digest": "7fa63e693d851964405bd79fabe36722cd231a6383247186b51d580915497819", "event": "VERIFIED", "n": 248, "name": "2016", "utc": "2026-12-20T11:40:33.556650+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2017", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2017&date_req2=31/12/2017&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.556738+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "25e827fc6107fffb3d1458ea563fdf321e354d57b8fcb46ba7007a602f4ae51d", "size": 29527, "utc": "2026-12-20T11:40:33.679689+00:00"}
+{"calls": 0, "digest": "75e1af21a668de8b7a5f5beee2514c8517dacb9c05d233db62518a87dc4f3236", "event": "VERIFIED", "n": 247, "name": "2017", "utc": "2026-12-20T11:40:33.682048+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2018", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2018&date_req2=31/12/2018&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.682122+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "9368b13d4ed230c3ef0bf7117a6c641bff15e3b9abc549b6709d2a7c3693423b", "size": 29532, "utc": "2026-12-20T11:40:33.794668+00:00"}
+{"calls": 0, "digest": "1024463f73822a84978624c8712ef027b9ca6a2d088bbeb8e487107a1d40d5fe", "event": "VERIFIED", "n": 247, "name": "2018", "utc": "2026-12-20T11:40:33.796850+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2019", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2019&date_req2=31/12/2019&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.796925+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "7363ad684bdcff9cfa1600038bd152b562569b7115447f69fee09bb823479c8d", "size": 29400, "utc": "2026-12-20T11:40:33.915147+00:00"}
+{"calls": 0, "digest": "791ddafa854a6d0cbd672f50d07374e0e45eec82b0e47687ac28f0cf83a692cd", "event": "VERIFIED", "n": 246, "name": "2019", "utc": "2026-12-20T11:40:33.917473+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2020", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2020&date_req2=31/12/2020&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:33.917567+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "eb8ed49cafe709b4ca900c94d1fb082cb45c347e05df7e3817afb7494aba34c5", "size": 29047, "utc": "2026-12-20T11:40:34.037562+00:00"}
+{"calls": 0, "digest": "49fe536c3bfd6a5eabf2a7d699406f6ca8b94bc05269d07405b79d0adad0902c", "event": "VERIFIED", "n": 243, "name": "2020", "utc": "2026-12-20T11:40:34.039845+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "2021", "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2021&date_req2=30/12/2021&VAL_NM_RQ=R01235", "utc": "2026-12-20T11:40:34.039967+00:00"}
+{"calls": 0, "event": "BYTES", "sha": "15d533e21e0a03b04da5568dddfd1cfae4b9eb086cddc75132f4fecaad42aec4", "size": 29525, "utc": "2026-12-20T11:40:34.156300+00:00"}
+{"calls": 0, "digest": "80c896e1a80d297a3b8001247d33074619c30cb48c02d9e1e541d8b1c0f4b248", "event": "VERIFIED", "n": 247, "name": "2021", "utc": "2026-12-20T11:40:34.158479+00:00"}
+{"by_year": {"2015": 247, "2016": 248, "2017": 247, "2018": 247, "2019": 246, "2020": 243, "2021": 247}, "calls": 0, "digest": "f32f3f75d99d30fa9aa613e5826d193024f9b4b577f97f9a1f45cbb4bf394c85", "end": "2021-12-30", "equal": 4, "event": "PASS", "longest": 12, "n": 1725, "repeat_share": 0.002320185614849188, "start": "2015-01-01", "usable": 1724, "utc": "2026-12-20T11:40:34.160403+00:00"}
