@@ -81,20 +81,28 @@ def exact(row,funds,p,cfg,sig,key,k,size=None):
         return p.special_replay(row,funds,p,cfg,key,i,j,k,opening,q,lot)
     early=0
     if hasattr(p,'attempted') and p.attempted(key,i,j,opening,q,cfg):
-        early=51+cfg.delay
+        early=getattr(p,'quick',51)+cfg.delay
     missed=early>0 and not any(np.isfinite(p.open[i,j,early:53]))
+    if getattr(p,'exit_fallback',False) and key=='C':
+        limit=int(sig[key+'anchor'][d,j])
+        if limit<224 and not np.isfinite(p.open[i+limit//54,j,46+cfg.delay:53]).any():
+            early,missed=limit+cfg.delay,True
     if 'early_due' in row.dtype.names:
         assert row['early_due']==early and row['early_miss']==missed
     request=early if early and not missed else int(sig[key+'anchor'][d,j])
     if request>=54 and hasattr(p,'expected'):
         paid=amount(opening,q,cfg.bp)
         request=p.expected(key,i,j,opening,q,integer(paid)+integer(paid/2000),cfg,request)
+    if getattr(p,'exit_fallback',False) and missed:
+        request=224
     h=request//54
     assert row['status']==('carry' if h else 'recover')
     assert h or k<request<=52
-    due=request%54+cfg.delay*int(request%54 in {1,2,46})
+    due=request%54+cfg.delay*int(h>0 and request%54 in {1,2,46})
     planned=54*h+due
     stop=max(5,h) if getattr(p,'allow_next',False) else h
+    if getattr(p,'exit_fallback',False) and key=='A':
+        stop=4
     h,t=next((r,t) for r in range(h,stop+1) for t in range(due if r==h else 1,53)
              if np.isfinite(p.open[i+r,j,t]))
     close=p.open[i+h,j,t]

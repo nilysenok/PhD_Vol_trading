@@ -65,7 +65,7 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         p.special_fill(p,key,row,cfg,i,j,k,opening,q,lot,debit,buy_fee)
         return
     if hasattr(p,'early') and p.early(p,key,i,j,opening,q,cfg):
-        row['early_due']=51+cfg.delay
+        row['early_due']=getattr(p,'quick',51)+cfg.delay
         assert k<row['early_due']<=52
         row['early_miss']=not p.present[i,j,row['early_due']:53].any()
     if row['early_due'] and not row['early_miss']:
@@ -79,6 +79,17 @@ def fill(p,row,rule,cfg,wallet,turn,weight,key):
         due=t+cfg.delay if t in (1,2,46) else t
     row['due']=54*h+due
     available=np.flatnonzero(p.present[i+h,j,due:53])
+    if not len(available) and getattr(p,'fallback',False):
+        if key=='C' and h<4:
+            row['early_due'],row['early_miss']=row['due'],True
+            h,due=4,8
+            row['due']=224
+            available=np.flatnonzero(p.present[i+h,j,due:53])
+        if key=='A':
+            while not len(available) and h<4:
+                h+=1
+                due=1
+                available=np.flatnonzero(p.present[i+h,j,due:53])
     while not len(available) and h<5 and getattr(p,'search_forward',False):
         h+=1
         due=1

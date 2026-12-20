@@ -455,3 +455,15 @@ def test_dates_removed_use_cash_date():
     import pandas as pd
     p=SimpleNamespace(days=pd.to_datetime(['2018-03-20','2020-03-19','2020-03-23','2020-03-24']))
     assert late(p,np.array([1,1,5,1]))==.05
+
+
+def test_confirmed_next_open_or_same_evening():
+    from .rules210 import deadlines
+    p,e=example()
+    y=p.close[:,:,45]
+    y[120:123,0]=[95,100,101]
+    a,c=deadlines(y,e)
+    assert a[120,0]==163 and c[120,0]==154
+    y[120,0]=101
+    a,c=deadlines(y,e)
+    assert a[120,0]==55 and c[120,0]==224

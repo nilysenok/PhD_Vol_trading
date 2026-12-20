@@ -311,3 +311,25 @@ def verify209(p,sig):
     for k in 'BCU':
         check_delay(p,sig,k,z,s,e)
     return dict(A=47,B=1,C=2,D=46,U=8)
+
+
+def verify210(p,sig):
+    from .verify import source184
+    z,s,u,_=source184(p)
+    y=p.close[:,:,45]
+    e=np.roll(u,1,0)
+    for k in 'ABCD':
+        for name,val in [('reference',y),('scale',s),('shock',z)]:
+            assert np.allclose(sig[k+name],val[p.first-1:-1],atol=1.e-12,rtol=0,equal_nan=True)
+        for name in ('signal','accept'):
+            assert np.array_equal(sig[k+name],e[p.first:])
+        assert np.all(sig[k+'weight']==1) and np.isposinf(sig[k+'target']).all()
+    for t,j in zip(*np.where(u)):
+        h=next((v for v in range(1,5) if y[t+v,j]>y[t,j]),0)
+        stamps=[54*h+1 if h else 224,241,54*(h-1)+46 if h>1 else 224,224]
+        for k,r in zip('ABCD',stamps):
+            assert sig[k+'anchor'][t+1-p.first,j]==r
+    p.attempted=lambda k,i,j,o,q,cfg:k=='C' and y[i,j]>y[i-1,j]
+    p.quick=46
+    p.exit_fallback=True
+    return {k:2 for k in 'ABCD'}
