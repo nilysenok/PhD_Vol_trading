@@ -191,8 +191,10 @@ def audit(p,name,n,output,folder):
     with np.load(loc/'signals.npz') as data:
         sig=dict(data)
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
-    from . import verify_path,verify_more
+    from . import verify_path,verify_more,verify_end
     methods=vars(verify_more) if n>=199 else vars(verify_path) if n>=186 else globals()
+    if n>=211:
+        methods=vars(verify_end)
     entry=methods['verify'+str(n)](p,sig)
     active_ref,ref=read(p.days)
     p.payouts={}
