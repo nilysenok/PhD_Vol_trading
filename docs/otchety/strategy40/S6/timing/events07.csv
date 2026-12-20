@@ -250,3 +250,21 @@ msk,category,action,id,detail
 2026-12-20T18:51:05+0300,independent,end,S607_limit_author,PASS
 2026-12-20T18:51:05+0300,independent,elapsed,S607_limit_author,0.898
 2026-12-20T18:51:05+0300,wait,start,S607_independent_go,S5 peer and independent GO
+2026-12-20T18:51:50+0300,docs,start,S607_s5_summary,static headers and mandatory tags
+2026-12-20T18:52:02+0300,wait,end,S607_independent_go,S5 peer PASS and external GO
+2026-12-20T18:52:02+0300,calc,start,S607_R_independent,26 calls before 21108
+2026-12-20T18:52:24+0300,docs,end,S607_s5_summary,confirmed service keys and tags
+2026-12-20T18:56:27+0300,docs,start,S607_static_units,static details for S5
+2026-12-20T18:56:49+0300,calc,end,S607_R_independent,terminal success 18:56:36 MSK
+2026-12-20T18:56:49+0300,calc,elapsed,S607_R_independent,273.98
+2026-12-20T18:56:49+0300,independent,start,S607_run_independent,SHA and START service
+2026-12-20T18:56:58+0300,independent,end,S607_run_independent,26 of 26 distinct 613 files 548 Parquet
+2026-12-20T18:56:58+0300,wait,start,S607_limit_independent_go,external verification
+2026-12-20T18:56:58+0300,docs,end,S607_static_units,response to peer
+2026-12-20T18:57:11+0300,independent,start,S508_static,6 signed texts Git and copy
+2026-12-20T18:57:23+0300,independent,end,S508_static,6 texts read
+2026-12-20T18:57:23+0300,wait,end,S607_limit_independent_go,external PASS
+2026-12-20T18:57:23+0300,independent,start,S607_limit_independent,44091fd35
+2026-12-20T18:57:29+0300,independent,end,S607_limit_independent,PASS
+2026-12-20T18:57:29+0300,independent,elapsed,S607_limit_independent,0.937
+2026-12-20T18:57:29+0300,wait,start,S607_count,external verification
