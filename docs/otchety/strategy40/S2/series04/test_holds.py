@@ -210,3 +210,14 @@ def test_liquidity_uses_previous_complete_windows():
     assert all(w[-1].all() for w in masks(v,x))
     v[-4,0]=np.nan
     assert not masks(v,x)[-1][-1,0]
+
+
+def test_gap_and_regular_move_cover_five_sessions():
+    from .rules192 import split
+    y=np.array([100,100,100,100,100,95],float)[:,None]
+    o=y.copy()
+    o[-1]=90
+    g,h=split(y,o)
+    assert g[-1]<0<h[-1] and np.isclose(g[-1]+h[-1],np.log(.95))
+    o[1]=np.nan
+    assert np.isnan(split(y,o)[0][-1,0])

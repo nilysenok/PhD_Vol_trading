@@ -196,3 +196,21 @@ def verify191(p,sig):
         b[i,j]=q.iat[i,j]<np.median(y)
         c[i,j]=v.iat[i-1,j]<ref.iat[i,j]<v.iat[i,j]
     return filtered(p,sig,z,s,e,(a,b,c))
+
+
+def verify192(p,sig):
+    z,s,e=loss_set(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    y=p.close[:,:,45]
+    for i,j in zip(*np.where(e)):
+        o=p.open[i-4:i+1,j,1]
+        if not np.isfinite(o).all():
+            e[i,j]=False
+            continue
+        gap=sum(np.log(o/y[i-5:i,j]))
+        regular=sum(np.log(y[i-4:i+1,j]/o))
+        assert abs(z[i,j]-gap-regular)<1.e-12
+        a[i,j]=gap<regular
+        b[i,j]=regular<gap
+        c[i,j]=min(gap,regular)<0<max(gap,regular)
+    return filtered(p,sig,z,s,e,(a,b,c))
