@@ -142,3 +142,11 @@ def test_active_flows():
     cases[-1]["case"]="failed_day"
     with pytest.raises(ValueError,match="night purchases"):
         nights(t,"E_B","R1",near)
+
+
+def test_receipt_identity():
+    from check_printed import gate
+    gate('0'*9,'7'*64)
+    for commit,pin in [('1'*8,'e'*64),('1'*41,'0'*64),('3'*9,'2'*63),('--bad-rev','9'*64),('e'*9,'b'*63+'x')]:
+        with pytest.raises(ValueError):
+            gate(commit,pin)
