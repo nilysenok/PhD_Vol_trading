@@ -102,7 +102,9 @@ def metrics(p, rule, b, cfg, parts=None):
                     np.where(rule.anchor[b['day']+p.first,b['j']]>0,19,9)
                     if rule.exit=='two_terms' else
                     np.where(rule.anchor[b['day']+p.first,b['j']]>0,rule.end,8)
-                    if rule.exit=='reopen' else rule.end)).sum(),
+                    if rule.exit=='reopen' else
+                    np.where(rule.anchor[b['day']+p.first,b['j']]>0,rule.end,25)
+                    if rule.exit=='defer' else rule.end)).sum(),
         crossed=(b['o'][hit] >= rule.target[i, j]).sum(),
         gross=b['gross'].sum()/100, fee=b['fee'].sum()/100, net=b['net'].sum()/100,
         impact=(b['gross'] - b['net'] - b['fee']).sum()/100,
@@ -178,6 +180,8 @@ def judge(out, pairs, number):
             t['powered'] &= min(main['shared']['dates'])>=20
         if number in (82,87):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
+        if number==109 and left in 'BC':
+            t['powered'] &= bool(min(main['extra'][left]['dates'])>=20)
         if number==108:
             t['powered'] &= bool(min(main['extra'][left]['actions'])>=20)
         if number==107 and left in 'AB':
@@ -205,12 +209,14 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==109 and left in 'BC':
+            t['checks']['full']=min(main['extra'][left]['against'])>0
         if number==104:
             extra=main['extra'][left]
             t['checks']['ex_market']=extra['missing']==0 and min(extra['adjusted'])>0
         if number==102 and left=='B':
             t['checks']['initial']=min(main['B_A']['halves'])>0
-        if number in (98,99,100,101,105,106):
+        if number in (98,99,100,101,105,106,109):
             t['checks']['equal']=min(t['equal'])>0
         if number==96:
             t['checks']['capacity']=all(min(out[v]['tests'][left]['halves']+

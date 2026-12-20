@@ -52,7 +52,7 @@ def calculate(p, module, dest, number):
     for scenario, cfg in SCENARIOS.items():
         if number in (62,75,95):
             books, changed = module.trade(p, rules, cfg)
-        elif number in (60,96,99):
+        elif number in (60,96,99,109):
             books, parts = module.trade(p, rules, cfg)
             np.savez_compressed(dest / (scenario + '_parts.npz'), first=parts[0], second=parts[1])
         else:

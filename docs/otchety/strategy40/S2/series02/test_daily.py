@@ -124,3 +124,17 @@ def test_stopping_boundary():
     v[0,1,[3,5]]=100
     v[0,2,41]=100
     assert hit(v,np.full((1,3),100.)).tolist()==[[0,4,42]]
+
+
+def test_supplement_if_filled():
+    from series02.rules109 import trade,rules
+    from book import Scenario
+    p=daily_fixture()
+    r=rules(p)
+    r['A'].anchor[120,0]=1
+    b,(a,v)=trade(p,r,Scenario())
+    assert v['q'][v['j']==0][0]>0
+    assert np.array_equal(b['C']['q'],a['q']+v['q'])
+    p.open[120,0,1]=np.nan
+    b,(a,v)=trade(p,r,Scenario())
+    assert not v['q'][v['j']==0][0]

@@ -59,6 +59,8 @@ def exit_slot(p, i, j, rule, buy, cfg):
         return buy, 'touch', goal
     pressure = 0
     when, reason = rule.end, 'time'
+    if rule.exit=='defer' and not rule.anchor[i,j]:
+        when=25
     if rule.exit=='reopen' and not rule.anchor[i,j]:
         when=8
     if rule.exit=='two_terms' and not rule.anchor[i,j]:

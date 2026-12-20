@@ -227,3 +227,29 @@ def verify108(p,sig):
             assert np.array_equal(p.hold[p.first:],sig['Canchor'])
         assert np.array_equal(event[p.first:],sig[k+'signal'])
         assert np.array_equal(ok[p.first:],sig[k+'accept'])
+
+
+def verify109(p,sig):
+    verify99(p,sig)
+    x=np.log(p.close[:,:,11]/p.open[:,:,1])
+    flag=(x < -robust(x))&(robust(x)>0)
+    for k in 'ABC':
+        assert np.array_equal(flag[p.first:],sig[k+'anchor'])
+
+
+def parts109(p,sig,b,cfg,ceiling,parts,oracle,books):
+    first,second=parts
+    assert np.array_equal(books['A'],first)
+    for field in ('day','j','buy','debit','q','o','limit'):
+        assert np.array_equal(first[field],books['B'][field])
+    entered=np.zeros_like(sig['Csignal'])
+    entered[first['day'],first['j']]=first['q']>0
+    sig2=dict(sig,Caccept=entered&(sig['Canchor']==1))
+    u=oracle(p,sig,'C',first,cfg,ceiling//2,(1,25,'target','past'))
+    v=oracle(p,sig2,'C',second,cfg,ceiling//2,(13,25,'target','past'))
+    for field in ('q','debit','credit','fee','net','gross'):
+        assert np.array_equal(first[field]+second[field],b[field])
+    x=b[b['q']>0]
+    assert np.array_equal(x['over_out'],x['q']*100>p.volume[x['day']+p.first,x['j'],x['sell']]*cfg.participation)
+    assert np.all(b['debit']+np.ceil(.0005*b['debit']+1)<=ceiling[b['day'],b['j']])
+    return u[0]+v[0],u[1]+v[1],u[2]|v[2]

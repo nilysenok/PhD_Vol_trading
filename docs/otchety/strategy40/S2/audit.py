@@ -27,6 +27,8 @@ def audit_exit(p, i, j, b, goal, anchor, cfg, mode, end, shock):
         return
     v = p.close[i, j, first+1:end]
     events = [(end, 'time')]
+    if mode=='defer' and anchor==0:
+        events.append((25,'time'))
     if mode=='reopen' and anchor==0:
         events.append((8,'time'))
     if mode=='two_terms' and anchor==0:
@@ -324,6 +326,8 @@ def audit(name, output, folder=HERE, extra=None):
             group = next((g for g in groups if key in g), [key])
             ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
             spec = result['spec'][key]
+            if result['number']==109 and key in 'AB':
+                ceiling=ceiling//2
             if spec[3]=='pool':
                 p.pool=sig[key+'signal']
                 ceiling[:]=np.where(p.pool,ceiling,cfg.reserve).min(axis=1,keepdims=True)
@@ -339,7 +343,10 @@ def audit(name, output, folder=HERE, extra=None):
             elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']
-                net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book,key)
+                if result['number']==109:
+                    net,exp,active=program.parts109(p,sig,b,cfg,ceiling,parts,verify_book,books)
+                else:
+                    net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book,key)
             else:
                 net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, spec)
             errors.append(check_metrics(p, cfg, net, exp, active, report['arms'][key]))
