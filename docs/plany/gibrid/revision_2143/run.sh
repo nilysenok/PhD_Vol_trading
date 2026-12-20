@@ -26,4 +26,6 @@ revision_check verify_release
 revision_check review
 revision_check validate_sensitivity
 revision_check order
+revision_check secant
+revision_check selection
 printf '%s\n' 'PASS revision 2143, no new issuance'
