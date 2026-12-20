@@ -127,7 +127,8 @@ def detail(p,b,arr,cfg,pairs,secondary):
         t['comparison']=t[ref]['scaled']
         alt,=[h for h,r in COPIES.items() if k==r]
         actions=np.zeros((2,4),int)
-        for a,y in zip(b[k],b[alt],strict=True):
+        assert len(b[k])==len(b[alt])
+        for a,y in zip(b[k],b[alt]):
             assert (a['day'],a['j'],a['buy'])==(y['day'],y['j'],y['buy'])
             if a['q'] and y['q'] and a['sell']>y['sell']:
                 actions[int(a['day']>=p.split),a['origin']-1]+=1

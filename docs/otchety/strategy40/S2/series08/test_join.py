@@ -50,3 +50,16 @@ def test376_eligible_before_purchase_and_late_clock(delay):
     short,mask=run(p,'J',r['J'],cfg,(w,z))
     assert short[0]['due']==224 and short[0]['release']==8
     assert np.array_equal(mask['accepted'],z['accepted'])
+
+
+def test376_own_wallet_mirror():
+    from .rules376 import trade,detail,GROUPS
+    from book import matrices
+    p,r=example_join()
+    p.split=10
+    p.rights_d[0,0]=r['A'].signal[120,0]=True
+    p.late[121,1]=True
+    cfg=Scenario()
+    b=trade(p,r,cfg,GROUPS)
+    z=detail(p,b,{k:matrices(p,x,cfg) for k,x in b.items()},cfg)
+    assert z['C']['actions'][0].tolist()==[1,1,0,0]
