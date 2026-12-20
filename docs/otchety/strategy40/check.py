@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from contextlib import redirect_stdout
 import csv
 import hashlib
+import io
 import math
 from pathlib import Path
 import re
@@ -87,7 +90,7 @@ def plan(folder):
     print(folder.name, 'план 40/40', sha(path)[:12])
 
 
-def status(folder, seen=None):
+def verified_rows(folder, seen=None):
     plan(folder)
     path = folder / 'RESULTS.csv'
     rows = table(path, RESULT) if path.exists() else []
@@ -103,6 +106,11 @@ def status(folder, seen=None):
             require(key not in seen, f"повтор свидетельства в круге {r['round']}")
             seen.add(key)
     require(len(rows) <= 40, 'превышен размер серии')
+    return rows
+
+
+def status(folder, seen=None):
+    rows = verified_rows(folder, seen)
     print(folder.name, f'{len(rows)}/40 завершённых кругов')
     if rows:
         counts = [sum(r['decision'] == k for r in rows) for k in ('REJECT', 'INSUFFICIENT', 'ADVANCE')]
@@ -117,23 +125,32 @@ def rounds(folder, seen=None):
     print(folder.name, '40/40 пар отчётов')
 
 
-def review(folder, seen=None):
-    rounds(folder,seen)
+def review_binding(folder):
     text = (folder / 'REVIEW.md').read_text(encoding='utf-8')
     require(sha(folder / 'RESULTS.csv') in text and 'ANALYSIS.md' in text,
             'нет привязки разбора к истории и полному реестру')
+
+
+def review(folder, seen=None):
+    rounds(folder,seen)
+    review_binding(folder)
     print(folder.name, 'повторный разбор представлен')
+
+
+def following(folder):
+    later = sorted((p for p in folder.iterdir() if re.fullmatch('series[0-9]+',p.name)),
+                   key=lambda p:int(p.name[6:]))
+    for number, nxt in enumerate(later,2):
+        require(nxt.name==f'series{number:02d}' and nxt.is_dir() and not nxt.is_symlink(),
+                f'ожидается каталог series{number:02d}')
+    return later
 
 
 def series(folder, stage):
     """A strategy can start its next plan as soon as its own 40 reports are reviewed."""
-    later = sorted((p for p in folder.iterdir() if re.fullmatch('series[0-9]+',p.name)),
-                   key=lambda p:int(p.name[6:]))
     seen = set()
     current = folder
-    for number, nxt in enumerate(later,2):
-        require(nxt.name==f'series{number:02d}' and nxt.is_dir() and not nxt.is_symlink(),
-                f'ожидается каталог series{number:02d}')
+    for number, nxt in enumerate(following(folder),2):
         review(current,seen)
         current = nxt
         print(folder.name, 'серия', number)
@@ -145,6 +162,28 @@ def series(folder, stage):
         print(current.name, 'формируется план, 0/40 завершённых кругов')
         return 0
     return stage(current,seen)
+
+
+def summary(folder):
+    """Use only the verified reports in each series, without counting control or setup work."""
+    chain = [folder,*following(folder)]
+    seen,counts = set(),Counter()
+    with redirect_stdout(io.StringIO()):
+        for i,current in enumerate(chain,1):
+            if (i==len(chain) and i>1 and not (current/'PLAN.csv').exists()
+                    and not (current/'RESULTS.csv').exists()):
+                analysis(current)
+                rows = []
+                break
+            rows = verified_rows(current,seen)
+            if i<len(chain):
+                require(len(rows)==40, f'{current.name} не завершена')
+                review_binding(current)
+            counts.update(r['decision'] for r in rows)
+    total = sum(counts.values())
+    print(f"| {folder.name} | {len(chain)} | {len(rows)}/40 | {total} | "
+          f"{counts['REJECT']} | {counts['INSUFFICIENT']} | {counts['ADVANCE']} |")
+    return total
 
 
 def goals(folder):
@@ -171,21 +210,30 @@ def goals(folder):
 
 
 def main():
-    stages = {'status': status, 'analysis': analysis, 'plan': plan, 'rounds': rounds, 'review': review, 'goals': goals}
+    stages = {'status': status, 'summary': summary, 'analysis': analysis, 'plan': plan,
+              'rounds': rounds, 'review': review, 'goals': goals}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=stages)
     args = parser.parse_args()
     failures = 0
+    total = 0
+    if args.stage=='summary':
+        print('| Стратегия | Серия | В серии | Всего | Отказ | Мало данных | К следующей проверке |')
+        print('|---|---:|---:|---:|---:|---:|---:|')
     folders = [ROOT] if args.stage == 'goals' else [ROOT / s for s in STRATEGIES]
     for folder in folders:
         try:
             if args.stage=='goals':
                 goals(folder)
+            elif args.stage=='summary':
+                total += summary(folder)
             else:
                 series(folder,stages[args.stage])
         except (ValueError, OSError, csv.Error) as exc:
             print(folder.name, 'НЕ ПОДТВЕРЖДЕНО', exc, file=sys.stderr)
             failures += 1
+    if args.stage=='summary' and not failures:
+        print(f'Подтверждено кругов за все новые серии — {total}.')
     return int(bool(failures))
 
 

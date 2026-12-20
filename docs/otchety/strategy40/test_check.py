@@ -95,6 +95,7 @@ class Registry(unittest.TestCase):
             check.series(self.d,check.status)
         (later/'ANALYSIS.md').write_text('S2 https://example.com/ ../REVIEW.md')
         self.assertEqual(check.series(self.d,check.status),0)
+        self.assertEqual(check.summary(self.d),40)
         for stage in (check.plan,check.rounds,check.review):
             with self.assertRaises(FileNotFoundError):
                 check.series(self.d,stage)
@@ -111,12 +112,19 @@ class Registry(unittest.TestCase):
         write(later/'RESULTS.csv',check.RESULT,[row])
         with self.assertRaisesRegex(ValueError,'повтор свидетельства'):
             check.series(self.d,check.status)
+        with self.assertRaisesRegex(ValueError,'повтор свидетельства'):
+            check.summary(self.d)
         for i in [3,5]:
             path = later/row[i]
             path.write_text('new '+path.name)
             row[i+1] = check.sha(path)
         write(later/'RESULTS.csv',check.RESULT,[row])
         self.assertEqual(check.series(self.d,check.status),1)
+        self.assertEqual(check.summary(self.d),41)
+        (self.d/'REVIEW.md').write_text('ANALYSIS.md')
+        with self.assertRaisesRegex(ValueError,'реестру'):
+            check.summary(self.d)
+        (self.d/'REVIEW.md').write_text('ANALYSIS.md '+check.sha(self.r))
         (self.d/'series04').mkdir()
         with self.assertRaisesRegex(ValueError,'series03'):
             check.series(self.d,check.plan)
