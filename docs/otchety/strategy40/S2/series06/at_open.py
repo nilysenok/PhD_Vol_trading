@@ -53,6 +53,12 @@ def calculate(p,module,output,n):
 
 def mixed(p,rules,cfg,groups):
     p.scenario=cfg
+    if len(groups)>1:
+        assert sorted(k for group in groups for k in group)==sorted(rules)
+        out={}
+        for group in groups:
+            out.update(mixed(p,{k:rules[k] for k in group},cfg,[group]))
+        return out
     group,=groups
     assert sorted(group)==sorted(rules)
     books,schedule={},{}
@@ -64,7 +70,7 @@ def mixed(p,rules,cfg,groups):
         books[k]=b
         for row in b:
             schedule.setdefault((row['day'],row['j']),[]).append((k,row))
-    weights=np.ones_like(rules['D'].reference)
+    weights=np.ones_like(next(iter(rules.values())).reference)
     wallets={k:[cfg.reserve]*M for k in group}
     blocked={}
     for (d,j),jobs in sorted(schedule.items()):
@@ -78,6 +84,12 @@ def mixed(p,rules,cfg,groups):
             assert 2<=slot<=52-cfg.delay
             rule=replace(rules[k],entry=slot)
             turn=cap(p,slot+cfg.delay,cfg.upper)
+            if hasattr(p,'peer'):
+                peer=p.peer[k,d+p.first,j]
+                for h in group:
+                    old=blocked.get((h,peer))
+                    gain=old[1] if old and old[0]<d else 0
+                    money=min(money,wallets[h][peer]+gain)
             if hasattr(p,'prepare'):
                 p.prepare(p,k,row,cfg,books[k][books[k]['day']<d])
             fill(p,row,rule,cfg,money,turn,weights,k)

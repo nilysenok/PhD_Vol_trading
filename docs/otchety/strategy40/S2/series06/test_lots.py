@@ -50,3 +50,30 @@ def test_late_better_candidate_cannot_replace_the_first_hour_order():
     v[2]=v[1]
     z[2]=z[1]
     assert choose(t,z,{j:1. for j in t},v)[:2]==({1,4},{1,4})
+
+
+def test_paired_reservation_survives_missing_price_and_one_sided_fill():
+    from .rules290 import pair,OTHERS,tag
+    from .rules267 import choose
+    from .at_open import mixed
+    p,_=example()
+    p.peer,p.entries={},{}
+    j=next(iter(OTHERS))
+    v=OTHERS[j][0]
+    z=np.full((139,17,12),np.nan)
+    z[120:126,j,0]=-1.
+    z[120:126,v,0]=1.
+    h=z<0
+    s=np.ones_like(z)
+    c,u=pair(p,z,s,h)
+    r={k:choose(p,k,z,s,m) for k,m in zip('CU',[c,u])}
+    p.extra_fields=[('pair_id','i4'),('mate','i2')]
+    p.prepare=tag
+    p.open[120,j,10]=np.nan
+    p.present=np.isfinite(p.open)
+    p.open[124,v,8]=50.
+    b=mixed(p,r,Scenario(),[('C','U')])
+    x,y=b['C'],b['U']
+    assert list(x['day'])==[0,5] and list(y['pair_id'])==[1,6]
+    assert x[0]['q']==0<y[0]['q'] and x[0]['mate']==v and y[0]['mate']==j
+    assert x[1]['limit']==y[1]['limit']<x[0]['limit']

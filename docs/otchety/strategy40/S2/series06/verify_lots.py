@@ -108,3 +108,92 @@ def verify289(p,sig):
                         used[i,[j,*groups.get(j,[])]]=True
             yield h,z,sc['A'],(a,b,c,d)
     return filtered(p,sig,generate())
+
+
+def verify290(p,sig):
+    from series05.verify_loss import previous
+    from series02.verify import old_median
+    from .verify_later import neighbors
+    names=neighbors()
+    strong=previous(p)
+    hours=list(clock_rows(p))
+    sectors={k:np.zeros((12,*strong.shape),bool) for k in 'CU'}
+    booked=set()
+    p.peer={}
+    for i in range(p.first,len(strong)-4):
+        shocks=[(h,z[i,j]/sc['A'][i,j],j) for h,(_,z,sc,masks) in enumerate(hours)
+                for j in names if masks[0][i,j]]
+        if not shocks:
+            continue
+        t,_,j=min(shocks)
+        quotes=hours[t][1][i]
+        candidates=sorted((quotes[k],k) for k in names[j] if quotes[k]>=0)
+        if not candidates:
+            continue
+        v=candidates[0][1]
+        if (i,j) in booked or (i,v) in booked:
+            continue
+        for label,target,other in [('C',j,v),('U',v,j)]:
+            p.peer[label,i,target]=other
+            sectors[label][t,i,target]=True
+            booked.update((h,target) for h in range(i,i+5))
+    def generate():
+        for t,(a,z,sc,masks) in enumerate(hours):
+            reg=np.zeros_like(strong)
+            for j in range(17):
+                first=p.first+(26*t-3*j)%312
+                reg[first::312,j]=True
+            w=(p.low[:,:,a:a+3]*p.volume[:,:,a:a+3]).sum(2)
+            hot=w>2*old_median(w)
+            valid=np.isfinite(p.close[:,:,a-6:a]).all(2)&(sc['B']>0)&(sc['A']>0)
+            up=strong&valid&(z>0)&(z>old_median(z)+3*sc['A'])
+            yield a,z,sc['A'],(masks[0],masks[0]&hot,sectors['C'][t],reg,up&hot,sectors['U'][t])
+    entry=ordinary(p,sig,generate(),keys='ABCDTU')
+    for k in 'ABDT':
+        for d,j in zip(*np.where(sig[k+'signal'])):
+            p.peer[k,d+p.first,j]=j
+    previous_proof=p.proof
+    cache={}
+    def proof(key,book,report):
+        previous_proof(key,book,report)
+        for r in book:
+            d,j=int(r['day']),int(r['j'])
+            assert r['pair_id']==(d+1 if key in 'CU' else 0)
+            assert r['mate']==(p.peer[key,d+p.first,j] if key in 'CU' else -1)
+        cache[key]=(book,report)
+        if len(cache)<6:
+            return
+        def value(r):
+            i=r['day']+p.first
+            index=p.market[i+4,r['sell']%54,0]/p.market[i,r['buy'],0]-1
+            return r['net']-index*r['debit']
+        total=np.zeros(2)
+        count=np.zeros(2,int)
+        assert len(cache['C'][0])==len(cache['U'][0])
+        for x,y in zip(cache['C'][0],cache['U'][0]):
+            assert x['limit']==y['limit'] and x['day']==y['day']
+            if min(x['q'],y['q'])<=0:
+                continue
+            v=value(x)/x['debit']-value(y)/y['debit']
+            if np.isfinite(v):
+                t=int(x['day']>=p.split)
+                count[t]+=1
+                total[t]+=v*min(x['debit'],y['debit'])/100
+        assert list(count)==cache['C'][1]['matches']
+        assert np.allclose(total,cache['C'][1]['matched'],atol=1.e-6,rtol=0)
+        slots={}
+        for k in 'AD':
+            for r in cache[k][0]:
+                if r['q']>0 and np.isfinite(value(r)):
+                    ix=k,r['buy'],int(r['day']>=p.split)
+                    slots.setdefault(ix,np.zeros(2))[:]+=[value(r),r['debit']]
+        result=np.zeros(2)
+        for t in (0,1):
+            for h in range(54):
+                (a,u),(d,v)=[slots.get((k,h,t),(0,0)) for k in 'AD']
+                if u*v>0:
+                    result[t]+=min(u,v)*(a/u-d/v)/100
+        assert np.allclose(result,cache['A'][1]['balanced'],atol=1.e-6,rtol=0)
+        cache.clear()
+    p.proof=proof
+    return entry
