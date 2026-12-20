@@ -102,3 +102,37 @@ def verify305(p,sig):
         assert np.allclose(cash,v['B']['sector'],atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entry
+
+
+def verify306(p,sig):
+    from series03.verify_orders import up
+    from series04.verify import reserve
+    n=up(p)[2]
+    prior=reserve(p,n,5)
+    def when(k,i,j,h):
+        if k in 'DT':
+            return h,True
+        if k=='U':
+            return 46,True
+        if not n[i,j]:
+            return 46,k!='C'
+        if k=='B':
+            return 51,p.close[i,j,50]>=p.close[i,j,45]
+        return 46,k=='C'
+    entry=protect(p,sig,base(p),'ABCDTU',when,dict(A='U',B='U',C='U',T='D'))
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k,r in b.items():
+            i,j=p.first+r['day'],r['j']
+            raw=n[i,j]
+            late=prior[i,j]
+            for label,mask in zip(('raw','prior'),(raw,late)):
+                assert sum(r['q'][mask]>0)==v[k][label] and sum(r['net'][mask])/100==v[k][label+'_net']
+            if k in 'ABC':
+                confirm(p,r,b['T'],v[k]['original'],cfg)
+                confirm(p,r[raw],b['T'][raw],v[k]['on_n'],cfg)
+        for a,c,u in zip(b['A'],b['C'],b['U']):
+            assert np.array_equal(c if n[p.first+u['day'],u['j']] else a,u)
+    p.prove_pairs=prove
+    return entry

@@ -170,3 +170,16 @@ def test_only_other_names_count_and_the_market_must_already_be_visible():
     p.close[120,u,9]=101
     p.close[120,j,45]=50
     assert wait(p,120,j,10,z)==(False,False,True)
+
+
+def test_only_the_delayed_branch_depends_on_the_later_rebound():
+    from .rules306 import plan
+    p,x=example()
+    y=p.close[120,0]
+    h=np.full(x.shape,37)
+    for value in (99.,100.,101.,np.nan):
+        y[50]=value
+        entry,mask=plan(p,h,x)
+        assert not mask['A'][120,0] and mask['C'][120,0]
+        assert entry['B'][120,0]==51 and mask['B'][120,0]==(value>=100.)
+        assert entry['B'][120,1]==46 and mask['B'][120,1]
