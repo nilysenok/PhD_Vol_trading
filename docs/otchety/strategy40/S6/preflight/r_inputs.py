@@ -14,6 +14,7 @@ from envelope import KRUGI, ROLES, SYMBOLS, TEMP, require, sha
 
 DIAP = KRUGI.parents[3]
 sys.path[:0] = [str(KRUGI),str(DIAP/'scripts/diap')]
+from step_projection import nominal_table, bounded_rate
 from c102_provenance import digest
 from c103_units import adjust_bars, adjust_dividends, load_actions as units
 from c104_artifacts import canonical
@@ -31,8 +32,8 @@ END = pd.Timestamp('2021-12-30')
 STOP = END+pd.Timedelta(days=1)
 RATE = 'rate_base_nominal'
 REF = 'C118:S6-1'
-IMPORTED = ('index_bars','index_days','dividends')
-ALL_KEYS = {*('M10_'+t for t in SYMBOLS),*IMPORTED,'rate','goals'}
+IMPORTED = ('rate','index_bars','index_days','dividends')
+ALL_KEYS = {*('M10_'+t for t in SYMBOLS),*IMPORTED,'goals'}
 
 
 def signed(path, pin):
@@ -101,13 +102,14 @@ def authenticate(path,role,pins):
             and re.fullmatch('[a-f0-9]{32}',a['attempt_id']),'C118 binding')
     folder = 'id_'+REF.encode().hex()+'_'+a['attempt_id']
     require(z['manifest']==folder+'/manifest.json','C118 path')
+    require(checked_bytes(path/folder/'START.json')==(canonical(a)+'\n').encode(),'C118 START binding')
     raw = signed(path/z['manifest'],z['manifest_sha256'])
     item = select_manifest(raw)
     require(all(item[k]==v for k,v in identity.items()),'C118 manifest binding')
     return prov, item['views']['primary'], folder, z['manifest_sha256']
 
 
-def nominal(path, role, pins):
+def nominal(path, role, pins, calendar):
     prov, view, folder, seal = authenticate(path,role,pins)
     meta = view['metadata']
     facts = rates.proof()
@@ -116,15 +118,13 @@ def nominal(path, role, pins):
             'nominal source facts')
     rc = view['artifacts']['c105_'+RATE]
     require(rc['path']==folder+'/primary/c105_rate_base_nominal.parquet','rate path')
-    frame = pd.read_parquet(BytesIO(signed(path/rc['path'],rc['sha256'])))
-    require(list(frame)==rc['columns']==['date','nominal_rate'] and len(frame)==rc['rows']
-            and list(map(str,frame.dtypes))==rc['dtypes'],'rate schema')
     schema = meta['rate_evidence_schema'][RATE]
-    steps = pd.Series(frame.nominal_rate.to_numpy(),index=pd.DatetimeIndex(frame.date).rename(
-                      schema['index_name']),name=schema['name'])
+    steps = nominal_table(calendar,rc,schema,folder)
     require(str(steps.dtype)==schema['dtype']=='float64' and len(steps)>0 and steps.index[0]==START
             and steps.index.max()<=END and digest(steps)==schema['sha256']==prov['selected_sources'][RATE],
             'nominal source SHA')
+    require(np.array_equal(steps.reindex(calendar.index,method='ffill').to_numpy().view('uint64'),
+                           calendar.to_numpy().view('uint64')),'nominal calendar mismatch')
     return steps,prov,seal
 
 
@@ -141,7 +141,14 @@ def selected(root,pins):
     for key in IMPORTED:
         ref = refs[key]
         require(ref['path']==f'selected/{key}.parquet','1734 path')
-        value = pd.read_parquet(BytesIO(signed(root/ref['path'],ref['sha256'])))
+        data = signed(root/ref['path'],ref['sha256'])
+        if key=='rate':
+            require(re.fullmatch('[a-f0-9]{64}',ref['selected_sha256'])
+                    and proof['inputs']['rate']['selected_rate_sha256']==ref['selected_sha256'],
+                    '1734 rate evidence')
+            result[key] = bounded_rate(data,ref['schema'])
+            continue
+        value = pd.read_parquet(BytesIO(data))
         if key!='dividends':
             require(list(value)==['__series_value__'],'Series wrapper')
             value = value.iloc[:,0].rename(ref['schema']['name'])
@@ -255,10 +262,11 @@ def recover_inputs(base, role, fixture_pins=None, aux_pins=None):
     """The public boundary accepts *only* generated trees with explicit generated pins."""
     require(base.resolve(strict=True)==base and TEMP in base.parents and base.name=='generated'
             and fixture_pins is not None and tuple(fixture_pins) not in PINS.values(),'generated only')
-    steps, proof, seal = nominal(base/role,role,fixture_pins)
+    aux = selected(base/'1734',aux_pins)
+    steps, proof, seal = nominal(base/role,role,fixture_pins,aux['rate'])
     from c131_generated import _descriptors
     require(proof['control_descriptors']==_descriptors(),'generated control identity')
-    views = assemble(bars_panel(base/'M10'),selected(base/'1734',aux_pins),steps)
+    views = assemble(bars_panel(base/'M10'),aux,steps)
     fx = fingerprints(views)
     require(all(proof[k]==v for k,v in fx.items()),'C118 selected sources mismatch')
     return views, fx, seal

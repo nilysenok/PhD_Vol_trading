@@ -11,6 +11,7 @@ from envelope import TEMP, HERE, ROLES, PROJECT, sha, require
 from forecast import journal
 from bridge import context, run, DIAP, ALL, packed
 from c131_budget import checked_bytes, parse_entry
+from bridge import REF_TABLES, KEYS
 
 
 def verify_pair(path,kind,freeze):
@@ -29,6 +30,9 @@ def verify_pair(path,kind,freeze):
                 and all(e['run_id']==rows[2]['run'] and e['role']==role and e['status']=='START'
                         for e in starts),'start binding')
         ref = rows[-1]
+        require(set(ref['witness'])=={*REF_TABLES,*('c105_'+k for k in KEYS)}
+                and ref['synthetic_originals'] is True and
+                all(re.fullmatch('[a-f0-9]{64}',v) for v in ref['witness'].values()),'C118 byte witnesses')
         require(ref['max_abs']<=2e-12 and ref['tables']==13 and
                 ref['orders']==ref['filled']==(238 if kind=='positive' else 0),'REF replay')
         require(len(rows[-2]['files'])==265 and rows[-2]['charged']<2**30,'saved set')

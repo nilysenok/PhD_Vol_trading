@@ -163,3 +163,101 @@ def test_signed_aux_and_edge(tmp_path):
         frame.to_parquet(dest,index=False)
         with pytest.raises(ValueError,match='overlap'):
             bars_panel(base/'M10')
+
+
+def test_witness(tmp_path):
+    from c104_artifacts import save_table
+    from witness import encode
+    p = tmp_path/'old/primary/orders.parquet'
+    p.parent.mkdir(parents=True)
+    f = pd.DataFrame(dict(ticker=['A','B'],bar=[0,5]))
+    rc = save_table(f,p,tmp_path)
+    assert encode(f,rc,'orders','old')==p.read_bytes()
+    for change in (f.iloc[::-1].reset_index(drop=True),f.astype({'bar':float}),f.iloc[:0],
+                   f[['bar','ticker']],f.assign(bar=[0,6]),f.set_index('ticker',drop=False)):
+        with pytest.raises(ValueError):
+            encode(change,rc,'orders','old')
+    for field in (dict(path='../../x'),dict(rows=2.),dict(sha256='a'*64)):
+        with pytest.raises(ValueError):
+            encode(f,dict(rc,**field),'orders','old')
+
+
+@pytest.mark.parametrize('name',['orders','ledger','events','decisions','crossings'])
+def test_empty_schema(name,tmp_path):
+    from witness import encode
+    from c104_artifacts import save_table
+    p = tmp_path/('old/primary/'+name+'.parquet')
+    p.parent.mkdir(parents=True)
+    f = pd.DataFrame(columns=['ticker','bar'])
+    if name=='decisions':
+        f['selected'] = pd.Series(dtype=bool)
+    rc = save_table(f,p,tmp_path)
+    typed = f.astype({'bar':'int64'})
+    assert encode(typed,rc,name,'old')==p.read_bytes()
+    with pytest.raises(ValueError):
+        encode(typed,dict(rc,dtypes=list(map(str,typed.dtypes))),name,'old')
+    with pytest.raises(ValueError,match='past dtypes'):
+        encode(typed,dict(rc,path='old/primary/dni.parquet'),'dni','old')
+
+
+def test_missing_repeated_step(tmp_path):
+    from c104_artifacts import save_table
+    from fixture import reference_steps
+    from step_projection import restore, nominal_table
+    from c_dannye import _v_kalendar
+    expected = reference_steps()
+    calendar = _v_kalendar(expected,START,STOP-pd.Timedelta(days=1))
+    steps = restore(calendar)
+    assert steps.equals(expected) and steps.loc['2017-12-18']==calendar.loc['2017-12-17']
+    schema = dict(name=expected.name,index_name=expected.index.name)
+    more = expected.copy()
+    more.loc[pd.Timestamp('2018-03-01')] = .10
+    more = more.sort_index()
+    assert _v_kalendar(more,START,calendar.index[-1]).equals(calendar)
+    for folder,s in (('real',expected),('lost',more)):
+        p = tmp_path/folder/'primary/c105_rate_base_nominal.parquet'
+        p.parent.mkdir(parents=True)
+        record = save_table(pd.DataFrame(dict(date=s.index,nominal_rate=s.to_numpy())),p,tmp_path)
+        if folder=='lost':
+            with pytest.raises(ValueError,match='past table shape'):
+                nominal_table(calendar,record,schema,folder)
+        else:
+            pd.testing.assert_series_equal(nominal_table(calendar,record,schema,folder),expected)
+            changed = calendar.copy()
+            changed.loc['2015-01-01':] = .11
+            with pytest.raises(ValueError,match='SHA'):
+                nominal_table(changed,record,schema,folder)
+    for bad in (calendar.iloc[1:],calendar.iloc[:-1],calendar.iloc[::-1],
+                calendar.rename('other'),calendar.astype('float32'),calendar.drop(calendar.index[202])):
+        with pytest.raises(ValueError):
+            restore(bad)
+
+
+def test_all_times():
+    from witness import time_hashes
+    from envelope import SYMBOLS
+    ts = pd.date_range('2015-01-02 10:00',periods=2,freq='10min')
+    frames = {s:dict(rows=2,time_sha256=sha(ts.asi8.astype('<i8').tobytes())) for s in SYMBOLS}
+    book = pd.concat([pd.DataFrame(dict(ticker=s,bar=[0,1],vremya=ts,position=0.)) for s in SYMBOLS],
+                     ignore_index=True)
+    time_hashes(book,frames)
+    book.loc[7,'vremya'] += pd.Timedelta(minutes=1)
+    with pytest.raises(ValueError,match='time inventory'):
+        time_hashes(book,frames)
+
+
+def test_rate_physical_selection():
+    from step_projection import bounded_rate
+    from r_inputs import selected_schema
+    from fixture import reference_steps
+    from c_dannye import _v_kalendar
+    s = reference_steps()
+    s.loc[START-pd.Timedelta(days=1)] = .055
+    day = _v_kalendar(s,START-pd.Timedelta(days=1),STOP-pd.Timedelta(days=1))
+    wire = day.to_frame('__series_value__').to_parquet(index=True,row_group_size=317)
+    assert bounded_rate(wire,selected_schema(day)).equals(day.loc[START:])
+    with pytest.raises(ValueError):
+        bounded_rate(wire,dict(selected_schema(day),shape=[1]))
+    day.loc[STOP] = .10
+    with pytest.raises(ValueError,match='1734 rate bound'):
+        bounded_rate(day.to_frame('__series_value__').to_parquet(index=True),selected_schema(day))

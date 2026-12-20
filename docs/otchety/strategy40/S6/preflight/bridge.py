@@ -1,5 +1,6 @@
 """Generate and validate the two C131 books on a fully isolated, generated source package."""
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,8 @@ from forecast import journal, GIB
 from rupture import room
 from r_inputs import (DIAP, REF, authenticate, recover_inputs, fingerprints, signed, PINS)
 from fixture import place, reference
+from witness import encode, time_hashes
+from c105_savedrates import KEYS
 from publication import (Session, WaveBudget, ALL, saved, analyse, read_analysis, binding)
 from c104_artifacts import canonical, directory_sync
 from c104_provenance import source_closure
@@ -35,8 +38,8 @@ def context():
     value = versions()
     paths = [HERE/name for name in ('bridge.py','fixture.py','publication.py','r_inputs.py',
              'envelope.py','forecast.py','rupture.py','admission.py','test_bridge.py','test_guards.py','check.py',
-             'acceptance.py','ENTRY.md','LIMITS.md','LIMITS2.md','crash01.jsonl','limit02.jsonl')]
-    paths += [HERE.parents[1]/'R_1734_01.jsonl', HERE.parents[1]/'R_INPUTS.md',HERE.parents[1]/'S5/s6_load_audit.py',
+             'acceptance.py','reconcile.py','step_projection.py','witness.py','ENTRY.md','LIMITS.md','LIMITS2.md','crash01.jsonl','limit02.jsonl')]
+    paths += [HERE.parents[1]/'R_1734_01.jsonl', HERE.parents[1]/'R_INPUTS.md',HERE.parents[1]/'R_RESTORE.md',HERE.parents[1]/'S5/s6_load_audit.py',
               HERE.parents[1]/'S5/S6_LOAD.md']
     paths += [KRUGI/(m+'.py') for m in ['c118_pipeline','c118_independent_pipeline','c118_store',
               'c124_reference','s5_1734_r_independent_inputs','c105_savedrates','c105_inputs','c110_stage']]
@@ -63,24 +66,32 @@ def reference_check(current, path, role, pins, descriptors):
     for key in ('input_arrays','input_bar_inventory','source_digest','rate_view_id','rate_view_proof',
                 'rate_evidence_schema','policy_years','offset'):
         nested(old['metadata'][key],new['metadata'][key],key,stats,True)
-    for name in REF_TABLES:
+    confirmed = {}
+    generated = tuple(pins)!=tuple(PINS[role])
+    require(generated==(proof.get('synthetic') is True),'C118 reference mode')
+    for name in REF_TABLES+['c105_'+k for k in KEYS]:
         record = old['artifacts'][name]
-        require(record['path']==folder+'/primary/'+name+'.parquet','past table location')
-        raw = signed(path/record['path'],record['sha256'])
-        import io
-        past = pd.read_parquet(io.BytesIO(raw))
         now = new['tables'][name]
-        require(list(past)==record['columns']==list(now) and list(map(str,past.dtypes))==record['dtypes']
-                and len(past)==record['rows']==len(now),'past table shape '+name)
-        compare_table(past,now,[],name,stats,exact=name=='positions')
+        raw = encode(now,record,name,folder)
+        if generated:
+            require(raw==signed(path/record['path'],record['sha256']),'synthetic original bytes '+name)
+        past = pd.read_parquet(io.BytesIO(raw))
+        require(list(past)==record['columns'] and list(map(str,past.dtypes))==record['dtypes']
+                and len(past)==len(now),'past table readback '+name)
+        confirmed[name] = sha(raw)
+        if name in REF_TABLES:
+            compare_table(past,now,[],name,stats,exact=name=='positions')
+        else:
+            pd.testing.assert_frame_equal(past,now,check_exact=True)
+    stats.update(witness=confirmed,synthetic_originals=generated)
     book = new['tables']
     # Decide solely from selected evidence, not from either implementation's entry routine.
     orders = book['orders']
     buys = 0
+    horizon = book['positions'].vremya.max()+pd.Timedelta(minutes=10)
     for ticker,part in orders.groupby('ticker'):
         series = book['positions'].loc[book['positions'].ticker==ticker].reset_index(drop=True)
         ts = pd.DatetimeIndex(series.vremya)
-        horizon = max(book['positions'].vremya)+pd.Timedelta(minutes=10)
         for order in part.itertuples():
             d = ts[order.bar].normalize()
             opening = d+pd.Timedelta(hours=18,minutes=20)
@@ -136,6 +147,7 @@ def compare_pair(root,kind,refs,pins,descriptors,emit):
         for views in book.values():
             for view in views.values():
                 t = view['tables']
+                time_hashes(t['positions'],view['metadata']['input_arrays']['frames'])
                 verify_input_proof(t['positions'],view['metadata']['input_arrays'],
                                    rates=t['rate'],calendar=t['source_calendar'])
         result = reference_check(book,refs[role],role,pins[role],descriptors)

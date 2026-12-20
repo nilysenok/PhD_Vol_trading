@@ -83,10 +83,10 @@ def history_inputs(sess,go,pin,proof):
             and log['status']=='START' and log['provenance_sha256']==sess.h,'missing BOOT')
     sess.b.check()
     legacy = DIAP/'data/run'/f'diap_c118_{role}_01'/'selected'
-    steps,proof,seal = nominal(legacy,role,PINS[role])
+    aux = selected(DIAP/'data/run/diap_s5_1734_R_independent_01',AUX_PINS)
+    steps,proof,seal = nominal(legacy,role,PINS[role],aux['rate'])
     descriptors = control_descriptors()
     require(descriptors==proof['control_descriptors']==_descriptors(),'355 or 1401 changed')
-    aux = selected(DIAP/'data/run/diap_s5_1734_R_independent_01',AUX_PINS)
     raw = bars_panel(DIAP/'moex_discovery/data/final_v6/candles_10m/stocks')
     views = assemble(raw,aux,steps)
     fx = fingerprints(views)

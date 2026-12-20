@@ -30,6 +30,14 @@ def panel(kind):
     return pd.concat(prices,ignore_index=True)
 
 
+def reference_steps():
+    steps = nominal().copy()
+    steps.loc[START] = .055
+    steps.loc[pd.Timestamp('2014-03-03')] = .07
+    steps.loc[pd.Timestamp('2017-12-18')] = .10  # mandatory boundary, no change
+    return steps.sort_index().rename_axis(None).rename(None)
+
+
 def aux_values(raw):
     times = pd.DatetimeIndex(raw.vremya.unique(),name='begin')
     times = times[(times.dayofweek<5)&(times.hour<19)]
@@ -37,7 +45,11 @@ def aux_values(raw):
     daily = ix.groupby(ix.index.normalize()).last().rename_axis('den')
     dividends = pd.DataFrame(dict(ticker=['IRAO','IRAO','SBER'],
         last_cum=pd.to_datetime(['2014-10-03','2016-01-06','2018-01-08']),dps=[.4,40.,.15]))
-    return dict(index_days=daily,index_bars=ix,dividends=dividends)
+    from c_dannye import _v_kalendar
+    steps = reference_steps()
+    steps.loc[START-pd.Timedelta(days=7)] = .055
+    rate = _v_kalendar(steps,START-pd.Timedelta(days=7),END)
+    return dict(index_days=daily,index_bars=ix,dividends=dividends,rate=rate)
 
 
 def place(path,kind):
@@ -63,7 +75,8 @@ def place(path,kind):
         tbl.to_parquet(dest,index=True)
         refs[k] = dict(path=str(dest.relative_to(root)),sha256=sha(dest.read_bytes()),
                        selected_sha256=selected_digest(obj),schema=selected_schema(obj))
-    doc = dict(selected_refs=refs,input_proof=dict(inputs={'generated':True},market_sha256='a'*64,
+    doc = dict(selected_refs=refs,input_proof=dict(inputs=dict(generated=True,
+               rate=dict(selected_rate_sha256=refs['rate']['selected_sha256'])),market_sha256='a'*64,
                selected_sha256={k:r['selected_sha256'] for k,r in refs.items() if k!='goals'}))
     for member in ('inputs.json','selected/manifest.json'):
         durable_json(root/member,doc)
@@ -74,9 +87,7 @@ def reference(base, role, raw, aux):
     """One synthetic setup call, published separately before C131 reads its rate input."""
     require(role in ROLES and TEMP in base.parents and base.name=='generated','fixture only')
     driver = importlib.import_module('c118_'+('independent_' if role==ROLES[1] else '')+'pipeline')
-    rates0 = nominal().copy()
-    rates0.loc[pd.Timestamp('2018-03-01')] = .10  # deliberate same-value step
-    views = assemble(raw,aux,rates0)
+    views = assemble(raw,aux,reference_steps())
     fx = fingerprints(views)
     proof = dict(**fx,role=role,round='C118',synthetic=True,control_descriptors=_descriptors(),
                  rate_view=dict(rates.proof(),selected_hashes={k:fx['selected_sources'][k] for k in KEYS}))
