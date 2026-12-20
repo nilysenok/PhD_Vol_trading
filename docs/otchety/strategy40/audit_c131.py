@@ -59,6 +59,8 @@ def verify_tree(root, events, scope, role, identities):
            [r['name'] for r in starts] == NAMES, 'calls')
     records = list(csv.reader(read(root / 'attempts.csv').decode().splitlines()))
     demand(len(records) == 9, 'accounting')
+    prefixes = read(root / 'attempts.csv').splitlines(keepends=True)
+    calls = [e for e in events if e['event'] == 'CALL']
     for i, (start, end, row) in enumerate(zip(starts, journal[2:-1:2], records[1:]), 1):
         aid = start['attempt_id']
         demand(aid == end['attempt_id'] and aid not in identities and re.fullmatch('[a-f0-9]{32}', aid),
@@ -67,11 +69,44 @@ def verify_tree(root, events, scope, role, identities):
         fields = ['attempt_id', 'run_id', 'provenance_sha256']
         label = '; '.join([start['name'], 'START', scope+' T-S6']+[k+'='+start[k] for k in fields])
         demand(row == [str(i), label]+['']*6, 'unregistered start')
+        demand(sha256(b''.join(prefixes[:i+1])).hexdigest() == calls[i-1]['registry'], 'CSV prefix')
         prefix = 'selected/id_'+start['name'].encode().hex()+'_'+aid+'/'
         demand(json.loads(read(root / prefix / 'START.json')) == start and
                end['name'] == start['name'] and files[prefix+'manifest.json'] == end['manifest_sha256'],
                'manifest binding')
     print(scope, role, len(files), 'files, 232 tables, 8 calls, charged', pub['charged'])
+
+
+def receipt(role, attempt, proof_pin, log_pin):
+    """Verify only file hashes, STARTs and bookkeeping for a completed historical role."""
+    demand(role in ('author','independent') and re.fullmatch('[0-9]{2}', attempt), 'role')
+    demand(all(re.fullmatch('[a-f0-9]{64}', pin) for pin in (proof_pin,log_pin)), 'pins')
+    name = 'C131_'+role+'_'+attempt
+    go = read(HERE/(name+'.json'))
+    auth, = lines(go)
+    demand(auth == dict(decision='GO', round='C131', role=role, attempt=attempt, proof_sha256=proof_pin,
+                        out='data/run/strategy40/S6/'+name, calls=8, cutoff='2021-12-30'), 'decision')
+    proof = lines(read(CHECK/('check'+attempt+'.jsonl'), proof_pin))
+    demand(proof[-1]['event'] == 'PASS', 'incomplete check')
+    root = BASE/name
+    history = lines(read(root/'run.jsonl', log_pin))
+    demand([row['event'] for row in history] == ['START','BOOT']+['CALL']*8+['PUBLISHED','SUCCESS']
+           and all(row['role'] == role for row in history), 'role incomplete')
+    start, boot = history[:2]
+    demand(start['go'] == sha256(go).hexdigest() and start['proof'] == proof_pin
+           and start['sources'] == proof[-1]['context_sha'] and start['attempt'] == attempt, 'binding')
+    payload = read(root/role/'boot.jsonl').splitlines(keepends=True)[0]
+    demand(sha256(payload).hexdigest() == boot['boot'] and json.loads(payload)['run_id'] == boot['run'],
+           'BOOT mismatch')
+    pub = history[-2]
+    # Budget.check measures additional volume-wide use again after PUBLISHED.
+    demand(0 <= pub['counted'] <= pub['charged'] <= history[-1]['charged'] <= 2**30 and
+           len(pub['files']) == 267 and
+           sum((root/role/k).stat().st_size for k in pub['files']) == pub['logical'] and
+           all(pub['files'][k] == v for k,v in pub['binding'].items()), 'publication')
+    verify_tree(root/role, history, 'R', role, set())
+    read(root/'run.jsonl', log_pin)
+    print('PASS', name, log_pin)
 
 
 def verify_originals(root, records, role):
