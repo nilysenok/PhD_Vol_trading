@@ -46,3 +46,18 @@ def test_pooled_half_hours_exclude_all_prices_from_the_decision_day():
     assert np.isnan(s[4,0,0]) and m[5,0,0]==29.5 and m[10,0,0]==89.5
     z[10]=0
     assert pooled(z)[0][10,0,0]==m[10,0,0] and pooled(z)[0][11,0,0]!=m[11,0,0]
+
+
+def test_recurring_uses_prior_hour_and_no_later_volume():
+    from .rules269 import recurring
+    p,_=example()
+    y=np.ones((139,17,12))
+    y[123,0,0]=-1
+    p.close[123,0,9]=90.
+    p.volume[121:125,0,4:10]=np.array([10.,20.,30.,5.])[:,None]
+    a,b,c=recurring(p,y)
+    assert a[124,0,0] and b[124,0,0] and c[124,0,0]
+    p.volume[124,0,10]=2000
+    p.close[123,0,10:16]=99.
+    a,b,c=recurring(p,y)
+    assert not a[124,0,0] and c[124,0,0]

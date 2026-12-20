@@ -96,7 +96,7 @@ def verify267(p,sig):
     return ordinary(p,sig,rows())
 
 
-def verify268(p,sig):
+def clock_rows(p):
     from series05.verify_loss import previous
     fast=previous(p)
     clocks={}
@@ -115,4 +115,26 @@ def verify268(p,sig):
             a=all_ok&(y<old_median(y)-3*sigma)
             b=all_ok&(2*y<other-6*s)
             yield t,y,dict(A=sigma,B=s,C=sigma,D=s),(a,b,a&b,all_ok&(y<m-3*s))
+    return rows()
+
+
+def verify268(p,sig):
+    return ordinary(p,sig,clock_rows(p))
+
+
+def verify269(p,sig):
+    def rows():
+        for t,y,scale,masks in clock_rows(p):
+            d=masks[0]
+            a,b,c=[np.zeros_like(d) for _ in range(3)]
+            for i,j in zip(*np.where(d)):
+                if i<20:
+                    continue
+                a[i,j]=y[i-1,j]<0 and np.any(p.close[i-1,j,t+3:t+9]>=p.open[i-1,j,t])
+                w=y[i-20:i,j]
+                b[i,j]=np.isfinite(w).all() and (w>0).sum()>=13 and w.sum()>0
+                sub=np.s_[i-3:i+1,j,t-3:t+3]
+                u,v,h,q=(p.low[sub]*p.volume[sub]).sum(axis=1)
+                c[i,j]=u<v<h and h>q
+            yield t,y,scale['A'],(a,b,c,d)
     return ordinary(p,sig,rows())
