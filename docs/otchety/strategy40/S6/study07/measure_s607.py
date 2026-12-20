@@ -25,6 +25,7 @@ from check_matched_s607 import reconstruct
 from trace_s607 import verify as trace_check
 from coverage_s607 import support,group,validate,MATCHES,PARTS
 from gates_s607 import decide
+from risk_s607 import trimmed
 
 BOOK="positions dni source_calendar rate ledger trades best5_selected decisions orders events".split()
 EXTRA="review/family.json review/holds.parquet review/panels.parquet review/rights.parquet review/ranks.parquet review/support.parquet review/charges.parquet selected/result.json".split()
@@ -97,6 +98,9 @@ def measure(role,root,files,emit):
         for k,f in record.items():
             frames.setdefault(k,[]).append(f)
         panel,rank=reconcile(source,role)
+        reduced=trimmed(panel,rank,source["rate"],5,"R")
+        w5=views[p]["primary"]["metrics"]["without_best5"]
+        require(abs(reduced["sharpe"]-w5)<=2e-12,"W5 "+p)
         for t,full in ((panel,reported),(rank,checks)):
             sub=full.loc[full.path==p,list(t)].reset_index(drop=True)
             pd.testing.assert_frame_equal(t.reset_index(drop=True),sub,check_dtype=False,check_exact=True)

@@ -42,7 +42,8 @@ def daily(frame,hour=False):
 def trades(t,r):
     t = t.copy()
     if t.empty:
-        return pd.DataFrame(),pd.DataFrame()
+        return (pd.DataFrame(columns="p field key net gross fee xs k n turn omitted unclosed".split()),
+                pd.DataFrame(columns="p field key measure n available mean q10 median q90".split()))
     t['d'] = t.entry.str[:10]
     t = add_groups(t.merge(r,on=['t','d'],validate='many_to_one'))
     t['minutes'] = (pd.to_datetime(t.exit)-pd.to_datetime(t.entry)).dt.total_seconds()/60.
@@ -84,7 +85,9 @@ def risk(d,j):
                 rec[name+'_sessions'] = int(((money.index>start)&(money.index<=end)).sum()) if pd.notna(start) else None
                 rec[name+'_days'] = (pd.Timestamp(end)-pd.Timestamp(start)).days if pd.notna(start) else None
             results.append(rec)
-    return dict(drawdown=pd.DataFrame(results),loss_counts=pd.DataFrame(counts),loss_pairs=pd.DataFrame(matrix))
+    columns=["p",*j.columns,"fall_sessions","fall_days","wait_sessions","wait_days"]
+    return dict(drawdown=pd.DataFrame(results,columns=columns),
+                loss_counts=pd.DataFrame(counts),loss_pairs=pd.DataFrame(matrix))
 
 
 def subgroups(data,analysis):

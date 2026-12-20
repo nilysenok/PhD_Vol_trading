@@ -87,3 +87,13 @@ msk,category,action,id,detail
 2026-12-20T16:53:22+0300,independent,elapsed,S607_mock_quantile,7.38
 2026-12-20T16:53:35+0300,independent,elapsed,S607_mock_core_pass,7.53
 2026-12-20T16:53:35+0300,docs,mark,S607_analysis_method,82 tests passed; percentage scale fixed for weighted quantiles
+2026-12-20T16:56:31+0300,independent,elapsed,S607_mock_ceiling,0.35
+2026-12-20T16:56:49+0300,independent,elapsed,S607_mock_ceiling_pass,8.81
+2026-12-20T16:57:35+0300,independent,elapsed,S607_mock_risk,1.32
+2026-12-20T16:58:35+0300,independent,elapsed,S607_mock_trimmed,1.39
+2026-12-20T17:00:13+0300,independent,elapsed,S607_mock_layout,4.99
+2026-12-20T17:00:26+0300,independent,elapsed,S607_mock_layout_pass,4.30
+2026-12-20T17:03:52+0300,independent,elapsed,S607_mock_complete,13.14
+2026-12-20T17:05:36+0300,independent,elapsed,S607_mock_common,13.30
+2026-12-20T17:06:53+0300,independent,elapsed,S607_mock_pins,13.13
+2026-12-20T17:06:53+0300,docs,end,S607_analysis_method,77 SHA 142 invented checks both outcomes 51 summaries

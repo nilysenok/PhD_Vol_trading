@@ -242,6 +242,7 @@ def test_empty_summary():
     for col in VALUES:
         flow[col]=flow[col].astype(float)
     flow["selected"]=False
+    flow["allowed"]=False
     flow["prompt"]=False
     flow["weekdays"]=0
     flow["closed_same"]=False
@@ -260,7 +261,7 @@ def test_empty_summary():
                decision=dict(A=dict(stage="INSUFFICIENT",money=dict.fromkeys(range(202),None),
                                     unstable=[],insufficient=[])))
     out=describe(z,None,data,dict(ranks=ranks),abc,None)
-    assert len(out)==20 and out["matched"].net.isna().all()
+    assert len(out)==27 and out["matched"].net.isna().all()
     assert len(out["means"])==144 and out["means"].mass.eq(0.).all()
 
 

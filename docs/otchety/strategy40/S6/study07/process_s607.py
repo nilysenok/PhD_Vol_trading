@@ -6,6 +6,8 @@ from coverage_s607 import NAMES,MAIN,EXTRA,PARTS,require
 from trace_s607 import LEGS,LEVEL_FIELDS,HIGHS
 from components_s607 import components
 from axes_s607 import changes
+from night_s607 import threshold,breakdown
+from cohorts_s607 import bridge
 from finance_s607 import portfolios,attribution,deposits
 
 
@@ -182,9 +184,12 @@ def describe(rights,prefix,primary,review,family,total):
     trace=primary["I"]
     financial=set(pd.to_datetime(primary["D"].d.unique()))
     omitted,masks=changes(family,total)
-    return dict(**components(rights,trace,active,review["ranks"],family),
+    reserve=deposits(flow,fills)
+    return dict(**bridge(fills,active,review["ranks"],flow,rights),
+                **breakdown(flow,rights,fills,active,reserve),threshold=threshold(fills,active),
+                **components(rights,trace,active,review["ranks"],family),
                 **attribution(fills,active,family),**study(rights,trace,flow,fills),
-                calendar=availability(rights,financial),reservation=deposits(flow,fills),
+                calendar=availability(rights,financial),reservation=reserve,
                 morning=compare_flags(rights,fills),replacement=displaced(rights,flow,fills),
                 tests=confirmations(family),sensitivity=primary["W"],omissions=omitted,masks=masks)
 
