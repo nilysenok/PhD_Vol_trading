@@ -1,4 +1,4 @@
-"""UTC boundaries and monotonic wall-clock durations, one append-only file per trial."""
+"""UTC boundaries and elapsed UTC between separate processes, one append-only file per trial."""
 from datetime import datetime,timezone
 from pathlib import Path
 import collections
@@ -20,7 +20,8 @@ def event(n,phase):
     now = time.monotonic_ns()
     rec = dict(phase=phase,utc=datetime.now(timezone.utc).isoformat(),clock_ns=now)
     if previous:
-        rec['elapsed_s'] = round((now-previous[-1]['clock_ns'])/1e9,6)
+        rec['elapsed_s'] = (datetime.fromisoformat(rec['utc'])-
+                            datetime.fromisoformat(previous[-1]['utc'])).total_seconds()
         assert rec['elapsed_s']>=0
     with path.open('a' if previous else 'x') as out:
         out.write(json.dumps(rec)+'\n')
