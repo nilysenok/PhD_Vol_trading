@@ -37,3 +37,17 @@ def test_new_evening_order_cannot_replace_the_earlier_recovery(delay):
     a=run()
     assert a['B'][0]['status']=='guard' and a['B'][1]['effective']==0
     assert not a['B'][1]['q'] and a['B'][1]['release']==4
+
+
+def test_recovery_replay_consumes_the_four_field_independent_reconstruction():
+    from .rules335 import rules
+    from .verify_queue import verify335
+    p,_=example()
+    data={}
+    for k,r in rules(p).items():
+        for name,src in (('entry',p.entries),('origin',p.origin),('release',p.release)):
+            data[k+name]=src[k][p.first:]
+        for f in ('reference','scale','shock','signal','accept','weight','anchor','target'):
+            data[k+f]=np.broadcast_to(getattr(r,f),r.signal.shape)[p.first:]
+    out=verify335(p,data)
+    assert set(out)==set('ABCTU')

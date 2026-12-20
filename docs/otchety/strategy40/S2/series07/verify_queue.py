@@ -43,7 +43,7 @@ def check(p,sig,sources,codes,due,last):
 
 
 def verify335(p,sig):
-    z,s,u=recovery(p)
+    z,s,u,_=recovery(p)
     h=reserve(p,u,1)
     e=reserve(p,pressure(p,49,51),4)
     values=late(p)
