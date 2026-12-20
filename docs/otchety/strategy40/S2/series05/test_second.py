@@ -279,3 +279,55 @@ def test_fixed_quantity_at_guard_and_no_repricing():
     assert r['status']=='guard'
     x[0,0,2]=99.
     assert submit(p,'B',0,0,2,Decimal(1000),1,SCENARIOS['base'],r)[2]==4
+
+
+def test_unchanged_budget_and_quantity_across_later_quotes_and_missing_slots():
+    from types import SimpleNamespace
+    from decimal import Decimal
+    from book import SCENARIOS,allowance
+    from .rules242 import submit,bounds,retry
+    cfg=SCENARIOS['base']
+    a=np.full((42,1,54),100.)
+    v=np.full_like(a,200.)
+    v[:,0,4]=150.
+    p=SimpleNamespace(close=a.copy(),low=a.copy(),volume=v,open=a.copy(),present=np.isfinite(a))
+    for opening,low,next_open in [(100.,100.,99.),(100.,100.,101.),(100.,100.,np.nan),
+                                  (99.,98.,90.),(100.,99.,101.),(np.nan,np.nan,np.nan)]:
+        p.med={}
+        p.open[41,0,2]=opening
+        p.low[41,0,2]=low
+        p.open[41,0,4]=next_open
+        p.present[41]=np.isfinite(p.open[41])
+        p.volume[41,0,2:]=opening*next_open
+        cap=bounds(p,'C',41,0,cfg,0)
+        money=allowance(10000000,cap,cfg,1.)
+        assert cap==15000 and money==Decimal(1500)
+        r={'retry':0,'reason':''}
+        out=submit(p,'C',41,0,2,money,1,cfg,r)
+        assert r['frozen']==150000 and r['posted']==15
+        if low==100.:
+            assert out is None and retry(p,'C',r,cfg)
+            assert (r['cancel_after'],r['cancelled'],r['retry'])==(2,3,4)
+            result=submit(p,'C',41,0,4,money,1,cfg,r)
+            assert r['reposted']==14 and (result is None)==(next_open!=99.)
+        elif np.isfinite(low):
+            assert out[0]==100. and not retry(p,'C',r,cfg)
+        else:
+            assert r['reason']=='no_open' and not retry(p,'C',r,cfg)
+
+
+def test_open_only_does_not_replace_an_uncertain_limit():
+    from types import SimpleNamespace
+    from decimal import Decimal
+    from book import SCENARIOS
+    from .rules242 import submit,retry
+    a=np.full((1,1,8),100.)
+    p=SimpleNamespace(close=a.copy(),low=a.copy(),open=a,present=np.isfinite(a))
+    p.low[0,0,3]=99.
+    r={'retry':0}
+    cfg=SCENARIOS['late']
+    assert submit(p,'W',0,0,3,Decimal('1000'),1,cfg,r) is None
+    assert r['reason']=='uncertain' and not retry(p,'W',r,cfg)
+    p.low[0,0,3]=100.
+    assert submit(p,'W',0,0,3,Decimal('1000'),1,cfg,r) is None
+    assert retry(p,'W',r,cfg) and r['retry']==6

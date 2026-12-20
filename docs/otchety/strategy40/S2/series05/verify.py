@@ -34,7 +34,10 @@ def audit(p,name,n,output,folder):
         sig=dict(data)
     assert np.array_equal(sig['days'],p.days.values) and np.array_equal(sig['rf'],p.rf)
     methods=globals()
-    if n>=230:
+    if n>=242:
+        from . import verify_orders
+        methods=vars(verify_orders)
+    elif n>=230:
         from . import verify_loss
         methods=vars(verify_loss)
     entry=methods['verify'+str(n)](p,sig)
@@ -352,6 +355,8 @@ def split_replay(p,sig,b,key,cfg,entries,funds):
     idx=sig[key+'signal']
     assert np.array_equal(entries,sig[key+'entry'])
     assert np.array_equal(np.column_stack(np.where(idx)),np.column_stack([b['day'],b['j']]))
+    if hasattr(p,'retry_slots'):
+        entries=p.retry_slots(key,b,entries,cfg)
     assert np.array_equal(b['buy'],entries[idx]+cfg.delay)
     net=np.zeros_like(idx,dtype=np.int64)
     exposure=np.zeros_like(idx,dtype=float)

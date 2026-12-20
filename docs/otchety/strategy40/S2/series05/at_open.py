@@ -37,6 +37,12 @@ def trade(p,rules,cfg,groups):
                 turn=cap(p,entry+cfg.delay,cfg.upper)
                 rule=replace(rules[k],entry=entry)
                 fill(p,row,rule,cfg,money,turn,weights,k)
+                if hasattr(p,'retry') and p.retry(p,k,row,cfg):
+                    assert row['q']==0 and row['sell']==-1
+                    assert row['retry']>row['cancelled']>row['buy']
+                    entry=int(row['retry'])-cfg.delay
+                    turn=cap(p,entry+cfg.delay,cfg.upper)
+                    fill(p,row,replace(rule,entry=entry),cfg,money,turn,weights,k)
                 if row['q'] and hasattr(p,'order_type'):
                     row['route']=p.order_type(k,row)
                 assert row['buy']==entry+cfg.delay
