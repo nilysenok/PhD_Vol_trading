@@ -253,3 +253,23 @@ def parts109(p,sig,b,cfg,ceiling,parts,oracle,books):
     assert np.array_equal(x['over_out'],x['q']*100>p.volume[x['day']+p.first,x['j'],x['sell']]*cfg.participation)
     assert np.all(b['debit']+np.ceil(.0005*b['debit']+1)<=ceiling[b['day'],b['j']])
     return u[0]+v[0],u[1]+v[1],u[2]|v[2]
+
+
+def verify110(p,sig):
+    from rules65 import read
+    from k12dev import NAMES
+    events=read()
+    raw=history(p)['A']
+    p.hold=np.zeros_like(raw)
+    p.calm=np.zeros_like(raw)
+    for j,key in enumerate(NAMES):
+        used=-2
+        dates=list(events.loc[events.ticker==key,'record_date'])
+        for d in np.flatnonzero(raw[p.first-1:-2,j])+p.first:
+            if d-used>1:
+                used=d
+                p.hold[d,j]=True
+                p.calm[d,j]=not any(344<=(p.calendar[d]-t).days<=386 for t in dates)
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(p.hold[p.first:],sig[k+attr])

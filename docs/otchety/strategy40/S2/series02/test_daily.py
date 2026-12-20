@@ -138,3 +138,12 @@ def test_supplement_if_filled():
     p.open[120,0,1]=np.nan
     b,(a,v)=trade(p,r,Scenario())
     assert not v['q'][v['j']==0][0]
+
+
+def test_calendar_window():
+    import pandas as pd
+    from rules65 import estimate
+    from k12dev import NAMES
+    days=pd.date_range('2015-03-01',periods=388)
+    rows=pd.DataFrame([dict(ticker=NAMES[0],record_date=days[0],dps_rub=1.)])
+    assert np.flatnonzero(estimate(days,rows)[:,0]).tolist()==list(range(344,387))
