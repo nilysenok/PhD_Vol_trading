@@ -10,6 +10,7 @@ import candidate.check as prior
 import wave05_check as ctrl
 from r05_replay import emit
 from s507 import smoke,external
+from s507 import recovery
 from s507.admission import STAMP
 from s507.publication import FOLDER,PLACEMENT,PLAN,projected
 from s507.storage import (digest,parse_entry,checked_bytes,packed,require,TEMP,ROLES,HERE)
@@ -30,22 +31,27 @@ FIXED={
 
 
 def expected():
-    return dict(pairs=PINS,files=FIXED,method=external.BIND)
+    return dict(pairs=PINS,files=FIXED,method=external.BIND,stop=recovery.STOP,package=recovery.ZERO)
 
 
 def current():
     paths=[*sorted(FOLDER.glob('*.py')),*sorted(FOLDER.glob('*.md')),
            *(HERE.parent/k for k in FIXED),
            *(HERE/'report06'/(k+'.md') for k in ('REPORT','PATH','REVISION','VERIFY'))]
+    paths.extend(HERE.parent/k for k in recovery.EXPECTED if k.endswith('.jsonl'))
     pins={str(p.relative_to(HERE.parent)):digest(checked_bytes(p)) for p in paths}
     require(FIXED.items()<=pins.items(),'source changed')
+    old_step=expected()
+    old_step.pop('stop')
+    old_step.pop('package')
+    origins=recovery.bind(old_step,pins)
     source=smoke.freeze()
     require(digest(packed(source))==external.BIND,'wave binding')
-    return dict(control=ctrl.current(),source=source,files=pins)
+    return dict(control=ctrl.current(),source=source,files=pins,prior_check=origins)
 
 
 def location(num):
-    require(num=='01' and TEMP.resolve()==TEMP and TEMP.is_dir(),'version')
+    require(num=='02' and TEMP.resolve()==TEMP and TEMP.is_dir(),'version')
     return FOLDER/('check'+num+'.jsonl')
 
 

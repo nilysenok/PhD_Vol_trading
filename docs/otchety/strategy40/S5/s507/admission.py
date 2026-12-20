@@ -57,7 +57,7 @@ def authorize(raw,role,num,proof,agreement):
 
 class Grant:
     def __init__(self,role,num,proof):
-        require(proof.parent==HERE/'s507' and proof.name=='check01.jsonl','CHECK')
+        require(proof.parent==HERE/'s507' and proof.name=='check02.jsonl','CHECK')
         self.role,self.num,self.proof=role,num,proof
         self.name=target(role,num)+'.json'
         raw=checked_bytes(CONTROL/self.name)
@@ -247,7 +247,7 @@ if __name__=='__main__':
     os.environ['NUMBA_CACHE_DIR'] = str(TEMP/'numba')
     signal.signal(signal.SIGTERM,signal.default_int_handler)
     role,num,proof = sys.argv[1:]
-    require(proof=='check01.jsonl','proof filename')
+    require(proof=='check02.jsonl','proof filename')
     path = HERE/'s507'/proof
     if role=='pair':
         pair(num,path)

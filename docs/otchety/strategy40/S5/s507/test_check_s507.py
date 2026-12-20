@@ -95,7 +95,7 @@ def isolated(tmp_path,monkeypatch):
     folder=tmp_path.resolve()
     monkeypatch.setattr(check,'FOLDER',folder)
     monkeypatch.setattr(check,'TEMP',folder)
-    log=folder/'check01.jsonl'
+    log=folder/'check02.jsonl'
     def read():
         return list(map(parse_entry,checked_bytes(log).splitlines()))
     def current():
@@ -118,17 +118,17 @@ def isolated(tmp_path,monkeypatch):
 
 def test_order(isolated):
     log,read=isolated
-    check.run('01')
+    check.run('02')
     assert check.verify(log)=={'inputs':'fabricated'}
     assert len(read())==9 and read()[-1]['status']=='PASS'
     with pytest.raises(ValueError,match='scope reused'):
-        check.run('01')
+        check.run('02')
 
 
 @pytest.mark.parametrize('index',range(9))
 def test_changed_receipt(isolated,index):
     log,read=isolated
-    check.run('01')
+    check.run('02')
     rows=read()
     key=['expected','sources','digest','item','item','item','item','item','all_ids'][index]
     rows[index][key]='wrong'
@@ -145,10 +145,10 @@ def test_preflight_stop(isolated,monkeypatch,stop):
         raise stop('fake')
     monkeypatch.setattr(check,'current',fail)
     with pytest.raises(stop):
-        check.run('01')
+        check.run('02')
     assert [r['status'] for r in read()]==['START','INTERRUPTED' if stop==KeyboardInterrupt else 'ERROR']
     with pytest.raises(ValueError,match='scope reused'):
-        check.run('01')
+        check.run('02')
 
 
 def mock_estimate(role,bad,monkeypatch):

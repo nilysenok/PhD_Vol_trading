@@ -72,7 +72,7 @@ def isolated(tmp_path,monkeypatch):
     monkeypatch.setattr(publication,'projected',lambda role:plan.copy())
     monkeypatch.setattr(api,'STAMP',api.digest(b'counter'))
     (root/'S606_COUNT_01.json').write_bytes(b'counter')
-    proof = folder/'check01.jsonl'
+    proof = folder/'check02.jsonl'
     proof.write_bytes(b'isolated')
     release = root/api.ACT
     release.write_bytes(b'fixture')
@@ -101,7 +101,7 @@ def isolated(tmp_path,monkeypatch):
 @pytest.mark.parametrize('source',('counter','agreement','proof','permission'))
 def test_target_binding(isolated,source):
     with pytest.raises(FileNotFoundError):
-        api.Grant('author','01',api.HERE/'s507/check01.jsonl')
+        api.Grant('author','01',api.HERE/'s507/check02.jsonl')
     g = isolated()
     path = dict(counter=api.CONTROL/'S606_COUNT_01.json',agreement=api.CONTROL/api.ACT,
                 proof=g.proof,permission=api.CONTROL/g.name)[source]
