@@ -132,3 +132,27 @@ def verify244(p,sig):
     for k,m in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,x,s,e,m)
     return dict.fromkeys('ABCD',2)
+
+
+def plain(p,sig,keys='ABCD'):
+    x,s,e=hits(p)
+    for k in keys:
+        confirm(p,sig,k,x,s,e)
+    return dict.fromkeys(keys,2)
+
+
+def verify245(p,sig):
+    x,s,e=hits(p)
+    for k in 'ABCD':
+        confirm(p,sig,k,x,s,e,deadline=62 if k=='B' else 224)
+    def attempted(k,i,j,o,q,cfg):
+        return k=='A' or k=='C' and p.close[i,j,0]<=p.close[i,j,50]
+    def expected(k,i,j,o,q,pay,cfg,limit):
+        if k!='C' or attempted(k,i,j,o,q,cfg):
+            return limit
+        days=np.flatnonzero(p.close[i+1:i+4,j,45]>=p.close[i,j,0])
+        return limit if not len(days) else int(days[0]+1)*54+46
+    p.attempted=attempted
+    p.expected=expected
+    p.exit_fallback=True
+    return dict.fromkeys('ABCD',2)

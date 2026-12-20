@@ -348,3 +348,16 @@ def test_select_before_opening_no_second_attempt():
     e=np.array([[False,True,True],[True,True,True],[True,False,True],[False,False,False]])
     scores=np.array([[5.,3.,3.],[np.nan,np.nan,np.nan],[0.,8.,1.],[1.,2.,3.]])
     assert np.array_equal(choose(e,scores),np.eye(3,dtype=bool)[[1,0,2,0]]&e)
+
+
+def test_sale_on_recovery_not_dependent_on_opening():
+    from types import SimpleNamespace
+    from .rules245 import first,due
+    y=np.zeros((5,1,54))
+    y[0,0,0]=10.
+    y[2,0,45]=10.
+    p=SimpleNamespace(close=y)
+    assert first(p,'A',0,0,0,0,None) and not first(p,'C',0,0,0,0,None)
+    assert due(p,'C',0,0,0,0,0,None,224)==154
+    y[0,0,50]=10.
+    assert first(p,'C',0,0,0,0,None) and due(p,'C',0,0,0,0,0,None,224)==224
