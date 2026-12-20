@@ -25,3 +25,13 @@ msk,category,action,id,detail
 2026-12-20T15:57:46+0300,docs,end,S607_recheck,12 checks on invented records without books
 2026-12-20T15:58:38+0300,docs,start,S607_static_limits,derive upper counts and fraction length without wave inputs
 2026-12-20T16:00:02+0300,docs,end,S607_static_limits,548 tables and separate bounds for 3 fields and 6192 sums
+2026-12-20T16:07:01+0300,wait,end,S607_wait_s5,S5 finished and GO received for cash oracle matrix
+2026-12-20T16:07:01+0300,calc,start,S607_cash_01,synthetic pair only
+2026-12-20T16:07:36+0300,calc,end,S607_cash_01,exit 0
+2026-12-20T16:07:36+0300,calc,elapsed,S607_cash_01,35.0577
+2026-12-20T16:07:40+0300,calc,start,S607_oracle_01,synthetic pair only
+2026-12-20T16:08:18+0300,calc,end,S607_oracle_01,exit 0
+2026-12-20T16:08:18+0300,calc,elapsed,S607_oracle_01,38.4839
+2026-12-20T16:08:23+0300,calc,start,S607_matrix_01,synthetic pair only
+2026-12-20T16:10:05+0300,calc,end,S607_matrix_01,exit 0
+2026-12-20T16:10:05+0300,calc,elapsed,S607_matrix_01,101.9799
