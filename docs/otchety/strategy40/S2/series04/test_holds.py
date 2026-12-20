@@ -159,3 +159,13 @@ def test_sensitivity_frozen_before_loss():
     x[-5:]*=.6
     assert np.isclose(slope(x,y)[-1,0],2)
     assert np.isnan(slope(x,np.ones_like(y))[-1,0])
+
+
+def test_nearest_precedes_the_week_and_never_uses_self():
+    from .rules187 import nearest
+    x=np.arange(100)*.001
+    y=np.exp(np.stack([x,x,2*x],axis=1))
+    y[-5:,1]=100.
+    assert nearest(y)[-1].tolist()[:2]==[1,0]
+    y[-6,1]=np.nan
+    assert nearest(y)[-1].tolist()[:2]==[2,-1]

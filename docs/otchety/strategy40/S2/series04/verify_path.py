@@ -42,3 +42,30 @@ def verify186(p,sig):
             a&=u.values[:,None]>0
         delayed(p,sig,k,w.values,a)
     return {k:8 for k in 'ABCD'}
+
+
+def sectors():
+    from k12dev import NAMES
+    return [[NAMES.index(h) for h in g.split()] for g in
+            ('SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM')]
+
+
+def verify187(p,sig):
+    y,i,x,u,base=components(p)
+    d=np.log(y/y.shift())
+    a,b,c=[pd.DataFrame(np.nan,index=x.index,columns=x.columns) for _ in range(3)]
+    use=np.zeros(len(y.columns),bool)
+    for g in sectors():
+        for j in g:
+            use[j]=True
+            other=x.drop(columns=j)
+            a[j]=other.mean(axis=1).where(other.count(1)>=12)
+            b[j]=x[[h for h in g if h!=j]].mean(axis=1,skipna=False)
+            loss=(d.sub(d[j],axis=0)**2).rolling(60).sum().shift(5)
+            loss[j]=np.nan
+            w=loss.fillna(np.inf)
+            cols=w.idxmin(1).values
+            c[j]=np.where(np.isfinite(w.min(1)),x.values[np.arange(len(y)),cols],np.nan)
+    for k,r in zip('ABCD',(x-a,x-b,x-c,x.sub(u,axis=0))):
+        delayed(p,sig,k,r.values,base.values&use)
+    return {k:8 for k in 'ABCD'}
