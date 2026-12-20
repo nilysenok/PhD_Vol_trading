@@ -38,3 +38,14 @@ def test_opposite_turnover_waits_for_observed_change_not_missing_data():
     m=np.full_like(v,5.)
     assert flipped(v,m,0,0,1) and not flipped(v,m,0,0,2)
     assert not flipped(v,m,1,0,3) and flipped(v,m,1,0,2)
+
+
+def test_evening_levels_do_not_read_future_recovery():
+    from .rules261 import flags
+    y=np.array([120.,90.,97.,180.])[:,None]
+    index=np.array([100.,90.,100.,190.])[:,None]
+    a,b,c=flags(y,index)
+    assert a[2,0] and not b[2,0] and not c[2,0]
+    assert not c[1,0] and c[3,0]
+    index[2,0]=np.nan
+    assert not flags(y,index)[1][3,0]

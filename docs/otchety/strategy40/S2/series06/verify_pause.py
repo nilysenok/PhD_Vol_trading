@@ -109,3 +109,30 @@ def verify260(p,sig):
                     break
         check(p,sig,k,x,s,due)
     return dict.fromkeys('ABCDT',2)
+
+
+def verify_pause(p,sig,condition,allow):
+    x,s,e=hits(p)
+    for k in 'ABCDT':
+        due=e.astype(int)*224
+        if k!='T':
+            for i,j in zip(*np.where(e)):
+                if not condition(k,i,j):
+                    continue
+                due[i,j]=62
+                eligible=[u for u in (i+2,i+3) if p.close[u,j,1]<p.close[u,j,0] and allow(k,i,j,u)]
+                if eligible:
+                    due[eligible[0],j]=116 if eligible[0]==i+2 else 62
+        check(p,sig,k,x,s,due)
+    return dict.fromkeys('ABCDT',2)
+
+
+def verify261(p,sig):
+    def exit_after(k,i,j):
+        y=p.close[:,j,45]
+        if k=='B':
+            idx=p.market[:,45,3]
+            return y[i]/idx[i]>=y[i-1]/idx[i-1]
+        level=dict(A=y[i-1],C=y[i-2],D=p.close[i,j,0])[k]
+        return y[i]>=level
+    return verify_pause(p,sig,exit_after,lambda *args:True)
