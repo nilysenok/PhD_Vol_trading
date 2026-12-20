@@ -199,3 +199,17 @@ def test_gap_reserve_after_close():
     assert r['A'].accept[120,0] and r['B'].accept[120,0] and not r['C'].accept[120,0]
     p.open[120,0,2]=75
     assert rules(p)['B'].accept[120,0]
+
+
+def test_auction_cap_fixed():
+    from series02.rules116 import rules,trade
+    from book import Scenario
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(116).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    p.volume[120,0,0]=100.
+    r=rules(p)
+    b,(a,v)=trade(p,r,Scenario())
+    assert b['A']['limit'][0]==100000
+    assert a['limit'][0]<v['limit'][0]

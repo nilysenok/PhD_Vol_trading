@@ -361,3 +361,21 @@ def verify115(p,sig):
     for k,test in zip('ABCDT',[ratio>((10012*10005)/(9988*9995))**2,(f/g)**2<ratio,f<g,raw,raw]):
         assert np.array_equal(raw,sig[k+'signal'])
         assert np.array_equal(raw&test,sig[k+'accept'])
+
+
+def verify116(p,sig):
+    raw=gaps(p)&(p.close[p.first:,:,1]<p.close[p.first:,:,0])
+    for k in 'ABCD':
+        for attr in ('signal','accept'):
+            assert np.array_equal(raw,sig[k+attr])
+
+
+def parts116(p,sig,b,cfg,ceiling,parts,oracle):
+    u=oracle(p,sig,'C',parts[0],cfg,ceiling//2,(2,10,'target','auction'))
+    v=oracle(p,sig,'C',parts[1],cfg,ceiling//2,(3,10,'target','current'))
+    for field in ('q','debit','credit','fee','net','gross'):
+        assert np.array_equal(parts[0][field]+parts[1][field],b[field])
+    x=b[b['q']>0]
+    assert np.array_equal(x['over_out'],x['q']*100>p.volume[x['day']+p.first,x['j'],x['sell']]*cfg.participation)
+    assert np.all(b['debit']+np.ceil(.0005*b['debit']+1)<=ceiling[b['day'],b['j']])
+    return u[0]+v[0],u[1]+v[1],u[2]|v[2]

@@ -99,7 +99,9 @@ def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
         values = [recalc_limit(p,i,NAMES.index(key),b,cfg,fund,'past',weight)
                   for key in 'MOEX SBER VTBR NVTK LKOH TATN'.split()]
         return min(values)
-    if budget == 'current':
+    if budget=='auction':
+        turn=v[i,j,0]*p.volume[i,j,0]
+    elif budget == 'current':
         t = k - cfg.delay - 1
         turn = v[i, j, t] * p.volume[i, j, t]
     elif budget == 'unlimited':
@@ -349,7 +351,9 @@ def audit(name, output, folder=HERE, extra=None):
             elif spec[3] == 'split':
                 with np.load(loc/(scenario+'_parts.npz')) as legs:
                     parts = legs['first'], legs['second']
-                if result['number']==109:
+                if result['number']==116:
+                    net,exp,active=extra.parts116(p,sig,b,cfg,ceiling,parts,verify_book)
+                elif result['number']==109:
                     net,exp,active=extra.parts109(p,sig,b,cfg,ceiling,parts,verify_book,books)
                 else:
                     net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book,key)

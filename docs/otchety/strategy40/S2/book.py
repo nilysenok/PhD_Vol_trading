@@ -143,6 +143,8 @@ def execute(p, rule, cfg, ceiling=None):
         med = np.broadcast_to(np.min(med[:,IDS],axis=1,keepdims=True),med.shape)
     elif rule.budget == 'unlimited':
         med = np.full_like(med, 1.e15)
+    elif rule.budget=='auction':
+        med=(p.high if cfg.upper else p.low)[:,:,0]*p.volume[:,:,0]
     elif rule.budget == 'current':
         med = (p.high if cfg.upper else p.low)[:, :, rule.entry-1] * p.volume[:, :, rule.entry-1]
     else:
