@@ -132,3 +132,9 @@ msk,category,action,id,detail
 2026-12-20T17:37:51+0300,independent,start,S507_peer_matrix01,44 files synthetic only
 2026-12-20T17:37:57+0300,independent,end,S507_peer_matrix01,STOP year-symbol grid zero calls
 2026-12-20T17:37:57+0300,independent,elapsed,S507_peer_matrix01,0.249
+2026-12-20T17:38:07+0300,independent,start,S607_receipt01,signed receipt only
+2026-12-20T17:38:23+0300,independent,end,S607_receipt01,PASS cash 48914 oracle 54220 matrix 66366
+2026-12-20T17:38:23+0300,independent,elapsed,S607_receipt01,0.768
+2026-12-20T17:38:23+0300,docs,start,S607_sample_code,check summaries using fabricated examples
+2026-12-20T17:42:38+0300,docs,mark,S507_peer_matrix02,17:41:46 to 17:42:31 schema adapter and negative tests alongside S607
+2026-12-20T17:42:38+0300,independent,elapsed,S507_peer_fake02,1.634
