@@ -152,6 +152,16 @@ def spread(panel,a,b):
     return frame
 
 
+def materialize(output):
+    fields='book part overlap both_nine reason n dates tickers left_n right_n left_net right_net before now joined left'
+    columns=fields.split()
+    data={k:pd.DataFrame(v) for k,v in output.items()}
+    if 'votes' not in data:
+        data['votes']=pd.DataFrame(columns=columns)
+    require(list(data['votes'])==columns,'votes schema')
+    return data
+
+
 def reduce(panel,kept,signals):
     output=defaultdict(list)
     def remember(key,tag,items):
@@ -203,4 +213,4 @@ def reduce(panel,kept,signals):
                     incomparable=v['flow'].get('INCOMPARABLE',0),**flat(v['coverage']))])
                 remember('exclusions',name,losses(cases,spread(panel,prefix+a,prefix+b),region))
     require(len(output['support'])==36 and len(output['exclusions'])==18*(7+2*17),'coverage output')
-    return {k:pd.DataFrame(v) for k,v in output.items()}
+    return materialize(output)

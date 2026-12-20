@@ -19,7 +19,8 @@ TABLES = set(('slices hours ticker_year dd loss_pairs trades tail clock rights f
 
 
 def write(root,folder,frames,used,reserve):
-    require(set(frames)==TABLES and folder.parent==root and root.resolve()==root,'report inventory')
+    require(set(frames)==TABLES,'report inventory '+repr(sorted(set(frames)^TABLES)))
+    require(folder.parent==root and root.resolve()==root,'report location')
     folder.mkdir()
     directory_sync(root)
     result = {}
@@ -130,7 +131,7 @@ def accepted(data,before):
 def prior_usage(mode,num):
     if mode=='R':
         return 0
-    used=0
+    used=MIB  # reserve the first cash attempt's journal and empty directory
     for other in SYNTH:
         log,root=journal(other,num)
         if other!=mode and log.is_file():

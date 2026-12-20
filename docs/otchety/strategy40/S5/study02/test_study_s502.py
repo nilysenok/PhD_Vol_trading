@@ -90,3 +90,13 @@ def test_act_pin(monkeypatch,tmp_path):
         runner.grant('01',write(dict(record,runs=dict.fromkeys(runner.ROLES,'1'*64))))
     with pytest.raises(ValueError):
         runner.grant('01',write(dict(record,witness=dict(num='01',positive='a'*64))))
+
+
+def test_absent_votes_still_have_schema():
+    from study02.flow import materialize
+    empty=materialize({'support':[{'status':'INSUFFICIENT'}]})
+    assert empty['votes'].empty and len(empty['votes'].columns)==16
+    assert 'overlap' in empty['votes'] and 'right_net' in empty['votes']
+    with pytest.raises(ValueError,match='votes schema'):
+        materialize({'votes':[dict(n=0)]})
+    assert 'votes' in runner.TABLES and len(runner.TABLES)==28

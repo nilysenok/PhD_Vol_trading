@@ -1,0 +1,24 @@
+{"approval": null, "bound": 67108864, "calls": 0, "code": {"PROTOCOL.md": "7f303b1242cd94552636fa9f73b6985b463bf5b35c9617310ba0d1cfe4d1864f", "flow.py": "d203030f036c5f1f2a14f3300a6ee75387e5c9ecc6ca1abbdeff0ac9965be181", "measure.py": "6be602ed2533391f8097597bdc0d79d566ad3b7413ee8e80d1089b8d226b3893", "prior/PROTOCOL.md": "90248b3b72c2236ed4acd6c8d2903b734237724dc844f2433a9dd3dc6f775869", "prior/measure.py": "84c90ca150b625ab59984c66af00a3960b71747a2b02b3f0c7daf65b1725ec66", "prior/money.py": "389c37363a881a3eb448a5f7543285e8723be13b92e82775314defe166d0ec74", "prior/pilot.py": "678f16c430bb4bc9422dacf6fd602537066c17a10b1b07eb112030938de9b821", "prior/relationships.py": "efa794d2ddddceb961fe83c1dd230fbf15e49bc6f10b4f4103edcd228780ae76", "prior/revision_market_author.py": "e287943758681e19162cdbd81708f492e8fff794620dac6ebf0ee158d961e743", "prior/revision_market_author_book.py": "ee607f508e52191aca43c7efefd94d4c5425fe7d58b1e888d786933d117b3443", "prior/revision_market_author_io.py": "407b84832d215204d540215163748e3dbd73ce3663208fb8f6a6fba108ca6607", "prior/revision_market_check_core.py": "21d022dd59e702bf006ccee391949cf1da9ce9fce48e57ca9b83957f647a0996", "prior/revision_market_check_labels.py": "099122ca1690465d80c6ea4a9b59d69bdbe2a1decbb2334b8cabe4c30d9c88bb", "prior/revision_market_check_pairs.py": "ea2e91ab4057bbbe1e286a5d68d6ff34a1b44f28aa6720cbd53fa516b83c7870", "prior/revision_market_check_paths.py": "a166e0f30c84538837a4d8d83545e795802aee5909100d9e23ce0fc0c20ab145", "prior/runner.py": "3ae7bdd300fe5ce8cdadb11ba37145ead8f84f5605dc8b5de210b6faba1774db", "prior/source.py": "eb61afc573ce46ac3209ab532e8dc95d2b53a66efaa0a01fe11095b9932ebd97", "prior/summary.py": "6abef4342a4d1b68e3fa85b2dd8585312fcb5475b41688f92a27c7806ab4bf49", "prior/support.py": "add40f64a9ca82f9714170726fe41ee243ade3aab31518aeea850fd8547b254f", "prior/test_measure.py": "113d44c40128e6369427cd682998727650e6af6d16ebadcbddfededf45666cfb", "relationships.py": "5ba94143ed971a156ccd4a39b4f49fea1b74ad76d2925c0385bf2e5df002f0cc", "runner.py": "6645c7068f858719091fe01f4149b875c7fb4200a53c854d852498f06c05c503", "source.py": "19850c7fdd8a8a39c41da8228050600ef60211461e8267fec1ada32c16089afa", "test_study_s502.py": "0d5d9b520e58361c598b0abb1ce97da838088a4b5124b3b4b0fd7649db237371"}, "event": "START", "mode": "cash", "num": "01", "pin": "6cdca8d94057666dbea89db6c418c06e647ec9063e82bac5f2a55560fa4c6fef", "reserve": 3489660928, "utc": "2026-12-20T04:14:49.008068+00:00"}
+{"book": "input", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:50.584993+00:00"}
+{"book": "REF118", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:50.654445+00:00"}
+{"book": "E_REF", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:50.858343+00:00"}
+{"book": "P", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.028715+00:00"}
+{"book": "AQ", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.193781+00:00"}
+{"book": "A", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.355416+00:00"}
+{"book": "BK", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.511651+00:00"}
+{"book": "BU", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.674235+00:00"}
+{"book": "B", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.829318+00:00"}
+{"book": "CK", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:51.986870+00:00"}
+{"book": "CW", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.143285+00:00"}
+{"book": "C", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.298533+00:00"}
+{"book": "E_P", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.467535+00:00"}
+{"book": "E_AQ", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.611018+00:00"}
+{"book": "E_A", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.756426+00:00"}
+{"book": "E_BK", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:52.909016+00:00"}
+{"book": "E_BU", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.052004+00:00"}
+{"book": "E_B", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.192867+00:00"}
+{"book": "E_CK", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.334747+00:00"}
+{"book": "E_CW", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.476023+00:00"}
+{"book": "E_C", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.617659+00:00"}
+{"book": "comparisons", "calls": 0, "event": "STEP", "role": "author", "utc": "2026-12-20T04:14:53.771575+00:00"}
+{"calls": 0, "event": "ERROR", "reason": "ValueError('report inventory')", "utc": "2026-12-20T04:14:56.092432+00:00"}
