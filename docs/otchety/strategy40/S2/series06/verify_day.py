@@ -179,3 +179,43 @@ def first_night(p):
             b[i]+=int(r['net'])-move
         assert [x/100 for x in a]==report['first_gap'] and [x/100 for x in b]==report['no_first']
     p.proof=proof
+
+
+def verify271(p,sig):
+    raw=np.zeros(p.close.shape[:2],int)
+    y,s=[np.full(raw.shape,np.nan) for _ in range(2)]
+    for a,z,scale,cases in clock_rows(p):
+        if 28<=a<40:
+            selected=(raw==0)&cases[0]
+            raw[selected]=a
+            y[selected]=z[selected]
+            s[selected]=scale['A'][selected]
+    valid=np.isfinite(p.close[:,:,1:28]).all(2)&(p.close[:,:,1]<p.close[:,:,0])
+    active=reserve(p,(raw>0)&valid,4)
+    slot=np.where(active,raw+6,2)
+    o=np.full(y.shape,np.nan)
+    ok=np.zeros_like(active)
+    later=slot.copy()
+    lost=np.zeros_like(active)
+    for i,j in zip(*np.where(active)):
+        a=raw[i,j]
+        o[i,j]=p.open[i,j,a]
+        data=p.close[i,j]
+        ok[i,j]=all(v<data[0] for v in data[1:28])
+        steps=np.flatnonzero(data[a+5:43:3]<data[a+2])
+        if not len(steps):
+            lost[i,j]=True
+        else:
+            later[i,j]+=3*steps[0]
+    entries={}
+    for k,accepted in zip('ABCD',(ok,active&~ok,active&~lost,active)):
+        assert np.array_equal(active[p.first:],sig[k+'signal'])
+        assert np.array_equal(accepted[p.first:],sig[k+'accept'])
+        for label,v in [('reference',o),('scale',s),('shock',y)]:
+            assert np.allclose(sig[k+label],np.where(active,v,np.nan)[p.first:],
+                               equal_nan=True,rtol=0,atol=1.e-12)
+        assert np.isposinf(sig[k+'target']).all() and (sig[k+'weight']==1).all()
+        assert (sig[k+'anchor']==224).all()
+        entries[k]=(later if k=='C' else slot)[p.first:]
+    install_proof(p)
+    return entries

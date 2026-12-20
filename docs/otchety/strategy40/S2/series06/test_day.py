@@ -71,3 +71,15 @@ def test_fixed_calendar_has_no_price_dependence_and_rotates_hours():
     assert np.where(u[120:,0])[1].tolist()==[7,8,9,10,11,7]
     assert np.where(t[120:,0])[0].tolist()==list(range(0,220,42))
     assert np.array_equal(v,calendar(p,~data)[2]) and v[159,1,11]
+
+
+def test_afternoon_queue_requires_completed_strict_loss_before_entry():
+    from .rules271 import queue
+    v=np.full(54,10.)
+    v[31:33]=7.
+    v[39]=9.
+    assert queue(v,31)==40
+    v[33]=9.5
+    assert queue(v,31)==34
+    v[45]=1.
+    assert queue(v,40)==0
