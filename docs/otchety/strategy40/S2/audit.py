@@ -122,6 +122,8 @@ def recalc_limit(p, i, j, b, cfg, fund, budget, weight):
         hist = [v[t, j, k] * p.volume[t, j, k] for t in range(i - 40, i)
                 if np.isfinite(p.close[t, j, -1]) and np.isfinite(v[t, j, k])]
         turn = median(hist[-20:]) if len(hist) >= 20 else 0
+    if budget=='fixed' and np.isfinite(turn):
+        turn=min(turn,10000000/cfg.participation)
     if not np.isfinite(turn) or fund <= 2:
         return Fraction(0)
     return (min(Fraction(int(fund-2)*20, 2001), Fraction(str(turn))*cfg.participation/100)

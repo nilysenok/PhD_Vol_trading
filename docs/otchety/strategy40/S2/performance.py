@@ -231,6 +231,9 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==135:
+            info=main['extra']
+            t['checks']['equal']=min(info['A']['rate']-info['X']['rate'])>0 if left=='A' else min(t['equal'])>0
         if number==133:
             t['checks']['sectors']=min(main['extra'][left])>0
             t['checks']['equal']=min(t['equal'])>0

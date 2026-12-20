@@ -432,3 +432,33 @@ def verify134(p,sig):
             for key,ids in [(k,[j] if candidates else []),(r,[min(candidates)[1]] if candidates else [])]:
                 assert list(np.flatnonzero(sig[key+'accept'][day]))==ids
                 assert set(np.flatnonzero(sig[key+'signal'][day]))==({j,min(candidates)[1]} if candidates else set())
+
+
+def verify135(p,sig):
+    raw=history(p)
+    h=np.log(p.close[1:,:,0]/p.close[:-1,:,51])
+    s=robust(h)[p.first-1:]
+    g=h[p.first-1:]
+    ok=raw['D'][p.first-1:-1]&(s>0)&np.isfinite(g+p.close[p.first:,:,1])
+    a=raw['A'][1:]&~raw['A'][:-1]
+    y,z=flags(p)
+    rng=np.random.default_rng(13501)
+    rng.random(p.first*17)
+    groups=[[NAMES.index(t) for t in group.split()] for group in
+            ['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']]
+    for d in range(len(ok)):
+        row=rng.random(17)
+        b,t=[],[]
+        for group in groups:
+            if all(ok[d,j] for j in group):
+                for i,j in enumerate(group):
+                    if z[d,j]:
+                        b.append(j)
+                        t.append(group[(i+1)%len(group)])
+        ids=np.flatnonzero(ok[d]&(y[d]|z[d]))
+        c=[min(ids,key=lambda j:(not z[d,j],j))] if len(ids) else []
+        u=[min(ids,key=lambda j:row[j])] if len(ids) else []
+        i=d+p.first-2
+        for k,r in zip('AXBTCU',[np.flatnonzero(ok[d]&a[i]),np.flatnonzero(ok[d]&a[i-5]),b,t,c,u]):
+            for attr in ('signal','accept'):
+                assert set(np.flatnonzero(sig[k+attr][d]))==set(r)

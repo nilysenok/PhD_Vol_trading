@@ -413,3 +413,10 @@ def test_full_history_for_balance():
     p=daily_fixture()
     rules(p)
     assert len(p.delta['A'])==len(p.close)
+
+
+def test_priority_known():
+    from series02.rules135 import one
+    e=np.array([[False,True,True],[False,False,False]])
+    score=np.array([[.2,.9,.3],[.3,.4,.5]])
+    assert one(e,score).tolist()==[[False,False,True],[False,False,False]]
