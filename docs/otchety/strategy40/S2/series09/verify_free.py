@@ -42,3 +42,48 @@ def verify412(p,sig):
                 assert np.array_equal(overlap(p,x[m],b['X']),v[k][field])
             assert v[k]['orders']==sum(x['effective']==0)
     return joined(p,entry,'X',4,extra)
+
+
+def verify414(p,sig):
+    from series08.verify_horizon import verify
+    from series07.verify_sales import compare
+    times={h:standard(p,h) for h in range(10,44,3)}
+    def first(i,j,b):
+        return min([h+54*d for h,m in times.items() for d in range(4) if m[i+d,j] and h+54*d>b+3],default=-1)
+    def choice(p,k,i,j,lag,o,q,cost,cfg):
+        row=i-p.first,j
+        t=first(i,j,int(sig[k+'entry'][row])+cfg.delay)
+        if lag is not None:
+            return 224
+        if t<0:
+            return 440
+        if k=='A':
+            return 224
+        d,h=divmod(t,54)
+        block=sorted(p.close[i+d,j,h-9:h-3])
+        target=(block[2]+block[3])/2
+        if k=='C':
+            target=max(target,sig[k+'reference'][row])
+        for r in range(t,54*(4 if k=='B' else 7)):
+            if p.close[i+r//54,j,r%54]>=target:
+                return 440 if k=='B' else max(224,(r//54+1)*54+8)
+        return 224 if k=='B' else 440
+    entries=verify(p,sig,choice)
+    prior=p.prove_pairs
+    def proof(b,v,cfg):
+        prior(b,v,cfg)
+        saved=b['T'].copy()
+        for i,r in enumerate(saved):
+            if r['nday']==-1:
+                saved[i]=b['U'][i]
+        for k,r in b.items():
+            for a in r:
+                t=first(p.first+int(a['day']),a['j'],int(a['buy'])) if k!='X' and a['q'] else -1
+                assert t==a['fresh']
+            if k in 'ABC':
+                compare(p,r,saved,v[k]['previous'])
+                unaltered=(r['fresh']==-1)&(r['nday']==-1)&(r['q']>0)
+                assert np.array_equal(r['net'][unaltered],b['U']['net'][unaltered])
+                assert v[k]['repeat']==[int(unaltered.sum()),(saved['net']-b['T']['net'])[unaltered].sum()/100]
+    p.prove_pairs=proof
+    return entries

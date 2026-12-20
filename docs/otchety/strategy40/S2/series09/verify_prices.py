@@ -488,3 +488,8 @@ def verify412(p,sig):
 def verify413(p,sig):
     from .verify_join import verify413
     return verify413(p,sig)
+
+
+def verify414(p,sig):
+    from .verify_free import verify414
+    return verify414(p,sig)
