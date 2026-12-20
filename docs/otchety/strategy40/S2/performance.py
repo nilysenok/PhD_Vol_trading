@@ -221,6 +221,8 @@ def judge(out, pairs, number):
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number==120 and left=='C':
+            t['checks']['balanced']=min(main['extra']['balanced'])>0
         if number==118 and left=='C':
             t['checks']['initial']=min(main['extra']['halves'])>0
         if number==115 and left=='C':

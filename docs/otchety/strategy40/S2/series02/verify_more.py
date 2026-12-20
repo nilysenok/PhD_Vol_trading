@@ -30,3 +30,18 @@ def verify119(p,sig):
         assert np.array_equal(sig[k+'accept'],b if k=='B' else raw)
     assert np.array_equal(sig['Aanchor'],t)
     assert np.array_equal(sig['Cweight'][raw],w[raw])
+
+
+def verify120(p,sig):
+    ref=pd.DataFrame(p.close[:,:,51]).shift().to_numpy()
+    g=p.close[:,:,0]
+    m=p.close[:,:,9]
+    a,b,c,d=[np.log(p.close[:,:,t]/ref) for t in (9,18,36,0)]
+    base=(robust(d)>0)&(d < -2*robust(d))
+    late=(robust(a)>0)&(a < -2*robust(a))
+    raw=base&(p.close[:,:,1]<g)
+    tests=[late&(robust(d)>0)&(d>=-2*robust(d)),base&(m>g)&(b<d)&(robust(b)>0),
+           raw&(c<d)&(robust(c)>0),raw]
+    for k,v in zip('ABCD',tests):
+        for attr in ('signal','accept'):
+            assert np.array_equal(v[p.first:],sig[k+attr])

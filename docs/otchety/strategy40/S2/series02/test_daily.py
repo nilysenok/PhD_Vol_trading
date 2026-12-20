@@ -242,3 +242,17 @@ def test_gap_priority_ties():
     from series02.rules119 import schedule
     g=np.array([[-1,-1,-5,-9,-1.]])
     assert schedule(g,g!=-9).tolist()==[[True,False,False,False,True]]
+
+
+def test_morning_before_late():
+    from series02.rules120 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(120).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    p.close[120,0,36]=48
+    r=rules(p)
+    assert r['D'].signal[120,0] and r['C'].signal[120,0]
+    p.close[120,0,36]=55
+    r=rules(p)
+    assert r['D'].signal[120,0] and not r['C'].signal[120,0]
