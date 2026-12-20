@@ -1,0 +1,361 @@
+number,series,row,question,folder,card,rule,rule_sha256,run,audit,index_loaded,lagged_rights,bi_calendar,decision
+58,1,1,Сохраняется ли возврат при наблюдаемом исполнении и раздельном учёте подтверждения и инвалидации?,.,CARD58v2.md,rules58.py,749c6c9ec7a89f86dac8692ac55aa2360da92f5151d41c9048ef77ff485f534d,r58a,v58a,0,0,0,REJECT
+59,1,2,Какова роль аукциона?,.,CARD59.md,rules59.py,161de93eca1e49014a85c39b953517603c3833f0d84368be7833ba8979f75ed8,r59a,v59a,0,0,0,REJECT
+60,1,3,Как влияет достижимый объём?,.,CARD60.md,rules60.py,51fd4101829c0d6c1cd38044117936d0e8654aae39ab4be301965bcb913c7be8,r60a,v60a,0,0,0,REJECT
+61,1,4,Где перегиб сменяется переоценкой?,.,CARD61.md,rules61.py,ab9e37e901dee3c1dc526a2c04a6979b20ee2f13f5a91307b344a0c7099d22fd,r61a,v61a,0,0,0,INSUFFICIENT
+62,1,5,Живёт ли возврат вне первых минут?,.,CARD62.md,rules62.py,1e64ec60052941f69dc3112a1357035de4b7dd62721b3b005fae5818509ae6e9,r62a,v62a,0,0,0,REJECT
+63,1,6,Какая опора переживает открытие?,.,CARD63.md,rules63.py,3bab8db66a5544d11469a822fdaab441e6cb5e13e33dac4c63486181a5c9a58b,r63a,v63a,0,0,0,REJECT
+64,1,7,Выделяет ли оборот временное давление?,.,CARD64.md,rules64.py,9d87615998bb803cf26be60740cb203615bccae4e5bbc5f72bd3d3e1aa435a23,r64a,v64b,0,0,0,INSUFFICIENT
+65,1,8,Ценовой гэп или начисление выплаты?,.,CARD65.md,rules65.py,d2a1e13cbb8733f9bf02d3477c0a8e5f6736334411fdf886819579f1132c2f5f,r65a,v65a,0,1,0,REJECT
+66,1,9,Различаются ли стороны после займа?,.,CARD66.md,rules66.py,7d497ba3e0134ccdbaecd973ed201d82b7e868410fd7a8429d6af528ffd85580,r66a,v66a,0,0,0,REJECT
+67,1,10,Возврат или лаг рыночного ряда?,.,CARD67.md,rules67.py,1386b381094f60e177592f0a698d1ad5a1e53a3c076bd3e2efe5c999df70c63c,r67a,v67a,1,0,0,REJECT
+68,1,11,Как отличить отраслевой фон от рынка?,.,CARD68.md,rules68.py,72dd66145ef4b2b2253a5154c3f22ffb51c954b9e20150399ac0fcf2d79dd8cf,r68a,v68a,1,0,0,REJECT
+69,1,12,При каких общих движениях возможен возврат?,.,CARD69.md,rules69.py,0324a487b4a583d189f4bdd2e2661f45a02bf2ff5369d7c79cbe20e2fdf2038a,r69a,v69a,1,0,0,REJECT
+70,1,13,Чувствительность к ошибке оценки беты?,.,CARD70.md,rules70.py,73a0ea73ad4c0aad445f51c901cabadb6354d7a33e5a57b683443934670da69e,r70a,v70a,1,0,0,REJECT
+71,1,14,Помогает ли последующее наблюдение рынка?,.,CARD71.md,rules71.py,7e186219224ecceb1d76f26c9d1a343825c44b155579ae4b78ee11c117b29cd8,r71a,v71a,1,0,0,REJECT
+72,1,15,Воспроизводится ли спред в парах?,.,CARD72v2.md,rules72.py,36558de6e576ae0ff80e86d78e6927bdc38984f93008ba2da24d11fc5815e4b4,r72b,v72b,1,0,0,REJECT
+73,1,16,Движение опоры и время выхода?,.,CARD73.md,rules73.py,4a078879abc5bf1cc1a2bc87a23ec9ef24dc8d1477e5b6b7609c0987d7f64920,r73a,v73a,1,0,0,INSUFFICIENT
+74,1,17,Различимы ли формы шока?,.,CARD74.md,rules74.py,c9321a5ebf7eb4fc8024b351b1fc435f5fe4129cf10022b8ab388c0e36275d5a,r74a,v74a,1,0,0,REJECT
+75,1,18,Утренний остаток или самостоятельный дневной шок?,.,CARD75.md,rules75.py,87ebebcb72911376b233317a4ad5ca0351bb24eebdfa3177f32cad279d1f11cc,r75b,v75b,1,0,0,INSUFFICIENT
+76,1,19,Когда допустим более длинный горизонт?,.,CARD76.md,rules76.py,bef4f655d8e55b9b1e7d7278b9dac0c881dd979516f6e325936ab3893aae8ba9,r76a,v76a,1,0,0,REJECT
+77,1,20,Вход и пропуски в лимитной книге?,.,CARD77.md,rules77.py,039835acf7dc0ec661a84732c40491dc2306e59d22b4df9d3fb5a7ed2cfba246,r77b,v77b,1,0,0,INSUFFICIENT
+78,1,21,Какая часть премии оплачивает вход?,.,CARD78.md,rules78.py,66c70d67d2d70c8c5cb564f04346f0c69408366b5c141d4b35ed6036b53b1620,r78a,v78a,1,0,0,REJECT
+79,1,22,Как закрывать исчезнувшую гипотезу?,.,CARD79.md,rules79.py,8b404be11de89dc7dc1ee6f449edb2ce63fcefa9cce9571ad18ae786318d5ddd,r79a,v79a,1,0,0,REJECT
+80,1,23,Как учитывать одновременно поступающие сигналы?,.,CARD80.md,rules80.py,457abff98c9364b4702c10b29b705f3f398df2c9852eb5d1a7987c19e9c1b659,r80a,v80a,1,0,0,REJECT
+81,1,24,Можно ли ограничить хвост без сетки стопов?,.,CARD81.md,rules81.py,2196ca453b6d5798a70f3c5ff4fbe7cbeaa1747435124605d5239c6c6356e715,r81a,v81a,1,0,0,REJECT
+82,1,25,Зависимость от нескольких бумаг?,.,CARD82.md,rules82.py,783aeacb6bd4bcca99490f5d51dc46ed36f571f44687a3d14eff7c1777f5f69f,r82a,v82a,1,0,0,REJECT
+83,1,26,Добавляет ли второй источник возврата самостоятельный результат?,.,CARD83.md,rules83.py,d1f76f42c28edd1867023c2beeefb25014ba1f1418ebfeaa4147a430dd25febe,r83a,v83a,1,0,0,REJECT
+84,1,27,Компенсируется ли давление ликвидности?,.,CARD84.md,rules84.py,6b6fc9321ff4dd53cf6dc4315b51461a935e9f5e154ece2b3879c29785d754c7,r84a,v84a,1,0,0,INSUFFICIENT
+85,1,28,Внезапность или накопление?,.,CARD85.md,rules85.py,11a133c8f0882db4b2d16373c9f107f87ced6fb8844fb60dbec9cb12bc21558d,r85a,v85a,1,0,0,INSUFFICIENT
+86,1,29,Мнимый эффект календаря?,.,CARD86.md,rules86.py,3b58cfbd1621ae0f7b5fdd2f1ff8d6809586659c027bf110db97b9d8e1ddd3bb,r86a,v86a,1,0,0,INSUFFICIENT
+87,1,30,Устойчива ли сама опора?,.,CARD87.md,rules87.py,4b4038008e786bd7e2acfc04999990e91c07109921e9ff78f717588f904035a9,r87a,v87a,1,0,0,REJECT
+88,1,31,Общее направление или собственное отклонение?,.,CARD88.md,rules88.py,0f46475e11487ef7747b073d1d4b425696b607a73653ed96e50f6bcae76541a1,r88a,v88a,1,0,0,REJECT
+89,1,32,Различается ли возврат при сопоставленных событиях?,.,CARD89.md,rules89.py,8bcb2dd639ccb0b7487cb185fb12d9953744b70bbc8c089dd9387f2184ead58b,r89a,v89a,1,0,0,REJECT
+90,1,33,Переживает ли механизм смену года?,.,CARD90.md,rules90.py,87227ef0df3b8f0717c69a16b03654b05eb0d69a2e116dc71abe12aeab764c56,r90a,v90a,1,0,0,REJECT
+91,1,34,Как долго действителен сигнал до исполнения?,.,CARD91.md,rules91.py,9224f07c4ecb479f820688a0f2d525612f94c559ba86a653a5dcdb82799e6d5e,r91a,v91a,1,0,0,INSUFFICIENT
+92,1,35,Перенос между группами без PnL-отбора?,.,CARD92.md,rules92.py,9df00dd52946a6c73d84282e3d3a518be456bd297912d4fe1462c27c1e568c8a,r92a,v92a,1,0,0,REJECT
+93,1,36,Как учитывать оборот меняющейся позиции?,.,CARD93.md,rules93.py,1af246af42456ef6c6f642aff00808fc01785217d3a4a8953640115bfea4b4c8,r93b,v93b,1,0,0,REJECT
+94,1,37,Какой риск ограничивает номинал?,.,CARD94.md,rules94.py,3c83144239c766eb139b6684a49bac9131839c287e1edbb38147ebd5fde8b697,r94a,v94a,1,0,0,REJECT
+95,1,38,Направление или удачный календарь?,.,CARD95.md,rules95.py,03900290998b98222d1de0afbdfccc7fc4bc6164026a3de72390edbd43e1c1f9,r95a,v95a,1,0,0,REJECT
+96,1,39,Масштабируется ли один сигнал?,.,CARD96.md,rules96.py,db7df0dc72fb8ecd221e12c3253a260e9424c3a734371ddda1b5a7828e7ceeba,r96a,v96a,1,0,0,REJECT
+97,1,40,Сохраняются ли результаты при разложении механизмов?,.,CARD97.md,rules97.py,77f08ff85f30df1210fb7607d14f72a13945b556a2c74e14fb4b053836c25167,r97a,v97a,1,0,0,INSUFFICIENT
+98,2,1,Какой вчерашний сигнал живёт после открытия?,series02,CARD98.md,rules98.py,85b3f618a01fac0c955752611713a935a5f2dacef8fffd196f6aae0be838e59c,r98a,v98a,1,0,1,REJECT
+99,2,2,Когда можно купить по известному вечером сигналу?,series02,CARD99.md,rules99.py,650f95841fc6ab3699174b447afed68578f0bcf2046d083536fecf67b6b1a2a9,r99a,v99b,1,0,1,REJECT
+100,2,3,Какая часть дня даёт восстановление дневного отставания?,series02,CARD100.md,rules100.py,7b5e5646da286db5342a7c1ca91820b751422858765b15feb34bca2f2d354daa,r100a,v100a,1,0,1,REJECT
+101,2,4,Отстаёт бумага или опережает индекс?,series02,CARD101.md,rules101.py,f89d97dd95ff0be7f39aa416f4cfe7e99b5d09b8ae18c290209783c20fc4a6bd,r101a,v101b,1,0,1,REJECT
+102,2,5,Где начинается независимое восстановление?,series02,CARD102.md,rules102.py,d7549f6fea9cf25a5086ec01eb0c19a9119919b27e0f37e01346b3e3b79c202e,r102a,v102a,1,0,1,REJECT
+103,2,6,Существует ли движение вне закрывающего аукциона?,series02,CARD103.md,rules103.py,894be8764a23d4784cc2e56fa0dfdb1632a483aabe3154a089557aab5d84ac01,r103a,v103a,1,0,1,REJECT
+104,2,7,Нужно ли покупать против длительного тренда?,series02,CARD104.md,rules104.py,7e9856a9e935048b5e98779fd2ffe62d1251b6b18a0d53c852c7ae1aba196f5c,r104a,v104a,1,0,1,REJECT
+105,2,8,Когда отставание отражает локальный спрос на ликвидность?,series02,CARD105.md,rules105.py,f49230174de3a2174eadb7e0f8dfcc920924b8d66d737c84848122c46bf2a273,r105a,v105a,1,0,1,REJECT
+106,2,9,Берёт ли рынок сигнал обратно до нашей покупки?,series02,CARD106.md,rules106.py,0925d0109f0bb0d2309dafa71b67e68a29090f3c2f9f8fe3132d1ad41b4512af,r106a,v106a,1,0,1,REJECT
+107,2,10,Нужна ли ночная позиция после первого дня?,series02,CARD107.md,rules107.py,e1e10703e253b8ee9b49363cdb8095c6dac92e1190e01174da2f8fb2415cf804,r107a,v107a,1,0,1,REJECT
+108,2,11,Исчезает ли накопленное отставание постепенно?,series02,CARD108.md,rules108.py,6749660e51603a8d3ed2b79c3d36d5f3b7037053120cb5aed076e6a418d06810,r108a,v108b,1,0,1,REJECT
+109,2,12,Куда отнести поступивший во время позиции новый шок?,series02,CARD109.md,rules109.py,71a52cd19f2b1bb071ebabda906af258ca3501b38cdfeb9dadee8fdd02835db1,r109a,v109b,1,0,1,REJECT
+110,2,13,Влияет ли календарный риск прав на выплаты?,series02,CARD110.md,rules110.py,14a88d056ba0cd66e4156f67cbc8c6cbe46a88317ab68e63765ce5e754ecad80,r110a,v110a,1,1,1,REJECT
+111,2,14,Какой компонент разрыва можно увидеть вовремя?,series02,CARD111.md,rules111.py,c4fbc24fb045701adb9b78206575170672b0767fcc14242dceb8018729b43c74,r111a,v111a,1,0,1,REJECT
+112,2,15,Чем измерять необычность открытия?,series02,CARD112.md,rules112.py,ee2b7f116bebd9e2c9c53ba0d9df3b78905e7c3a9b5d04b7908860872a949a57,r112a,v112a,1,0,1,REJECT
+113,2,16,Какой фон известен на открытии?,series02,CARD113.md,rules113.py,4b104d711208cbf1d1deb0401923f8ee20832f0c7d06d06a05318059fe07494f,r113a,v113a,1,0,1,REJECT
+114,2,17,Как действует предшествующая дневная переоценка?,series02,CARD114.md,rules114.py,e8af76581aedc31e61b2cf29636efb927da7590030d42ef513f7f60a92f10606,r114a,v114a,1,0,1,REJECT
+115,2,18,Когда на разрыве уже нет хода до цели?,series02,CARD115.md,rules115.py,ac757dbb56585ee90943778af2e3c027fae254951eb15f7d2294da148e94403e,r115a,v115a,1,0,1,REJECT
+116,2,19,Можно ли оценить первый исполнимый объём?,series02,CARD116.md,rules116.py,ac4a142dcc9cd821375b0f9623252d6263023ee047d4593ccc45797140b29a06,r116a,v116a,1,0,1,REJECT
+117,2,20,Какова роль ошибочного касания на разрыве?,series02,CARD117.md,rules117.py,f773b1fa8b5684f896b0d4f7f22c2967aa8785790f05d6de0e90d8d89dc43c85,r117a,v117a,1,0,1,REJECT
+118,2,21,Достаточна ли цена для продолжения после первого возврата?,series02,CARD118.md,rules118.py,01161b54a48b46c9ed5e3886142215bd7808f1d3679b8257f2af615894e0a5a4,r118a,v118a,1,0,1,REJECT
+119,2,22,Как избежать одностороннего риска общего открытия?,series02,CARD119.md,rules119.py,d469730e4fc4337e830cef8a0ce1bcf9cb94138df66c6f8e270a632a38508e0f,r119a,v119a,1,0,1,REJECT
+120,2,23,Сохраняется ли возврат при снижении вне первой фазы?,series02,CARD120.md,rules120.py,5aa5307a0b3e923d96fc177cbcd6dfd55bda1fbf5ee0b462c45bc0e8a195f71b,r120a,v120a,1,0,1,REJECT
+121,2,24,Что даёт открытие после длинного перерыва?,series02,CARD121.md,rules121.py,b4969c4c5e0fdf9b3bad22c6c0277d30f0be4ff7fcda207d66477f1c176d458e,r121a,v121a,1,0,1,REJECT
+122,2,25,Действует ли открытие после разрыва наблюдений?,series02,CARD122.md,rules122.py,b179c25daa461043f8c15453b4d8686615a68cdcf5f93e837c89bdebabf86fcb,r122a,v122a,1,0,1,INSUFFICIENT
+123,2,26,Есть ли возврат специфического движения нескольких дней?,series02,CARD123.md,rules123.py,e8e0195dd9534e051ebce899c67af08c99c6824366b6ef3d720d41a0e5a0a175,r123a,v123a,1,0,1,REJECT
+124,2,27,Отличить ли опоздание рынка от восстановления цены?,series02,CARD124.md,rules124.py,9b2f58579e5b761012b1897ec255ea472d6b01e19187b7c9459dadf8982c5a9c,r124a,v124a,1,0,1,INSUFFICIENT
+125,2,28,Есть ли торговая польза от неисполненной первой заявки?,series02,CARD125.md,rules125.py,c13fa22fee3a1251550e47f57802143c1cc7287ffe579bd9f17b93842bb98900,r125a,v125a,1,0,1,REJECT
+126,2,29,Какие дни добавляются к утренней книге?,series02,CARD126.md,rules126.py,23bc746265722d36477e4e74d0eaf3620aeaa04b6ed78b3608cb1cb56f37048b,r126a,v126a,1,0,1,REJECT
+127,2,30,Можно ли замещать занятую позицию новой?,series02,CARD127.md,rules127.py,19fc59c5082b76699c5d2b6d96186d5f470445677f28a9e4e38f20368d94d324,r127a,v127a,1,0,1,REJECT
+128,2,31,Возможна ли экономия оборота в двух горизонтах?,series02,CARD128.md,rules128.py,96577eac591f2c90fd8c2bff36d696086fa7924debbfe031b53db59a737977d2,r128a,v128a,1,0,1,REJECT
+129,2,32,Какую долю занимает новый источник на счёте?,series02,CARD129.md,rules129.py,660473547cba9af61c87d6301b5909a008d11ca311ca375f9fc51d8ef0514ce3,r129a,v129a,1,0,1,REJECT
+130,2,33,Насколько велика цена заранее проданного выхода?,series02,CARD130.md,rules130.py,427fadf9c5583d8d0bb219b96528dfdef28027980a10d8e2f79d0e22c57daaf1,r130a,v130a,1,0,1,REJECT
+131,2,34,Где берётся риск худшего дня объединения?,series02,CARD131.md,rules131.py,4ce3576d9168b0af50fe782a6a5ff8f03e56291d5e5e6e36f6820287ce1dda13,r131a,v131a,1,0,1,REJECT
+132,2,35,Повторяется ли денежный результат вне обучения?,series02,CARD132.md,rules132.py,f706d3cd6864aefc2b929029cdb25263bed7c061a03b6a8658cd0fc92efaadc9,r132a,v132a,1,0,1,REJECT
+133,2,36,Держится ли эффект без кризисного совпадения?,series02,CARD133.md,rules133.py,1cbf6a7421b5f86a9b713aa1e9e641da27bc7c2a295c7480b7772c014fefee27,r133a,v133a,1,0,1,REJECT
+134,2,37,Есть ли преимущество перед сходной по риску заменой?,series02,CARD134.md,rules134.py,85867a9234a6fd4017ad974aed447c1b880f623250147c3457aec7cc033dc4f8,r134b,v134b,1,0,1,REJECT
+135,2,38,Отличим ли совместный механизм от случайного распределения времени?,series02,CARD135.md,rules135.py,256c15d0d07f821b2f007792cb27e26a54c3b43ef371038be805684409faab27,r135a,v135a,1,0,1,REJECT
+136,2,39,Как растёт доступная прибыль при общем денежном лимите?,series02,CARD136.md,rules136.py,148e8f8d5f5944bb869923edd14bafb6685fddf7735ecd32ec6b6eb8f6dfe3f3,r136a,v136a,1,0,1,REJECT
+137,2,40,Даёт ли новая часть самостоятельный вклад в С2?,series02,CARD137.md,rules137.py,9ed943e5fcd8597ff3885829d5017416ed12effea2b75b2af277e489f561c512,r137a,v137a,1,0,1,REJECT
+138,3,1,Есть ли возврат в первую ночь уже видимого снижения?,series03,CARD138.md,rules138.py,7a6bb9591732073ef195d915df4c256b3d2439756154cd40b3965e397f0df0ee,r138a,v138b,1,0,1,REJECT
+139,3,2,Что даёт именно вечерний риск до покупки утром?,series03,CARD139.md,rules139.py,6eadc17b8eee83168296836374adf9cc6b3ce680ab6f260df39b36ee30538243,r139a,v139a,1,0,1,REJECT
+140,3,3,Какой участок ночи доживает до продажи?,series03,CARD140.md,rules140.py,016b756550f71ad1726fb3af7a41e243f4f1eca2d6574d89c98b314638bd45a5,r140a,v140a,1,0,1,REJECT
+141,3,4,Зависит ли выигрыш от присутствия на рынке ночью вообще?,series03,CARD141.md,rules141.py,f6171fff68a7d15db4b90a8a1fbc32ae8b963d359f37644dc53549e46f14801f,r141a,v141a,1,0,1,REJECT
+142,3,5,Восстанавливается бумага или рынок после общей уценки?,series03,CARD142.md,rules142.py,8a6a60c524dc2c69dac4f3f977de34c307a1900a5b0380d95ba3bc3caf2b0106,r142a,v142a,1,0,1,REJECT
+143,3,6,Чем отличается распродажа к концу дня от раннего удара?,series03,CARD143.md,rules143.py,be6d78a79f46b6efc3cf1bd66b98589870f49c71739a0ffa7b6284332a4454e1,r143a,v143a,1,0,1,INSUFFICIENT
+144,3,7,Определяет ли возврат способ попадания за границу?,series03,CARD144.md,rules144.py,9b3823b5a9184c53792a7a96452f5bd1a19d41dbeff1fbd581102e108b5e60eb,r144a,v144a,1,0,1,INSUFFICIENT
+145,3,8,Есть ли возврат на локальной нехватке ликвидности перед закрытием?,series03,CARD145.md,rules145.py,af1b7bc6b567e551100b53ea5867c30bf6bfccbbe1da1e92dfb8863edfa320c8,r145a,v145a,1,0,1,REJECT
+146,3,9,Возвращается ли отдельный скачок цены к центру торгов?,series03,CARD146.md,rules146.py,f313bfd8ea15bd04c295390760a168cd3d4309960bca0c1a6caaf68b4b945721,r146a,v146a,1,0,1,REJECT
+147,3,10,Когда новость меняет весь уровень вместо краткой уценки?,series03,CARD147.md,rules147.py,76c7920165072fce993c9f98859d54501b16e850e5cc78218ab78893110b62e0,r147a,v147a,1,0,1,INSUFFICIENT
+148,3,11,Сколько стоит ждать подтверждения до конца сессии?,series03,CARD148.md,rules148.py,8c564bb5297836029f526577b82e992d33e770b56d6e8b87d024eb1974d2e10c,r148a,v148a,1,0,1,REJECT
+149,3,12,Можно ли сократить влияние последнего тика на приказ?,series03,CARD149.md,rules149.py,dc4788beb762820bc799897d43ac0813ee6f14c51592a5281f8d22711b04aa51,r149a,v149a,1,0,1,REJECT
+150,3,13,Объясняет ли спокойный рынок после удара преимущество отдельной бумаги?,series03,CARD150.md,rules150.py,0c2edce14259617e0ac81fedab2b7be7ba125ec674029f05162ac53a0a5a1cc7,r150a,v150a,1,0,1,REJECT
+151,3,14,Даёт ли взаимный отбор замену на той же дате?,series03,CARD151.md,rules151.py,d7fe1536df79e460309f71a8cb4e8e03aa8b58ba191d8695c68f7985f03c73c8,r151a,v151a,1,0,1,REJECT
+152,3,15,Возвращается ли несколько дней накопленной недооценки в первую ночь?,series03,CARD152.md,rules152.py,9de4ce195b8c627149cf3bf7b5000c0fe77bb396188cf526d23cc5b97916aa8b,r152a,v152a,1,0,1,REJECT
+153,3,16,Приносит ли вечернее восстановление против долгого движения отдельную премию?,series03,CARD153.md,rules153.py,a9b6503395173391fd786a617b830307526de1d3ed5694b5b165aba05ee61cae,r153a,v153a,1,0,1,REJECT
+154,3,17,Как отделить второй вечер одного затяжного эпизода?,series03,CARD154.md,rules154.py,d1de5eb3d98953bfb58e0c76db67b65d269b24f5e201e385160fea556199c2a2,r154a,v154a,1,0,1,REJECT
+155,3,18,Выгодно ли принимать неснижаемый до утра риск при широком событии?,series03,CARD155.md,rules155.py,3fcacc471a9bd6d3e1d548e1792f497c3a9d734f8162d52d14d1ecd6973a8994,r155a,v155a,1,0,1,REJECT
+156,3,19,Сколько стоит разрыв после необычно длинного отсутствия сделок?,series03,CARD156.md,rules156.py,223ec6344c67282df86e7655451c7066813429b440f1dda8d9162705e2530507,r156a,v156a,1,0,1,INSUFFICIENT
+157,3,20,Насколько правдоподобно объяснение через сезонность выплат?,series03,CARD157.md,rules157.py,e83b9e0a39202df4ef63702dc574a32baf5e2bccdd486dc8969c176cd132ad69,r157a,v157a,1,1,1,REJECT
+158,3,21,Что меняет календарный риск при заблокированных деньгах?,series03,CARD158.md,rules158.py,4fc1c8d6c65c08348f0b776638672ddee50cf1d060dab97a14c863b37b4e87a2,r158a,v158a,1,0,1,INSUFFICIENT
+159,3,22,Можно ли выставить защитную цену до вечернего движения?,series03,CARD159.md,rules159.py,29599e45bf4fd2c8b6cdb2fb7d6ad1456cd798220e129cd9f9dfe71126342e45,r159a,v159a,1,0,1,INSUFFICIENT
+160,3,23,Как принять вечернюю позицию без ставки на один момент?,series03,CARD160.md,rules160.py,a5705df726aa4dd21946fc2d86e8dbe74ab064b525c4a4f6533211c483799a59,r160a,v160a,1,0,1,REJECT
+161,3,24,Можно ли назначить выход до начала непрерывных торгов?,series03,CARD161.md,rules161.py,904a6c75f7a3b32aa63010310a4629c3ab828dfd46a3e4869aab06e00671ad52,r161a,v161a,1,0,1,INSUFFICIENT
+162,3,25,Сокращает ли поэтапный выход риск ликвидности ночи?,series03,CARD162.md,rules162.py,ee6fea4c9f4b8f1ea10466fbd097468fb1bfcbf4ca9d756440ee7b1777b399a0,r162a,v162a,1,0,1,REJECT
+163,3,26,Как до ночи оценить совместную исполнимость двух сторон?,series03,CARD163.md,rules163.py,32353711b89bdef7cbd2b933f619834a2ad624dd5d14ef194497b6eb111aa090,r163a,v163a,1,0,1,INSUFFICIENT
+164,3,27,Что остаётся при заранее известном числе акций?,series03,CARD164.md,rules164.py,2078f8770edfc58a8567ac467a85afabaaf5e5c0d33da24a84285bdc5c5c4684,r164a,v164a,1,0,1,REJECT
+165,3,28,Есть ли польза от завершения сделки при новом открывающем сигнале?,series03,CARD165.md,rules165.py,3d30f57aaa28efe8bb1d16b4550e363d9d3949dfdbd3afa071e9cf6147447469,r165a,v165a,1,0,1,INSUFFICIENT
+166,3,29,Какое время суток даёт самостоятельный денежный вклад?,series03,CARD166.md,rules166.py,7ff027d0605d8b9507ee1f9e7b569654d0bb6eea5d450d968e65877b1333f24e,r166a,v166a,1,0,1,INSUFFICIENT
+167,3,30,Где начинается независимая вторая ночь?,series03,CARD167.md,rules167.py,110eb149d439a5cf14c7a87e13f333b24aa967a531ac284e3ebb0a7d1b88aafe,r167a,v167a,1,0,1,REJECT
+168,3,31,Добавляет ли защита после собственной потери прибыль при том же риске?,series03,CARD168.md,rules168.py,de666bdcb7ff0120584c6352057c63fd3be013827d5be4a20c860fa2e37127c6,r168a,v168a,1,0,1,REJECT
+169,3,32,Снижает ли общий предел на ночные деньги цену отказа?,series03,CARD169.md,rules169.py,06a8bce1b6f28657f66761620bd33fe66501ef924a733c37b392e8726dd09a74,r169a,v169a,1,0,1,REJECT
+170,3,33,Устойчиво ли преимущество без нового обучения на будущем?,series03,CARD170.md,rules170.py,0fc1be3cf3212c8be95067da9a748e20d7f112670dc87212b27ddd04054bbe02,r170a,v170a,1,0,1,REJECT
+171,3,34,Что даёт выбор вечера против случайного времени?,series03,CARD171.md,rules171.py,ea3d176857b81be548f89dff635d5b07777e5e2269de4e05b6322972b6abea8d,r171a,v171a,1,0,1,REJECT
+172,3,35,Сохраняется ли возврат при замене получателя в той же отрасли?,series03,CARD172.md,rules172.py,8b80f7d6a46720cc119186309cf031fc53027bd8e313dcff0015963e1c2ebb67,r172a,v172a,1,0,1,REJECT
+173,3,36,Видна ли премия вне общего шока без знания будущих дат?,series03,CARD173.md,rules173.py,33d065e8a5920702f59b094d302717caadb9635ff3a9e3bd83d31cced6e1f5d6,r173a,v173a,1,0,1,INSUFFICIENT
+174,3,37,При каких потерях внешнего финансирования исчезает эффект?,series03,CARD174.md,rules174.py,bbcbf5b6890df4efb0ca0a00b6c2537ba46313c5e4712b15164680048938ee95,r174a,v174a,1,0,1,INSUFFICIENT
+175,3,38,Можно ли выдержать потерю одной стороны исполнения?,series03,CARD175.md,rules175.py,ad9b96611ec115b68613a48e23956e601b2de4aa19204c52e3a815a60dbb072e,r175a,v175a,1,0,1,INSUFFICIENT
+176,3,39,Что сохраняется при увеличении доступного капитала?,series03,CARD176.md,rules176.py,9a340937230166908528f90ba91607f8511ea20992bc9e9cb943f21e9d7dcfbb,r176a,v176a,1,0,1,REJECT
+177,3,40,Оправдывает ли новый перенос занятие капитала С2?,series03,CARD177.md,rules177.py,9e5cabd0cb8fe748feff874173270a35f5377ec8bf137f56f38662397ca2bf74,r177a,v177a,1,0,1,INSUFFICIENT
+178,4,1,Оплачивается ли продолжение уже начавшегося возврата H?,series04,CARD178.md,rules178.py,60118eae7c5c063bd3dec80452cf02113643ca4a592dc948390a0bdc8f87ed06,r178a,v178a,1,0,1,INSUFFICIENT
+179,4,2,Что остаётся после утреннего убытка N?,series04,CARD179.md,rules179.py,29bc44b1a7848d3c14da3d1cf2b994f3d20842fa887843851b5b9aeb4e94a428,r179a,v179a,1,0,1,REJECT
+180,4,3,Есть ли преимущество у самого события против календарного владения?,series04,CARD180.md,rules180.py,8c287029701f85dc76395365df93ed2ffee46d9aaf8444c648259bc1d420c9d1,r180a,v180a,1,0,1,REJECT
+181,4,4,Какой удар от предыдущей недели заслуживает следующей?,series04,CARD181.md,rules181.py,9e1599c81aaf2bcc444f45895bf4680e5a98bc619c7f72bf17391dc3f16c15cc,r181a,v181a,1,0,1,REJECT
+182,4,5,Что даёт форма многодневной распродажи?,series04,CARD182.md,rules182.py,d6d919e3e0d089bcf896dc14fd4a6ead61774d311c0ccc9b89088d6819987adb,r182a,v182a,1,0,1,REJECT
+183,4,6,Отличается ли устойчивый дисконт от однократного пробоя?,series04,CARD183.md,rules183.py,f609342b892c5aa558a369d0a8e7f90bc17b744d18841e81e6dcccf57fd857ad,r183a,v183a,1,0,1,REJECT
+184,4,7,Помогает ли ожидание разворота до покупки?,series04,CARD184.md,rules184.py,e9cc59ca37b34225a8ab9481bea6ab121e51db71b722cbec9035f0fd107e994a,r184a,v184a,1,0,1,REJECT
+185,4,8,Чем оплачено преимущество медленного входа?,series04,CARD185.md,rules185.py,0ee9a8d6d7bfcc30b3579c2a7896c9bc92b058c2eca47e1b7e3111dab60fc329,r185a,v185a,1,0,1,REJECT
+186,4,9,Действительно ли определяется собственное изменение сверх общего рынка?,series04,CARD186.md,rules186.py,ae5a6186b1206c03e41e9b3803935bea282ac45c08180f834a97dd869d44fd25,r186a,v186a,1,0,1,REJECT
+187,4,10,Достаточно ли опоры на торгуемых соседей?,series04,CARD187.md,rules187.py,38031237e593945dfcc93341da241cbd0d4e275c5df6982055cafa495f7bed58,r187a,v187b,1,0,1,REJECT
+188,4,11,Можно ли отделить отставание от общего отраслевого снижения?,series04,CARD188.md,rules188.py,b9d4cc6ccebc5da06bf2c1fd22f54bf68052795e0e6a079030859d8d3b09474c,r188a,v188b,1,0,1,REJECT
+189,4,12,Оправдывается ли смена получателя после шока индекса?,series04,CARD189.md,rules189.py,77c92247a74cfe60d34a82b5d2b4db72a349bc6a3c79cdd17b4de76e653d7313,r189a,v189a,1,0,1,REJECT
+190,4,13,Какое значение имеет исходный подъём до уценки?,series04,CARD190.md,rules190.py,b5197f383ea95d0091c0bd8a3db973aaed0991f485e0b27bc0eba82511d964b5,r190a,v190a,1,0,1,INSUFFICIENT
+191,4,14,Похож ли изолированный удар на уход ликвидности?,series04,CARD191.md,rules191.py,36650a1b1e31f507811ef80d88db994a263df39858029b4eb20d76616f45f703,r191a,v191a,1,0,1,INSUFFICIENT
+192,4,15,Зависит ли дальнейший возврат от порядка переоценок?,series04,CARD192.md,rules192.py,201c3db38ce7f7123ceabe6874eaa38249f9cc946acca19741ed025ca64adf8d,r192a,v192a,1,0,1,INSUFFICIENT
+193,4,16,Когда следует считать дисконт погашенным?,series04,CARD193.md,rules193.py,16eb8e932e5753491336a07b88fc5a93d68d2c41277513b9b048f40a6d8dcc2c,r193a,v193a,1,0,1,REJECT
+194,4,17,Сколько стоит досрочно признать неудачу?,series04,CARD194.md,rules194.py,c396d62e1bda36bea417e13afc5b6a732c8c5cf858b55c67b9a5cc886228409f,r194a,v194a,1,0,1,REJECT
+195,4,18,Нужно ли продавать на первой выгодной цене или дожидаться возврата?,series04,CARD195.md,rules195.py,6b01d1408a02784e1a9866bad5fb073d347edb8a81c51ce84c0be3202245b80d,r195a,v195a,1,0,1,REJECT
+196,4,19,Где теряется доход после первого восстановления?,series04,CARD196.md,rules196.py,e68ce9d95aa4273ebb2b490cd8586065a8f443a8116b493c7bc8e4bc1d9a9001,r196a,v196a,1,0,1,REJECT
+197,4,20,Что добавляет переоценка до окончания первой сессии?,series04,CARD197.md,rules197.py,0f0a430dc291e0acda2f66d444d13e9fe0aa42ef9b0fea3dcc19bf509c85e308,r197a,v197a,1,0,1,INSUFFICIENT
+198,4,21,Оплачивается ли удержание сквозь выходные?,series04,CARD198.md,rules198.py,17c64c061de6e99f391e93c73ce3bf419b98fe5183da238b21c76801d1a58b0f,r198a,v198a,1,0,1,REJECT
+199,4,22,Насколько важны права на денежные выплаты при длинном сроке?,series04,CARD199.md,rules199.py,ef6907d1fcdb8f40c69b04a65b6c6cc64446654e1fed2aaa61e4a985e1b13b5e,r199b,v199b,1,0,1,INSUFFICIENT
+200,4,23,Как влияет отсутствие бумаги в одном из прежних срезов?,series04,CARD200.md,rules200.py,ea7797ad0ba63f6ccfc894c69aa33a16c7d5f0c7fe030dabd6049b8ffa0cf40e,r200a,v200a,1,0,1,INSUFFICIENT
+201,4,24,Можно ли заменить ранний выход без повторного входа?,series04,CARD201.md,rules201.py,4344c0da9e1c901718be4bcc3bab0be98a2d17c00770ca7bb5fed37d3ef44cd0,r201a,v201a,1,0,1,REJECT
+202,4,25,Насколько дорого обходится запрет новой возможности на том же имени?,series04,CARD202.md,rules202.py,4da4b97b6b2474fe8352a2f2ab920f8641ae551a53132d4ab6814a8b20f2f727,r202a,v202a,1,0,1,REJECT
+203,4,26,Что выгоднее при одновременности нескольких типов падения?,series04,CARD203.md,rules203.py,b9a7a48c4e476d969ff152dc68d891b5f6f2c1f8408ddd1f6172d9011dee62af,r203a,v203a,1,0,1,INSUFFICIENT
+204,4,27,Что создаёт доход при общем ударе по нескольким именам?,series04,CARD204.md,rules204.py,c5bc5bdd00cd63990cb7fa5c0c20c36d7b9a571385c865067ca491372b31d2a2,r204a,v204a,1,0,1,REJECT
+205,4,28,Удаётся ли ограничить риск по текущему остатку денег?,series04,CARD205.md,rules205.py,d509e3597c815304a99264014d45a99a3f8396a0a64b91229d82d00db4ccb138,r205a,v205a,1,0,1,INSUFFICIENT
+206,4,29,Чем отличается эпизод после смены рыночной ширины?,series04,CARD206.md,rules206.py,e2b825a4f9e2f5536f4a88906240145c7aa6b365ef4ad61db0c5549763db46f9,r206a,v206a,1,0,1,INSUFFICIENT
+207,4,30,Кому доступна премия при прежней торговой ёмкости?,series04,CARD207.md,rules207.py,ec71b4dfb3372d306aaf65b7d41b324059df6ca3e9a71cbaff728f17da78116c,r207a,v207a,1,0,1,INSUFFICIENT
+208,4,31,Сколько приносит заранее известное количество акций?,series04,CARD208.md,rules208.py,c82271fe97eb4927d3eecaab9407cee87e9485cbf6e7e93b64584f0e515bd49e,r208a,v208a,1,0,1,REJECT
+209,4,32,Требует ли многодневная прибыль первой цены?,series04,CARD209.md,rules209.py,1e1ef3faa44992c659fe295e2e0cc2f180417c1d93439817a4dcce4e160f5598,r209a,v209a,1,0,1,REJECT
+210,4,33,При каком способе ликвидации удерживается достигнутая прибыль?,series04,CARD210.md,rules210.py,62c9a20085d7e58332e05ab9227a9aa3e826318ea93cca817dbd01a6924b1d9a,r210a,v210a,1,0,1,REJECT
+211,4,34,Отличается ли результат от владения до того же срока без удара?,series04,CARD211.md,rules211.py,4e866c179d914c3b35b8ef059191b8016f35a8a97625722a83df7afbac7a85ad,r211a,v211b,1,0,1,REJECT
+212,4,35,Сохраняется ли возврат при замене ценового получателя?,series04,CARD212.md,rules212.py,7f0cf406863bb6a0577dce3b5e091c57edb8ac1ebb752c2575fdd4b8fc8d69c0,r212a,v212a,1,0,1,REJECT
+213,4,36,Насколько переносимо правило по календарю без выбора будущего победителя?,series04,CARD213.md,rules213.py,cbddc0662aa694b7e728a62af490b897938c5d0e176e852c1008520ff2d95e66,r213a,v213a,1,0,1,REJECT
+214,4,37,Какая часть прибыли переносима без лучшего исходного года?,series04,CARD214.md,rules214.py,a284e25f40fc2aec33f84aa8863c0aae40dd8b9baffabeec380f9c56308318bd,r214a,v214a,1,0,1,REJECT
+215,4,38,Переживает ли механизм рост заявленного капитала?,series04,CARD215.md,rules215.py,99cb55cab97e3d73c99b7460a86cdd07c9c06072c1de60381baaccb4c76fef76,r215a,v215a,1,0,1,REJECT
+216,4,39,Какова цена отказа от прибыльного короткого движения ради длительного?,series04,CARD216.md,rules216.py,80c67c78b9ab42a8b324448e44f28abdfa5f47ca66b226b51f67db089f7a5156,r216a,v216a,1,0,1,INSUFFICIENT
+217,4,40,Достаточно ли самостоятельного многодневного возврата для четырёх целей?,series04,CARD217.md,rules217.py,156ff983195c32dca4e174d82d4e90e3b96983d731edc3fa1b544166e71a90dc,r217a,v217a,1,0,1,REJECT
+218,5,1,Сколько остаётся после покупки с нуля при втором утреннем снижении?,series05,CARD218.md,rules218.py,b526d40aeceefe4c5e0be8e11ac42fc7efc4a071ea83250b833571dfab30f109,r218a,v218a,1,0,1,REJECT
+219,5,2,Отбирает ли повторное ухудшение лучшие даты у прежних лидеров?,series05,CARD219.md,rules219.py,499a788c6dacb152b419468f9eb8b7d4f812bd0a7d089a68cb9f34db3b85e126,r219a,v219a,1,0,1,REJECT
+220,5,3,Как оплачивается владение до повторного сигнала при реальном праве отказаться?,series05,CARD220.md,rules220.py,ffe493ca7f05b51538172ae7c5d1264edbc09b332ea495ece8ef26f71ac49688,r220a,v220a,1,0,1,REJECT
+221,5,4,Появляется ли тот же эффект в середине первой сессии?,series05,CARD221.md,rules221.py,931868992689658b437dd1fd88e97f315684d82e635b07110f7ec51fadf5beca,r221a,v221a,1,0,1,INSUFFICIENT
+222,5,5,Насколько существенна первая точка отсчёта утром?,series05,CARD222.md,rules222.py,96a363b6ac2f881d81aad2637bb0fa7b28fa1ba92d776d127cb4f654f11a3f71,r222a,v222a,1,0,1,INSUFFICIENT
+223,5,6,Сохраняется ли поздний ход при разрыве в противоположную сторону?,series05,CARD223.md,rules223.py,b46fea2c54f9ed0bc840b0008fc3fa8803e1c191d7e12a4306128767d64caebe,r223a,v223a,1,0,1,INSUFFICIENT
+224,5,7,Можно ли отличить рост перед падением от близости к максимуму года?,series05,CARD224.md,rules224.py,dabbdcc09242509f6611322e35e3d2a8b1998db062b0ab825a36247ade7215f0,r224a,v224a,1,0,1,INSUFFICIENT
+225,5,8,Какая форма прежнего максимума переживает последующее снижение?,series05,CARD225.md,rules225.py,d50c78678d30df818cf1da0e0b623cbc2aa25dc623fa049fbb49e73a119c149d,r225a,v225a,1,0,1,INSUFFICIENT
+226,5,9,Сохраняет ли значение сила после исключения последней недели?,series05,CARD226.md,rules226.py,bc089af4cdd38884486b633d33c1c8a8b2aa04181efdc07ef2527180f5f25fb9,r226a,v226a,1,0,1,REJECT
+227,5,10,Имеет ли значение преимущество перед рыночным ростом?,series05,CARD227.md,rules227.py,f69ac6ce88b732c87a1af121f4255dea0941e91cb942d944314384fb269a8d62,r227a,v227a,1,0,1,INSUFFICIENT
+228,5,11,Изменится ли возврат при другой форме устойчивости лидера?,series05,CARD228.md,rules228.py,2f020e1ca6b9d234ddc9d9d3b12d99e224ed5b15561767ae320f380e2971f2cc,r228a,v228a,1,0,1,REJECT
+229,5,12,Зависит ли опора от причинного порядка предыдущих экстремумов?,series05,CARD229.md,rules229.py,4a533cb3d1704c27cc1be114ec4428938bac66151ab295833e0c45643809b9a8,r229a,v229a,1,0,1,REJECT
+230,5,13,Можно ли брать новые даты при отказе от сильного однодневного порога?,series05,CARD230.md,rules230.py,71585972596c8e19859b099f3ff02c7fcac52f456f36fc8b947fc8d102685b97,r230a,v230a,1,0,1,INSUFFICIENT
+231,5,14,Как выглядит второй удар после отступления в несколько сессий?,series05,CARD231.md,rules231.py,bfb68964db32af9a0eac4a3638943676381ff1a939c3912267f743ff385d5389,r231a,v231a,1,0,1,INSUFFICIENT
+232,5,15,Что даёт изоляция собственного резкого отставания?,series05,CARD232.md,rules232.py,5ed7bf6e2fd465a5c1dfb800ed133a13ac1fe658c66ba049151aebac864658bf,r232a,v232a,1,0,1,INSUFFICIENT
+233,5,16,Может ли длительное дневное отставание заменить удар только на закрытии?,series05,CARD233.md,rules233.py,d13c3619db1648589d8f22d8d83cc497f3cb312e8a176be3d3553846ff915180,r233a,v233a,1,0,1,INSUFFICIENT
+234,5,17,Как разделить удар и механический возврат после выплаты?,series05,CARD234.md,rules234.py,6aae8f1a554d865670df19634cb7511c1231d5ab528229fdc3c2281309b492c2,r234a,v234a,1,0,1,REJECT
+235,5,18,Даёт ли новая дата после повторного подъёма новый источник прибыли?,series05,CARD235.md,rules235.py,c0026465f06f2891bb0bf17b8e83fb739cd880679b5eff664cd4748cd2bdf840,r235a,v235a,1,0,1,REJECT
+236,5,19,Когда первый утренний бар сообщает больше рынка?,series05,CARD236.md,rules236.py,beeb58e6ea115756fc67c269af92fb8093ed99e316cefcf935c16d30e2f35a25,r236a,v236a,1,0,1,INSUFFICIENT
+237,5,20,Как отличить опаздывание группы от общего удара?,series05,CARD237.md,rules237.py,f4f9f42cb6ce981661a670551ec91ddcf0ca2386db8e3b1d19f32c0e535725cf,r237a,v237a,1,0,1,INSUFFICIENT
+238,5,21,Какова роль первой продажи после аукциона при разной ликвидности?,series05,CARD238.md,rules238.py,a2d36b6e603c20a22e57b5f083077fac50c0c6133f06fadf4e17a91ff356d837,r238a,v238a,1,0,1,INSUFFICIENT
+239,5,22,Подтверждает ли дальнейшее сжатие давления возможность входа?,series05,CARD239.md,rules239.py,fd655c91fea2090bee2b7ae6f47cedd7046086d1598b2b032e3031e67a084ef5,r239a,v239a,1,0,1,INSUFFICIENT
+240,5,23,Что остаётся после первого внутридневного возврата?,series05,CARD240.md,rules240.py,bd6f603eed082aa45a4d65b4af7f532053eb92bfec501bcbcb6a637cd6e130fa,r240a,v240a,1,0,1,INSUFFICIENT
+241,5,24,Сколько стоит заявка с количеством известным до покупки?,series05,CARD241.md,rules241.py,36310dde8db9556fd68d7cef8753aa7df21749e3086af58ee61ecab52f7f7a3c,r241a,v241a,1,0,1,INSUFFICIENT
+242,5,25,Сохраняется ли эффект у пассивной цены после снижения?,series05,CARD242.md,rules242.py,967cff4e49f9475c1f78694ca70f143f9c2d41abc3c9fbdc3a83b7ae92f330fa,r242a,v242a,1,0,1,REJECT
+243,5,26,Распадается ли преимущество при худшей стороне оборота?,series05,CARD243.md,rules243.py,83e93716cb04eef85551688df4e6fd0ac97506a057669fc2916b8ec7ffd18370,r243a,v243a,1,0,1,INSUFFICIENT
+244,5,27,Как оплачивается конкуренция заявок в одно утро?,series05,CARD244.md,rules244.py,897323e1a1af1ce4a4cdc10aae5a9ce71f93e1765250d0b92de1759b08a0b669,r244a,v244a,1,0,1,INSUFFICIENT
+245,5,28,Какой компонент даёт прибыль после самостоятельной утренней покупки?,series05,CARD245.md,rules245.py,76414b0455734b888635c4f6032e4f9ba7630e20428df256f07a0dd8e578fe35,r245a,v245a,1,0,1,REJECT
+246,5,29,Чем измерять закрытие двух последовательных потерь?,series05,CARD246.md,rules246.py,5ac2119e7d716f4de257e16dbaca9a9776fc289f28a5775321bf197dd5325e62,r246a,v246a,1,0,1,REJECT
+247,5,30,Оправдано ли ожидание после ещё одного слабого открытия?,series05,CARD247.md,rules247.py,2f5081c110d1dbfc7cdd063bea9953273a17b9fa7b74ce8f87f115fc8918d433,r247a,v247a,1,0,1,INSUFFICIENT
+248,5,31,Можно ли уменьшить риск до первой ночи без потери позднего движения?,series05,CARD248.md,rules248.py,04d81c6464cd979761113042c3cfae3d164deacd4ddc2b9977d3ab9868321d88,r248a,v248a,1,0,1,REJECT
+249,5,32,Сколько приносит неполное удержание второй части?,series05,CARD249.md,rules249.py,63d7ca31824f29986b140aa465a3e1a8f990d7fee12380420d883dc400842e4e,r249a,v249a,1,0,1,REJECT
+250,5,33,Нужна ли защита от совместного убытка после повторных утренних ударов?,series05,CARD250.md,rules250.py,ae8baca5847502108c623a96153f89d075310fcad55d5ff13f5ad4a31e632551,r250a,v250a,1,0,1,INSUFFICIENT
+251,5,34,Какова цена отказа от новой возможности из-за резерва?,series05,CARD251.md,rules251.py,b2bdd72d9b999e89d7e944da5637545b408b47ebb1348bf1256697264046c318,r251a,v251a,1,0,1,INSUFFICIENT
+252,5,35,Оплачивает ли второе падение удержание против обычного календаря лидеров?,series05,CARD252.md,rules252.py,4461d1cf2d34c8a436c09f0330b37b89a80daa0a336f4adb8d6963538945d940,r252b,v252b,1,0,1,REJECT
+253,5,36,Каков заработок при смене получателя после второго удара?,series05,CARD253.md,rules253.py,586af3c2af16b902bf901eb6e2b153afc36c9d3c7b401230133c54e8366178f8,r253a,v253a,1,0,1,INSUFFICIENT
+254,5,37,Переживёт ли преимущество смену года и списка прежних лидеров?,series05,CARD254.md,rules254.py,a9911c52f32073a141265eacbc7efb3224335c562b9b5115a87b8d1ab717ad49,r254a,v254a,1,0,1,INSUFFICIENT
+255,5,38,Что можно заработать на большем капитале при утреннем приказе?,series05,CARD255.md,rules255.py,6130872728b76475b4dab20c40a244752cfb939850133175f036ad3cf88827a7,r255a,v255a,1,0,1,REJECT
+256,5,39,Действительно ли новый источник дополняет прежнюю N?,series05,CARD256.md,rules256.py,70c572bf69069504d96ef9e10393cf14d66e7ae43c32c35e43035a46d96b607a,r256a,v256a,1,0,1,INSUFFICIENT
+257,5,40,Можно ли покрыть цели на разных источниках после подтверждения уценки?,series05,CARD257.md,rules257.py,0fe429af995eb5d09fb1fdc23e6fec395cac68ae2a45e758157f1c87478e803d,r257a,v257a,1,0,1,REJECT
+258,6,1,Оплачивается ли пауза после первого вечернего восстановления?,series06,CARD258.md,rules258.py,31ca88232f04696cc48e736492847d7c6320b60cde441aea1cefa1f0da4288cf,r258a,v258a,1,0,1,REJECT
+259,6,2,Нужна ли начальная позиция для заработка на новом ухудшении?,series06,CARD259.md,rules259.py,6995ab2038388b6f227708260d69acfdd5fea8ff1ecd0d37e4cb600869d69e73,r259a,v259a,1,0,1,REJECT
+260,6,3,Где пауза меняет результат на уже известных событиях?,series06,CARD260.md,rules260.py,d485ea2dc2fcfff968a000537099d8793739899cab19e7413abf930a8f1c05fe,r260a,v260a,1,0,1,REJECT
+261,6,4,Служит ли отскок первого дня признаком исчерпания уценки?,series06,CARD261.md,rules261.py,97ef2bcca0e81276aceb9747385d883ceff70386acad50e40e8a2cbecef6b502,r261a,v261a,1,0,1,REJECT
+262,6,5,Оплачивает ли повтор именно новый минимум?,series06,CARD262.md,rules262.py,4aef6b7d135a6363932d610561d1ea680b60c82c5d9346933b5944d3be97682f,r262a,v262a,1,0,1,INSUFFICIENT
+263,6,6,Что сохраняет новый удар на спокойном рынке?,series06,CARD263.md,rules263.py,3eb301e7995ebf7e342731cd7600a10c7ae62893449007bfedb4c77c8c0e9b18,r263a,v263a,1,0,1,INSUFFICIENT
+264,6,7,Как изменилась возможность на повторе после изменения оборота?,series06,CARD264.md,rules264.py,1db578a736bbf04f03097d80058932e4b78f22fef5749e584ed62d22088fb356,r264a,v264a,1,0,1,INSUFFICIENT
+265,6,8,Сколько добавляет повтор при неизменном риске эпизода?,series06,CARD265.md,rules265.py,cf5ea8bc6e1c2ab01e0159c87a83113f03dc5b33ac4c4e0325427281c288beaf,r265a,v265a,1,0,1,REJECT
+266,6,9,Успевает ли рынок оплатить ожидание подтверждения после перерыва?,series06,CARD266.md,rules266.py,6bd5348f9ce8d59bc96a96948e83a5e2e667419508dcd64e40c98a4c8af7c4ba,r266a,v266a,1,0,1,REJECT
+267,6,10,Что объясняет восстановление при новом ухудшении в ходе дня?,series06,CARD267.md,rules267.py,cfa31f1c4cd38f66175383298e7c5caa2c85d1cde1b774507146cddf69fa2aad,r267a,v267a,1,0,1,REJECT
+268,6,11,Есть ли премия сверх обычного хода данного получаса?,series06,CARD268.md,rules268.py,fd381389009a1df0cdf0ae462bcc19b190543be2c949cd9a0507d79bd9bb958c,r268a,v268a,1,0,1,REJECT
+269,6,12,Когда снижению предшествует повторяемый распорядок спроса?,series06,CARD269.md,rules269.py,7806afa8d84967896ae48fb66b95da6e3e7f9b6a88849f6066c7b53dd06af70b,r269a,v269a,1,0,1,REJECT
+270,6,13,Оплачивается ли давление ближе к закрытию?,series06,CARD270.md,rules270.py,2f26b258fd3b27651d032fb1e324b8729ae880077b0d0d1cf5698d3b3dcbceff,r270a,v270a,1,0,1,REJECT
+271,6,14,Какая часть падения сохраняется после обеда?,series06,CARD271.md,rules271.py,37676af6f983cd5d5dc227d2fc2ca90a9a20509cd650329f5f5447427d5bd17c,r271a,v271a,1,0,1,REJECT
+272,6,15,Когда помогают обороты завершённых свечей?,series06,CARD272.md,rules272.py,c8e99fc95eee4b84b699b1011604efbb96ffabd78c1fe7012fc1084440a04ff6,r272a,v272a,1,0,1,REJECT
+273,6,16,Сопровождает ли замедление потери отскок?,series06,CARD273.md,rules273.py,7829accf8c763c89b92282a1379ae70a229b9f944fe5f830941f6803f7988df6,r273a,v273a,1,0,1,INSUFFICIENT
+274,6,17,Когда завершился временный избыток предложения?,series06,CARD274.md,rules274.py,a78adce2abe0c2fae85992868105b59b9a010f63bc255b9f7220108825f4a114,r274a,v274a,1,0,1,REJECT
+275,6,18,Насколько важно количество прошлых переходов через один уровень?,series06,CARD275.md,rules275.py,f3aaf31985d5c4cdacb945289e7dc34e358f47bf24480f8f1f2336f3f4e1f73c,r275a,v275a,1,0,1,REJECT
+276,6,19,Достаточна ли относительная уценка при общем рынке?,series06,CARD276.md,rules276.py,9a15ef968c9de4d1fe8553ce732a092e26b947ef43e65cdad6b4dcc7a1214b8d,r276a,v276a,1,0,1,INSUFFICIENT
+277,6,20,Чем отличается давление сразу на многих бумагах?,series06,CARD277.md,rules277.py,6bff880d6861c536ab3b5f31681e96a64ad9cd17d2e55ed9a7a08a1f5afe1322,r277a,v277a,1,0,1,INSUFFICIENT
+278,6,21,Кто получает деньги при запаздывании за соседями?,series06,CARD278.md,rules278.py,11d07d3449723eeab833069bb0ea321db22b032727edf17bda34c6efcc09621c,r278a,v278a,1,0,1,INSUFFICIENT
+279,6,22,Какой характер имело падение до рыночной поддержки?,series06,CARD279.md,rules279.py,ba2ce1740eb2aee033559fa27496abac2e397710366ffe3982c5a12f9e1a47c6,r279a,v279a,1,0,1,INSUFFICIENT
+280,6,23,Какой риск оплачивает малый оборот в предшествующих сессиях?,series06,CARD280.md,rules280.py,1333d7a055ca61e7279be7c1b0f5acb029a10168eb5b8658a32ac5e0923e9bd0,r280a,v280a,1,0,1,INSUFFICIENT
+281,6,24,Меняется ли реакция на связи с аукционом?,series06,CARD281.md,rules281.py,8938ac307f5589531426423c1f402315727b3217c9bad40aa334fa40c3eeb3e3,r281a,v281a,1,0,1,INSUFFICIENT
+282,6,25,Действительно ли премия кратковременна?,series06,CARD282.md,rules282.py,2cf552addbdb94ccad22d4bb6cbe11bd257b2dd03c9d06547d4c5478023a9da0,r282a,v282a,1,0,1,REJECT
+283,6,26,Что оставляет повторяемость времени следующей сессии?,series06,CARD283.md,rules283.py,8c6e6f876656b9cc88ca4b5eacb57a9514873ee3b57a320f31f2f56b78ab9b0f,r283a,v283a,1,0,1,REJECT
+284,6,27,Какую долю восстановления стоит ждать?,series06,CARD284.md,rules284.py,8044fe6b57a679347fc62361a9867e50b1daf7e23c179038531b6598018acf21,r284a,v284a,1,0,1,REJECT
+285,6,28,Продлевает ли восстановление более редкий оборот?,series06,CARD285.md,rules285.py,65ff41613bd3a4b2047e47d949260b1999e28e3fa8870d0d9835a0ac0d9efab3,r285a,v285a,1,0,1,REJECT
+286,6,29,Полезно ли переносить уценку через большой перерыв?,series06,CARD286.md,rules286.py,0b981f806148558c72fe06499ae4071d1a64a3c46639c32ab80eda07075a60c8,r286a,v286a,1,0,1,REJECT
+287,6,30,Можно ли сократить объём в ненадёжное время без потери премии?,series06,CARD287.md,rules287.py,23979d2916e67b826b2f164889abe114804df8e3631261244d8c89a59cb3b52e,r287a,v287a,1,0,1,REJECT
+288,6,31,Как меняется итог при расчёте лотов до подтверждения цены?,series06,CARD288.md,rules288.py,e4b0a353993cb3e809904bc0e40e1bf46b34c02039bf516e5c7339c058baabea,r288a,v288a,1,0,1,REJECT
+289,6,32,Может ли отбор активов снизить одновременную нагрузку?,series06,CARD289.md,rules289.py,cbb4831d4603ec08a8b00f32271987182b6560d2e8e834a6d50bfd1e8f720de4,r289a,v289a,1,0,1,REJECT
+290,6,33,Как отличить ликвидность от обычной долгой позиции?,series06,CARD290.md,rules290.py,0cc326c6a10d4ebfce1e0ed3b492f59a3717c626d61f51c684e92274c3469a03,r290a,v290a,1,0,1,REJECT
+291,6,34,Переносится ли результат прежде наблюдавшейся группы?,series06,CARD291.md,rules291.py,c1dd90ea99ba3e9c55bb66d5d0349f3e894f55a25576e2b99a650dbd924721d5,r291a,v291a,1,0,1,REJECT
+292,6,35,Сколько стоит пропуск одновременного сигнала N?,series06,CARD292.md,rules292.py,e964a0711e378a9bb7ea8c654e9106fe8222da55526a7501e0dc52d9a41bdc56,r292a,v292a,1,0,1,REJECT
+293,6,36,Повторяет ли новый дневной удар известные возвраты?,series06,CARD293.md,rules293.py,87f010837e0db9837f88ea56d41a0bbe7142745d345a8f02ab3241829f09f4e3,r293a,v293a,1,0,1,INSUFFICIENT
+294,6,37,Есть ли дополнительная стоимость реинвестирования освободившейся суммы?,series06,CARD294.md,rules294.py,2f33438f5f6470ee43405e79c96043c58419aeb9d92179ebf8649b13e0b93177,r294a,v294b,1,0,1,INSUFFICIENT
+295,6,38,Достаточно ли сочетания с краткой относительной уценкой?,series06,CARD295.md,rules295.py,b15b5c39ac780b50774579bf4d0fd6383d71f186f253add5bd036b6a38f32b8d,r295a,v295a,1,0,1,INSUFFICIENT
+296,6,39,Какие возможности выдерживают заранее уменьшенную кассу?,series06,CARD296.md,rules296.py,36cd1a56db71cfe821cb039b67d51f96172cd088829c4f066aa314fe63cfd266,r296a,v296a,1,0,1,REJECT
+297,6,40,Достигаются ли цели у сочетания утреннего и позднего возвратов?,series06,CARD297.md,rules297.py,4ec16c83edb2e4d1fcc8b301f2d5346a181c94890059fea1bd4643ec8e5b86ea,r297a,v297a,1,0,1,INSUFFICIENT
+298,7,1,Цена ожидания до первого приказа на всех прежних ударах?,series07,CARD298.md,rules298.py,763d9cde426216cd4bfe8443209fc073dd2cdc50cc30f16937462aac3dd98878,r298a,v298a,1,0,1,REJECT
+299,7,2,Что изменится при сохранении исходной предельной суммы?,series07,CARD299.md,rules299.py,7e544d777d997e3e5cfdfd835bda5e9ef25334e185fc5e6a1dfab0f4ab1c3f13,r299a,v299a,1,0,1,REJECT
+300,7,3,Следует ли брать дневной удар уже в области вечернего отклонения?,series07,CARD300.md,rules300.py,969cd441dd1a908fa88284b876ed407c930fcc7fdccf625f4579ee39beb47b71,r300a,v300a,1,0,1,REJECT
+301,7,4,Можно ли дождаться отдельного восстановления в течение часа?,series07,CARD301.md,rules301.py,d0d974fff37bf6f319a5b83f5a0ae7c1dad20e220f60353184275eb33e196e62,r301a,v301a,1,0,1,REJECT
+302,7,5,Сколько стоит отказ от продолжающегося падения?,series07,CARD302.md,rules302.py,61a0e4949b4ac880789f5532d87887fed2c1cb69c4efdd859e0d6bb7925f88ee,r302a,v302a,1,0,1,INSUFFICIENT
+303,7,6,Что меняет оборот пока мы ждём?,series07,CARD303.md,rules303.py,7401b0a8ead043ea7a0c8eefba863d93437fc96355f3b11b42a5db22c074f8ef,r303a,v303a,1,0,1,REJECT
+304,7,7,Усреднение цен за время ожидания отделяет одиночную сделку?,series07,CARD304.md,rules304.py,66cab487e52a2f3b9eaf1f7239e7610a2a31047a4f617eb5538c560425e4d7bf,r304a,v304a,1,0,1,REJECT
+305,7,8,Какая часть вечернего ожидания оправдана движением рынка?,series07,CARD305.md,rules305.py,569e88a2d3710e7e85cc4133c3c70940b0bb3b85dd2589af3fb53054ae0d91b0,r305a,v305a,1,0,1,REJECT
+306,7,9,Какова польза отказа после уже возникшего N?,series07,CARD306.md,rules306.py,25e39d785758c2530f1d7bd8fc4d44a2825ee0caab174009b22e7f267690d75d,r306a,v306a,1,0,1,REJECT
+307,7,10,Что даёт перенос за границу первой ночи?,series07,CARD307.md,rules307.py,7470144851f61e6bcc9e4da02be707d82143a0578fba87f00fa02b3ff67ade6d,r307a,v307b,1,0,1,REJECT
+308,7,11,Когда стоит платить за ночь до наблюдения утра?,series07,CARD308.md,rules308.py,4626b566626f9e7161246e4820a25c8fd5eada06e4cde0730f28bc1d8c23f9af,r308a,v308a,1,0,1,REJECT
+309,7,12,Улучшается ли отложенная покупка после пробоя утреннего разрыва?,series07,CARD309.md,rules309.py,eee3de3fe7c1bed0d84bbbbc55a42b2b3bcc7205fd585f0d3150478aa974c295,r309b,v309b,1,0,1,REJECT
+310,7,13,Есть ли эффект у переноса на вторую дату после удара?,series07,CARD310.md,rules310.py,c6a65ecc438b026fe5e9a33f3b2aa1957e682151a1f1b1165afb82ed5058dee7,r310a,v310a,1,0,1,REJECT
+311,7,14,Какая часть срока нужна после покупки в конце дня?,series07,CARD311.md,rules311.py,a83ebd3f0cf04ba7f9b3c7388c50a982faa4c1e33698d8cd026e745e07e0ac4d,r311a,v311a,1,0,1,REJECT
+312,7,15,Оправдана ли продажа после восстановления потери первого дня?,series07,CARD312.md,rules312.py,db088ccb197543314b162748b4bc4ea16d9d73d3757e10743d65c8bac49b19ac,r312a,v312a,1,0,1,REJECT
+313,7,16,Когда снимать риск при продолжающемся давлении?,series07,CARD313.md,rules313.py,e577e2a6d315d22c33714605948b99d1153e18dc9eebfac122e27dd1146536ec,r313a,v313a,1,0,1,REJECT
+314,7,17,Получает ли вечерняя уценка на сильных именах сверх обычной ночи?,series07,CARD314.md,rules314.py,6c8dd1bb7a610b14a8c976ca4ebc987ac72e29a573dc642da010a1418cc629e6,r314a,v314a,1,0,1,REJECT
+315,7,18,Сохраняется ли возврат вне прежнего лидерства?,series07,CARD315.md,rules315.py,29fcc1708f31bcf0314d1ece5c6441c3e54fa5a9eb81fddb660c9a7c548d42dc,r315b,v315b,1,0,1,REJECT
+316,7,19,Есть ли у поздней распродажи самостоятельные часы?,series07,CARD316.md,rules316.py,cb31bea183c0892ccead31785ecbe78fc2807ddd48bf950be11a5783130bf487,r316a,v316a,1,0,1,INSUFFICIENT
+317,7,20,При какой структуре дня вечернее снижение временное?,series07,CARD317.md,rules317.py,5e68b67b75b26d979d48c4453a4b28d369425cdd2e63b7229e8f681ce7fcee67,r317a,v317a,1,0,1,REJECT
+318,7,21,Есть ли преимущество у завершения отдельной цепочки снижений?,series07,CARD318.md,rules318.py,c62db44ea69d3ff5550cc08f5ff98d5e36979ea70ad3828d2bc8376c4bb97c36,r318a,v318a,1,0,1,INSUFFICIENT
+319,7,22,Меняет ли ночной результат ожидаемое присутствие оборота?,series07,CARD319.md,rules319.py,d2a57f12a0046956df2b2734f38ddcc4b5e07bc35fbdf2b03a14d2842125bfa9,r319a,v319a,1,0,1,REJECT
+320,7,23,Работает ли вечернее восстановление индекса без поддержки бумаги?,series07,CARD320.md,rules320.py,aee4ee3a3989211a867883833ce1570e46565076b977b64a426cff01aa8a1561,r320a,v320a,1,0,1,INSUFFICIENT
+321,7,24,Что объясняют общие вечерние продажи?,series07,CARD321.md,rules321.py,197c0538244a68361fdc244108116d1b1da2559c75d116883965179b12ae1f6c,r321a,v321a,1,0,1,INSUFFICIENT
+322,7,25,Достаточен ли дисконт к измеренным ценам с высоким оборотом?,series07,CARD322.md,rules322.py,81faa4b9e36a1846a6200d091bdddbaf4f5e216086407bd478dc59e040338119,r322a,v322a,1,0,1,REJECT
+323,7,26,Обратим ли вечерний провал малым оборотом?,series07,CARD323.md,rules323.py,57cdb896f67394ef4090ea4ddaab0dc0740c9b8228d0e997ce58f93eaee22b90,r323a,v323a,1,0,1,INSUFFICIENT
+324,7,27,Какой срок оплачивается у самостоятельного вечернего удара?,series07,CARD324.md,rules324.py,75b3fcf19d3196a6270939a08abaca5d8424b7c01bea26f823b8b6ad119f04ff,r324a,v324b,1,0,1,REJECT
+325,7,28,Как учитывать дни с повышенной стоимостью переноса?,series07,CARD325.md,rules325.py,f8c3a31f4e75dfe0ea376729ef01c6578ac7394ab1129da756805203c48d2b7d,r325a,v325a,1,0,1,INSUFFICIENT
+326,7,29,Есть ли доступный второй шанс после отмены защищённой покупки?,series07,CARD326.md,rules326.py,2e6611b12e0e3a5ab546b7a674f72cd888e54a39161c917f8779849979ff8629,r326a,v326a,1,0,1,INSUFFICIENT
+327,7,30,Улучшает ли доступность приказа консервативный лимит?,series07,CARD327.md,rules327.py,968749059382dc6934dbf0bd71bc3446761c26fca4895e54c5dcf6677f908d82,r327a,v327a,1,0,1,INSUFFICIENT
+328,7,31,Чем ограничить количество при резком изменении вечерней цены?,series07,CARD328.md,rules328.py,853fce025eb6ad7b56e20bfc538d951b9c23cc9be5e6cfa4fe834738a23a0ca5,r328a,v328a,1,0,1,INSUFFICIENT
+329,7,32,Доступны ли новые события вне действовавшего прежде резерва?,series07,CARD329.md,rules329.py,fb2c97099e823c94b1bf05f7c4cfb31c7bbcbaf2a6dd955b7c37b494a3b30e83,r329a,v329a,1,0,1,INSUFFICIENT
+330,7,33,Помогает ли перенос решения на следующий год?,series07,CARD330.md,rules330.py,1129e0a99822f775ff9744ea9005d5459ef1120a8c6c8d99fe2dc47e513278e4,r330a,v330b,1,0,1,INSUFFICIENT
+331,7,34,Может ли устойчивость опираться на недавние факты исполнения?,series07,CARD331.md,rules331.py,fd4419fadb9398a6d23f86b5a6a1d001df527f46ae75124bf0e773a693dcf2a9,r331a,v331a,1,0,1,INSUFFICIENT
+332,7,35,Нужна ли разная продолжительность при пересечении с N?,series07,CARD332.md,rules332.py,db7f6696abb3f4dade67bc8af619862d89acd29bcf4f82c4701365da554c53c5,r332a,v332a,1,0,1,REJECT
+333,7,36,Как замещать отменённый утренний выбор вечерним?,series07,CARD333.md,rules333.py,bd532ec62505f511e686ddebf7f1cb2b754c8a8826225d5e33183102b65546bf,r333c,v333c,1,0,1,INSUFFICIENT
+334,7,37,Полезно ли делить одну сумму между сроками?,series07,CARD334.md,rules334.py,ebe44af5d7f013ef1f69454cf4a9aab3cc1eb4896407d8eaeb42f551ffcf32c1,r334a,v334a,1,0,1,REJECT
+335,7,38,Сочетается ли короткий возврат H с новыми вечерами?,series07,CARD335.md,rules335.py,7c025de8879a2ff28e8aa0fdcc66aee0928b84e62c7c0a4dd244a24014d76a24,r335a,v335b,1,0,1,INSUFFICIENT
+336,7,39,Как ограничить общую занятость без отказа от новых источников?,series07,CARD336.md,rules336.py,1f7fea8e6cee8e1696a44ca9a3399a94620882c87cbfaf6802d989e1ad6e0e6b,r336a,v336a,1,0,1,REJECT
+337,7,40,Достаточна ли совместная оплаченная часть прежних и новых часов?,series07,CARD337.md,rules337.py,a3bd7cba83343d397538c07d43a1849cc0d97a3e00759280ccfb6d8ce3bb55d0,r337a,v337a,1,0,1,REJECT
+338,8,1,Сколько приносит продление без нового N после дневного удара?,series08,CARD338.md,rules338.py,46128a7b4100203c8897f920d2bc0388bba0d82689d6e0e0d1a1d33a141c9e43,r338a,v338a,1,0,1,REJECT
+339,8,2,Какая часть добавочного времени оплачивается без N?,series08,CARD339.md,rules339.py,a8a3e7cea4c829237101f0852055c87fea55e038e0d96bebcfae81e93dd3008a,r339a,v339a,1,0,1,REJECT
+340,8,3,Есть ли основание прекратить дополнительный перенос после нового удара?,series08,CARD340.md,rules340.py,200befc923034f157ea0bb13cab966af23b36833d8f8b1b391e8a5803585cc40,r340a,v340a,1,0,1,INSUFFICIENT
+341,8,4,Нужна ли на четвёртое утро сохраняющаяся уценка?,series08,CARD341.md,rules341.py,1f0d21d10d5271493cf0fec23051ecf6aad199e97d16cc1550099f7a2e40ce4f,r341a,v341a,1,0,1,REJECT
+342,8,5,Что даёт форма первых четырёх ночей?,series08,CARD342.md,rules342.py,7345d65c0c7754ee2da5b589fe9853b2aff986b39ab77bfb87255fb672c96c35,r342a,v342a,1,0,1,REJECT
+343,8,6,Отличима ли прибыль возврата от владения прежним лидером?,series08,CARD343.md,rules343.py,f13522458df84eb71901b6693b90bbda13ffccee8963e4ba642461c028c84412,r343a,v343a,1,0,1,REJECT
+344,8,7,Оплачивается ли более медленное восстановление при малом обороте?,series08,CARD344.md,rules344.py,ce0f7af2dce9c0af7dd00311b9b88d36cc504f37bd035963769dd3cd0791d82e,r344a,v344a,1,0,1,REJECT
+345,8,8,Можно ли отделить движение группы после первого дня?,series08,CARD345.md,rules345.py,a9bf45a03982d84a69bc20708e23aabb93629c38c0347bad4a066b7313a233c7,r345a,v345a,1,0,1,REJECT
+346,8,9,Сохраняется ли продолжение при ударе рынка до первой продажи?,series08,CARD346.md,rules346.py,8b01d9913a5cdcea41594997ac5628f921e5f2969f5bbf81902e3324d6f81c2c,r346a,v346a,1,0,1,REJECT
+347,8,10,Нужен ли первый дневной удар для четырёх поздних ночей?,series08,CARD347.md,rules347.py,ad7ffb735b01eb765906a5d1d80025434203f389f19891877fd6349b59ae7d5e,r347a,v347a,1,0,1,REJECT
+348,8,11,Достаточно ли одной прошлой уценки для покупки с нуля на четвёртой сессии?,series08,CARD348.md,rules348.py,30dd84d7cc22c4d38dfd4b385ecfcfd48dba8c53502c78091b359b25de8ea54c,r348a,v348a,1,0,1,REJECT
+349,8,12,Что происходит с ценой при переносе первой покупки на другой час четвёртого дня?,series08,CARD349.md,rules349.py,964ba9543f31d08ed29a3b73bc8ec326f7099582e0e41e19693eb3a18b3ad725,r349a,v349a,1,0,1,REJECT
+350,8,13,Можно ли занять освободившийся резерв после фактической продажи?,series08,CARD350.md,rules350.py,7dceeb538d912a08fa73f1881374264658433ce8d35f338dfc6a1b0775e1f572,r350a,v350b,1,0,1,REJECT
+351,8,14,Насколько вреден дополнительный оборот при прерывании срока?,series08,CARD351.md,rules351.py,d7e67bf85fee271d4e38b45ee43bb57f695f12c4d533e3e1dfc250bc15901f90,r351a,v351a,1,0,1,INSUFFICIENT
+352,8,15,Хватает ли часов при более ранней продаже отложенной покупки?,series08,CARD352.md,rules352.py,def3f5d0ccda06e4fabbcf1b8f96a97fb7a07655ea674a4c2699e0688ed453fc,r352a,v352a,1,0,1,REJECT
+353,8,16,Достаточен ли самостоятельный оборот для покупки после ожидания?,series08,CARD353.md,rules353.py,d6b4670958024ed07187a3c5089e1c3df65f78124c606494e456ece6f1371238,r353a,v353a,1,0,1,REJECT
+354,8,17,Какой риск оплачивает продление после обычной ночи H?,series08,CARD354.md,rules354.py,03f146fb8da4482ffa78ef74d6ed48b201c9d4f9b55b6bc607fd74388b007a0b,r354a,v354a,1,0,1,REJECT
+355,8,18,Можно ли продлевать утро после вечернего N без повторения 297A?,series08,CARD355.md,rules355.py,4c6e451a92dadf7cbea25ba1667c8c50d338864e946fd53a84b345080aba6ece,r355a,v355a,1,0,1,REJECT
+356,8,19,Длится ли самостоятельный поздний спад дольше четырёх сессий?,series08,CARD356.md,rules356.py,44d187a55a3d50a3998e3a278f8f74212a7dea537dd5612d26e7a9c7c3c2134c,r356a,v356b,1,0,1,REJECT
+357,8,20,Что даёт дополнительная ночь при заранее известном перерыве?,series08,CARD357.md,rules357.py,e0842985e9aea4d5e5c45d0649bc1d9bd0a037a384e356db9c72c99daed8c82e,r357a,v357a,1,0,1,REJECT
+358,8,21,Как изменится результат при действительном освобождении после четырёх ночей?,series08,CARD358.md,rules358.py,0d0c1b939b0e4e4d4932c407ce6b20613c80dae0c8ecf91064120376cbc5237b,r358a,v358a,1,0,1,REJECT
+359,8,22,Какова цена отменённой первой покупки в динамической очереди?,series08,CARD359.md,rules359.py,7ad0c3df869c86725b1af3c4d2f81d665636b302b25db647dd367115566b03ba,r359a,v359a,1,0,1,INSUFFICIENT
+360,8,23,Как действует запрет при уже накопленном риске других бумаг?,series08,CARD360.md,rules360.py,67fe576e638668200bc16ad680e7cae55c7d2afec6d2a70072accfe5e364620c,r360a,v360b,1,0,1,REJECT
+361,8,24,Можно ли разделить добавочную стоимость между именами?,series08,CARD361.md,rules361.py,8b5301887ef50b9ba7ea46f1f32ed666020e8044c087f96c9df8d75d0e449538,r361a,v361a,1,0,1,REJECT
+362,8,25,Сколько даёт продажа части перед более рискованным продолжением?,series08,CARD362.md,rules362.py,e268d98b4d76ea3557e4d53dc75844848805948433679ef23fed4e3e51154445,r362a,v362a,1,0,1,REJECT
+363,8,26,Что меняет второе решение уже в продлённой позиции?,series08,CARD363.md,rules363.py,84ae1df971274a579877260af154b0aee7f2c5976abcd8cfcfdb815fb7ed5d59,r363a,v363a,1,0,1,REJECT
+364,8,27,Выдержит ли продление новый ценовой удар на занятом имени?,series08,CARD364.md,rules364.py,605015b6fbc4f345e8a5cd2a5269f21e7d610a0ba7e9292c63e78e1b8142023a,r364a,v364a,1,0,1,REJECT
+365,8,28,Нужна ли перезагрузка позиции после отказа от продления?,series08,CARD365.md,rules365.py,8dbd75734f68e2ecec9977ab8fcbd7e3738f2d007bd4ca38e800dc7b0fea5aed,r365a,v365a,1,0,1,INSUFFICIENT
+366,8,29,Может ли первый вечер получить приоритет перед завтрашним днём?,series08,CARD366.md,rules366.py,e418615cc6e91480de353eba6a0fa7f19092a62979e7a7e008c8d04b692e8ad7,r366a,v366a,1,0,1,REJECT
+367,8,30,Как объединить вечерний приоритет с дополнительным днём владения?,series08,CARD367.md,rules367.py,7bc379d63c844168c61467d9b061c9e3d6cd36f2d6152003cbd5bd4a7d362ac2,r367a,v367a,1,0,1,REJECT
+368,8,31,Какие продления переживают ограничение дневного оборота всей группы?,series08,CARD368.md,rules368.py,c66f5da422ec789b5dd40500a484a6e3b2ccb856c12c432dd38c23edb3e5fef1,r368b,v368b,1,0,1,REJECT
+369,8,32,Снижает ли уже известная общая потеря риск продолжения?,series08,CARD369.md,rules369.py,92a58434c68a4071b92b0ac43be76d419531944fa68ac47b963557bd67b9ee13,r369a,v369a,1,0,1,REJECT
+370,8,33,Можно ли менять срок по реально погашенным продлениям?,series08,CARD370.md,rules370.py,020aa6a6b0a369aec0a348440a4b7a7e4a3cc05140728c5d8cd0420a3ed22130,r370a,v370a,1,0,1,REJECT
+371,8,34,Сохраняется ли преимущество при малом числе оборотов на бумаге?,series08,CARD371.md,rules371.py,02ea991626dbdb6073a4bc07071971300637234a036d07c201dded2e6b751c06,r371a,v371a,1,0,1,INSUFFICIENT
+372,8,35,Можно ли избежать ограничения будущей продажи при том же входе?,series08,CARD372.md,rules372.py,1c3861137bfbcdb5deafd1c376df8cf2a4ad22f7b5a349b3680e3b69d7d0428c,r372a,v372a,1,0,1,INSUFFICIENT
+373,8,36,Какая доля результата приходится на ночи в окне продления?,series08,CARD373.md,rules373.py,e8cb3a194bb9e6e004f2f23a3f43c92e2b2b917d4966233ebd7c355ead2913ae,r373a,v373a,1,0,1,REJECT
+374,8,37,Выдерживает ли продление поздний относительный удар в другой бумаге?,series08,CARD374.md,rules374.py,6bbeb80aa58957331389ee04f4363debb728a6e291c5051de329ebfe35891920,r374a,v374a,1,0,1,INSUFFICIENT
+375,8,38,Можно ли соединить новый поздний вход с прежним утренним источником?,series08,CARD375.md,rules375.py,c845a3c5c150fd0bf6614560e9e2eb1f8ca1aa4acd828bb4da58874533bfc917,r375a,v375a,1,0,1,INSUFFICIENT
+376,8,39,Какова совместная цена резервирования для дневных и вечерних продлений?,series08,CARD376.md,rules376.py,d3fff9271b847009abfe160deb5d464ab5a3f8448bd46050f7acc2e0673b4d71,r376b,v376b,1,0,1,REJECT
+377,8,40,Покрывает ли оплаченный возврат цели при полном учёте времени и отказов?,series08,CARD377.md,rules377.py,3ab5909b4a12824cee2b711de8ae51811214ac2e59d50a33a21f83831c826fa1,r377a,v377a,1,0,1,REJECT
+378,9,1,Что приносит выход ниже прежнего часа после покупки?,series09,CARD378.md,rules378.py,fff390619d18ee834573cb6669f1b1ecf720ae525e0914911a3a88d2e8760650,r378a,v378a,1,0,1,REJECT
+379,9,2,Что даёт именно предварительный диапазон?,series09,CARD379.md,rules379.py,3c7845356fd15ce628cdb1909510c38e5e32a96755f0a20478f64b5380360873,r379a,v379a,1,0,1,REJECT
+380,9,3,Есть ли разница между прежней ценой и положением оборота?,series09,CARD380.md,rules380.py,67df21779b738d2492f1deb9c7aa53dec08ae2427ae51e07ec334d72a90bd21b,r380a,v380a,1,0,1,REJECT
+381,9,4,Предсказывает ли глубину возврата выход за реально торговавшиеся края?,series09,CARD381.md,rules381.py,21d28cc4a17f92cd9e242284cbd84f5aee9ca1ed33f9ff85dae07464c1f4b0ef,r381a,v381a,1,0,1,REJECT
+382,9,5,Что даёт сохранение опоры при пропущенной ранней покупке?,series09,CARD382.md,rules382.py,521f97b4e06da306740cc5c6c7a7e4acaaadd1fd545a41f109cf1b1ed1784626,r382a,v382a,1,0,1,INSUFFICIENT
+383,9,6,Какой момент завершения падения нужен для доступного отскока?,series09,CARD383.md,rules383.py,b274384a4e0f61daa21b0af1c3378d6dc0893cede6ec86ca38169abf14839f08,r383a,v383a,1,0,1,INSUFFICIENT
+384,9,7,Сохраняется ли возврат при другой разметке часов?,series09,CARD384.md,rules384.py,0bf81823c734721ab57a6a1a4ce76f5a38708103298971025adb0ecb5e96bd61,r384a,v384a,1,0,1,REJECT
+385,9,8,Различима ли опора из двух независимых сессий?,series09,CARD385.md,rules385.py,c0082fb07719a7916a5298e644f3ff115cd77fc1569d91d5a3a6b9080c5d0a59,r385a,v385b,1,0,1,INSUFFICIENT
+386,9,9,Когда текущая уценка доступна после защиты цены?,series09,CARD386.md,rules386.py,52c515336ed2e5abbfaef607de69b29fb37f8332af7bea3ba2c152356c11d6ee,r386a,v386a,1,0,1,INSUFFICIENT
+387,9,10,Нужен ли первый бар подтверждения выхода?,series09,CARD387.md,rules387.py,d878bfa3cf210ae6d9eb8e95a77dbdf2e21994e9148aa0906df88ec642a80ac0,r387a,v387a,1,0,1,REJECT
+388,9,11,Как меняет вывод возвращение к ближайшей границе?,series09,CARD388.md,rules388.py,05244f5daadf33d76a1996293d33fb9568290bbdf9bc100610ca81943e81908d,r388b,v388b,1,0,1,REJECT
+389,9,12,Даёт ли пересечение ориентира действительную экономию риска?,series09,CARD389.md,rules389.py,b27f2fc30dabf7ad11ecea866b4851af58f233bdff7fd9296c7488e4d73c7b05,r389a,v389a,1,0,1,REJECT
+390,9,13,Можно ли отличить новую цену от временного снижения?,series09,CARD390.md,rules390.py,fe3c71e8de1c92e40971afb393ddf3b4f349f5a8897a9d0dd9b89d873675376d,r390a,v390a,1,0,1,REJECT
+391,9,14,Насколько рано можно признать движение цены общим?,series09,CARD391.md,rules391.py,0f25c54d443d9ec9b718a2b71e5869f98800595b841026caa602b81e37891939,r391a,v391a,1,0,1,REJECT
+392,9,15,Какая часть прибыли возникает ещё до вечерней цены?,series09,CARD392.md,rules392.py,9c6c103f85ef3768b0784250128dd407e8c5d276dfeb6e99ecfd99a7fe8cfeb7,r392a,v392a,1,0,1,REJECT
+393,9,16,Кому оплачивается неполный возврат на открытии?,series09,CARD393.md,rules393.py,22344af79b1d7613102ff05266ca18e8f2b7e323f7a6fe35445223f5ce8c839f,r393a,v393a,1,0,1,REJECT
+394,9,17,Какова цена нового импульса на занятых вечерних часах?,series09,CARD394.md,rules394.py,63834fdad6eb4e449304aaec6760377f1e0b9ab484ad4f1c06f8f3fe0c89014b,r394a,v394a,1,0,1,REJECT
+395,9,18,Есть ли изолированное движение цены в обычном рынке?,series09,CARD395.md,rules395.py,17566f985fa6b68d73763d130146153708577b4beb55ece9636d8b46fc5d122c,r395a,v395a,1,0,1,REJECT
+396,9,19,Оплачивается ли возврат к актуальной отраслевой цене?,series09,CARD396.md,rules396.py,ffdcb574d523fcad15aad1cac6183027e9672a83694a8f75a1b344440d91d4cc,r396a,v396a,1,0,1,REJECT
+397,9,20,Можно ли отделить синхронное давление от одиночного?,series09,CARD397.md,rules397.py,aefb61c7b2b8dc27f624b00900d97b00ba52d4d623e1cc207eb81472ab077873,r397a,v397a,1,0,1,INSUFFICIENT
+398,9,21,Является ли дефицит оборота у границы характерным для возврата?,series09,CARD398.md,rules398.py,9251c44a3f191e367dde207740b4918e9c27ca61106e85736a012f608833acea,r398a,v398a,1,0,1,REJECT
+399,9,22,Остаётся ли эффект при крупном наблюдаемом шаге цены?,series09,CARD399.md,rules399.py,7e29388531d9b4111e9de065313fa92c91218d35468a8747bbc4b26bb7de51a2,r399a,v399a,1,0,1,INSUFFICIENT
+400,9,23,Как зависит результат от места прежней области внутри дня?,series09,CARD400.md,rules400.py,22fd243472dc7ac16b2b34e2709d391c72e850e4133f64d197255fe00bc924f1,r400a,v400a,1,0,1,REJECT
+401,9,24,Можно ли установить независимость от прежнего лидерства?,series09,CARD401.md,rules401.py,5a5a11c35eae5dabcf84a97cbde718b609e4900d3d4e958a893889890357657b,r401a,v401a,1,0,1,REJECT
+402,9,25,Какую пользу приносит прежняя относительная уценка H?,series09,CARD402.md,rules402.py,5cbc4c70df2e68f15f3e63c30e0ebf5d462febe5f5b63c8143b1242191f2928b,r402a,v402a,1,0,1,INSUFFICIENT
+403,9,26,Что добавляет перенос диапазона на начало дня?,series09,CARD403.md,rules403.py,874b2e69afd940412c8bf455f28a022bec18ef9c9e72e3e67d49971aeadba470,r403a,v403b,1,0,1,REJECT
+404,9,27,Что даёт перенос цены через неторговый интервал?,series09,CARD404.md,rules404.py,d0ae86d1b6b72ddde17ef4785e10d9130203b6e2fc346102ab725305a75af617,r404a,v404a,1,0,1,INSUFFICIENT
+405,9,28,Сколько стоит неопределённость касания целевой цены?,series09,CARD405.md,rules405.py,7e5db792c9dc19ace91535ff50fd9d92766412369e5f462711588f40078ea890,r405a,v405a,1,0,1,REJECT
+406,9,29,Когда защитная цена покупки заменяет ожидание?,series09,CARD406.md,rules406.py,81708d07c64a9eec72d1f10a0e22e239c6d05903834d58fe826a23d511086775,r406a,v406a,1,0,1,REJECT
+407,9,30,Как ограничить участие до будущего открытия?,series09,CARD407.md,rules407.py,e262d3dc126735e4ce57b4666078be2ac1406a135b22ca3bae47bffb1e0e6ed8,r407a,v407a,1,0,1,REJECT
+408,9,31,Можно ли вернуть доход при малой ёмкости продажи?,series09,CARD408.md,rules408.py,7a37bee784cd70b4b8ca6145b57091868438761fc4a0f822c92c142daf38cd17,r408a,v408a,1,0,1,INSUFFICIENT
+409,9,32,Стоит ли одновременно покупать несколько выходов?,series09,CARD409.md,rules409.py,345a9aeff3d4fdf43b07d965e1a62da69c5e7b0f940704ed5f8c0c8c52c49bbc,r409a,v409a,1,0,1,REJECT
+410,9,33,Что происходит при быстрой повторной уценке имени?,series09,CARD410.md,rules410.py,bf4b64d45e2a61406b3049a230a5afa7ffbe1c620cc08d014be1fe7605fa73f2,r410a,v410a,1,0,1,REJECT
+411,9,34,Сохраняется ли оплата у устойчивого прежнего оборота?,series09,CARD411.md,rules411.py,24650177d774d26313a18b867473e288a8b6f63b6f739eaec123c1503ab5992f,r411a,v411a,1,0,1,REJECT
+412,9,35,Какую сумму можно получить вне занятого прежним X времени?,series09,CARD412.md,rules412.py,fbdaf33ac5a6d30d44778afa8155d2af96d6c98db7d85fe021b4767f2b0833c8,r412a,v412a,1,0,1,REJECT
+413,9,36,Можно ли купить новое утро не потеряв прежнее M?,series09,CARD413.md,rules413.py,4f06343c2c4ca0610b78e20467288ad8c3a3b754ca681f8293ecef52f1b5b36e,r413a,v413a,1,0,1,INSUFFICIENT
+414,9,37,Когда старое продление стоит заменить новым диапазоном?,series09,CARD414.md,rules414.py,a6815aab6d50012c2b33d2c734490b2209547d1a2e087e6a9175e4d6a348e7d4,r414a,v414a,1,0,1,REJECT
+415,9,38,Даёт ли разное время срабатывания самостоятельную прибыль?,series09,CARD415.md,rules415.py,39f02619ff714d8161b58c7e8bc9341d5b2fcdc51dddbe4734305a77943bbc99,r415a,v415b,1,0,1,INSUFFICIENT
+416,9,39,Как меняется риск при объединении источников?,series09,CARD416.md,rules416.py,ff56c7aa5b40b2791f66d6ee473d1038e3d6be6048fbecb8768da3f824d21245,r416a,v416a,1,0,1,REJECT
+417,9,40,Оплачен ли возврат в диапазон без зачёта последующего роста?,series09,CARD417.md,rules417.py,be85f3704524c6d699ea2844e44274b0a9ec6f70d7f160e02e60e3f9b9db8af1,r417a,v417b,1,0,1,REJECT
