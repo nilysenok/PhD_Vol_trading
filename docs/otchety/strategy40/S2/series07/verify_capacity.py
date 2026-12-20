@@ -65,3 +65,93 @@ def verify323(p,sig):
             assert np.allclose(values.sum(0),v[k]['against'],atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entry
+
+
+def term_setup(p,signal,sig,expected,permitted=None):
+    from audit import amount,integer
+    from .verify_late import bind,check_origins
+    from .verify_sales import compare
+    p.permitted=permitted or {}
+    p.expected=expected
+    entry=bind(p,sig,{51:dict.fromkeys('ABCU',signal)})
+    def term_check(x,y,v,cfg):
+        total=[[0]*3 for _ in range(2)]
+        for a,b in zip(x,y):
+            assert (a['day'],a['j'])==(b['day'],b['j'])
+            q=min(int(a['q']),int(b['q']))
+            t=total[int(a['day']>=p.split)]
+            diff=int(a['net']-b['net'])
+            for h,name in enumerate(('o','x')):
+                direction=1-2*h
+                def value(r):
+                    px=amount(r[name],q,cfg.bp*direction)
+                    return direction*integer(px)+integer(px/2000)
+                piece=value(b)-value(a)
+                t[h]+=piece
+                diff-=piece
+            t[2]+=diff
+        assert np.array_equal(v,np.array(total)/100)
+    p.term_check=term_check
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            check_origins(p,b[k],b['X'],v[k])
+            x=b[k]
+            yes=x['q']>0
+            assert np.array_equal(yes,b['U']['q']>0) or k in p.permitted
+            compare(p,x[yes],b['U'][yes],v[k],cfg)
+            score=np.zeros(2)
+            num=[0,0]
+            missing=skipped=0
+            for i,(r,u) in enumerate(zip(x,b['U'])):
+                if not r['q']:
+                    skipped+=int(u['net'])
+                    continue
+                assert r['q']==u['q']
+                if r['sell']>r['due']:
+                    missing+=1
+                day=p.first+r['day']
+                def market(a):
+                    return p.market[day+a['sell']//54,a['sell']%54,0]
+                start=p.market[day,r['buy'],0]
+                delta=r['net']-u['net']-r['debit']*(market(r)-market(u))/start
+                if np.isfinite(delta):
+                    part=int(r['day']>=p.split)
+                    score[part]+=delta/100
+                    num[part]+=1
+            assert v[k]['later']==missing and v[k]['omitted']==skipped/100
+            assert np.allclose(v[k]['equal'],score,atol=1.e-6,rtol=0) and v[k]['paired']==num
+    p.prove_pairs=prove
+    return entry
+
+
+def verify324(p,sig):
+    from .verify_sales import compare
+    def expected(k,i,j,o,q,money,cfg,limit):
+        if k in 'DXU':
+            return limit
+        if k=='B' and p.close[i+1,j,0]>p.close[i+1,j,1]:
+            return 54*2+8
+        if k=='C' and p.close[i-1,j,50]>p.close[i,j,50]:
+            return limit
+        return 54+8
+    entry=term_setup(p,pressure(p,49,51),sig,expected)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABCU':
+            seen={}
+            count=trades=0
+            for r in reversed(b[k]):
+                if r['sell']>r['due'] and r['j'] in seen:
+                    nxt=seen[r['j']]
+                    assert nxt['day']-r['day']>=5
+                    count+=1
+                    trades+=int(nxt['q']>0)
+                seen[r['j']]=r
+            assert v[k]['next_order']==[count,trades]
+            if k in 'BC':
+                compare(p,b[k],b['A'],v[k]['extension'])
+    p.prove_pairs=prove
+    return entry
