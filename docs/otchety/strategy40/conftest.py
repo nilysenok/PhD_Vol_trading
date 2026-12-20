@@ -69,5 +69,9 @@ def local_rules(request, monkeypatch):
         import pandas as pd
         panel = HERE.parents[2]/'data/run/strategy40/s3-70'
         monkeypatch.setattr(pd,'read_parquet',fixture_reader(pd.read_parquet,panel))
+        if folder/'series03' in request.path.parents:
+            # The X1 replay imports rules1 and peer1 when the test runs. Collection
+            # has already restored sys.path after importing the third series.
+            monkeypatch.syspath_prepend(str(folder/'series02'/'corrections'))
     if folder in (HERE/'S2', HERE/'S3'):
         isolate_rules(folder,monkeypatch)
