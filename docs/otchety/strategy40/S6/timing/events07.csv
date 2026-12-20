@@ -215,3 +215,5 @@ msk,category,action,id,detail
 2026-12-20T18:30:58+0300,independent,start,S507_R_03,38 pins 44 files
 2026-12-20T18:31:07+0300,independent,end,S507_R_03,SUCCESS
 2026-12-20T18:31:07+0300,independent,elapsed,S507_R_03,2.532
+2026-12-20T18:31:14+0300,docs,start,S507_R_03_text,own SHA verified receipt only
+2026-12-20T18:33:28+0300,independent,elapsed,S507_R_03_text_mock,0.423
