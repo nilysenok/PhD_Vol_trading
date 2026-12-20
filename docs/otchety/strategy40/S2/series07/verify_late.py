@@ -84,3 +84,17 @@ def verify316(p,sig):
     for k,r,h,length in zip('ABC','TUV',(46,49,51),(3,3,2)):
         tests[h]={r:w,k:growth&pressure(p,h-length,h)}
     return bind(p,sig,tests)
+
+
+def verify317(p,sig):
+    u=pressure(p,43,46)
+    a,b,c=[np.zeros_like(u) for _ in range(3)]
+    for i,j in zip(*np.where(u)):
+        close=p.close[i,j,1:43]
+        if i==0 or not np.isfinite(close).all():
+            continue
+        yesterday=p.close[i-1,j,45]
+        a[i,j]=p.open[i,j,1]<close[-1]
+        b[i,j]=any(t<yesterday for t in close[:-1]) and p.close[i,j,45]<yesterday<=close[-1]
+        c[i,j]=all(z<yesterday for z in p.high[i,j,1:43])
+    return bind(p,sig,{46:dict(A=a,B=b,C=c,U=u)})

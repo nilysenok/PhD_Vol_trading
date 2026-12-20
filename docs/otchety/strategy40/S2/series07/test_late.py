@@ -42,3 +42,21 @@ def test_end_of_year_execution_codes_and_charge_at_distant_dates():
             w=mixed(p,create(p,dict(C=x),51),cfg,[('C',)])['C']
             assert w[0]['status']==name and w[0]['sell']==-1
             assert not w[0]['future_net'].any() and not w[0]['q']
+
+
+def test_price_touch_precludes_the_whole_day_discount(monkeypatch):
+    from . import rules317
+    p,x=example()
+    monkeypatch.setattr(rules317,'fall',lambda *args:x)
+    p.open[120,0,1]=96.
+    p.close[120,0,1:42]=98.
+    p.close[120,0,45]=95.
+    def selected():
+        return ''.join(k for k,m in rules317.masks(p).items() if m[120,0])
+    assert selected()=='ABU'
+    p.close[120,0,42]=99.
+    assert selected()=='AU'
+    p.high[120,0,1:43]=99.
+    assert selected()=='ACU'
+    p.present[120,0,3]=False
+    assert selected()=='U'
