@@ -138,3 +138,5 @@ msk,category,action,id,detail
 2026-12-20T15:13:28+0300,independent,start,S6_joint_inputs,review 22 CSV 3 reports frontier
 2026-12-20T15:13:33+0300,independent,end,S6_joint_inputs,PASS 12002 checks
 2026-12-20T15:20:25+0300,docs,end,S6_joint06,JOINT06 REVISION06 verified from single journal
+2026-12-20T15:25:48+0300,independent,start,S6_triple04_peer,TRIPLE04 text with two S6 texts only
+2026-12-20T15:27:37+0300,independent,end,S6_triple04_peer,396 checks and 47 tests
