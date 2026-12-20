@@ -171,3 +171,26 @@ def verify236(p,sig):
     for k,v in zip('ABCD',(a,b,c,e)):
         confirm(p,sig,k,x,s,e,v)
     return dict.fromkeys('ABCD',2)
+
+
+def verify237(p,sig):
+    from .verify import morning
+    from series04.verify_path import sectors
+    x,s,e=morning(p)
+    a,b,c,d=[np.zeros_like(e) for _ in range(4)]
+    for i,j in zip(*np.where(e)):
+        for group in sectors():
+            if j not in group:
+                continue
+            def values(h):
+                return np.array([p.close[i-1,h,45],*p.close[i,h,:2]])/p.close[i-2,h,45]
+            r,u,v=values(j)
+            h,m,n=sum(values(t) for t in group if t!=j)/(len(group)-1)
+            if np.isfinite(r+u+v+h+m+n) and v<min(u,n):
+                d[i,j]=True
+                a[i,j]=r>h
+                b[i,j]=r<h and m>n
+                c[i,j]=min(h,m)<=n
+    for k,v in zip('ABCD',(a,b,c,d)):
+        confirm(p,sig,k,x,s,d,v)
+    return dict.fromkeys('ABCD',2)

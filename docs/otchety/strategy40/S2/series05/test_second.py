@@ -213,3 +213,14 @@ def test_drop_self_before_counting_morning_majority():
     ok,many=breadth(seen,np.array([[True,True,False,True]]),2)
     assert ok.all() and many.tolist()==[[False,False,True,True]]
     assert breadth(seen,seen,3)[0].tolist()==[[False,False,False,True]]
+
+
+def test_industry_equal_debit_excluding_self():
+    from .rules237 import peers,SETS
+    x=np.ones((2,17))
+    i,j,k=SETS[1]
+    x[0,[i,j,k]]=[.7,1.,1.2]
+    x[1,k]=np.nan
+    m=peers(x)
+    assert np.isclose(m[0,i],1.1) and np.isclose(m[0,j],.95)
+    assert np.isnan(m[1,j]) and m[1,k]==1.
