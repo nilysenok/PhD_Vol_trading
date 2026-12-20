@@ -5,6 +5,10 @@ import sys
 import pytest
 
 HERE = Path(__file__).resolve().parent
+# S5 also has nested suites importing the sibling 'conditional' package.
+if str(HERE/'S5') not in sys.path:
+    sys.path.append(str(HERE/'S5'))
+
 # This frozen CLI writes a numbered evidence file. test_market_fixtures.py calls its
 # two checks directly, with ephemeral storage and no change to the numbered proof.
 collect_ignore = ['S6/market/test_market.py']

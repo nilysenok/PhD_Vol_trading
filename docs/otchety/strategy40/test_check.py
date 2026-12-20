@@ -73,6 +73,44 @@ class Registry(unittest.TestCase):
         with self.assertRaises(ValueError):
             check.status(self.d)
 
+    def test_following_series(self):
+        later = self.d/'series02'
+        later.mkdir()
+        with self.assertRaisesRegex(ValueError,'0/40'):
+            check.series(self.d,check.status)
+        old = []
+        for i in range(1,41):
+            entry = [i,check.sha(self.p),'REJECT']
+            for kind in ('report','verification'):
+                path = self.d/f'{kind}{i}'
+                path.write_text(str(path))
+                entry.extend([path.name,check.sha(path)])
+            old.append(entry)
+        write(self.r,check.RESULT,old)
+        with self.assertRaises(FileNotFoundError):
+            check.series(self.d,check.status)
+        (self.d/'REVIEW.md').write_text('ANALYSIS.md '+check.sha(self.r))
+        (later/'ANALYSIS.md').write_text('S2 https://example.com/ ../REVIEW.md')
+        (later/'PLAN.csv').write_text(self.p.read_text().replace('q1','new1'))
+        self.assertEqual(check.series(self.d,check.status),0)
+        row = [1,check.sha(later/'PLAN.csv'),'REJECT']
+        for kind in ('report','verification'):
+            path = later/kind
+            path.write_text((self.d/(kind+'1')).read_text())
+            row.extend([kind,check.sha(path)])
+        write(later/'RESULTS.csv',check.RESULT,[row])
+        with self.assertRaisesRegex(ValueError,'повтор свидетельства'):
+            check.series(self.d,check.status)
+        for i in [3,5]:
+            path = later/row[i]
+            path.write_text('new '+path.name)
+            row[i+1] = check.sha(path)
+        write(later/'RESULTS.csv',check.RESULT,[row])
+        self.assertEqual(check.series(self.d,check.status),1)
+        (self.d/'series04').mkdir()
+        with self.assertRaisesRegex(ValueError,'series03'):
+            check.series(self.d,check.plan)
+
     def test_nested_windows(self):
         rows = []
         for s, vals in check.TARGETS.items():

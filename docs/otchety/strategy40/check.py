@@ -6,6 +6,7 @@ import csv
 import hashlib
 import math
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -57,10 +58,14 @@ def evidence(folder, row, field):
     return digest
 
 
+def strategy(folder):
+    return folder.parent.name if re.fullmatch('series[0-9]+',folder.name) else folder.name
+
+
 def analysis(folder):
     source = folder / 'ANALYSIS.md'
     content = source.read_text(encoding='utf-8')
-    require(folder.name in content and 'https://' in content and '.md' in content,
+    require(strategy(folder) in content and 'https://' in content and '.md' in content,
             'нужны стратегия, научные источники и ссылки на отчёты')
     print(folder.name, 'анализ', sha(source)[:12])
 
@@ -78,12 +83,13 @@ def plan(folder):
     print(folder.name, 'план 40/40', sha(path)[:12])
 
 
-def status(folder):
+def status(folder, seen=None):
     plan(folder)
     path = folder / 'RESULTS.csv'
     rows = table(path, RESULT) if path.exists() else []
     digest = sha(folder / 'PLAN.csv')
-    seen = set()
+    if seen is None:
+        seen = set()
     for r in rows:
         require(r['plan_sha256'] == digest, f"план изменён после круга {r['round']}")
         require(r['decision'] in ('REJECT', 'ADVANCE', 'INSUFFICIENT'),
@@ -101,18 +107,35 @@ def status(folder):
     return len(rows)
 
 
-def rounds(folder):
-    count = status(folder)
+def rounds(folder, seen=None):
+    count = status(folder,seen)
     require(count == 40, f'{count}/40 завершённых кругов')
     print(folder.name, '40/40 пар отчётов')
 
 
-def review(folder):
-    rounds(folder)
+def review(folder, seen=None):
+    rounds(folder,seen)
     text = (folder / 'REVIEW.md').read_text(encoding='utf-8')
     require(sha(folder / 'RESULTS.csv') in text and 'ANALYSIS.md' in text,
             'нет привязки разбора к истории и полному реестру')
     print(folder.name, 'повторный разбор представлен')
+
+
+def series(folder, stage):
+    """A strategy can start its next plan as soon as its own 40 reports are reviewed."""
+    later = sorted((p for p in folder.iterdir() if re.fullmatch('series[0-9]+',p.name)),
+                   key=lambda p:int(p.name[6:]))
+    seen = set()
+    current = folder
+    for number, nxt in enumerate(later,2):
+        require(nxt.name==f'series{number:02d}' and nxt.is_dir() and not nxt.is_symlink(),
+                f'ожидается каталог series{number:02d}')
+        review(current,seen)
+        current = nxt
+        print(folder.name, 'серия', number)
+    if stage in (analysis, plan):
+        return stage(current)
+    return stage(current,seen)
 
 
 def goals(folder):
@@ -147,7 +170,10 @@ def main():
     folders = [ROOT] if args.stage == 'goals' else [ROOT / s for s in STRATEGIES]
     for folder in folders:
         try:
-            stages[args.stage](folder)
+            if args.stage=='goals':
+                goals(folder)
+            else:
+                series(folder,stages[args.stage])
         except (ValueError, OSError, csv.Error) as exc:
             print(folder.name, 'НЕ ПОДТВЕРЖДЕНО', exc, file=sys.stderr)
             failures += 1
