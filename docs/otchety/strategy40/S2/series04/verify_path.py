@@ -19,6 +19,10 @@ def components(p):
 def delayed(p,sig,k,z,base):
     s=robust(z)
     a=base&(z<0)&(z<old_median(z)-2*s)&(s>0)
+    check_delay(p,sig,k,z,s,a)
+
+
+def check_delay(p,sig,k,z,s,a):
     e=np.roll(reserve(p,a,5),1,0)
     for field,v in [('signal',e),('accept',e)]:
         assert np.array_equal(sig[k+field],v[p.first:])
@@ -96,5 +100,5 @@ def verify188(p,sig):
                     masks[k][i,j]=masks[d][i,names[1]]=True
                     last[h]=i
     for k,m in masks.items():
-        delayed(p,sig,k,z,m)
+        check_delay(p,sig,k,z,s,m)
     return {k:8 for k in masks}
