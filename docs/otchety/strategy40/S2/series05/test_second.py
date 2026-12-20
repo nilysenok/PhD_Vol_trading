@@ -205,3 +205,11 @@ def test_peak_reclaim_and_second_shock_resets_lookback():
     a,b,c,d=recovery(y,m,f)
     assert a[13].tolist()==[True,False,False] and b[13].tolist()==[False,True,False]
     assert c[13].tolist()==[True,True,False] and d.sum()==3
+
+
+def test_drop_self_before_counting_morning_majority():
+    from .rules236 import breadth
+    seen=np.array([[True,True,True,False]])
+    ok,many=breadth(seen,np.array([[True,True,False,True]]),2)
+    assert ok.all() and many.tolist()==[[False,False,True,True]]
+    assert breadth(seen,seen,3)[0].tolist()==[[False,False,False,True]]

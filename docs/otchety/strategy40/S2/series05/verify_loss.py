@@ -147,3 +147,27 @@ def verify235(p,sig):
         orders=np.roll(reserve(p,taken&m,5),1,0)&(p.close[:,:,0]>p.close[:,:,1])
         confirm(p,sig,k,x,s,orders)
     return dict.fromkeys('ABCD',2)
+
+
+def verify236(p,sig):
+    from .verify import morning
+    x,s,e=morning(p)
+    a,b,c=[np.zeros_like(e) for _ in range(3)]
+    y=pd.DataFrame(p.close[:,:,45]).shift(2)
+    band=y.rolling(50)
+    low=(y<band.mean()-band.std()).values&(band.std().values>0)
+    for i,j in zip(*np.where(e)):
+        f=p.close[i,:,1]
+        o=p.open[i,:,1]
+        members=[t for t in range(len(f)) if t!=j and np.isfinite(f[t]+o[t])]
+        start,_,_,end=p.market[i,1]
+        if len(members)<12 or not np.isfinite(start+end) or not f[j]<min(o[j],p.close[i,j,0]) or not np.isfinite(p.close[i,j,0]):
+            e[i,j]=False
+            continue
+        a[i,j]=end>start
+        b[i,j]=sum(f[t]>o[t] for t in members)>len(members)/2
+        old=[t for t in members if low[i,t]]
+        c[i,j]=len(old)>=2 and sum(f[t]>o[t] for t in old)>len(old)/2
+    for k,v in zip('ABCD',(a,b,c,e)):
+        confirm(p,sig,k,x,s,e,v)
+    return dict.fromkeys('ABCD',2)
