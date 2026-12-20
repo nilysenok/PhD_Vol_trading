@@ -382,3 +382,8 @@ def verify392(p,sig):
 def verify393(p,sig):
     from .verify_milestone import verify393
     return verify393(p,sig)
+
+
+def verify394(p,sig):
+    from .verify_impulse import verify394
+    return verify394(p,sig)
