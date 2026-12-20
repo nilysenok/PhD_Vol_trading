@@ -239,3 +239,31 @@ def test_share_and_distinct_matched_dates_are_separate():
     assert m['missing_gap']==[0,1] and m['no_match']==[1,0]
     assert m['match_t']==[-.74,0.] and m['match_wait']==[0.,0.]
     assert m['match_distinct']==[1,0]
+
+
+@pytest.mark.parametrize('cause',[1,2,3,4,5,6,7,8])
+def test_reason_at_actual_observation(cause):
+    from series10.dawn_check import why
+    p,d=fixed()
+    t=d+1
+    if cause==2:
+        p.market[t,1,:]=np.nan
+    if cause==3:
+        p.market[t,1,0]=100.
+    if cause==4:
+        p.market[t,5,3]=np.nan
+    if cause==5:
+        p.close[t,0,5]=np.nan
+    if cause==6:
+        p.market[t,5,3]=99.
+    if cause==7:
+        p.close[t,0,5]=100.
+    if cause==8:
+        p.calendar=p.calendar[:t].append(p.calendar[t:]+timedelta(days=7))
+        p.days=p.calendar[p.first:]
+    r=rules432.rules(p)
+    for k in 'CK':
+        expected=1 if k=='K' and cause==7 else cause
+        assert p.episode[k][t,0]==why(p,d,0,k)==expected
+        assert r[k].accept[t,0]==(expected==1)
+        assert p.entries[k][t,0]==(2 if cause in (2,3,8) else 6)

@@ -12,7 +12,7 @@ from series05.verify import split_replay
 from series07.verify_wait import confirm
 from series07.verify_final import protected_fill
 from .verify_metal import delay_proof
-from .dawn_check import reconstruct,assign,pairs,features,rank
+from .dawn_check import reconstruct,assign,pairs,features,rank,why
 from .dawn_model import verify_screen
 from .rules432 import BOOKS,CONTRASTS,BANDS
 
@@ -28,6 +28,7 @@ def verify432(p,sig):
     for k in BOOKS:
         ref=np.full(active.shape,-1,int)
         slot=np.full(active.shape,2)
+        reasons=np.zeros_like(active,dtype=int)
         approved=np.zeros_like(active)
         limit=np.full(active.shape,224)
         values=[np.full(active.shape,np.nan) for _ in range(3)]
@@ -41,6 +42,10 @@ def verify432(p,sig):
             for x,y in zip(fields,values):
                 y[t,j]=x[i,j]
             approved[t,j]=decision and isfinite(p.close[t,j,h-1])
+            if wait and k in 'CK':
+                reasons[t,j]=why(p,i,j,k)
+                assert (reasons[t,j]==1)==approved[t,j]
+        assert np.array_equal(reasons[p.first:],sig[k+'episode'])
         entries[k]=slot[p.first:]
         for name,expected in [('entry',slot),('signal',ref>=0),('accept',approved),('anchor',limit),
                               ('trigger_day',ref)]:

@@ -68,7 +68,32 @@ def choices(p,src,keys):
             if enabled(p,k,i):
                 shift[k][i,j]=True
                 h[k][i,j],permit[k][i,j]=morning(p,k,i,j,snap)
-    return move(p,src,h,shift,permit)
+    selected=move(p,src,h,shift,permit)
+    # Reasons for morning cancellations. These fields cannot change any order.
+    p.episode={k:np.zeros_like(src.signal,dtype=np.int8) for k in keys}
+    for key in set('CK')&set(keys):
+        for d,j in zip(*np.where(shift[key])):
+            t=d+1
+            r=int(h[key][d,j])-1
+            (g,m,_,_),_,market=p.dawn[d,j]
+            last=p.market[t,r,3]
+            if (p.calendar[t]-p.calendar[d]).days>7:
+                reason=8
+            elif not isfinite(m):
+                reason=2
+            elif round(m,10)>=0.:
+                reason=3
+            elif not isfinite(last):
+                reason=4
+            elif round(log(last/market),10)<0.:
+                assert r==5
+                reason=6
+            elif not isfinite(p.close[t,j,r]):
+                reason=5
+            else:
+                reason=1 if selected[key].accept[t,j] else 7
+            p.episode[key][t,j]=reason
+    return selected
 
 
 def prepare(p):

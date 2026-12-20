@@ -77,6 +77,27 @@ def assign(p,k,i,j):
     return t,idx+1,k=='K' or round(log(p.close[t,j,idx]/x),10)<=-.0014
 
 
+def why(p,i,j,k):
+    t=i+1
+    if (p.calendar[t]-p.calendar[i]).days>=8:
+        return 8
+    (_,m,_,_),x,y=inputs(p,i,j)
+    if not isfinite(m):
+        return 2
+    if round(m,10)>=0.:
+        return 3
+    for h in range(1,6):
+        w=p.market[t,h,3]
+        if not isfinite(w):
+            return 4
+        if round(log(w/y),10)>=0.:
+            a=p.close[t,j,h]
+            if not isfinite(a):
+                return 5
+            return 7 if k=='C' and round(log(a/x),10)>-.0014 else 1
+    return 6
+
+
 def pairs(p,key,b,v):
     groups,spreads={},{}
     for k,r in enumerate(b['T']):
