@@ -91,3 +91,16 @@ def test_causal_window_and_tie_breaks():
     valid[1,0]=False
     b=leaders(y,valid)
     assert not b[0].any() and np.flatnonzero(b[1]).tolist()==[1,2,3,4,5,6]
+
+
+def test_boundary_age_without_future_prices():
+    from .rules225 import prior
+    w=np.full((1,4,63),97.)
+    w[:,:,0]=100.
+    w[0,0,-1]=103.
+    w[0,1,-1]=99.
+    w[0,2,-3:]=101.
+    w[0,3,-1]=94.
+    a,b,c,d=prior(w)
+    assert a.tolist()==[[True,False,False,False]] and b.tolist()==[[False,True,False,False]]
+    assert c.tolist()==[[False,False,True,False]] and d.sum()==3

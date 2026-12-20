@@ -235,3 +235,15 @@ def verify224(p,sig):
     band=y.rolling(50)
     d=(y>band.mean()+band.std()).values&(band.std().values>0)&valid&(valid.sum(1)[:,None]>=13)
     return prior_signals(p,sig,(a,b,a&~b,d))
+
+
+def verify225(p,sig):
+    import pandas as pd
+    y=pd.DataFrame(p.close[:,:,45]).shift()
+    prior=y.shift(20).rolling(43).max()
+    later=y.shift().rolling(19).max()
+    d=y>=.95*y.rolling(63).max()
+    a=d&(later<prior)&(prior<y)
+    b=d&(y<prior)&(later<=prior)&(y>y.shift())
+    c=d&(y>prior)&(y.shift()>prior)&(y.shift(2)>prior)
+    return prior_signals(p,sig,[v.values for v in [a,b,c,d]])
