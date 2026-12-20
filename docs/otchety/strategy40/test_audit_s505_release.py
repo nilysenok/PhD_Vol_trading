@@ -2,7 +2,7 @@ import json
 import pytest
 
 from audit_s505_contrasts import contrast, coverage
-from audit_s505_release import BASE, PUBLISHED, artificial, balances, graph, lines, read, records, table
+from audit_s505_release import BASE, PUBLISHED, artificial, balances, graph, lines, read, records, rights, table
 
 
 def sample(*names):
@@ -54,3 +54,33 @@ def test_s505_published_sign_kept_even_if_decision_equal():
     r['axes']=''
     with pytest.raises(ValueError,match='displayed discrepancy'):
         graph(data['scores'],data['dominance'],records())
+
+
+def test_s505_denominator_before_and_after_cancellations():
+    accounts=rights(sample('reserve')['reserve'])
+    def totals(bucket):
+        return [sum(v for ((book,_),group,f),v in accounts.items()
+                    if book=='E_M' and group==bucket and f==k)
+                for k in ('accepted','need_full','different','reserve_denied','strict')]
+    assert totals('purchase')==[3150,1629,1620,1629,1521]
+    assert totals('cancel')==[1015,558,558,558,0]
+    assert totals('other')==[0]*5
+
+
+@pytest.mark.parametrize('which',['X','Y','funded','again','shortfall','denominator'])
+def test_s505_first_order_reconciliation(which):
+    rows=sample('reserve')['reserve']
+    if which in ('X','Y'):
+        r=next(r for r in rows if r['state']==which and r['eligible']>1)
+        r['eligible']-=1
+        r['first_lost']+=1
+    elif which=='funded':
+        next(r for r in rows if r['strict'])['strict']-=1
+    elif which=='again':
+        next(r for r in rows if r['state']=='X')['own_denial']=1
+    elif which=='shortfall':
+        next(r for r in rows if r['need_full'])['full_deficit']=0
+    else:
+        next(r for r in rows if r['outcome']=='CANCEL')['wanted']=1
+    with pytest.raises(ValueError):
+        rights(rows)

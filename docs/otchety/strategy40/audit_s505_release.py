@@ -75,6 +75,45 @@ def flows(slices,differences):
     return len(errors),max(errors)
 
 
+def rights(rows):
+    """Rebuild the two repeat rights from FIRST alone, before the repeat filter."""
+    inventory=Counter()
+    accounts=Counter()
+    fills={'CLOSED','LATE_EXIT','FORCED_OVERNIGHT','CENSORED'}
+    for r in rows:
+        arm=(r['book'],r['part'])
+        state=r['state']
+        kind=r['kind']
+        reason=r['outcome']
+        n=r['n']
+        filled=reason in fills
+        denied=r['reserve_denied']
+        accepted=r['accepted']
+        demand(0<=denied<=accepted<=n and 0<=r['different']<=accepted and
+               0<=r['need_full']<=accepted and r['wanted']==(n if filled else 0),'reserves')
+        demand((denied>0)==(r['reserve_deficit']>0) and
+               (r['need_full']>0)==(r['full_deficit']>0),'shortfalls')
+        demand(r['strict']==(n-denied if filled else 0) and r['own_denial']>=0,'funded')
+        bucket='purchase' if filled else 'cancel' if reason=='CANCEL' else 'other'
+        for field in ('accepted','need_full','different','reserve_denied','strict'):
+            accounts[arm,bucket,field]+=r[field]
+        if kind!='AGAIN' or state=='-':
+            demand(state=='-' and r['eligible']==r['first_lost']==0,'no repeat')
+        if kind=='FIRST' and reason in ('CANCEL','CLOSED'):
+            demand(accepted==n,'initial order')
+            label='X' if reason=='CANCEL' else 'Y'
+            inventory[arm,label,'can']+=n-denied
+            inventory[arm,label,'cannot']+=denied
+        if kind=='AGAIN' and state!='-':
+            demand(state in ('X','Y') and 0<=r['eligible']==n-r['first_lost'],'eligibility')
+            inventory[arm,state,'can']-=r['eligible']
+            inventory[arm,state,'cannot']-=r['first_lost']
+            if state=='X':
+                demand(not r['own_denial'],'spending between cancellation and retry')
+    demand(not any(inventory.values()),'prior rights')
+    return accounts
+
+
 def balances(tables):
     # Reconcile the actual FIRST, AGAIN and NIGHT requests separately, by year group and state.
     ledger=Counter()
@@ -104,6 +143,7 @@ def balances(tables):
         day[key]+=r['wanted']
     demand(all(not v for (key,k),v in ledger.items() if k!='wanted' or key[2]!='NIGHT')
            and all(counts[k]==day[k] for k in set(counts)|set(day)),'per-state ledger')
+    return rights(tables['reserve'])
 
 
 def release_spec(count,act,study):
