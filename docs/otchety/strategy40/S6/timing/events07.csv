@@ -43,3 +43,5 @@ msk,category,action,id,detail
 2026-12-20T16:13:11+0300,docs,start,S607_trials,report synthetic receipts and verification limits
 2026-12-20T16:13:56+0300,docs,end,S607_trials,report 3 small pairs and exact audit
 2026-12-20T16:13:56+0300,docs,start,S607_headers,schema verification for artificial matrix only
+2026-12-20T16:15:11+0300,independent,elapsed,S607_headers_tests,0.08
+2026-12-20T16:15:11+0300,docs,end,S607_headers,57 invented positive and negative schema tests
