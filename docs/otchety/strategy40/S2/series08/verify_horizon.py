@@ -51,3 +51,22 @@ def verify338(p,sig):
                 nights=lag+1
         return 54*nights+8
     return verify(p,sig,decision)
+
+
+def verify339(p,sig):
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        nights=4 if lag is not None or k=='A' else 5
+        slot=8 if lag is not None else 2 if k=='B' else 46
+        return nights*54+slot
+    entry=verify(p,sig,decision)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k,r in [('A','T'),('B','A'),('C','B')]:
+            compare(p,b[k],b[r],v[k]['step'])
+        for name,val in [('without',False),('observed',True)]:
+            x,y=b['U'],b['C']
+            m=(x['nday']!=-1)==val
+            compare(p,x[m],y[m],v['U'][name])
+    p.prove_pairs=prove
+    return entry

@@ -50,3 +50,19 @@ def test_known_n_and_absence_through_third_evening_only(delay):
     p.open[120,0,43+delay]=105.
     a=run()['A'][0]
     assert a['status']=='guard' and a['nday']==-1 and a['release']==8 and not a['future_net'].any()
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test_missed_sale_quotes_do_not_change_requested_hours(delay):
+    from .rules339 import choose
+    p,n,run=synthetic(choose,delay)
+    for t,h in [(4,46),(5,2),(5,46)]:
+        p.present[120+t,0,h+delay]=False
+    b=run()
+    for k,due in zip('ABC',[262,272,316]):
+        assert b[k][0]['due']==due+delay and b[k][0]['sell']==due+delay+1
+    n[123,0]=True
+    a=run()
+    for k in 'ABC':
+        assert a[k][0]['sell']==224 and b[k][0]['q']==a[k][0]['q']
+        assert a[k][0]['release']==8 and not a[k][0]['future_net'][4:].any()
