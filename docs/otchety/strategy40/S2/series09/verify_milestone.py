@@ -59,3 +59,50 @@ def verify388(p,sig):
             inside=lo<=c<=hi
         return -1
     return verify(p,sig,event)
+
+
+def verify389(p,sig):
+    from fractions import Fraction as F
+    from audit import amount,integer
+    def event(p,k,i,j,b,o,q,cfg,band):
+        if k=='F':
+            return -1
+        mids=F(str(band[1]))
+        start=amount(o,q,cfg.bp)
+        pay=integer(start)+integer(start/2000)
+        series=p.close[i,j]
+        reached=-1
+        for t in range(b,51):
+            if not np.isfinite(series[t]):
+                continue
+            close=F(str(series[t]))
+            if k in 'AT':
+                if close>=(mids if k=='T' else (mids+F(str(o)))/2):
+                    return t
+                continue
+            sale=amount(series[t],q,-cfg.bp)
+            if integer(sale)-integer(sale/2000)>=pay:
+                reached=t
+                break
+        if reached<0 or k!='C':
+            return reached
+        valid=np.where(np.isfinite(series[reached:51]))[0]+reached
+        failed=np.flatnonzero(np.diff(series[valid])<=0)
+        if len(failed):
+            return valid[failed[0]+1]
+        return 50 if valid[-1]==50 else -1
+    entries=verify(p,sig,event)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABCT':
+            totals=np.zeros((2,4),np.int64)
+            for x,y in zip(b[k],b['B']):
+                if (y if k=='C' else x)['trigger']>=0:
+                    t=totals[int(x['day']>=p.split)]
+                    t[:2]+=[1,x['net']]
+                    if x['net']<0:
+                        t[2:]+=[1,x['net']]
+            assert np.array_equal(totals/[1,100,1,100],v[k]['realized'])
+    p.prove_pairs=prove
+    return entries

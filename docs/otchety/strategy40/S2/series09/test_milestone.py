@@ -38,3 +38,27 @@ def test388_daily_market_has_no_stock_dimension():
     p.market[121,8,0]=110.
     t=same(p,b['A'],b['F'])
     assert t['paired']==[1,0] and t['equal'][0]<t['profit'][0]
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test389_one_cent_actual_exit(delay):
+    from .rules389 import rules,GROUPS,pays
+    assert pays(10.,1,999,0) and not pays(10.,1,1000,0)
+    p=shock()
+    p.close[120,0,10:14]=[99.,98.5,np.nan,98.5]
+    p.open[120,0,12]=np.nan
+    p.present[120,0,12]=False
+    p.nbars=p.present.sum(2)
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['trigger']==(-1 if delay else 10)
+    assert b['B']['trigger']==10+delay and b['B']['net']<0
+    assert b['C']['trigger']==(13 if delay else 11)
+    p.close[120,0,10:50]=98.
+    p.close[120,0,12]=np.nan
+    p.close[120,0,50]=99.
+    a=run()
+    assert a['C']['trigger']==50 and a['C']['sell']==51+delay
+    p.close[120,0,50]=np.nan
+    assert run()['C']['sell']==62
