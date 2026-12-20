@@ -301,3 +301,7 @@ def test_pair_legs():
     assert r['D'].accept[120,IDS[0]]
     assert list(np.flatnonzero(r['A'].accept[120]))==sorted(IDS[:2])
     assert np.isclose(r['C'].weight[120,IDS[3:]].sum(),1)
+    p.close[120,IDS[3],2]=90
+    r=rules(p)
+    assert r['D'].accept[120,IDS[3]]
+    assert np.isclose(r['C'].weight[120,IDS[:3]].sum(),1)

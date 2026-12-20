@@ -30,7 +30,7 @@ def reporting(d, note):
     arms = scenarios['base']['arms']
     tests = scenarios['base']['tests']
     a = sorted(arms)
-    card = 'CARD58v2' if number == 58 else f'CARD{number}'
+    card = f'CARD{number}v2' if number in (58,72) else f'CARD{number}'
     text = [f"# С2 · {number} · {d['decision']}", note.strip(),
             f"[Карточка]({card}.md) · [Протокол](PROTOCOL.md) · [Сверка](VERIFY{number}.md). "
             "Разработка 27.03.2015–30.12.2021, 1 709 дат. Условные цены и объёмы.",

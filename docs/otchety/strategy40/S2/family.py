@@ -19,6 +19,9 @@ def pool():
         path = TEMP/match[0]['id']/'summary.json'
         assert sha(path) == match[0]['output']['summary.json']
         report = json.loads(path.read_text())
+        if report['number']==72:
+            names.extend(['72v1'+k for k in 'ABC'])
+            probs.extend([1.,1.,1.])
         for key,test in report['scenarios']['base']['tests'].items():
             names.append(f"{report['number']}{key}")
             probs.append(test['blocks']['21']['p'] if test['powered'] else 1.)

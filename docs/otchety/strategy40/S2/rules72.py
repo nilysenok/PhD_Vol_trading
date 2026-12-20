@@ -27,21 +27,23 @@ def rules(p):
         if history[0]<i-120 or not (b*b).sum()>0:
             continue
         s=1.4826*np.median(abs(a-np.median(a,axis=0)),axis=0)
-        if s[:3].min()<=0:
+        if s.min()<=0:
             continue
         scale[i,IDS]=s
-        z=x[i,:3]/s[:3]
+        z=x[i]/s
         j=int(np.argmin(z))
         if z[j]>=-2:
             continue
         event[i,IDS[j]]=True
         shock['D'][i,IDS[j]]=x[i,j]
-        gap=((a[:,:3]-a[:,j,None])**2).mean(axis=0)
+        same = np.arange(3)+3*(j//3)
+        other_ids = np.arange(3)+3*(1-j//3)
+        gap=((a-a[:,j,None])**2).mean(axis=0)
         gap[j]=np.inf
         beta=(a*b[:,None]).sum(0)/(b*b).sum()
-        sector=np.argmin(gap)
-        remote=3+np.argmin(abs(beta[3:]-beta[j]))
-        for key,pool in zip('ABC',([sector],[remote],[3,4,5])):
+        sector=same[np.argmin(gap[same])]
+        remote=other_ids[np.argmin(abs(beta[other_ids]-beta[j]))]
+        for key,pool in zip('ABC',([sector],[remote],other_ids)):
             spread=x[i,j]-x[i,pool].mean()
             if spread < 0:
                 shock[key][i,IDS[j]]=spread
@@ -51,7 +53,7 @@ def rules(p):
                     masks[key][i,IDS[other]]=True
     d=Rule(ref,shock['D'],scale,event,event,np.full_like(c,np.inf),c,3,9,budget='groups')
     w=np.ones_like(c)
-    w[:,IDS[3:]]=1/3
+    w[shock['C']>0]=1/3
     return dict(D=d,**{k:replace(d,signal=event|v,accept=v,shock=shock[k],side=0,
                                   exit='mixed',weight=w if k=='C' else 1.)
                        for k,v in masks.items()})

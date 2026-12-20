@@ -98,6 +98,8 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
+    if n == 72:
+        sources.extend(['CARD72v2.md'])
     if n >= 72:
         sources.extend(['check_later.py','rules69.py','rules59.py'])
     if n == 71:

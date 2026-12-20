@@ -19,16 +19,17 @@ def verify72(p,sig):
                 def mad(j):
                     v=x[h,j]
                     return median(abs(v-median(v)))*1.4826
-                scales={j:mad(j) for j in members[:3]}
+                scales={j:mad(j) for j in members}
                 if min(scales.values())>0:
                     j=min(scales,key=lambda k:x[i,k]/scales[k])
                     if x[i,j]<-2*scales[j]:
                         selected['D']=[j]
                         diff=lambda k: np.linalg.norm(x[h,k]-x[h,j])
                         beta=lambda k: abs(np.dot(x[h,k]-x[h,j],market[h]))
-                        a=min([k for k in members[:3] if k!=j],key=diff)
-                        b=min(members[3:],key=beta)
-                        for key,ids in zip('ABC',([a],[b],members[3:])):
+                        same,opposite=(members[:3],members[3:]) if j in members[:3] else (members[3:],members[:3])
+                        a=min([k for k in same if k!=j],key=diff)
+                        b=min(opposite,key=beta)
+                        for key,ids in zip('ABC',([a],[b],opposite)):
                             if x[i,j]<np.mean(x[i,ids]):
                                 selected[key]=[j]+ids
         if i>=p.first:
