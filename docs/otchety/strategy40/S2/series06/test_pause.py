@@ -30,3 +30,11 @@ def test_hour_orders_are_independent_of_future_evening_quotes():
     assert np.array_equal(one['C'],two['C']) and one['C'][4,0]==224 and one['C'][7,1]==62
     assert one['A'][7].sum()==124 and not two['A'].any()
     assert one['B'][6].sum()==232 and two['T'][6].sum()==232
+
+
+def test_opposite_turnover_waits_for_observed_change_not_missing_data():
+    from .rules260 import flipped
+    v=np.array([[5.],[6.],[3.],[np.nan]])
+    m=np.full_like(v,5.)
+    assert flipped(v,m,0,0,1) and not flipped(v,m,0,0,2)
+    assert not flipped(v,m,1,0,3) and flipped(v,m,1,0,2)

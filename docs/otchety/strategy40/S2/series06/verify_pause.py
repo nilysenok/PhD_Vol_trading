@@ -54,3 +54,58 @@ def verify259(p,sig):
         check(p,sig,k,x,s,due)
         entries[k]=slot[p.first:]
     return entries
+
+
+
+def original_group(p,e):
+    from fractions import Fraction
+    from series02.verify import old_median
+    a=np.zeros_like(e)
+    first=p.low[:,:,1]*p.volume[:,:,1]
+    first[first<=0]=np.nan
+    auction=p.low[:,:,0]*p.volume[:,:,0]
+    auction[auction<=0]=np.nan
+    w=np.log(p.high[:,:,1]/p.low[:,:,1])
+    v,m,r=map(old_median,(first,first/auction,w))
+    for i,j in zip(*np.where(e)):
+        f=p.close[i,:,1]
+        o=p.open[i,:,1]
+        peers=np.isfinite(f+o)
+        peers[j]=False
+        start,_,_,end=p.market[i,1]
+        broad=peers.sum()>=12 and end>start and f[j]<o[j]
+        good=np.isfinite(v[i,j]+m[i,j]+r[i,j]+first[i,j]+auction[i,j])
+        lo,hi,close=[Fraction(str(y[i,j,1])) for y in (p.low,p.high,p.close)]
+        traded=good and first[i,j]>v[i,j] and hi>lo and 4*close<=3*lo+hi
+        a[i,j]=broad or traded
+    return a
+
+
+def verify260(p,sig):
+    from series02.verify import old_median
+    x,s,e=hits(p)
+    group=original_group(p,e)
+    v=p.low[:,:,1]*p.volume[:,:,1]
+    v[v<=0]=np.nan
+    median=old_median(v)
+    for k in 'ABCDT':
+        due=e.astype(int)*224
+        if k!='T':
+            for i,j in zip(*np.where(e)):
+                if not p.close[i,j,45]>=p.close[i,j,0] or (k=='A' and group[i,j]):
+                    continue
+                due[i,j]=62
+                if k=='B' and not group[i,j]:
+                    continue
+                for h in (2,3):
+                    a=i+h
+                    if not p.close[a,j,0]>p.close[a,j,1]:
+                        continue
+                    if k=='C':
+                        z=v[[i,a],j]-median[[i,a],j]
+                        if np.isnan(z).any() or np.sum(z>0)!=1:
+                            continue
+                    due[a,j]=54*(4-h)+8
+                    break
+        check(p,sig,k,x,s,due)
+    return dict.fromkeys('ABCDT',2)
