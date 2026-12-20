@@ -141,3 +141,74 @@ def verify355(p,sig):
                 compare(p,b[k][m],b['T'][m],v[k][label])
     p.prove_pairs=prove
     return entries
+
+
+def verify356(p,sig):
+    from check_signals import robust
+    from series05.verify_loss import previous
+    from series07.verify_wait import base,protect
+    daytime=base(p)
+    x=protect(p,sig,daytime,'X',lambda k,i,j,h:(h,True),{})
+    del p.proof
+    y=p.close[:,:,50]
+    z=np.log(y/np.roll(y,1,0))
+    z[0]=np.nan
+    dates=reserve(p,pressure(p,49,51)&previous(p),4)
+    other=dict(sig)
+    for name,val in sig.items():
+        if name.startswith('R'):
+            other['X'+name[1:]]=val
+    entries=extension(p,other,(dates,y,z,robust(z)),51,4,8,None)
+    entries['R']=entries.pop('X')
+    entries.update(x)
+    prior=p.prove_pairs
+    def snapshot(b,cfg):
+        p.seen={j:[] for j in range(17)}
+        for a in b['X']:
+            assert a['release']==a['day']+4 and a['source_day']==-1
+            if a['q']:
+                start=54*int(a['day'])
+                p.seen[a['j']].append((start+int(a['buy']),start+int(a['sell'])))
+    def origin(k,d,j):
+        boundary=54*int(d)+(51 if k=='A' else 224)
+        if k=='C':
+            return next((a//54 for a,b in p.seen[j] if d<a//54<d+4),-1)
+        return next((a//54 for a,b in p.seen[j] if a<boundary and b>=boundary),-1)
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        if k in 'XRT':
+            return 224
+        if k=='U':
+            return 440
+        t=origin(k,i-p.first,j)
+        if k!='C':
+            return 440 if (k=='B')==(t>=0) else 224
+        if t>=0:
+            when=t+p.first
+            mark=p.open[when,j,daytime[1][when,j]-3]
+            if mark>p.close[i+4,j,1]:
+                for h in range(i+5,i+8):
+                    if mark<=p.close[h,j,1]:
+                        return (h-i)*54+8
+                return 440
+        return 224
+    p.snapshot,p.expected=snapshot,expected
+    def prove(b,v,cfg):
+        prior(dict(b,X=b['R']),v,cfg)
+        for k in 'ABCTUR':
+            stats={label:np.zeros((2,2),np.int64) for label in ('active','future','free','sold','other')}
+            for r in b[k]:
+                d,j=int(r['day']),r['j']
+                assert r['source_day']==(origin(k,d,j) if k in 'ABC' and r['q'] else -1)
+                if not r['q']:
+                    continue
+                start=d*54+int(r['buy'])
+                end=d*54+int(r['sell'])
+                first=min((a for a,t in p.seen[j] if max(a,start)<min(t,end)),default=end)
+                status='free' if first==end else 'active' if first<start else 'future'
+                sold=any(t//54==d and t%54<51 for a,t in p.seen[j])
+                for name in (status,'sold' if sold else 'other'):
+                    stats[name][int(d>=p.split)]+=[1,r['net']]
+            for name,data in stats.items():
+                assert v[k]['intersection'][name]==[[n,z/100] for n,z in data]
+    p.prove_pairs=prove
+    return entries

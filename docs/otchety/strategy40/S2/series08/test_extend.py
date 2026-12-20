@@ -75,3 +75,40 @@ def test_morning_guard_and_evening_confirmation():
     p.open[125,0,47]=70.
     y=run()
     assert y['C'][0]['sell']==263 and y['C'][0]['posted']==b['C'][0]['posted']
+
+
+def test_owner_boundary_before_sale_and_future_entry():
+    from . import rules356 as late
+    p,daily=example()
+    p.split=10
+    late_mask=daily.copy()
+    late_mask[120,:6]=True
+    daily[121,1]=True
+    daily[124,2]=True
+    daily[123,3]=True
+    p.open[123,3,10:12]=110.
+    p.close[124,1,1]=99.
+    p.close[125,1,1]=np.nan
+    p.close[126,1,1]=100.
+    z=np.zeros_like(daily,float)
+    first=order(p,z,z,daily,224,10)
+    r=late.setup(p,first,np.where(daily,10,2),order(p,z,z,late_mask,224,51))
+    def run():
+        return late.trade(p,r,Scenario(delay=1),late.GROUPS)
+    b=run()
+    assert b['A'][0]['sell']==224 and b['A'][0]['source_day']==0
+    assert b['B'][0]['sell']==440 and b['B'][0]['source_day']==0
+    assert b['B'][2]['sell']==224 and b['B'][3]['sell']==224
+    assert b['C'][1]['sell']==332 and b['C'][1]['source_day']==1
+    assert b['A'][1]['sell']==440 and b['A'][1]['source_day']==-1
+    assert b['C'][2]['sell']==224
+    p.open[124,2,11]=120.
+    p.close[127,1,1]=80.
+    p.present[124,0,8:51]=False
+    after=run()
+    assert after['B'][0]['sell']==440 and after['C'][1]['sell']==332
+    assert after['B'][2]['sell']==224
+    p.daybook={(601,0):dict(buy=10,sell=224)}
+    assert late.find(p,'A',605,0)==-1
+    p.daybook[601,0]['sell']=267
+    assert late.find(p,'A',605,0)==601
