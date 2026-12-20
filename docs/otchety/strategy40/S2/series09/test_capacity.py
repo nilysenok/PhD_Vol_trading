@@ -42,3 +42,31 @@ def test408_sale(delay):
     assert a['trim_miss'] and not a['trim_q'] and not a['trim_credit']
     p.close[120,0,49]=98.
     assert not run()['C'][0]['trim_due']
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test409_owner(delay):
+    from .rules409 import trade,rules,GROUPS
+    p=shock()
+    cfg=Scenario(delay=delay)
+    for j in (2,3):
+        p.close[120,j,9]=98.
+        p.open[120,j,10+delay]=98.
+    p.close[120,11,15]=97.
+    p.open[120,11,16+delay]=97.
+    def run():
+        b=trade(p,rules(p),cfg,GROUPS)
+        return {k:{int(r['j']):r for r in x} for k,x in b.items()}
+    a=run()
+    assert a['A'][2]['q'] and not a['A'][3]['q']
+    assert a['B'][3]['effective']==1/3 and a['C'][3]['q']
+    assert a['C'][11]['status']=='filter' and a['C'][11]['occupied']&(1<<2)
+    p.open[120,2,10+delay]=100.
+    b=run()
+    assert b['A'][2]['status']=='guard' and b['A'][3]['status']=='filter'
+    assert a['B'][3]['posted']==b['B'][3]['posted']
+    p.open[120,11,16+delay]=100.
+    p.close[120,11,15]=100.
+    p.close[120,11,18]=97.
+    p.open[120,11,19+delay]=97.
+    assert run()['C'][11]['q']

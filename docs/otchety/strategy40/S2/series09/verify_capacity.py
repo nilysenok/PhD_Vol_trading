@@ -116,3 +116,53 @@ def verify408(p,sig):
             assert np.array_equal(diff/[1,100,100],v[key]['changed'])
     p.prove_pairs=prove
     return entries
+
+
+def verify409(p,sig):
+    from .verify_prices import usual
+    from series07.verify_final import flow_check
+    from k12dev import NAMES
+    from rules81 import SECTORS
+    h=assignment(p,standard)
+    entry=prepare(p,sig,dict(dict.fromkeys('ABCT',h),W=usual(p)),lambda p,k,i,j,b,t,cfg:b+6)
+    old=p.prove_pairs
+    def snapshot(b,cfg):
+        sizes={}
+        for k,x in b.items():
+            first=x['day'].astype(np.int64)*54+x['buy']
+            end=x['day'].astype(np.int64)*54+x['sell']
+            for row in x:
+                d,j=int(row['day']),int(row['j'])
+                if k=='W':
+                    sizes[k,d,j]=1.
+                    continue
+                now=d*54+entry[k][d,j]
+                peers=np.flatnonzero((first-cfg.delay)==now)
+                active={int(n) for n in x['j'][(first<now)&(end>=now)&(x['q']>0)]}
+                assert active=={n for n in range(17) if int(row['occupied'])>>n&1}
+                names=next(({NAMES.index(m) for m in g.split()} for g in SECTORS if NAMES[j] in g.split()),{j})
+                assert row['cohort']==len(peers)
+                t=entry[k][d,j]
+                ids=x['j'][peers]
+                rank=sorted((p.close[p.first+d,n,t-1]/sig[k+'reference'][d,n],n) for n in ids if n in names)
+                assert row['leader']==rank[0][1]
+                sizes[k,d,j]=dict(A=float(rank[0][1]==j),B=1./len(peers),C=float(names.isdisjoint(active)),T=1.)[k]
+        p.check_weight=lambda k,d,j,prior:sizes[k,d,j]
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['T']
+        for k in 'ABC':
+            x=b[k]
+            assert np.all(x['q']<=y['q'])
+            diff=np.zeros(2,int)
+            for a,r in zip(x,y):
+                assert a['known_at']==r['known_at'] and a['j']==r['j']
+                diff[int(a['day']>=p.split)]+=int(r['q']!=a['q'])
+                if a['q']:
+                    assert all(a[t]==r[t] for t in ('buy','sell','o','x'))
+            assert np.array_equal(v[k]['changes'],diff)
+            assert v[k]['empty']==sum(not r['q'] and a['effective']<1 for a,r in zip(x,y))
+            for z in 'TW':
+                flow_check(p,x,b[z],v[k][z],cfg)
+    p.snapshot,p.prove_pairs=snapshot,prove
+    return entry
