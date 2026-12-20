@@ -58,7 +58,7 @@ def verify(p,sig,keys,when,refs):
         for i,j in zip(*np.where(active)):
             shift,e,permit=when(k,i,j,h[i,j])
             dest=i+int(shift)
-            assert shift in (0,1) and 1<=e<=51 and d[dest,j]==-1
+            assert shift in (0,1,2) and 1<=e<=51 and d[dest,j]==-1
             d[dest,j]=i-p.first
             slot[dest,j]=e
             accepted[dest,j]=permit and (k=='D' or np.isfinite(p.close[dest,j,e-1]))
@@ -199,5 +199,45 @@ def verify309(p,sig):
                 if r['q']:
                     times[r['buy']-cfg.delay-2]+=1
             assert times==v[k]['times']
+    p.prove_pairs=prove
+    return entry
+
+
+def verify310(p,sig):
+    def when(k,i,j,h):
+        if k in 'ADTU':
+            return int(k=='A'),46 if k=='U' else h,True
+        if k=='V':
+            return 1,2,True
+        if k=='B':
+            if not np.isfinite(p.close[i-1,j,45]+p.close[i,j,45]):
+                return 1,2,False
+            return (2 if p.close[i-1,j,45]>p.close[i,j,45] else 1),2,True
+        g,f=p.close[i+1,j,:2]
+        if not np.isfinite(g+f):
+            return 1,2,False
+        if f>g:
+            return 1,2,True
+        return 2,2,np.isfinite(p.close[i+2,j,0])
+    entry=against_morning(p,sig,when)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        first={(r['day'],r['j']):r['q']>0 for r in b['T']}
+        for k in 'ABCV':
+            later=[0,0]
+            dates=[0,0,0]
+            years=[0,0,0]
+            for r in b[k]:
+                d,t=r['day'],r['trigger_day']
+                if d==t+2:
+                    later[0]+=1
+                    later[1]+=int(r['q']>0)
+                for l,flag in enumerate((True,r['q'],r['q'] and first[t,r['j']])):
+                    if flag:
+                        dates[l]+=int((d<p.split)!=(t<p.split))
+                        years[l]+=int(p.days[d].year!=p.days[t].year)
+            assert v[k]['later']==later
+            assert v[k]['to_first']==dict(years=years,halves_crossed=dates)
     p.prove_pairs=prove
     return entry

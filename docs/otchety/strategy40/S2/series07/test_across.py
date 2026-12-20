@@ -114,3 +114,37 @@ def test_gap_recovery_compares_different_slots_in_the_same_morning():
         assert c['shifted']==c['last']['shifted']==[1,0]
         assert c['times']==[0,0,1,0,0,0,0]
         assert c['to_morning']['years']==[1,1,1]
+
+
+def test_second_night_trigger_order_and_missing_first_sale():
+    from .rules310 import decision,GROUPS,detail
+    for rise in (True,False):
+        for delay in (0,1):
+            p,x=example()
+            p.days=pd.date_range('2018-12-30',periods=19)
+            p.split=2
+            src=order(p,np.zeros_like(x,float),np.ones_like(x,float),x,224)
+            h=np.full_like(x,37,dtype=int)
+            p.close[120,0,45]=99.
+            p.open[120,0,46:48]=99.
+            p.close[121,0,0]=99. if rise else 100.
+            p.close[122,0,0]=np.nan
+            spec=decision(p,src,h)
+            assert spec[2]['C'][120,0]==rise
+            assert spec[1]['B'][120,0]==2 and spec[1]['C'][120,0]==(1 if rise else 2)
+            p.close[122,0,0]=100.
+            p.present[124,0,8:52]=False
+            p.open[124,0,8:52]=np.nan
+            if delay:
+                p.close[122,0,2]=5.
+            rules=move(p,src,*decision(p,src,h))
+            cfg=Scenario(delay=delay)
+            b=mixed(p,rules,cfg,GROUPS)
+            extra=detail(p,b,{},cfg)
+            assert b['B'][0]['guard']==100.5 and b['B'][0]['due']==116
+            assert b['C'][0]['day']==(1 if rise else 2)
+            for k,y in b.items():
+                a,=y
+                assert a['q'] and a['day']*54+a['sell']==268
+            assert extra['B']['years']==extra['B']['halves_crossed']==[1,1,1]
+            assert extra['C']['years']==[int(not rise)]*3

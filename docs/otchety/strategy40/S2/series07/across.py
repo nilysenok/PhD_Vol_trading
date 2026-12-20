@@ -21,7 +21,7 @@ def move(p,src,times,delayed,filters=None):
         def use(x):
             return np.broadcast_to(x,area)[i,j]
         gap=use(delayed.get(k,0)).astype(int)
-        assert np.isin(gap,[0,1]).all()
+        assert np.isin(gap,[0,1,2]).all()
         dest=(i+gap,j)
         active=np.zeros(area,bool)
         active[dest]=True
