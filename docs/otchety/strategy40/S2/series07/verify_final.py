@@ -232,3 +232,49 @@ def verify333(p,sig):
             flow_check(p,x,b['U'],t['evening'],cfg)
     p.prove_pairs=prove
     return slots
+
+
+def verify334(p,sig):
+    from .verify_trim_day import replay
+    entries=protect(p,sig,base(p),'ABCTU',lambda k,i,j,h:(h,True),{})
+    p.special_replay=replay
+    def prove(b,v,cfg):
+        for k,r in b.items():
+            t=v[k]
+            counts=np.zeros(2,int)
+            fees=np.zeros(3,np.int64)
+            net=np.zeros((2,2),np.int64)
+            pair=[0,0]
+            cash=np.zeros(2)
+            for x,a,u in zip(r,b['T'],b['U']):
+                m=int(x['day']>=p.split)
+                for f in ('day','j','q','buy','debit','guard','posted','o','fee_buy'):
+                    assert x[f]==a[f]
+                fees+=[x['fee_buy'],x['trim_fee'],x['fee_final']]
+                if not x['q']:
+                    assert not any(x[f] for f in x.dtype.names if f.startswith('trim_'))
+                    continue
+                q=x['trim_q']
+                if q:
+                    counts[m]+=1
+                elif k in 'ABC':
+                    assert x['net']==a['net']
+                net[:,m]+=[x['net']-a['net'],x['net']-u['net']]
+                i=p.first+a['day']
+                def adj(r):
+                    end=p.market[i+r['sell']//54,r['sell']%54,0]
+                    if r['trim_q']:
+                        price=p.market[i+r['trim_sell']//54,r['trim_sell']%54,0]
+                        end=(price*r['trim_q']+end*(r['q']-r['trim_q']))/r['q']
+                    return r['net']-r['debit']*(end/p.market[i,r['buy'],0]-1)
+                diff=adj(x)-adj(a)
+                if np.isfinite(diff):
+                    pair[m]+=1
+                    cash[m]+=diff/100
+            assert np.array_equal(t['reduced'],counts) and np.array_equal(t['fees'],fees/100)
+            assert t['ready']==sum(r['trim_due']>0) and t['miss']==sum(r['trim_miss'])
+            if k in 'ABC':
+                assert np.array_equal(t['profit'],net/100)
+                assert t['paired']==pair and np.allclose(t['equal'],cash,atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entries

@@ -106,3 +106,41 @@ def test_shared_evening_purchase_does_not_imply_a_common_sale():
     t=changes(p,b['C'],b['U'],cfg)
     assert t['term'][0]<0 and t['flow'][0,1]==1
     flow_check(p,b['C'],b['U'],t,cfg)
+
+
+@pytest.mark.parametrize('lots',[1,3,6])
+@pytest.mark.parametrize('delay',[0,1])
+@pytest.mark.parametrize('missing',[False,True])
+def test_acceleration_and_rounding_under_two_sales(lots,delay,missing):
+    from .rules334 import setup,GROUPS
+    from .at_open import mixed
+    from .verify_trim_day import replay
+    from book import matrices
+    p,m=example()
+    y=p.close[:,:,45]
+    y[120:124,0]=[100,99,97,96]
+    p.volume[:120,0,10+delay]=lots*10+1.
+    p.open[122,0,46+delay]=98.735
+    p.open[124,0,8]=101.675
+    if missing:
+        p.open[122,0,46+delay:53]=np.nan
+        p.close[122,0,46+delay:53]=np.nan
+        p.present[122,0,46+delay:53]=False
+        p.nbars[122,0]=p.present[122,0].sum()
+    cfg=Scenario(delay=delay)
+    r=order(p,y,y,m,224)
+    b=mixed(p,setup(p,r,np.full(m.shape,10)),cfg,GROUPS)
+    x=b['B'][0]
+    assert x['q']==lots and x['trim_q']==(0 if missing else lots//2)
+    assert x['trim_miss']==(missing and lots>=2)
+    assert x['fee']==x['fee_buy']+x['trim_fee']+x['fee_final']
+    args=(cfg.reserve,p,cfg,'B',120,0,10+delay,x['o'],lots,1)
+    net,exp,_=replay(x,*args)
+    a=matrices(p,b['B'],cfg)
+    assert np.array_equal(net,a['net'][:5,0]) and np.allclose(exp,a['exp'][:5,0])
+    if x['trim_q']:
+        x['trim_fee']+=1
+        with pytest.raises(AssertionError):
+            replay(x,*args)
+    p.market[121,45,3]=np.nan
+    assert not mixed(p,setup(p,r,np.full(m.shape,10)),cfg,GROUPS)['B'][0]['trim_q']
