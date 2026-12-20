@@ -1,0 +1,40 @@
+{
+  "events": "8b1c05dda855c18bd6f9ab6b8c70511797a1517bf78165e150a0bab2b0afa11d",
+  "last": "2021-12-30",
+  "local": {
+    "h1": "0b889a78f6706899b4d57c5485f3390445d8133e83034b7d6c74fbbd30bb48c9",
+    "idx": "5227c0702fd80aef476dead2fc1c278f7df855fbca3c43004c2007763aba5551",
+    "rate": "5f1f9e3652832e149fd171d8c07e6c73e15f07389cccd8deb520ca23d6bf7eac",
+    "s3h": "f8e706e6b235ca94c5aded6a524c314edbf4a1b2d84cd5d02c10ba88ba8690a9",
+    "s4": "c29722c8d45791b6ca8bfe8501d7ca4a757c2651d49221b4cfe22cc416d47199",
+    "u6": "1774d9b4ac9f81347094dc7f1278f3d85e69c6cb506a0ff3d7a3e2d50c0ed4c3"
+  },
+  "source": {
+    "cel_dannye.py": "28de74ec3ade1828df3cc278b86779b92aea33e7b5792128bf8139c6a4aad9aa",
+    "cel_dannye3.py": "11efb85584611f0484237be148376921b4abfd18e67dba441ba594fc075bf0b5",
+    "cel_div.py": "01967680fae14c7ef3ebb34b4ed02e7441263b740117a6b2dcd2ce8f5806550d",
+    "cel_kal.py": "d6a4d0888f678b6217a7516b7751ad992a7e82a93d24eec2db8d9c1f3693555a",
+    "cel_metr.py": "204bb32dd84edc9866837406c34e0d8350d485f4f873f8f55556b1db29c5afe3",
+    "control.py": "7d4957fe0919208a2d37fce8a09efcc61dbb9bd5ce0e6fb71586170df474731d"
+  },
+  "tickers": [
+    "AFLT",
+    "ALRS",
+    "HYDR",
+    "IRAO",
+    "LKOH",
+    "LSRG",
+    "MGNT",
+    "MOEX",
+    "MTLR",
+    "MTSS",
+    "NVTK",
+    "OGKB",
+    "PHOR",
+    "RTKM",
+    "SBER",
+    "TATN",
+    "VTBR"
+  ],
+  "training_cache": "1774d9b4ac9f81347094dc7f1278f3d85e69c6cb506a0ff3d7a3e2d50c0ed4c3"
+}
