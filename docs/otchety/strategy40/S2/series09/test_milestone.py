@@ -62,3 +62,25 @@ def test389_one_cent_actual_exit(delay):
     assert a['C']['trigger']==50 and a['C']['sell']==51+delay
     p.close[120,0,50]=np.nan
     assert run()['C']['sell']==62
+
+
+@pytest.mark.parametrize('delay',[0,1])
+def test390_consecutive(delay):
+    from .rules390 import rules,GROUPS
+    p=shock()
+    p.high[120,0,10:]=97.
+    p.high[120,0,10:12]=98.
+    p.close[120,0,12:]=96.
+    p.high[120,0,12]=np.nan
+    p.close[120,0,12]=p.open[120,0,12]=np.nan
+    p.present[120,0,12]=False
+    p.nbars=p.present.sum(2)
+    def run():
+        return {k:x[0] for k,x in mixed(p,rules(p),Scenario(delay=delay),GROUPS).items()}
+    b=run()
+    assert b['A']['trigger']==14 and b['B']['trigger']==18
+    assert b['F']['sell']==16+delay and b['T']['sell']==51+delay
+    p.close[120,0,20]=p.high[120,0,20]=100.
+    x=run()
+    assert x['A']['sell']==b['A']['sell'] and x['B']['sell']==b['B']['sell']
+    assert x['C']['trigger']==21 and x['C']['sell']==22+delay

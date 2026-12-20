@@ -106,3 +106,51 @@ def verify389(p,sig):
             assert np.array_equal(totals/[1,100,1,100],v[k]['realized'])
     p.prove_pairs=prove
     return entries
+
+
+def benefits(p,entries):
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k in 'ABC':
+            check=np.zeros((2,4,3),np.int64)
+            for x,y in zip(b[k],b['T']):
+                if x['sell']==y['sell']:
+                    continue
+                a=check[int(x['day']>=p.split)]
+                delta=x['net']-y['net']
+                h=2 if delta<=0 else int(y['net']>=0)
+                data=[1,y['net'],delta]
+                a[h]+=data
+                if x['hit']>x['trigger']>=0:
+                    a[3]+=data
+            assert np.array_equal(check/[1,100,100],v[k]['benefit'])
+    p.prove_pairs=prove
+    return entries
+
+
+def verify390(p,sig):
+    def event(p,k,i,j,b,o,q,cfg,band):
+        if k in 'TF':
+            return -1
+        floor=band[0]
+        threshold=p.close[i,j,b-cfg.delay-1] if k=='A' else floor
+        needed=2 if k=='A' else 6
+        count=0
+        reached=False
+        for t in range(b,51):
+            if k=='C':
+                z=p.close[i,j,t]
+                if reached and z<floor:
+                    return t
+                reached|=z>=floor
+            else:
+                count=count+1 if p.high[i,j,t]<threshold else 0
+                if count==needed:
+                    return t
+        return -1
+    def due(p,k,i,j,b,t,cfg):
+        if k=='F':
+            return b+6
+        return (51 if t<0 else t+1)+cfg.delay
+    return benefits(p,verify(p,sig,event,fallback=due))
