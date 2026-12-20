@@ -115,3 +115,42 @@ def verify213(p,sig):
         return float(sum(m['net'] for m in own)>=bill)
     p.check_weight=weight
     return fixed193(p,sig)
+
+
+def verify214(p,sig):
+    from .verify_path import sectors
+    from statistics import median
+    dates=p.days.year.values
+    membership={j:i for i,g in enumerate(sectors()) for j in g}
+    before=p.close[p.first-1:-1,:,45]
+    now=p.close[p.first:,:,45]
+    masks={}
+    for year in np.unique(dates)[1:]:
+        ratios={}
+        for j in range(now.shape[1]):
+            prices=[(a,b) for a,b in zip(before[dates<year,j],now[dates<year,j]) if np.isfinite(a+b)]
+            if prices:
+                ratios[j]=sum(b<=a*.97 for a,b in prices)/len(prices)
+        masks[year]={j for j in ratios if ratios[j]<=median(ratios.values())}
+    def weight(k,d,j,rows):
+        year=dates[d]
+        if k=='D' or year==2015:
+            return 1.
+        if k=='A':
+            return float(j in masks[year])
+        if k=='C':
+            data=[r for r in rows if dates[r['day']+r['sell']//54]==year-1
+                  and membership.get(r['j'])==membership.get(j)]
+            return float(not data or sum(r['over_in'] or r['over_out'] for r in data)*3<len(data))
+        count=[0,0]
+        good=[0,0]
+        for r in rows:
+            if dates[r['day']+r['sell']//54]<year:
+                i,v=r['day'],r['j']
+                a=int(now[i,v]<=.97*before[i,v])
+                count[a]+=1
+                good[a]+=int(r['x']>=before[i,v])
+        diff=good[1]*count[0]-good[0]*count[1]
+        return float(diff==0 or (diff>0)==(now[d,j]<=.97*before[d,j]))
+    p.check_weight=weight
+    return fixed193(p,sig)

@@ -39,3 +39,23 @@ def test_only_completed_sales_and_overnight_interest():
     assert choose(p,'B',12,0,h) and choose(p,'A',12,0,np.repeat(h,3))
     h['sell']=278
     assert choose(p,'B',5,0,h) and not choose(p,'B',12,0,h)
+
+
+def test_censor_current_year_and_avoid_double_counting_overload():
+    from .rules214 import choose
+    from .test_holds import example,Scenario,order,trade
+    p,e=example()
+    p.years=np.repeat([2015,2016],[5,14])
+    p.before=np.ones((19,17))*100
+    p.large=np.zeros_like(p.before,bool)
+    h=np.repeat(trade(p,dict(D=order(p,e,e,e,62)),Scenario(),[('D',)])['D'],4)
+    h['over_in'][0]=h['over_out'][0]=True
+    assert choose(p,'C',7,0,h)
+    h['day'][3]=5
+    assert not choose(p,'C',7,0,h)
+    p.large[5,0]=True
+    h['x'][3]=99
+    assert choose(p,'B',5,0,h)
+    h['day'][3]=2
+    p.large[2,0]=True
+    assert not choose(p,'B',5,0,h)
