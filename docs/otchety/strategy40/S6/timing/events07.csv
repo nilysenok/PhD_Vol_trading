@@ -112,3 +112,9 @@ msk,category,action,id,detail
 2026-12-20T17:15:34+0300,independent,elapsed,S507_pretend_full_pass,0.79
 2026-12-20T17:16:07+0300,independent,elapsed,S507_pretend_full_supported,0.92
 2026-12-20T17:16:39+0300,docs,end,S507_peer_schema,161 passing hypothetical checks including one 20-date group
+2026-12-20T17:17:25+0300,docs,start,S507_peer_archive,two authorized static texts plus fake bytes
+2026-12-20T17:18:23+0300,independent,elapsed,S507_codec,0.09
+2026-12-20T17:19:27+0300,independent,elapsed,S507_codec_full,1.02
+2026-12-20T17:20:09+0300,independent,elapsed,S507_codec_receipt,1.00
+2026-12-20T17:20:09+0300,independent,elapsed,S507_codec_commit,1.03
+2026-12-20T17:20:09+0300,docs,end,S507_peer_archive,217 passed no publication access
