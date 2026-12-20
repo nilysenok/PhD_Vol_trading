@@ -79,3 +79,12 @@ def test_long_history():
     x[200:]=np.nan
     a=mean200(x)
     assert a[200]==a[220]==99.5 and np.isnan(a[221])
+
+
+def test_turnover_observation():
+    from series02.rules105 import rules
+    p=daily_fixture()
+    p.volume[119,0,46:52]*=3
+    assert rules(p)['A'].accept[120,0]
+    p.present[119,0,46]=False
+    assert not rules(p)['D'].signal[120,0]

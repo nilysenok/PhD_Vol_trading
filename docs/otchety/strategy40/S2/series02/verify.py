@@ -129,3 +129,33 @@ def verify104(p,sig):
         if ok:
             tests=(x[i,j]>h[0].mean(),m[i]>max(h[1].mean(),m[i-5]),x[i-1,j]>x[i-21,j],True)
             assert all(sig[k+'accept'][d,j]==w for k,w in zip('ABCD',tests))
+
+
+def verify105(p,sig):
+    from k12dev import NAMES
+    names=['SBER VTBR','HYDR IRAO OGKB','LKOH NVTK TATN','MTSS RTKM']
+    stock=pd.DataFrame(p.close[:,:,51],columns=NAMES)
+    x=np.log(stock/stock.shift())
+    groups=np.array([x[s.split()].median(axis=1,skipna=False) for s in names]).T
+    raw=history(p)['A']
+    masks={k:np.zeros_like(raw) for k in 'ABCD'}
+    for i,j in zip(*np.nonzero(raw)):
+        ratios=[]
+        for t in (1,46):
+            h=slice(i-40,i+1)
+            w=slice(t,t+6)
+            y=(p.low[h,j,w]*p.volume[h,j,w]).sum(1)
+            y[~p.present[h,j,w].all(1)]=np.nan
+            past=y[:-1][np.isfinite(y[:-1])]
+            ratios.append(y[-1]/np.median(past[-20:]) if len(past)>=20 else np.nan)
+        u,v=ratios
+        high,late,last=p.close[i,j,[6,45,51]]
+        if not np.isfinite(u+v+high+late+last+groups[i].sum()):
+            continue
+        masks['D'][i,j]=True
+        masks['A'][i,j]=v>1 and last<late
+        masks['B'][i,j]=high<p.close[i-1,j,51] and v<u
+        masks['C'][i,j]=.5<=v<=1.5 and sum(groups[i]<0)>=3
+    for k,m in masks.items():
+        assert np.array_equal(masks['D'][p.first-1:-1],sig[k+'signal'])
+        assert np.array_equal(m[p.first-1:-1],sig[k+'accept'])
