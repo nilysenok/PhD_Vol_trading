@@ -1,0 +1,26 @@
+{"calls": 0, "code": {"METALS_METHOD.md": "4644a520f1660121d919ea92eadf307f8a7781163ec643a29183999293348887", "cbr_fx.py": "14a95b4cb1707d21cb55e3fdaa7c3e909ea1deec2da6ba980d76556853bd1ec7", "cbr_metals.py": "6135db8f81eaf7614ce73a83e5557955df241695d9670c9d24a5df98c2298616"}, "currency": "5f9374bf72728f2cb2fccb175ab535c27dec6b2e2486dde34bd1c1186f9e2c86", "event": "START", "header": "e910ea67988a33ea8743fa000b9cb29ce616f4bb165e8465982b5e835e69f4b8", "previous": "ccad21afc08bc3f7b8ac5c0f8691bddd1ed76daf216612591ce4c61990526daa", "return_tests": 0, "source_checks": 2, "utc": "2026-12-20T11:46:55.346714+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2015-07-01", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/07/2015", "utc": "2026-12-20T11:46:55.359890+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2015-07-01", "sha": "969fbfaf83f4037b697c1d556154af702190fb68019e48f678f2c73fd27b11e9", "size": 5860, "utc": "2026-12-20T11:46:55.478990+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2015-07-01", "utc": "2026-12-20T11:46:55.479568+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2016-07-01", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/07/2016", "utc": "2026-12-20T11:46:55.479649+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2016-07-01", "sha": "bf346a37059621341f437a38c3336fe6975a76df17a69d1fea94e44870020193", "size": 5852, "utc": "2026-12-20T11:46:55.589167+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2016-07-01", "utc": "2026-12-20T11:46:55.589624+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2017-07-01", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/07/2017", "utc": "2026-12-20T11:46:55.589686+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2017-07-01", "sha": "a6f3f1351121c30f4cb3ba4fa3324a41c135e3dd396953ef2b111288b7e0eec3", "size": 6035, "utc": "2026-12-20T11:46:55.716341+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2017-07-01", "utc": "2026-12-20T11:46:55.716908+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2018-07-03", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=03/07/2018", "utc": "2026-12-20T11:46:55.716990+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2018-07-03", "sha": "e41544951ea0a423145d95d00ed38d999a39988f44a1f6b759197d1f7a247cff", "size": 6035, "utc": "2026-12-20T11:46:55.828630+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2018-07-03", "utc": "2026-12-20T11:46:55.829124+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2019-07-02", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=02/07/2019", "utc": "2026-12-20T11:46:55.829183+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2019-07-02", "sha": "9052d3e6886a5f848f1d20c5f6d6362fa2d2886a7fa6dae451e82bfa1951f9fd", "size": 6035, "utc": "2026-12-20T11:46:55.953061+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2019-07-02", "utc": "2026-12-20T11:46:55.953620+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2020-07-01", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/07/2020", "utc": "2026-12-20T11:46:55.953709+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2020-07-01", "sha": "b74e8e5f509964675fc813e2ab74191799a2710bec99413a8bc6c63e091ac426", "size": 6038, "utc": "2026-12-20T11:46:56.069206+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2020-07-01", "utc": "2026-12-20T11:46:56.069780+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "daily_2021-07-01", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/07/2021", "utc": "2026-12-20T11:46:56.069869+00:00"}
+{"calls": 0, "event": "BYTES", "name": "daily_2021-07-01", "sha": "4b9201aa970aacc6eb7be19f19eba53079dbcca16c3390919f81c58d1b4eb464", "size": 6039, "utc": "2026-12-20T11:46:56.217628+00:00"}
+{"calls": 0, "event": "VERIFIED", "name": "daily_2021-07-01", "utc": "2026-12-20T11:46:56.218235+00:00"}
+{"calls": 0, "event": "DAILY", "matched": 7, "utc": "2026-12-20T11:46:56.218308+00:00"}
+{"calls": 0, "event": "REQUEST", "name": "all", "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01/01/2015&date_req2=30/12/2021", "utc": "2026-12-20T11:46:56.218379+00:00"}
+{"calls": 0, "event": "BYTES", "name": "all", "sha": "19f8bf8104e9cf2dc7a73127efef6fc32857f00ba63264b22a691b9ecfc15451", "size": 557394, "utc": "2026-12-20T11:46:56.490262+00:00"}
+{"calls": 0, "error": "ValueError", "event": "STOP", "reason": "value format", "utc": "2026-12-20T11:46:56.496576+00:00"}
