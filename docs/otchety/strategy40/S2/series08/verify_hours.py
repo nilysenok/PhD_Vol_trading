@@ -68,3 +68,76 @@ def verify373(p,sig):
         assert np.allclose(terms,v['B']['last'],atol=1.e-6,rtol=0)
     p.prove_pairs=prove
     return entries
+
+
+def verify374(p,sig):
+    from decimal import Decimal
+    from series04.verify_path import sectors
+    from series07.verify_final import protected_fill,flow_check
+    from series07.verify_late import pressure
+    group={j:set(g)-{j} for g in sectors() for j in g}
+    hits=pressure(p,49,51)
+    def mate(i,j):
+        if hits[i,j] or not np.isfinite(p.close[i,j,49:51]).all():
+            return -1
+        z=lambda h:Decimal(str(p.close[i,h,50]))/Decimal(str(p.open[i,h,49]))
+        low=sorted((z(h),h) for h in group.get(j,[]) if hits[i,h])
+        return low[0][1] if low and low[0][0]<z(j) else -1
+    def decision(p,k,i,j,lag,o,q,cost,cfg):
+        if k=='W':
+            return 440
+        if lag is not None:
+            return 224
+        if k=='U':
+            return 440
+        h=i+3
+        if k=='B':
+            return 440 if sum(hits[h,x] for x in range(17) if x!=j)<2 else 224
+        other=mate(h,j)
+        if other<0:
+            return 224
+        if k=='C':
+            for t in range(h+1,i+8):
+                if not np.isfinite(p.close[t,j,1]+p.close[t,other,1]):
+                    continue
+                def product(a,b):
+                    return Decimal(str(p.close[t,a,1]))*Decimal(str(p.open[h,b,49]))
+                if product(j,other)<=product(other,j):
+                    return 54*(t-i)+8
+        return 440
+    entry=verify(p,sig,decision,True)
+    schedule=np.zeros_like(sig['Wsignal'])
+    for d in range(len(schedule)-8):
+        for h,g in enumerate(sectors()):
+            if d%12==3*h:
+                schedule[d,list(g)]=True
+    entry['W']=np.where(schedule,25,2)
+    assert np.array_equal(schedule,sig['Wsignal'])
+    assert np.array_equal(schedule&np.isfinite(p.close[p.first:,:,24]),sig['Waccept'])
+    assert all(np.isnan(sig['W'+name]).all() for name in ('reference','scale','shock'))
+    assert np.isposinf(sig['Wtarget']).all() and (sig['Wweight']==1).all() and (sig['Wanchor']==440).all()
+    prior=p.submitted
+    p.submitted=lambda row,k,*args:protected_fill(row,k,*args,p) if k=='W' else prior(row,k,*args)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            flow_check(p,b[k],b['W'],v[k]['ordinary'],cfg)
+            if k=='B':
+                continue
+            net=np.zeros((2,2))
+            for x,t in zip(b[k],b['T']):
+                if x['due']==t['due']:
+                    continue
+                d=int(x['day'])
+                i=p.first+d
+                j=mate(i+3,x['j'])
+                def change(r):
+                    h,m=divmod(int(r['sell']),54)
+                    return p.open[i+h,j,m]/p.open[i,j,x['buy']]-1
+                diff=change(x)-change(t)
+                if np.isfinite(diff):
+                    net[int(d>=p.split)]+=[1,(x['net']-t['net']-x['debit']*diff)/100]
+            assert np.allclose(v[k]['sector'],net,atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entry

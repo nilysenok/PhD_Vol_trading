@@ -55,3 +55,25 @@ def test373_eighth_gap(delay):
     assert b['C'][0]['sell']==478+delay
     z=detail(p,b,{k:matrices(p,x,cfg) for k,x in b.items()},cfg)
     assert z['B']['last'][0,2]<0 and z['B']['last'][0,3]>0
+
+
+def test374_one_peer_and_earliest_price():
+    from .rules374 import choose,peer,OTHERS,regular
+    p,m=example()
+    p.fall=np.zeros_like(m)
+    j=next(j for j,g in OTHERS.items() if len(g)==2)
+    a,b=sorted(OTHERS[j])
+    p.fall[123,[a,b]]=True
+    p.close[123,[a,b],50]=98.
+    def when(k):
+        return choose(p,k,120,j,-1,100,10,0,Scenario())
+    assert peer(p,123,j)==a and when('A')==440 and when('B')==224
+    p.close[124,a,1]=np.nan
+    assert when('C')==278
+    p.present[123,j,49]=False
+    assert when('A')==224
+    p.fall[123,j]=True
+    p.fall[123,b]=False
+    assert when('B')==440
+    assert not regular(p)[-8:].any()
+    assert all(np.all(np.diff(np.flatnonzero(x))>=12) for x in regular(p).T)
