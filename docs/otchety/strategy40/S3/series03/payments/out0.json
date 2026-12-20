@@ -1,0 +1,149 @@
+{
+  "candidates": {},
+  "ledger": {
+    "K0": {
+      "main": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.3624864760894029,
+        "total_pp": 168.7603595243713,
+        "without_top_5_pp": 64.65810624874189,
+        "top_count": 14,
+        "orders": 388,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "entry": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.5212347384460163,
+        "total_pp": 161.58300848605228,
+        "without_top_5_pp": 57.72813847142334,
+        "top_count": 14,
+        "orders": 389,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "exit": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.3624864760894029,
+        "total_pp": 172.8348079620756,
+        "without_top_5_pp": 70.91589242952993,
+        "top_count": 14,
+        "orders": 438,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "both": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.5212347384460163,
+        "total_pp": 163.0745027807845,
+        "without_top_5_pp": 62.09874656276003,
+        "top_count": 14,
+        "orders": 389,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      }
+    },
+    "K1": {
+      "main": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.3624864760894029,
+        "total_pp": 170.0157366250779,
+        "without_top_5_pp": 64.20949212904321,
+        "top_count": 14,
+        "orders": 509,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "entry": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.5212347384460163,
+        "total_pp": 159.2797225572357,
+        "without_top_5_pp": 55.16536082981758,
+        "top_count": 14,
+        "orders": 510,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "exit": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.3624864760894029,
+        "total_pp": 171.50723091981007,
+        "without_top_5_pp": 68.84324115893565,
+        "top_count": 14,
+        "orders": 509,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      },
+      "both": {
+        "closed": 280,
+        "edge": 2,
+        "edge_pp": 1.5212347384460163,
+        "total_pp": 160.7712168519679,
+        "without_top_5_pp": 59.27737552682881,
+        "top_count": 14,
+        "orders": 510,
+        "filled": 562,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      }
+    },
+    "A2": {
+      "main": {
+        "closed": 392,
+        "edge": 1,
+        "edge_pp": 1.7795424973458243,
+        "total_pp": 140.53799131709175,
+        "without_top_5_pp": 7.637173881742328,
+        "top_count": 20,
+        "orders": 762,
+        "filled": 785,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      }
+    },
+    "B2": {
+      "main": {
+        "closed": 405,
+        "edge": 2,
+        "edge_pp": 2.9915070959046406,
+        "total_pp": 129.1164964926213,
+        "without_top_5_pp": 13.337541495312879,
+        "top_count": 21,
+        "orders": 804,
+        "filled": 812,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      }
+    },
+    "C2": {
+      "main": {
+        "closed": 269,
+        "edge": 2,
+        "edge_pp": 2.220081317853369,
+        "total_pp": 131.97254523134276,
+        "without_top_5_pp": 28.546241803360594,
+        "top_count": 14,
+        "orders": 513,
+        "filled": 540,
+        "max_error": 1.1934897514720433e-15,
+        "max_slots": 3
+      }
+    }
+  },
+  "s4_unchanged": true,
+  "control_error": 0.0
+}
