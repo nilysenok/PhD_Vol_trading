@@ -385,3 +385,26 @@ def verify156(p,sig):
             hist=pd.Series(vol[:-1]).dropna().tail(20)
             tests[2][i,j]=len(hist)==20 and vol[-1]>=hist.median()
     subset(p,sig,z,s,base,tests)
+
+
+def verify157(p,sig):
+    from rules65 import read
+    from k12dev import NAMES
+    z,s,fall=next(impulses(p))
+    base=block(p,fall)
+    p.hold=base
+    p.calm=base.copy()
+    rows=read()
+    a,c=base.copy(),base.copy()
+    listing=[rows[rows.ticker==name] for name in NAMES]
+    for i,j in zip(*np.where(base)):
+        t=p.calendar[i]
+        df=listing[j]
+        dates=df.record_date
+        total=df.dps_rub[dates.between(t-pd.Timedelta(days=386),t-pd.Timedelta(days=344))].sum()
+        a[i,j]=total==0
+        c[i,j]=total<.02*p.close[i-1,j,45]
+        p.calm[i,j]=not (dates.dt.to_period('M')==t.to_period('M')-12).any()
+    for k,w in zip('ABCD',[a,base,c,base]):
+        check(p,sig,k,z,s,base,w)
+        assert np.all(sig[k+'weight']==1)

@@ -228,3 +228,12 @@ def test_quote_resumption_at_decision():
     a,b,c=availability(p)
     assert a[120,0] and not b[120,0] and not c[120,0]
     assert not a[120,1] and b[120,1] and c[120,1]
+
+
+def test_calendar_month_is_from_previous_year():
+    import pandas as pd
+    from series03.rules157 import month
+    from k12dev import NAMES
+    d=pd.to_datetime(['2018-06-01','2019-06-30','2019-07-01'])
+    inputs=pd.DataFrame(dict(record_date=d[:1],ticker=[NAMES[0]]))
+    assert month(d,inputs)[:,0].tolist()==[False,True,False]
