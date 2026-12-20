@@ -238,3 +238,32 @@ def verify180(p,sig):
         check(p,sig,k,z,s,e,e&a)
         assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
     return {k:46 for k in 'ABCD'}
+
+
+def weekly(p):
+    import pandas as pd
+    from check_signals import robust
+    from series02.verify import old_median
+    y=pd.DataFrame(p.close[:,:,45])
+    i=pd.Series(p.market[:,45,3])
+    x=np.log(y/y.shift(5))
+    r=x.sub(np.log(i/i.shift(5)),axis=0)
+    for j,w in enumerate((x,r,x)):
+        z=w.to_numpy()
+        s=robust(z)
+        a=(s>0)&(z<0)&(z<old_median(z)-2*s)&(x.to_numpy()<0)
+        if j==2:
+            for t,h in zip(*np.where(a)):
+                others=np.delete(z[t],h)
+                obs=np.isfinite(others).sum()
+                a[t,h]=obs>=12 and (others>0).sum()>obs/2
+        yield z,s,a
+
+
+def verify181(p,sig):
+    for (k,d),(z,s,e) in zip(zip('ABC','DTU'),weekly(p)):
+        u=reserve(p,e,5)
+        for t,h in ((k,278),(d,55)):
+            check(p,sig,t,z,s,u)
+            assert np.all(sig[t+'weight']==1) and np.all(sig[t+'anchor']==h)
+    return {k:46 for k in 'ABCDTU'}

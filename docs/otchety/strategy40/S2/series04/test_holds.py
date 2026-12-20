@@ -88,3 +88,20 @@ def test_weekly_ordinary_calendar():
     assert np.flatnonzero(e[:,0]).tolist()==[120,126,132]
     assert np.flatnonzero(e[:,1]).tolist()==[125,131]
     assert np.allclose(normalized(np.array([[5,10],[3,12]]),np.array([[2,8],[6,24]])),[2,0])
+
+
+def test_weekly_decline_and_other_stock_majority():
+    from .rules181 import major,lag,week
+    p,_=example()
+    y=p.close[:,:,45]
+    y[:]=100+np.sin(np.arange(len(y))[:,None])
+    y[120]=105.
+    y[120,0]=90.
+    assert lag(y,5)[120,0]==y[115,0] and np.isnan(lag(y,5)[4,0])
+    assert all(t[2][120,0] for t in week(p))
+    x=np.array([[-1]+[1]*6+[-1]*6+[np.nan]*4],float)
+    assert not major(x)[0,0]
+    x[0,7]=1
+    assert major(x)[0,0]
+    x[0,12]=np.nan
+    assert not major(x)[0,0]
