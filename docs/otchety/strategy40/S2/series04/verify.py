@@ -222,3 +222,19 @@ def verify179(p,sig):
         for k,r in zip('ABCD',dates):
             assert sig[k+'anchor'][i-p.first,j]==r
     return {k:46 for k in 'ABCD'}
+
+
+def verify180(p,sig):
+    from series03.verify import impulses
+    from series02.verify import old_median
+    z,s,u=next(impulses(p))
+    m=old_median(z)
+    e=np.zeros_like(u)
+    for j in range(e.shape[1]):
+        e[p.first+(-j)%6:-5:6,j]=True
+    e&=np.isfinite(z+m)&(s>0)
+    masks=[(z<0)&(z-m< -2*s),(z>0)&(z-m>2*s),2*abs(z-m)<=s,e]
+    for k,a in zip('ABCD',masks):
+        check(p,sig,k,z,s,e,e&a)
+        assert np.all(sig[k+'weight']==1) and np.all(sig[k+'anchor']==278)
+    return {k:46 for k in 'ABCD'}

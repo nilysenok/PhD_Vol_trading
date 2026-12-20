@@ -79,3 +79,12 @@ def test_new_low_after_a_missing_close():
     p.close[121,0,1]=90
     r=deadlines(p,e)
     assert [r[k][120,0] for k in 'ABCD']==[208,278,154,62]
+
+
+def test_weekly_ordinary_calendar():
+    from .rules180 import dates,normalized
+    p,_=example()
+    e=dates(p)
+    assert np.flatnonzero(e[:,0]).tolist()==[120,126,132]
+    assert np.flatnonzero(e[:,1]).tolist()==[125,131]
+    assert np.allclose(normalized(np.array([[5,10],[3,12]]),np.array([[2,8],[6,24]])),[2,0])
