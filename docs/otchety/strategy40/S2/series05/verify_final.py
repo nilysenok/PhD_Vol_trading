@@ -195,3 +195,56 @@ def verify256(p,sig):
     p.attempted=lambda k,i,j,o,q,cfg:k=='C' and today[i,j]
     p.variable_fallback=lambda k,slot:k=='C' and slot==2
     return entries
+
+
+def verify257(p,sig):
+    from fractions import Fraction
+    from series03.verify_orders import recovery
+    from series03.verify import block
+    from series02.verify import old_median
+    from .verify import reserve
+    x,s,e=hits(p)
+    a,b,c,t=[np.zeros_like(e) for _ in range(4)]
+    first=p.low[:,:,1]*p.volume[:,:,1]
+    first[first<=0]=np.nan
+    auction=p.low[:,:,0]*p.volume[:,:,0]
+    auction[auction<=0]=np.nan
+    w=np.log(p.high[:,:,1]/p.low[:,:,1])
+    v,m,r=map(old_median,(first,first/auction,w))
+    for i,j in zip(*np.where(e)):
+        f=p.close[i,:,1]
+        o=p.open[i,:,1]
+        peers=np.isfinite(f+o)
+        peers[j]=False
+        start,_,_,end=p.market[i,1]
+        broad=peers.sum()>=12 and end>start and f[j]<o[j]
+        good=np.isfinite(v[i,j]+m[i,j]+r[i,j]+first[i,j]+auction[i,j])
+        lo,hi,close=[Fraction(str(y[i,j,1])) for y in (p.low,p.high,p.close)]
+        traded=good and first[i,j]>v[i,j] and hi>lo and 4*close<=3*lo+hi
+        a[i,j]=broad or traded
+    raw=(s>0)&(x<0)&(x<old_median(x)-1.5*s)
+    below=np.zeros_like(e)
+    high=np.zeros_like(e)
+    for j in range(e.shape[1]):
+        last=None
+        y=p.close[:,j,45]
+        for i in np.flatnonzero(raw[:,j]):
+            if last is not None and last>=10 and last>=i-60:
+                history=slice(last-10,i+1)
+                if np.isfinite(y[history]+p.market[history,45,3]).all():
+                    top=y[last-10:last].max()
+                    below[i,j]=y[i]<top
+                    high[i,j]=y[last:i].max()>=top
+            last=i
+    hit=p.close[:,:,1]<p.close[:,:,0]
+    b=hit&np.roll(reserve(p,block(p,below)&high,5),1,0)
+    c=hit&np.roll(reserve(p,recovery(p)[2],5),1,0)
+    for k,h,m in zip('ABC','DUV',(a,a|b,a|b|c)):
+        dates=reserve(p,m,4)
+        confirm(p,sig,k,x,s,dates)
+        confirm(p,sig,h,x,s,dates,deadline=62)
+    for j in range(e.shape[1]):
+        for i in range(p.first+(-7*j)%126,len(e)-4,126):
+            t[i,j]=True
+    confirm(p,sig,'T',x,s,t)
+    return dict.fromkeys('ABCDUVT',2)

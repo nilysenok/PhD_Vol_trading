@@ -154,3 +154,17 @@ def test_mixed_morning_first_and_reserve_even_after_a_refusal():
     assert np.flatnonzero(b[:,1]).tolist()==[1,6,11] and b[:,1].sum()==5
     m[1,1]=False
     assert not assign(n,m,w)[0,1] and assign(n,m,w)[5,1]==1
+
+
+def test_combined_chronological_acceptance_never_blocks_an_earlier_source():
+    from types import SimpleNamespace
+    from .rules257 import calendars
+    x,y,z=[np.zeros((20,1),bool) for _ in range(3)]
+    x[[4,10,16]]=True
+    y[[2,4,11]]=True
+    z[[1,8,11]]=True
+    source,(a,b,c)=calendars(SimpleNamespace(first=1),x,y,z)
+    assert source[4,0]==1 and source[11,0]==2
+    assert np.flatnonzero(a).tolist()==[4,10]
+    assert np.flatnonzero(b).tolist()==[2,10]
+    assert np.flatnonzero(c).tolist()==[1,8]
