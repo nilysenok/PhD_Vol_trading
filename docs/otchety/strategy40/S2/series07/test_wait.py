@@ -100,3 +100,20 @@ def test_first_recovery_fixes_slot_and_a_rejection_cannot_trigger_a_second_order
         for key in 'ABC':
             r,=b[key]
             assert r['buy']==44 and not r['q'] and r['status']=='guard'
+
+
+def test_drop_at_hour_end_and_strict_threshold_are_known_before_last_open():
+    from .rules302 import accept
+    p,x=example()
+    y=p.close[120,0]
+    p.close[94,0,45]=95.
+    y[45]=97.
+    y[48]=95.
+    assert accept(p,120,0,43)[0]==(False,False,False)
+    y[48]=95.01
+    assert accept(p,120,0,43)[0]==(False,True,False)
+    p.open[120,0,49]=120.
+    y[47]=94.
+    assert accept(p,120,0,43)[0]==(True,True,False)
+    y[45]=np.nan
+    assert accept(p,120,0,43)==((False,True,False),(False,True,False))

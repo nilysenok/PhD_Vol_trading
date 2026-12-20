@@ -204,3 +204,48 @@ def verify301(p,sig):
                 return t+1,True
         return h+6,False
     return against_hour(p,sig,base(p),when)
+
+
+def subset(p,sig,decision):
+    src=base(p)
+    missing={k:0 for k in 'ABC'}
+    def when(k,i,j,h):
+        if k in 'DT':
+            return h,True
+        if k=='U':
+            return h+6,True
+        flag=decision(k,i,j,h)
+        missing[k]+=int(flag is None)
+        return h+6,bool(flag)
+    entry=against_hour(p,sig,src,when)
+    old=p.prove_pairs
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        for k in 'ABC':
+            assert missing[k]==v[k]['incomplete']
+            kept=b[k]['q']>0
+            assert np.array_equal(b['U'][kept],b[k][kept])
+            dropped=b['U'][~kept]
+            assert v[k]['lost_turn']==sum(int(r['debit']+r['credit']) for r in dropped)/100
+    p.prove_pairs=prove
+    return entry
+
+
+def verify302(p,sig):
+    def decision(k,i,j,h):
+        y=p.close[i,j]
+        late=y[h+5]
+        if k=='A':
+            if np.isfinite(y[1:h+6]).all():
+                return not all(late<x for x in y[1:h+5])
+        if k=='B':
+            values=[p.close[i-1,j,45],p.close[i-26,j,45],late,y[h-1]]
+            if np.isfinite(values).all():
+                prev,start,actual,base_price=map(lambda x:Fraction(str(x)),values)
+                return actual/base_price>min(Fraction(1),start/prev)
+        if k=='C':
+            changes=[y[t+2]-p.open[i,j,t] for t in (h,h+3)]
+            if np.isfinite(changes).all():
+                return max(changes)>=0
+        return None
+    return subset(p,sig,decision)
