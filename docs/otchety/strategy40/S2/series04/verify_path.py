@@ -351,3 +351,34 @@ def verify197(p,sig):
                     D=False)[k]
     p.attempted=attempted
     return {k:46 for k in 'ABCD'}
+
+
+def verify198(p,sig):
+    entry=verify197(p,sig)
+    y=p.close[:,:,45]
+    from audit import amount,integer
+    def pause(t):
+        return (p.calendar[t+1]-p.calendar[t]).days>=3
+    def sell(k,t,j,o,q,cfg,h):
+        if k=='D':
+            return False
+        if k=='C':
+            changes=np.delete(y[t]/y[t-1],j)
+            n=np.isfinite(changes).sum()
+            return n<12 or sum(changes>1)<=n/2
+        e=p.close[t+h,j,50 if h==0 else 45]
+        if k=='A' or not np.isfinite(e):
+            return True
+        a,b=amount(o,q,cfg.bp),amount(e,q,-cfg.bp)
+        net=integer(b)-integer(b/2000)-integer(a)-integer(a/2000)
+        return net<=sum(integer(a)*p.rf[t-p.first+n] for n in range(1,h+1))
+    def expected(k,t,j,o,q,pay,cfg,bound):
+        for h in range(5):
+            if pause(t+h):
+                if h and h*54+46<bound and sell(k,t,j,o,q,cfg,h):
+                    return h*54+46
+                break
+        return bound
+    p.attempted=lambda k,t,j,o,q,cfg: pause(t) and sell(k,t,j,o,q,cfg,0)
+    p.expected=expected
+    return entry

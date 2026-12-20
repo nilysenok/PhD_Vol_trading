@@ -288,3 +288,17 @@ def test_same_session_liquidation_or_kept_prior_deadline(delay,missing,sale):
     sig=dict(Bsignal=e[120:],Baccept=e[120:],Bweight=np.ones_like(e[120:],float),Banchor=u.anchor[120:])
     n,x,l,*_=replay(p,sig,b,'B',cfg,46,np.full(m['net'].shape,cfg.reserve))
     assert np.array_equal(m['net'],n) and np.allclose(m['exp'],x) and np.array_equal(m['active'],l)
+
+
+def test_calendar_break_never_overrides_an_earlier_sale():
+    from .rules198 import early,execute
+    p,_=example()
+    p.long_break=np.zeros(139,bool)
+    p.long_break[122]=True
+    assert execute(p,'A',120,0,100,100,1000700,Scenario(),278)==154
+    assert execute(p,'A',120,0,100,100,1000700,Scenario(),100)==100
+    p.long_break[120]=True
+    assert early(p,'B',120,0,100,100,Scenario())
+    p.close[120,0,50]=101
+    assert not early(p,'B',120,0,100,100,Scenario())
+    assert execute(p,'B',120,0,100,100,1000700,Scenario(),278)==278
