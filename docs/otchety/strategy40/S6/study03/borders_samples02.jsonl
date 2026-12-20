@@ -1,0 +1,9 @@
+{"calls":0,"code":{"baseline":"312b02cdb9759325c2ff9f540a9715ec8c9d53952a8a833144ddda40e552d37b","files":{"borders_s603.py":"51002ff4ea99a09fb42b561d95e001676771a61eedc4c4029141eb809c586b36","borders_samples.py":"ba5f327b43be1b4288afd8c96b5fd6aacebbcd0c74cd1c95036c1bed231b200a","synthetic01.jsonl":"de3015b84b5e1768c813249eca42fa9dfc6582a5bce23807696e5880aa1c482a"}},"event":"START","limit":1048576}
+{"event":"EXAMPLES","negative":5}
+{"event":"FIXTURE","label":"cash_02"}
+{"amounts":126,"counts":0,"event":"MATCH","label":"cash_02","max_abs":0.0,"pins":["581667caf55c6447249879bc847fa346ee26ed3e737597a2f47e230d2984d3aa","581667caf55c6447249879bc847fa346ee26ed3e737597a2f47e230d2984d3aa"],"size":[4567,4567]}
+{"event":"FIXTURE","label":"oracle_02"}
+{"amounts":126,"counts":13,"event":"MATCH","label":"oracle_02","max_abs":0.0,"pins":["cbf9f5a06459c3abaf3a899967f3cfef123c4a0cc2a2527c37206fbabc4e1496","cbf9f5a06459c3abaf3a899967f3cfef123c4a0cc2a2527c37206fbabc4e1496"],"size":[11671,11671]}
+{"event":"FIXTURE","label":"matrix_02"}
+{"amounts":126,"counts":92,"event":"MATCH","label":"matrix_02","max_abs":0.0,"pins":["138406727801f4c2cf26ec174a0cb73ad24dd846007752380da3e73d9f3d8f67","138406727801f4c2cf26ec174a0cb73ad24dd846007752380da3e73d9f3d8f67"],"size":[16305,16305]}
+{"calls":0,"event":"PASS"}
