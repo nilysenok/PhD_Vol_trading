@@ -134,3 +134,12 @@ def legs163(p,sig,key,b,cfg,funds,legs,oracle):
     h[key+'weight']=p.sizing[cfg.delay][key]
     records=oracle(p,h,key,legs[0],cfg,funds,(46,49,'hold','past'))
     return audit_sum(p,b,cfg,legs,[records])
+
+
+def verify164(p,sig):
+    z,s,e,_=recovery(p)
+    p.hold=e
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+        assert np.allclose(sig[k+'anchor'],p.close[p.first:,:,45],equal_nan=True)

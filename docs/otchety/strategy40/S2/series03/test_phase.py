@@ -311,3 +311,16 @@ def test_joint_turnover_uses_complete_prior_nights():
     assert weights(p,46)['B'][120,0]==.5
     p.present[118:120,0,8]=False
     assert weights(p,46)['C'][120,0]==.5
+
+
+def test_quantity_precedes_open():
+    from dataclasses import replace
+    p=example()
+    r=replace(rules138.rules(p)['A'],exit='shares')
+    p.open[120,0,46]=70.35
+    x=execute(p,r,Scenario())
+    p.open[120,0,46]=60.
+    y=execute(p,r,Scenario())
+    assert x['q'][0]==y['q'][0]>0
+    p.open[120,0,46]=70.36
+    assert execute(p,r,Scenario())['status'][0]=='protected'

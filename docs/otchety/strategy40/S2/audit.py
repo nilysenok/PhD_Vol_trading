@@ -159,6 +159,14 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
                 if np.isfinite(opening):
                     unit = amount(opening,1,0 if passive else cfg.bp)
                     q = (lim // (lot * unit)) * lot
+                    if mode in ('shares','shares_cap'):
+                        worst=amount(p.close[i,j,45],1,cfg.bp)*Fraction(201,200)
+                        q=lim//(lot*worst)*lot
+                        if mode=='shares_cap':
+                            def typical(t):
+                                xs=[int(p.volume[l,j,t]) for l in range(i-40,i) if p.present[l,j,t] and p.present[l,j,53]]
+                                return Fraction(median(xs[-20:])) if len(xs)>=20 else 0
+                            q=min(q,min(typical(k),typical(8))*cfg.participation*cfg.fraction//(10000*lot)*lot)
                     if spec[2] == 'short' or (spec[2]=='mixed' and sig[key+'shock'][d,j] > 0):
                         rate = 1+Fraction(1,2000)+Fraction(1,1825)
                         cash = Fraction(int(ceiling[d,j])-3,100)
@@ -176,7 +184,7 @@ def verify_book(p, sig, key, b, cfg, ceiling, spec):
             carry=not requested
         if mode=='hybrid':
             carry=p.hold[i,j]
-        if mode in ('earlier','liquid','morning','offer_am','night_limit','night_cancel','night_buy'):
+        if mode in ('earlier','liquid','morning','offer_am','shares','shares_cap','shares_once','night_limit','night_cancel','night_buy'):
             carry=True
         if carry:
             due=6 if mode=='earlier' else 10 if mode=='liquid' and not p.liquid[i+1,j] else 8

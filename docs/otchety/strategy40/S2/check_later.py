@@ -153,6 +153,17 @@ def verify77(p,sig):
 
 
 def route(p,i,j,mode,limit,k,cfg):
+    if mode in ('shares','shares_cap','shares_once'):
+        from fractions import Fraction
+        e=p.close[i,j,45]
+        o=p.open[i,j,k]
+        if np.isnan(o):
+            return k,np.nan,False,'no_open'
+        if mode=='shares_once':
+            return (k,e,True,'limit1') if e>p.low[i,j,k] else (k,np.nan,False,'expired')
+        if Fraction(str(o))*200>Fraction(str(e))*201:
+            return k,np.nan,False,'protected'
+        return k,o,False,'market'
     if mode in ('night_limit','night_cancel','night_buy'):
         for t in (k,k+1):
             if not np.isfinite(p.open[i,j,t]):

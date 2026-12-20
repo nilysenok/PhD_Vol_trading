@@ -164,6 +164,10 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         med = (p.high if cfg.upper else p.low)[:, :, rule.entry-1] * p.volume[:, :, rule.entry-1]
     else:
         assert rule.budget == 'past'
+    if rule.exit=='shares_cap':
+        def typical(k):
+            return past(np.where(p.present[:,:,53],p.volume[:,:,k],np.nan),20,40)
+        size=np.minimum(typical(buy),typical(8))
     weight = np.broadcast_to(rule.weight, rule.signal.shape)
     assert ((weight >= 0) & (weight <= 1)).all()
     wallet = [cfg.reserve] * M
@@ -194,6 +198,14 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         if rule.exit in ('night_limit','night_cancel','night_buy','kept','refill','once','rest','retry','withdraw','null_retry','phase','depleted','follows'):
             from limit_order import route
             buy,opening,passive,path = route(p,i,j,slot,rule,med[i,j])
+        if rule.exit in ('shares','shares_cap') and np.isfinite(opening):
+            if price(opening,0)>price(rule.reference[i,j],50):
+                opening,path=np.nan,'protected'
+        if rule.exit=='shares_once' and np.isfinite(opening):
+            if p.low[i,j,buy]<rule.reference[i,j]:
+                opening,path,passive=rule.reference[i,j],'limit1',True
+            else:
+                opening,path=np.nan,'expired'
         r['route'] = path
         r['buy'] = buy
         if not np.isfinite(opening):
@@ -202,6 +214,12 @@ def execute(p, rule, cfg, ceiling=None, external=False):
         short = rule.side == -1 or (rule.side == 0 and rule.shock[i,j] > 0)
         px = price(opening, 0 if passive else cfg.bp)
         q = int(limit // (lot * px)) * lot
+        if rule.exit in ('shares','shares_cap'):
+            worst=price(rule.reference[i,j],50)*(10000+cfg.bp)/10000
+            q=int(limit//(lot*worst))*lot
+            if rule.exit=='shares_cap':
+                raw=size[i,j]
+                q=min(q,int(raw*cfg.participation*cfg.fraction//(10000*lot))*lot) if np.isfinite(raw) else 0
         if short:
             safe = D(fund-3)/100 / (price(opening,-cfg.bp)*(D('1.0005')+D(1)/1825))
             q = min(q, int(safe//lot)*lot)
@@ -215,7 +233,7 @@ def execute(p, rule, cfg, ceiling=None, external=False):
             overnight=wanted==0
         if rule.exit=='hybrid':
             overnight=p.hold[i,j]
-        if rule.exit in ('earlier','liquid','morning','offer_am','night_limit','night_cancel','night_buy'):
+        if rule.exit in ('earlier','liquid','morning','offer_am','shares','shares_cap','shares_once','night_limit','night_cancel','night_buy'):
             overnight=True
         if overnight:
             due=6 if rule.exit=='earlier' else 8
