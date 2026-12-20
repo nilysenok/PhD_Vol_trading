@@ -44,7 +44,7 @@ def chain(p,x):
         if not np.isfinite(levels).all():
             continue
         cost=[int(r['q'])*Fraction(str(x)) for x in levels]
-        result[int(r['day']>=p.split)]+=[1,*[integer(b-a) for a,b in zip(cost,cost[1:])]]
+        result[int(r['day']>=p.split)]+=[1,*[(integer(b-a) if b>=a else -integer(a-b)) for a,b in zip(cost,cost[1:])]]
     return result/[1,100,100,100]
 
 

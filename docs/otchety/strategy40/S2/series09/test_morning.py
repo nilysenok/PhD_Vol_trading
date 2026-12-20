@@ -33,3 +33,14 @@ def test403_prior_close(delay):
     assert run()['status']=='guard'
     p.close[119,0,52]=np.nan
     assert arms()==[0,0,0,0]
+
+
+def test403_chain_signed():
+    from .verify_morning import chain as exact
+    from .rules403 import chain
+    p=shock()
+    b=np.array([(0,0,1,4,10,99.,-100)],dtype=[(k,'i4') for k in ('day','j','q','buy','sell')]+[('o','f8'),('gross','i8')])
+    p.open[120,0,1]=99.995
+    p.open[120,0,4]=99.
+    assert list(chain(p,b)[0])==[1,-.01,-1.,-1.]
+    assert np.array_equal(exact(p,b),chain(p,b))
