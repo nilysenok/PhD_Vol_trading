@@ -64,7 +64,7 @@ def audit(p,name,n,output,folder):
         for k,b in books.items():
             group,=[g for g in result['groups'] if k in g]
             funds=np.minimum(cfg.reserve,np.min([wallets[t] for t in group],axis=0))
-            if n==294:
+            if n in (294,297):
                 # The parent can have a different entry slot from the child.
                 p.history=b
             restore=split_replay if isinstance(entry[k],np.ndarray) else replay

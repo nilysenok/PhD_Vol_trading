@@ -116,3 +116,23 @@ def test_mixed_pressure_ignores_earlier_orders_and_requires_one_weak_peer():
     p.entries['B'][120,v]=28
     p.weak[31][120,v]=True
     assert weight(p,'B',120,j,[])==1 and weight(p,'A',120,j,[])==.5
+
+
+def test_terminal_calendar_reserved_after_short_sale_even_if_next_shock_is_earlier():
+    from .rules297 import schedule
+    p,m=example()
+    s=np.zeros_like(m)
+    late=s.copy()
+    late[[120,121,124,125],0]=True
+    again=late.copy()
+    again[122:124,0]=True
+    code,due,parent,slots=schedule(p,m,s,late,again)
+    assert np.flatnonzero(code['C'][:,0]).tolist()==[120,122,125]
+    for k in 'CU':
+        assert code[k][122,0]==3 and parent[k][122,0]==0 and code[k][125,0]==2
+    assert due['C'][122,0]==116 and due['U'][122,0]==62
+    assert due['B'][125,0]==224 and due['T'][125,0]==62
+    assert slots[126,12]==43 and code['W'][126,12]==4 and due['W'][126,12]==224
+    assert code['V'][120,0]==4 and due['V'][120,0]==62 and slots[120,0]==2
+    code,due,_,_=schedule(p,m,m,late,again)
+    assert not code['C'][122,0] and due['A'][120,0]==224 and due['D'][120,0]==62

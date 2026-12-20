@@ -242,3 +242,82 @@ def verify296(p,sig):
         return 1
     p.training,p.check_weight=True,weight
     return entry
+
+
+def verify297(p,sig):
+    from .verify_pause import original_group
+    from .verify_day import observations
+    src=sources(p)
+    m=src[1][0]
+    s=original_group(p,m)
+    blank=np.full(m.shape,np.nan)
+    first,second=np.zeros_like(m,int),np.zeros_like(m,int)
+    for case,rows,index in ((2,clock_rows(p),first),(3,observations(p),second)):
+        vals=[blank.copy() for _ in range(3)]
+        for h,z,sc,valid in rows:
+            if case==2:
+                if not 28<=h<=37:
+                    continue
+                valid=valid[0]
+                sc=sc['A']
+            new=(index==0)&valid
+            index[new]=h+(6 if case==2 else 3)
+            for target,y in zip(vals,[p.open[:,:,h],z,sc]):
+                target[new]=y[new]
+        src[case]=(index>0,index,vals)
+    y=p.close[:,:,1:28]
+    eligible=(first>0)&np.isfinite(y).all(2)&(y[:,:,0]<p.close[:,:,0])
+    afternoon=reserve(p,eligible,4)&(y.max(2)<p.close[:,:,0])
+    joint=merged(p,m,afternoon)
+    code,due,parent={},{},{}
+    slots=np.full(m.shape,2)
+    for k in 'ABCDTUVW':
+        code[k]=np.zeros_like(first)
+        due[k]=np.full_like(first,224)
+        parent[k]=np.full_like(first,-1)
+        if k in 'VW':
+            step=140 if k=='V' else 90
+            for j in range(17):
+                for val in range(0,len(m)+112,step):
+                    d=val-7*j
+                    if 0<=d<len(m)-p.first-4:
+                        i=p.first+d
+                        code[k][i,j]=4
+                        parent[k][i,j]=d
+                        if k=='W' and val%(2*step):
+                            slots[i,j]=43
+                        if not val%(3*step):
+                            due[k][i,j]=62
+        else:
+            x=m.astype(int) if k in 'AD' else joint
+            for i,j in zip(*np.where(x)):
+                code[k][i,j]=x[i,j]
+                parent[k][i,j]=i-p.first
+                early=x[i,j]==1 and not s[i,j]
+                if early or k in 'DTU':
+                    due[k][i,j]=62
+                if k in 'CU' and early:
+                    times=np.flatnonzero(second[i+2:i+4,j])
+                    if len(times):
+                        t=i+2+times[0]
+                        code[k][t,j]=3
+                        parent[k][t,j]=i-p.first
+                        due[k][t,j]=116 if k=='C' and t==i+2 else 62
+        assert np.array_equal(parent[k][p.first:],sig[k+'episode'])
+    src[4]=(code['V']+code['W']>0,slots,[blank]*3)
+    entry=check(p,sig,src,code,due)
+    def weight(k,d,j,prior):
+        target=parent[k][d+p.first,j]
+        if target==d:
+            return 1
+        assert k in 'CU' and d-target in (2,3)
+        return int(any(r['j']==j and r['day']==target and r['q']>0 and
+                       r['sell']>=54 and r['sell']//54+target<d for r in prior))
+    p.check_weight=weight
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        assert np.array_equal(book['episode'],parent[key][book['day']+p.first,book['j']])
+        assert (book['day']+book['sell']//54<=book['episode']+4).all()
+    p.proof=proof
+    return entry
