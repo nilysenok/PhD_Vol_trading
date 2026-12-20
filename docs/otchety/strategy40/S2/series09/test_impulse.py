@@ -130,3 +130,26 @@ def test399_predicates():
     p.close[120,0,1:7]=[100.,100.1,100.3,100.4,100.6,100.7]
     p.close[120,0,10:]=50.
     assert arms()=='ABCT'
+
+
+def test400_predicates():
+    from .rules400 import rules
+    p=shock()
+    def arms():
+        rules(p)
+        return ''.join(k for k in 'ABCT' if p.entries[k][120,0]==10)
+    p.close[120,0,7:13]=[101.,101.,101.,101.,101.,101.5]
+    p.open[120,0,13]=101.
+    p.close[120,0,15]=99.
+    def selected():
+        rules(p)
+        return ''.join(k for k in 'ABCT' if p.entries[k][120,0]==16)
+    assert selected()=='ACT'
+    p.close[120,0,1]=101.
+    p.close[120,0,16:]=50.
+    assert selected()=='CT'
+    p.close[120,0,1:7]=102.
+    assert selected()=='BT'
+    p.close[120,0,1]=np.nan
+    p.present[120,0,1]=False
+    assert selected()=='T'

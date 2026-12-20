@@ -261,3 +261,23 @@ def verify399(p,sig):
                 if ok:
                     clocks[k][i,j]=t
     return with_timing(p,validate(p,sig,clocks),'T','ABC')
+
+
+def verify400(p,sig):
+    from .verify_prices import standard
+    from .verify_select import validate,with_timing
+    clocks={k:np.zeros(p.present.shape[:2],int) for k in 'ABCT'}
+    for t in range(43,9,-3):
+        for i,j in zip(*np.where(standard(p,t))):
+            y=p.close[i,j]
+            m=sorted(y[1:7])
+            r=(m[2]+m[3])/2
+            x=y[t-9:t-3]
+            flags=[False]*3
+            if t>15 and np.isfinite(m).all():
+                flags=[min(x)>m[5],max(x)<m[0],x[-1]>x[0] and min(x)>=r and p.open[i,j,t-3]>r>y[t-1]]
+            clocks['T'][i,j]=t
+            for k,ok in zip('ABC',flags):
+                if ok:
+                    clocks[k][i,j]=t
+    return with_timing(p,validate(p,sig,clocks),'T','ABC')
