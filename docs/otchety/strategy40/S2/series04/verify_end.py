@@ -1,6 +1,7 @@
 """Reproduce the calendar replacements and final rules without importing their implementation."""
 import numpy as np
 from .verify_path import check_delay
+from .verify import reserve
 from .verify import source184
 
 
@@ -25,5 +26,11 @@ def verify211(p,sig):
                 if t+4<len(u) and not b[t-4:t+5,j].any():
                     a[d,j]=b[t,j]=True
         for key,f in ((k,a),(h,b)):
-            check_delay(p,sig,key,z,s,np.roll(f,-1,0))
+            assert np.array_equal(f,reserve(p,f,4))
+            for field in ('signal','accept'):
+                assert np.array_equal(sig[key+field],f[p.first:])
+            for name,val in [('reference',p.close[:,:,45]),('scale',s),('shock',z)]:
+                assert np.allclose(sig[key+name],val[p.first-1:-1],atol=1.e-12,rtol=0,equal_nan=True)
+            assert np.all(sig[key+'weight']==1) and np.isposinf(sig[key+'target']).all()
+            assert np.all(sig[key+'anchor']==224)
     return {k:2 for k in 'ABCDTU'}
