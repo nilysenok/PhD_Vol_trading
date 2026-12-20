@@ -1,0 +1,114 @@
+"""Rebuild ownership assignments and compare both the cash and time scales."""
+import numpy as np
+from series04.verify import reserve
+from series05.verify_loss import hits
+from series06.verify_pause import original_group
+from series07.verify_final import protected_fill,flow_check
+from series08.verify_horizon import earliest_net
+from .verify_external import overlap
+from .verify_prices import standard,assignment
+from .verify_morning import clocks
+from .verify_select import with_timing
+
+
+def audit_entries(p,sig,src,ix,anchors,span=4):
+    slots={}
+    for k,idx in ix.items():
+        active=idx>0
+        hour=np.full(idx.shape,2)
+        ref,shock,scale=[np.full(idx.shape,np.nan) for _ in range(3)]
+        for i,j in zip(*np.where(active)):
+            h,values=src[idx[i,j]]
+            hour[i,j]=h if np.isscalar(h) else h[i,j]
+            ref[i,j],shock[i,j],scale[i,j]=[z[i,j] for z in values]
+        d=np.arange(len(idx))[:,None]-p.first
+        eligible=active&np.isfinite(np.take_along_axis(p.close,(hour-1)[:,:,None],axis=2)[:,:,0])
+        for name,value in dict(signal=active,accept=eligible,entry=hour,origin=idx,release=np.where(active,d+span,-1),
+                               trigger_day=np.where(active,d-(idx==1),-1),anchor=anchors[k]).items():
+            assert np.array_equal(sig[k+name],value[p.first:]),(k,name)
+        for tag,values in zip(('reference','shock','scale'),(ref,shock,scale)):
+            assert np.allclose(sig[k+tag],values[p.first:],equal_nan=True,rtol=0,atol=1.e-12)
+        assert np.isposinf(sig[k+'target']).all() and (sig[k+'weight']==1).all()
+        slots[k]=hour[p.first:]
+    p.submitted=lambda *args:protected_fill(*args,p)
+    return slots
+
+
+def compare(p,b,v,cfg,sig,refs):
+    net,time={},{}
+    for k,x in b.items():
+        d,j=x['day'],x['j']
+        assert np.array_equal(x['known_at'],54*d.astype(np.int64)+sig[k+'entry'][d,j])
+        for label in ('origin','trigger_day','release'):
+            assert np.array_equal(x[label],sig[k+label][d,j])
+        assert (d+x['sell']//54<=x['release']).all()
+        assert not x['posted'][x['status']=='filter'].any()
+        first=earliest_net(x,p.split)
+        net[k]=first,x['net'].sum()-first
+        length=time[k]=[0.,0.]
+        for a in x[x['q']>0]:
+            for h in range(1+int(a['sell'])//54):
+                date=int(a['day'])+h
+                bars=a['future_bars'][h-1] if h else a['bars']
+                length[int(date>=p.split)]+=a['debit']*bars/p.nbars[p.first+date,a['j']]/cfg.reserve
+    for k,other in refs.items():
+        for key in other:
+            z=v[k][key]
+            flow_check(p,b[k],b[key],z,cfg)
+            assert np.array_equal(z['overlap'],overlap(p,b[k],b[key]))
+            for side in (0,1):
+                m,n=time[k][side],time[key][side]
+                t,w=net[k][side],net[key][side]
+                assert z['cash'][side]==(t-w)/100
+                assert abs(z['adjusted'][side]-(min(m,n)*(t/m-w/n)/100 if min(m,n)>0 else 0))<1.e-6
+        for code,stats in v[k]['pieces'].items():
+            a=np.zeros((2,2),np.int64)
+            for x in b[k]:
+                if x['q'] and x['origin']==int(code):
+                    a[int(x['day']>=p.split)]+=[1,x['net']]
+            assert np.array_equal(a/[1,100],stats)
+
+
+def independent_m(p):
+    z,s,m=hits(p)
+    return m,original_group(p,m),(2,tuple(np.roll(x,1,0) for x in (p.close[:,:,45],z,s)))
+
+
+def old_hour(p,h):
+    line=np.sort(np.roll(p.close[:,:,47:53],1,0),axis=2)
+    mid=(line[:,:,2]+line[:,:,3])/2
+    close=np.take_along_axis(p.close,(h-1)[:,:,None],axis=2)[:,:,0]
+    return mid,close-mid,line[:,:,-1]-line[:,:,0]
+
+
+def verify413(p,sig):
+    m,strong,first=independent_m(p)
+    h=clocks(p)['T']
+    loss=np.roll(assignment(p,standard)>0,1,0)
+    ix,due={},{}
+    for k in 'ABCTUVW':
+        mask=reserve(p,m if k=='U' else h>0 if k=='W' else m|(h>0),4)
+        ix[k]=np.where(mask,np.where(m&(k!='W'),1,3 if k in 'BV' else 2),0)
+        due[k]=np.full(h.shape,62)
+        if k not in 'TV':
+            due[k][(ix[k]==1)&strong&(~loss if k=='C' else True)]=224
+    ref=old_hour(p,h)
+    slot=audit_entries(p,sig,{1:first,2:(h,ref),3:(h+1,ref)},ix,due)
+    def prove(b,v,cfg):
+        compare(p,b,v,cfg,sig,dict(A='TUW',B='AVUW',C='ATUW'))
+        for k,r in zip('ABC','TAA'):
+            count=np.zeros(2,int)
+            joint=[0,0]
+            for a,x in zip(b[k],b[r]):
+                d,j=a['day'],a['j']
+                assert x['day']==d and x['j']==j
+                if a['q'] and m[p.first+d,j] and h[p.first+d,j]:
+                    joint[0]+=1
+                    joint[1]+=a['net']
+                if not (a['q'] and x['q']):
+                    continue
+                count[int(d>=p.split)]+=int(a['buy']!=x['buy'] or a['sell']!=x['sell'])
+            assert np.array_equal(count,v[k]['direct'])
+            assert v[k]['simultaneous']==[joint[0],joint[1]/100]
+    p.prove_pairs=prove
+    return with_timing(p,slot,'A','B')
