@@ -87,3 +87,9 @@ def test417_other(delay):
     p.close[120,0,20]=101.
     assert not schedule(p,'B',120,0,98.,1,cfg)
     assert schedule(p,'C',120,0,98.,1,cfg) and p.quick==51
+
+
+def test417_slots():
+    from .verify_join import minutes417
+    test=dict(day=np.int32(1700),buy=np.int16(43),sell=np.int16(224))
+    assert minutes417(test)==(91843,92024)

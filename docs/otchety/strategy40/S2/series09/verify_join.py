@@ -208,6 +208,11 @@ def verify416(p,sig):
     return entries
 
 
+def minutes417(a):
+    t=54*int(a['day'])
+    return t+int(a['buy']),t+int(a['sell'])
+
+
 def verify417(p,sig):
     from series07.verify_wait import base
     src,_=streams(p)
@@ -242,9 +247,9 @@ def verify417(p,sig):
         intervals=np.zeros_like(held,bool)
         for k,flag in [('M',1),('X',2)]:
             for a in b[k][b[k]['q']>0]:
-                d=54*int(a['day'])
-                held[d+a['buy']+1:d+a['sell']+1,a['j']]+=flag
-                intervals[d+a['buy']:d+a['sell'],a['j']]=True
+                low,high=minutes417(a)
+                held[low+1:high+1,a['j']]+=flag
+                intervals[low:high,a['j']]=True
         p.intervals=intervals
         def weight(k,d,j,prior):
             return int(k not in 'CV' or not held[54*d+slots[k][d,j],j])
@@ -271,7 +276,8 @@ def verify417(p,sig):
                 other=moved and first>=0 and first!=own
                 counts[part,:2]+=[moved,other]
                 z[part,0 if other else 1 if own>=0 else 2]+=[1,x['net']]
-                if not p.intervals[day*54+x['buy']:day*54+x['sell'],j].any():
+                low,high=minutes417(x)
+                if not p.intervals[low:high,j].any():
                     apart[part]+=x['net']
             assert np.array_equal(counts,v[k]['counts'])
             assert np.array_equal(z/[1,100],v[k]['classes'])
