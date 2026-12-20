@@ -58,21 +58,70 @@ def frames(data):
     return result
 
 
+def subset(f,name):
+    return f.loc[f.book==name].drop(columns=["book"]).reset_index(drop=True)
+
+
 def summarize(data):
     tables=frames(data)
-    for k,d in tables.items():
-        print(k,d.book.unique() if "book" in d else "-")
-        if k=="funnel":
-            print(d.pivot(index=["part","reason"],columns="book",values="n").to_string())
-        if k=="opportunity":
-            print(d[(d.book.isin(["B","C","BP","CQ","CM"]))].to_string(index=False))
-        if k=="ticker_year":
-            t=d.groupby("book")[["buy","active"]].sum()
-            t["keys"]=d[d.buy>0].groupby("book").size()
-            print(t)
-        if k=="composition":
-            print(d[["book","combined","alone"]].drop_duplicates().to_string(index=False))
-    return dict(parsed=sorted(data))
+    opt=tables["opportunity"]
+    parts={}
+    for part,days in (("R1",1043),("R2",783)):
+        x=opt[opt.part==part]
+        for key in ("AI","AD","A","B","BP","C","CQ","CM"):
+            require(subset(x,key).n.sum()==days*17,"17 x weekdays")
+        b=subset(x,"B")
+        require(b.equals(subset(x,"BP")),"previous-day rule")
+        count=int(b.own_complete.sum())
+        miss=int(b.loc[b.rule=="MISSING_PREVIOUS","n"].sum())
+        require(count+miss==days*17 and count<16 and count==int(b.loc[b.rule=="NO_EVENT","n"].sum()),
+                "prior completeness")
+        c=subset(x,"C")
+        for key in ("CM","CQ"):
+            peer=subset(x,key)
+            require(peer.drop(columns="edge").equals(c.drop(columns="edge")),"shared raw opportunities")
+            require(peer.edge.sum()==0,"no earlier requirement in controls")
+        y=c[c.rule=="MISSING_MARKET"]
+        t4=y[y.t==4]
+        require(y.t.between(4,10).all() and (y.edge==y.n*(y.t==4)).all()
+                and c.peers_complete.sum()==0 and len(t4)==1,"structural layer")
+        require(count==c.own_complete.sum(),"same calendar")
+        parts[part]=dict(days=days,keys=days*17,full=count,missing=miss,
+                         no_market=int(y.n.sum()),edge=int(t4.n.sum()),edge_dates=int(t4.dates.sum()),
+                         after=int(y.loc[y.t>4,"n"].sum()))
+    require(sum(v["full"] for v in parts.values())<16,"basket impossibility")
+    ty=tables["ticker_year"]
+    duplicate=["B","BP","C","CM","CQ"]
+    combined=["E_"+k for k in duplicate]
+    def annual(k):
+        ordered=subset(ty,k).sort_values(["year","t"]).reset_index(drop=True)
+        require(not ordered.duplicated(["year","t"]).any() and len(ordered)==119,
+                "complete annual panel")
+        return ordered
+    empty=annual("B")
+    require(empty[["buy","sell","active","exp","net","fee"]].eq(0).all().all(),"nonempty")
+    ref=annual("E_REF")
+    r=tables["rights"]
+    def states(k):
+        return subset(r,k).sort_values(["part","night","result"]).reset_index(drop=True)
+    for k,j in zip(duplicate,combined):
+        require(annual(k).equals(empty) and subset(r,k).empty,"empty branches")
+        peer=annual(j)
+        require(ref[["year","t","buy","sell","active"]].equals(peer[["year","t","buy","sell","active"]]),
+                "active carriers")
+        require(states("E_REF").equals(states(j)) and states(j).night.all(),"same night counts")
+    comp=tables["composition"]
+    require((comp.combined==comp.alone).all(),"composition change")
+    acts={}
+    for key in ["REF118","E_REF","AI","AD","A","E_AI","E_AD","E_A"]:
+        p=annual(key)
+        acts[key]=dict(entries=int(p.buy.sum()),days=int(p.active.sum()),nonempty=int((p.buy>0).sum()))
+    for k in ("AI","AD","A"):
+        require(acts["E_"+k]["entries"]==acts[k]["entries"]+acts["E_REF"]["entries"],"combined count")
+        acts["E_"+k]["active_gap"]=acts[k]["days"]+acts["E_REF"]["days"]-acts["E_"+k]["days"]
+    report=dict(parts=parts,empty=duplicate,night_only=combined,activity=acts)
+    print(report)
+    return report
 
 
 def run(num):
