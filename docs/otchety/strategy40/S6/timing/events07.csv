@@ -23,3 +23,5 @@ msk,category,action,id,detail
 2026-12-20T15:53:49+0300,docs,start,S607_recheck,design second audit of synthetic publications
 2026-12-20T15:57:46+0300,independent,elapsed,S607_recheck_unit,0.28
 2026-12-20T15:57:46+0300,docs,end,S607_recheck,12 checks on invented records without books
+2026-12-20T15:58:38+0300,docs,start,S607_static_limits,derive upper counts and fraction length without wave inputs
+2026-12-20T16:00:02+0300,docs,end,S607_static_limits,548 tables and separate bounds for 3 fields and 6192 sums
