@@ -69,3 +69,19 @@ def test_empty_interval_minimum_starts_at_sale_and_stops_before_new_first_bar():
     assert check(p,'B',3,0,rows)
     rows['q']=0
     assert not check(p,'C',3,0,rows) and not check(p,'B',3,0,rows)
+
+
+def test_support_excludes_stock_and_requires_twelve_other_prices():
+    from .rules263 import support,SETS
+    a=np.full((2,17,54),10.)
+    p=SimpleNamespace(close=a.copy(),open=a)
+    p.close[1,:7,1]=11.
+    p.close[1,13:,1]=np.nan
+    assert not support(p,'B',0,0,1) and support(p,'B',0,12,1)
+    p.close[1,11,1]=np.nan
+    assert not support(p,'B',0,12,1)
+    u,v=SETS[0]
+    p.close[1,v,1]=10.
+    assert support(p,'C',0,u,1)
+    p.close[1,v,1]=np.nan
+    assert not support(p,'C',0,u,1)

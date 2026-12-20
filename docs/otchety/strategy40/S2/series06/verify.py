@@ -53,6 +53,8 @@ def audit(p,name,n,output,folder):
             net,exp,active,r,cost,claims=restore(p,sig,b,k,cfg,entry[k],funds)
             errors.append(check_metrics(p,cfg,net,exp,active,report['arms'][k]))
             v=report['extra'][k]
+            if hasattr(p,'proof'):
+                p.proof(k,b,v)
             assert abs(cost-v['interest'])<1.e-6 and claims==round(100*v['claims'])
             assert np.allclose(v['market'],[np.nansum(x)/100 for x in np.split(r,[p.split])],atol=1.e-6,rtol=0)
             totals[sc][k]=[len(b),active.sum(),net.sum()]

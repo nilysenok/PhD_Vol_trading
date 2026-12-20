@@ -161,3 +161,40 @@ def verify262(p,sig):
         return float(bool(lows) and v<min(lows))
     p.check_weight=weight
     return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],lambda *args:True)
+
+
+def verify263(p,sig):
+    from series04.verify_path import sectors
+    _,_,first=hits(p)
+    rivals={j:[u for u in g if j!=u] for g in sectors() for j in g}
+    def ok(k,i,j,r):
+        if k=='D':
+            return True
+        if k=='A':
+            o,_,_,c=p.market[r,1]
+            return c>o and p.open[r,j,1]>p.close[r,j,1]
+        if k=='B':
+            changes=[c-o for u,(c,o) in enumerate(zip(p.close[r,:,1],p.open[r,:,1]))
+                     if j!=u and np.isfinite(c+o)]
+            return len(changes)>=12 and sum(v>0 for v in changes)>len(changes)/2
+        return j in rivals and all(p.close[i,u,45]<=p.close[r,u,1] for u in rivals[j])
+
+    def residual(k,b,report):
+        if k=='T':
+            return
+        values=[[],[]]
+        for v in b:
+            r,j=int(v['day'])+p.first,int(v['j'])
+            if first[r,j] or v['q']==0:
+                continue
+            o=int(v['buy'])
+            d,t=divmod(int(v['sell']),54)
+            rates=([p.open[r+d,u,t]/p.open[r,u,o] for u in rivals[j]] if k=='C' else
+                   [p.market[r+d,t,0]/p.market[r,o,0]])
+            change=sum(rates)/len(rates)-1
+            if np.isfinite(change):
+                values[int(r>=p.first+p.split)].append((v['net']-change*v['debit'])/100)
+        assert list(map(len,values))==report['observed']
+        assert np.allclose(list(map(sum,values)),report['residual'],rtol=0,atol=1.e-6)
+    p.proof=residual
+    return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],ok)
