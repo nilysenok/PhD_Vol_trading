@@ -78,3 +78,7 @@ msk,category,action,id,detail
 2026-12-20T16:46:47+0300,independent,elapsed,S607_verify01,2.446
 2026-12-20T16:46:47+0300,independent,elapsed,S607_check_ids01,0.030
 2026-12-20T16:46:47+0300,independent,end,S607_verify01,PASS 104 and 156 unique; window released to S5
+2026-12-20T16:47:04+0300,docs,start,S607_analysis_method,own signed 06 sources and accepted texts only; artificial rows
+2026-12-20T16:47:39+0300,independent,start,S607_holds,positive two synthetic holds 0 CALL
+2026-12-20T16:48:00+0300,independent,elapsed,S607_holds,0.310
+2026-12-20T16:48:00+0300,independent,end,S607_holds,102 distinct over six weekdays; no censor
