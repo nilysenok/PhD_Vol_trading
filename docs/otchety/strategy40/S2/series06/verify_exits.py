@@ -164,3 +164,49 @@ def verify285(p,sig):
         cache.clear()
     p.proof=proof
     return entry
+
+
+def verify286(p,sig):
+    data=dict(sig)
+    data['Baccept']=sig['Bsignal']
+    def generate():
+        for h,z,sc,masks in clock_rows(p):
+            yield h,z,sc['A'],[masks[0]]*4
+    entry=ordinary(p,data,generate())
+    valid=np.array([d.weekday() in (0,5,6) for d in p.days])
+    assert np.array_equal(sig['Baccept'],sig['Bsignal']&valid[:,None])
+    def trigger(k,i,j,h):
+        e=p.close[i+h,j,45]
+        if k in ('B','D') or not np.isfinite(e):
+            return False
+        return (k=='C')==bool(e>=sig[k+'reference'][i-p.first,j])
+    def attempted(k,i,j,o,q,cfg):
+        p.quick=46
+        return p.calendar[i].weekday()==4 and trigger(k,i,j,0)
+    def expected(k,i,j,o,q,paid,cfg,limit):
+        h=next((v for v in range(4) if p.calendar[i+v].weekday()==4),0)
+        return 54*h+46 if h>0 and trigger(k,i,j,h) else 224
+    prior=p.proof
+    def proof(key,book,report):
+        prior(key,book,report)
+        cal=number=0
+        free=[0,0]
+        cash=[0.,0.]
+        for r in book[book['q']>0]:
+            d=r['day']
+            h=int(r['sell'])//54
+            cal+=(p.days[d+h]-p.days[d]).days
+            if h<4 and (p.days[d+h+1]-p.days[d+h]).days>2:
+                number+=1
+            j=int(d>=p.split)
+            cash[j]+=int(r['net'])/100
+            for t in range(h):
+                cash[j]-=int(r['debit'])*p.rf[d+t+1]/100
+            if not (r['over_in'] or r['over_out']):
+                free[j]+=int(r['net'])
+        assert report['calendar']==cal and report['breaks']==number
+        assert report['clear']==[x/100 for x in free]
+        assert np.allclose(report['funded'],cash,rtol=0,atol=1.e-6)
+    p.proof=proof
+    p.attempted,p.expected=attempted,expected
+    return entry

@@ -83,3 +83,20 @@ def test_turnover_clock_is_frozen_and_sale_waits_one_extra_bar_when_delayed():
     assert execute(p,'C',*args)==224
     p.normal[120,0,13]=np.nan
     assert execute(p,'C',*args)==62
+
+
+def test_friday_decisions_divide_at_equality_without_needing_next_open():
+    from .rules286 import early,execute
+    p,e=example()
+    trial(p,e)
+    p.week=np.zeros(139,int)
+    p.week[120]=4
+    p.open[121,0]=np.nan
+    args=(120,0,100.,1,Scenario())
+    assert early(p,'C',*args) and not early(p,'A',*args)
+    p.close[120,0,45]=np.nan
+    assert not early(p,'A',*args) and not early(p,'C',*args)
+    p.week[120:122]=[3,4]
+    p.close[121,0,45]=99.
+    assert execute(p,'A',120,0,100.,1,1,Scenario(),224)==100
+    assert execute(p,'C',120,0,100.,1,1,Scenario(),224)==224
