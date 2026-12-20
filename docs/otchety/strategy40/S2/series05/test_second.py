@@ -29,3 +29,11 @@ def test_exclude_dates_first_with_stable_ties():
     a[[0,2,4,8],0]=300
     a[[1,7],1]=220
     assert tails(a,5)==stress(a,5)==[0.,3.]
+
+
+def test_two_recovery_groups_can_overlap_but_neither_falls():
+    from .rules219 import masks
+    a,b,c=masks(np.array([1.,2.,3.,4.,np.nan]),np.array([3.,2.,2.,5.,1.]),2.5)
+    assert a.tolist()==[False,False,True,False,False]
+    assert b.tolist()==[True,True,False,False,False]
+    assert c.tolist()==[True,False,False,True,False]

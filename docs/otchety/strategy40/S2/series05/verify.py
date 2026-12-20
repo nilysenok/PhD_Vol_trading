@@ -116,3 +116,17 @@ def verify218(p,sig):
     p.quick=46
     p.attempted=lambda k,i,j,o,q,cfg:k=='D'
     return dict(A=2,B=8,C=46,D=2)
+
+
+def verify219(p,sig):
+    x,s,e=morning(p)
+    a,b,c=(np.zeros_like(e) for _ in range(3))
+    for i,j in zip(*np.where(e)):
+        g,f=p.close[i,j,:2]
+        prev=p.close[i-1,j,45]
+        a[i,j]=g>f
+        b[i,j]=prev>g<=f
+        c[i,j]=g<f and prev<f
+    for k,w in zip('ABCD',[a,b,c,e]):
+        confirm(p,sig,k,x,s,e,w)
+    return dict.fromkeys('ABCD',2)
