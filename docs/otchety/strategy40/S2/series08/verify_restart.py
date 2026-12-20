@@ -292,3 +292,44 @@ def prove351(p,r,t,u,x,cfg,v):
     for label,ref in [('short',t),('frequent',x)]:
         early=earliest_net(r,p.split)-earliest_net(ref,p.split)
         assert v[label]==[early/100,(sum(r['net'])-sum(ref['net'])-early)/100]
+
+
+def verify352(p,sig):
+    from .verify_fixed import cash330,equivalent,exposure
+    entries=delayed(p,sig,dict.fromkeys('LABCW',8),False,False)
+    old=p.prove_pairs
+    def expected(k,i,j,o,q,cost,cfg,limit):
+        if k=='A':
+            return 62
+        if k not in 'BC':
+            return limit
+        start=sig[k+'reference'][i-p.first,j]
+        for morning in range(i+1,i+4):
+            f=p.close[morning,j,1]
+            if k=='B' and start<=f:
+                return 54*(morning-i)+2
+            if k=='C':
+                past=p.close[i:morning,j,:].reshape(-1)[8+cfg.delay:]
+                g=p.close[morning,j,0]
+                seen=past[np.isfinite(past)]
+                if len(seen) and f<=g and np.all(f<=seen):
+                    return 54*(morning-i)+2
+        return limit
+    p.expected=expected
+    def prove(b,v,cfg):
+        old(b,v,cfg)
+        y=b['L']
+        for k in 'ABC':
+            x=b[k]
+            compare(p,x,y,v[k])
+            cash330(p,x,y,v[k])
+            equivalent(exposure(p,x),exposure(p,b['W']),v[k]['ordinary'])
+            saved=np.zeros(2)
+            for record,sign in [(x,-1),(y,1)]:
+                for r in record[record['q']>0]:
+                    d=int(r['day'])
+                    for lag in range(1,1+int(r['sell'])//54):
+                        saved[int(d>=p.split)]+=sign*r['debit']*p.rf[d+lag]/100
+            assert np.allclose(v[k]['savings'],saved,atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entries

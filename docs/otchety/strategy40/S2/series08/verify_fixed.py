@@ -142,7 +142,7 @@ def check_bridge(p,x,u,t,cfg,v):
         assert v[k]==[n,q,z/100]
 
 
-def delayed(p,sig,slots,filtered):
+def delayed(p,sig,slots,filtered,bridge=True):
     from series07.verify_wait import base
     from series03.verify_orders import up
     short,h,values=base(p)
@@ -202,6 +202,8 @@ def delayed(p,sig,slots,filtered):
                 if r['q']:
                     assert r['day']+r['sell']//54<=r['release']
         compare(p,b['U'],b['T'],v['U'])
+        if not bridge:
+            return
         for k in 'ABC':
             check_bridge(p,b[k],b['U'],b['T'],cfg,v[k]['bridge'])
     p.prove_pairs=prove

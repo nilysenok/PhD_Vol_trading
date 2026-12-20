@@ -131,3 +131,31 @@ def test_second_requires_fill_and_sold_funds():
                 a=matrices(p,x,cfg)['net']-matrices(p,b[key],cfg)['net']
                 v[label]=[z.sum()/100 for z in np.split(a,[p.split])]
             prove351(p,x,b['T'],b['U'],b['X'],cfg,v)
+
+
+def test_delayed_first_mark_and_next_opening():
+    from .test_fixed import delayed_case
+    from .rules352 import GROUPS,exit_date
+    from series07.at_open import mixed
+    p,n=example()
+    n[:]=False
+    p.close[124,0,8]=98.
+    p.close[125,0,1]=99.
+    p.close[125,1,1]=np.nan
+    p.close[125,3,0]=np.nan
+    p.close[126:128,0,1]=101.
+    p.present[125,2,2:4]=False
+    p.execute=exit_date
+    p.trigger_price=np.full_like(n,100.,float)
+    r=delayed_case(p,n,dict.fromkeys('ABCLW',8))
+    def run(delay):
+        return mixed(p,r,Scenario(delay=delay),GROUPS)
+    a=run(0)
+    b=run(1)
+    assert a['C'][0]['sell']==224 and b['C'][0]['sell']==57
+    assert a['B'][0]['sell']==110 and a['B'][1]['sell']==110
+    assert a['C'][3]['sell']==110
+    assert b['B'][2]['due']==57 and b['B'][2]['sell']==58
+    p.open[125,2,4:]*=.9
+    p.close[125,2,2:]=1
+    assert run(1)['B'][2]['due']==57
