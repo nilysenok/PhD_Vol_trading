@@ -1,0 +1,5 @@
+{
+  "completed_scores": 1400,
+  "counter": 247201,
+  "exception": "AttributeError(\"module 'docs.plany.gibrid.waves_1134.issue' has no attribute 'NAMES'\")"
+}

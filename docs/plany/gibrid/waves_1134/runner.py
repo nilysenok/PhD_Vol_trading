@@ -4,7 +4,7 @@ import tempfile
 import json
 import sys
 import numpy as np
-from ..waves_884.experiment import ref,source,io,score,record,require,evaluate_block,decide
+from ..waves_884.experiment import ref,source,io,score,record,require,evaluate_block,decide,NAMES
 from ..waves_884.stress import bounds
 from . import issue
 
@@ -27,7 +27,7 @@ def manifest(w):
     for k,v in old['outputs'].items():
         require(ref.digest(previous/k)==v,k)
     hashes={}
-    more=[] if w==1 else ['next.py','check_next.py','test_next.py','SPEC2.md','CARDS2.md','ANALYSIS1.md']
+    more=['stop1_names/'+k for k in ('LOCK.json','TRAIN.json','EXPOSURE.jsonl','INTENT.json','STOP.json')] if w==1 else ['next.py','check_next.py','test_next.py','SPEC2.md','CARDS2.md','ANALYSIS1.md']
     for name in COMMON+more:
         path=(HERE/name).resolve()
         ref.frozen(path)
@@ -58,8 +58,8 @@ def paired(pkt,key,first,rng):
             out.append(dict(round=first+i,branch=tag,block=year,h=int(h),base=base,
                             delta=dd.sum(),rest5=dd[jj[5:]].sum(),rest3_names=nn[kk[3:]].sum(),
                             n=len(dd),days=int((dd<0).sum()),names=int((nn<0).sum()),
-                            best5=' '.join(map(str,dates[jj[:5]])),best3=' '.join(issue.NAMES[j] for j in kk[:3]),
-                            worst5=' '.join(map(str,dates[jj[-5:]])),worst3=' '.join(issue.NAMES[j] for j in kk[-3:])))
+                            best5=' '.join(map(str,dates[jj[:5]])),best3=' '.join(NAMES[j] for j in kk[:3]),
+                            worst5=' '.join(map(str,dates[jj[-5:]])),worst3=' '.join(NAMES[j] for j in kk[-3:])))
     for length in (5,22,44):
         stats=bounds(np.concatenate(mat).T,length,rng)
         for k,r in stats.items():
@@ -85,6 +85,17 @@ def run(folder,w):
         ref.store(folder/'TRAIN.json',details)
         ref.store(folder/'LOCK.json',locks)
         require(json.loads((folder/'LOCK.json').read_text())==locks,'LOCK')
+        if w==1:
+            stop=HERE/'stop1_names'
+            for name in ['LOCK.json','TRAIN.json']:
+                require((stop/name).read_bytes()==(folder/name).read_bytes(),'RETRY_CHANGED_'+name)
+            records=[json.loads(line) for line in (stop/'EXPOSURE.jsonl').read_text().splitlines()]
+            require(len(records)==28,'RETRY_COUNT')
+            for idx,r in enumerate(records,1):
+                key=r.pop('key')
+                require(key==list(packets)[idx-1] and r.pop('count')==meta['before']+50*idx
+                        and r==locks[key],'RETRY_EXPOSURE')
+            print('REPRODUCED PRIOR LOCK AND 1400 SCORES INPUTS',flush=True)
         for key,args in entries.items():
             issue.alignment(*args)
         print('LOCK',len(locks),flush=True)
