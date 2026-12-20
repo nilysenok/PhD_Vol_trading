@@ -1,6 +1,7 @@
 """External verification of S5CTRL publication metadata. No imports from strategy engines."""
 import csv
 from hashlib import sha256
+import json
 import re
 import sys
 
@@ -10,6 +11,10 @@ S5 = HERE/'S5'
 BASE = HERE.parents[2]/'data/run/strategy40/S5'
 CHECK = '2d6a76944d9a23de9c4b240acc30c00b365dfc38b7711816681d0b31669213a8'
 COUNT = 'e198b23432a340e90bbb6e90a4f9b698a4d5b1b588289b803df31dea8d0ea51c'
+RELEASE = 'e91dcf575e49fa9c7f51116d870b7d2288bdc272066b943c82618ef0049d79d9'
+RUNS = ['292d402418cbcef13954839ada3fb8f9fb760c448bf909dc4824b28db60804c5',
+        'e65682816762a895f2dd76b6436e72265bd5943d6ada0fa1a94dfcb6fe4c68f9']
+PAIR = '2ddbdad24687f3e4386b79326327723e524ace41bf3aece70953531dfb86ecb6'
 NAMES = ['C118:CTRL-S5','C118:S5-1']
 ROLES = ['author','independent']
 HEADER = ('n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,'
@@ -146,6 +151,7 @@ def receipt(release, *runs):
     demand(last['event']=='PASS' and last['current']==dict(S5=9459,S6=11091),'base')
     counts = [last['current'][k] for k in ('S5','S6')]
     seen = set()
+    accepted = []
     for role, pin in zip(ROLES,runs):
         auth = approval(role,release,counts)
         name = 'S5CTRL_'+role+'_01'
@@ -159,12 +165,44 @@ def receipt(release, *runs):
         evidence = publication(root/role,events[1:-1],'R',role,seen)
         demand(evidence['approval']==auth and evidence['approval_sha']==sha(grant), 'grant binding')
         read(root/'run.jsonl',pin)
+        accepted.append(dict(role=role,grant=sha(grant),receipt=pin,run=events[1]['run_id'],
+                             registry=events[3]['csv'],ids=[r['start']['attempt_id'] for r in events[2:4]]))
         counts[0] += 2
     print('PASS',counts)
+    return accepted,counts
+
+
+def pair():
+    roles, counts = receipt(RELEASE,*RUNS)
+    raw = read(S5/'pair05_01.jsonl',PAIR)
+    demand(read(BASE/'pair05_01.jsonl')==raw,'pair publication')
+    begin,end = lines(raw)
+    demand(begin['status']=='START' and end['status']=='SUCCESS' and begin['calls']==end['calls']==0
+           and begin['grants']==[r['grant'] for r in roles] and begin['proof']==CHECK,'review scope')
+    result = end['result']
+    demand(result['runs']==[r['run'] for r in roles] and len(result['ctrl']['views'])==4 and
+           result['ctrl']['maximum']==result['ref']['max_abs_table_delta']==0 and
+           result['ref']['tables']==20 and result['ref']['rows']==3_709_783,'pair result')
+    for role in ROLES:
+        pins = result['hashes'][role]
+        demand(len(pins)==17 and all(re.fullmatch('[a-f0-9]{64}',p) for p in pins.values()),'witnesses')
+    demand(counts==[9463,11091],'postcheck')
+    return dict(event='PASS',previous=COUNT,prior=dict(S5=9459,S6=11091),proof=CHECK,review=PAIR,
+                queue=RELEASE, publications=roles, starts=4, review_calls=0,
+                current=dict(zip(['S5','S6'],counts)), N=sum(counts))
 
 
 if __name__=='__main__':
     if sys.argv[1:]==['fixtures']:
         fixtures()
+    elif sys.argv[1:] in (['pair'],['record']):
+        computed = pair()
+        path = HERE/'S5CTRL_COUNT_01.json'
+        if sys.argv[1:]==['record']:
+            with path.open('x') as out:
+                print(json.dumps(computed,sort_keys=True,indent=2),file=out)
+        raw = read(path)
+        demand(json.loads(raw)==computed,'count mismatch')
+        print('PAIR PASS',sha(raw))
     else:
         receipt(*sys.argv[1:])

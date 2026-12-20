@@ -1,0 +1,42 @@
+{
+  "N": 20554,
+  "current": {
+    "S5": 9463,
+    "S6": 11091
+  },
+  "event": "PASS",
+  "previous": "e198b23432a340e90bbb6e90a4f9b698a4d5b1b588289b803df31dea8d0ea51c",
+  "prior": {
+    "S5": 9459,
+    "S6": 11091
+  },
+  "proof": "2d6a76944d9a23de9c4b240acc30c00b365dfc38b7711816681d0b31669213a8",
+  "publications": [
+    {
+      "grant": "c3e6dd1d933e3a1749040462421e7dd250d91cecc72c4b5d1a77143d1e5230fc",
+      "ids": [
+        "abe09344aec74f07b787bc6459028a3f",
+        "c9196b4e44114e7bbf40d27c4277cf04"
+      ],
+      "receipt": "292d402418cbcef13954839ada3fb8f9fb760c448bf909dc4824b28db60804c5",
+      "registry": "f7a6f1e21552daac0966abbf72349188671c2c1cbb77c95f72b15e66769684b7",
+      "role": "author",
+      "run": "ac2d35af302143af84d3fea33f9a577c"
+    },
+    {
+      "grant": "7ae245637556e8bcb6d4406715e3eab2f0510635c0725d23796d0e4a4e8c3632",
+      "ids": [
+        "b84f21c426c24f59a9e91491ad2dfeee",
+        "f34ab421d443431095f81db390e5475d"
+      ],
+      "receipt": "e65682816762a895f2dd76b6436e72265bd5943d6ada0fa1a94dfcb6fe4c68f9",
+      "registry": "59c54c3e80b834d63965469862cd110202207842c522d018307ee2fc2e72ea6c",
+      "role": "independent",
+      "run": "e4a68e1226d14a2596bfdac4fcd7b89e"
+    }
+  ],
+  "queue": "e91dcf575e49fa9c7f51116d870b7d2288bdc272066b943c82618ef0049d79d9",
+  "review": "2ddbdad24687f3e4386b79326327723e524ace41bf3aece70953531dfb86ecb6",
+  "review_calls": 0,
+  "starts": 4
+}
