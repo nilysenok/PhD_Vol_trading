@@ -1,0 +1,12 @@
+name,failed_years,primary,goals,failed_coverage,positive,stage
+REF,,measure w5,year days,,,CONTROL
+ALL,2017 2018 2019 2020 2021,sh years measure dd w5,sh year dd days,,,CONTROL
+IN,2015 2016 2017 2018 2019 2020,sh years measure dd w5,sh year dd days,,,CONTROL
+BOUNCE,2015 2017 2018 2019,sh years measure dd w5,sh year dd days,,,CONTROL
+EARLY,2017 2019,sh years measure dd w5,sh year dd days,,,CONTROL
+A,2017 2019,sh years measure w5,sh year days,0,13,REJECT
+UPPER,2015 2016 2017 2018 2019,sh years measure dd w5,sh year dd days,,,CONTROL
+B,2015 2017 2018 2019,sh years measure dd w5,sh year dd days,0,14,REJECT
+BASE,2015 2017 2018 2019,sh years measure dd w5,sh year dd days,,,CONTROL
+EQ,2017 2018 2019,sh years measure dd w5,sh year dd days,,,CONTROL
+C,2017 2018 2019,sh years measure dd w5,sh year dd days,3,11,INSUFFICIENT
