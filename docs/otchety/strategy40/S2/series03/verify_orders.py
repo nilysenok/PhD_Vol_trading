@@ -143,3 +143,16 @@ def verify164(p,sig):
         check(p,sig,k,z,s,e)
         assert np.all(sig[k+'weight']==1)
         assert np.allclose(sig[k+'anchor'],p.close[p.first:,:,45],equal_nan=True)
+
+
+def verify165(p,sig):
+    z,s,e=up(p)
+    for k in 'ABCD':
+        check(p,sig,k,z,s,e)
+        assert np.all(sig[k+'weight']==1)
+    for i,j in zip(*np.where(e)):
+        last=p.close[i,j,np.flatnonzero(p.present[i,j])[-1]]
+        auction,first=p.close[i+1,j,:2]
+        price=p.close[i-1,j,45]
+        for k,r in zip('ABCD',[1 if auction<last else 8,8 if first<auction else 2,1 if auction>=price else 8,8]):
+            assert sig[k+'anchor'][i-p.first,j]==r

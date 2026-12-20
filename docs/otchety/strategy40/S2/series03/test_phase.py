@@ -324,3 +324,17 @@ def test_quantity_precedes_open():
     assert x['q'][0]==y['q'][0]>0
     p.open[120,0,46]=70.36
     assert execute(p,r,Scenario())['status'][0]=='protected'
+
+
+def test_opening_news_changes_only_sale():
+    from series03.rules165 import rules
+    p=example()
+    p.close[119,0,45]=115.
+    p.close[121,0,:2]=[97,96]
+    r=rules(p)
+    assert [r[k].anchor[120,0] for k in 'ABC']==[1,8,8]
+    p.close[121,0,:2]=[115,115]
+    t=rules(p)
+    assert [t[k].anchor[120,0] for k in 'ABC']==[8,2,1]
+    assert np.array_equal(t['C'].signal,r['C'].signal)
+    assert execute(p,t['B'],Scenario(delay=1))[0]['sell']==57
