@@ -225,3 +225,14 @@ def test_offer_has_to_trade_through():
     assert exit_slot(p,120,0,r,2,Scenario())[0]==10
     p.high[120,0,4]=101
     assert exit_slot(p,120,0,r,2,Scenario())==(4,'offer',100)
+
+
+def test_deep_extension():
+    from series02.rules118 import rules
+    p=daily_fixture()
+    p.close[:,:,0]=np.random.default_rng(118).uniform(99,101,(122,17))
+    p.close[120,0,0]=50
+    p.close[120,0,1]=45
+    r=rules(p)
+    assert r['C'].signal[120,0]
+    assert np.isinf(r['C'].target[120,0]) and np.isfinite(r['T'].target[120,0])

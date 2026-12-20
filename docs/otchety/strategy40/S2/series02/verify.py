@@ -387,3 +387,24 @@ def verify117(p,sig):
     for k,t in zip('ABC',[0,0,1]):
         q=np.sqrt(ref*p.close[p.first:,:,t])
         assert np.allclose(q,sig[k+'target'],equal_nan=True)
+
+
+def verify118(p,sig):
+    raw=history(p)['D'][p.first-1:-1]
+    ref=p.close[p.first-1:-1,:,51]
+    g=p.close[p.first:,:,0]
+    x=pd.DataFrame(np.log(g/ref))
+    med=np.full_like(ref,np.nan)
+    for j in range(17):
+        v=x.drop(columns=j)
+        med[:,j]=v.median(axis=1).where(v.count(axis=1)>=10)
+    event=raw&gaps(p)&(p.close[p.first:,:,1]<g)&np.isfinite(med)
+    h=np.log(pd.DataFrame(p.close[:,:,51]).div(p.market[:,51,3],axis=0))
+    w=h.shift().rolling(50)
+    low=(h<=w.mean()-w.std()).to_numpy()[p.first-1:-1]
+    q=np.sqrt(ref*g)
+    for k,target in zip('ABCT',[ref,ref*np.exp(med),np.where(low,np.inf,q),q]):
+        assert np.allclose(target[event],sig[k+'target'][event])
+    for k in 'ABCDT':
+        assert np.array_equal(event,sig[k+'signal'])
+        assert np.array_equal(event,sig[k+'accept'])

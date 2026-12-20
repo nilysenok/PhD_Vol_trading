@@ -313,6 +313,10 @@ def audit(name, output, folder=HERE, extra=None):
             for k in 'AB':
                 for field in ('day','j','q','debit','buy'):
                     assert np.array_equal(books[k][field],books['D'][field])
+        if result['number']==118:
+            for k in 'ABCT':
+                for field in ('day','j','q','debit','buy','o'):
+                    assert np.array_equal(books[k][field],books['D'][field])
         if result['number'] in (73,79,93,117):
             for k in 'ABC':
                 for field in ('day','j','q','debit','buy'):
