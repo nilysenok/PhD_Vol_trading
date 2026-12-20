@@ -138,3 +138,19 @@ def test_historical_limit_expires_after_three_fills():
     assert np.isinf(p.bound[10,0])
     h['over_out'][-1]=True
     assert choose(p,'B',10,0,h)==.5 and choose(p,'B',10,0,h[:-1])==1.
+
+
+def test_mixed_morning_first_and_reserve_even_after_a_refusal():
+    from .rules256 import assign
+    n,m,w=[np.zeros((16,2),bool) for _ in range(3)]
+    n[[0,5,6,11,12],:]=True
+    m[[0,1,5,10],0]=True
+    m[[1,6],1]=True
+    w[0,1]=True
+    a=assign(n,m,np.zeros_like(w))
+    b=assign(n,m,w)
+    assert np.flatnonzero(a[:,0]).tolist()==[0,5,10] and a[:,0].sum()==6
+    assert np.flatnonzero(a[:,1]).tolist()==[0,6,11] and a[:,1].sum()==4
+    assert np.flatnonzero(b[:,1]).tolist()==[1,6,11] and b[:,1].sum()==5
+    m[1,1]=False
+    assert not assign(n,m,w)[0,1] and assign(n,m,w)[5,1]==1

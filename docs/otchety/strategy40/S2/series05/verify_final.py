@@ -137,3 +137,61 @@ def verify255(p,sig):
     p.check_weight=check
     p.verify_ceiling=ceiling
     return plain(p,sig)
+
+
+def verify256(p,sig):
+    import pandas as pd
+    from series03.verify_orders import up
+    from series03.verify import block
+    from .verify import reserve
+    from check_signals import robust
+    from series02.verify import old_median
+    x,s,n=up(p)
+    n=reserve(p,n,5)
+    y=pd.DataFrame(p.close[:,:,45])
+    o=pd.DataFrame(p.open[:,:,1])
+    path=np.log(y/o).rolling(2).sum()
+    m=np.log(pd.Series(p.market[:,45,3]/p.market[:,1,0])).rolling(2).sum()
+    v=path.sub(m,axis=0).values
+    r=np.log(y/o.shift()).values
+    mad=robust(r)
+    raw=np.isfinite(v)&(mad>0)&(r<0)&(r<old_median(r)-1.5*mad)
+    wait=reserve(p,block(p,raw)&np.roll(previous(p),1,0),5)&(2*path.values<r)
+    hit=p.close[:,:,1]<p.close[:,:,0]
+    morning=np.roll(wait,1,0)&hit
+    entries={}
+    for k in 'ABCDT':
+        kind=np.zeros(n.shape,int)
+        for j in range(n.shape[1]):
+            i=p.first
+            while i<len(n):
+                if k!='D' and morning[i,j]:
+                    kind[i,j]=2
+                    i+=5
+                elif k!='T' and n[i,j] and (k!='B' or not wait[i,j]):
+                    kind[i,j]=1
+                    i+=6
+                else:
+                    i+=1
+        evening=kind==1
+        due=np.full(n.shape,224)
+        for i,j in zip(*np.where(evening)):
+            due[i,j]=278 if hit[i+1,j] else 56
+        if k=='C':
+            today=(kind==2)&n
+            for i,j in zip(*np.where((kind==2)&~n)):
+                ids=np.flatnonzero(n[i+1:i+4,j])
+                if len(ids):
+                    due[i,j]=100+54*ids[0]
+        for field,value in [('reference',y.values),('scale',s),('shock',x)]:
+            selected=np.where(evening,value,np.roll(value,1,0))
+            assert np.allclose(sig[k+field],selected[p.first:],rtol=0,atol=1.e-12,equal_nan=True)
+        for field in ('signal','accept'):
+            assert np.array_equal(sig[k+field],kind[p.first:]>0)
+        assert np.isposinf(sig[k+'target']).all() and (sig[k+'weight']==1).all()
+        assert np.array_equal(due[p.first:],sig[k+'anchor'])
+        entries[k]=np.where(evening[p.first:],46,2)
+    p.quick=46
+    p.attempted=lambda k,i,j,o,q,cfg:k=='C' and today[i,j]
+    p.variable_fallback=lambda k,slot:k=='C' and slot==2
+    return entries

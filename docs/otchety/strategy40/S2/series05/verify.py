@@ -370,6 +370,8 @@ def split_replay(p,sig,b,key,cfg,entries,funds):
         section=dict(sig)
         section[key+'signal']=idx&(entries==slot)
         rows=b[entries[idx]==slot]
+        if hasattr(p,'variable_fallback'):
+            p.exit_fallback=p.variable_fallback(key,slot)
         n,x,a,r,c,h=replay(p,section,rows,key,cfg,int(slot),funds)
         assert not (active&a).any()
         active|=a
