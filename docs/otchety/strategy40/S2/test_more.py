@@ -81,3 +81,13 @@ def test_calendar_break():
     p.market[120,2]=np.nan
     r=rules86.rules(p)
     assert [r[k].accept[120,0] for k in 'ABCDF']==[False,True,True,True,True]
+
+
+def test_third_strict_tie_and_age():
+    from rules87 import third
+    x=np.arange(123,dtype=float)[:,None]
+    x[60:]=np.nan
+    x[1]=0
+    q=third(x)
+    assert q[60,0]==q[120,0]==2
+    assert np.isnan(q[59,0]) and np.isnan(q[121,0])

@@ -257,7 +257,7 @@ def audit(name, output):
             check_later.fill72(books,sig)
         if result['number']==69:
             check_signals.match69(books,sig)
-        if result['number'] in (67,68,70):
+        if result['number'] in (67,68,70,87):
             check_signals.common_orders(books)
         if result["number"] in (61,64,65,71,74):
             check_signals.subset(books)

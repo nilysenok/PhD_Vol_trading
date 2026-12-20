@@ -122,3 +122,23 @@ def verify86(p,sig):
     for k,w in checks.items():
         assert np.array_equal(w[p.first:],sig[k+'accept'])
         assert np.array_equal((e if k=='C' else w)[p.first:],sig[k+'signal'])
+
+
+def verify87(p,sig):
+    x,s,e=own(p,1,2)
+    r=np.full_like(x,np.nan)
+    for j in range(len(NAMES)):
+        z=np.delete(x,j,axis=1)
+        use=np.isfinite(z).sum(1)>=12
+        r[use,j]=x[use,j]-np.nanmedian(z[use],axis=1)
+    t=robust(r)
+    ok=(s>0)&(t>0)&(x<0)&np.isfinite(r)
+    for k in 'ABCD':
+        assert np.array_equal(sig[k+'signal'],sig[k+'accept'])
+        assert not (sig[k+'signal']&~ok[p.first:]).any()
+    for d,j in zip(*np.nonzero(ok[p.first:])):
+        i=d+p.first
+        a=x[i-120:i,j]
+        w=a[np.isfinite(a)][-60:]
+        tests=(x[i,j]<median(w)-2*s[i,j],(w<=x[i,j]).sum()<3,r[i,j] < -2*t[i,j],e[i,j])
+        assert all(sig[k+'signal'][d,j]==a for k,a in zip('ABCD',tests))

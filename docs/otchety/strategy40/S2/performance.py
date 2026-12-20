@@ -158,7 +158,7 @@ def judge(out, pairs, number):
             t['powered'] &= all(min(row['count'])>=20 for row in main['matched'][left])
         if number==83:
             t['powered'] &= min(main['shared']['dates'])>=20
-        if number == 82:
+        if number in (82,87):
             t['powered'] &= min(t['common']['first'],t['common']['second'])>=20
         if number == 76 and left in 'AB':
             t['powered'] &= bool(min(main['night'][left]['halves'])>=20)
@@ -190,6 +190,9 @@ def judge(out, pairs, number):
             t['checks']['equal']=min(t['equal'])>0
             t['checks']['single']=all(min(np.subtract(m['halves'],main['arms'][k]['halves']))>0
                                       for k in 'TU')
+        if number==87:
+            vals=list(t['years'].values())
+            t['checks']['years']=sum(vals)>max(vals)
         if number == 82:
             t['checks']['omit']=min(t['omit_one'].values())>0
         if number == 81:
