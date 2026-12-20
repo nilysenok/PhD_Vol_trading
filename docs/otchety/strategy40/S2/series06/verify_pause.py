@@ -136,3 +136,28 @@ def verify261(p,sig):
         level=dict(A=y[i-1],C=y[i-2],D=p.close[i,j,0])[k]
         return y[i]>=level
     return verify_pause(p,sig,exit_after,lambda *args:True)
+
+
+def verify262(p,sig):
+    from fractions import Fraction
+    x,s,e=hits(p)
+    def weight(k,d,j,rows):
+        r=d+p.first
+        if e[r,j] or k not in 'ABC':
+            return 1.
+        t,=[u for u in (r-2,r-3) if e[u,j]]
+        v=p.close[r,j,1]
+        if k=='A':
+            return float(v<p.close[t,j,1])
+        z,=[a for a in rows if a['day']==t-p.first and a['j']==j]
+        if z['q']==0:
+            return 0.
+        assert 54<=z['sell']<108 and t+1<r
+        if k=='B':
+            paid=Fraction(str(z['x']))*(10000-p.scenario.bp)/10000
+            return float(Fraction(str(v))<paid)
+        lows=[p.low[a,j,b] for a in range(t+1,r+1) for b in range(54)
+              if (a,b)>=(t+1,z['sell']-54) and (a,b)<=(r,0) and p.present[a,j,b]]
+        return float(bool(lows) and v<min(lows))
+    p.check_weight=weight
+    return verify_pause(p,sig,lambda k,i,j:p.close[i,j,45]>=p.close[i,j,0],lambda *args:True)

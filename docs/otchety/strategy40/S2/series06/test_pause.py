@@ -49,3 +49,23 @@ def test_evening_levels_do_not_read_future_recovery():
     assert not c[1,0] and c[3,0]
     index[2,0]=np.nan
     assert not flags(y,index)[1][3,0]
+
+
+def test_empty_interval_minimum_starts_at_sale_and_stops_before_new_first_bar():
+    from .rules262 import check
+    from book import SCENARIOS
+    a=np.full((5,1,54),100.)
+    p=SimpleNamespace(first=0,close=a.copy(),low=a.copy(),scenario=SCENARIOS['base'],
+                      initial=np.zeros((5,1),bool))
+    p.initial[0,0]=True
+    rows=np.array([(0,0,10,62,100.)],dtype=[('day','i4'),('j','i4'),('q','i4'),('sell','i4'),('x','f8')])
+    p.close[3,0,1]=99.99
+    p.low[1,0,7]=p.low[3,0,1]=1.
+    assert check(p,'A',3,0,rows) and not check(p,'B',3,0,rows)
+    assert check(p,'C',3,0,rows)
+    p.low[1,0,8]=99.99
+    assert not check(p,'C',3,0,rows)
+    p.close[3,0,1]=90.
+    assert check(p,'B',3,0,rows)
+    rows['q']=0
+    assert not check(p,'C',3,0,rows) and not check(p,'B',3,0,rows)
