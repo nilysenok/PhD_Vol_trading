@@ -137,6 +137,12 @@ def panel():
                         extra=extra, rf=rf_calendar(days), **arrays)
     for v in (p.open, p.close):
         assert not ((v < p.low) | (v > p.high)).any()
+    eligible = dates.isin(calendar) & (~f.ticker.eq('IRAO') | (dates > '2015-01-20'))
+    last = f.loc[eligible, ['ticker','datetime','close']].sort_values('datetime')
+    by_date = last.groupby([last.datetime.dt.normalize(), 'ticker']).close.last()
+    p.eod = by_date.unstack().reindex(index=calendar,columns=NAMES).to_numpy(float)
+    p.eod[:, NAMES.index('VTBR')] /= 5000
+    assert (p.eod[np.isfinite(p.eod)] > 0).all()
     p.present = np.isfinite(p.close)
     p.daily, p.lot = lot_series(p.volume)
     p.med = {}

@@ -76,7 +76,7 @@ if __name__ == '__main__':
     module = import_module('rules' + str(n))
     sources = ['CARD58v2.md' if n == 58 else f'CARD{n}.md', 'experiment.py',
                'book.py', 'performance.py', f'rules{n}.py', 'audit.py', 'test_book.py']
-    with attempt(name, sources) as output:
+    with attempt(name, sources + (['rules59.py'] if n == 63 else [])) as output:
         result = calculate(panel(), module, output, n)
         print(result['decision'])
         for key, values in result['scenarios']['base']['tests'].items():

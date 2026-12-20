@@ -147,3 +147,46 @@ def verify_random(p, key, b, all_books, base):
     money[b['day'],b['j']] += gross - actual['gross']
     assert np.array_equal(money[b['day'],b['j']],b['net'])
     return money,exp,mask
+
+
+def robust(raw):
+    """Return causal MAD via a dense valid-index table."""
+    scale = np.full(raw.shape,np.nan)
+    for j in range(raw.shape[1]):
+        t = np.flatnonzero(np.isfinite(raw[:,j]))
+        if len(t)<60:
+            continue
+        indexes = np.searchsorted(t,np.arange(len(raw)))[:,None]-np.arange(60,0,-1)
+        keep = (indexes[:,0]>=0) & (t[indexes[:,0].clip(min=0)] >= np.arange(len(raw))-120)
+        windows = raw[t[indexes[keep]],j]
+        center = np.median(windows,axis=1,keepdims=True)
+        scale[keep,j]=np.median(abs(windows-center),axis=1)*1.4826
+    return scale
+
+
+def verify63(p,sig):
+    eod, auction = p.eod[:-1], p.close[:-1,:,53]
+    c = p.close[1:,:,1]
+    lo = p.low[:-1,:,1:-1]
+    hi = p.high[:-1,:,1:-1]
+    z = p.close[:-1,:,1:-1]
+    vol = p.volume[:-1,:,1:-1]
+    avg = sum(np.nansum(v*vol,axis=2) for v in (lo,hi,z))/np.nansum(vol,axis=2).clip(min=1)/3
+    avg[np.isnan(vol).sum(axis=2)>4] = np.nan
+    tail = np.sort(z[:,:,-6:],axis=2)
+    med = (tail[:,:,2]+tail[:,:,3])/2
+    med[np.isnan(tail[:,:,5])] = np.nan
+    start=p.first-1
+    common = np.isfinite(c)
+    events = {}
+    for name,r in zip('ABCD',(auction,med,avg,eod)):
+        x=np.log(c/r)
+        s=robust(x)
+        assert np.allclose(sig[name+'reference'],r[start:],equal_nan=True)
+        common &= np.isfinite(r) & (s>0)
+        events[name]=(x < -2*s)
+    for name,event in events.items():
+        signal = common & event
+        accept = signal if name!='A' else signal & (auction>z[:,:,-1]) & (c<z[:,:,-1])
+        assert np.array_equal(sig[name+'signal'], signal[start:])
+        assert np.array_equal(sig[name+'accept'], accept[start:])

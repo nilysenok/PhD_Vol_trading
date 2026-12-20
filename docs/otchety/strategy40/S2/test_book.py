@@ -167,3 +167,17 @@ def test_phase_randomization():
     assert (b['q']==a['q']).all() and (b['fee']==a['fee']).all()
     assert (b['net'][:2]==a['net'][:2]-2*a['gross'][:2]).all()
     assert np.array_equal(a[2:],b[2:])
+
+
+def test_yesterday():
+    from rules63 import refs
+    p=fixture()
+    p.eod=p.close[:,:,53].copy()
+    p.eod[119,0]=89
+    p.close[119,0,47:53]=[80,90,90,91,100,100]
+    p.volume[119,0,1:6]=np.nan
+    before=refs(p)
+    assert before['D'][120,0]==89 and before['A'][120,0]==100
+    assert before['B'][120,0]==90.5 and np.isnan(before['C'][120,0])
+    p.close[120,1,:]=1
+    assert refs(p)['C'][120,1]==before['C'][120,1]
