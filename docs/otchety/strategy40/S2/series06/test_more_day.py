@@ -66,3 +66,12 @@ def test_majority_excludes_target_and_counts_only_other_shocks():
     z[0,10]=-1.
     a,b,c=breadth(z,-z,z<0,1.,1.)
     assert not a[0,0] and b[0,0] and c[0,0]
+
+
+def test_sector_switch_excludes_zero_recovery_and_equal_bar():
+    from .rules278 import lead
+    a,b,c=lead(0.,-.1,.1,-.1,.2,0.)
+    assert a and not b and not c
+    a,b,c=lead(-.1,0.,-.2,-.1,.2,.3)
+    assert not a and b and c
+    assert not any(lead(0.,-.1,0.,0.,.1,.1))

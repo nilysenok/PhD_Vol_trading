@@ -210,3 +210,30 @@ def verify277(p,sig):
         assert report['related']==len(both) and report['crowded']==sum(n>1 for n in days.values())
     p.proof=proof
     return entry
+
+
+def verify278(p,sig):
+    groups=neighbors()
+    def rows():
+        for h,z,sc,masks in clock_rows(p):
+            a,b,c,d=[np.zeros_like(z,bool) for _ in range(4)]
+            for i,j in zip(*np.where(masks[0])):
+                if j not in groups:
+                    continue
+                names=groups[j]
+                series=p.market[i]
+                if not np.isfinite(series[[h-3,h],0]).all() or not np.isfinite(series[[h-1,h,h+2],3]).all():
+                    continue
+                if not np.isfinite(p.close[i,[j,*names],h-3:h+3]).all():
+                    continue
+                d[i,j]=True
+                def before(k):
+                    return np.log(p.close[i,k,h-1]/p.open[i,k,h-3])
+                q=sum(before(k) for k in names)
+                r=sum(z[i,k] for k in names)
+                a[i,j]=before(j)>=0 and q<0<r
+                b[i,j]=before(j)<0 and q>=0>r
+                tail=p.close[i,:,h+2]/p.close[i,:,h]
+                c[i,j]=tail[j]<1 and sum(np.log(tail[k]) for k in names)>0 and series[h+2,3]>series[h,3]
+            yield h,z,sc['A'],(a,b,c,d)
+    return sector_proof(p,sig,rows())
