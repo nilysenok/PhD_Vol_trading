@@ -1,3 +1,8 @@
 msk,category,action,id,detail
 2026-12-20T15:20:49+0300,independent,start,S507_DRAFT,bind five texts and test synthetic logic
 2026-12-20T15:25:23+0300,independent,end,S507_DRAFT,42 checks 1428 synthetic keys
+2026-12-20T15:28:11+0300,wait,start,S607_release,pending decision on fourth triple
+2026-12-20T15:28:59+0300,wait,end,S607_release,triple accepted text only
+2026-12-20T15:28:59+0300,docs,start,S607_card,proposed method and manual examples
+2026-12-20T15:37:24+0300,docs,end,S607_card,924ff05cb three drafts ready for review
+2026-12-20T15:37:24+0300,wait,start,S607_reviews,await two reviews and separate decision
