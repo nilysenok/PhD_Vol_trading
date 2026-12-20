@@ -43,3 +43,15 @@ def test_common_policy_required():
 def test_wrong_grid():
     with pytest.raises(ValueError,match='partition'):
         recount([[1]*7]*3,[1]*7,64)
+
+
+def test_mask_report():
+    raw=read(HERE/'masks506_02.jsonl','d586ad593997dea743c35ee551e41b15610ff3a95f813cc5fe508627eea15139')
+    records=list(map(json.loads,raw.splitlines()))
+    assert [r['event'] for r in records]==['START','INPUT']+['MATCH']*6+['PASS']
+    assert records[-1]['attempts']==20978 and records[-1]['appendices']==5
+    body=(HERE/'S506_MASKS.md').read_text()
+    for r in records[2:-1]:
+        name={'A':'A−TA','B':'B−BY','C':'C−TC'}[r['book']]
+        fields=[str(r[k]) for k in ('masks','raw','holm','maxT')]
+        assert '| '+' | '.join([name]+fields)+' |' in body
