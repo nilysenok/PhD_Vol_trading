@@ -144,3 +144,8 @@ msk,category,action,id,detail
 2026-12-20T17:46:24+0300,docs,start,S607_headers,fictitious headers only independent of receipt
 2026-12-20T17:46:56+0300,docs,end,S607_headers,16 tests passed renderer without I O
 2026-12-20T17:46:56+0300,independent,elapsed,S607_headers_fake,1.030
+2026-12-20T17:47:02+0300,wait,start,S507_window02,after their pair and release checks
+2026-12-20T17:48:05+0300,wait,end,S507_window02,both windows confirmed
+2026-12-20T17:48:05+0300,independent,start,S507_peer_matrix02,17 signatures zero calls
+2026-12-20T17:48:12+0300,independent,end,S507_peer_matrix02,STOP stage.money type calendar and 1640 exclusions passed
+2026-12-20T17:48:12+0300,independent,elapsed,S507_peer_matrix02,1.317
