@@ -153,3 +153,5 @@ msk,category,action,id,detail
 2026-12-20T17:50:01+0300,independent,start,S607_totals01,3 artificial author projections 283 each 256 MiB with 24 inside zero calls
 2026-12-20T17:50:58+0300,docs,end,S507_peer_schema03,three-valued status with two literal lists
 2026-12-20T17:50:58+0300,independent,elapsed,S507_peer_fake03,2.740
+2026-12-20T17:53:33+0300,independent,end,S607_totals01,17:53:26 PASS 3x51 released one matrix
+2026-12-20T17:53:33+0300,independent,elapsed,S607_totals01,205.77
