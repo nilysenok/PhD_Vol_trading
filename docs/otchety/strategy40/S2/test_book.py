@@ -262,3 +262,14 @@ def test_groups():
     assert r['L'].accept[120].sum()==3 and r['C'].signal[120].sum()==6
     b=paired(p,r,GROUPS,Scenario())
     assert (b['C']['side']==1).sum()>=3 and (b['C']['side']==-1).sum()>=3
+
+
+def test_past_beta():
+    from rules70 import scores
+    x=np.arange(63,dtype=float)[:,None]
+    m=np.ones(63)
+    a=scores(x,m)
+    assert a['C'][60,0]==57 and a['B'][60,0]==60
+    assert a['A'][60,0]==30.5
+    x[61]=10000
+    assert scores(x,m)['C'][60,0]==57

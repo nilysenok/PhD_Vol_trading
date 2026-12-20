@@ -392,3 +392,30 @@ def match69(books,sig):
     assert np.array_equal(c[c['side']==1],books['L'][books['L']['q']>0])
     active=c[c['q']>0]
     assert np.array_equal(active['side'],-np.sign(sig['Cshock'][active['day'],active['j']]))
+
+
+def verify70(p,sig):
+    from statistics import median
+    from bisect import bisect_left
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    m=np.log(p.market[:,2,3]/p.market[:,1,0])
+    m[~np.isfinite(p.market[:,1:3,0]).all(1)]=np.nan
+    scores={k:np.full_like(x,np.nan) for k in 'ABCD'}
+    for j in range(x.shape[1]):
+        seen=[]
+        for i in np.flatnonzero(np.isfinite(m+x[:,j])):
+            history=seen[-60:]
+            seen.append(i)
+            if len(history)<60 or history[0]<i-120:
+                continue
+            v=m[history]
+            w=x[history,j]
+            denom=np.dot(v,v)
+            if denom<=0:
+                continue
+            rank=min(59,bisect_left(sorted(v),m[i]))
+            match=sorted(history,key=lambda d:abs(m[i]-m[d]))[:7]
+            for k,sub in zip('ABCD',(np.dot(v,w)/denom*m[i],sorted(w)[rank],median(x[match,j]),m[i])):
+                scores[k][i,j]=x[i,j]-sub
+    residuals(p,sig,scores,x<0)
