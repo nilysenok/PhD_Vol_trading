@@ -32,6 +32,7 @@ def signed(path, pin):
 def trace(row, journal):
     evidence = signed(S2/row['verification'], row['verification_sha256']).decode()
     signed(S2/row['report'], row['report_sha256'])
+    signed(S2/'PLAN.csv', row['plan_sha256'])
     pair = {}
     for name in ('summary.json','audit.json'):
         end, = [j for j in journal if j['state']=='COMPLETE' and name in j['output']
@@ -42,6 +43,10 @@ def trace(row, journal):
         folder = DATA/end['id']
         pair[name] = (folder, end['output'])
         signed(folder/name, end['output'][name])
+    folder, digests = pair['audit.json']
+    proof = json.loads(signed(folder/'audit.json', digests['audit.json']))
+    source, inputs = pair['summary.json']
+    require(proof['source'] == source.name and proof['summary'] == inputs['summary.json'], 'audit source')
     return pair['summary.json']
 
 
@@ -84,6 +89,14 @@ def audit(stop, emit):
             return signed(folder/name, pins[name])
         report = json.loads(read('summary.json'))
         require(report['number']==n and row['decision']==report['decision'], n)
+        if n == 72:
+            # CARD72v2 retained the first three structurally underpowered contrasts.
+            previous_run, = [j for j in journal if j['id']=='r72a' and j['state']=='COMPLETE']
+            first = json.loads(signed(DATA/'r72a/summary.json',previous_run['output']['summary.json']))
+            require(first['decision']=='INSUFFICIENT' and folder.name=='r72b' and
+                    all(not first['scenarios']['base']['tests'][k]['powered'] for k in 'ABC'), '72v1')
+            tests.extend([1.,1.,1.])
+            emit('PREVIOUS', key='72v1', raw=[1.,1.,1.], rounds=0)
         with np.load(BytesIO(read('signals.npz')),allow_pickle=False) as raw:
             days = raw['days'].astype('datetime64[D]')
         require(len(days)==1709 and np.all(days[1:]>days[:-1]) and str(days[0])=='2015-03-27'
