@@ -39,3 +39,32 @@ def verify372(p,sig):
                     return 424
         return 440
     return window(p,sig,choose)
+
+
+def verify373(p,sig):
+    from series07.verify_sales import compare
+    from audit import amount,integer
+    def choose(p,k,i,j,q,cfg):
+        return 7*54+46 if k=='A' else 8*54+(1 if k=='B' else 46)
+    entries=window(p,sig,choose)
+    prior=p.prove_pairs
+    def prove(b,v,cfg):
+        prior(b,v,cfg)
+        for k,r in zip('ABUC','TABU'):
+            compare(p,b[k],b[r],v[k]['step'])
+        terms=np.zeros((2,4))
+        for a,x in zip(b['A'],b['B']):
+            if x['due']!=433+cfg.delay:
+                continue
+            d,j,q=int(x['day']),x['j'],int(x['q'])
+            prices=p.close[p.first+d+7,j]
+            last=integer(amount(prices[np.isfinite(prices)][-1],q,0))
+            cash=[]
+            for row in (a,x):
+                y=amount(row['x'],q,-cfg.bp)
+                cash.append(integer(y)-integer(y/2000))
+            terms[int(d>=p.split)]+=[1,(last-cash[0])/100,(cash[1]-last)/100,
+                                    x['debit']*p.rf[d+8]/100]
+        assert np.allclose(terms,v['B']['last'],atol=1.e-6,rtol=0)
+    p.prove_pairs=prove
+    return entries
