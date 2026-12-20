@@ -235,3 +235,18 @@ def test_market_lag():
     assert np.isclose(r['C'].shock[120,0]-r['A'].shock[120,0],np.log(115/110))
     p.market[120,1,:]=np.nan
     assert np.isnan(rules(p)['D'].shock[120,0])
+
+
+def test_sector():
+    import rules68
+    from k12dev import NAMES
+    p=fixture()
+    p.close[:,:,2]=p.close[:,:,1]
+    j=NAMES.index('SBER')
+    prices=rules68.scores(p)
+    before=prices[2][:,j].copy()
+    p.close[:,j,2]=900.
+    after=rules68.scores(p)
+    assert np.array_equal(before,after[2][:,j])
+    assert np.array_equal(prices[3][:,j],after[3][:,j])
+    assert np.isnan(rules68.rules(p)['A'].shock[:,0]).all()

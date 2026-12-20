@@ -281,14 +281,15 @@ def sides(books,sig,p,cfg):
     assert np.array_equal(longs,books['A'][books['A']['q']>0])
 
 
-def residuals(p, sig, scores, eligible):
+def residuals(p, sig, scores, eligible, extra=None):
     cut=p.first
     scales={k:robust(v)[cut:] for k,v in scores.items()}
     use=eligible[cut:] & np.logical_and.reduce([v>0 for v in scales.values()])
     for k,z in scores.items():
         assert np.allclose(z[cut:],sig[k+'shock'],equal_nan=True,atol=1.e-12)
         event=use & (z[cut:] < -2*scales[k])
-        assert np.array_equal(event,sig[k+'signal']) and np.array_equal(event,sig[k+'accept'])
+        accept=event if not extra or k not in extra else event & extra[k][cut:]
+        assert np.array_equal(event,sig[k+'signal']) and np.array_equal(accept,sig[k+'accept'])
 
 
 def verify67(p,sig):
@@ -319,3 +320,36 @@ def common_orders(books):
             rows[k]={(b['day'],b['j']):b for b in books[k] if b['q']>0}
         for key in rows[name].keys() & rows['D'].keys():
             assert rows[name][key]==rows['D'][key]
+
+
+def verify68(p,sig):
+    from k12dev import NAMES
+    sectors=('SBER VTBR','HYDR IRAO OGKB','TATN LKOH NVTK','RTKM MTSS')
+    x=np.log(p.close[:,:,2]/p.open[:,:,1])
+    x[~np.isfinite(p.close[:,:,1])]=np.nan
+    vals={k:np.full_like(x,np.nan) for k in 'ABCD'}
+    consent=np.zeros_like(x,dtype=bool)
+    for sector in sectors:
+        names=sector.split()
+        for name in names:
+            j=NAMES.index(name)
+            stocks=pd.DataFrame(x).drop(columns=[j])
+            market=stocks.median(1).where(stocks.count(axis=1)>=12).to_numpy()
+            peers=x[:,[NAMES.index(k) for k in names if k!=name]].mean(1)
+            days=np.flatnonzero(np.isfinite(x[:,j]+market+peers))
+            for n,i in enumerate(days[60:],60):
+                window=days[n-60:n]
+                if i-window[0]>120:
+                    continue
+                m=market[window]
+                sec=peers[window]
+                if not np.any(m):
+                    continue
+                b=np.dot(m,sec)/np.dot(m,m)
+                v=x[i,j]-market[i]
+                vals['A'][i,j]=v-np.median(sec-m)
+                vals['D'][i,j]=v
+                vals['B'][i,j]=x[i,j]-peers[i]
+                vals['C'][i,j]=v-peers[i]+b*market[i]
+                consent[i,j]=market[i]*peers[i]>0
+    residuals(p,sig,vals,x<0,{'B':consent})

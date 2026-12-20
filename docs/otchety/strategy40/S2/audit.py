@@ -196,7 +196,7 @@ def audit(name, output):
         report = result['scenarios'][scenario]
         with np.load(loc/(scenario+'.npz')) as data:
             books = dict(data)
-        if result['number'] == 67:
+        if result['number'] in (67,68):
             check_signals.common_orders(books)
         if result["number"] in (61,64,65):
             check_signals.subset(books)
