@@ -197,7 +197,13 @@ def audit(name, output):
         for key,b in books.items():
             group = next((g for g in groups if key in g), [key])
             ceiling = cfg.reserve + np.minimum(0, np.min([history[k] for k in group], axis=0))
-            net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, result['spec'][key])
+            spec = result['spec'][key]
+            if spec[3] == 'split':
+                with np.load(loc/(scenario+'_parts.npz')) as legs:
+                    parts = legs['first'], legs['second']
+                net, exp, active = check_signals.verify_split(p,sig,b,cfg,ceiling,spec,parts,verify_book)
+            else:
+                net, exp, active = verify_book(p, sig, key, b, cfg, ceiling, spec)
             errors.append(check_metrics(p, cfg, net, exp, active, report['arms'][key]))
             totals[scenario][key] = [len(b), active.sum(), net.sum()]
             money[key] = net

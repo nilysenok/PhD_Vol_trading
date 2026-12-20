@@ -39,14 +39,21 @@ def calculate(p, module, dest, number):
             snapshots[key + field] = getattr(rule, field)[p.first:]
     np.savez_compressed(dest / 'signals.npz', **snapshots, days=p.days.values, rf=p.rf)
     for scenario, cfg in SCENARIOS.items():
-        books = paired(p, rules, module.GROUPS, cfg)
+        if number == 60:
+            books, parts = module.trade(p, rules, cfg)
+            np.savez_compressed(dest / (scenario + '_parts.npz'), first=parts[0], second=parts[1])
+        else:
+            books = paired(p, rules, module.GROUPS, cfg)
         np.savez_compressed(dest / (scenario + '.npz'), **books)
         arms, arrays = {}, {}
         for key, b in books.items():
-            arms[key], arrays[key] = metrics(p, rules[key], b, cfg)
+            arms[key], arrays[key] = metrics(p, rules[key], b, cfg,
+                                              parts if number == 60 and key == 'C' else None)
         tests = {a: contrast(p, arrays[a], arrays[b], cfg, offset, scenario == 'base')
                  for a, b, offset in pairs}
         summary[scenario] = dict(arms=arms, tests=tests)
+        if number == 60:
+            summary[scenario]['C_A'] = contrast(p, arrays['C'], arrays['A'], cfg, 0, False)
         if number == 58:
             summary[scenario]['B_A'] = contrast(p, arrays['B'], arrays['A'], cfg, 0, False)
             assert all(tests[a]['nominal_diff'] == 0 for a in 'ABC')

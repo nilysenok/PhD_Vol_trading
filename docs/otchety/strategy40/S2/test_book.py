@@ -115,3 +115,22 @@ def test_auction_mask():
     assert all(not arm.signal[120, 1] for arm in test.values())
     p.close[120, 0, 52] = 200
     assert rules59.rules(p)['C'].anchor[120, 0] == 96
+
+
+def test_split():
+    import rules60
+    import check_signals
+    p = fixture()
+    p.close[:120,:,2] = p.close[:120,:,1]
+    p.open[120,0,3] = p.open[120,1,4] = np.nan
+    cfg = Scenario(capital=1_700_000)
+    rr = rules60.rules(p)
+    books, legs = rules60.trade(p,rr,cfg)
+    b = books['C']
+    assert list(b['status']) == ['second','first','both','both']
+    assert (b['debit']+b['fee']//2 <= cfg.reserve).all()
+    assert b['q'][0] == b['q'][1] and b['q'][2] == 2*b['q'][0]
+    sig = {'C'+k: getattr(rr['C'],k)[120:] for k in ('signal','accept','target','anchor')}
+    sig['Cweight'] = np.ones((2,17))
+    check_signals.verify_split(p,sig,b,cfg,np.full((2,17), cfg.reserve),
+                               (3,28,'target','split'),legs,verify_book)

@@ -47,8 +47,12 @@ def coverage(mask, split):
                                          and names >= 5 and dates >= 25))
 
 
-def metrics(p, rule, b, cfg):
+def metrics(p, rule, b, cfg, parts=None):
     a = matrices(p, b, cfg)
+    if parts is not None:
+        child = [matrices(p, part, cfg) for part in parts]
+        a['exp'] = child[0]['exp'] + child[1]['exp']
+        a['split'] = child[1]['q'] > 0
     filled = a['q'] > 0
     count = filled.sum(0)
     days = p.days
@@ -102,6 +106,8 @@ def contrast(p, a, b, cfg, shift, full):
     both = (a['q'] > 0) & (b['q'] > 0)
     changed = ((a['q'] > 0) != (b['q'] > 0)) | (both & (
         (a['buy'] != b['buy']) | (a['sell'] != b['sell']) | (a['q'] != b['q'])))
+    if 'split' in a:
+        changed |= a['split']
     feature = daily + shift
     stats = dict(bp_day=daily.mean(), halves=halves(daily, p.split),
                  shifted=halves(feature, p.split), common=coverage(both, p.split),
@@ -138,10 +144,12 @@ def judge(out, pairs, number):
             'interval': t['blocks']['21']['lb'] > 0, 'holm': adjusted < .05,
             **{s: min(out[s]['tests'][left]['shifted']) > 0 for s in ('base', 'b7', 'late')}
         }
-        if shift or number == 59:
+        if shift or number >= 59:
             t['checks']['absolute'] = all(min(out[s]['arms'][left]['halves']) > 0
                                           for s in ('base', 'b7'))
         m = main['arms'][left]
+        if number == 60:
+            t['checks']['fill'] = m['fill_requested'] >= .5
         t['goals'] = [m['sharpe'] >= 1.98, m['annual_pct'] >= 4.4,
                       m['drawdown_pct'] <= 4.8, m['positive_pct'] >= 58.8]
         t['effect'] = all(t['checks'].values())
