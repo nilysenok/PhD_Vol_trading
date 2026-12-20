@@ -15,6 +15,7 @@ revision_check() {
     printf '\nChecking %s\n' "$module"
     python3 -B -W error -m "docs.plany.gibrid.revision_2143.$module" "$@"
 }
+revision_check measurement
 revision_check contrast
 revision_check verify_history --compare
 for step in weights events timing verify_timing verify_laws verify_transfer verify_influence frontier verify_limits
@@ -28,4 +29,5 @@ revision_check validate_sensitivity
 revision_check order
 revision_check secant
 revision_check selection
+revision_check transport
 printf '%s\n' 'PASS revision 2143, no new issuance'
