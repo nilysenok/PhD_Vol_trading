@@ -67,6 +67,10 @@ def analysis(folder):
     content = source.read_text(encoding='utf-8')
     require(strategy(folder) in content and 'https://' in content and '.md' in content,
             'нужны стратегия, научные источники и ссылки на отчёты')
+    if strategy(folder)!=folder.name:
+        prev = int(folder.name[6:])-1
+        ref = '../REVIEW.md' if prev==1 else f'../series{prev:02d}/REVIEW.md'
+        require(ref in content, 'нет ссылки на разбор предыдущей серии '+ref)
     print(folder.name, 'анализ', sha(source)[:12])
 
 
@@ -135,6 +139,11 @@ def series(folder, stage):
         print(folder.name, 'серия', number)
     if stage in (analysis, plan):
         return stage(current)
+    if (stage is status and current!=folder and not (current/'PLAN.csv').exists()
+            and not (current/'RESULTS.csv').exists()):
+        analysis(current)
+        print(current.name, 'формируется план, 0/40 завершённых кругов')
+        return 0
     return stage(current,seen)
 
 

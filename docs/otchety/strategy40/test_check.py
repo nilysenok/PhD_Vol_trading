@@ -90,7 +90,17 @@ class Registry(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             check.series(self.d,check.status)
         (self.d/'REVIEW.md').write_text('ANALYSIS.md '+check.sha(self.r))
+        (later/'ANALYSIS.md').write_text('S2 https://example.com/ unknown.md')
+        with self.assertRaisesRegex(ValueError,'предыдущей серии'):
+            check.series(self.d,check.status)
         (later/'ANALYSIS.md').write_text('S2 https://example.com/ ../REVIEW.md')
+        self.assertEqual(check.series(self.d,check.status),0)
+        for stage in (check.plan,check.rounds,check.review):
+            with self.assertRaises(FileNotFoundError):
+                check.series(self.d,stage)
+        write(later/'RESULTS.csv',check.RESULT,[])
+        with self.assertRaises(FileNotFoundError):
+            check.series(self.d,check.status)
         (later/'PLAN.csv').write_text(self.p.read_text().replace('q1','new1'))
         self.assertEqual(check.series(self.d,check.status),0)
         row = [1,check.sha(later/'PLAN.csv'),'REJECT']
