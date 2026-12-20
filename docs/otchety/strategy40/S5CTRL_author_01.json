@@ -1,0 +1,1 @@
+{"attempt":"01","calls":2,"counters":[9459,11091],"cutoff":"2021-12-30","decision":"GO","out":"data/run/strategy40/S5/S5CTRL_author_01","proof_sha256":"2d6a76944d9a23de9c4b240acc30c00b365dfc38b7711816681d0b31669213a8","queue_sha256":"e91dcf575e49fa9c7f51116d870b7d2288bdc272066b943c82618ef0049d79d9","role":"author","round":"S5CTRL"}
