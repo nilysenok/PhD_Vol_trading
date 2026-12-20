@@ -31,3 +31,16 @@ def test_episode_and_first_night():
         assert cash.sum()==b['net'].sum()
         if k in 'ABC':
             assert cash[0,0]<0 and cash[1,0]>0
+
+
+def test_await_next_open():
+    from series03.rules139 import rules,compare
+    p=example()
+    a=rules(p)
+    cfg=Scenario()
+    x,y=[execute(p,a[t],cfg) for t in 'AD']
+    v=compare(x,y,1)
+    assert v['paired']==[len(x),0] and v['only']==[0,0]
+    assert v['equal']==[0.,0.]
+    y[0]['q']=y[0]['debit']=y[0]['net']=0
+    assert compare(x,y,1)['only']==[1,0]

@@ -75,3 +75,24 @@ def validate(name,n):
                 assert len(books[a])==len(books[d])
                 for x,y in zip(books[a],books[d]):
                     assert all(x[s]==y[s] for s in ('debit','o','q','buy','day','j'))
+        if n==139:
+            for a,d in zip('ABC','DTU'):
+                assert r['spec'][a]==[46,49,'hold','past'] and r['spec'][d]==[1,8,'target','past']
+                early={(v['day']+1,v['j']):v for v in books[a]}
+                for u in books[d]:
+                    v=early.pop((u['day'],u['j']))
+                    if min(v['q'],u['q'])>0:
+                        assert v['sell']==54+u['sell'] and v['x']==u['x']
+                assert not early
+
+
+def verify139(p,sig):
+    p.hold=np.ones_like(p.present[:,:,0])
+    for (k,d),(z,s,e) in zip(zip('ABC','DTU'),impulses(p)):
+        f=block(p,e)
+        check(p,sig,k,z,s,f)
+        for field in ('signal','accept','reference','anchor','shock','scale'):
+            assert np.allclose(sig[k+field][:-1],sig[d+field][1:],equal_nan=True)
+        assert not sig[d+'signal'][0].any()
+        assert np.isposinf(sig[d+'target']).all()
+        assert (sig[d+'weight']==1).all() and (sig[k+'weight']==1).all()
