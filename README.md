@@ -4,9 +4,11 @@
 
 Материалы кандидатской диссертации «Эффективность применения прогнозов волатильности в активных торговых стратегиях институциональных инвесторов на российском рынке акций».
 
+[10 исследовательских веток и число итераций](BRANCHES.md) · [Код моделей и стратегий](#исследовательские-ветки)
+
 **Как меняется результат портфеля, если использовать прогноз волатильности?** За 2022–2025 годы годовой коэффициент Шарпа портфеля из шести стратегий вырос с **1,32** без прогноза до **2,51** при фильтрации сигналов и **2,54** при управлении размером позиции. Различие между двумя последними подходами статистически незначимо (p = 0,54).
 
-В исследовании использованы 3 374 865 десятиминутных наблюдений по 17 акциям Московской биржи из девяти отраслей с июня 2014 года по февраль 2026 года. Торговые решения принимались раз в день. Ниже приведены результаты глав 3 и 4 с округлением и периодами из диссертации. Последующие эксперименты собраны в разделе [«Исследовательские ветки»](#исследовательские-ветки).
+В исследовании использованы 3 374 865 десятиминутных наблюдений по 17 акциям Московской биржи из девяти отраслей с июня 2014 года по февраль 2026 года. Торговые решения принимались раз в день. Ниже приведены результаты глав 3 и 4 с округлением и периодами из диссертации.
 
 ## Точность прогнозов
 
@@ -162,18 +164,18 @@
 
 В этих ветках собраны дополнительные эксперименты. Версии моделей, периоды оценки и правила отбора в них могут отличаться от приведённых выше.
 
-| Ветка | Материалы |
-|:---|:---|
-| [gl3-v](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v) | [Сводные результаты моделей главы 3](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v/docs/otchety/gl3v/SVOD/SVOD.md) |
-| [gl3-v-harj](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-harj) | [HAR-J](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-harj/docs/plany/harj/ITOG2/ITOG.md) |
-| [gl3-v-xgb](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-xgb) | [XGBoost по отдельным акциям](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-xgb/docs/plany/xgb/tik/krug_11/VYBOR_K11.csv) |
-| [gl3-v-lgbm](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lgbm) | [LightGBM](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-lgbm/docs/plany/lgbm/nh/PEREDACHA.md) |
-| [gl3-v-gibrid](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-gibrid) | [Разработка гибрида](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-gibrid/docs/plany/gibrid/PEREDACHA.md) |
-| [gl3-v-lestnicy](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lestnicy) | [Проверка достижимости целевых значений](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-lestnicy/docs/plany/lestnicy/CIKLY_KORIDOR.md) |
-| [gl3-v-kontr](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-kontr) | [Контртрендовые стратегии S1 и S2](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-kontr/docs/plany/kontr/pravila/K073_REPORT.md) |
-| [gl3-v-trend](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-trend) | [Трендовые стратегии S3 и S4](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-trend/docs/plany/trend/proverki/round50/README.md) |
-| [gl3-v-diap](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-diap) | [Диапазонные стратегии S5 и S6](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-diap/docs/plany/diap/cel/luchshij.md) |
-| [gl3-r6-h5-dev](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-r6-h5-dev) | [Дополнительные исследования стратегий](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-r6-h5-dev/docs/otchety/strategy40/README.md) |
+| Ветка | Материалы | Код |
+|:---|:---|:---|
+| [gl3-v](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v) | [Сводные результаты моделей главы 3](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v/docs/otchety/gl3v/SVOD/SVOD.md) | [GJR-GARCH, LSTM и GRU](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v/models_v2/gl3v/m7) |
+| [gl3-v-harj](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-harj) | [HAR-J](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-harj/docs/plany/harj/ITOG2/ITOG.md) | [HAR-J](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-harj/models_v2/gl3v/harj_itog2) |
+| [gl3-v-xgb](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-xgb) | [XGBoost по отдельным акциям](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-xgb/docs/plany/xgb/tik/krug_11/VYBOR_K11.csv) | [XGBoost](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-xgb/models_v2/gl3v/xgbtik) |
+| [gl3-v-lgbm](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lgbm) | [LightGBM](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-lgbm/docs/plany/lgbm/nh/PEREDACHA.md) | [LightGBM](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lgbm/models_v2/gl3v/lgbm_nh) |
+| [gl3-v-gibrid](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-gibrid) | [Разработка гибрида](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-gibrid/docs/plany/gibrid/PEREDACHA.md) | [Гибрид](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-gibrid/models_v2/gl3v/gibrid) |
+| [gl3-v-lestnicy](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lestnicy) | [Проверка достижимости целевых значений](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-lestnicy/docs/plany/lestnicy/CIKLY_KORIDOR.md) | [Проверки](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-lestnicy/docs/plany/lestnicy) |
+| [gl3-v-kontr](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-kontr) | [Контртрендовые стратегии S1 и S2](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-kontr/docs/plany/kontr/pravila/K073_REPORT.md) | [S1 и S2](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-kontr/moex_volatility/kontr/pravila) |
+| [gl3-v-trend](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-trend) | [Трендовые стратегии S3 и S4](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-trend/docs/plany/trend/proverki/round50/README.md) | [S3 и S4](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-trend/scripts/trend) |
+| [gl3-v-diap](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-diap) | [Диапазонные стратегии S5 и S6](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-v-diap/docs/plany/diap/cel/luchshij.md) | [S5 и S6](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-v-diap/scripts/diap) |
+| [gl3-r6-h5-dev](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-r6-h5-dev) | [Дополнительные исследования стратегий](https://github.com/nilysenok/PhD_Vol_trading/blob/gl3-r6-h5-dev/docs/otchety/strategy40/README.md) | [Серии по 40 кругов](https://github.com/nilysenok/PhD_Vol_trading/tree/gl3-r6-h5-dev/docs/otchety/strategy40) |
 
 ## Структура репозитория
 
